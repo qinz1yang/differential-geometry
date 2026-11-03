@@ -1,7 +1,11 @@
-import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+
+@[expose] public section
 
 noncomputable section
 

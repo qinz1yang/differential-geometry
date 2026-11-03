@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -100,7 +104,7 @@ theorem surgeryExternalCollar_apply (P : TorusPairing C) {n : ℕ} (E : Boundary
     P.surgeryExternalCollar E he i p = P.quotientMap (E.collar i p) :=
   P.surgeryExternalPatch_apply E he i ((E.collar i).map_source' ((E.source_eq i).symm ▸ hp))
 
-private theorem surgeryInterior_nonempty (D : C.Components) : Nonempty C.interior := by
+theorem surgeryInterior_nonempty (D : C.Components) : Nonempty C.interior := by
   let i : Fin D.count := ⟨0, D.count_pos⟩
   let := D.interior_connected i
   let x : C.pieceInterior (D.piece i) := Classical.choice inferInstance

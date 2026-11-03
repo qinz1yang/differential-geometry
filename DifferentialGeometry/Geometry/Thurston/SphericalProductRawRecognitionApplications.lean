@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,10 +25,10 @@ theorem nonempty_rawConnectedSum_of_unitCylinderPresentation
   exact rawGraphPresentation_connectedSum Q sphereTwoTimesCircleLift.ulift.{0, u}
     G sphereTwoTimesCircleUliftRawGraphPresentation
 
-private noncomputable abbrev antipodalLensRaw :=
+noncomputable abbrev antipodalLensRaw :=
   lensSpaceRawGraphPresentation 2 1 isCoprime_one_right
 
-private abbrev antipodalLensFirst : Fin antipodalLensRaw.components.count :=
+abbrev antipodalLensFirst : Fin antipodalLensRaw.components.count :=
   ⟨0, antipodalLensRaw.components.count_pos⟩
 
 theorem antipodalLensFibration_lift_projection

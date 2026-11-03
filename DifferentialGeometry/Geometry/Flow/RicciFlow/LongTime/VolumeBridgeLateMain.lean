@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEarly
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeMain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEarly
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeMain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +15,7 @@ open scoped ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-private local instance sigmaCompactTRO_LM {Q : OrientedThreeStage.{u}} {a s : ℝ}
+local instance sigmaCompactTRO_LM {Q : OrientedThreeStage.{u}} {a s : ℝ}
     (G : Q.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

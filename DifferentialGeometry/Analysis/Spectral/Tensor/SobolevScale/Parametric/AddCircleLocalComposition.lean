@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleComposition
-import DifferentialGeometry.Topology.ContinuousMap.CompactRange
-import DifferentialGeometry.Topology.MetricSpace.DenseExtension
-import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -17,7 +17,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleLocalComposition.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem exists_scalarHs_composition_on_ball
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)

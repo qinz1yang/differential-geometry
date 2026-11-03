@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+module
+
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 

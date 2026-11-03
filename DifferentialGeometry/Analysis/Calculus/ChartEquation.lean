@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.Prod
-import DifferentialGeometry.Analysis.Calculus.ChartConnection
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import DifferentialGeometry.Analysis.Calculus.ChartConnection
+
+@[expose] public section
 
 set_option autoImplicit false
 

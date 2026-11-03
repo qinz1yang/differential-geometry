@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+
+@[expose] public section
 
 noncomputable section
 

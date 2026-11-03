@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenCover
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
@@ -60,7 +64,7 @@ theorem isMetricCompatibleSolution
     DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
       (I := I) (S.base.metric t)
 
-private def nablaRicField
+def nablaRicField
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -70,7 +74,7 @@ private def nablaRicField
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t))
 
-private def nabla2RicField
+def nabla2RicField
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (x : M) :

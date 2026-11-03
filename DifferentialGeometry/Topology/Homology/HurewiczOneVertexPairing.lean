@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.HurewiczOneKernel
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczOneKernel
+
+@[expose] public section
 
 noncomputable section
 
@@ -130,7 +134,7 @@ theorem hurewiczOneVertexPairing [PathConnectedSpace X] (x : X) :
     exact h
   simpa only [neg_sub] using neg_mem h3
 
-private theorem hurewiczPairing_range_le_ker [PathConnectedSpace X] (x : X) :
+theorem hurewiczPairing_range_le_ker [PathConnectedSpace X] (x : X) :
     LinearMap.range (integralSingularBoundaryToCycles 0 X) ≤
       ((hurewiczPairing x).comp (Submodule.subtype (integralSingularCycles 0 X))).ker := by
   rw [LinearMap.range_le_ker_iff]

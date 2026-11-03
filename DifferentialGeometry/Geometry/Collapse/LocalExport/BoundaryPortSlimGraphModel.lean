@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
-import DifferentialGeometry.Analysis.Calculus.AffineComposition
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
+public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

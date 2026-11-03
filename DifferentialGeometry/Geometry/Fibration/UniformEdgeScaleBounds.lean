@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
-import DifferentialGeometry.Geometry.Fibration.StageChainRowReordered
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowReordered
+
+@[expose] public section
 
 set_option autoImplicit false
 

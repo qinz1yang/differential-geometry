@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.LinearCombination
-import DifferentialGeometry.Geometry.Metric.ConeDistance
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.LinearCombination
+public import DifferentialGeometry.Geometry.Metric.ConeDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

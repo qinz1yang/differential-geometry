@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.DerivativeEccentricity
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
-import DifferentialGeometry.Analysis.Calculus.Conformal.DistanceScaling
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.DerivativeEccentricity
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
+public import DifferentialGeometry.Analysis.Calculus.Conformal.DistanceScaling
+
+@[expose] public section
 
 noncomputable section
 

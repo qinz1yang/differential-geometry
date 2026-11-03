@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

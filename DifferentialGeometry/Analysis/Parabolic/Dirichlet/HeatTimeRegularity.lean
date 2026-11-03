@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatInteriorRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquationChart
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatInteriorRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquationChart
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+
+@[expose] public section
 
 noncomputable section
 

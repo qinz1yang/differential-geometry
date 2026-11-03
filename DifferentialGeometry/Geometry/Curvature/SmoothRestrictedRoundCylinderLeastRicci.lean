@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.LeastRicciGap
-import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicci
-import DifferentialGeometry.Geometry.Curvature.SmoothRicciEigenpair
-import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
+module
+
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciGap
+public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicci
+public import DifferentialGeometry.Geometry.Curvature.SmoothRicciEigenpair
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

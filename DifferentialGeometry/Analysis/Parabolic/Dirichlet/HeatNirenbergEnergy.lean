@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergSourceIntegral
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergSourceIntegral
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+
+@[expose] public section
 
 noncomputable section
 

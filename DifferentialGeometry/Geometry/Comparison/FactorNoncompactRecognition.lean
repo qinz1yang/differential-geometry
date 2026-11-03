@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
-import DifferentialGeometry.Geometry.Comparison.NoncompactRecognition
-import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

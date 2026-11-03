@@ -1,12 +1,13 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+
+@[expose] public section
 
 set_option autoImplicit false
 

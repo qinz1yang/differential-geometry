@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
-import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
-import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
+public import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
+public import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -336,7 +339,7 @@ def capFundamentalGroupEquiv (x : E.tubes.core) :
       FundamentalGroup E.capped.Carrier (E.capping.coreInclusion x) :=
   E.capping.coreFundamentalGroupEquiv x
 
-private theorem coreInclusion_mem_componentSet (K : ConnectedComponents E.capped.Carrier)
+theorem coreInclusion_mem_componentSet (K : ConnectedComponents E.capped.Carrier)
     (x : E.tubes.core) (hx : ConnectedComponents.mk (E.capping.coreInclusion x) = K)
     (y : connectedComponent x) : E.capping.coreInclusion y ∈ E.capped.componentSet K := by
   rw [ClosedOrientedManifold.mem_componentSet, ← hx]

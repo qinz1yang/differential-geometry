@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
-import Mathlib.Algebra.Module.ZLattice.Summable
-import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

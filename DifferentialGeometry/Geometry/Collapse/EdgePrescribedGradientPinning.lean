@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeight
-import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

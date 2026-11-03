@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
-import DifferentialGeometry.Geometry.Curvature.TensorPowerAction
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+public import DifferentialGeometry.Geometry.Curvature.TensorPowerAction
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -23,7 +26,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
-private abbrev TensorSmooth (t : ℕ) (A : Π b : M, Tensor0SSpace t I b) : Prop :=
+abbrev TensorSmooth (t : ℕ) (A : Π b : M, Tensor0SSpace t I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel t ℝ E)) ∞
     (fun b => TotalSpace.mk' (Tensor0SModel t ℝ E)
       (E := fun z : M => Tensor0SSpace t I z) b (A b))

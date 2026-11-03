@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingEventWeightedMinimumPort
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Calculus.Monotone
-import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingEventWeightedMinimumPort
+public import DifferentialGeometry.Analysis.Calculus.Monotone
+public import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,8 +18,7 @@ open scoped Manifold ContDiff Topology BigOperators NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-open private weighted_infimum_antitone_on_fixed_regular_stage from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (weighted_infimum_antitone_on_fixed_regular_stage)
 
 private theorem weighted_restart_sq_lt_sq (k w : ℝ) (hk : 0 < k) (hkw : k < w) :
     k ^ 2 < w ^ 2 := by

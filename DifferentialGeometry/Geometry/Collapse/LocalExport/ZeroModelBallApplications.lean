@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

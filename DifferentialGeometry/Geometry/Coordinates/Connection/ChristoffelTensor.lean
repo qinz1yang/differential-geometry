@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

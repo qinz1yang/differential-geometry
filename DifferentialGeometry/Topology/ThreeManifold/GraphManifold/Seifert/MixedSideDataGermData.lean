@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
+
+@[expose] public section
 
 set_option autoImplicit false
 

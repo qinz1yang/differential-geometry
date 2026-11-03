@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.OperatorField
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.OperatorField
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

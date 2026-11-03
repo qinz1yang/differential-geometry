@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
-import DifferentialGeometry.Topology.LocalDegree.Product.Negative
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+public import DifferentialGeometry.Topology.LocalDegree.Product.Negative
+
+@[expose] public section
 
 open Set Metric
 open scoped unitInterval

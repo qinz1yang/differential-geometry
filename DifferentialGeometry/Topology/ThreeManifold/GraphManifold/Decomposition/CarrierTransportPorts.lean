@@ -1,7 +1,17 @@
-import Mathlib
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,8 +33,8 @@ def BoundaryTori.transport74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
     rw [← E.source_eq i]
     change (E.collar i).source ∩ (E.collar i) ⁻¹' univ = (E.collar i).source
     rw [preimage_univ, inter_univ]
-  boundary_zero i t :=
-    ((e.isLocalDiffeomorph (E.collar i (t, halfZero))).isBoundaryPoint_iff (by simp)).mp
+  boundary_zero i t := by
+    exact ((e.isLocalDiffeomorph (E.collar i (t, halfZero))).isBoundaryPoint_iff (by simp)).mp
       (E.boundary_zero i t)
   disjoint i j hij := by
     change Disjoint (univ ∩ e.symm ⁻¹' (E.collar i).target)
@@ -33,7 +43,7 @@ def BoundaryTori.transport74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
     exact (E.disjoint hij).preimage _
 
 theorem BoundaryTori.transport74_torusMap (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    (E : BoundaryTori W₀ n) (i : Fin n) : (E.transport74 e).torusMap i = e ∘ E.torusMap i :=
+    (E : BoundaryTori W₀ n) (i : Fin n) : (E.transport74 e).torusMap i = e ∘ E.torusMap i := by
   rfl
 
 theorem BoundaryTori.transport74_image (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)

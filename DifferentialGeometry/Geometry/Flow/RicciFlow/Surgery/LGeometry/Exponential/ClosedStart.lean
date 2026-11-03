@@ -1,8 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartVelocity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.SmoothFamily
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Integration.IntervalContinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartVelocity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.SmoothFamily
+public import DifferentialGeometry.Analysis.Integration.IntervalContinuity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,10 +23,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Connection (trivToE)
 
-open private mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc contDiffAt_familySeed exists_mem_Ioo_not_mem_range exists_stage_nhds hasPrefixFamily_end IsHistoryLGeodesicPrefix HasPrefixFamily from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private lt_stageEndTime_of_mem_stageDomain from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
-open private exists_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc exists_mem_Ioo_not_mem_range exists_stage_nhds hasPrefixFamily_end IsHistoryLGeodesicPrefix HasPrefixFamily)
+open DifferentialGeometry.RicciFlow.Perelman (contDiffAt_familySeed)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_stageEndTime_of_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_mem_stageDomain)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
 
 universe u

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.Reconstruction
-import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
+module
+
+public import DifferentialGeometry.Topology.Manifold.Reconstruction
+public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
+public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

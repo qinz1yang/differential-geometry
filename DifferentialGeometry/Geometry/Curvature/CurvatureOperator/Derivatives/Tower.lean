@@ -1,13 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureDerivative
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
-import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureDerivative
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
+public import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -102,7 +101,7 @@ private theorem oneForm_comp_smooth
                 hxbase))
   exact hEval
 
-private noncomputable def curvLastCov
+noncomputable def curvLastCov
     (g : SmoothRiemannianMetric I M) (k : Nat) (x : M)
     (v : Fin (k + 3) -> TangentSpace I x) :
     Module.Dual Real (TangentSpace I x) where

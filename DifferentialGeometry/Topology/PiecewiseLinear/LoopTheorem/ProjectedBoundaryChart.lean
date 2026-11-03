@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryOpenCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryChart
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryOpenCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryChart
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhd
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexCollisionPairsDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeRegularNeighborhoodDoubleCover
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhd
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCollisionPairsDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeRegularNeighborhoodDoubleCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

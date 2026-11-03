@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Geometry.Comparison.EightFiniteDimensionalCovering
-import DifferentialGeometry.Geometry.Comparison.RescaleComparison
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
-import DifferentialGeometry.Topology.MetricSpace.RescaleNetBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+public import DifferentialGeometry.Geometry.Comparison.EightFiniteDimensionalCovering
+public import DifferentialGeometry.Geometry.Comparison.RescaleComparison
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
+public import DifferentialGeometry.Topology.MetricSpace.RescaleNetBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

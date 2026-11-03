@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthRetiming
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthRetiming
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,9 +22,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance instTopologicalSpacePoleRescalings : TopologicalSpace F.M := F.topology
+local instance instChartedSpacePoleRescalings : ChartedSpace H F.M := F.charted
+local instance instIsManifoldPoleRescalings : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 

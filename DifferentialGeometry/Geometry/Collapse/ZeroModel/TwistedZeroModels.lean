@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModelApplications
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowEnds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModelApplications
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Tail
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Tail
+
+@[expose] public section
 
 noncomputable section
 

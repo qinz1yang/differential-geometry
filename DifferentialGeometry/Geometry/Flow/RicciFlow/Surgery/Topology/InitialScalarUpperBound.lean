@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+
+@[expose] public section
 
 noncomputable section
 

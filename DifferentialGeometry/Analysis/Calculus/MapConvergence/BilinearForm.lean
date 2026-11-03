@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Order.Filter.Defs
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Order.OrderClosed
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Order.Filter.Defs
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

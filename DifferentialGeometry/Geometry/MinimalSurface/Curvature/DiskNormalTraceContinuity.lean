@@ -1,9 +1,9 @@
-import Mathlib.Topology.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
-import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
+module
+
+public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

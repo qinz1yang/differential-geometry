@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Basic.Sign.Basic
-import Mathlib.Topology.Path
+module
+
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Basic.Sign.Basic
+public import Mathlib.Topology.Path
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -29,7 +33,7 @@ private theorem gs_diag (f : Fin n → EuclideanSpace ℝ (Fin n))
     real_inner_smul_left, hi]
   exact mul_pos (inv_pos.mpr hn) (sq_pos_of_pos hn)
 
-private def reductionBasis
+def reductionBasis
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) :
     OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)) :=
   gramSchmidtOrthonormalBasis (𝕜 := ℝ) (by simp)

@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

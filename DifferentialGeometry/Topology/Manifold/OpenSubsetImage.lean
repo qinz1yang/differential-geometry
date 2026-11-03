@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.Embedding.CompactFrontier
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.Embedding.CompactFrontier
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+
+@[expose] public section
 
 noncomputable section
 

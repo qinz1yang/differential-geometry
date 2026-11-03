@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
+module
+
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
+
+@[expose] public section
 
 noncomputable section
 

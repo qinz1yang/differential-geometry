@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.LocalComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.LocalComposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,18 +14,18 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-private def centeredGraphDiffusionCoefficient (t : ℝ) : ℝ :=
+def centeredGraphDiffusionCoefficient (t : ℝ) : ℝ :=
   graphDiffusionCoefficient t - 1
 
-private theorem centeredGraphDiffusionCoefficient_smooth :
+theorem centeredGraphDiffusionCoefficient_smooth :
     ContDiff ℝ (⊤ : ℕ∞) centeredGraphDiffusionCoefficient := by
   exact (contDiff_graphDiffusionCoefficient (E := ℝ)).sub contDiff_const
 
-private theorem centeredGraphDiffusionCoefficient_zero :
+theorem centeredGraphDiffusionCoefficient_zero :
     centeredGraphDiffusionCoefficient 0 = 0 := by
   simp [centeredGraphDiffusionCoefficient, graphDiffusionCoefficient]
 
-private theorem centeredGraphDiffusionCoefficient_deriv_bound :
+theorem centeredGraphDiffusionCoefficient_deriv_bound :
     ∃ M : ℝ, ∀ t, |deriv centeredGraphDiffusionCoefficient t| ≤ M := by
   refine ⟨1, ?_⟩
   intro t

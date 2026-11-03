@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

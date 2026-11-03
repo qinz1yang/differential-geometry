@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
-import DifferentialGeometry.Geometry.Comparison.BallGradientBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BallGradientBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

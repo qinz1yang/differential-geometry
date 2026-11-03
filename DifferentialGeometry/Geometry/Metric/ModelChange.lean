@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
+
+@[expose] public section
 
 namespace DifferentialGeometry.SmoothRiemannianMetric
 

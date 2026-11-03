@@ -2,7 +2,11 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

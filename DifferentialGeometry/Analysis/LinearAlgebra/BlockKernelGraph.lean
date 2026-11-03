@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -66,7 +70,7 @@ theorem blockKernelGraph_mem_ker
   rw [Matrix.mulVec_neg, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv D hD,
     Matrix.one_mulVec, neg_add_cancel]
 
-private theorem blockKernelGraph_reconstruct
+theorem blockKernelGraph_reconstruct
     (D : Matrix m m 𝕜) (B : Matrix m n 𝕜)
     (C : Matrix n m 𝕜) (A : Matrix n n 𝕜)
     (hD : IsUnit D.det) (hr : (Matrix.fromBlocks D B C A).rank = Fintype.card m)

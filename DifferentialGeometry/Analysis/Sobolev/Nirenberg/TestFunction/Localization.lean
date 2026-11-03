@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
-import DifferentialGeometry.External.DeGiorgi.Localization
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Localization
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
+public import DifferentialGeometry.External.DeGiorgi.Localization
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Localization
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private noncomputable def nirenbergTestWitnessUniv
+noncomputable def nirenbergTestWitnessUniv
     {u : E → ℝ} (hu : MemW1pWitness 2 u Set.univ)
     {eta : E → ℝ} (heta : ContDiff ℝ (⊤ : ℕ∞) eta)
     (heta_cpt : HasCompactSupport eta) (k : Fin d) (h : ℝ) :

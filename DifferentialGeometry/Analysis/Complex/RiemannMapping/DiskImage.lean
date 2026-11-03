@@ -1,9 +1,13 @@
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Geometry.Boundary.DefiningFunction
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction
+
+@[expose] public section
 
 section
 

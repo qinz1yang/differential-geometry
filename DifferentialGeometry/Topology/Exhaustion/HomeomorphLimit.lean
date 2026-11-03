@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Homeomorph.Defs
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Homeomorph.Defs
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology
@@ -40,7 +44,7 @@ theorem image_stage_core_of_le (H : CompatibleHomeomorphExhaustion D) {i j : ℕ
     obtain ⟨x, hx, rfl⟩ := hy'
     exact ⟨x, hx, H.eqOn_core_of_le hij hx⟩
 
-private noncomputable def limitMap (H : CompatibleHomeomorphExhaustion D) : X → X :=
+noncomputable def limitMap (H : CompatibleHomeomorphExhaustion D) : X → X :=
   fun x => H.stage (D.find x) x
 
 private theorem limitMap_eq_stage (H : CompatibleHomeomorphExhaustion D) {i : ℕ} {x : X}
@@ -61,7 +65,7 @@ private theorem image_limitMap_core (H : CompatibleHomeomorphExhaustion D) (i : 
     obtain ⟨x, hx, rfl⟩ := hy'
     exact ⟨x, hx, H.limitMap_eq_stage hx⟩
 
-private noncomputable def symm (H : CompatibleHomeomorphExhaustion D) :
+noncomputable def symm (H : CompatibleHomeomorphExhaustion D) :
     CompatibleHomeomorphExhaustion D where
   stage i := (H.stage i).symm
   image_core i := by
@@ -96,7 +100,7 @@ private noncomputable def symm (H : CompatibleHomeomorphExhaustion D) :
     rw [(H.stage (i + 1)).apply_symm_apply]
     simpa only [x, (H.stage i).apply_symm_apply] using heq.symm
 
-private theorem symm_limitMap_leftInverse (H : CompatibleHomeomorphExhaustion D) :
+theorem symm_limitMap_leftInverse (H : CompatibleHomeomorphExhaustion D) :
     Function.LeftInverse H.symm.limitMap H.limitMap := by
   intro x
   rw [H.limitMap_eq_stage (D.mem_find x)]
@@ -106,7 +110,7 @@ private theorem symm_limitMap_leftInverse (H : CompatibleHomeomorphExhaustion D)
   rw [H.symm.limitMap_eq_stage himage]
   exact (H.stage (D.find x)).symm_apply_apply x
 
-private theorem symm_limitMap_rightInverse (H : CompatibleHomeomorphExhaustion D) :
+theorem symm_limitMap_rightInverse (H : CompatibleHomeomorphExhaustion D) :
     Function.RightInverse H.symm.limitMap H.limitMap := by
   intro y
   rw [H.symm.limitMap_eq_stage (D.mem_find y)]
@@ -117,7 +121,7 @@ private theorem symm_limitMap_rightInverse (H : CompatibleHomeomorphExhaustion D
   rw [H.limitMap_eq_stage himage]
   exact (H.stage (D.find y)).apply_symm_apply y
 
-private theorem continuous_limitMap (H : CompatibleHomeomorphExhaustion D) :
+theorem continuous_limitMap (H : CompatibleHomeomorphExhaustion D) :
     Continuous H.limitMap := by
   rw [continuous_iff_continuousAt]
   intro x

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.InnerProductSpace.AnnulusPath
-import DifferentialGeometry.Analysis.InnerProductSpace.Interpolation
-import DifferentialGeometry.Geometry.Metric.RadialField
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+public import DifferentialGeometry.Analysis.InnerProductSpace.AnnulusPath
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,9 +17,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal InnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private exceptional_mem_inner_window actual_window_quad_bounds exists_window_exit
-  exists_window_smooth_lift edist_le_elength window_radial_change_le_length from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exceptional_mem_inner_window actual_window_quad_bounds exists_window_exit exists_window_smooth_lift edist_le_elength window_radial_change_le_length)
 
 universe u
 

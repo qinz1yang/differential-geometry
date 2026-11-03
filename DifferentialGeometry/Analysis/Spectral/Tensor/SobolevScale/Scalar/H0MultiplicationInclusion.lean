@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplication
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplier
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplication
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplier
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -14,7 +18,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance H0MultiplicationInclusion.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem scalarH0ContinuousMul_smooth_product
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)

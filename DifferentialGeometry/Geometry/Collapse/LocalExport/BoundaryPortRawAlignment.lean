@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
-import DifferentialGeometry.Geometry.Fibration.RawAlignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
+public import DifferentialGeometry.Geometry.Fibration.RawAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

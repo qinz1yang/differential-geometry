@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalLinearJacobi
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalLinearJacobi
+
+@[expose] public section
 
 set_option autoImplicit false
 

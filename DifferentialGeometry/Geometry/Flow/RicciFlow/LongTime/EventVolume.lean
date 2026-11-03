@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeRecord
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeRecord
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +14,7 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-private local instance sigmaCompactTRO4_S14 {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance sigmaCompactTRO4_S14 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

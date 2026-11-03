@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
+
+@[expose] public section
 
 set_option autoImplicit false
 

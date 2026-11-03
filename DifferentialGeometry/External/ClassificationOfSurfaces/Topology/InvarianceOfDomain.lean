@@ -4,11 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Steven Sivek, Kai Lam
 -/
 
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+module
+
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+
+@[expose] public section
 
 /-!
 # Invariance of domain

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Manifold.GraphBand
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.OutwardGraphBand
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Topology.Manifold.GraphBand
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.OutwardGraphBand
+
+@[expose] public section
 
 noncomputable section
 

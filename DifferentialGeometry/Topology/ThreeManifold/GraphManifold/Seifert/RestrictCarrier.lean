@@ -1,9 +1,56 @@
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
+public import Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -324,7 +371,7 @@ private theorem halfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
 private theorem halfSpaceOneLift_val (a : ℝ) : (Manifold.halfSpaceOneLift a).val 0 = max a 0 :=
   rfl
 
-private theorem isOpen_halfCollarSource : IsOpen halfCollarSource :=
+theorem isOpen_halfCollarSource : IsOpen halfCollarSource :=
   isOpen_lt ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
     continuous_const
 
@@ -647,7 +694,7 @@ private theorem subInterior_val (x : (T.subCarrier S).interior) :
   (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := T.cutCarrier.model)
     (u := T.subPiece S) (x := x.val)).mp x.property
 
-private theorem cutMap_mem_interiorImage (x : (T.subCarrier S).interior) :
+theorem cutMap_mem_interiorImage (x : (T.subCarrier S).interior) :
     T.cutMap x.val.val ∈ T.interiorImage := by
   have h := (T.interiorDiffeomorph ⟨x.val.val, T.subInterior_val S x⟩).property
   rw [T.interior_map] at h
@@ -662,7 +709,7 @@ private theorem eq_of_cutMap_eq_of_isInteriorPoint {y x : T.cutCarrier.Carrier}
     exact Or.inl (Set.mem_iUnion.mpr ⟨i, hi⟩)
   exact (T.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint y).mp hy hb
 
-private theorem interiorInv_mem (hext : ∀ i, T.externalPiece i ∉ S)
+theorem interiorInv_mem (hext : ∀ i, T.externalPiece i ∉ S)
     (z : T.restrictInteriorImage S hext) :
     (T.interiorDiffeomorph.symm ⟨z.val.val, z.property⟩).val ∈ T.subPiece S := by
   obtain ⟨q, hq⟩ := z.val.property

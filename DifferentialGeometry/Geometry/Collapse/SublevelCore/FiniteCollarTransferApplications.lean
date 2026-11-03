@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

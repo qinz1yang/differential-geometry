@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HScaleExact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularEventTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularEventTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+
+@[expose] public section
 
 set_option autoImplicit false
 

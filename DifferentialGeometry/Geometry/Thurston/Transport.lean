@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Thurston.Atlas
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
-import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

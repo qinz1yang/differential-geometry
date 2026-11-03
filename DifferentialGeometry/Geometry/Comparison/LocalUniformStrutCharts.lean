@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentChart
-import DifferentialGeometry.Geometry.Comparison.IntrinsicAngularObstruction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentChart
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicAngularObstruction
+
+@[expose] public section
 
 set_option autoImplicit false
 

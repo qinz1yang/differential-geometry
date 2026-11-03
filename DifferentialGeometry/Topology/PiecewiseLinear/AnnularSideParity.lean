@@ -1,10 +1,14 @@
-import Mathlib.Data.Bool.Basic
-import Mathlib.Data.Set.Lattice.Bounded
-import Mathlib.Data.Set.Lattice.Disjoint
-import Mathlib.Data.Set.Lattice.Image
-import Mathlib.Data.Set.Lattice.Indexed
-import Mathlib.Data.Set.Lattice.Order
-import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatchings
+module
+
+public import Mathlib.Data.Bool.Basic
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
+public import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatchings
+
+@[expose] public section
 
 namespace Bool
 

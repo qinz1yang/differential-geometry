@@ -1,5 +1,34 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CometricTraceSelf
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CometricTraceSelf
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

@@ -1,10 +1,11 @@
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Ray
-import DifferentialGeometry.Topology.EMetricSpace.Geodesic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Ray
+public import DifferentialGeometry.Topology.EMetricSpace.Geodesic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

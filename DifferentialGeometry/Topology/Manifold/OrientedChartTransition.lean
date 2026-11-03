@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

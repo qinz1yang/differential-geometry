@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

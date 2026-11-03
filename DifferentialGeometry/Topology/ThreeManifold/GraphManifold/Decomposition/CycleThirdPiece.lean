@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
-import DifferentialGeometry.Geometry.Collapse.LocalExport.Inhabitants.CircleChart
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
+
+@[expose] public section
 
 set_option autoImplicit false
 

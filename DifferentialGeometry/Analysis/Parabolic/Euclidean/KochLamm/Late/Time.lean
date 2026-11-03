@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
-import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
+public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCoordinateEnergy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCoordinateEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
+
+@[expose] public section
 
 noncomputable section
 

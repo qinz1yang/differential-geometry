@@ -1,11 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.Orientation
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.LinearAlgebra.Alternating.Curry
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.ContinuousOn
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Orientation
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.LinearAlgebra.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Topology.ContinuousOn
+
+@[expose] public section
+
 noncomputable section
 
 open Metric Module

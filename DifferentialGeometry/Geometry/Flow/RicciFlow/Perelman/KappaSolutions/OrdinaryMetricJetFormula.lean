@@ -1,4 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.MonoidAlgebra.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance ordinaryMetricC1 : IsManifold I 1 M :=
+local instance ordinaryMetricC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem closedWindow_metric_time_jet_component_eq_polynomial

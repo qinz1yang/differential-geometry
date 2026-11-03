@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.GromovHausdorff
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

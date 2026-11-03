@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Covering.DeckAction
-import DifferentialGeometry.Topology.Covering.DeckFixedPoint
+module
+
+public import DifferentialGeometry.Topology.Covering.DeckAction
+public import DifferentialGeometry.Topology.Covering.DeckFixedPoint
+
+@[expose] public section
 
 noncomputable section
 open Set Function

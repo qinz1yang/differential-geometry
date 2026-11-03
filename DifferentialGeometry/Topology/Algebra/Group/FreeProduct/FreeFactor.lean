@@ -1,6 +1,10 @@
-import Mathlib.Logic.Equiv.Option
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
-import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
+module
+
+public import Mathlib.Logic.Equiv.Option
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

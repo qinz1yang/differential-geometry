@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

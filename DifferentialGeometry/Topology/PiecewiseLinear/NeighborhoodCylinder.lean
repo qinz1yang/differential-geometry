@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
+
+@[expose] public section
 
 open Set
 

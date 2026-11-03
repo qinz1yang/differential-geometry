@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+module
+
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+
+@[expose] public section
 
 set_option autoImplicit false
 

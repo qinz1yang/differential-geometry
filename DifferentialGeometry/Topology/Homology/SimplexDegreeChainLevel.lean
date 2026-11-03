@@ -1,20 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyClasses
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+public import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+
+@[expose] public section
 
 noncomputable section
 
@@ -51,7 +41,7 @@ def integralSimplexChain {X : Type u} [TopologicalSpace X] (n : ℕ)
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm
       (σ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
 
-private def puncturedFace {X : Type u} [TopologicalSpace X] (p : X)
+def puncturedFace {X : Type u} [TopologicalSpace X] (p : X)
     (σ : C(coordinateSet ℝ (Fin 4), X))
     (hσ : ∀ (i : Fin 4) (q : coordinateSet ℝ (Fin 3)), σ (orientedSimplexFace i q) ≠ p)
     (i : Fin 4) : C(coordinateSet ℝ (Fin 3), ({p}ᶜ : Set X)) :=
@@ -97,7 +87,7 @@ private theorem simplexChain_boundary {X : Type u} [TopologicalSpace X]
   rw [hd]
   rfl
 
-private theorem relativeChain_boundary {X : Type u} [TopologicalSpace X] (p : X)
+theorem relativeChain_boundary {X : Type u} [TopologicalSpace X] (p : X)
     (σ : C(coordinateSet ℝ (Fin 4), X))
     (hσ : ∀ (i : Fin 4) (q : coordinateSet ℝ (Fin 3)), σ (orientedSimplexFace i q) ≠ p) :
     (integralSimplexChain 3 σ ≫ (cokernel.π (integralSingularChainMap

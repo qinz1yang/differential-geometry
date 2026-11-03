@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
+module
+
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.CovariantDerivative
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.InnerSectionSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.CovariantDerivative
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InnerSectionSmoothness
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise)
 open DifferentialGeometry.Analysis.Elliptic

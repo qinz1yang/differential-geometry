@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
-import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+public import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
+
+@[expose] public section
 
 /-!
 # Ears

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
+
+@[expose] public section
 
 noncomputable section
 

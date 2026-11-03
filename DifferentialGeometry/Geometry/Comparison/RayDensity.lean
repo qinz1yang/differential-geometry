@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.RayChord
-import DifferentialGeometry.Geometry.Metric.Ray
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RayChord
+public import DifferentialGeometry.Geometry.Metric.Ray
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+@[expose] public section
 
 set_option autoImplicit false
 

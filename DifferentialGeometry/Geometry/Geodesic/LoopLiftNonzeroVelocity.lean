@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Topology.LoopSpace.CircleDegree
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
+public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

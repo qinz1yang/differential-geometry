@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFromFreshness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInteriorStay
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFromFreshness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInteriorStay
+
+@[expose] public section
 
 set_option autoImplicit false
 

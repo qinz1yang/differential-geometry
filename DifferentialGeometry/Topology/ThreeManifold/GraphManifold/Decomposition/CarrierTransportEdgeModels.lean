@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportEdge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportEdge
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+
+@[expose] public section
 
 set_option autoImplicit false
 

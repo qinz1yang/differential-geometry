@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
+module
+
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import Mathlib.Analysis.Normed.Operator.Mul
+module
+
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+public import Mathlib.Analysis.Normed.Operator.Mul
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import DifferentialGeometry.Topology.Manifold.LocalExtrema
+
+@[expose] public section
 
 open Filter
 open scoped Topology Manifold ContDiff

@@ -1,9 +1,13 @@
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import Mathlib.GroupTheory.OrderOfElement
-import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
+module
+
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.OrderOfElement
+public import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavityTangent
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavityTangent
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+
+@[expose] public section
 
 set_option autoImplicit false
 

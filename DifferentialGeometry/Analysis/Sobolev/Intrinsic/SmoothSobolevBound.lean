@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
+
+@[expose] public section
 
 set_option autoImplicit false
 

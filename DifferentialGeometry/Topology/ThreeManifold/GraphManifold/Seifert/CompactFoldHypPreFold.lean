@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCorners
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCorners
+
+@[expose] public section
 
 set_option autoImplicit false
 

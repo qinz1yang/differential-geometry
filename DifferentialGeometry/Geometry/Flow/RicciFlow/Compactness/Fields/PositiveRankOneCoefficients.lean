@@ -1,6 +1,12 @@
-import DifferentialGeometry.Analysis.Matrix.PositiveRankOneField
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointMetricExtensionRegularity
-import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantInverse
+module
+
+public import DifferentialGeometry.Analysis.Matrix.PositiveRankOneField
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointMetricExtensionRegularity
+public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantInverse
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 noncomputable section
 

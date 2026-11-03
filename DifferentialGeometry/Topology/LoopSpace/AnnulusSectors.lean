@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
-import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
+public import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Defs
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
-import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

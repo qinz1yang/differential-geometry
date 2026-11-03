@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Linear
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Product
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Linear
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Product
+
+@[expose] public section
 
 noncomputable section
 

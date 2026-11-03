@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Defs
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Properness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Defs
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Properness
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

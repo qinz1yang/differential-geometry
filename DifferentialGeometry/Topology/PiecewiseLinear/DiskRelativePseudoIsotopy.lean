@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+
+@[expose] public section
 
 open Set
 

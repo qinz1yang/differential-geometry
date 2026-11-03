@@ -1,7 +1,58 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeFibreExtraction
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeFibreExtraction
+import all DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic
   metric_inner_cauchy_schwarz_sq)
@@ -38,7 +89,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
+local instance tensorRSNormedAddCommGroupOfRiemannianBundle
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y)] (x : M) :
     NormedAddCommGroup (TensorRSSpace r s I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
@@ -880,6 +931,7 @@ private lemma sqrt_inner_endoCov_sharpFlatRaiseEndo_apply_le
   set u : TangentSpace I x :=
     ((endoCovariantDerivative (I := I) (M := M) g₀)
       (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) x v) w with hu_def
+  clear_value G Nv Nw u
   have hbd : ∀ z : TangentSpace I x,
       g₀.inner x u z ≤ (2 * (1 + δ₀) * C₀ * G * Nv * Nw) * Real.sqrt (g₀.inner x z z) := by
     intro z
@@ -891,80 +943,42 @@ private lemma sqrt_inner_endoCov_sharpFlatRaiseEndo_apply_le
     rw [hform]
     set cw : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v with hcw_def
     set cz : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v with hcz_def
-    have hcs1 : g₁.inner x cw z ≤
-        Real.sqrt (g₁.inner x cw cw) * Real.sqrt (g₁.inner x z z) := by
-      have habs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₁ x cw z
-      exact le_trans (le_abs_self _) habs
-    have hcs2 : g₁.inner x w cz ≤
-        Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x cz cz) := by
-      have habs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₁ x w cz
-      exact le_trans (le_abs_self _) habs
-    have h1d_nn : 0 ≤ Real.sqrt (1 + δ) := Real.sqrt_nonneg _
     have hconn_w := hpw g₁ T h hδ hδ0 hbound x w v
     rw [← hG_def, ← hNv_def, ← hNw_def, ← hcw_def] at hconn_w
-    have hcw_g0 : Real.sqrt (g₀.inner x cw cw) ≤ C₀ * G * Nw * Nv := hconn_w
-    have hcw_g1 : Real.sqrt (g₁.inner x cw cw) ≤ Real.sqrt (1 + δ) * (C₀ * G * Nw * Nv) := by
-      refine le_trans (sqrt_g1_le_sqrt_g0_of_realize (I := I) g₀ g₁ T h hbound x cw) ?_
-      exact mul_le_mul_of_nonneg_left hcw_g0 h1d_nn
-    have hz_g1 : Real.sqrt (g₁.inner x z z) ≤ Real.sqrt (1 + δ) * Nz := by
-      rw [hNz_def]; exact sqrt_g1_le_sqrt_g0_of_realize (I := I) g₀ g₁ T h hbound x z
-    have hw_g1 : Real.sqrt (g₁.inner x w w) ≤ Real.sqrt (1 + δ) * Nw := by
-      rw [hNw_def]; exact sqrt_g1_le_sqrt_g0_of_realize (I := I) g₀ g₁ T h hbound x w
     have hconn_z := hpw g₁ T h hδ hδ0 hbound x z v
     rw [← hG_def, ← hNv_def, ← hNz_def, ← hcz_def] at hconn_z
-    have hcz_g0 : Real.sqrt (g₀.inner x cz cz) ≤ C₀ * G * Nz * Nv := hconn_z
-    have hcz_g1 : Real.sqrt (g₁.inner x cz cz) ≤ Real.sqrt (1 + δ) * (C₀ * G * Nz * Nv) := by
-      refine le_trans (sqrt_g1_le_sqrt_g0_of_realize (I := I) g₀ g₁ T h hbound x cz) ?_
-      exact mul_le_mul_of_nonneg_left hcz_g0 h1d_nn
-    have hd_nn : 0 ≤ (1:ℝ) + δ := by linarith
-    have hroot_sq : Real.sqrt (1 + δ) * Real.sqrt (1 + δ) = 1 + δ := by
-      rw [← Real.sqrt_mul hd_nn, Real.sqrt_mul_self hd_nn]
-    have hCGnn : 0 ≤ C₀ * G * Nw * Nv :=
-      mul_nonneg (mul_nonneg (mul_nonneg hC₀0 hG_nn) hNw_nn) hNv_nn
-    have hCGnn' : 0 ≤ C₀ * G * Nz * Nv :=
-      mul_nonneg (mul_nonneg (mul_nonneg hC₀0 hG_nn) hNz_nn) hNv_nn
-    have hterm1 : g₁.inner x cw z ≤ (1 + δ) * (C₀ * G * Nw * Nv) * Nz := by
+    have hδle : (1 : ℝ) + δ ≤ 1 + δ₀ := by linarith only [hδ]
+    have h1δ₀_nn : 0 ≤ (1 : ℝ) + δ₀ := by linarith
+    have hterm1 : g₁.inner x cw z ≤ (1 + δ₀) * (C₀ * G * Nw * Nv) * Nz := by
+      have habs := abs_g1_inner_le_one_add_delta_mul_sqrt_g0
+        (I := I) g₀ g₁ T h hδ0 hbound x cw z
+      rw [← hNz_def] at habs
       calc g₁.inner x cw z
-          ≤ Real.sqrt (g₁.inner x cw cw) * Real.sqrt (g₁.inner x z z) := hcs1
-        _ ≤ (Real.sqrt (1 + δ) * (C₀ * G * Nw * Nv)) * (Real.sqrt (1 + δ) * Nz) := by
-            refine mul_le_mul hcw_g1 hz_g1 (Real.sqrt_nonneg _) ?_
-            exact mul_nonneg h1d_nn hCGnn
-        _ = (1 + δ) * (C₀ * G * Nw * Nv) * Nz := by
-            rw [show (Real.sqrt (1 + δ) * (C₀ * G * Nw * Nv)) * (Real.sqrt (1 + δ) * Nz)
-                = (Real.sqrt (1 + δ) * Real.sqrt (1 + δ)) * ((C₀ * G * Nw * Nv) * Nz) from by ring,
-              hroot_sq]; ring
-    have hterm2 : g₁.inner x w cz ≤ (1 + δ) * (C₀ * G * Nz * Nv) * Nw := by
+          ≤ (1 + δ) * Real.sqrt (g₀.inner x cw cw) * Nz :=
+            (le_abs_self _).trans habs
+        _ ≤ (1 + δ₀) * (C₀ * G * Nw * Nv) * Nz :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul hδle hconn_w (Real.sqrt_nonneg _) h1δ₀_nn) hNz_nn
+    have hterm2 : g₁.inner x w cz ≤ (1 + δ₀) * (C₀ * G * Nz * Nv) * Nw := by
+      have habs := abs_g1_inner_le_one_add_delta_mul_sqrt_g0
+        (I := I) g₀ g₁ T h hδ0 hbound x w cz
+      rw [← hNw_def] at habs
       calc g₁.inner x w cz
-          ≤ Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x cz cz) := hcs2
-        _ ≤ (Real.sqrt (1 + δ) * Nw) * (Real.sqrt (1 + δ) * (C₀ * G * Nz * Nv)) := by
-            refine mul_le_mul hw_g1 hcz_g1 (Real.sqrt_nonneg _) ?_
-            exact mul_nonneg h1d_nn hNw_nn
-        _ = (1 + δ) * (C₀ * G * Nz * Nv) * Nw := by
-            rw [show (Real.sqrt (1 + δ) * Nw) * (Real.sqrt (1 + δ) * (C₀ * G * Nz * Nv))
-                = (Real.sqrt (1 + δ) * Real.sqrt (1 + δ)) * (Nw * (C₀ * G * Nz * Nv)) from by ring,
-              hroot_sq]; ring
-    have hsum : g₁.inner x cw z + g₁.inner x w cz ≤
-        (2 * (1 + δ₀) * C₀ * G * Nv * Nw) * Nz := by
-      have hδle : (1:ℝ) + δ ≤ 1 + δ₀ := by linarith
-      have e1 : (1 + δ) * (C₀ * G * Nw * Nv) * Nz ≤ (1 + δ₀) * (C₀ * G * Nw * Nv) * Nz := by
-        apply mul_le_mul_of_nonneg_right _ hNz_nn
-        apply mul_le_mul_of_nonneg_right hδle hCGnn
-      have e2 : (1 + δ) * (C₀ * G * Nz * Nv) * Nw ≤ (1 + δ₀) * (C₀ * G * Nz * Nv) * Nw := by
-        apply mul_le_mul_of_nonneg_right _ hNw_nn
-        apply mul_le_mul_of_nonneg_right hδle hCGnn'
-      calc g₁.inner x cw z + g₁.inner x w cz
-          ≤ (1 + δ₀) * (C₀ * G * Nw * Nv) * Nz + (1 + δ₀) * (C₀ * G * Nz * Nv) * Nw :=
-            add_le_add (le_trans hterm1 e1) (le_trans hterm2 e2)
-        _ = (2 * (1 + δ₀) * C₀ * G * Nv * Nw) * Nz := by ring
-    rw [hcw_def, hcz_def] at hsum
-    exact hsum
+          ≤ (1 + δ) * Nw * Real.sqrt (g₀.inner x cz cz) :=
+            (le_abs_self _).trans habs
+        _ ≤ (1 + δ₀) * Nw * (C₀ * G * Nz * Nv) :=
+            mul_le_mul (mul_le_mul_of_nonneg_right hδle hNw_nn) hconn_z
+              (Real.sqrt_nonneg _) (mul_nonneg h1δ₀_nn hNw_nn)
+        _ = (1 + δ₀) * (C₀ * G * Nz * Nv) * Nw := by ring
+    calc g₁.inner x cw z + g₁.inner x w cz
+        ≤ (1 + δ₀) * (C₀ * G * Nw * Nv) * Nz +
+            (1 + δ₀) * (C₀ * G * Nz * Nv) * Nw := add_le_add hterm1 hterm2
+      _ = (2 * (1 + δ₀) * C₀ * G * Nv * Nw) * Nz := by ring
   have hK_nn : 0 ≤ 2 * (1 + δ₀) * C₀ * G * Nv * Nw :=
     mul_nonneg
       (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith)) hC₀0)
         hG_nn) hNv_nn) hNw_nn
   have hres := sqrt_self_of_inner_le (I := I) g₀ x u (2 * (1 + δ₀) * C₀ * G * Nv * Nw) hK_nn hbd
-  rw [hu_def] at hres
-  rw [hG_def, hNv_def, hNw_def] at hres
   exact hres
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
@@ -1271,129 +1285,91 @@ private lemma g1_inner_covDerivConnectionDifference_le_pointwise
   let inst4 : Bundle.RiemannianBundle
       (fun y : M => Tensor0SBundle.TensorRSSpace 0 4 I y) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
-  have hg₁ : ∀ (b : M) (u w : TangentSpace I b),
-      g₁.inner b u w = g₀.inner b u w + ccTensorBilinSymm (I := I) g₀ T b u w :=
-    fun b u w => h b u w
-  have hδ_lt1 : δ < 1 := by linarith
-  set G1 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG1_def
-  set G2 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 4 I x)‖ with hG2_def
+  have hδ_lt1 : δ < 1 := lt_of_le_of_lt hδ hδ₀
+  let G1 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
+      Tensor0SBundle.TensorRSSpace 0 3 I x)‖
+  let G2 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
+      Tensor0SBundle.TensorRSSpace 0 4 I x)‖
+  let Q : ℝ := Real.sqrt (G1 ^ 2 + G2 ^ 2)
+  let NX : ℝ := Real.sqrt (g₀.inner x (X x) (X x))
+  let NY : ℝ := Real.sqrt (g₀.inner x (Y x) (Y x))
+  let NZ : ℝ := Real.sqrt (g₀.inner x (Z x) (Z x))
+  let Nζ : ℝ := Real.sqrt (g₀.inner x ζ ζ)
+  let D : TangentSpace I x :=
+    covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x
+  let ζf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
+    ⟨smoothExtensionTangent (I := I) x ζ, smoothExtensionTangent_contMDiff (I := I) x ζ⟩
+  have hζfx : ζf x = ζ := smoothExtensionTangent_eq (I := I) x ζ
+  let R41 : ℝ := unitModel (I := I) (M := M) g₀ 4
+    (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)) x ![X x, Z x, Y x, ζ]
+  let R42 : ℝ := unitModel (I := I) (M := M) g₀ 4
+    (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)) x ![X x, Y x, Z x, ζ]
+  let R43 : ℝ := unitModel (I := I) (M := M) g₀ 4
+    (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)) x ![X x, ζ, Z x, Y x]
+  let cYZ : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)
+  let cζX : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ζ (X x)
+  let cWX : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x cYZ (X x)
+  let B : ℝ := (1 + δ) * C₀ ^ 2 * G1 ^ 2 * NX * NY * NZ * Nζ
   have hG1_nn : 0 ≤ G1 := norm_nonneg _
   have hG2_nn : 0 ≤ G2 := norm_nonneg _
-  set Q : ℝ := Real.sqrt (G1 ^ 2 + G2 ^ 2) with hQ_def
   have hQ_nn : 0 ≤ Q := Real.sqrt_nonneg _
-  have hG1_le_Q : G1 ≤ Q := by
-    have hle : G1 ^ 2 ≤ G1 ^ 2 + G2 ^ 2 := le_add_of_nonneg_right (sq_nonneg G2)
-    have h1 : Real.sqrt (G1 ^ 2) ≤ Q := by rw [hQ_def]; exact Real.sqrt_le_sqrt hle
-    rwa [Real.sqrt_sq hG1_nn] at h1
-  have hG2_le_Q : G2 ≤ Q := by
-    have hle : G2 ^ 2 ≤ G1 ^ 2 + G2 ^ 2 := le_add_of_nonneg_left (sq_nonneg G1)
-    have h1 : Real.sqrt (G2 ^ 2) ≤ Q := by rw [hQ_def]; exact Real.sqrt_le_sqrt hle
-    rwa [Real.sqrt_sq hG2_nn] at h1
-  have hjet' : G1 ≤ R := hjet
-  have hR1_nn : 0 ≤ 1 + R := by linarith
-  set NX : ℝ := Real.sqrt (g₀.inner x (X x) (X x)) with hNX_def
-  set NY : ℝ := Real.sqrt (g₀.inner x (Y x) (Y x)) with hNY_def
-  set NZ : ℝ := Real.sqrt (g₀.inner x (Z x) (Z x)) with hNZ_def
   have hNX_nn : 0 ≤ NX := Real.sqrt_nonneg _
   have hNY_nn : 0 ≤ NY := Real.sqrt_nonneg _
   have hNZ_nn : 0 ≤ NZ := Real.sqrt_nonneg _
-  set D : TangentSpace I x :=
-    covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x with hD_def
-  set Kc : ℝ := ((3 / 2) + 2 * (1 + δ₀) * C₀ ^ 2) * (1 + R) * Q * NX * NY * NZ with hKc_def
-  have h1δ_nn : 0 ≤ 1 + δ := by linarith
-  change g₁.inner x D ζ ≤ Kc * Real.sqrt (g₀.inner x ζ ζ)
-  set Nζ : ℝ := Real.sqrt (g₀.inner x ζ ζ) with hNζ_def
   have hNζ_nn : 0 ≤ Nζ := Real.sqrt_nonneg _
-  have hident := covDerivConnectionDifference_g1inner_eq_half_secondCovGrad_sub_connectionDifferenceSq
-    (I := I) (M := M) g₀ g₁ T hg₁ X Y Z x ζ
-  rw [← hD_def] at hident
-  set ζf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨smoothExtensionTangent (I := I) x ζ, smoothExtensionTangent_contMDiff (I := I) x ζ⟩
-    with hζf_def
-  have hζfx : ζf x = ζ := smoothExtensionTangent_eq (I := I) x ζ
-  have hrank4 := half_iteratedCovGrad_ccTensor02Symm_combination_le
-    (I := I) (M := M) g₀ T x (X x) (Z x) (Y x) ζ
-  rw [← hG2_def, ← hNX_def, ← hNY_def, ← hNZ_def, ← hNζ_def] at hrank4
-  set R41 : ℝ := unitModel (I := I) (M := M) g₀ 4
-    (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)) x ![X x, Z x, Y x, ζ] with
-      hR41_def
-  set R42 : ℝ := unitModel (I := I) (M := M) g₀ 4
-    (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)) x ![X x, Y x, Z x, ζ] with
-      hR42_def
-  set R43 : ℝ := unitModel (I := I) (M := M) g₀ 4
-    (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)) x ![X x, ζ, Z x, Y x] with
-      hR43_def
-  set cYZ : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x) with hcYZ_def
-  have hT2eq : inverseMetricSharpFib (I := I) g₁ x
-        (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X ζf x) =
-      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ζ (X x) := by
-    have := connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ X ζf x
-    rw [hζfx] at this
-    exact this.symm
-  have hT5eq : inverseMetricSharpFib (I := I) g₁ x
-        (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x) = cYZ := by
-    have := connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ Z Y x
-    rw [hcYZ_def]; exact this.symm
-  rw [show (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X
-        ⟨smoothExtensionTangent (I := I) x ζ,
-          smoothExtensionTangent_contMDiff (I := I) x ζ⟩ x) =
-      koszulCovGradCovec (I := I) (M := M) g₀ g₁ X ζf x from rfl] at hident
-  rw [hT2eq, hT5eq] at hident
-  set cζX : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ζ (X x) with hcζX_def
-  set cWX : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x cYZ (X x) with hcWX_def
-  set B : ℝ := (1 + δ) * C₀ ^ 2 * G1 ^ 2 * NX * NY * NZ * Nζ with hB_def
+  have hG1_le_Q : G1 ≤ Q := by
+    calc G1 = Real.sqrt (G1 ^ 2) := (Real.sqrt_sq hG1_nn).symm
+      _ ≤ Q := Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg G2))
+  have hG2_le_Q : G2 ≤ Q := by
+    calc G2 = Real.sqrt (G2 ^ 2) := (Real.sqrt_sq hG2_nn).symm
+      _ ≤ Q := Real.sqrt_le_sqrt (le_add_of_nonneg_left (sq_nonneg G1))
+  have hjet' : G1 ≤ R := hjet
   have hpw : ∀ v w : TangentSpace I x,
       Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
-        C₀ * G1 * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
-    intro v w
-    have hraw := hconn g₁ T h hδ hδ0 hbound x v w
-    rw [← hG1_def] at hraw
-    exact hraw
+        C₀ * G1 * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) :=
+    fun v w => hconn g₁ T h hδ hδ0 hbound x v w
   have hquad := connectionDifference_quadratic_inner_bounds
     (I := I) g₀ g₁ T h hδ0 hbound C₀ G1 hC₀0 hG1_nn x hpw (X x) (Y x) (Z x) ζ
-  rw [← hNX_def, ← hNY_def, ← hNZ_def, ← hNζ_def,
-    ← hcYZ_def, ← hcζX_def, ← hcWX_def] at hquad
   change |g₁.inner x cYZ cζX| ≤ B ∧ |g₁.inner x cWX ζ| ≤ B at hquad
-  have hT2 := hquad.1
-  have hT5 := hquad.2
-  have hcombine : g₁.inner x D ζ ≤
-      (3 / 2 : ℝ) * G2 * NX * NY * NZ * Nζ +
-        2 * B := by
-    rw [hident]
-    have hT2le : - g₁.inner x cYZ cζX ≤ B := by
-      calc -g₁.inner x cYZ cζX ≤ |g₁.inner x cYZ cζX| := neg_le_abs _
-        _ ≤ B := hT2
-    have hT5le : - g₁.inner x cWX ζ ≤ B := by
-      calc -g₁.inner x cWX ζ ≤ |g₁.inner x cWX ζ| := neg_le_abs _
-        _ ≤ B := hT5
-    have hsum := add_le_add (add_le_add hrank4 hT2le) hT5le
-    calc (1 / 2 : ℝ) * (R41 + R42 - R43) - g₁.inner x cYZ cζX - g₁.inner x cWX ζ
-        = ((1 / 2) * (R41 + R42 - R43) + -g₁.inner x cYZ cζX) +
-            -g₁.inner x cWX ζ := by ring
-      _ ≤ (((3 / 2) * G2 * NX * NY * NZ * Nζ) + B) + B := hsum
-      _ = (3 / 2) * G2 * NX * NY * NZ * Nζ + 2 * B := by ring
-  obtain ⟨hG1sq_le, hG2_le_R1Q⟩ :=
-    sq_and_linear_le_one_add_mul G1 G2 Q R hG1_nn hQ_nn hR0 hjet' hG1_le_Q hG2_le_Q
-  have hδ_le_δ₀ : (1 : ℝ) + δ ≤ 1 + δ₀ := by linarith
-  have hfinal : (3 / 2 : ℝ) * G2 * NX * NY * NZ * Nζ +
-        2 * (1 + δ) * C₀ ^ 2 * G1 ^ 2 * NX * NY * NZ * Nζ ≤ Kc * Nζ := by
-    rw [hKc_def]
-    have hscalar := weighted_sum_le_of_sq_and_linear_bounds G1 G2 Q NX NY NZ Nζ C₀ δ δ₀ R
-      hG1_nn hG2_nn hQ_nn hNX_nn hNY_nn hNZ_nn hNζ_nn hC₀0 hR1_nn
-      hG1sq_le hG2_le_R1Q hδ_le_δ₀ h1δ_nn
-    calc (3 / 2 : ℝ) * G2 * NX * NY * NZ * Nζ +
-          2 * (1 + δ) * C₀ ^ 2 * G1 ^ 2 * NX * NY * NZ * Nζ
-        ≤ ((3 / 2) + 2 * (1 + δ₀) * C₀ ^ 2) * (1 + R) * Q * NX * NY * NZ * Nζ := hscalar
-      _ = ((3 / 2) + 2 * (1 + δ₀) * C₀ ^ 2) * (1 + R) * Q * NX * NY * NZ * Nζ := by ring
+  have hrank4 := half_iteratedCovGrad_ccTensor02Symm_combination_le
+    (I := I) (M := M) g₀ T x (X x) (Z x) (Y x) ζ
+  change (1 / 2 : ℝ) * (R41 + R42 - R43) ≤ (3 / 2 : ℝ) * G2 * NX * NY * NZ * Nζ at hrank4
+  have hident := covDerivConnectionDifference_g1inner_eq_half_secondCovGrad_sub_connectionDifferenceSq
+    (I := I) (M := M) g₀ g₁ T h X Y Z x ζ
+  change g₁.inner x D ζ = (1 / 2 : ℝ) * (R41 + R42 - R43) -
+      g₁.inner x cYZ (inverseMetricSharpFib (I := I) g₁ x
+        (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X ζf x)) -
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (inverseMetricSharpFib (I := I) g₁ x
+          (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)) (X x)) ζ at hident
+  rw [← connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ X ζf x,
+    ← connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ Z Y x,
+    hζfx] at hident
+  change g₁.inner x D ζ = (1 / 2 : ℝ) * (R41 + R42 - R43) -
+    g₁.inner x cYZ cζX - g₁.inner x cWX ζ at hident
+  change g₁.inner x D ζ ≤
+    (((3 / 2) + 2 * (1 + δ₀) * C₀ ^ 2) * (1 + R) * Q * NX * NY * NZ) * Nζ
   have hB_scaled : 2 * B =
       2 * (1 + δ) * C₀ ^ 2 * G1 ^ 2 * NX * NY * NZ * Nζ := by
-    rw [hB_def]
-    ring
+    simp only [B, mul_assoc]
+  clear_value G1 G2 Q NX NY NZ Nζ D R41 R42 R43 cYZ cζX cWX B
+  have hcombine : g₁.inner x D ζ ≤
+      (3 / 2 : ℝ) * G2 * NX * NY * NZ * Nζ + 2 * B := by
+    rw [hident]
+    have hT2le : -g₁.inner x cYZ cζX ≤ B := (neg_le_abs _).trans hquad.1
+    have hT5le : -g₁.inner x cWX ζ ≤ B := (neg_le_abs _).trans hquad.2
+    calc (1 / 2 : ℝ) * (R41 + R42 - R43) - g₁.inner x cYZ cζX - g₁.inner x cWX ζ
+        = ((1 / 2) * (R41 + R42 - R43) + -g₁.inner x cYZ cζX) + -g₁.inner x cWX ζ := by ring
+      _ ≤ (((3 / 2) * G2 * NX * NY * NZ * Nζ) + B) + B :=
+        add_le_add (add_le_add hrank4 hT2le) hT5le
+      _ = (3 / 2) * G2 * NX * NY * NZ * Nζ + 2 * B := by ring
   rw [hB_scaled] at hcombine
-  exact le_trans hcombine hfinal
+  obtain ⟨hG1sq_le, hG2_le⟩ :=
+    sq_and_linear_le_one_add_mul G1 G2 Q R hG1_nn hQ_nn hR0 hjet' hG1_le_Q hG2_le_Q
+  exact hcombine.trans (weighted_sum_le_of_sq_and_linear_bounds G1 G2 Q NX NY NZ Nζ C₀ δ δ₀ R
+    hG1_nn hG2_nn hQ_nn hNX_nn hNY_nn hNZ_nn hNζ_nn hC₀0 (by linarith)
+    hG1sq_le hG2_le (by linarith only [hδ, hδ₀]) (by linarith only [hδ0]))
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
@@ -1587,64 +1563,54 @@ private lemma sqrt_inner_covDerivRaisedKoszulVec_le
     sqrt_inner_covDerivConnectionDifference_le (I := I) (M := M) g₀ hδ₀0 hδ₀
   refine ⟨Carm + (1 + δ₀) * Ccdc, by positivity, ?_⟩
   intro g₁ T h δ hδ hδ0 hbound x X Y Z hX hY hZ R hR0 hjet
-  set G1 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG1_def
-  set G2 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 4 I x)‖ with hG2_def
-  have hG1_nn : 0 ≤ G1 := norm_nonneg _
-  have hG2_nn : 0 ≤ G2 := norm_nonneg _
-  set Q : ℝ := Real.sqrt (G1 ^ 2 + G2 ^ 2) with hQ_def
-  have hQ_nn : 0 ≤ Q := Real.sqrt_nonneg _
-  have hG1_le_Q : G1 ≤ Q := by
-    rw [hQ_def]
-    calc G1 = Real.sqrt (G1 ^ 2) := (Real.sqrt_sq hG1_nn).symm
-      _ ≤ Real.sqrt (G1 ^ 2 + G2 ^ 2) :=
-        Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg G2))
-  have hjet' : G1 ≤ R := hjet
-  have hR1_nn : 0 ≤ 1 + R := by linarith
-  set A : TangentSpace I x :=
+  let G1 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
+      Tensor0SBundle.TensorRSSpace 0 3 I x)‖
+  let G2 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
+      Tensor0SBundle.TensorRSSpace 0 4 I x)‖
+  let Q : ℝ := Real.sqrt (G1 ^ 2 + G2 ^ 2)
+  let A : TangentSpace I x :=
     ((endoCovariantDerivative (I := I) (M := M) g₀)
         (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) x (X x))
-      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) with hA_def
-  set B : TangentSpace I x :=
-    sharpFlatRaiseEndo (I := I) g₀ g₁ x
-      (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x)
-    with hB_def
-  have hsplit : covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x = A + B := by
-    rw [hA_def, hB_def]
-    exact covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat (I := I) (M := M) g₀ g₁ X Y Z x
-  set NA : ℝ := Real.sqrt (g₀.inner x A A) with hNA_def
-  have hNA_le : NA ≤ Carm * G1 ^ 2 := by
-    have hAbound := harm g₁ T h hδ hδ0 hbound x X Y Z hX hY hZ
-    rw [← hA_def, ← hG1_def, ← hNA_def] at hAbound
-    exact hAbound
-  set NB : ℝ := Real.sqrt (g₀.inner x B B) with hNB_def
-  have hNB_le : NB ≤ (1 + δ₀) * Ccdc * ((1 + R) * Q) := by
-    set D : TangentSpace I x :=
-      covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x with hD_def
-    have hBeq : B = sharpFlatRaiseEndo (I := I) g₀ g₁ x D := by rw [hB_def, hD_def]
-    have hneumann := sqrt_inner_sharpFlatRaiseEndo_le (I := I) g₀ g₁ T h hδ0 hbound x D
-    rw [← hBeq] at hneumann
-    have hDbound := hcdc g₁ T h hδ hδ0 hbound x X Y Z hR0 hjet
-    rw [← hD_def, ← hG1_def, ← hG2_def, ← hQ_def, hX, hY, hZ, Real.sqrt_one,
-      mul_one, mul_one, mul_one] at hDbound
-    have hR1Q_nn : 0 ≤ (1 + R) * Q := mul_nonneg hR1_nn hQ_nn
-    rw [← hNB_def] at hneumann
-    have hDbound' : Real.sqrt (g₀.inner x D D) ≤ Ccdc * ((1 + R) * Q) := by
-      simpa only [mul_assoc] using hDbound
-    exact perturbation_product_bound δ δ₀ Ccdc ((1 + R) * Q) NB
-      (Real.sqrt (g₀.inner x D D)) hδ0 hδ hCcdc0 hR1Q_nn hneumann hDbound'
-  have htri : Real.sqrt (g₀.inner x (A + B) (A + B)) ≤ NA + NB := by
-    rw [hNA_def, hNB_def]
-    exact SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x A B
+      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x))
+  let D : TangentSpace I x :=
+    covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x
+  let B : TangentSpace I x := sharpFlatRaiseEndo (I := I) g₀ g₁ x D
+  let NA : ℝ := Real.sqrt (g₀.inner x A A)
+  let NB : ℝ := Real.sqrt (g₀.inner x B B)
+  have hG1_nn : 0 ≤ G1 := norm_nonneg _
+  have hQ_nn : 0 ≤ Q := Real.sqrt_nonneg _
+  have hG1_le_Q : G1 ≤ Q := by
+    calc G1 = Real.sqrt (G1 ^ 2) := (Real.sqrt_sq hG1_nn).symm
+      _ ≤ Q := Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg G2))
+  have hjet' : G1 ≤ R := hjet
+  have hR1_nn : 0 ≤ 1 + R := by linarith
+  have hNA_le : NA ≤ Carm * G1 ^ 2 := harm g₁ T h hδ hδ0 hbound x X Y Z hX hY hZ
+  have hneumann : NB ≤ (1 + δ) * Real.sqrt (g₀.inner x D D) :=
+    sqrt_inner_sharpFlatRaiseEndo_le (I := I) g₀ g₁ T h hδ0 hbound x D
+  have hDbound := hcdc g₁ T h hδ hδ0 hbound x X Y Z hR0 hjet
+  rw [hX, hY, hZ, Real.sqrt_one, mul_one, mul_one, mul_one] at hDbound
+  change Real.sqrt (g₀.inner x D D) ≤ Ccdc * (1 + R) * Q at hDbound
+  have hDbound' : Real.sqrt (g₀.inner x D D) ≤ Ccdc * ((1 + R) * Q) := by
+    simpa only [mul_assoc] using hDbound
+  have hNB_le : NB ≤ (1 + δ₀) * Ccdc * ((1 + R) * Q) :=
+    perturbation_product_bound δ δ₀ Ccdc ((1 + R) * Q) NB
+      (Real.sqrt (g₀.inner x D D)) hδ0 hδ hCcdc0 (mul_nonneg hR1_nn hQ_nn) hneumann hDbound'
+  have htri : Real.sqrt (g₀.inner x (A + B) (A + B)) ≤ NA + NB :=
+    SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x A B
+  have hsplit : covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x = A + B :=
+    covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat (I := I) (M := M) g₀ g₁ X Y Z x
+  change Real.sqrt (g₀.inner x
+      (covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x)
+      (covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x)) ≤
+    (Carm + (1 + δ₀) * Ccdc) * (1 + R) * Q
   rw [hsplit]
+  clear_value G1 G2 Q A D B NA NB
   refine htri.trans ?_
   have hG1sq_le := sq_le_one_add_mul_of_le G1 Q R hG1_nn hR0 hjet' hG1_le_Q
   calc NA + NB
       ≤ Carm * G1 ^ 2 + (1 + δ₀) * Ccdc * ((1 + R) * Q) := add_le_add hNA_le hNB_le
-    _ ≤ Carm * ((1 + R) * Q) + (1 + δ₀) * Ccdc * ((1 + R) * Q) := by
-        refine add_le_add ?_ (le_refl _)
-        exact mul_le_mul_of_nonneg_left hG1sq_le (by positivity)
+    _ ≤ Carm * ((1 + R) * Q) + (1 + δ₀) * Ccdc * ((1 + R) * Q) :=
+        add_le_add (mul_le_mul_of_nonneg_left hG1sq_le hCarm0) (le_refl _)
     _ = (Carm + (1 + δ₀) * Ccdc) * (1 + R) * Q := by ring
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
@@ -1862,6 +1828,7 @@ private lemma sqrt_inner_flatTermVec_le
     exact le_trans hsfib hinv_le
   have hge1 : (1 : ℝ) ≤ 1 / (1 - δ₀) := by
     rw [le_div_iff₀ hceil0]; linarith
+  clear_value G Nv0 s
   have hbound_target : Real.sqrt (g₀.inner x
       (flatTermVec (I := I) g₀ g₁ kind x (g0FlatCLM (I := I) g₀ x w) v0)
       (flatTermVec (I := I) g₀ g₁ kind x (g0FlatCLM (I := I) g₀ x w) v0)) ≤
@@ -1898,88 +1865,54 @@ private lemma sqrt_inner_flatTermVec_le
             inverseMetricSharpFib (I := I) g₁ x (dualToCotangent (I := I) Dfun.toLinearMap) := by
           rw [flatTermVec, ite_eq_right (by decide : ¬ (false = true)), hDfun_def]
         rw [hval]
-        set p : TangentSpace I x :=
-          inverseMetricSharpFib (I := I) g₀ x (dualToCotangent (I := I) Dfun.toLinearMap)
-          with hp_def
-        set q : TangentSpace I x :=
-          inverseMetricSharpFib (I := I) g₁ x (dualToCotangent (I := I) Dfun.toLinearMap)
-          with hq_def
-        have hqeq : q = inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x p) := by
-          rw [hq_def]
-          congr 1
-          exact (g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x
-            (dualToCotangent (I := I) Dfun.toLinearMap)).symm
-        set Np : ℝ := Real.sqrt (g₀.inner x p p) with hNpdef
-        have hNp_nn : 0 ≤ Np := Real.sqrt_nonneg _
-        have hpp_nn : 0 ≤ g₀.inner x p p := metric_inner_self_nonneg (I := I) (M := M) g₀ x p
-        have hNp_sq : Np ^ 2 = g₀.inner x p p := Real.sq_sqrt hpp_nn
-        have hDval : ∀ z : TangentSpace I x, Dfun z =
-            - g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0) := by
+        have hKnn : 0 ≤ C₀ * G * Nv0 := mul_nonneg (mul_nonneg hC₀0 hG_nn) hNv0_nn
+        have hdual : ∀ z : TangentSpace I x,
+            g₁.inner x
+                (inverseMetricSharpFib (I := I) g₁ x
+                  (dualToCotangent (I := I) Dfun.toLinearMap)) z ≤
+              (C₀ * G * Nv0) * Real.sqrt (g₀.inner x z z) := by
           intro z
-          rw [hDfun_def, neg_apply, ContinuousLinearMap.comp_apply,
-            ContinuousLinearMap.flip_apply]
-          change - cotangentToDual (I := I) (g0FlatCLM (I := I) g₀ x w)
-              (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0) = _
-          rw [cotangentToDual_g0FlatCLM]
-        have hpz : ∀ z : TangentSpace I x, g₀.inner x p z = Dfun z := by
-          intro z
-          rw [hp_def, inverseMetricSharpFib_inner (I := I) g₀ x
-            (dualToCotangent (I := I) Dfun.toLinearMap) z]
-          rw [cotangentToDualLinear_apply, cotangentToDual_dualToCotangent]
-          rfl
-        have hpp_val : g₀.inner x p p =
-            - g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0) := by
-          rw [hpz p, hDval p]
-        have hconn_p := hpw g₁ T h hδ hδ0 hbound x p v0
-        rw [← hG_def, ← hNpdef, ← hNv0_def] at hconn_p
-        have hcs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x w
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)
-        rw [hw, Real.sqrt_one, one_mul] at hcs
-        have hKnn : 0 ≤ C₀ * G * Nv0 :=
-          mul_nonneg (mul_nonneg hC₀0 hG_nn) hNv0_nn
-        have hNp_le : Np ≤ C₀ * G * (1 / (1 - δ₀)) * Nv0 := by
-          have hpp_le : g₀.inner x p p ≤
-              Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)
-                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)) := by
-            rw [hpp_val]
-            calc - g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)
-                ≤ |g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)| := neg_le_abs _
-              _ ≤ Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)
-                  (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)) := hcs
-          have hconnG : Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)
-                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v0)) ≤ C₀ * G * Np * Nv0 := hconn_p
-          have hpp_le2 : g₀.inner x p p ≤ (C₀ * G * Nv0) * Np := by
-            calc g₀.inner x p p ≤ C₀ * G * Np * Nv0 := hpp_le.trans hconnG
-              _ = (C₀ * G * Nv0) * Np := by ring
-          have hNp_le0 : Np ≤ C₀ * G * Nv0 := by
-            rw [← hNp_sq, pow_two] at hpp_le2
-            by_cases hNp0 : Np = 0
-            · rw [hNp0]
-              exact hKnn
-            · exact le_of_mul_le_mul_right hpp_le2 (lt_of_le_of_ne hNp_nn (Ne.symm hNp0))
-          have hstep : C₀ * G * Nv0 ≤ C₀ * G * (1 / (1 - δ₀)) * Nv0 := by
-            simpa only [mul_one] using mul_le_mul_of_nonneg_right
-              (mul_le_mul_of_nonneg_left hge1 (mul_nonneg hC₀0 hG_nn)) hNv0_nn
-          exact hNp_le0.trans hstep
-        have hsharp := norm_inverseMetricSharpFib_g0Flat_le (I := I) g₀ g₁
-          (ccTensorBilinSymm (I := I) g₀ T) hg₁
-          (by linarith : δ < 1) hδ0 hbound x p
-        rw [← hNpdef] at hsharp
-        rw [hqeq]
-        refine hsharp.trans ?_
-        have hinv_le : 1 / (1 - δ) ≤ 1 / (1 - δ₀) := by
+          rw [inverseMetricSharpFib_inner, cotangentToDualLinear_apply,
+            cotangentToDual_dualToCotangent]
+          change Dfun z ≤ _
+          have hDval : Dfun z =
+              - g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0) := by
+            rw [hDfun_def, neg_apply, ContinuousLinearMap.comp_apply,
+              ContinuousLinearMap.flip_apply]
+            change - cotangentToDual (I := I) (g0FlatCLM (I := I) g₀ x w)
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0) = _
+            rw [cotangentToDual_g0FlatCLM]
+          rw [hDval]
+          have hcs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x w
+            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0)
+          rw [hw, Real.sqrt_one, one_mul] at hcs
+          have hconn := hpw g₁ T h hδ hδ0 hbound x z v0
+          rw [← hG_def, ← hNv0_def] at hconn
+          calc -g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0)
+              ≤ |g₀.inner x w (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0)| :=
+                neg_le_abs _
+            _ ≤ Real.sqrt (g₀.inner x
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0)
+                (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v0)) := hcs
+            _ ≤ C₀ * G * Real.sqrt (g₀.inner x z z) * Nv0 := hconn
+            _ = (C₀ * G * Nv0) * Real.sqrt (g₀.inner x z z) := by ring
+        have hnorm := sqrt_g0_self_of_g1_inner_le (I := I) g₀ g₁ T h hδ0
+          (lt_of_le_of_lt hδ hδ₀) hbound x
+          (inverseMetricSharpFib (I := I) g₁ x (dualToCotangent (I := I) Dfun.toLinearMap))
+          (C₀ * G * Nv0) hKnn hdual
+        have hinv_le : 1 / (1 - δ) ≤ (1 / (1 - δ₀)) ^ 2 := by
           have hcoeff : 0 < 1 - δ := by linarith
-          rw [div_le_div_iff₀ hcoeff hceil0]; linarith
-        have hstep : (1 / (1 - δ)) * Np ≤ (1 / (1 - δ₀)) * Np :=
-          mul_le_mul_of_nonneg_right hinv_le hNp_nn
-        refine hstep.trans ?_
-        have hinv₀_nn : 0 ≤ 1 / (1 - δ₀) := by positivity
-        calc (1 / (1 - δ₀)) * Np
-            ≤ (1 / (1 - δ₀)) * (C₀ * G * (1 / (1 - δ₀)) * Nv0) :=
-              mul_le_mul_of_nonneg_left hNp_le hinv₀_nn
+          have hle : 1 / (1 - δ) ≤ 1 / (1 - δ₀) := by
+            rw [div_le_div_iff₀ hcoeff hceil0]
+            linarith
+          refine hle.trans ?_
+          simpa only [mul_one, pow_two] using
+            mul_le_mul_of_nonneg_left hge1 (le_trans (by norm_num) hge1)
+        calc _ ≤ (1 / (1 - δ)) * (C₀ * G * Nv0) := hnorm
+          _ ≤ (1 / (1 - δ₀)) ^ 2 * (C₀ * G * Nv0) :=
+            mul_le_mul_of_nonneg_right hinv_le hKnn
           _ = C₀ * G * (1 / (1 - δ₀)) ^ 2 * Nv0 := by ring
   refine hbound_target.trans ?_
-  rw [hG_def, hNv0_def]
   apply le_of_eq; ring
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup

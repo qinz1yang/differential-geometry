@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
-import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates.AffineMetric
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothEmbedding
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.ExponentialFlat
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates.AffineMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.ExponentialFlat
+import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+
+@[expose] public section
 
 noncomputable section
 
@@ -373,7 +377,7 @@ open HorosphereProjection (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
 open DifferentialGeometry.Topology.ThreeManifold
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
+local instance Metric.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
@@ -396,14 +400,14 @@ local notation "πΓ" => Quotient.mk (MulAction.orbitRel Γ (HUpper (2 + 1)))
 local notation "πP" => Quotient.mk (MulAction.orbitRel P (HUpper (2 + 1)))
 local notation "S" => (πP '' Busemann.horosphere ξ.val (D.level ξ))
 
-private local instance : IsCancelSMul P (HUpper (2 + 1)) :=
+local instance Metric.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (2 + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2) (show P ≤ Γ from inf_le_left)
 
 private local instance : ProperlyDiscontinuousSMul P (HUpper (2 + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) P
     ((hΓ).mono inf_le_left)
 
-private local instance : ChartedSpace (Fin 2 → ℝ) S :=
+local instance Metric.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin 2 → ℝ) S :=
   D.horosphereQuotientChartedSpace hΓ ξ
 
 theorem exists_hyperbolicCusp_horoballCylinderMap_at_depth

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
-import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
+
+@[expose] public section
 
 set_option autoImplicit false
 

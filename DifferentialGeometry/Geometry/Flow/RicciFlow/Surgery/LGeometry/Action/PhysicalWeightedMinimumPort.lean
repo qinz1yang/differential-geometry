@@ -1,8 +1,12 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.WithTop
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.WithTop
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

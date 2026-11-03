@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 

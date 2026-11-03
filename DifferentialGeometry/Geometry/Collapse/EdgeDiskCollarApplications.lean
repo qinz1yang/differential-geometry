@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

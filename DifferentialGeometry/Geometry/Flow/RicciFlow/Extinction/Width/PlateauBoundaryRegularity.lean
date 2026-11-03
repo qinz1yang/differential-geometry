@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+
+@[expose] public section
 
 noncomputable section
 

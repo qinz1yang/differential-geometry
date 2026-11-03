@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+module
+
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,12 +16,12 @@ namespace DifferentialGeometry.Topology.Manifold
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 attribute [local instance] finrank_real_complex_fact'
 
-private def diskRotationLinear (t : Circle) :
+def diskRotationLinear (t : Circle) :
     EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (Complex.orthonormalBasisOneI.repr.symm.trans (rotation t)).trans
     Complex.orthonormalBasisOneI.repr
 
-private theorem diskRotationLinear_closedBall (t : Circle) :
+theorem diskRotationLinear_closedBall (t : Circle) :
     diskRotationLinear t '' Metric.closedBall 0 1 = Metric.closedBall 0 1 := by
   ext y
   constructor

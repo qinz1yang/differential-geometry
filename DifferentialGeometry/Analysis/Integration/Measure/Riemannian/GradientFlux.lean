@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.GradientPairingFamily
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.GradientPairingFamily
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
   {T : Type*} [TopologicalSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
 
-private local instance : MeasurableSpace M := borel M
+local instance GradientFlux.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem integrable_integral_mul_inner_gradientFun_family

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageEdgePlanes
-import DifferentialGeometry.Geometry.Fibration.StageSlimPlanes
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

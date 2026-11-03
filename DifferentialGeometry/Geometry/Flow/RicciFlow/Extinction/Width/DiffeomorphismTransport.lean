@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

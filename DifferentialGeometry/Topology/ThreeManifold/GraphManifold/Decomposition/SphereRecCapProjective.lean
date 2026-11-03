@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionFaced
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBall
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjectiveShell
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionFaced
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBall
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjectiveShell
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+import all DifferentialGeometry.Topology.Attachment.CappingComponents
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -60,7 +64,7 @@ def homothetyThreeHalves : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace 
       contMDiff_invFun := (contDiff_const_smul (2 / 3 : ℝ)).contMDiff }
 
 theorem homothetyThreeHalves_apply (x : EuclideanSpace ℝ (Fin 3)) :
-    homothetyThreeHalves x = (3 / 2 : ℝ) • x :=
+    homothetyThreeHalves x = (3 / 2 : ℝ) • x := by
   rfl
 
 namespace SphereCutCapped

@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.OrientedCylinderExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCylinderBuffered
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedDiagonalBuffered
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedNoncompactPositiveBuffered
-import DifferentialGeometry.Geometry.Compactness.TerminalCurvatureTrichotomy
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.OrientedCylinderExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCylinderBuffered
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedDiagonalBuffered
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedNoncompactPositiveBuffered
+
+@[expose] public section
 
 section
 set_option autoImplicit false

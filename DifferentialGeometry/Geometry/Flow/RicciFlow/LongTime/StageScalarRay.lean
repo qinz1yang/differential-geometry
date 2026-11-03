@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Order.LastThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Comparison.ScalarLevel
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
+public import DifferentialGeometry.Geometry.Comparison.ScalarLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

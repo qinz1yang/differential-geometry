@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.MetricFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.SmoothAttainment
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.MetricFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.SmoothAttainment
+
+@[expose] public section
 
 noncomputable section
 

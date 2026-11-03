@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow

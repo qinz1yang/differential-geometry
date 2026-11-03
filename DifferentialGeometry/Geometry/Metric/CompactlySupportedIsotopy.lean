@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.QuasiIsometry
-import DifferentialGeometry.Geometry.Exponential.IsotopySpeed
-import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
+
+@[expose] public section
 
 set_option autoImplicit false
 

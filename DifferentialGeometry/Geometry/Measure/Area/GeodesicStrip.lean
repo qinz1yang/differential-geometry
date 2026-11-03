@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.CoordinateSpeeds
-import DifferentialGeometry.Geometry.Metric.InterpolationSpeed
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.CoordinateSpeeds
+public import DifferentialGeometry.Geometry.Metric.InterpolationSpeed
+
+@[expose] public section
 
 noncomputable section
 

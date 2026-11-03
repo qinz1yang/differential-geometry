@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+
+@[expose] public section
 
 noncomputable section
 

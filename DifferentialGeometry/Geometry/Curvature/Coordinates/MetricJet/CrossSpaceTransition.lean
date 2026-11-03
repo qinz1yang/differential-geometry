@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureNaturality
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureNaturality
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
+
+@[expose] public section
 
 set_option autoImplicit false
 

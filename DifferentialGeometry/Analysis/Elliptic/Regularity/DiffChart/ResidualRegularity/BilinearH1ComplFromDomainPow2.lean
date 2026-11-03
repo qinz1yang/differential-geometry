@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
+
+@[expose] public section
 
 noncomputable section
 

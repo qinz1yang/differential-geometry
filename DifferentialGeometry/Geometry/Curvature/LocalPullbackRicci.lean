@@ -1,8 +1,28 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

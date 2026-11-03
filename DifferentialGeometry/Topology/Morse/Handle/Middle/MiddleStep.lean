@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Cancellation
+module
+
+public import DifferentialGeometry.Topology.FiniteSet
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Geometry.Diffeology.Basic
+
+@[expose] public section
 
 open Set Filter
 

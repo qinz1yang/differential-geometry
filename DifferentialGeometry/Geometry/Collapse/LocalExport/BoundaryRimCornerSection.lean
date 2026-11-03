@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSection
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInterior
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSection
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

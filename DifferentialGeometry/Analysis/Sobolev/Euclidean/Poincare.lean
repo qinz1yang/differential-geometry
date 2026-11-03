@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+
+@[expose] public section
 
 noncomputable section
 

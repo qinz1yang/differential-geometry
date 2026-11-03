@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+
+@[expose] public section
 
 noncomputable section
 

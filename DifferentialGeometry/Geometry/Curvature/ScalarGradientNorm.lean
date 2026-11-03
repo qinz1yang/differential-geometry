@@ -1,30 +1,15 @@
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Metric.Trace
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Metric.TensorInner.ContractionNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+public import DifferentialGeometry.Geometry.Metric.Trace
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Metric.TensorInner.ContractionNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -47,7 +32,7 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ScalarGradientNorm.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem trace_gradient_normSq_le
     (g : SmoothRiemannianMetric I M)

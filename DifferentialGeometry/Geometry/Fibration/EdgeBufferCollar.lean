@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConormApplications
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConormApplications
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

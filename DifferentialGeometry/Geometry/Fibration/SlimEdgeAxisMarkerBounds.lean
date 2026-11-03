@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
-import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
+public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

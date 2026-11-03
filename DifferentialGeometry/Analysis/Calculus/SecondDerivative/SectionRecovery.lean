@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.SectionComposition
-import DifferentialGeometry.Analysis.Calculus.Inverse.PartialDerivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.SectionComposition
+public import DifferentialGeometry.Analysis.Calculus.Inverse.PartialDerivative
+
+@[expose] public section
 
 noncomputable section
 

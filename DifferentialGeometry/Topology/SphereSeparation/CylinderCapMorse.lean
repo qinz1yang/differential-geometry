@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.CylinderCapReplacement
-import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
-import DifferentialGeometry.Topology.SphereSeparation.CylinderCap
+module
+
+public import DifferentialGeometry.Topology.Morse.CylinderCapReplacement
+public import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
+public import DifferentialGeometry.Topology.SphereSeparation.CylinderCap
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

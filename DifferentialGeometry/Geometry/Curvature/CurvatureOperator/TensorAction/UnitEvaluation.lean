@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SScalarLiftCovariantDerivativeAgreement
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.OperatorNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SScalarLiftCovariantDerivativeAgreement
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.OperatorNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (coframeS

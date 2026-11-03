@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
-import DifferentialGeometry.Topology.Morse.NormalCharts
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
+public import DifferentialGeometry.Topology.Morse.NormalCharts
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

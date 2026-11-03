@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

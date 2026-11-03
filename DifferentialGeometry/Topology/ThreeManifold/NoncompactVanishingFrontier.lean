@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDuality
-import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDuality
+public import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,11 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckScaleStability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedParabolicComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedShiTerminal
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckScaleStability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedParabolicComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedShiTerminal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

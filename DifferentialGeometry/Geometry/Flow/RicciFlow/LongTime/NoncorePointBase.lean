@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

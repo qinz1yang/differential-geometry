@@ -1,38 +1,42 @@
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import Mathlib.Data.Nat.Nth
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.Order.Fin.Finset
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Separation.Connected
+module
+
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Order.Fin.Finset
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Separation.Connected
+
+@[expose] public section
 
 set_option autoImplicit false
 

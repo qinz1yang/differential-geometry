@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Order.CommonProfileDecay
+module
+
+public import DifferentialGeometry.Analysis.Order.CommonProfileDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

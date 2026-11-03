@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.ScalarControl
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+module
+
+public import DifferentialGeometry.Geometry.Neck.ScalarControl
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

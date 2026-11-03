@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+
+@[expose] public section
 
 noncomputable section
 

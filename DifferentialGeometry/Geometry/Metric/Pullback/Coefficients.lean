@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Bundle.Hom
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 noncomputable section
 open Bundle Set Filter

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeFace
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.InnerDual
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeFace
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.InnerDual
+
+@[expose] public section
 
 set_option autoImplicit false
 

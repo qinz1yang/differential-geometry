@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Topology.Manifold.PartitionDerivative
-import DifferentialGeometry.Geometry.Metric.Approximation.SmoothGradientApproximation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.SmoothGradientApproximation
+
+@[expose] public section
 
 noncomputable section
 

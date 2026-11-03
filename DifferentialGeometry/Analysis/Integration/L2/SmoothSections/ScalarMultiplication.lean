@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_nonneg
   tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)

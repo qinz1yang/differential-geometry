@@ -1,12 +1,76 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.OrderDropping
-import DifferentialGeometry.Analysis.Calculus.UniformSmoothLimit
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.ChartComponentTransport
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound.PouCutoffComponentBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorL2ChartComponentExt
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.ChartComponentReconstruction
+module
+
+public import DifferentialGeometry.Analysis.Calculus.UniformSmoothLimit
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorL2ChartComponentExt
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.ChartComponentReconstruction
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Finset.Lattice.Basic
+import all Mathlib.Data.Finset.SDiff
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.MeasureTheory.Measure.Filter
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Push
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.PerfectSpace
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -48,7 +112,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance tensorRSRiemannianNormedAddCommGroup
+local instance SmoothCompleteness.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ)
     [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
@@ -1007,6 +1071,244 @@ private lemma chartLimitComp_eq_chartKernelCutoffPushed_mul
 
 open Classical in
 omit [BoundarylessManifold I M] in
+private lemma chartLimitSection_transport_term_aeEq_on_overlap
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (F : ℕ → SmoothCcTensor g r s)
+    (hF_cauchy : ∀ k : ℕ,
+      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u))
+    (β α : M) (P₀ Q : TensorCompIdx (E := E) r s) :
+    (fun y => chartPushedRaw I β
+        (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
+      chartPushedRaw I β
+        (fun x => if x ∈ (chartAt H α).source then
+          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+            tensorChartComponentRaw (I := I) (M := M) g r s
+              (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
+              α Q.1 Q.2 x
+          else 0) y)
+      =ᵐ[(chartLebesgueMeasure (I := I) (M := M) β).restrict
+          (chartOverlapEuclid (I := I) (M := M) β α)]
+    (fun y => chartPushedRaw I β
+        (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
+      (chartPushedRaw (I := I) (M := M) β
+          (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+        ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
+          (chartTransitionEuclid (I := I) (M := M) β α y))) := by
+  classical
+  set W : EuclN → ℝ := fun y => chartPushedRaw I β
+    (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y with hW_def
+  set A : EuclN → ℝ := fun y => chartPushedRaw I β
+    (fun x => if x ∈ (chartAt H α).source then
+      transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+        tensorChartComponentRaw (I := I) (M := M) g r s
+          (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
+          α Q.1 Q.2 x
+      else 0) y with hA_def
+  set RHS : EuclN → ℝ := fun y =>
+    chartPushedRaw (I := I) (M := M) β
+        (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+      ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
+        (chartTransitionEuclid (I := I) (M := M) β α y) with hRHS_def
+  change (fun y => W y * A y)
+    =ᵐ[(chartLebesgueMeasure (I := I) (M := M) β).restrict
+      (chartOverlapEuclid (I := I) (M := M) β α)] (fun y => W y * RHS y)
+  have hΩ_open : IsOpen (chartOverlapEuclid (I := I) (M := M) β α) :=
+    chartOverlapEuclid_isOpen (I := I) (M := M) β α
+  have hΩ_meas : MeasurableSet (chartOverlapEuclid (I := I) (M := M) β α) :=
+    hΩ_open.measurableSet
+  have h_restrict_eq :
+      (chartLebesgueMeasure (I := I) (M := M) β).restrict
+        (chartOverlapEuclid (I := I) (M := M) β α) =
+      (volume : Measure EuclN).restrict
+        (chartOverlapEuclid (I := I) (M := M) β α) := by
+    rw [chartLebesgueMeasure, Measure.restrict_restrict hΩ_meas,
+      Set.inter_eq_left.mpr
+        (chartOverlapEuclid_subset_chartTarget (I := I) (M := M) β α)]
+  rw [h_restrict_eq]
+  have h_mem : ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (chartOverlapEuclid (I := I) (M := M) β α)),
+      y ∈ chartOverlapEuclid (I := I) (M := M) β α :=
+    ae_restrict_mem hΩ_meas
+  have h_K_overlap :
+      ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
+        =ᵐ[(volume : Measure EuclN).restrict
+            (chartOverlapEuclid (I := I) (M := M) α β)]
+        chartLimitComp (I := I) (M := M) g r s F hF_cauchy α Q := by
+    have h_K := tensorL2ChartComponent_eq_chartLimitComp_aeEq
+      (I := I) (M := M) g r s u F hF_cauchy hF_L2 α Q
+    simp only [chartLebesgueMeasure] at h_K
+    exact ae_mono (Measure.restrict_mono_set _
+      (chartOverlapEuclid_subset_chartTarget (I := I) (M := M) α β)) h_K
+  have h_cc := chartTransitionEuclid_comp_ae_eq_restrict
+    (I := I) (M := M) β α h_K_overlap
+  filter_upwards [h_mem, h_cc] with y hy_mem hy_cc
+  have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) β :=
+    chartOverlapEuclid_subset_chartTarget (I := I) (M := M) β α hy_mem
+  set z : M := (extChartAt I β).symm ((toEuclidean (E := E)).symm y)
+    with hz_def
+  have hz_sourceβ : z ∈ (chartAt H β).source :=
+    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy_target
+  have hz_sourceα : z ∈ (chartAt H α).source :=
+    (mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
+      (I := I) (M := M) β α hy_target).mp hy_mem
+  set zα : EuclN := (toEuclidean (E := E)) (extChartAt I α z) with hzα_def
+  have hsymm_target : (toEuclidean (E := E)).symm y ∈
+      (extChartAt I β).target := by
+    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
+    exact hy_target
+  have hy_eq : (toEuclidean (E := E)) (extChartAt I β z) = y := by
+    rw [hz_def, (extChartAt I β).right_inv hsymm_target]
+    exact (toEuclidean (E := E)).apply_symm_apply y
+  have hT_eq : chartTransitionEuclid (I := I) (M := M) β α y = zα := by
+    rw [← hy_eq, hzα_def]
+    exact chartTransitionEuclid_eq_chartα_image (I := I) (M := M) β α hz_sourceβ
+  have hA_y : A y =
+      transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z *
+        chartLimitComp (I := I) (M := M) g r s F hF_cauchy α Q zα := by
+    rw [hA_def]
+    simp only
+    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+      ← hz_def, ite_eq_left hz_sourceα]
+    congr 1
+    have h_raw := tensorChartComponentRaw_chartLimitSection_self
+      (I := I) (M := M) g r s F hF_cauchy α Q
+      (toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α
+        hz_sourceα)
+    rw [symm_toEuclidean_symm_toEuclidean_extChartAt
+      (I := I) (M := M) α hz_sourceα] at h_raw
+    rw [h_raw, hzα_def]
+  set Uα : ℝ := ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) zα with hUα_def
+  have hRHS_y : RHS y =
+      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
+        ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
+        transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα := by
+    rw [hRHS_def]
+    simp only
+    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+      ← hz_def, transportCoeffManifold_apply, hT_eq, ← hUα_def]
+    ac_rfl
+  rw [hT_eq, ← hUα_def] at hy_cc
+  have h_cutα_push : chartKernelCutoffPushed' (I := I) (M := M) α zα =
+      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
+    rw [hzα_def]
+    exact chartKernelCutoffPushed_toEuclidean_extChartAt'
+      (I := I) (M := M) α hz_sourceα
+  have hy_kc := chartLimitComp_eq_chartKernelCutoffPushed_mul
+    (I := I) (M := M) g r s F hF_cauchy α Q zα
+  rw [← hy_cc, h_cutα_push] at hy_kc
+  rw [hA_y, hRHS_y, ← hy_cc]
+  by_cases hWy : W y = 0
+  · rw [hWy, zero_mul, zero_mul]
+  · have hWy_val : W y =
+        ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
+      rw [hW_def]
+      simp only
+      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+        ← hz_def]
+    have hz_pou : z ∈ tsupport
+        (fun x : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) := by
+      refine subset_tsupport _ ?_
+      rw [Function.mem_support]
+      rw [hWy_val] at hWy
+      exact hWy
+    have h_cutβ : ((chartKernelCutoff (I := I) (M := M) β :
+        C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 1 :=
+      chartKernelCutoff_eqOn_one (I := I) (M := M) β hz_pou
+    rw [h_cutβ]
+    have h_key : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+          M → ℝ) z * 1 *
+          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα =
+        transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα := by
+      have hcu : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+          M → ℝ) z * Uα = Uα := hy_kc.symm
+      rw [mul_one, mul_assoc, mul_left_comm, hcu]
+    rw [h_key]
+
+open Classical in
+omit [BoundarylessManifold I M] in
+private lemma chartLimitSection_transport_term_eq_off_overlap
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (F : ℕ → SmoothCcTensor g r s)
+    (hF_cauchy : ∀ k : ℕ,
+      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (β α : M) (P₀ Q : TensorCompIdx (E := E) r s) :
+    ∀ y, y ∉ chartOverlapEuclid (I := I) (M := M) β α →
+      chartPushedRaw I β
+          (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
+        chartPushedRaw I β
+          (fun x => if x ∈ (chartAt H α).source then
+            transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+              tensorChartComponentRaw (I := I) (M := M) g r s
+                (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
+                α Q.1 Q.2 x
+            else 0) y =
+      chartPushedRaw I β
+          (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
+        (chartPushedRaw (I := I) (M := M) β
+            (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+          ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
+            (chartTransitionEuclid (I := I) (M := M) β α y)) := by
+  classical
+  set W : EuclN → ℝ := fun y => chartPushedRaw I β
+    (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y with hW_def
+  set A : EuclN → ℝ := fun y => chartPushedRaw I β
+    (fun x => if x ∈ (chartAt H α).source then
+      transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+        tensorChartComponentRaw (I := I) (M := M) g r s
+          (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
+          α Q.1 Q.2 x
+      else 0) y with hA_def
+  set RHS : EuclN → ℝ := fun y =>
+    chartPushedRaw (I := I) (M := M) β
+        (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+      ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
+        (chartTransitionEuclid (I := I) (M := M) β α y) with hRHS_def
+  change ∀ y, y ∉ chartOverlapEuclid (I := I) (M := M) β α →
+    W y * A y = W y * RHS y
+  intro y hy_notin
+  by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) β
+  · set z : M := (extChartAt I β).symm ((toEuclidean (E := E)).symm y)
+      with hz_def
+    have hz_notin_sourceα : z ∉ (chartAt H α).source := by
+      intro hz_sourceα
+      exact hy_notin
+        ((mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
+          (I := I) (M := M) β α hy_target).mpr hz_sourceα)
+    have hA_y : A y = 0 := by
+      rw [hA_def]
+      simp only
+      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+        ← hz_def, ite_eq_right hz_notin_sourceα]
+    have hRHS_y : RHS y = 0 := by
+      rw [hRHS_def]
+      simp only
+      have h_cutα_zero : ((chartKernelCutoff (I := I) (M := M) α :
+          C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 0 :=
+        image_eq_zero_of_notMem_tsupport (fun h =>
+          hz_notin_sourceα
+            (chartKernelCutoff_tsupport_subset_source (I := I) (M := M) α h))
+      have h_coeff_zero : chartPushedRaw (I := I) (M := M) β
+          (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y = 0 := by
+        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+          ← hz_def, transportCoeffManifold_apply, h_cutα_zero]
+        simp only [zero_mul, mul_zero]
+      rw [h_coeff_zero, zero_mul]
+    rw [hA_y, hRHS_y]
+  · have hWy : W y = 0 := by
+      rw [hW_def]
+      simp only
+      exact chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target
+    rw [hWy, zero_mul, zero_mul]
+
+open Classical in
+omit [BoundarylessManifold I M] in
 private lemma chartLimitSection_transport_term_aeEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
@@ -1059,155 +1361,10 @@ private lemma chartLimitSection_transport_term_aeEq
       chartOverlapEuclid_isOpen (I := I) (M := M) β α
     have hΩ_meas : MeasurableSet (chartOverlapEuclid (I := I) (M := M) β α) :=
       hΩ_open.measurableSet
-    have h_restrict_eq :
-        (chartLebesgueMeasure (I := I) (M := M) β).restrict
-          (chartOverlapEuclid (I := I) (M := M) β α) =
-        (volume : Measure EuclN).restrict
-          (chartOverlapEuclid (I := I) (M := M) β α) := by
-      rw [chartLebesgueMeasure, Measure.restrict_restrict hΩ_meas,
-        Set.inter_eq_left.mpr
-          (chartOverlapEuclid_subset_chartTarget (I := I) (M := M) β α)]
-    have h_on_overlap : (fun y => W y * A y)
-        =ᵐ[(chartLebesgueMeasure (I := I) (M := M) β).restrict
-            (chartOverlapEuclid (I := I) (M := M) β α)]
-        (fun y => W y * RHS y) := by
-      rw [h_restrict_eq]
-      have h_mem : ∀ᵐ y ∂((volume : Measure EuclN).restrict
-          (chartOverlapEuclid (I := I) (M := M) β α)),
-          y ∈ chartOverlapEuclid (I := I) (M := M) β α :=
-        ae_restrict_mem hΩ_meas
-      have h_K_overlap :
-          ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
-            =ᵐ[(volume : Measure EuclN).restrict
-                (chartOverlapEuclid (I := I) (M := M) α β)]
-            chartLimitComp (I := I) (M := M) g r s F hF_cauchy α Q := by
-        have h_K := tensorL2ChartComponent_eq_chartLimitComp_aeEq
-          (I := I) (M := M) g r s u F hF_cauchy hF_L2 α Q
-        simp only [chartLebesgueMeasure] at h_K
-        exact ae_mono (Measure.restrict_mono_set _
-          (chartOverlapEuclid_subset_chartTarget (I := I) (M := M) α β)) h_K
-      have h_cc := chartTransitionEuclid_comp_ae_eq_restrict
-        (I := I) (M := M) β α h_K_overlap
-      filter_upwards [h_mem, h_cc] with y hy_mem hy_cc
-      have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) β :=
-        chartOverlapEuclid_subset_chartTarget (I := I) (M := M) β α hy_mem
-      set z : M := (extChartAt I β).symm ((toEuclidean (E := E)).symm y)
-        with hz_def
-      have hz_sourceβ : z ∈ (chartAt H β).source :=
-        symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy_target
-      have hz_sourceα : z ∈ (chartAt H α).source :=
-        (mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
-          (I := I) (M := M) β α hy_target).mp hy_mem
-      set zα : EuclN := (toEuclidean (E := E)) (extChartAt I α z) with hzα_def
-      have hsymm_target : (toEuclidean (E := E)).symm y ∈
-          (extChartAt I β).target := by
-        rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
-        exact hy_target
-      have hy_eq : (toEuclidean (E := E)) (extChartAt I β z) = y := by
-        rw [hz_def, (extChartAt I β).right_inv hsymm_target]
-        exact (toEuclidean (E := E)).apply_symm_apply y
-      have hT_eq : chartTransitionEuclid (I := I) (M := M) β α y = zα := by
-        rw [← hy_eq, hzα_def]
-        exact chartTransitionEuclid_eq_chartα_image (I := I) (M := M) β α hz_sourceβ
-      have hA_y : A y =
-          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z *
-            chartLimitComp (I := I) (M := M) g r s F hF_cauchy α Q zα := by
-        rw [hA_def]
-        simp only
-        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-          ← hz_def, ite_eq_left hz_sourceα]
-        congr 1
-        have h_raw := tensorChartComponentRaw_chartLimitSection_self
-          (I := I) (M := M) g r s F hF_cauchy α Q
-          (toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α
-            hz_sourceα)
-        rw [symm_toEuclidean_symm_toEuclidean_extChartAt
-          (I := I) (M := M) α hz_sourceα] at h_raw
-        rw [h_raw, hzα_def]
-      set Uα : ℝ := ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) zα with hUα_def
-      have hRHS_y : RHS y =
-          ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
-            ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
-            transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα := by
-        rw [hRHS_def]
-        simp only
-        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-          ← hz_def, transportCoeffManifold_apply, hT_eq, ← hUα_def]
-        ac_rfl
-      rw [hT_eq, ← hUα_def] at hy_cc
-      have h_cutα_push : chartKernelCutoffPushed' (I := I) (M := M) α zα =
-          ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
-        rw [hzα_def]
-        exact chartKernelCutoffPushed_toEuclidean_extChartAt'
-          (I := I) (M := M) α hz_sourceα
-      have hy_kc := chartLimitComp_eq_chartKernelCutoffPushed_mul
-        (I := I) (M := M) g r s F hF_cauchy α Q zα
-      rw [← hy_cc, h_cutα_push] at hy_kc
-      rw [hA_y, hRHS_y, ← hy_cc]
-      by_cases hWy : W y = 0
-      · rw [hWy, zero_mul, zero_mul]
-      · have hWy_val : W y =
-            ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
-          rw [hW_def]
-          simp only
-          rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-            ← hz_def]
-        have hz_pou : z ∈ tsupport
-            (fun x : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) := by
-          refine subset_tsupport _ ?_
-          rw [Function.mem_support]
-          rw [hWy_val] at hWy
-          exact hWy
-        have h_cutβ : ((chartKernelCutoff (I := I) (M := M) β :
-            C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 1 :=
-          chartKernelCutoff_eqOn_one (I := I) (M := M) β hz_pou
-        rw [h_cutβ]
-        have h_key : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
-              M → ℝ) z * 1 *
-              transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα =
-            transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα := by
-          have hcu : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
-              M → ℝ) z * Uα = Uα := hy_kc.symm
-          rw [mul_one, mul_assoc, mul_left_comm, hcu]
-        rw [h_key]
-    have h_off_overlap : ∀ y, y ∉ chartOverlapEuclid (I := I) (M := M) β α →
-        W y * A y = W y * RHS y := by
-      intro y hy_notin
-      by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) β
-      · set z : M := (extChartAt I β).symm ((toEuclidean (E := E)).symm y)
-          with hz_def
-        have hz_notin_sourceα : z ∉ (chartAt H α).source := by
-          intro hz_sourceα
-          exact hy_notin
-            ((mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
-              (I := I) (M := M) β α hy_target).mpr hz_sourceα)
-        have hA_y : A y = 0 := by
-          rw [hA_def]
-          simp only
-          rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-            ← hz_def, ite_eq_right hz_notin_sourceα]
-        have hRHS_y : RHS y = 0 := by
-          rw [hRHS_def]
-          simp only
-          have h_cutα_zero : ((chartKernelCutoff (I := I) (M := M) α :
-              C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 0 :=
-            image_eq_zero_of_notMem_tsupport (fun h =>
-              hz_notin_sourceα
-                (chartKernelCutoff_tsupport_subset_source (I := I) (M := M) α h))
-          have h_coeff_zero : chartPushedRaw (I := I) (M := M) β
-              (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y = 0 := by
-            rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-              ← hz_def, transportCoeffManifold_apply, h_cutα_zero]
-            simp only [zero_mul, mul_zero]
-          rw [h_coeff_zero, zero_mul]
-        rw [hA_y, hRHS_y]
-      · have hWy : W y = 0 := by
-          rw [hW_def]
-          simp only
-          exact chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target
-        rw [hWy, zero_mul, zero_mul]
+    have h_on_overlap := chartLimitSection_transport_term_aeEq_on_overlap
+      (I := I) (M := M) g r s u F hF_cauchy hF_L2 β α P₀ Q
+    have h_off_overlap := chartLimitSection_transport_term_eq_off_overlap
+      (I := I) (M := M) g r s u F hF_cauchy β α P₀ Q
     exact Integration.Measure.ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩ_meas h_on_overlap
       h_off_overlap
   refine h_goal.trans ?_

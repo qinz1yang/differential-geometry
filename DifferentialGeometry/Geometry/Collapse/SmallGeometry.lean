@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
-import DifferentialGeometry.Topology.Manifold.SmallTransport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
+public import DifferentialGeometry.Topology.Manifold.SmallTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

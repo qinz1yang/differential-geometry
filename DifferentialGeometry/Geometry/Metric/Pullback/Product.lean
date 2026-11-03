@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Topology.Diffeomorph.Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Product
+public import DifferentialGeometry.Topology.Diffeomorph.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -29,10 +33,10 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-private local instance modelCovectorAddCommGroup : AddCommGroup (E →L[Real] Real) :=
+local instance modelCovectorAddCommGroup : AddCommGroup (E →L[Real] Real) :=
   ContinuousLinearMap.addCommGroup
 
-private local instance modelBilinearAddCommGroup :
+local instance modelBilinearAddCommGroup :
     AddCommGroup (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.addCommGroup
 
@@ -131,7 +135,7 @@ theorem normalExpPD_source
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem normalBall_sub
+theorem normalBall_sub
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -179,7 +183,7 @@ noncomputable def normalBallDiffeo
     (normalBall_sub (I := I) Y x)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem normalBallSigma
+theorem normalBallSigma
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -195,7 +199,7 @@ private theorem normalBallSigma
   infer_instance
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem normalImageSigma
+theorem normalImageSigma
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -406,7 +410,7 @@ theorem normalInner_sub
     have hR := expMapC2Radius_pos (I := I) Y.metric x
     linarith)
 
-private noncomputable def modelFlatMetric
+noncomputable def modelFlatMetric
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted

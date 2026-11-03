@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Concatenation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Concatenation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Defs
+
+@[expose] public section
 
 noncomputable section
 

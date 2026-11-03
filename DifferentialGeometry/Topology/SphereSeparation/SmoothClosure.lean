@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Data.Fin.Tuple.Basic
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+module
+
+public import Mathlib.Data.Fin.Tuple.Basic
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+
+@[expose] public section
 
 noncomputable section
 

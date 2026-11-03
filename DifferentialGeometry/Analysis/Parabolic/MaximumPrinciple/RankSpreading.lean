@@ -1,13 +1,17 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.InitialData
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanBarrier
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
-import DifferentialGeometry.Topology.MonotoneStratification
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.InitialData
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanBarrier
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+public import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
+public import DifferentialGeometry.Topology.MonotoneStratification
+
+@[expose] public section
 
 set_option autoImplicit false
 

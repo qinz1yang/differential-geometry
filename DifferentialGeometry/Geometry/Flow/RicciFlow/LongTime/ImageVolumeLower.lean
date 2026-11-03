@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferA
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferA
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

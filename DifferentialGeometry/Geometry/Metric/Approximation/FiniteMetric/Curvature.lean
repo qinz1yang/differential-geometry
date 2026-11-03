@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SmoothingConvergence
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SmoothingConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

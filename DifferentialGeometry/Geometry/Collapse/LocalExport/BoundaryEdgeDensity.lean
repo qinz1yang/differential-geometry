@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
+
+@[expose] public section
 
 set_option autoImplicit false
 

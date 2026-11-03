@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BridgeCollarSweep
-import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarShellExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeCollarSweep
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarShellExtension
+
+@[expose] public section
 
 open Set
 

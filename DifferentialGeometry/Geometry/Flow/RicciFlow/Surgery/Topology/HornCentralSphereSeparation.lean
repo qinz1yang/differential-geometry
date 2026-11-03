@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornDistanceLevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
-import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornDistanceLevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
+public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceManifold
-import DifferentialGeometry.Topology.Manifold.OneManifold.EmbeddedComponents
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceManifold
+public import DifferentialGeometry.Topology.Manifold.OneManifold.EmbeddedComponents
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+
+@[expose] public section
 
 set_option autoImplicit false
 

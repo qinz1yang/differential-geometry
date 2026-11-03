@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Topology.LocallyConstant.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+
+@[expose] public section
 
 noncomputable section
 

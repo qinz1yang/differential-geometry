@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+public import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+
+@[expose] public section
 
 noncomputable section
 

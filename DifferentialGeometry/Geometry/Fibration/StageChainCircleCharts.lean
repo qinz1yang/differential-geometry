@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
-import DifferentialGeometry.Geometry.Fibration.StageChainE
-import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
-import DifferentialGeometry.Geometry.Fibration.StageChainLater
-import DifferentialGeometry.Topology.Maps.FibreSaturation
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
+public import DifferentialGeometry.Geometry.Fibration.StageChainE
+public import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
+public import DifferentialGeometry.Geometry.Fibration.StageChainLater
+public import DifferentialGeometry.Topology.Maps.FibreSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

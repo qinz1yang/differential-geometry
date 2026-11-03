@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCertificate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithRimInterior
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithRimInterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

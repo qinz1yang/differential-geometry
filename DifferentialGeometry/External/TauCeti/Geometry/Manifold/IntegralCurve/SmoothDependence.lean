@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
 
-import DifferentialGeometry.Analysis.ODE.Flow.LocalIntegralCurve
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.LocalIntegralCurve
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+
+@[expose] public section
 
 /-!
 # Smooth dependence of the maximal integral curve near time zero

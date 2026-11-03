@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -25,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace M := borel M
+local instance Basic.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩

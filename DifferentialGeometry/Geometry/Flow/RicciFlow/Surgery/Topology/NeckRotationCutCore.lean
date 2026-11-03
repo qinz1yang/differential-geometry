@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
-import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
+public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+
+@[expose] public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold
@@ -110,10 +114,10 @@ theorem cuttingSphereComponent_mem_scalarSublevelComponents_iff_sphere_reparamet
 
 end Scalar
 section Rotation
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev NeckRotationCutCore.E3 := EuclideanSpace ℝ (Fin 3)
+private instance : Fact (Module.finrank ℝ NeckRotationCutCore.E3 = 2 + 1) := ⟨by simp⟩
 
-variable (f : ∀ i, bufferedCylinder (δ i) → M) (e : ι → E3 ≃ₗᵢ[ℝ] E3)
+variable (f : ∀ i, bufferedCylinder (δ i) → M) (e : ι → NeckRotationCutCore.E3 ≃ₗᵢ[ℝ] NeckRotationCutCore.E3)
 
 omit [TopologicalSpace M] in
 theorem cutCore_comp_bufferedCylinderRotation :
@@ -176,7 +180,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 universe u
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
-private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+instance NeckRotationCutCore.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] {ι : Type*}
   (U : Opens M) (g : SmoothRiemannianMetric ThreeModel U)

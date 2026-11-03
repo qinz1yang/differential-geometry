@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.Algebra.Structures
+module
+
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+
+@[expose] public section
 
 noncomputable section
 

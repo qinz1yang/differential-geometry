@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+
+@[expose] public section
 
 noncomputable section
 

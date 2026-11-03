@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
-import DifferentialGeometry.Analysis.Parabolic.Harnack.PathIntegration
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
+public import DifferentialGeometry.Analysis.Parabolic.Harnack.PathIntegration
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 noncomputable section
 

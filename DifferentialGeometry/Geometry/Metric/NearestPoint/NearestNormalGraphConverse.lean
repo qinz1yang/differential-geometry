@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationAllJets
-import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestNormalGraphStationarity
-import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestPointStationarity
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
+public import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationAllJets
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestNormalGraphStationarity
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestPointStationarity
+
+@[expose] public section
 
 set_option autoImplicit false
 

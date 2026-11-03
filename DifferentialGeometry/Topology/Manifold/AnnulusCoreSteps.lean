@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Topology.Homeomorph.DisjointFamily
-import DifferentialGeometry.Topology.Manifold.PolarBandChart
-import DifferentialGeometry.Topology.Manifold.SurfaceChartSmoothing
-import DifferentialGeometry.Topology.PlanarJordan.PlanarArcSmoothing
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Topology.Homeomorph.DisjointFamily
+public import DifferentialGeometry.Topology.Manifold.PolarBandChart
+public import DifferentialGeometry.Topology.Manifold.SurfaceChartSmoothing
+public import DifferentialGeometry.Topology.PlanarJordan.PlanarArcSmoothing
+
+@[expose] public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold

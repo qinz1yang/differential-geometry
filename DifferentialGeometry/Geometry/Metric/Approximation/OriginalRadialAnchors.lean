@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Representation
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
-import DifferentialGeometry.Analysis.Estimates.WeightedSumBounds
-import DifferentialGeometry.Analysis.Matrix.EntrywiseOperatorBound
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Representation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
+public import DifferentialGeometry.Analysis.Estimates.WeightedSumBounds
+public import DifferentialGeometry.Analysis.Matrix.EntrywiseOperatorBound
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

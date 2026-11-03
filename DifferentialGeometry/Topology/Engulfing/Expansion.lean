@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexSpaces
+module
+
+public import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexSpaces
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

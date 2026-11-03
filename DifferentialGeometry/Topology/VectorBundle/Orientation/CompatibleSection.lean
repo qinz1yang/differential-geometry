@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Section
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Section
+
+@[expose] public section
 
 noncomputable section
 open Bundle Set Filter

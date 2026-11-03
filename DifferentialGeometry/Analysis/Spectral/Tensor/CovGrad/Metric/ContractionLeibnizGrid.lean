@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)

@@ -1,6 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

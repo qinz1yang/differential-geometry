@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
-import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

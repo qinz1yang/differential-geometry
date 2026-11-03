@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCornerWalls
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
-import Mathlib.Analysis.InnerProductSpace.NormDet
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCornerWalls
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+
+@[expose] public section
 
 set_option autoImplicit false
 

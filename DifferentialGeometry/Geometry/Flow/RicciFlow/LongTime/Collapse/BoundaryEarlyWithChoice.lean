@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsequences
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceRegister
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceRegister
+
+@[expose] public section
 
 set_option autoImplicit false
 

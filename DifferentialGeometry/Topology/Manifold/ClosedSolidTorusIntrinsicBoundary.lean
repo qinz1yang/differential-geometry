@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusBoundary
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

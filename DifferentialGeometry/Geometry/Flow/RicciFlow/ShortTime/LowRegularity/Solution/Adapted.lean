@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Absorption
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.SecondOrderExistence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Absorption
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.SecondOrderExistence
+
+@[expose] public section
 
 noncomputable section
 

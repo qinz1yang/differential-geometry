@@ -1,8 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelFoldApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugCut
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugPiece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugPorts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelFoldApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugCut
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugPiece
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugPorts
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

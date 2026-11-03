@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Product
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

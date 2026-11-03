@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

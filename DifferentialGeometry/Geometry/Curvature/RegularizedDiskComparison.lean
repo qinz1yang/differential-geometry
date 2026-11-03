@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DiskGauss
-import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DiskGauss
+public import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
+
+@[expose] public section
 
 noncomputable section
 

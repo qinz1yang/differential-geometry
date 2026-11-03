@@ -1,7 +1,34 @@
-import DifferentialGeometry.Topology.Manifold.PuncturedSphereChart
-import DifferentialGeometry.Topology.SphereSeparation.Innermost
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+module
+
+public import DifferentialGeometry.Topology.Manifold.PuncturedSphereChart
+public import DifferentialGeometry.Topology.SphereSeparation.Innermost
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 section
 

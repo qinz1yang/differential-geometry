@@ -1,18 +1,22 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
-import DifferentialGeometry.Topology.UniformConvergence
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
+public import DifferentialGeometry.Topology.UniformConvergence
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
+
+@[expose] public section
 
 set_option autoImplicit false
 

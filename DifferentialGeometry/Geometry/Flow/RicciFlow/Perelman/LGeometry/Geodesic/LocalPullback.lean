@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Naturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Naturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
+
+@[expose] public section
 
 noncomputable section
 

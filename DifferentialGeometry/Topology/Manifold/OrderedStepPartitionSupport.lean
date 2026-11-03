@@ -1,5 +1,9 @@
-import Mathlib.Order.Fin.Basic
-import DifferentialGeometry.Topology.Manifold.OrderedStepPartition
+module
+
+public import Mathlib.Order.Fin.Basic
+public import DifferentialGeometry.Topology.Manifold.OrderedStepPartition
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

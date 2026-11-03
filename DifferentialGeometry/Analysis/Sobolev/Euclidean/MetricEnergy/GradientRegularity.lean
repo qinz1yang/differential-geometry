@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.GradientRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HolderRegularity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.GradientRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HolderRegularity
+
+@[expose] public section
 
 section
 

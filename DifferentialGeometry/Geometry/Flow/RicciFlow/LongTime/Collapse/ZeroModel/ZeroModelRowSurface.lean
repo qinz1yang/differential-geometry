@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.UnitMapClassification
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
-import DifferentialGeometry.Topology.VectorBundle.LineSurfaceRows
-import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitMapClassification
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.LineSurfaceRows
+public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitMapClassification
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

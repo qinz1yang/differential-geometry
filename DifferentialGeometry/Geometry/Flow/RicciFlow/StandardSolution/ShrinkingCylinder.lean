@@ -1,24 +1,11 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.Cylinder
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.RoundSphere
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.Cylinder
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.Completeness.Cylinder
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+public import DifferentialGeometry.Geometry.Metric.Completeness.Cylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

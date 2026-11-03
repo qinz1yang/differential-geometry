@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
+
+@[expose] public section
 
 noncomputable section
 

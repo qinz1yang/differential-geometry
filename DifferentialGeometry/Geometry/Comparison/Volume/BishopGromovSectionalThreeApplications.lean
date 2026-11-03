@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+
+@[expose] public section
 
 set_option autoImplicit false
 

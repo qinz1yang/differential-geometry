@@ -1,5 +1,32 @@
-import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
+module
+
+public import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,18 +36,18 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev CurvGE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CurvGIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace CurvGE3 (InsertionQuotient hB) :=
+abbrev FullMetricCurvature.CurvGE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FullMetricCurvature.CurvGIC := (𝓡 2).prod 𝓘(ℝ)
+local instance instChartedSpaceFullMetricCurvature {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricCurvature.CurvGE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance FullMetricCurvature.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance : NeZero (Module.finrank ℝ CurvGE3) := ⟨by simp⟩
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
+private local instance : NeZero (Module.finrank ℝ FullMetricCurvature.CurvGE3) := ⟨by simp⟩
+local instance FullMetricCurvature.instT2SpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : SigmaCompactSpace (InsertionQuotient hB) := by
   let : SecondCountableTopology (InsertionQuotient hB) := radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace CurvGE3 (InsertionQuotient hB)
+  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace FullMetricCurvature.CurvGE3 (InsertionQuotient hB)
   infer_instance
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -29,7 +56,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FullMetricCurvature.CurvGIC I ∞ (f i))
 local notation "CurvGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -52,7 +79,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 
 theorem finiteFullPreparedMetric_witness_curvature (b : CurvGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -63,7 +90,7 @@ theorem finiteFullPreparedMetric_witness_curvature (b : CurvGB) :
             leastCurvatureOperatorEigenvalueAt (w b).data.outMetric q
               (metricAlgebraicCurvatureTensorAt (w b).data.outMetric q) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only
@@ -79,7 +106,7 @@ theorem finiteFullPreparedMetric_witness_curvature (b : CurvGB) :
 theorem finiteFullPreparedMetric_witness_scalar {C : ℕ → ℝ}
     (hw : ∀ b : CurvGB, StaticInsertionAdditionalProperties C (w b)) (b : CurvGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -89,7 +116,7 @@ theorem finiteFullPreparedMetric_witness_scalar {C : ℕ → ℝ}
       metricScalarAt gRet (finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b q) ≤ C 0 *
         metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   constructor
@@ -102,7 +129,7 @@ theorem finiteFullPreparedMetric_witness_scalar {C : ℕ → ℝ}
 
 theorem finiteFullPreparedMetric_old_curvature [CompactSpace M] :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -113,11 +140,11 @@ theorem finiteFullPreparedMetric_old_curvature [CompactSpace M] :
             leastCurvatureOperatorEigenvalueAt g (finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet q)
               (metricAlgebraicCurvatureTensorAt g (finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet q)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : CompactSpace CurvGQ := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : SecondCountableTopology CurvGQ := ChartedSpace.secondCountable_of_sigmaCompact CurvGE3 CurvGQ
+  let : SecondCountableTopology CurvGQ := ChartedSpace.secondCountable_of_sigmaCompact FullMetricCurvature.CurvGE3 CurvGQ
   let : SigmaCompactSpace CurvGOld := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGOld).isOpen)
   let old : SmoothRiemannianMetric (𝓡 3) CurvGOld :=
@@ -161,14 +188,14 @@ theorem finiteFullPreparedMetric_hamiltonIvey [CompactSpace M] {C : ℕ → ℝ}
     (hin : ∀ p : U, (metricScalarAt g p,
       2 * leastCurvatureOperatorEigenvalueAt g p (metricAlgebraicCurvatureTensorAt g p)) ∈ fixedHamiltonIveyRegion a) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     ∀ q : CurvGRet, (metricScalarAt gRet q,
       2 * leastCurvatureOperatorEigenvalueAt gRet q (metricAlgebraicCurvatureTensorAt gRet q)) ∈ fixedHamiltonIveyRegion a := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only
@@ -194,13 +221,13 @@ theorem finiteFullPreparedMetric_scalar_floor [CompactSpace M] {C : ℕ → ℝ}
     (hw : ∀ b : CurvGB, StaticInsertionAdditionalProperties C (w b))
     (L₀ : ℝ) (hL₀ : L₀ ≤ 0) (hin : ∀ p : U, L₀ ≤ metricScalarAt g p) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     ∀ q : CurvGRet, L₀ ≤ metricScalarAt gRet q := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricCurvature.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only

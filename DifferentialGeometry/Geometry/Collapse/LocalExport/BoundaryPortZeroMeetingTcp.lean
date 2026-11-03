@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
+
+@[expose] public section
 
 set_option autoImplicit false
 

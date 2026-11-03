@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SliceRegularityFrontier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SliceRegularityFrontier
+
+@[expose] public section
 
 noncomputable section
 

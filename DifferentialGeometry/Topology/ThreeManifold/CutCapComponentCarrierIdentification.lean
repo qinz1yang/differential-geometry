@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

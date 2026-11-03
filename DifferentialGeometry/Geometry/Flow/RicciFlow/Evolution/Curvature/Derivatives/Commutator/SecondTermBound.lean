@@ -1,8 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Orthonormal
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Orthonormal
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow

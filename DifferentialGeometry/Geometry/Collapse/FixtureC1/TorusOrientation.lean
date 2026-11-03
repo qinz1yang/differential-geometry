@@ -1,29 +1,58 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleChart
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.Geometry.Manifold.Sheaf.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-import Mathlib.Data.Finset.Interval
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.UniformSpace.Ascoli
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleChart
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 

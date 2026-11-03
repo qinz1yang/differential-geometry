@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
-import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
-import DifferentialGeometry.Analysis.Calculus.AffineComposition
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
+public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+public import DifferentialGeometry.Analysis.Calculus.AffineComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

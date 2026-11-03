@@ -1,16 +1,20 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.ContMDiffMap
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.Analysis.Normed.Module.Dual
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.LinearAlgebra.Multilinear.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.Analysis.Normed.Module.Dual
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.LinearAlgebra.Multilinear.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

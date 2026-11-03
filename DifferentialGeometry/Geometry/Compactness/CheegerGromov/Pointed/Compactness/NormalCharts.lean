@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.BoundedGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+
+@[expose] public section
 
 set_option autoImplicit false
 

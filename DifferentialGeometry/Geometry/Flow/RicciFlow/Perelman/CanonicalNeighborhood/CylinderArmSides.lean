@@ -1,12 +1,12 @@
-import Mathlib.Topology.ClusterPt
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderAxialDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
+module
+
+public import Mathlib.Topology.ClusterPt
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderAxialDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
+public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

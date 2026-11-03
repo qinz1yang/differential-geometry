@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

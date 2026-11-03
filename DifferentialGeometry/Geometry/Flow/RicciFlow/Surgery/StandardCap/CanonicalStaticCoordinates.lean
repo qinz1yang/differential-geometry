@@ -1,5 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCapWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCapWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,11 +31,11 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+local instance CanonicalStaticCoordinates.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+private local instance CanonicalStaticCoordinates.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+private local instance CanonicalStaticCoordinates.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 

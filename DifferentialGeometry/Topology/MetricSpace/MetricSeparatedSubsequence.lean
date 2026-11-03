@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Logic.Function.Iterate
+
+@[expose] public section
 
 set_option autoImplicit false
 

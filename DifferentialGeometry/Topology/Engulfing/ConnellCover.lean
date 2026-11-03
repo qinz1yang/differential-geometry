@@ -1,8 +1,11 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.Manifold.EuclideanCellCover
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.TwoSubcomplexesStretch
-import DifferentialGeometry.Topology.Engulfing.Stretch
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.Manifold.EuclideanCellCover
+public import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
+public import DifferentialGeometry.Topology.Engulfing.Stretch
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

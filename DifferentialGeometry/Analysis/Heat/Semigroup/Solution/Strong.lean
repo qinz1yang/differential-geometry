@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
-import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.MildEquation
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.MildEquation
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.DuhamelTimeRegularity
+
+@[expose] public section
 
 noncomputable section
 

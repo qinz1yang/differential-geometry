@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+
+@[expose] public section
 
 open Set Topology
 

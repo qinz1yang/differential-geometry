@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Order.LiminfLimsup
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
+
+@[expose] public section
 
 open Filter MeasureTheory
 open scoped Topology

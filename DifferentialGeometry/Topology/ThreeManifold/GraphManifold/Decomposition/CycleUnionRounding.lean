@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.RegularValueSign
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.RegularValueSign
+
+@[expose] public section
 
 set_option autoImplicit false
 

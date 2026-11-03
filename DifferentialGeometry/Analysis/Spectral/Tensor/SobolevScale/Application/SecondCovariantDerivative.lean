@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable def secondCovariantDerivativeApplicationLinearMap
+noncomputable def secondCovariantDerivativeApplicationLinearMap
     (g : SmoothRiemannianMetric I M) (s c : ℕ)
     (Φ : SmoothCcTensor g (s + 2) c) :
     SmoothCcTensor g 0 s →ₗ[ℝ] SmoothCcTensor g 0 c where

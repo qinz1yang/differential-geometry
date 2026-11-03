@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusConeWitness
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusClosedRegisterFamily
-import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusConeWitness
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusClosedRegisterFamily
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 

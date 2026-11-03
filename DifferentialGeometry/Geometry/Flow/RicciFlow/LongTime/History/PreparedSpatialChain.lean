@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ScaffoldData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHistoryRestriction.BasicPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ScaffoldData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHistoryRestriction.BasicPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -106,7 +108,7 @@ def tower : RetainedCoreObservationTower P g where
     simpa only [(S.observation n).horizon_eq] using hp
   initial_successor := fun n => (S.observation_successor n).initial_prefix.2.symm
 
-open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport)
 open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 theorem observation_canonical (n : ℕ)

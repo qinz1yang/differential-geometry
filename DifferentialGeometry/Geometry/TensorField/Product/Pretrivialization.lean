@@ -2,9 +2,13 @@
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Topology.FiberBundle.Basic
-import DifferentialGeometry.Geometry.TensorField.Product.Defs
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Topology.FiberBundle.Basic
+public import DifferentialGeometry.Geometry.TensorField.Product.Defs
+
+@[expose] public section
 
 open scoped Topology
 open scoped TensorProduct

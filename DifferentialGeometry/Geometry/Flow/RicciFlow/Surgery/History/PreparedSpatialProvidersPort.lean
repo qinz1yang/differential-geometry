@@ -1,28 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeometricObservationFineQualityPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceBase
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.UniformClosedBirthObservationEstimatesPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedNativeCertificateDataPort
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmits
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
-import DifferentialGeometry.Geometry.Neck.CapProfile
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeometricObservationFineQualityPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceBase
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.UniformClosedBirthObservationEstimatesPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -36,8 +21,7 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private reserve_quality_of_same_prepared_class from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
+open DifferentialGeometry.RicciFlow.Surgery (reserve_quality_of_same_prepared_class)
 
 theorem exists_prepared_spatial_initial_state_with_distance_scalars_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :

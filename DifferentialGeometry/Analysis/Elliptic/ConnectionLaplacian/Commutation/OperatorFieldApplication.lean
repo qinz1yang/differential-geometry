@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.CovariantDivergence
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Naturality
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.AllOrder
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.CoefficientContractionBounds
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Naturality
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.CoefficientContractionBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic

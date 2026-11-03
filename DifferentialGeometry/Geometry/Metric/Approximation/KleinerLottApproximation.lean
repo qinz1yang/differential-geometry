@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.ChartRepresentation
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.ChartRepresentation
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Analysis.Elliptic
@@ -30,11 +34,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSModelNormedAddCommGroup_local (r s : ℕ) :
+local instance JointSmoothness.tensorRSModelNormedAddCommGroup_local (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
 
-private local instance tensorRSModelNormedSpace_local (r s : ℕ) :
+local instance JointSmoothness.tensorRSModelNormedSpace_local (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace r s
 

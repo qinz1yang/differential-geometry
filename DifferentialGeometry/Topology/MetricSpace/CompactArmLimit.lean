@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
+module
+
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

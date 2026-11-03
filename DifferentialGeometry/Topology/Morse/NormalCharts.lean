@@ -1,5 +1,39 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import DifferentialGeometry.Topology.Morse.Strip.Defs
+module
+
+public import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
+public import DifferentialGeometry.Topology.Morse.Strip.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Pseudo.Pi
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open scoped Topology Manifold ContDiff
 open Set Filter

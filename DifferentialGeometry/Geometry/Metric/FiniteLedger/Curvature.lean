@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

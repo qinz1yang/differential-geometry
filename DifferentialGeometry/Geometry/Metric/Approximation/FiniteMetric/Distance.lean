@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Topology.FiberBundle.Separation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Topology.FiberBundle.Separation
+
+@[expose] public section
 
 set_option autoImplicit false
 

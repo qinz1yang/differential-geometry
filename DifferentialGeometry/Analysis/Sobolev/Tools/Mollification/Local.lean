@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
-import DifferentialGeometry.Analysis.Sobolev.Mollification.Commutation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Mollification.Commutation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Dual
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Dual
+
+@[expose] public section
 
 set_option autoImplicit false
 

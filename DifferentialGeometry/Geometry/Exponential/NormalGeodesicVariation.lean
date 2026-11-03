@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
-import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+public import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
+public import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

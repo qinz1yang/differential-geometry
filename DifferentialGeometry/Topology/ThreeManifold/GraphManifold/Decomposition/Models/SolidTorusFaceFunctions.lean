@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRows
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

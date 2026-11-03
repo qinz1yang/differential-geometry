@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

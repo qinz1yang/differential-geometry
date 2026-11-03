@@ -1,7 +1,11 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homotopy.Basic
-import DifferentialGeometry.Topology.Handle.Basic
-import DifferentialGeometry.Topology.Handle.Retraction
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homotopy.Basic
+public import DifferentialGeometry.Topology.Handle.Basic
+public import DifferentialGeometry.Topology.Handle.Retraction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 

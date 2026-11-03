@@ -1,8 +1,27 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.Trace
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTracePullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Trace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTracePullback
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 noncomputable section
 open Bundle

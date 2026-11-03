@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

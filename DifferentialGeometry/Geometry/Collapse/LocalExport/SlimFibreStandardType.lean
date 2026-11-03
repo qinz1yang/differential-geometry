@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

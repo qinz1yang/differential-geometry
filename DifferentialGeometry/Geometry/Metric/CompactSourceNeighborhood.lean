@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
+
+@[expose] public section
 
 section
 

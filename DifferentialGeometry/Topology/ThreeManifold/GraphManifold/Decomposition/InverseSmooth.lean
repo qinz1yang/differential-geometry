@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

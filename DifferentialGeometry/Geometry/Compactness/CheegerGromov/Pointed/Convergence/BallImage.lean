@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
+
+@[expose] public section
 
 set_option autoImplicit false
 

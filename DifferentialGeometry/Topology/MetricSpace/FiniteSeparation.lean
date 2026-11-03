@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

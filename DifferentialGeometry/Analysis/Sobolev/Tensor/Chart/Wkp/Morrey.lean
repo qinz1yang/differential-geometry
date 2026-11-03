@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

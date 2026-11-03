@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import DifferentialGeometry.Analysis.Convex.Tensor02PositiveSemidefiniteCone
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import DifferentialGeometry.Analysis.Convex.Tensor02PositiveSemidefiniteCone
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,23 +26,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance parallelTensor02NormedAddCommGroup (x : M) :
+local instance parallelTensor02NormedAddCommGroup (x : M) :
     NormedAddCommGroup (Tensor0SSpace 2 I x) :=
   Tensor0SBundle.tensor0SSpaceNormedAddCommGroup 2 x
 
-private local instance parallelTensor02NormedSpace (x : M) :
+local instance parallelTensor02NormedSpace (x : M) :
     NormedSpace ℝ (Tensor0SSpace 2 I x) :=
   Tensor0SBundle.tensor0SSpaceNormedSpace 2 x
 
-private local instance parallelTensor02AddCommGroup (x : M) :
+local instance parallelTensor02AddCommGroup (x : M) :
     AddCommGroup (Tensor0SSpace 2 I x) :=
   @NormedAddCommGroup.toAddCommGroup _ (parallelTensor02NormedAddCommGroup (I := I) x)
 
-private local instance parallelTensor02Module (x : M) :
+local instance parallelTensor02Module (x : M) :
     Module ℝ (Tensor0SSpace 2 I x) :=
   @NormedSpace.toModule _ _ _ _ (parallelTensor02NormedSpace (I := I) x)
 
-private local instance parallelTensor02TopologicalSpace (x : M) :
+local instance parallelTensor02TopologicalSpace (x : M) :
     TopologicalSpace (Tensor0SSpace 2 I x) :=
   @UniformSpace.toTopologicalSpace _
     (@PseudoMetricSpace.toUniformSpace _

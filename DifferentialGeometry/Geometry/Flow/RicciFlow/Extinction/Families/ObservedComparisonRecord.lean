@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
-import DifferentialGeometry.Analysis.Calculus.DiniComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
+public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

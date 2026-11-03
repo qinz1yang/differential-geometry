@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.Boundary.RegularBand
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
-import DifferentialGeometry.Topology.Manifold.Collar.InverseRescaling
-import DifferentialGeometry.Topology.Manifold.Collar.Rescaling
-import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
-import DifferentialGeometry.Topology.Manifold.RegularLevel.InteriorSublevel
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary.RegularBand
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
+public import DifferentialGeometry.Topology.Manifold.Collar.InverseRescaling
+public import DifferentialGeometry.Topology.Manifold.Collar.Rescaling
+public import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.InteriorSublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

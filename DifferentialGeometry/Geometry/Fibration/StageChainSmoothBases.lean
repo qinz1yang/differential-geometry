@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainBasesApplications
-import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainBasesApplications
+public import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

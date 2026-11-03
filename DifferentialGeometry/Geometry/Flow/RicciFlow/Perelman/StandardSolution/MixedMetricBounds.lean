@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricTimeBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricTimeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

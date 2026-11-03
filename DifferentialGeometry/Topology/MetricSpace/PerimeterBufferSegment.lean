@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.LocalHopfRinow
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.LocalHopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 

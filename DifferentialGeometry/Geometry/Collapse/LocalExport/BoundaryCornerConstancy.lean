@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZero
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalCornerDescent
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZero
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalCornerDescent
+
+@[expose] public section
 
 set_option autoImplicit false
 

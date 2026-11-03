@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Integration.Measure.Estimates.ExponentialTail
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.ExponentialTail
+
+@[expose] public section
 
 noncomputable section
 

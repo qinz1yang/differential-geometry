@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,13 +22,13 @@ private theorem componentMap_cancel
   rw [Continuous.connectedComponentsMap_mk e.continuous x,
     Continuous.connectedComponentsMap_mk e.symm.continuous (e x), e.symm_apply_apply]
 
-private theorem componentMap_mem
+theorem componentMap_mem
     (e : M.Carrier ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin n)), 𝓘(ℝ, EuclideanSpace ℝ (Fin n))⟯ N.Carrier)
     (C : ConnectedComponents M.Carrier) (x : M.componentOpen C) :
     ConnectedComponents.mk (e x.val) = e.continuous.connectedComponentsMap C :=
   congrArg e.continuous.connectedComponentsMap x.property
 
-private theorem componentMap_inv_mem
+theorem componentMap_inv_mem
     (e : M.Carrier ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin n)), 𝓘(ℝ, EuclideanSpace ℝ (Fin n))⟯ N.Carrier)
     (C : ConnectedComponents M.Carrier)
     (y : N.componentOpen (e.continuous.connectedComponentsMap C)) :

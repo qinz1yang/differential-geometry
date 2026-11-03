@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

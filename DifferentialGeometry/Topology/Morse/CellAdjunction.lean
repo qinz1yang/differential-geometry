@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+module
+
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,12 +25,12 @@ theorem cellEmbedding_value (z : ClosedCell k) :
     morseNormalForm_cellMap, Real.sq_sqrt (mul_nonneg (by norm_num) data.epsilon_pos.le)]
   ring
 
-private theorem cellEmbedding_continuous : Continuous (cellEmbedding hk c data) := by
+theorem cellEmbedding_continuous : Continuous (cellEmbedding hk c data) := by
   apply continuousOn_univ.mp
   exact data.χ.continuousOn_toFun.comp (continuous_cellMap _).continuousOn
     (fun z _ ↦ data.closedBall_subset_source _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ z.2))
 
-private theorem cellEmbedding_injective : Function.Injective (cellEmbedding hk c data) := by
+theorem cellEmbedding_injective : Function.Injective (cellEmbedding hk c data) := by
   intro x y hxy
   apply cellMap_injective hk data.ε data.epsilon_pos
   exact data.χ.injOn

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Shell
-import DifferentialGeometry.Analysis.Integration.FiniteCover
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Shell
+
+@[expose] public section
 
 noncomputable section
 

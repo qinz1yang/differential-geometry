@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorParent
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsFromGeometricExports
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCertificate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsWithEdgeParentInInterior
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsFromGeometricExports
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsWithEdgeParentInInterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

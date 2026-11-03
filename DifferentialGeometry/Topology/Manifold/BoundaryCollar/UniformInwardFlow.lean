@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
+
+@[expose] public section
 
 open Set Function Filter Manifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

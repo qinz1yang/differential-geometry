@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitSurface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRepresentation
-import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderFreeGroupClassification
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitSurface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRepresentation
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderFreeGroupClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +22,7 @@ open scoped _root_.Manifold ContDiff
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
-private abbrev CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
+abbrev AncientCylinderDeckClassification.CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
 local notation "OrthogonalThree" => SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient
 local notation "LineIsometry" => ℝ ≃ᵃⁱ[ℝ] ℝ
 local notation "CylinderIsometry" => OrthogonalThree × LineIsometry
@@ -28,7 +30,7 @@ local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 local notation "antipodal" => sphereDiffeo (n := 2)
   (LinearIsometryEquiv.neg ℝ : OrthogonalThree)
 
-private local instance ancientDeckClassificationSphereDimension :
+local instance ancientDeckClassificationSphereDimension :
     Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 
 private theorem ancientDeck_identity_action (p : SphereTwo × ℝ) :
@@ -48,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [IsManifold I ∞ M] in
 private theorem ancientDeck_proj_eq_iff_exists
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover M)
     (rho : FundamentalGroup M (default : M) →* CylinderIsometry)
     (hdeck : ∀ (gamma : FundamentalGroup M (default : M)) (x : SphereTwo) (s : ℝ),
       gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s))
@@ -69,7 +71,7 @@ private theorem ancientDeck_proj_eq_iff_exists
 
 omit [IsManifold I ∞ M] in
 private theorem ancientDeck_proj_eq_iff_two_elements
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover M)
     (rho : FundamentalGroup M (default : M) →* CylinderIsometry)
     (hdeck : ∀ (gamma : FundamentalGroup M (default : M)) (x : SphereTwo) (s : ℝ),
       gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s))
@@ -116,12 +118,12 @@ local instance ancientDeckClassificationBaseSemilocallySimplyConnected :
 theorem ancientKappa_fixed_cylinder_deck_fibres {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (T : ℝ) (hT : 0 < T)
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover F.M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
       (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
-          (mfderiv CylinderI I Psi (x, s) (v, a))
-          (mfderiv CylinderI I Psi (x, s) (w, b)) =
+          (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (v, a))
+          (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b) :
     Function.Surjective (fun p : SphereTwo × ℝ => UniversalCover.proj (Psi p)) ∧
       (((∀ gamma : FundamentalGroup F.M (default : F.M), gamma = 1) ∧
@@ -204,12 +206,12 @@ theorem ancientKappa_null_plane_fixed_cylinder_deck_fibres {kappa : ℝ}
         (F.S.family.metric t₀).inner x₀ w₀ w₀ -
           ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
     (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
-    ∃ T : ℝ, 0 < T ∧ ∃ Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M,
+    ∃ T : ℝ, 0 < T ∧ ∃ Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover F.M,
       (∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
         (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
-            (mfderiv CylinderI I Psi (x, s) (v, a))
-            (mfderiv CylinderI I Psi (x, s) (w, b)) =
+            (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (v, a))
+            (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner x v w + a * b) ∧
       Function.Surjective (fun p : SphereTwo × ℝ => UniversalCover.proj (Psi p)) ∧
       (((∀ gamma : FundamentalGroup F.M (default : F.M), gamma = 1) ∧

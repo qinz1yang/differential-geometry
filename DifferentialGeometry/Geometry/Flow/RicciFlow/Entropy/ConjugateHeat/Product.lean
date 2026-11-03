@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
-import DifferentialGeometry.Geometry.Operator.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

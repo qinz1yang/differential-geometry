@@ -1,11 +1,14 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.Deriv.Support
-import DifferentialGeometry.Analysis.Integration.Integral.CutoffProfile
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityFlux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityHeatDistribution
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Analysis.Integration.Integral.SubtypeSupport
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import DifferentialGeometry.Analysis.Integration.Integral.CutoffProfile
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityFlux
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityHeatDistribution
+public import DifferentialGeometry.Analysis.Integration.Integral.SubtypeSupport
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -20,7 +23,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-private local instance : MeasurableSpace F.M := borel F.M
+local instance instMeasurableSpaceAncientReducedDensityHeatEquation : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
 private theorem tendsto_ancient_cutoff_tensor_mass
@@ -230,7 +233,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-private local instance : MeasurableSpace F.M := borel F.M
+local instance instMeasurableSpaceAncientReducedDensityHeatEquation2 : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
 theorem ancient_perelmanDensity_tensor_weak_eq_in_chart_of_constant_reducedVolume
@@ -325,7 +328,7 @@ theorem ancient_perelmanDensity_tensor_weak_eq_in_chart_of_constant_reducedVolum
   have hi := integrable_ancient_cutoff_flux_slice F hF p F.basepoint ha (r n) ⟨t, ht'⟩
   simpa only [g, u, ζ, ContinuousMap.coe_mk] using hi
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpaceAncientReducedDensityHeatEquation3 : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem ancient_perelmanDensity_weak_eq_in_chart_of_constant_reducedVolume

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import DifferentialGeometry.Analysis.Calculus.SmoothCorner
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import DifferentialGeometry.Analysis.Calculus.SmoothCorner
+
+@[expose] public section
 
 open Set
 open scoped ContDiff

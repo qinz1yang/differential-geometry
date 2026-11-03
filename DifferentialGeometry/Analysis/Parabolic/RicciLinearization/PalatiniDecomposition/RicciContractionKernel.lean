@@ -1,13 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.PointwiseBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LieCovariantDerivative
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ConnectionCommutator
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.RicciContraction
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
-import DifferentialGeometry.Geometry.Operator.RicciLinearization
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.Conversion
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ConnectionCommutator
+public import DifferentialGeometry.Geometry.Operator.RicciLinearization
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 open DifferentialGeometry.Tensor.Multilinear
@@ -98,7 +96,7 @@ lemma norm_add_sq_le_local (g : SmoothRiemannianMetric I M) {r s : ℕ}
       (add_nonneg (norm_nonneg A) (norm_nonneg B)),
     sq_nonneg (‖A‖ - ‖B‖)]
 
-private def backgroundRiemannCommWeightKernel (g₀ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀
+def backgroundRiemannCommWeightKernel (g₀ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀
     2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 (Equiv.swap (1 : Fin 6) 3)

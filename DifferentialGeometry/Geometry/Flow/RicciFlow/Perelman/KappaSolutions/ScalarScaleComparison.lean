@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
+public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance scalarScaleComparisonC1 : IsManifold I 1 M :=
+local instance scalarScaleComparisonC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M]

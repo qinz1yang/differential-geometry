@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyBicollar
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyBicollar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

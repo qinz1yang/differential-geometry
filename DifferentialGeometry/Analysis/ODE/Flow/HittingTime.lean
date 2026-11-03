@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

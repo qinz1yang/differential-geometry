@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionAmbientHopf
+module
+
+public import DifferentialGeometry.Geometry.Thurston.QuaternionAmbientHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 

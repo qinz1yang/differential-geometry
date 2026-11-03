@@ -1,8 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

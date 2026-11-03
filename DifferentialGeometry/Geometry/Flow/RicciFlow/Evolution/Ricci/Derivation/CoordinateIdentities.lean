@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Commutator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateRegularity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelCoordinates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Commutator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateRegularity
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor

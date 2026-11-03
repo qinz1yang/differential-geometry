@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelSetComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelSetOneManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskVocabulary
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalDisks
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LevelSetComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.LevelSetOneManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalDisks
+
+@[expose] public section
 
 open Set Topology
 

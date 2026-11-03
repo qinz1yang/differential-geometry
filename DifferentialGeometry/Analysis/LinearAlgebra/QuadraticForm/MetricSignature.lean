@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

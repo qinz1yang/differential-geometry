@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSource
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceTorusCycle
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSource
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceTorusCycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
+
+@[expose] public section
 
 open Set Topology
 

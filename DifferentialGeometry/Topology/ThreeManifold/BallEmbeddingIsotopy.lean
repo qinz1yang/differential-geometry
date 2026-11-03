@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Reconstruction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingRelativeIsotopy
+module
+
+public import DifferentialGeometry.Topology.Manifold.Reconstruction
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingRelativeIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

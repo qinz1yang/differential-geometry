@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskBundleTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskRimApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
-import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryDiffeomorphism
+module
+
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskRimApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryDiffeomorphism
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

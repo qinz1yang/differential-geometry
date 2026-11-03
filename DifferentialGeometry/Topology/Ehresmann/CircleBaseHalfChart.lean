@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.CircleChartDifferential
-import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChart
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChart
+public import DifferentialGeometry.Geometry.Submersion.BaseDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 

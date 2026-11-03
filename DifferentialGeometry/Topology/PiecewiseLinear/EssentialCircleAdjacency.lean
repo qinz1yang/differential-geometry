@@ -1,5 +1,9 @@
-import Mathlib.Order.Preorder.Finite
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCirclePair
+module
+
+public import Mathlib.Order.Preorder.Finite
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCirclePair
+
+@[expose] public section
 
 open Set
 

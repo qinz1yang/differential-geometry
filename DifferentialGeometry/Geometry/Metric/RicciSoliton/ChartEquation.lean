@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.LinearAlgebra.Basis.Bilinear
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartRegularity
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.LinearAlgebra.Basis.Bilinear
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartRegularity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
+
+@[expose] public section
 
 noncomputable section
 

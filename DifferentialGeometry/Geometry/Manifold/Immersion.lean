@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

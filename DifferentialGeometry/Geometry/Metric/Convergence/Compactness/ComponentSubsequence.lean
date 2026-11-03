@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Bridge
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Bridge
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

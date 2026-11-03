@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierArithmetic
-import DifferentialGeometry.Geometry.Coordinates.SphereEquator
-import DifferentialGeometry.Geometry.Coordinates.SphereHemisphere
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierArithmetic
+public import DifferentialGeometry.Geometry.Coordinates.SphereHemisphere
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -518,7 +520,9 @@ theorem productCarrierSeam_source : productCarrierSeam.source = signedCollarSour
 
 theorem productCarrierSeam_apply (t : Torus) (s : ℝ) :
     productCarrierSeam (t, s) =
-      productCarrierCoordinatesDiffeomorph (productEquatorMap (t.1, s), t.2) := rfl
+      productCarrierCoordinatesDiffeomorph (productEquatorMap (t.1, s), t.2) := by
+  rw [productCarrierSeam, PartialDiffeomorph.trans_apply]
+  rfl
 
 theorem productCarrierSeam_zero (t : Torus) :
     productCarrierSeam (t, 0) =

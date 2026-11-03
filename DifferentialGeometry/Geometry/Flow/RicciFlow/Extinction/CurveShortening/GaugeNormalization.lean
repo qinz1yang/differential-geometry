@@ -1,12 +1,18 @@
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.AddCircleLift
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.CenteredInterval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
-import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
-import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
-import DifferentialGeometry.Analysis.Calculus.UniformConvergence
+module
+
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.AddCircleLift
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.CenteredInterval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
+public import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
+public import DifferentialGeometry.Analysis.Calculus.UniformConvergence
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,11 +1,44 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiffMap
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.VectorField
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.VectorField
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.VectorField.LieBracket
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Logic.Function.CompTypeclasses
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+
+@[expose] public section
 
 set_option autoImplicit false
 

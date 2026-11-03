@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.FiberBundle.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 set_option autoImplicit false
 

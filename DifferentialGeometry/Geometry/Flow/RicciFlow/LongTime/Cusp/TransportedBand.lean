@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Closure
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
+public import DifferentialGeometry.Topology.Closure
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

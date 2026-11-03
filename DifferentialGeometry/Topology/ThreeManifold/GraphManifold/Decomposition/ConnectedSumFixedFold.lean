@@ -1,6 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEReplacement
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeLimit
-import DifferentialGeometry.Geometry.Fibration.StageChainLater
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainEReplacement
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeLimit
+public import DifferentialGeometry.Geometry.Fibration.StageChainLater
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,7 +66,8 @@ theorem stageTwo_mem_base (C : StageChain P Kj Ξ Γ S eg c cw)
           (.inr (.inr (.inl j))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (C.E q)) := by
   obtain ⟨hball, hη, ht, -⟩ := C.limit_point j hv hu.le hV
-  obtain ⟨-, hΔ, -⟩ := C.std
+  have hΔ : 0 < Δ := by
+    linarith only [abs_nonneg (P.edge.coord j.1 q), hη]
   have hrj := hρ j.1
   refine ⟨C.stageTwo_mem_finalBase j hball (by linarith only [hη, hΔ])
     (by linarith only [ht, hΔ]), ?_, ?_⟩

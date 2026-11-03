@@ -1,12 +1,15 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Morse.Chart
-import DifferentialGeometry.Topology.Morse.FlowBox
-import DifferentialGeometry.Topology.Morse.TwoCriticalModel
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerPi1
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
-import DifferentialGeometry.Topology.Morse.IsotopyExtension
-import DifferentialGeometry.Topology.Morse.LevelAnnulus
-import DifferentialGeometry.Topology.Morse.Handle.AttachingCircle
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Morse.Chart
+public import DifferentialGeometry.Topology.Morse.FlowBox
+public import DifferentialGeometry.Topology.Morse.TwoCriticalModel
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerPi1
+public import DifferentialGeometry.Topology.Morse.IsotopyExtension
+public import DifferentialGeometry.Topology.Morse.LevelAnnulus
+public import DifferentialGeometry.Topology.Morse.Handle.AttachingCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

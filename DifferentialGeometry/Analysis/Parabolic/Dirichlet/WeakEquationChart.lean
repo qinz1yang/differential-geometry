@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
+
+@[expose] public section
 
 noncomputable section
 
@@ -115,7 +119,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_integral_chart
     exact integral_mul_smooth_test_eq_integral_chart
       (G.metric t) α (H1ComplDirichletToLp q (u t)) v hv hc
 
-private local instance : MeasurableSpace EuStd :=
+local instance WeakEquationChart.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem IsWeakEvolutionSolution.exists_timeH1_integral_euclidean

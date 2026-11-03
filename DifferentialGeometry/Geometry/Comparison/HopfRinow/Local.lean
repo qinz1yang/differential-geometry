@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.MetricSpace.CompactMinimizingCurve
-import DifferentialGeometry.Topology.MetricSpace.PathVariation
-import DifferentialGeometry.Analysis.Calculus.Variation.Comparison
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CompactMinimizingCurve
+public import DifferentialGeometry.Topology.MetricSpace.PathVariation
+public import DifferentialGeometry.Analysis.Calculus.Variation.Comparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

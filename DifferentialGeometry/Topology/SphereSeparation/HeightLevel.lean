@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.CircleComponents
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.SphereSeparation.HeightTangent
+module
+
+public import DifferentialGeometry.Topology.Manifold.CircleComponents
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
+public import DifferentialGeometry.Topology.SphereSeparation.HeightTangent
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff

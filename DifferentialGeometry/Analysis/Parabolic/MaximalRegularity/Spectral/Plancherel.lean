@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

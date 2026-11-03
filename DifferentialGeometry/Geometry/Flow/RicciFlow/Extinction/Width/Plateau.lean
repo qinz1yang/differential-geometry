@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionTraceLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -654,7 +657,7 @@ private theorem diskReflection_lipschitz : LipschitzWith 1 diskReflection := by
   exact (Complex.isometry_conj.dist_eq _ _).le
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ [IsManifold I ∞ Q] in
-private theorem diskReflection_continuous : Continuous diskReflection :=
+theorem diskReflection_continuous : Continuous diskReflection :=
   diskReflection_lipschitz.continuous
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ [IsManifold I ∞ Q] in

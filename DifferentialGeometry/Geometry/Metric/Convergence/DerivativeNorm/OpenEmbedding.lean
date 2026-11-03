@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

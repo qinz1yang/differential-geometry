@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.NormalCharts
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Existence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Existence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.NormalCharts
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -61,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private def metricCompactnessByComponents (S : PointedRiemannianSeq I)
+def metricCompactnessByComponents (S : PointedRiemannianSeq I)
     (hcomplete : SeqMetricComplete S) (hgeom : SeqBoundedGeometry S) (hinj : BaseInjBound S) :
     MetricCompactLimit S := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E

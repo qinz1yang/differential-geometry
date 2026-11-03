@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialMinimizer
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialMinimizer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -161,7 +162,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance BoundedCurvatureAtDistanceNecks.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskPseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereAnnulus
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskPseudoCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereAnnulus
+
+@[expose] public section
 
 open Set Topology
 

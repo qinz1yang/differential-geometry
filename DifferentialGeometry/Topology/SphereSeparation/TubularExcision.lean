@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarRelativeHomology
-import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarRelativeHomology
+public import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
+
+@[expose] public section
 
 set_option autoImplicit false
 

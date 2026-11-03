@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.LieDerivative.Pairing
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

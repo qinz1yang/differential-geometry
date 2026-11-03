@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Measure.OpenPos
-import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.IteratedSmooth
+module
+
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.IteratedSmooth
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.RealCoordinateChange
-import DifferentialGeometry.Topology.VectorField.Transport
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.RealCoordinateChange
+public import DifferentialGeometry.Topology.VectorField.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set

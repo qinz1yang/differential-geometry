@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CutoffSmoothness
-import DifferentialGeometry.Geometry.Fibration.StageChainE
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CutoffSmoothness
+public import DifferentialGeometry.Geometry.Fibration.StageChainE
+
+@[expose] public section
 
 set_option autoImplicit false
 

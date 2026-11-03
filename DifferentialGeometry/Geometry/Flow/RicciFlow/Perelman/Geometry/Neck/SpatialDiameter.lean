@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarDiameter
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarDiameter
+public import DifferentialGeometry.Geometry.Neck.Spatial
+
+@[expose] public section
 
 set_option autoImplicit false
 

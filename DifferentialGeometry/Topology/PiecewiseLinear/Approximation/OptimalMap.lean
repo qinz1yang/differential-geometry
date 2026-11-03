@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
-import DifferentialGeometry.Geometry.Affine.AffineSpan
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+public import DifferentialGeometry.Geometry.Affine.AffineSpan
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

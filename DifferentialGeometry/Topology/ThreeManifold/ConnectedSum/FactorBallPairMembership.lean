@@ -1,11 +1,15 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Calculus.FDeriv.Pi
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.Data.Nat.Nth
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,15 +19,15 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 universe u v
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FactorBallPairMembership.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
   (m : OrientedBallChart M.toClosedOrientedManifold) (e c d : OrientedBallChart N.toClosedOrientedManifold)
   (a : BoundaryAttachment)
   (c' d' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hc' : ∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+  (hc' : ∀ x ∈ Metric.closedBall (0 : FactorBallPairMembership.E3) 2, ∃ hx,
     c'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩)
-  (hd' : ∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+  (hd' : ∀ x ∈ Metric.closedBall (0 : FactorBallPairMembership.E3) 2, ∃ hx,
     d'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨d.chart x, hx⟩)
 
 include hc' in

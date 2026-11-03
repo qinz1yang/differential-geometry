@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Manifold.ModelLinearHomeomorphDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.ModelLinearHomeomorphDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

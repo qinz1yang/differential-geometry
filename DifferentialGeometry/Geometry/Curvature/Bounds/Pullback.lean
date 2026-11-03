@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+
+@[expose] public section
 
 set_option autoImplicit false
 

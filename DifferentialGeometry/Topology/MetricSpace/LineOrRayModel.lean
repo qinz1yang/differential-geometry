@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.MetricSpace.Antilipschitz
-import Mathlib.Topology.Order.Monotone
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 

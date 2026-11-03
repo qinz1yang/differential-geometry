@@ -1,10 +1,15 @@
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.Analysis.Fourier.Convolution
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Fourier.LpCompatibility
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.SpatialIntegrationByParts
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Resolvent
+module
+
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Analysis.Fourier.Convolution
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Fourier.LpCompatibility
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.SpatialIntegrationByParts
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Resolvent
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +23,7 @@ variable {V : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
 
-private def spaceDir (v : V) : WithLp 2 (ℝ × V) :=
+def spaceDir (v : V) : WithLp 2 (ℝ × V) :=
   WithLp.toLp 2 (0, v)
 
 private noncomputable def sourceSch (f : ℝ × V → ℝ)

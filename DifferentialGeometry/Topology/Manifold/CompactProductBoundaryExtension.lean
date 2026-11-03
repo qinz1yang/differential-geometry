@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalExtension
-import DifferentialGeometry.Topology.Manifold.ProductBoundaryExtension
-import DifferentialGeometry.Topology.Manifold.SmoothExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalExtension
+public import DifferentialGeometry.Topology.Manifold.ProductBoundaryExtension
+public import DifferentialGeometry.Topology.Manifold.SmoothExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

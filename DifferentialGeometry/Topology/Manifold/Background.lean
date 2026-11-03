@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 noncomputable section
 

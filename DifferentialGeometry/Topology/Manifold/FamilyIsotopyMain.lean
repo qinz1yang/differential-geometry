@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.FamilyIsotopyFlow
-import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyFlow
+public import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Topology.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 

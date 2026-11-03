@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
-import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
+public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

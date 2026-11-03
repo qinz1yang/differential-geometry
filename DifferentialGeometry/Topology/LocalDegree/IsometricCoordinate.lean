@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+module
+
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
+public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.RankStrataApplications
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankStrataApplications
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
+
+@[expose] public section
 
 set_option autoImplicit false
 

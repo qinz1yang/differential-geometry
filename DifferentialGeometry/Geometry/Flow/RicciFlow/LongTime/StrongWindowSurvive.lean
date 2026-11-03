@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpliceSurvivorExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryCollar
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceBand
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceBand
+
+@[expose] public section
 
 set_option autoImplicit false
 

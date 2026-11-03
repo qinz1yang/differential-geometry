@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
+abbrev FilledPantsGeometryIsometries.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 def pairingDiffeo (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (t : ℝ) :

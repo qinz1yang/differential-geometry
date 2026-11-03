@@ -1,21 +1,25 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Geometry.Manifold.DerivationBundle
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.RingTheory.Derivation.Lie
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothCurveGerm
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothCurveGerm
+
+@[expose] public section
 
 set_option autoImplicit false
 

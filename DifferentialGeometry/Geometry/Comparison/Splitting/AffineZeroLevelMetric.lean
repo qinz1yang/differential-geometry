@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowIsometry
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionProduct
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowIsometry
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [T2Space M] in
-private theorem immersionPullInner_pos
+theorem immersionPullInner_pos
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
@@ -36,7 +39,7 @@ private theorem immersionPullInner_pos
     (g.pos (f x) (mfderiv I J f x v)
       (fun hz => hv (hinj x (hz.trans (map_zero (mfderiv I J f x)).symm))))
 
-private def immersionPullbackMetric
+def immersionPullbackMetric
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : ContMDiff I J ∞ f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x)) :

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
-import DifferentialGeometry.Analysis.Integration.GaussianVolumeBound
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
+public import DifferentialGeometry.Analysis.Integration.GaussianVolumeBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.ContinuousOn
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogEnergy
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
-import DifferentialGeometry.Analysis.Integration.Measure.WeightedChebyshev
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogEnergy
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
+public import DifferentialGeometry.Analysis.Integration.Measure.WeightedChebyshev
+
+@[expose] public section
 
 noncomputable section
 

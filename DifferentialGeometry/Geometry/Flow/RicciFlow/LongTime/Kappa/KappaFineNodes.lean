@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

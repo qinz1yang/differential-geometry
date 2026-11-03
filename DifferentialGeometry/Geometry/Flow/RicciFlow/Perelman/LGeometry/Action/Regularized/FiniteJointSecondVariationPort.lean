@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FiniteJointAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HNewLimWired
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
-import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HNewLimWired
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
+public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

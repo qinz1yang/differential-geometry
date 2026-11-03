@@ -1,12 +1,17 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.Locality
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+public import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+public import DifferentialGeometry.Geometry.Metric.Convergence.Locality
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 section
 

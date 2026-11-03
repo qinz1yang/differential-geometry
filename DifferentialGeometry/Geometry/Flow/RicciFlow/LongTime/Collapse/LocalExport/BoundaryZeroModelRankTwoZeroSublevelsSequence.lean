@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
-import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeEligibility
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelConstruction
-import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsCollarAndLocalChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
+public import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeEligibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsCollarAndLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactClassification
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactClassification
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
+
+@[expose] public section
 
 noncomputable section
 

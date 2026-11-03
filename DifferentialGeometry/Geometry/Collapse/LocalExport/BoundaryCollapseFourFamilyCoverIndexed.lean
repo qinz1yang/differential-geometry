@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseFourFamilyCover
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyInputs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

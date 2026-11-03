@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

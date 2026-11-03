@@ -6,12 +6,16 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.PolygonalJordan
-import DifferentialGeometry.External.Schoenflies.ModelCurve
-import DifferentialGeometry.External.Schoenflies.SimpleArc
-import DifferentialGeometry.External.Schoenflies.SquareMover
-import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
-import DifferentialGeometry.External.Schoenflies.UniformBound
+module
+
+public import DifferentialGeometry.External.Schoenflies.PolygonalJordan
+public import DifferentialGeometry.External.Schoenflies.ModelCurve
+public import DifferentialGeometry.External.Schoenflies.SimpleArc
+public import DifferentialGeometry.External.Schoenflies.SquareMover
+public import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
+public import DifferentialGeometry.External.Schoenflies.UniformBound
+
+@[expose] public section
 
 /-!
 # Scaffolding for the arc-complement theorem

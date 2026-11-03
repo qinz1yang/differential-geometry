@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import DifferentialGeometry.Geometry.Bundle.Frame
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import DifferentialGeometry.Geometry.Bundle.Frame
+
+@[expose] public section
 
 noncomputable section
 

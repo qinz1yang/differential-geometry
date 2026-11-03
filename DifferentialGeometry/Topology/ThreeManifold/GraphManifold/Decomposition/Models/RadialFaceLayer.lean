@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialFaceModels
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialFaceModels
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

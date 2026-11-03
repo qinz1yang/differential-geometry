@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

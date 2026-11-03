@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Analysis.Calculus.Deriv.Add
-import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

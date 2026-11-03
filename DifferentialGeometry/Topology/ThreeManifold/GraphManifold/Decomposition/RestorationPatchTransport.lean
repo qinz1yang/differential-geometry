@@ -1,4 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularFibreRestoration
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularFibreRestoration
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
+import all DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

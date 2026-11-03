@@ -1,5 +1,9 @@
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set
 

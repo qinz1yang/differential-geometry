@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Combinatorics.LineMultiplicity
-import DifferentialGeometry.Topology.Manifold.CollarPartitionError
+module
+
+public import DifferentialGeometry.Topology.Combinatorics.LineMultiplicity
+public import DifferentialGeometry.Topology.Manifold.CollarPartitionError
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

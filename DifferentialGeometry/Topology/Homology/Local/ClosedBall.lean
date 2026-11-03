@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homeomorph.SphereAffine
-import DifferentialGeometry.Topology.Homology.Local.Translation
-import DifferentialGeometry.Topology.Homotopy.SphereRadial
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.SphereAffine
+public import DifferentialGeometry.Topology.Homology.Local.Translation
+public import DifferentialGeometry.Topology.Homotopy.SphereRadial
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +15,7 @@ section Metric
 variable {E : Type u} [PseudoMetricSpace E] (a : E) (r : ℝ)
   {k : Type u} [Ring k] (A : ModuleCat.{u} k)
 
-private theorem closedBallBoundary_mapsTo (p : E) (hp : p ∈ ball a r) :
+theorem closedBallBoundary_mapsTo (p : E) (hp : p ∈ ball a r) :
     MapsTo (Subtype.val : closedBall a r → E) {y : closedBall a r | y.val ∈ sphere a r}
       ({p}ᶜ : Set E) := by
   intro y hy he
@@ -32,7 +36,7 @@ end Metric
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (a : E) (r : ℝ) (hr : 0 < r)
 
-private def closedBallBoundaryHomeomorph :
+def closedBallBoundaryHomeomorph :
     sphere (0 : E) 1 ≃ₜ {y : closedBall a r | y.val ∈ sphere a r} :=
   (sphereAffineHomeomorph a r hr).trans {
     toFun := fun y => ⟨⟨y.val,sphere_subset_closedBall y.property⟩,y.property⟩

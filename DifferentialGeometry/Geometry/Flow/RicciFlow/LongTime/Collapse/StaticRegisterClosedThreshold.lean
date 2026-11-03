@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGateUniverse
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterClosedThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGateUniverse
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterClosedThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+
+@[expose] public section
 
 set_option autoImplicit false
 

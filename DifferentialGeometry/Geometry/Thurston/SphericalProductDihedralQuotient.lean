@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

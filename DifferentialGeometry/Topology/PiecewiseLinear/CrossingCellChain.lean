@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleCellChain
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleMarkedCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCellChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleMarkedCell
+
+@[expose] public section
 
 open Set
 

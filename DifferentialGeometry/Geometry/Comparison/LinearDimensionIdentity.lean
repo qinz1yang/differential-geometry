@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
-import DifferentialGeometry.Geometry.Metric.TangentLinearDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
+public import DifferentialGeometry.Geometry.Metric.TangentLinearDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

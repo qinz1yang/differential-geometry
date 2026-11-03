@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Submanifold.CalculusGeometryFrontier
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersionGauss
+module
+
+public import DifferentialGeometry.Geometry.Submanifold.CalculusGeometryFrontier
+public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersionGauss
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

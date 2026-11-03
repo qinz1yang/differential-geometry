@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Analysis.Calculus.Retraction.Compact
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Compact
+
+@[expose] public section
 
 noncomputable section
 

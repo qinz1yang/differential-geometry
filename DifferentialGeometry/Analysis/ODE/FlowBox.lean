@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Real
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

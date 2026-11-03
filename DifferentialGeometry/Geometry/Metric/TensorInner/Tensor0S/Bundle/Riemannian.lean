@@ -1,13 +1,17 @@
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
+module
+
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private instance bundleDualTopologicalSpace (s : ℕ) (b : M) :
+instance bundleDualTopologicalSpace (s : ℕ) (b : M) :
     TopologicalSpace (Tensor0SSpace s I b →L[ℝ] ℝ) :=
   ContinuousLinearMap.topologicalSpace
     (𝕜₁ := ℝ) (𝕜₂ := ℝ) (σ := RingHom.id ℝ)

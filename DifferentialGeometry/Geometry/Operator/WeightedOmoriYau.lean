@@ -1,8 +1,11 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+
+@[expose] public section
 
 set_option autoImplicit false
 

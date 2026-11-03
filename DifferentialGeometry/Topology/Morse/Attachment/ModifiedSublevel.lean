@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
+
+@[expose] public section
 
 open scoped Topology BigOperators ContDiff
 
@@ -1617,7 +1621,7 @@ theorem continuousOn_modifiedCollarHomotopy_sublevel {n k : ℕ} (hk : k ≤ n)
       exact hr3.symm
   · exact (continuous_snd.comp continuous_id).continuousOn.mono (by intro p hp; exact hp.1)
 
-private theorem lowerCellUnion_subset_modifiedSublevel {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
+theorem lowerCellUnion_subset_modifiedSublevel {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) {y : MorseModel n} (hy : y ∈ lowerCellUnion hk c ε) :
     modifiedNormalForm hk c ε δ y ≤ c - ε := by
   rcases hy with hf | hcell
@@ -1627,7 +1631,7 @@ private theorem lowerCellUnion_subset_modifiedSublevel {n k : ℕ} (hk : k ≤ n
     rw [← hx]
     exact modifiedNormalForm_cell_mem_lower hk c ε δ hε hδ x
 
-private noncomputable def modifiedCollarRetractionC {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
+noncomputable def modifiedCollarRetractionC {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) :
     C({y : MorseModel n // modifiedNormalForm hk c ε δ y ≤ c - ε}, lowerUnion hk c ε) :=
   ⟨fun y => ⟨modifiedCollarRetraction hk c ε y.1,
@@ -1639,7 +1643,7 @@ private noncomputable def modifiedCollarRetractionC {n k : ℕ} (hk : k ≤ n) (
       exact (continuousOn_iff_continuous_domRestrict).1 (continuousOn_modifiedCollarRetraction_sublevel hk c ε δ)
     exact (Topology.IsInducing.subtypeVal.continuous_iff).2 hcont⟩
 
-private noncomputable def modifiedCollarInclusionC {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
+noncomputable def modifiedCollarInclusionC {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) :
     C(lowerUnion hk c ε, {y : MorseModel n // modifiedNormalForm hk c ε δ y ≤ c - ε}) :=
   ⟨fun y => ⟨y.1, lowerCellUnion_subset_modifiedSublevel hk c ε δ hε hδ y.2⟩, by

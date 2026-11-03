@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.FirstCloudPlaneField
-import DifferentialGeometry.Geometry.Fibration.StageNearMarkers
-import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstCloudPlaneField
+public import DifferentialGeometry.Geometry.Fibration.StageNearMarkers
+public import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

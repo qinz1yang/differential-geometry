@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
+module
+
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
+
+@[expose] public section
 
 noncomputable section
 

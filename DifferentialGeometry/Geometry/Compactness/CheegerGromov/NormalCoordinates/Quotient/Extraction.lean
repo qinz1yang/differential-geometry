@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.TransitionCompatibility
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.BoundedImage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Metric
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceDiffeomorphs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceImage
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.TransitionCompatibility
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.BoundedImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Metric
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceDiffeomorphs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceImage
+
+@[expose] public section
 
 section
 

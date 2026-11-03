@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Tactic.Abel
-import Mathlib.Topology.MetricSpace.Contracting
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Mathlib.Tactic.Abel
+public import Mathlib.Topology.MetricSpace.Contracting
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,7 +36,7 @@ theorem approximatesLinearOn_id_add {E : Type*} [NormedAddCommGroup E] [NormedSp
     exact key
   exact key'
 
-private theorem subsingleton_or_lt_inv_nnnorm_refl_symm {E : Type*} [NormedAddCommGroup E]
+theorem subsingleton_or_lt_inv_nnnorm_refl_symm {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {c : ℝ≥0} (hc : c < 1) :
     Subsingleton E ∨
       c < ‖(((ContinuousLinearEquiv.refl ℝ E).symm : E ≃L[ℝ] E) : E →L[ℝ] E)‖₊⁻¹ := by

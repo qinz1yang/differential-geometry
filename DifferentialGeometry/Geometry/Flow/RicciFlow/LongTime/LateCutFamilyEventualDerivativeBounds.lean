@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromNoCapWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromNoCapWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

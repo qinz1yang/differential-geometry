@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryJointConstruction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarHeightAlignment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsCollarAndLocalChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarHeightAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

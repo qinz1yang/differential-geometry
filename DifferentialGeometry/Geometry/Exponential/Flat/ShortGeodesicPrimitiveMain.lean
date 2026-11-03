@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicPrimitive
-import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusClosedGeodesic
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.TorusClosedGeodesic
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

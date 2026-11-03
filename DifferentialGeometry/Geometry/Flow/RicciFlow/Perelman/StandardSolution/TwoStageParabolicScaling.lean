@@ -1,7 +1,10 @@
-import Mathlib.Algebra.Order.Group.Pointwise.Interval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

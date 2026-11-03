@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.BranchFinite
-import DifferentialGeometry.Geometry.Operator.CutoffSupport
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchFinite
+public import DifferentialGeometry.Geometry.Operator.CutoffSupport
+
+@[expose] public section
 
 noncomputable section
 

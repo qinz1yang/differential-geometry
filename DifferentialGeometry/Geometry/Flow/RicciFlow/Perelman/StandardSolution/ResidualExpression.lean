@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalCurvatureEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpression
-import DifferentialGeometry.Geometry.Neck.ResidualExpression
-import DifferentialGeometry.Geometry.Neck.CurvatureExpression
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalCurvatureEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpression
+public import DifferentialGeometry.Geometry.Neck.ResidualExpression
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

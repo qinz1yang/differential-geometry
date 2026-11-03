@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+
+@[expose] public section
 
 set_option autoImplicit false
 

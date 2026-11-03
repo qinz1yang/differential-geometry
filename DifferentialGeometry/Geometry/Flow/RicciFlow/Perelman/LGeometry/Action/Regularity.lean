@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
+
+@[expose] public section
 
 noncomputable section
 

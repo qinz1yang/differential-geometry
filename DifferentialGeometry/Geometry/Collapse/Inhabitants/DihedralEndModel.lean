@@ -1,7 +1,16 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientTautological
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientTautological
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+import all DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
+import all DifferentialGeometry.Geometry.Metric.DistancePullback
+import all DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -35,7 +44,7 @@ private theorem dihedralEndRawMetric_invariant (ε : ℝ) (hε : 0 < ε) (γ : c
       exact cylinderDiagonalDiffeomorph_apply x
     rw [heq]
     exact dihedralThinCylinderMetric_invariant ε (1 / 2) hε (by norm_num) _
-private theorem dihedralEndRawMetric_compatible (ε : ℝ) (hε : 0 < ε) :
+theorem dihedralEndRawMetric_compatible (ε : ℝ) (hε : 0 < ε) :
     metricFiberCompatible (dihedralThinCylinderMetric ε (1 / 2) hε (by norm_num))
       cylinderDiagonalQuotientMap cylinderDiagonalQuotientMap_isLocalDiffeomorph :=
   metricFiberCompatible_quotientMk_of_invariant _ (dihedralEndRawMetric_invariant ε hε)
@@ -202,10 +211,8 @@ theorem exists_dihedralEndCone (ε : ℝ) (hε : 0 < ε) (p : dihedralEndCarrier
 
 open _root_.Bundle DifferentialGeometry.Topology.VectorBundle
 
-private abbrev EndFiber := RealProjectiveTautologicalFiber (A := EuclideanSpace ℝ (Fin 3))
-open private projectiveQuotient_isLocalHomeomorph
-  tautologicalLocalTrivialization tautologicalSectionTrivializationInv
-  tautologicalSectionTrivializationInv_apply
+abbrev EndFiber := RealProjectiveTautologicalFiber (A := EuclideanSpace ℝ (Fin 3))
+open private tautologicalSectionTrivializationInv_apply
 from DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
 local instance dihedralEndTautologicalContinuous : IsContinuousRiemannianBundle ℝ EndFiber := by
   refine ⟨fun p => innerSL ℝ, ?_, fun p v w => rfl⟩

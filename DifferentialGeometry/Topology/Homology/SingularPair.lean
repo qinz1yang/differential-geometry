@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Homology.QuasiIso
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Topology.Homotopy.Contractible
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Homology.QuasiIso
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Topology.Homotopy.Contractible
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex
 

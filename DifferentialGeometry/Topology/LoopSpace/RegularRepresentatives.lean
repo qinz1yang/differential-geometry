@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
-import DifferentialGeometry.Topology.LoopSpace.RegularContractible
-import DifferentialGeometry.Topology.LoopSpace.SmoothRepresentatives
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
+public import DifferentialGeometry.Topology.LoopSpace.RegularContractible
+public import DifferentialGeometry.Topology.LoopSpace.SmoothRepresentatives
+
+@[expose] public section
 
 noncomputable section
 

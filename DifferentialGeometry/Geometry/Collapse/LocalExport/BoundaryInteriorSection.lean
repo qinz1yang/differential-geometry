@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+import all Mathlib.Analysis.Calculus.Implicit
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallAccuracy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallAccuracy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
+
+@[expose] public section
 
 set_option autoImplicit false
 

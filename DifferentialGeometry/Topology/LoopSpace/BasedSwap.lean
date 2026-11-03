@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
+
+@[expose] public section
 
 noncomputable section
 

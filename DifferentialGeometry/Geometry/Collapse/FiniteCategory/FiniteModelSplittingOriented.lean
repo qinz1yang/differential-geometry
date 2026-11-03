@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

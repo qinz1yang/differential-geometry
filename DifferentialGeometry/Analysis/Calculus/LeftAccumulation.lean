@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.RCLike.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

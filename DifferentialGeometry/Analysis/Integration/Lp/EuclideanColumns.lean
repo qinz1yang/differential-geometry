@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Integration.Lp.PiLp
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Integration.Lp.PiLp
+
+@[expose] public section
 
 noncomputable section
 

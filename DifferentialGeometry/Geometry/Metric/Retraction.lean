@@ -1,8 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Exponential.Retraction
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Geometry.Exponential.Retraction
+
+@[expose] public section
 
 noncomputable section
 

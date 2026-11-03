@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryMetricWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.QuadraticComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryMetricWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransport
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

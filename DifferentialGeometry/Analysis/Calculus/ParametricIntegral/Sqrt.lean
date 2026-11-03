@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 noncomputable section
 

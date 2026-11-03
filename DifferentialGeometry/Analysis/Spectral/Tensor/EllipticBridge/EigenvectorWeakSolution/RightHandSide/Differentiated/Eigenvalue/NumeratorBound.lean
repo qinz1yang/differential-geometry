@@ -1,9 +1,49 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.HigherOrderSobolevBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.ArbitraryOrderChartSobolev
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.NumeratorBound
-import DifferentialGeometry.Analysis.Estimates.WeightedSums
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.CompactSupport
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.HigherOrderSobolevBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.ArbitraryOrderChartSobolev
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.NumeratorBound
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.CompactSupport
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -124,6 +164,33 @@ lemma iteratedWeakSobolevNorm_sub_le
     rw [h_smul, wkpNorm_const_smul (d := Module.finrank ℝ E) (by norm_num) hΩ hv (-1)]
     simp
   rw [h_neg_eq]
+
+omit [CompleteSpace E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma sharp_wkpNorm_add_sub_add_add_le
+    {K : ℕ} {Ω : Set EuclN} (hΩ : IsOpen Ω)
+    {u v w x y : EuclN → ℝ}
+    (hu : MemWkp (d := Module.finrank ℝ E) K 2 u Ω)
+    (hv : MemWkp (d := Module.finrank ℝ E) K 2 v Ω)
+    (hw : MemWkp (d := Module.finrank ℝ E) K 2 w Ω)
+    (hx : MemWkp (d := Module.finrank ℝ E) K 2 x Ω)
+    (hy : MemWkp (d := Module.finrank ℝ E) K 2 y Ω) :
+    iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
+        (fun z => u z + v z - w z + x z + y z) Ω ≤
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 u Ω +
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 v Ω +
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 w Ω +
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 x Ω +
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 y Ω := by
+  have huv := MemWkp.add (d := Module.finrank ℝ E) (by norm_num) hΩ hu hv
+  have huvw := MemWkp.sub (d := Module.finrank ℝ E) (by norm_num) hΩ huv hw
+  have huvwx := MemWkp.add (d := Module.finrank ℝ E) (by norm_num) hΩ huvw hx
+  have h₁ := wkpNorm_add_le (d := Module.finrank ℝ E) (by norm_num) hΩ hu hv
+  have h₂ := iteratedWeakSobolevNorm_sub_le (E := E) hΩ huv hw
+  have h₃ := wkpNorm_add_le (d := Module.finrank ℝ E) (by norm_num) hΩ huvw hx
+  have h₄ := wkpNorm_add_le (d := Module.finrank ℝ E) (by norm_num) hΩ huvwx hy
+  exact h₄.trans (add_le_add
+    (h₃.trans (add_le_add (h₂.trans (add_le_add h₁ (le_refl _)))
+      (le_refl _))) (le_refl _))
 
 omit [CompleteSpace E] in
 lemma eigenvectorChartIteratedPartial_memWkp
@@ -1045,72 +1112,8 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
     exact hmul_mem (densityOnEuclid_contDiffOn (I := I) g α)
       h_chosen_mem h_chosen_ae_zero
   rw [h_num_eq]
-  set sAB : EuclN → ℝ := fun y => layerA y + layerB y with hsAB_def
-  set sABC : EuclN → ℝ := fun y => sAB y - layerC y with hsABC_def
-  set sABCD : EuclN → ℝ := fun y => sABC y + layerD y with hsABCD_def
-  have hAB_mem : MemWkp (d := Module.finrank ℝ E) K 2 sAB
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    MemWkp.add (d := Module.finrank ℝ E) (by norm_num) hΩ_open hA_mem hB_mem
-  have hABC_mem : MemWkp (d := Module.finrank ℝ E) K 2 sABC
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    MemWkp.sub (d := Module.finrank ℝ E) (by norm_num) hΩ_open hAB_mem hC_mem
-  have hABCD_mem : MemWkp (d := Module.finrank ℝ E) K 2 sABCD
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    MemWkp.add (d := Module.finrank ℝ E) (by norm_num) hΩ_open hABC_mem hD_mem
-  have h_sAB_le : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sAB
-      (chartTargetEuclid (I := I) (M := M) α) ≤
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerA
-          (chartTargetEuclid (I := I) (M := M) α)
-        + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerB
-          (chartTargetEuclid (I := I) (M := M) α) :=
-    wkpNorm_add_le (d := Module.finrank ℝ E) (by norm_num) hΩ_open hA_mem hB_mem
-  have h_sABC_le : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sABC
-      (chartTargetEuclid (I := I) (M := M) α) ≤
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sAB
-          (chartTargetEuclid (I := I) (M := M) α)
-        + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerC
-          (chartTargetEuclid (I := I) (M := M) α) :=
-    iteratedWeakSobolevNorm_sub_le hΩ_open hAB_mem hC_mem
-  have h_sABCD_le : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sABCD
-      (chartTargetEuclid (I := I) (M := M) α) ≤
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sABC
-          (chartTargetEuclid (I := I) (M := M) α)
-        + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerD
-          (chartTargetEuclid (I := I) (M := M) α) :=
-    wkpNorm_add_le (d := Module.finrank ℝ E) (by norm_num) hΩ_open hABC_mem hD_mem
-  have h_split : (fun y => layerA y + layerB y - layerC y + layerD y
-        + layerE y) = (fun y => sABCD y + layerE y) := rfl
-  have h_tri :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => layerA y + layerB y - layerC y + layerD y + layerE y)
-          (chartTargetEuclid (I := I) (M := M) α)
-        ≤ iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerA
-            (chartTargetEuclid (I := I) (M := M) α)
-          + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerB
-            (chartTargetEuclid (I := I) (M := M) α)
-          + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerC
-            (chartTargetEuclid (I := I) (M := M) α)
-          + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerD
-            (chartTargetEuclid (I := I) (M := M) α)
-          + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerE
-            (chartTargetEuclid (I := I) (M := M) α) := by
-    rw [h_split]
-    have h_outer : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => sABCD y + layerE y)
-        (chartTargetEuclid (I := I) (M := M) α) ≤
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sABCD
-            (chartTargetEuclid (I := I) (M := M) α)
-          + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerE
-            (chartTargetEuclid (I := I) (M := M) α) :=
-      wkpNorm_add_le (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-        hABCD_mem hE_mem
-    refine le_trans h_outer ?_
-    refine add_le_add ?_ (le_refl _)
-    refine le_trans h_sABCD_le ?_
-    refine add_le_add ?_ (le_refl _)
-    refine le_trans h_sABC_le ?_
-    refine add_le_add ?_ (le_refl _)
-    exact h_sAB_le
+  have h_tri := sharp_wkpNorm_add_sub_add_add_le (E := E)
+    hΩ_open hA_mem hB_mem hC_mem hD_mem hE_mem
   refine le_trans h_tri ?_
   let x5 : Fin 5 → ℝ≥0∞ := ![
     iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerA

@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Normed.Order.Lattice
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Set

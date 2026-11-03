@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.NullSets
-import DifferentialGeometry.Analysis.Calculus.Rademacher
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.NullSets
+public import DifferentialGeometry.Analysis.Calculus.Rademacher
+
+@[expose] public section
 
 noncomputable section
 

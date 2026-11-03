@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

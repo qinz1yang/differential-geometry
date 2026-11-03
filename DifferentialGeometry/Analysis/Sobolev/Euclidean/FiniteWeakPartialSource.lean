@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication
+
+@[expose] public section
 
 noncomputable section
 

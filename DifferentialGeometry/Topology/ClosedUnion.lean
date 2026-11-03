@@ -1,5 +1,9 @@
-import Mathlib.Order.CompleteLattice.Finset
-import Mathlib.Topology.Closure
+module
+
+public import Mathlib.Order.CompleteLattice.Finset
+public import Mathlib.Topology.Closure
+
+@[expose] public section
 
 open Set
 

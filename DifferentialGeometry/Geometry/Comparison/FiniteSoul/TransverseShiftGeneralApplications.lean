@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGeneral
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGeneral
+
+@[expose] public section
 
 set_option autoImplicit false
 

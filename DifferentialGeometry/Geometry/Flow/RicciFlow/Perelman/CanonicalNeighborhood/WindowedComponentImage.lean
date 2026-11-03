@@ -1,7 +1,10 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalDomain
-import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalDomain
+public import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

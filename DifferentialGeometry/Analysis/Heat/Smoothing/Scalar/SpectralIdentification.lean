@@ -1,8 +1,38 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
-import DifferentialGeometry.Geometry.Connection.Laplacian.RankZero
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.TensorField.RankZero
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
+public import DifferentialGeometry.Geometry.Connection.Laplacian.RankZero
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Archimedean.Real.Hom
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.MeasureTheory.Function.L2Space
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply separableFormAt
   separableFormAt_apply tensorInnerPointwise tensorInnerPointwise_0s_zero_arity)

@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LpPower
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LpPower
+
+@[expose] public section
 
 noncomputable section
 

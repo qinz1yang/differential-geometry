@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.CurvatureControlledSecondOrder
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.CurvatureControlledSecondOrder
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Elliptic

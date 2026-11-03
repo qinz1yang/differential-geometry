@@ -1,7 +1,9 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DiskAutomorphismR5
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationR5
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.FactorRigidity
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.FactorRigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

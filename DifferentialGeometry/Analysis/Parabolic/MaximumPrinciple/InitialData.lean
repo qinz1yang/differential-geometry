@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.ManifoldBoundary
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.ManifoldBoundary
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
+
+@[expose] public section
 
 set_option autoImplicit false
 

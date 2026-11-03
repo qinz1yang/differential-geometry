@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
-import Mathlib.Analysis.Convolution
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
+public import Mathlib.Analysis.Convolution
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private def horospherePoint (h : ℝ) (hh : 0 < h) (z : ℂ) : Hyperboloid E₃ where
+def horospherePoint (h : ℝ) (hh : 0 < h) (z : ℂ) : Hyperboloid E₃ where
   time := h / 2 + 1 / (2 * h) + h * ‖z‖ ^ 2 / 8
   space := WithLp.toLp 2 ![-h / 2 + 1 / (2 * h) + h * ‖z‖ ^ 2 / 8,
     h / 2 * z.re, h / 2 * z.im]
@@ -21,21 +25,21 @@ private def horospherePoint (h : ℝ) (hh : 0 < h) (z : ℂ) : Hyperboloid E₃ 
     field_simp
     ring
 
-private theorem horospherePoint_height (h : ℝ) (hh : 0 < h) (z : ℂ) :
+theorem horospherePoint_height (h : ℝ) (hh : 0 < h) (z : ℂ) :
     (horospherePoint h hh z).time - (horospherePoint h hh z).space 0 = h := by
   change (h / 2 + 1 / (2 * h) + h * ‖z‖ ^ 2 / 8) -
     (-h / 2 + 1 / (2 * h) + h * ‖z‖ ^ 2 / 8) = h
   ring
 
-private def horosphereCoordinate (h : ℝ) (x : Hyperboloid E₃) : ℂ :=
+def horosphereCoordinate (h : ℝ) (x : Hyperboloid E₃) : ℂ :=
   (2 / h : ℝ) • (⟨x.space 1, x.space 2⟩ : ℂ)
 
-private theorem horosphereCoordinate_point (h : ℝ) (hh : 0 < h) (z : ℂ) :
+theorem horosphereCoordinate_point (h : ℝ) (hh : 0 < h) (z : ℂ) :
     horosphereCoordinate h (horospherePoint h hh z) = z := by
   apply Complex.ext <;> simp only [horosphereCoordinate, horospherePoint, Complex.smul_re,
     Complex.smul_im, smul_eq_mul] <;> change 2 / h * (h / 2 * _) = _ <;> field_simp
 
-private theorem horospherePoint_coordinate (h : ℝ) (hh : 0 < h)
+theorem horospherePoint_coordinate (h : ℝ) (hh : 0 < h)
     (x : {x : Hyperboloid E₃ // x.time - x.space 0 = h}) :
     horospherePoint h hh (horosphereCoordinate h x.val) = x.val := by
   have hsheet := x.val.time_sq_sub_inner_self
@@ -65,7 +69,7 @@ private theorem horospherePoint_coordinate (h : ℝ) (hh : 0 < h)
     simp only [horosphereCoordinate, Complex.smul_im, smul_eq_mul]
     field_simp
 
-private theorem continuous_horosphereCoordinate (h : ℝ) : Continuous (horosphereCoordinate h) := by
+theorem continuous_horosphereCoordinate (h : ℝ) : Continuous (horosphereCoordinate h) := by
   have h₁ := (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 1).comp
     (continuous_space (E := E₃))
   have h₂ := (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 2).comp
@@ -80,7 +84,7 @@ private theorem continuous_horosphereCoordinate (h : ℝ) : Continuous (horosphe
   unfold horosphereCoordinate
   exact (continuous_const : Continuous (fun _ : Hyperboloid E₃ => (2 / h : ℝ))).smul (he.symm ▸ hc)
 
-private theorem continuous_horospherePoint (h : ℝ) (hh : 0 < h) :
+theorem continuous_horospherePoint (h : ℝ) (hh : 0 < h) :
     Continuous (horospherePoint h hh) := by
   apply continuous_induced_rng.mpr
   change Continuous (fun z : ℂ =>

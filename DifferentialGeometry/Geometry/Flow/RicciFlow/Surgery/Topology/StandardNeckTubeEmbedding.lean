@@ -1,26 +1,13 @@
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
-import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckRegularity
-import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.OpenSphereCylinder
-import DifferentialGeometry.Topology.Manifold.ParametrizationDerivative
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCylinderEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCylinderEmbedding
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -48,7 +35,7 @@ private theorem cylinderEmbedding_apply_tube (z : TubeDomain) :
     cylinderEmbedding (z.1, (z.2 : ℝ)) = standardNeckTubeFun z :=
   cylinderEmbedding_spec.2 z
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance StandardNeckTubeEmbedding.instFactLtRealNegOfNat_differentialGeometry_1 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private def neckTubeInclusion (z : TubeDomain) : Sphere 2 × ℝ :=
   (z.1, (z.2 : ℝ))

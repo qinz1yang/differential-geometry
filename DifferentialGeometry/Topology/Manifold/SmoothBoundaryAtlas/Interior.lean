@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

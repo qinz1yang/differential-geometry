@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugTwoComponentsTopology
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugZeroImage
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugTwoComponentsTopology
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugZeroImage
+
+@[expose] public section
 
 set_option autoImplicit false
 

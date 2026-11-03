@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonTriangleLimit
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonTriangleLimit
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

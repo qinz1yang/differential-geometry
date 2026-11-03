@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.CovariantDerivative
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.CovariantDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

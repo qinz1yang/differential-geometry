@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.CauchySecondOrder
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.CauchySecondOrder
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

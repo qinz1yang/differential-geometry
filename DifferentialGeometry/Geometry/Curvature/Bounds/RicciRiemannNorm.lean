@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

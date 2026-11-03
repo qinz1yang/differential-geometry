@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -73,7 +76,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private local instance spatialNeckC1 : IsManifold I 1 N :=
+local instance spatialNeckC1 : IsManifold I 1 N :=
   IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
 
 def spatialNeckScale (h : SmoothRiemannianMetric I N) (p : N) : ℝ :=

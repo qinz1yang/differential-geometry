@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabSelectionContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsContradiction
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabSelectionContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsContradiction
+
+@[expose] public section
 
 set_option autoImplicit false
 

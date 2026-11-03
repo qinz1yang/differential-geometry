@@ -1,9 +1,12 @@
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
@@ -80,7 +83,7 @@ theorem cotangentToDualLinear_injective {x : M} :
   have h0 := congrArg (fun L : Module.Dual Real (TangentSpace I x) => L (v 0)) h
   simpa [cotangentToDualLinear, cotangentToDual_apply, hv] using h0
 
-private noncomputable def tangentDualToCLM {x : M}
+noncomputable def tangentDualToCLM {x : M}
     (α : Module.Dual Real (TangentSpace I x)) : TangentSpace I x →L[Real] Real :=
   LinearMap.toContinuousLinearMap α
 

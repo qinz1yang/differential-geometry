@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.Busemann
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.Busemann
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
-import DifferentialGeometry.Geometry.Exponential.NormalBall.RadialIsometry
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.RadialIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

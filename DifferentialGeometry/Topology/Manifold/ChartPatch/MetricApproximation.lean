@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
-import DifferentialGeometry.Topology.MetricSpace.ApproximationBallCapture
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
+public import DifferentialGeometry.Topology.MetricSpace.ApproximationBallCapture
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimCircle
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimCircle
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

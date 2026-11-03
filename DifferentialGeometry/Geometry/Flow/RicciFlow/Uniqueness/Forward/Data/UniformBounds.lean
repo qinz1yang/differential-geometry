@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Regularity
-import DifferentialGeometry.Geometry.Curvature.Components.Trace
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Regularity
+public import DifferentialGeometry.Geometry.Curvature.Components.Trace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

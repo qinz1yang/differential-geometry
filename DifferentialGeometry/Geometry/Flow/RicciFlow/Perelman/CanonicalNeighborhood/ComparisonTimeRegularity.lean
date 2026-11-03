@@ -1,7 +1,33 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Nontrivial.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.DedekindDomain.Basic
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance comparisonTimeComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance comparisonTimeComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem MetricComparisonOn.jet_contDiffOn_of_solutions
     {D₁ D₂ : RealTimeInterval}

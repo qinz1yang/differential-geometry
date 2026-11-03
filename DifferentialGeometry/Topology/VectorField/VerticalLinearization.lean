@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Analysis.Calculus.VectorField
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Calculus.VectorField
+
+@[expose] public section
 
 set_option autoImplicit false
 

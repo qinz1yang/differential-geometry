@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Viscosity.Differentiability
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LocalExtr.SmoothTest
+public import DifferentialGeometry.Analysis.Calculus.Rademacher
+
+@[expose] public section
 
 noncomputable section
 

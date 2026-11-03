@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Geometry.Curvature.MetricDifference
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+public import DifferentialGeometry.Geometry.Curvature.MetricDifference
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPortShrinkApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTori
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPortShrinkApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTori
+
+@[expose] public section
 
 set_option autoImplicit false
 

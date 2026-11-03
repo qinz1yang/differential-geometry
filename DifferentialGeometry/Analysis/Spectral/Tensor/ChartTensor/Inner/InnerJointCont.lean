@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
-import DifferentialGeometry.Analysis.Calculus.ContinuousQuadraticForm
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
+public import DifferentialGeometry.Analysis.Calculus.ContinuousQuadraticForm
+
+@[expose] public section
 
 noncomputable section
 

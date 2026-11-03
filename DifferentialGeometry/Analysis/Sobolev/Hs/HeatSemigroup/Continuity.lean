@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Hs.Density.FiniteSupport
-import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Extension
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Hs.Density.FiniteSupport
+public import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Extension
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

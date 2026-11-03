@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+
+@[expose] public section
 
 noncomputable section
 

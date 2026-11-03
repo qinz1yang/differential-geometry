@@ -1,8 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCutCapEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedMetricCutCapEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricTransport
-import DifferentialGeometry.Topology.Manifold.WorldBridges
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCutCapEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedMetricCutCapEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricTransport
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCutCapEvent
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeBoundaryComponents
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreBoundaryOrientation
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreInducedBoundaryOrientation
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OrientedFiniteCutCapGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -60,7 +68,7 @@ variable {M : Type u} [hTopology : TopologicalSpace M] [T2Space M] [hCharts : Ch
 local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 
-private local instance : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+local instance MetricEventOn.instLocallyPathConnectedSpace_differentialGeometry : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
 local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded hL hδ f hf hdisj R
 

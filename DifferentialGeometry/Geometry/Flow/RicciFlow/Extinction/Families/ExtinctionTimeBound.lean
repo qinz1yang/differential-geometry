@@ -1,20 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedWidthDini
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerWidthExtinction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedComparisonRecord
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedWidthDini
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.ODE.ScalarThreshold
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
-import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
-import DifferentialGeometry.Topology.LoopSpace.Loops
-import DifferentialGeometry.Topology.Manifold.Background
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerWidthExtinction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedWidthDini
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

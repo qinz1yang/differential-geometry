@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RouteWLateSequence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RouteWLateSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

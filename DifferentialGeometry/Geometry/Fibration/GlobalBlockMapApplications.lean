@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+module
+
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

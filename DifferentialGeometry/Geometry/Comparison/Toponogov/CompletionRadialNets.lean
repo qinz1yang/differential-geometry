@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
-import DifferentialGeometry.Geometry.Metric.Distance.Completion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
+public import DifferentialGeometry.Geometry.Metric.Distance.Completion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

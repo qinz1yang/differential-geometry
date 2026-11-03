@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.CutoffExtension
-import DifferentialGeometry.Geometry.Comparison.Variation.Variation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciContinuityInMetricTime
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.FlowRegularity
-import DifferentialGeometry.Geometry.Flow.Metric
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciContinuityInMetricTime
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.FlowRegularity
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+import all DifferentialGeometry.Geometry.Flow.Metric
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
-open private spatial_pushforward_chartCoord_contMDiffAt from
-  DifferentialGeometry.Geometry.Flow.Metric
+open DifferentialGeometry.Geometry (spatial_pushforward_chartCoord_contMDiffAt)
 
 namespace DifferentialGeometry.RicciFlow
 

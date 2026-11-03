@@ -1,4 +1,28 @@
-import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
+module
+
+public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,17 +32,17 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev Cylinder := S2 × ℝ
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev SphereTangentialExtension.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev SphereTangentialExtension.S2 := Metric.sphere (0 : SphereTangentialExtension.E3) 1
+abbrev SphereTangentialExtension.Cylinder := SphereTangentialExtension.S2 × ℝ
+abbrev SphereTangentialExtension.IC := (𝓡 2).prod 𝓘(ℝ)
+private local instance : Fact (Module.finrank ℝ SphereTangentialExtension.E3 = 2 + 1) := ⟨by simp⟩
 
-private def sphereAxialSuspension
-    (J : ℝ → S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
-    (hJ : ContMDiff (𝓘(ℝ).prod (𝓡 2)) (𝓡 2) ∞ (fun q : ℝ × S2 => J q.1 q.2))
-    (hJi : ContMDiff (𝓘(ℝ).prod (𝓡 2)) (𝓡 2) ∞ (fun q : ℝ × S2 => (J q.1).symm q.2))
-    (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ χ) : Cylinder ≃ₘ⟮IC, IC⟯ Cylinder where
+def sphereAxialSuspension
+    (J : ℝ → SphereTangentialExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTangentialExtension.S2)
+    (hJ : ContMDiff (𝓘(ℝ).prod (𝓡 2)) (𝓡 2) ∞ (fun q : ℝ × SphereTangentialExtension.S2 => J q.1 q.2))
+    (hJi : ContMDiff (𝓘(ℝ).prod (𝓡 2)) (𝓡 2) ∞ (fun q : ℝ × SphereTangentialExtension.S2 => (J q.1).symm q.2))
+    (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ χ) : SphereTangentialExtension.Cylinder ≃ₘ⟮SphereTangentialExtension.IC, SphereTangentialExtension.IC⟯ SphereTangentialExtension.Cylinder where
   toFun p := (J (χ p.2) p.1, p.2)
   invFun p := ((J (χ p.2)).symm p.1, p.2)
   left_inv p := Prod.ext ((J (χ p.2)).symm_apply_apply p.1) rfl
@@ -29,21 +53,21 @@ private def sphereAxialSuspension
     (hJi.comp ((hχ.contMDiff.comp contMDiff_snd).prodMk contMDiff_fst)).prodMk contMDiff_snd
 
 theorem exists_supported_diffeomorph_eq_sphere_map_on_strip
-    (η : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (hη : sphereDiffeomorphDegree η = 1)
+    (η : SphereTangentialExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTangentialExtension.S2) (hη : sphereDiffeomorphDegree η = 1)
     (a b l u : ℝ) (hla : l < a) (hbu : b < u) :
-    ∃ F : Cylinder ≃ₘ⟮IC, IC⟯ Cylinder,
-      (∀ (p : S2) (s : ℝ), s ∈ Icc a b → F (p, s) = (η p, s)) ∧
-      (∀ p : Cylinder, (F p).2 = p.2) ∧
-      ∃ S : Set Cylinder, IsCompact S ∧ S ⊆ univ ×ˢ Ioo l u ∧
+    ∃ F : SphereTangentialExtension.Cylinder ≃ₘ⟮SphereTangentialExtension.IC, SphereTangentialExtension.IC⟯ SphereTangentialExtension.Cylinder,
+      (∀ (p : SphereTangentialExtension.S2) (s : ℝ), s ∈ Icc a b → F (p, s) = (η p, s)) ∧
+      (∀ p : SphereTangentialExtension.Cylinder, (F p).2 = p.2) ∧
+      ∃ S : Set SphereTangentialExtension.Cylinder, IsCompact S ∧ S ⊆ univ ×ˢ Ioo l u ∧
         EqOn F id Sᶜ ∧ EqOn F.symm id Sᶜ := by
   obtain ⟨J, hJ, hJi, hJ0, hJ1⟩ := (sphereDiffeomorphDegree_eq_one_iff_isotopy η).mp hη
   obtain ⟨χ, hχ, hcχ, hχone, hχsupp, _⟩ := DifferentialGeometry.Analysis.exists_bump_compact
     isCompact_Icc isOpen_Ioo (show Icc a b ⊆ Ioo l u from fun s hs => ⟨hla.trans_le hs.1, hs.2.trans_lt hbu⟩)
-  let A : ℝ → S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2 := fun t => J (1 - t)
+  let A : ℝ → SphereTangentialExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTangentialExtension.S2 := fun t => J (1 - t)
   have ht : ContMDiff (𝓘(ℝ).prod (𝓡 2)) (𝓘(ℝ).prod (𝓡 2)) ∞
-      (fun q : ℝ × S2 => (1 - q.1, q.2)) := (contMDiff_const.sub contMDiff_fst).prodMk contMDiff_snd
+      (fun q : ℝ × SphereTangentialExtension.S2 => (1 - q.1, q.2)) := (contMDiff_const.sub contMDiff_fst).prodMk contMDiff_snd
   let F := sphereAxialSuspension A (hJ.comp ht) (hJi.comp ht) χ hχ
-  have hzero : A 0 = Diffeomorph.refl (𝓡 2) S2 ∞ := by simpa only [A, sub_zero] using hJ1
+  have hzero : A 0 = Diffeomorph.refl (𝓡 2) SphereTangentialExtension.S2 ∞ := by simpa only [A, sub_zero] using hJ1
   refine ⟨F, ?_, fun _ => rfl, univ ×ˢ tsupport χ, isCompact_univ.prod hcχ,
     prod_mono subset_rfl hχsupp, ?_, ?_⟩
   · intro p s hs

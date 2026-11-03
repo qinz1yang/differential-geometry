@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import DifferentialGeometry.Topology.PiecewiseLinear.Cone
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Analysis.Convex.Frontier
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
+public import DifferentialGeometry.Analysis.Convex.Frontier
+
+@[expose] public section
 
 open Set Topology
 

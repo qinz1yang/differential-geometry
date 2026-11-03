@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalizationStability
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalizationStability
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

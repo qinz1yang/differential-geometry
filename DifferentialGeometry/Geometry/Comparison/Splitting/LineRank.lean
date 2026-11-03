@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Geometry.Comparison.Splitting.IntrinsicLine
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.IntrinsicLine
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

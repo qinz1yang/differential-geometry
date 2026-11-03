@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelFunction
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGoodExists
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancelFunction
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGoodExists
+
+@[expose] public section
 
 open Set
 

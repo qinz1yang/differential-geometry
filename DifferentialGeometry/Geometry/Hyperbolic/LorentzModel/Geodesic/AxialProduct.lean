@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialQuotient
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialQuotient
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +18,7 @@ open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
 
 variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1))
 
-private local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction (by omega) Γ
+local instance AxialProduct.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction (by omega) Γ
 
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "Q" => MulAction.orbitRel.Quotient Γ (HUpper (m + 1))
@@ -81,7 +85,7 @@ theorem axisOffCoreFlow_add (s t : ℝ) (z : O) : Fₒ s (Fₒ t z) = Fₒ (s + 
 theorem axisLogSinhRadius_axisOffCoreFlow (t : ℝ) (z : O) : τ (Fₒ t z) = τ z + t :=
   log_sinh_quotientAxisDistance_quotientAxisRadialFlow m Γ ξ η hne hpair t z.property
 
-private def axisSectionToOffCore (z : S) : O :=
+def axisSectionToOffCore (z : S) : O :=
   ⟨z.val, by
     intro hz
     have hzero := (quotientAxisDistance_eq_zero_iff_mem_image_axis m Γ ξ η hne hpair z.val).mpr hz
@@ -102,11 +106,11 @@ section Smooth
 
 variable [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper (m + 1))]
 
-private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+local instance AxialProduct.instProperlyDiscontinuousSMulSubtypePOHAddNatOfNatMemSubgroupHUpper : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ
     (isDiscrete_iff_discreteTopology.mpr inferInstance)
 
-private local instance : ContinuousConstSMul Γ (HUpper (m + 1)) :=
+local instance AxialProduct.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : ContinuousConstSMul Γ (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance : ContMDiffConstSMul I ∞ Γ (HUpper (m + 1)) :=
@@ -172,7 +176,7 @@ theorem surjective_mfderiv_axisLogSinhRadius (z : O) :
   rw [map_smul, hv]
   simp only [smul_eq_mul, mul_one]
 
-private theorem section_submersion (z : O) :
+theorem section_submersion (z : O) :
     _root_.Manifold.IsSubmersionAtOfComplement (Fin m → ℝ) I 𝓘(ℝ, ℝ) ∞ τ z := by
   have h := Topology.Manifold.isSubmersionAtOfComplement_of_surjective_mfderiv
     τ (contMDiff_axisLogSinhRadius m Γ ξ η hne hpair) z
@@ -182,7 +186,7 @@ private theorem section_submersion (z : O) :
   exact h.trans_F L
 
 @[instance_reducible]
-private def axisSectionFiberChartedSpace : ChartedSpace (Fin m → ℝ) {z : O // τ z = 0} :=
+def axisSectionFiberChartedSpace : ChartedSpace (Fin m → ℝ) {z : O // τ z = 0} :=
   Topology.Manifold.submersionFiberChartedSpace τ 0
     (fun z _ => section_submersion m Γ ξ η hne hpair z)
 
@@ -194,22 +198,22 @@ def axisSectionChartedSpace : ChartedSpace (Fin m → ℝ) S :=
 local notation "J" => 𝓘(ℝ, Fin m → ℝ)
 local notation "L" => {z : O // τ z = 0}
 
-private local instance : ChartedSpace (Fin m → ℝ) L := axisSectionFiberChartedSpace m Γ ξ η hne hpair
+local instance instChartedSpaceAxialProduct : ChartedSpace (Fin m → ℝ) L := axisSectionFiberChartedSpace m Γ ξ η hne hpair
 
 private theorem axisSectionFiber_isManifold : IsManifold J ∞ L :=
   Topology.Manifold.submersionFiberIsManifold τ 0
     (fun z _ => section_submersion m Γ ξ η hne hpair z)
 
-private local instance : IsManifold J ∞ L := axisSectionFiber_isManifold m Γ ξ η hne hpair
+local instance instIsManifoldAxialProduct : IsManifold J ∞ L := axisSectionFiber_isManifold m Γ ξ η hne hpair
 
-private local instance : ChartedSpace (Fin m → ℝ) S := axisSectionChartedSpace m Γ ξ η hne hpair
+local instance AxialProduct.instChartedSpaceForallFinRealSubtypeQuotientPOHAddNatOfNatMemSubgroupHUpperEqQuotientAxisDistanceArsinh : ChartedSpace (Fin m → ℝ) S := axisSectionChartedSpace m Γ ξ η hne hpair
 
 theorem axisSection_isManifold : IsManifold J ∞ S :=
   Manifold.Homeomorph.instIsManifoldPullback (axisSectionFiberHomeomorph m Γ ξ η hne hpair)
 
 private local instance : IsManifold J ∞ S := axisSection_isManifold m Γ ξ η hne hpair
 
-private def axisSectionFiberDiffeomorph : S ≃ₘ⟮J, J⟯ L :=
+def axisSectionFiberDiffeomorph : S ≃ₘ⟮J, J⟯ L :=
   Manifold.Homeomorph.pullbackDiffeomorph (axisSectionFiberHomeomorph m Γ ξ η hne hpair)
 
 private theorem contMDiff_sectionToOffCore : ContMDiff J I ∞ (axisSectionToOffCore m Γ ξ η hne hpair) := by
@@ -221,13 +225,13 @@ theorem contMDiff_axisSection_inclusion : ContMDiff J I ∞ (Subtype.val : S →
   contMDiff_subtype_val.comp (contMDiff_sectionToOffCore m Γ ξ η hne hpair)
 
 omit [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper (m + 1))] in
-private theorem retraction_height (z : O) : τ (Fₒ (-τ z) z) = 0 := by
+theorem retraction_height (z : O) : τ (Fₒ (-τ z) z) = 0 := by
   rw [axisLogSinhRadius_axisOffCoreFlow, add_neg_cancel]
 
-private def axisFiberRetraction (z : O) : L :=
+def axisFiberRetraction (z : O) : L :=
   ⟨Fₒ (-τ z) z, retraction_height m Γ ξ η hne hpair z⟩
 
-private theorem contMDiff_axisFiberRetraction : ContMDiff I J ∞ (axisFiberRetraction m Γ ξ η hne hpair) := by
+theorem contMDiff_axisFiberRetraction : ContMDiff I J ∞ (axisFiberRetraction m Γ ξ η hne hpair) := by
   apply (Topology.Manifold.contMDiff_submersionFiber_iff τ 0
     (fun z _ => section_submersion m Γ ξ η hne hpair z) _).mpr
   apply (Manifold.contMDiff_subtypeVal_comp_iff O _).mp
@@ -236,7 +240,7 @@ private theorem contMDiff_axisFiberRetraction : ContMDiff I J ∞ (axisFiberRetr
   exact (contMDiff_quotientAxisRadialFlow m Γ ξ η hne hpair
     (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))).comp hp
 
-private theorem contMDiff_sectionFlow :
+theorem contMDiff_sectionFlow :
     ContMDiff ((J).prod 𝓘(ℝ, ℝ)) I ∞
       (fun z : S × ℝ => Fₒ z.2 (axisSectionToOffCore m Γ ξ η hne hpair z.1)) := by
   apply (Manifold.contMDiff_subtypeVal_comp_iff O _).mp

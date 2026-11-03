@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
-import DifferentialGeometry.Analysis.Sobolev.Chart.CutoffPullbackLp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevSupportPromotion
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeLift
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CutoffPullbackLp
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeLift
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,7 +30,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance instMeasurableSpaceWeakPartialCutoff : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 omit [NeZero n] [CompactSpace M] [T2Space M] [IsManifold I_hs ∞ M] in

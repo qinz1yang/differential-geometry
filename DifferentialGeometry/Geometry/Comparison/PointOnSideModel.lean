@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.AngleShortening
-import DifferentialGeometry.Geometry.Comparison.ModelSide
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AngleShortening
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
+
+@[expose] public section
 
 set_option autoImplicit false
 

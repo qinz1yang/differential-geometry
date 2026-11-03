@@ -3,21 +3,25 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.FDeriv.Pow
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.Horospherical
 
-private def coordinate (i : Fin 3) : (Fin 3 → ℝ) →L[ℝ] ℝ :=
+def coordinate (i : Fin 3) : (Fin 3 → ℝ) →L[ℝ] ℝ :=
   ContinuousLinearMap.proj i
 
 def point (x : Fin 3 → ℝ) : Fin 4 → ℝ :=

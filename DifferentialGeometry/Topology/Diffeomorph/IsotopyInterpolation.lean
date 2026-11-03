@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.ConvexOpen
-import DifferentialGeometry.Topology.Diffeomorph.SphereCollar
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.ConvexOpen
+public import DifferentialGeometry.Topology.Diffeomorph.SphereCollar
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

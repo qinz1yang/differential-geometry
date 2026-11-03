@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckDistance
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckDistance
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold

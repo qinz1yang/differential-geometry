@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingInverseComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingInverseComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

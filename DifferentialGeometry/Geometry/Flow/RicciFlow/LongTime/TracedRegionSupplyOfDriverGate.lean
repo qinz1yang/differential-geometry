@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionRegularCrossing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R4FrameSupply
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionRegularCrossing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R4FrameSupply
+
+@[expose] public section
 
 set_option autoImplicit false
 

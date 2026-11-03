@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
+public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

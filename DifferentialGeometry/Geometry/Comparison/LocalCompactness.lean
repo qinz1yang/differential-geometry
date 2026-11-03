@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CompactRadialTarget
-import DifferentialGeometry.Geometry.Comparison.PairedCompactPatch
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CompactRadialTarget
+public import DifferentialGeometry.Geometry.Comparison.PairedCompactPatch
+
+@[expose] public section
 
 set_option autoImplicit false
 

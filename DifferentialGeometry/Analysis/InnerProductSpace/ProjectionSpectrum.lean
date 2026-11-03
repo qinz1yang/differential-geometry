@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

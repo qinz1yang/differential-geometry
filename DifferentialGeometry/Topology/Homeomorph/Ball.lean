@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 open Set Metric
 

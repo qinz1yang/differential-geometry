@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.LocalFrameInverse
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.LocalFrameInverse
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

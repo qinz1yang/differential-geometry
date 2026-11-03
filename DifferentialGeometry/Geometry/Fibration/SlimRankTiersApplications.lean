@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
+
+@[expose] public section
 
 set_option autoImplicit false
 

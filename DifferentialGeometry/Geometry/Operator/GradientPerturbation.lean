@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Operator.MetricComparison
-import DifferentialGeometry.Analysis.InnerProductSpace.DualNormComparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Operator.MetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

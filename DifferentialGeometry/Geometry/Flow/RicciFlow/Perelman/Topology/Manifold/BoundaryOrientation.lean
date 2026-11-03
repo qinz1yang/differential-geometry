@@ -1,12 +1,21 @@
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.LinearAlgebra.Basis.Prod
-import Mathlib.LinearAlgebra.Alternating.Curry
-import Mathlib.Tactic.FinCases
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Boundary.Normal.Outward
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Topology.Manifold.HypersurfaceOrientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+module
+
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import Mathlib.LinearAlgebra.Alternating.Curry
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.RCLike.Lemmas
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Topology.Covering.Sections
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.LinearAlgebra.Basis.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -43,7 +52,7 @@ private theorem normalFirstBasis_succ (e : (ℝ × F) ≃ₗ[ℝ] E) (b : Basis 
   simp [Basis.prod_apply]
 
 
-private def normalFirstContraction (e : (ℝ × F) ≃ₗ[ℝ] E) :
+def normalFirstContraction (e : (ℝ × F) ≃ₗ[ℝ] E) :
     (E [⋀^Fin (m + 1)]→ₗ[ℝ] ℝ) →ₗ[ℝ] (F [⋀^Fin m]→ₗ[ℝ] ℝ) where
   toFun form := (form.curryLeft (e (1, 0))).compLinearMap
     (e.toLinearMap.comp (LinearMap.inr ℝ ℝ F))
@@ -55,7 +64,7 @@ private theorem normalFirstContraction_apply (e : (ℝ × F) ≃ₗ[ℝ] E)
     normalFirstContraction e form v =
       form (Matrix.vecCons (e (1, 0)) (fun i => e (0, v i))) := rfl
 
-private theorem normalFirstContraction_ne_zero (e : (ℝ × F) ≃ₗ[ℝ] E)
+theorem normalFirstContraction_ne_zero (e : (ℝ × F) ≃ₗ[ℝ] E)
     (b : Basis (Fin m) ℝ F) (form : E [⋀^Fin (m + 1)]→ₗ[ℝ] ℝ) (hform : form ≠ 0) :
     normalFirstContraction e form ≠ 0 := by
   intro hz
@@ -87,7 +96,7 @@ theorem normalFirstOrientation_basis_independent (e : (ℝ × F) ≃ₗ[ℝ] E)
     normalFirstOrientation e b o = normalFirstOrientation e b' o := rfl
 
 
-private def normalFirstReflection : (ℝ × F) ≃ₗ[ℝ] (ℝ × F) :=
+def normalFirstReflection : (ℝ × F) ≃ₗ[ℝ] (ℝ × F) :=
   (LinearEquiv.neg ℝ : ℝ ≃ₗ[ℝ] ℝ).prodCongr (LinearEquiv.refl ℝ F)
 
 private theorem normalFirstContraction_reflect (e : (ℝ × F) ≃ₗ[ℝ] E)

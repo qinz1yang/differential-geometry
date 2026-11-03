@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.BombieriGiusti
-import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Supremum
-import DifferentialGeometry.Analysis.HoleFilling
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.BombieriGiusti
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Supremum
+
+@[expose] public section
 
 set_option autoImplicit false
 

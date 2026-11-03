@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+module
+
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+
+@[expose] public section
 
 noncomputable section
 

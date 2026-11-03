@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzDistortion
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzDistortion
+
+@[expose] public section
 
 noncomputable section
 

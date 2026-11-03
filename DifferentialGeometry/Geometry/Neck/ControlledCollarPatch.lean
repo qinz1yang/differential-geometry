@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CollarScaleEstimate
-import DifferentialGeometry.Geometry.Neck.CollarPartition
-import DifferentialGeometry.Geometry.Neck.CollarPatch
-import DifferentialGeometry.Geometry.Neck.ScaleComparison
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CollarScaleEstimate
+public import DifferentialGeometry.Geometry.Neck.CollarPartition
+public import DifferentialGeometry.Geometry.Neck.CollarPatch
+public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Topology

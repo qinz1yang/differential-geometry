@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+module
+
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+
+@[expose] public section
 
 noncomputable section
 

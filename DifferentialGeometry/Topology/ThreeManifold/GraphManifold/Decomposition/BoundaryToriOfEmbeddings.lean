@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarOfEmbedding
-import DifferentialGeometry.Topology.Collar
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarOfEmbedding
+public import DifferentialGeometry.Topology.Collar
+
+@[expose] public section
 
 set_option autoImplicit false
 

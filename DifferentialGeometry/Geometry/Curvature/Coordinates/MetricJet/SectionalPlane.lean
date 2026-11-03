@@ -1,7 +1,13 @@
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPlane
+module
+
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPlane
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

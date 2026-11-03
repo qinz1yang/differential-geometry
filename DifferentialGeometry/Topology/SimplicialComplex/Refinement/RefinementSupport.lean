@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

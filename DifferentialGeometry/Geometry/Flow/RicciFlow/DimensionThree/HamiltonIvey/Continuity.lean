@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Matrix.Hermitian
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.FiberRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Transport
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Analysis.Matrix.Hermitian
+public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.FiberRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Transport
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowScale
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

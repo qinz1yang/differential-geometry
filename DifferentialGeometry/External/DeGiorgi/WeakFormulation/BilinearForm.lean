@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.External.DeGiorgi.Poincare
-import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
+public import DifferentialGeometry.External.DeGiorgi.Poincare
+public import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+
+@[expose] public section
 
 /-!
 # Weak Formulation: Bilinear Form And Right-Hand Sides

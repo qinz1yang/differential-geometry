@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeRegularity
+
+@[expose] public section
 
 noncomputable section
 

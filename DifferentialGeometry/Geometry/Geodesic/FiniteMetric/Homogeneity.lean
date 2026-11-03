@@ -1,4 +1,40 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric
+import all DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainLater
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainLater
+
+@[expose] public section
 
 set_option autoImplicit false
 

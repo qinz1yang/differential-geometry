@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalBoundaryRegularity
-import DifferentialGeometry.Geometry.Coordinates.ConformalEnergy
-import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
-import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalBoundaryRegularity
+public import DifferentialGeometry.Geometry.Coordinates.ConformalEnergy
+public import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
+public import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Metric Manifold

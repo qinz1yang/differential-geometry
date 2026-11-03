@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
+
+@[expose] public section
 
 section
 

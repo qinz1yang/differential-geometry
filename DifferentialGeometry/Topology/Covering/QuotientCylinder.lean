@@ -1,8 +1,12 @@
-import Mathlib.Topology.Instances.AddCircle.Defs
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Algebra.Group.Quotient
+module
+
+public import Mathlib.Topology.Instances.AddCircle.Defs
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Algebra.Group.Quotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

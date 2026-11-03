@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+@[expose] public section
 
 noncomputable section
 

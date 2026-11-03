@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Geometry.Measure.Area.Convergence
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Convergence
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
+
+@[expose] public section
 
 section
 

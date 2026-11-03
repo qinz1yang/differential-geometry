@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
+
+@[expose] public section
 
 noncomputable section
 

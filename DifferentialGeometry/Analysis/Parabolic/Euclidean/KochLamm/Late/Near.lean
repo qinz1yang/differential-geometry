@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.HolderConvolution
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Kernel
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.HolderConvolution
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Kernel
+
+@[expose] public section
 
 noncomputable section
 

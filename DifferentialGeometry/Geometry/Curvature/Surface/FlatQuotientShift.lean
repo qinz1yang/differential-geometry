@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.StrictConvexSpace
-import Mathlib.Topology.MetricSpace.IsometricSMul
+module
+
+public import Mathlib.Analysis.Convex.StrictConvexSpace
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+
+@[expose] public section
 
 set_option autoImplicit false
 

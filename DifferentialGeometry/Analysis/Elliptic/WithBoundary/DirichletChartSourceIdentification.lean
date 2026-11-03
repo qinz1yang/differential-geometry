@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Integration.Lp.SmoothPairing
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.CompactSource
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.Lp.SmoothPairing
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CompactSource
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletChartSourceIdentification.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem integral_chart_tensor_test_of_smooth

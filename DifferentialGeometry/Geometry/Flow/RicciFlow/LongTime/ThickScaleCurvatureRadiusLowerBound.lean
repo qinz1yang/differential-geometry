@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleScalarLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleLowerBound
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleScalarLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Coordinates.Connection.ChangeOfBasis
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Coordinates.Connection.ChangeOfBasis
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+
+@[expose] public section
 
 noncomputable section
 

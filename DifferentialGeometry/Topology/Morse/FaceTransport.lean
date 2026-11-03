@@ -1,8 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportField
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportInvariance
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportNeighborhoods
-import DifferentialGeometry.Topology.FiberBundle.DiskFibre
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Topology.Ehresmann.FaceTransportNeighborhoods
+public import DifferentialGeometry.Topology.FiberBundle.DiskFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

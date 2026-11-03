@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homotopy.Map
-import DifferentialGeometry.Topology.LoopSpace.RegularHomotopyClasses
-import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
+module
+
+public import DifferentialGeometry.Topology.Homotopy.Map
+public import DifferentialGeometry.Topology.LoopSpace.RegularHomotopyClasses
+public import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
+
+@[expose] public section
 
 noncomputable section
 

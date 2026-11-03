@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalWeakForm
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
-import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalWeakForm
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
+
+@[expose] public section
 
 noncomputable section
 
@@ -99,7 +103,7 @@ variable {M : Type*} [TopologicalSpace M]
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) := borel _
 private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance DirichletWeakFormChart.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
@@ -269,7 +273,7 @@ private theorem chartVossWeylLaplacian_chartPullback
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
   rfl
 
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletWeakFormChart.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem integral_mul_chartPullback_eq_integral_euclidean

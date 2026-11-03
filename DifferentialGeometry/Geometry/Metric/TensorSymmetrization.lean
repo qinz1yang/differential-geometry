@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 

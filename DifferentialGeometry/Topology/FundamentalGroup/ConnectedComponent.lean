@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.Connected.ComponentIn
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+
+@[expose] public section
 
 set_option autoImplicit false
 

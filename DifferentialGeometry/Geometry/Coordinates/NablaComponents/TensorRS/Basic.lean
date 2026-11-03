@@ -1,28 +1,16 @@
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TensorRS
-import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
-import DifferentialGeometry.Geometry.TensorField.Field
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Operator

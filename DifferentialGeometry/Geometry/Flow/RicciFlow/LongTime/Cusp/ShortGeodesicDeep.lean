@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.ShortGeodesicDeepCusp
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.ShortGeodesicDeepCusp
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

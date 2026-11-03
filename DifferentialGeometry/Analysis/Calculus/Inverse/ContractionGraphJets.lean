@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraph
-import DifferentialGeometry.Analysis.Calculus.Inverse.GraphJetBounds
+module
+
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraph
+public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphJetBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,16 +1,18 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.Order.Compact
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Geometry.Connection.Laplacian.Trivial
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.HessianExtrema
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Trivial
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Operator.HessianExtrema
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

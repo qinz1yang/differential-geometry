@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Geometry.Neck.CapSeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
+public import DifferentialGeometry.Geometry.Neck.CapSeparation
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

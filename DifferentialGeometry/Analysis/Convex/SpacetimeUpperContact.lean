@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
-import DifferentialGeometry.Analysis.Convex.SpacetimeWeightedDistribution
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+public import DifferentialGeometry.Analysis.Convex.SpacetimeWeightedDistribution
+
+@[expose] public section
 
 noncomputable section
 

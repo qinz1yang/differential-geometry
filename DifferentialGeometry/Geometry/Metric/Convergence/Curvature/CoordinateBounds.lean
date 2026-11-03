@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.AbsoluteBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.InverseGram
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.AbsoluteBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.InverseGram
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetBounds
+
+@[expose] public section
 
 noncomputable section
 

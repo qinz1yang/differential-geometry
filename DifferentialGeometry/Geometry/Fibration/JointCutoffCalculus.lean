@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.FDeriv.WithLp
-import DifferentialGeometry.Analysis.Calculus.FixedJointCutoffNetwork
-import DifferentialGeometry.Analysis.Calculus.FreezeScale
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
-import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
-import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplicationsSol
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+public import DifferentialGeometry.Analysis.Calculus.FixedJointCutoffNetwork
+public import DifferentialGeometry.Analysis.Calculus.FreezeScale
+public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
+public import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplicationsSol
+
+@[expose] public section
 
 set_option autoImplicit false
 

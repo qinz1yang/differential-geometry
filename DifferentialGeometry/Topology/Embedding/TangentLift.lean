@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.Retraction
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Topology.Embedding.Retraction
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology

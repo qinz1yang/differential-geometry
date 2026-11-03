@@ -1,8 +1,13 @@
-import Mathlib.Algebra.Field.Periodic
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.PeriodicAxis
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectionGeodesic
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
+module
+
+public import Mathlib.Algebra.Field.Periodic
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.PeriodicAxis
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionGeodesic
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
+import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+
+@[expose] public section
 
 noncomputable section
 

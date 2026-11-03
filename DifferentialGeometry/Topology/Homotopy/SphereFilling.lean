@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Affine.AddTorsor
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+
+@[expose] public section
 
 noncomputable section
 

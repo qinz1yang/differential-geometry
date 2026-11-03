@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandEstimates
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

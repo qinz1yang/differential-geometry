@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
+public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+
+@[expose] public section
 
 open Set Topology
 

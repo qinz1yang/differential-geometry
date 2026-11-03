@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackCurvatureDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackCurvatureDerivativeBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,7 +31,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance SourceCurvatureDerivativeBounds.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem eventually_curvDerivNorm_gSeqExt_eq
     (Φ : PointedCGHMaps (I := I) X P subseq)

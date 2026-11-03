@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractP
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractP
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

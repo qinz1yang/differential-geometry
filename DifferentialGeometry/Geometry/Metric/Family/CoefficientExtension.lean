@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+
+@[expose] public section
 
 noncomputable section
 open Bundle Set Filter Manifold
@@ -13,7 +17,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance instIsManifoldCoefficientExtension : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 omit [I.Boundaryless] [T2Space M] in
 private theorem inner_eq_chartGram_sum

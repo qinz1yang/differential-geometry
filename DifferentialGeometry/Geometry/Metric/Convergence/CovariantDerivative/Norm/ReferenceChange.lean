@@ -1,10 +1,14 @@
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ReferenceChange.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_open_metric_equivalence_iterCov_bound_of_isCompact
     {K : Set M} (hK : IsCompact K)
@@ -143,7 +147,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {J : ModelWithCorners ℝ F G} {P : Type*} [TopologicalSpace P] [ChartedSpace G P]
   [IsManifold J ∞ P] [T2Space P]
 
-private local instance metricReferenceComplete : CompleteSpace F :=
+local instance metricReferenceComplete : CompleteSpace F :=
   FiniteDimensional.complete ℝ F
 
 theorem MetricCPConvergenceOn.change_reference

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.VertexHomeomorphism
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceBoundary
+module
+
+public import DifferentialGeometry.Topology.Simplex.VertexHomeomorphism
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

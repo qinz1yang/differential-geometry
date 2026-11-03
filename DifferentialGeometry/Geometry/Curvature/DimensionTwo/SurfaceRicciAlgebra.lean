@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

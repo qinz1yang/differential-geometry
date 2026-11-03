@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

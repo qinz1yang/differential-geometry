@@ -1,8 +1,13 @@
-import Lean.Elab.Tactic.Omega
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStraightening
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFold
-import DifferentialGeometry.Topology.Planar.RadialStraightening
-import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
+module
+
+public import Lean.Elab.Tactic.Omega
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStraightening
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFold
+public import DifferentialGeometry.Topology.Planar.RadialStraightening
+public import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

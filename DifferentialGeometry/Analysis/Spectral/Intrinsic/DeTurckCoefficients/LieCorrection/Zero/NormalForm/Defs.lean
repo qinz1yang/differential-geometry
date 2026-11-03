@@ -1,5 +1,9 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 noncomputable section
 

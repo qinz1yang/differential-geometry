@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev RestrictedE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev RestrictedS2 := Metric.sphere (0 : RestrictedE3) 1
-private abbrev RestrictedCollar (δ : ℝ) := RestrictedS2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
+abbrev RestrictedE3 := EuclideanSpace ℝ (Fin 3)
+abbrev RestrictedS2 := Metric.sphere (0 : RestrictedE3) 1
+abbrev RestrictedCollar (δ : ℝ) := RestrictedS2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)

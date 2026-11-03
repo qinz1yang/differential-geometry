@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.InteriorLocalModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
-import DifferentialGeometry.Topology.FiberBundle.ProductChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.InteriorLocalModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
+public import DifferentialGeometry.Topology.FiberBundle.ProductChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

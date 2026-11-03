@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+module
+
+public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Module
 open scoped Simplicial Topology

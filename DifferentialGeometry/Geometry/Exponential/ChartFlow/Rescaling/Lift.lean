@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.InverseManifoldChain
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.InverseManifoldChain
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
+public import DifferentialGeometry.Geometry.Exponential.Defs
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

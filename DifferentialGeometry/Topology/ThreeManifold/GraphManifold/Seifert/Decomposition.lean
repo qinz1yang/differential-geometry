@@ -1,7 +1,28 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -18,7 +39,7 @@ def circleOrientation : ManifoldOrientation (𝓡 1) Circle 1 :=
 def productTorusOrientation : ManifoldOrientation torusModel Torus 2 :=
   productOrientation (𝓡 1) (𝓡 1) le_rfl le_rfl circleOrientation circleOrientation
 
-private def imageOpensDiffeomorph {M N : Type*} [TopologicalSpace M]
+def imageOpensDiffeomorph {M N : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (e : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) (U : TopologicalSpace.Opens M) :
@@ -107,6 +128,12 @@ def smoothGluing : Smooth T.gluing := by
   let : IsManifold (𝓡 3) ∞ T.gluing.Assembled := Q.smooth
   let d := T.reconstructionDiffeomorph
   let e : P.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ T.gluing.Assembled := d.val.symm
+  let ep : PartialDiffeomorph (𝓡 3) (𝓡 3) P.Carrier T.gluing.Assembled ∞ :=
+    { toPartialEquiv := e.toHomeomorph.toPartialEquiv
+      open_source := isOpen_univ
+      open_target := isOpen_univ
+      contMDiffOn_toFun := e.contMDiff.contMDiffOn
+      contMDiffOn_invFun := e.symm.contMDiff.contMDiffOn }
   have he : ∀ y, e y = T.reconstruction.symm y := fun _ => rfl
   have hq : (T.gluing.quotientMap : T.cutCarrier.Carrier → T.gluing.Assembled) =
       e ∘ (T.reconstruction ∘ T.pairing.quotientMap) :=
@@ -121,7 +148,7 @@ def smoothGluing : Smooth T.gluing := by
     interiorImage := ⟨e '' T.interiorImage, e.toHomeomorph.isOpenMap _ T.interiorImage.isOpen⟩
     interiorDiffeomorph := T.interiorDiffeomorph.trans (imageOpensDiffeomorph e T.interiorImage)
     interior_map := ?_
-    seam := fun i => (T.seam i).trans e.toPartialDiffeomorph
+    seam := fun i => (T.seam i).trans ep
     seam_source := ?_
     seam_zero := ?_
     seam_positive := ?_
@@ -139,6 +166,7 @@ def smoothGluing : Smooth T.gluing := by
         (e ∘ (T.reconstruction ∘ T.pairing.quotientMap)) x v
       rw [mfderiv_comp (I' := 𝓡 3) x (e.mdifferentiable (by simp) _)
         (T.quotient_smooth.mdifferentiable (by simp) x), hL]
+      rw [← e.mfderivToContinuousLinearEquiv_coe (by simp)]
       rfl
     · have hmap : Orientation.map (Fin 3) (L.trans R) (T.cutCarrier.orientation.orientation x) =
           Orientation.map (Fin 3) R
@@ -153,17 +181,28 @@ def smoothGluing : Smooth T.gluing := by
     rw [T.interior_map x, he]
     exact T.reconstruction.symm_apply_apply _
   · intro i
-    change (T.seam i).source ∩ (T.seam i) ⁻¹' Set.univ = signedCollarSource
+    rw [PartialDiffeomorph.trans_toPartialEquiv (Φ := T.seam i) (Ψ := ep)]
+    rw [OpenPartialHomeomorph.trans_source]
+    rw [show ep.toOpenPartialHomeomorph.source = Set.univ from rfl]
     simpa using T.seam_source i
   · intro i t
+    rw [PartialDiffeomorph.trans_toPartialEquiv (Φ := T.seam i) (Ψ := ep)]
+    rw [OpenPartialHomeomorph.trans_toPartialEquiv]
+    rw [PartialEquiv.trans_apply]
     change e (T.seam i (t, 0)) = _
     rw [T.seam_zero i t, he]
     exact T.reconstruction.symm_apply_apply _
   · intro i t s hs h
+    rw [PartialDiffeomorph.trans_toPartialEquiv (Φ := T.seam i) (Ψ := ep)]
+    rw [OpenPartialHomeomorph.trans_toPartialEquiv]
+    rw [PartialEquiv.trans_apply]
     change e (T.seam i (t, s)) = _
     rw [T.seam_positive i t s hs h, he]
     exact T.reconstruction.symm_apply_apply _
   · intro i t s hs h
+    rw [PartialDiffeomorph.trans_toPartialEquiv (Φ := T.seam i) (Ψ := ep)]
+    rw [OpenPartialHomeomorph.trans_toPartialEquiv]
+    rw [PartialEquiv.trans_apply]
     change e (T.seam i (t, s)) = _
     rw [T.seam_negative i t s hs h, he]
     exact T.reconstruction.symm_apply_apply _

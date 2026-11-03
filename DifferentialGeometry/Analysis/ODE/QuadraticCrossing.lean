@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

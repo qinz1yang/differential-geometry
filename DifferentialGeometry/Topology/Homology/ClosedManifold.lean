@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+public import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

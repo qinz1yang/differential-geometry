@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Diameter
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Diameter
+
+@[expose] public section
 
 noncomputable section
 

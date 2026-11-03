@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
-import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
-import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
+module
+
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+public import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
+public import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
+public import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Homology.HomologicalComplex
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.Tactic.FinCases
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
+module
+
+public import Mathlib.Algebra.Homology.HomologicalComplex
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
+
+@[expose] public section
 
 set_option autoImplicit false
 

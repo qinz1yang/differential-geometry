@@ -1,16 +1,20 @@
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.Tactic
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.TensorField.Algebra.Product
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Tactic
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.TensorField.Algebra.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

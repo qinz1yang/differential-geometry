@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CanonicalClass
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComparisonLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CanonicalClass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComparisonLimit
+
+@[expose] public section
 
 noncomputable section
 

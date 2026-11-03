@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.DiskGauss
-import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.ThreeDimensionalRicci
+
+@[expose] public section
 
 set_option autoImplicit false
 

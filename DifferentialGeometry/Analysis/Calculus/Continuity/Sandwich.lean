@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Order.LeftRight
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.Order.LeftRight
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseProfile
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularObservationNoncollapse
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.RegularObservationNoncollapse
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseProfile
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.RegularObservationNoncollapse
+
+@[expose] public section
 
 set_option autoImplicit false
 

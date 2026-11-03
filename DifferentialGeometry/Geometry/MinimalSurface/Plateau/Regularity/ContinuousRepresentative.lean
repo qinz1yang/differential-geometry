@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
-import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
+public import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
+
+@[expose] public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

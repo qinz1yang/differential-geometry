@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
-import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
-import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

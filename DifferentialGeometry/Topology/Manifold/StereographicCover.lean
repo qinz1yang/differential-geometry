@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+module
+
+public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+module
+
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+
+@[expose] public section
 
 open Set
 

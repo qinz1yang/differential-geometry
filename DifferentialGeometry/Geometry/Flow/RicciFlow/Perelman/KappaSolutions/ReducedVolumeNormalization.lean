@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

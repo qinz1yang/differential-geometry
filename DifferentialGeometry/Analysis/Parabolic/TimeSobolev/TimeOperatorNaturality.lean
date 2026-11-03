@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

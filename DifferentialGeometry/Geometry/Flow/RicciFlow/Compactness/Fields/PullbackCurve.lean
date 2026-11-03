@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.SourceDomain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+public import DifferentialGeometry.Geometry.Metric.Defs
+
+@[expose] public section
 
 noncomputable section
 

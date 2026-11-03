@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
-import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
+public import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
+
+@[expose] public section
 
 set_option autoImplicit false
 

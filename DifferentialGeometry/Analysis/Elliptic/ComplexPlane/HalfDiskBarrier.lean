@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 open Complex Filter Set InnerProductSpace Metric
 open scoped Topology

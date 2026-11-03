@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Homology.HomologicalComplexBiprod
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
-import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
-import DifferentialGeometry.Topology.Homology.SmallChains.Union
+module
+
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
+public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
+public import DifferentialGeometry.Topology.Homology.SmallChains.Union
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

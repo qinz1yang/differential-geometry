@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
+
+@[expose] public section
 
 open Set Topology Metric
 open scoped Manifold

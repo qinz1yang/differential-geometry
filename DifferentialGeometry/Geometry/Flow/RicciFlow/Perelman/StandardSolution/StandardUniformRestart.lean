@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedRestart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalCoreLimits
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedRestart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalCoreLimits
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardUniformRestart.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
 
@@ -15,14 +19,14 @@ theorem standard_uniform_closed_restart_extension :
     ∃ α : ℝ, 0 < α ∧ ∃ τ : ℝ, 0 < τ ∧ ∃ K : ℝ, 0 ≤ K ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         S.lifetime = ENNReal.ofReal T →
-        ∃ G H : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
+        ∃ G H : ℝ → SmoothRiemannianMetric (𝓡 3) StandardUniformRestart.E3,
         ∃ Q : PartialStandardSolution,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧ H 0 = G T ∧
           Q.metric = gluedFamily G H T ∧
           Q.lifetime = ENNReal.ofReal (T + τ) ∧ S.IsExtendedBy Q ∧
           S.lifetime < Q.lifetime ∧
           (∀ t ∈ Icc 0 (T + τ), RiemannianMetricComplete (Q.metric t)) ∧
-          ∀ t ∈ Icc 0 (T + τ), ∀ x : E3,
+          ∀ t ∈ Icc 0 (T + τ), ∀ x : StandardUniformRestart.E3,
             Real.sqrt (normSq0S (Q.metric t) x 4 (metricRm04 (Q.metric t) x)) ≤ K := by
   obtain ⟨α, hα, Λ, hΛ, C, L, D, A, hBounds⟩ :=
       standard_uniform_terminal_core_limits
@@ -39,7 +43,7 @@ theorem standard_uniform_closed_restart_extension :
   let north : S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
   obtain ⟨Z, hZ, hZfields, bf, co, hbound, hcovTail, hinit, hcomplete,
     hjlim, hglim, hplim, hllim, hRm⟩ := hlimits north
-  have hleft : ∀ t ∈ Ico 0 T, ∀ x : E3,
+  have hleft : ∀ t ∈ Ico 0 T, ∀ x : StandardUniformRestart.E3,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ KG := by
     intro t ht x
     have htl : ENNReal.ofReal t < S.lifetime := by

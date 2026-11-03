@@ -1,5 +1,35 @@
-import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +59,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceDistribution : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [FiniteDimensional Real E] [I.Boundaryless]

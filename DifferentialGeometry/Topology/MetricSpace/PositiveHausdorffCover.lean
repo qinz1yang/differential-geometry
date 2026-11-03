@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

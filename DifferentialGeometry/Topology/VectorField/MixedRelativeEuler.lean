@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Manifold
-import DifferentialGeometry.Topology.Homology.ManifoldBoundary
-import DifferentialGeometry.Topology.VectorField.MixedPoincareHopf
+module
+
+public import DifferentialGeometry.Topology.Homology.Manifold
+public import DifferentialGeometry.Topology.Homology.ManifoldBoundary
+public import DifferentialGeometry.Topology.VectorField.MixedPoincareHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

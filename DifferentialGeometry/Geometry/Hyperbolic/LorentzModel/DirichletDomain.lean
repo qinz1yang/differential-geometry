@@ -2,11 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.StabilizerCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
-import DifferentialGeometry.Geometry.Metric.Isometry.DirichletDomain
-import Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+public import DifferentialGeometry.Geometry.Metric.Isometry.DirichletDomain
+public import Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.ChartCentering
-import DifferentialGeometry.Topology.Manifold.SphereChartIsotopy
-import DifferentialGeometry.Topology.Manifold.SpherePointIsotopy
-import DifferentialGeometry.Topology.Manifold.SphereRadialChartSign
-import DifferentialGeometry.Topology.Manifold.SphereRadialIsotopy
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartCentering
+public import DifferentialGeometry.Topology.Manifold.SphereChartIsotopy
+public import DifferentialGeometry.Topology.Manifold.SpherePointIsotopy
+public import DifferentialGeometry.Topology.Manifold.SphereRadialChartSign
+public import DifferentialGeometry.Topology.Manifold.SphereRadialIsotopy
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module

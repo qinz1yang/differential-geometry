@@ -1,10 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import DifferentialGeometry.Geometry.Neck.CapProfile
-import DifferentialGeometry.Analysis.Calculus.InverseAntiderivative
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Neck.CapProfile
+public import DifferentialGeometry.Analysis.Calculus.InverseAntiderivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -158,15 +162,15 @@ private theorem conformalRadiusWitness_spec :
       (∀ r > 0, conformalRadiusWitness (conformalCoordinate r) = r) :=
   Classical.choose_spec exists_conformalRadius
 
-private def logConformalCoordinate (t : ℝ) : ℝ := conformalCoordinate (Real.exp t)
+def logConformalCoordinate (t : ℝ) : ℝ := conformalCoordinate (Real.exp t)
 
-private theorem contDiff_logConformalCoordinate : ContDiff ℝ ∞ logConformalCoordinate := by
+theorem contDiff_logConformalCoordinate : ContDiff ℝ ∞ logConformalCoordinate := by
   apply contDiff_iff_contDiffAt.mpr
   intro t
   exact (contDiffOn_conformalCoordinate.contDiffAt
     (isOpen_Ioi.mem_nhds (Real.exp_pos t))).comp t Real.contDiff_exp.contDiffAt
 
-private theorem strictMono_logConformalCoordinate : StrictMono logConformalCoordinate := by
+theorem strictMono_logConformalCoordinate : StrictMono logConformalCoordinate := by
   intro x y hxy
   exact strictMonoOn_conformalCoordinate (Real.exp_pos x) (Real.exp_pos y) (Real.exp_lt_exp.mpr hxy)
 
@@ -180,7 +184,7 @@ private theorem logConformalCoordinate_derivative_pos (t : ℝ) :
   mul_pos (div_pos (Real.sqrt_pos.mpr (by norm_num))
     (warpingFunction_pos (Real.exp_pos t))) (Real.exp_pos t)
 
-private theorem tendsto_logConformalCoordinate_atTop :
+theorem tendsto_logConformalCoordinate_atTop :
     Tendsto logConformalCoordinate atTop atTop := by
   apply tendsto_atTop.mpr
   intro b
@@ -191,7 +195,7 @@ private theorem tendsto_logConformalCoordinate_atTop :
   rw [conformalCoordinate_cylindrical hL]
   linarith [le_max_right transitionEnd (b + transitionEnd)]
 
-private theorem tendsto_logConformalCoordinate_atBot :
+theorem tendsto_logConformalCoordinate_atBot :
     Tendsto logConformalCoordinate atBot atBot := by
   apply tendsto_atBot.mpr
   intro b
@@ -207,7 +211,7 @@ private theorem tendsto_logConformalCoordinate_atBot :
     linarith [ht.trans (min_le_right _ _)]
   simpa only [mul_comm] using (le_div_iff₀ (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2))).mp hb
 
-private def logConformalHomeomorph : ℝ ≃ₜ ℝ :=
+def logConformalHomeomorph : ℝ ≃ₜ ℝ :=
   (strictMono_logConformalCoordinate.orderIsoOfSurjective logConformalCoordinate
     (contDiff_logConformalCoordinate.continuous.surjective
       tendsto_logConformalCoordinate_atTop tendsto_logConformalCoordinate_atBot)).toHomeomorph

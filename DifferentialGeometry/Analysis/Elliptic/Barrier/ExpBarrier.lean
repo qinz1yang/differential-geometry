@@ -1,5 +1,10 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

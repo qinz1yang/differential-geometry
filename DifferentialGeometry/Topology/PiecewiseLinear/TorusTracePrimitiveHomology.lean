@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.InfiniteCyclicDegree
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusTraceCircles
+module
+
+public import DifferentialGeometry.Topology.Homology.InfiniteCyclicDegree
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTraceCircles
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

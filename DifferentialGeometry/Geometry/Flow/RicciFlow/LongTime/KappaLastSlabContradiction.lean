@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

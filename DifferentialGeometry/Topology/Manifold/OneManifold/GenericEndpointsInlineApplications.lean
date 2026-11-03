@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
-import DifferentialGeometry.Topology.Manifold.OneManifold.LineGraphAtlasGenericCover
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
+
+@[expose] public section
 
 set_option autoImplicit false
 

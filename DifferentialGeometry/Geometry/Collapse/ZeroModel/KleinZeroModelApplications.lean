@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

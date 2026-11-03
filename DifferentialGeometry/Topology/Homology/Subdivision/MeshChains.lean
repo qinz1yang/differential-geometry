@@ -1,7 +1,11 @@
-import Mathlib.CategoryTheory.Endomorphism
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Topology.Homology.Subdivision.Mesh
-import DifferentialGeometry.Topology.Homology.Subdivision.UniversalGeometry
+module
+
+public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Topology.Homology.Subdivision.Mesh
+public import DifferentialGeometry.Topology.Homology.Subdivision.UniversalGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

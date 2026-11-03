@@ -1,11 +1,49 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
-import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,14 +51,14 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-private theorem finrank_euclideanSpace_three :
+theorem finrank_euclideanSpace_three :
     Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
 
-private abbrev sumArrowProdContinuousLinearEquiv :
+abbrev sumArrowProdContinuousLinearEquiv :
     ((Fin 2 → ℝ) × (Fin 1 → ℝ)) ≃L[ℝ] (Fin 2 ⊕ Fin 1 → ℝ) :=
   (LinearEquiv.sumArrowLequivProdArrow (Fin 2) (Fin 1) ℝ ℝ).symm.toContinuousLinearEquiv
 
-private abbrev arrowFinContinuousLinearEquiv :
+abbrev arrowFinContinuousLinearEquiv :
     (Fin 2 ⊕ Fin 1 → ℝ) ≃L[ℝ] (Fin 3 → ℝ) :=
   ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin 3 => ℝ)
     (finSumFinEquiv : Fin 2 ⊕ Fin 1 ≃ Fin 3)
@@ -38,7 +76,7 @@ abbrev sphereTwoTimesCircleModelCopy :
   DifferentialGeometry.Geometry.Topology.standardModelCopy (I := (𝓡 2).prod (𝓡 1))
     (M := SphereTwoTimesCircle) sphereTwoTimesCircleModelEquiv
 
-private theorem sphereTwoTimesCircleModelCopy_compactSpace :
+theorem sphereTwoTimesCircleModelCopy_compactSpace :
     CompactSpace sphereTwoTimesCircleModelCopy.Q :=
   isCompact_univ_iff.mp (by
     simpa using (sphereTwoTimesCircleModelCopy.equiv.toHomeomorph.isCompact_image
@@ -53,7 +91,7 @@ theorem connectedSpace_sphereTwoTimesCircle : ConnectedSpace SphereTwoTimesCircl
       (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
         (0 : EuclideanSpace ℝ (Fin 2)) (by norm_num)))
 
-private theorem sphereTwoTimesCircleModelCopy_connectedSpace :
+theorem sphereTwoTimesCircleModelCopy_connectedSpace :
     ConnectedSpace sphereTwoTimesCircleModelCopy.Q :=
   (sphereTwoTimesCircleModelCopy.equiv.toHomeomorph.connectedSpace_iff).mp
     connectedSpace_sphereTwoTimesCircle
@@ -70,8 +108,12 @@ noncomputable def sphereTwoTimesCircleLiftSmoothOrientation :
   Manifold.pullbackSmoothOrientation (𝓡 3) ((𝓡 2).prod (𝓡 1))
     sphereTwoTimesCircleModelCopy.equiv.symm
     sphereTwoTimesCircleModelCopy.equiv.symm.contMDiff
-    (fun x => (sphereTwoTimesCircleModelCopy.equiv.symm.mfderivToContinuousLinearEquiv
-      (by simp) x).bijective)
+    (fun x => by
+      rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe
+        sphereTwoTimesCircleModelCopy.equiv.symm
+        (by exact fun h => ENat.top_ne_zero (WithTop.coe_injective h))]
+      exact (sphereTwoTimesCircleModelCopy.equiv.symm.mfderivToContinuousLinearEquiv
+        (by exact fun h => ENat.top_ne_zero (WithTop.coe_injective h)) x).bijective)
     sphereTwoTimesCircleSmoothOrientation
 
 noncomputable def sphereTwoTimesCircleLiftOrientation :
@@ -113,8 +155,12 @@ theorem sphereTwoTimesCircleLift_preservesOrientation :
   refine Manifold.Diffeomorph.preservesOrientation_of_pullbackSmoothOrientation
     (f := sphereTwoTimesCircleModelCopy.equiv.symm)
     sphereTwoTimesCircleModelCopy.equiv.symm.contMDiff
-    (fun x => (sphereTwoTimesCircleModelCopy.equiv.symm.mfderivToContinuousLinearEquiv
-      (by simp) x).bijective)
+    (fun x => by
+      rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe
+        sphereTwoTimesCircleModelCopy.equiv.symm
+        (by exact fun h => ENat.top_ne_zero (WithTop.coe_injective h))]
+      exact (sphereTwoTimesCircleModelCopy.equiv.symm.mfderivToContinuousLinearEquiv
+        (by exact fun h => ENat.top_ne_zero (WithTop.coe_injective h)) x).bijective)
     sphereTwoTimesCircleSmoothOrientation
     sphereTwoTimesCircleLiftOrientation sphereTwoTimesCircleOrientation ?_ ?_
   · intro y

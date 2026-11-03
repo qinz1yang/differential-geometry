@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRayleighOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRayleighOperator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -12,7 +15,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev HighCurvatureModels.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem PartialStandardSolution.phiAlmostNonnegative
     (S : PartialStandardSolution) {Phi : ℝ → ℝ} (hPhi : ∀ r, 0 ≤ Phi r) :
@@ -55,7 +58,7 @@ private theorem standard_late_slab_scaled_properties
     IsSolutionOn Z ∧
       (∀ s ∈ D₂.carrier, RiemannianMetricComplete (Z.base.metric s)) ∧
       (∀ u v : ℝ, u ≤ v → Icc u v ⊆ D₂.carrier →
-        ∃ C : ℝ, ∀ s ∈ Icc u v, ∀ x : E3, FlowMetricBall.rmNormSq Z s x ≤ C) ∧
+        ∃ C : ℝ, ∀ s ∈ Icc u v, ∀ x : HighCurvatureModels.E3, FlowMetricBall.rmNormSq Z s x ≤ C) ∧
       SpatiallyKappaNoncollapsedBelowScale Z
         (standardParabolicNoncollapseCoeff / 1000000)
         (Real.sqrt A * Real.sqrt (5000 * a)) ∧
@@ -122,7 +125,7 @@ theorem modelNoncollapseFactor_mul_standardModelKappa :
 theorem exists_standard_high_scalar_model_threshold
     {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) {τ : ℝ} (hτ : 0 < τ) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution)
-      (o : Surgery.Topology.TangentOrientationSection E3) (x : E3) (t : ℝ),
+      (o : Surgery.Topology.TangentOrientationSection HighCurvatureModels.E3) (x : HighCurvatureModels.E3) (t : ℝ),
       t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
       OrientedWitness S.toSolutionOn o ε standardModelKappa x t := by
   let a := τ / 2
@@ -192,22 +195,22 @@ theorem exists_standard_high_scalar_model_threshold
       r⁻¹ ^ 2 = A⁻¹ * (A / r ^ 2) := by field_simp
       _ ≤ A⁻¹ * metricScalarAt (S.metric t) x := mul_le_mul_of_nonneg_left hQ (inv_nonneg.mpr hA.le)
   have hw : OrientedWitness Z o ε κ x U :=
-    hmodel E3 o U hU1 Z hhyp x U ⟨hU1, le_rfl⟩ hthreshold
+    hmodel HighCurvatureModels.E3 o U hU1 Z hhyp x U ⟨hU1, le_rfl⟩ hthreshold
   have hwP : OrientedWitness P o ε κ x U := orientedWitness_of_timeRestrict hsub hw
   have hwQ := (orientedWitness_paraSolution_iff Q o hA ha₀ U x ε κ).mp hwP
   rw [htimeU] at hwQ
   exact orientedWitness_of_timeRestrict hbaseSub hwQ
 
 private theorem nonempty_standard_tangent_orientation :
-    Nonempty (Surgery.Topology.TangentOrientationSection E3) := by
-  let e := (finCongr (by simp : Module.finrank ℝ E3 = 3)).symm
-  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation E3
-    (Orientation.reindex ℝ E3 e ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
+    Nonempty (Surgery.Topology.TangentOrientationSection HighCurvatureModels.E3) := by
+  let e := (finCongr (by simp : Module.finrank ℝ HighCurvatureModels.E3 = 3)).symm
+  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation HighCurvatureModels.E3
+    (Orientation.reindex ℝ HighCurvatureModels.E3 e ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
   obtain ⟨O, _⟩ := DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
     (𝓡 3) o
-  have hdim : Module.finrank ℝ E3 = 3 := by simp
-  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) E3 3 :=
-    cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation (𝓡 3) E3 n) hdim) O
+  have hdim : Module.finrank ℝ HighCurvatureModels.E3 = 3 := by simp
+  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) HighCurvatureModels.E3 3 :=
+    cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation (𝓡 3) HighCurvatureModels.E3 n) hdim) O
   exact ⟨{ orientation := O₃.orientation, locally_constant := O₃.locally_constant }⟩
 
 theorem regular_on_Ioo_of_Icc_subset_domain
@@ -223,7 +226,7 @@ theorem regular_on_Ioo_of_Icc_subset_domain
 
 theorem exists_standard_high_scalar_time_derivative_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ τ : ℝ, 0 < τ →
-      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : E3) (t : ℝ),
+      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : HighCurvatureModels.E3) (t : ℝ),
         t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
         |deriv (fun s => metricScalarAt (S.metric s) x) t| ≤
           C * metricScalarAt (S.metric t) x ^ 2 := by
@@ -251,7 +254,7 @@ theorem exists_standard_high_scalar_time_derivative_bound :
 
 theorem exists_standard_high_inverse_scalar_time_derivative_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ τ : ℝ, 0 < τ →
-      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : E3) (t : ℝ),
+      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : HighCurvatureModels.E3) (t : ℝ),
         t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
         |deriv (fun s => (metricScalarAt (S.metric s) x)⁻¹) t| ≤ C := by
   obtain ⟨C, hC, hbound⟩ := exists_standard_high_scalar_time_derivative_bound

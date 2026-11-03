@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

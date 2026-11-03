@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncated
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncatedScalarLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncated
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncatedScalarLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

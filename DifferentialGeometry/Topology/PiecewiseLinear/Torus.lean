@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsBallPairOfInteriorEssentialDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.OrientableLoopTheorem
-import DifferentialGeometry.Topology.PiecewiseLinear.NestedTori
-import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsBallPairOfInteriorEssentialDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.OrientableLoopTheorem
+public import DifferentialGeometry.Topology.PiecewiseLinear.NestedTori
+public import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+
+@[expose] public section
 
 open Set Topology
 

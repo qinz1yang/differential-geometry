@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyScaleSeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Integration.ENNRealBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyScaleSeparation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
+public import DifferentialGeometry.Analysis.Integration.ENNRealBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

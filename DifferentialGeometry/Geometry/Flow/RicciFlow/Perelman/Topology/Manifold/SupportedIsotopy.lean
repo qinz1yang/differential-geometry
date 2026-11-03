@@ -1,5 +1,9 @@
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Data.Set.Basic
+module
+
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Data.Set.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Manifold
 

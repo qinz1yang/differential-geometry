@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

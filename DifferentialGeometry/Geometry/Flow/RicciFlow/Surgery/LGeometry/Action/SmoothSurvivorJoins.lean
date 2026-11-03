@@ -1,9 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.LocalPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Metric.Isometry.Local
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.LocalPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+public import DifferentialGeometry.Geometry.Metric.Isometry.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 

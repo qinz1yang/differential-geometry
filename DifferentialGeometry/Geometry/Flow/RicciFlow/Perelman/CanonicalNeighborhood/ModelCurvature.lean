@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaModelCurvatureWindow
+module
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

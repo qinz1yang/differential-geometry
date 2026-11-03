@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+
+@[expose] public section
 
 noncomputable section
 

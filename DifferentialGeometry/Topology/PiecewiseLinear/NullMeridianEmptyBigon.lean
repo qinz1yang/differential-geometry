@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.EmptyReturningBigon
-import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianReturningArc
-import DifferentialGeometry.Topology.PiecewiseLinear.RotatedMeridianSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EmptyReturningBigon
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianReturningArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.RotatedMeridianSides
+
+@[expose] public section
 
 open Set Topology
 

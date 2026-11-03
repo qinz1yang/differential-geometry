@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CarrierC1Regularity
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothnessScalar
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CarrierC1Regularity
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothnessScalar
+
+@[expose] public section
 
 set_option autoImplicit false
 

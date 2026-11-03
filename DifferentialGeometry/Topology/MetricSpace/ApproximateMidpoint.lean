@@ -1,12 +1,16 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.UnitInterval
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Topology.MetricSpace.CurveVariation
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Topology.MetricSpace.CurveVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

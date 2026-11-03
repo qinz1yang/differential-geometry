@@ -1,36 +1,18 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.Pullback.CompactDiskDomain
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
-import DifferentialGeometry.Geometry.Operator.GradientPullback
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.Field
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FunctionExtension
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEnergyTransport
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FunctionExtension
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEnergyTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -43,9 +25,9 @@ local notation "D" =>
   (TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball :
     TopologicalSpace.Opens ℂ)
 local notation "C" => DifferentialGeometry.Topology.ClosedCell 2
-private local instance : ChartedSpace (EuclideanHalfSpace 2) C :=
+local instance CompactDiskStabilityTransport.instChartedSpaceEuclideanHalfSpaceOfNatNatClosedCell : ChartedSpace (EuclideanHalfSpace 2) C :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-private local instance : IsManifold (𝓡∂ 2) ∞ C :=
+local instance CompactDiskStabilityTransport.instIsManifoldRealEuclideanSpaceFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceSomeENatTopClosedCell : IsManifold (𝓡∂ 2) ∞ C :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 private local instance : MeasurableSpace C := borel C
 private local instance : BorelSpace C := ⟨rfl⟩
@@ -53,7 +35,7 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-private local instance : SigmaCompactSpace D := by infer_instance
+local instance CompactDiskStabilityTransport.instSigmaCompactSpaceSubtypeComplexMemOpensMkBallOfNatReal_differentialGeometry : SigmaCompactSpace D := by infer_instance
 
 namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 

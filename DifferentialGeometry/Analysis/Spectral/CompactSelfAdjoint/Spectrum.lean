@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+
+@[expose] public section
 
 noncomputable section
 

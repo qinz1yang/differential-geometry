@@ -1,4 +1,27 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
@@ -6,7 +29,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.RegularLevel
 
-private def restrictSubtypes {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+def restrictSubtypes {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (e : OpenPartialHomeomorph X Y) {S : Set X} {T : Set Y}
     (h : e.IsImage S T) (x₀ : S) (y₀ : T) : OpenPartialHomeomorph S T := by
   classical
@@ -73,7 +96,7 @@ variable {m : ℕ} {H : Type*} [TopologicalSpace H]
   (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M]
 
-private theorem exists_sublevel_coordinates {f : M → ℝ} {a : ℝ}
+theorem exists_sublevel_coordinates {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y ≤ a}) :
@@ -130,12 +153,12 @@ private theorem exists_sublevel_coordinates {f : M → ℝ} {a : ℝ}
       change d y (Fin.last m) = 0 ↔ f y = a
       exact iff_of_false (ne_of_gt hh.1) (ne_of_lt hh.2)
 
-private def sublevelCoordinates {f : M → ℝ} {a : ℝ}
+def sublevelCoordinates {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y ≤ a}) := (exists_sublevel_coordinates I hf hr x).choose
 
-private theorem sublevelCoordinates_spec {f : M → ℝ} {a : ℝ}
+theorem sublevelCoordinates_spec {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y ≤ a}) :
@@ -146,7 +169,7 @@ private theorem sublevelCoordinates_spec {f : M → ℝ} {a : ℝ}
         sublevelCoordinates I hf hr x y (Fin.last m) = 0 ↔ f y = a :=
   (exists_sublevel_coordinates I hf hr x).choose_spec
 
-private def sublevelChart {f : M → ℝ} {a : ℝ}
+def sublevelChart {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y ≤ a}) : OpenPartialHomeomorph {y : M // f y ≤ a} (MorseHalfSpace m) :=

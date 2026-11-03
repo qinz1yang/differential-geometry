@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
-import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

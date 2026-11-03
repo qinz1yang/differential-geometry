@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 

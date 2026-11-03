@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ZeroDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
-import DifferentialGeometry.Geometry.MinimalSurface.ConformalCoefficient
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
+public import DifferentialGeometry.Geometry.MinimalSurface.ConformalCoefficient
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Lp.ProdLp
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+
+@[expose] public section
 
 set_option autoImplicit false
 

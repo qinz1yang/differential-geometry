@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Topology.Algebra.InfiniteSum.Order
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

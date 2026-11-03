@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.CircleStageProjection
-import DifferentialGeometry.Geometry.Collapse.EdgeStageProjection
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
-import DifferentialGeometry.Geometry.Collapse.SlimStage
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SubmersionRestriction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleStageProjection
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageProjection
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
+public import DifferentialGeometry.Geometry.Collapse.SlimStage
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SubmersionRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

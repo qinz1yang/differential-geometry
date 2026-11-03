@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimRegions
-import DifferentialGeometry.Analysis.Real.StereographicHeight
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.GraphManifoldLayers
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimRegions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.GraphManifoldLayers
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Data.Fintype.Order
-import DifferentialGeometry.Topology.Homology.Local.FiniteSet
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.Data.Fintype.Order
+public import DifferentialGeometry.Topology.Homology.Local.FiniteSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

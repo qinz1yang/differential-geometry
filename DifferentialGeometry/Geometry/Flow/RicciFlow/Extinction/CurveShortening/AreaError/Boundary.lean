@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaErrorBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
-import DifferentialGeometry.Geometry.Curve.Reparametrization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaErrorBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
+
+@[expose] public section
 
 section
 

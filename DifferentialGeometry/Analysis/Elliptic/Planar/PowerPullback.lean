@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+
+@[expose] public section
 
 set_option autoImplicit false
 

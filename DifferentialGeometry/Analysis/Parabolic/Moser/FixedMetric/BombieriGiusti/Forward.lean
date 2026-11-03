@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.BombieriGiusti.Basic
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.PolynomialCost
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.BombieriGiusti.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.PolynomialCost
+
+@[expose] public section
 
 set_option autoImplicit false
 

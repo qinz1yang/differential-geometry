@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRecords
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

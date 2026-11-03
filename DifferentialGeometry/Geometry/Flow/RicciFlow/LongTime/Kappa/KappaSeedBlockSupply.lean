@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventContact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineEndToEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaUREBlock
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventContact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineEndToEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaUREBlock
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+
+@[expose] public section
 
 noncomputable section
 

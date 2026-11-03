@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Compactness.SublevelComponents
-import DifferentialGeometry.Topology.Morse.CriticalExtrema
-import DifferentialGeometry.Topology.Morse.ExtremumIndex
-import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+module
+
+public import DifferentialGeometry.Topology.Compactness.SublevelComponents
+public import DifferentialGeometry.Topology.Morse.CriticalExtrema
+public import DifferentialGeometry.Topology.Morse.ExtremumIndex
+public import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff

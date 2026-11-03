@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Convex.CoordinateBox
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
+module
+
+public import DifferentialGeometry.Analysis.Convex.CoordinateBox
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
+
+@[expose] public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

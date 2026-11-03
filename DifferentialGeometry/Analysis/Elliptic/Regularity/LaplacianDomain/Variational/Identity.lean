@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.PulledIntegralContinuity
-import DifferentialGeometry.Analysis.Elliptic.GreenIdentity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.PulledIntegralContinuity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

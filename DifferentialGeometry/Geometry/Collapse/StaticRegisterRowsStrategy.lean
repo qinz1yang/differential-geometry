@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Collapse.ClosedDensityFamilyRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidityRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

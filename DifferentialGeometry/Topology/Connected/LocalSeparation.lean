@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.NhdsWithin
-import DifferentialGeometry.Topology.Connected.ComponentIn
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.NhdsWithin
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+
+@[expose] public section
 
 open Set Topology
 

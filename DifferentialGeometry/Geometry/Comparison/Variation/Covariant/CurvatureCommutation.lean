@@ -1,12 +1,16 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

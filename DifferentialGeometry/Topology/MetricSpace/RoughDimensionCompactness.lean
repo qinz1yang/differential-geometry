@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
-import DifferentialGeometry.Topology.MetricSpace.RoughDimension
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+public import DifferentialGeometry.Topology.MetricSpace.RoughDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

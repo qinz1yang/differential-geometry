@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRotationCutCore
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRotationCutCore
+
+@[expose] public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold

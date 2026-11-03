@@ -1,8 +1,10 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Curvature.Bochner.HarmonicGradient
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Curvature.Bochner.HarmonicGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

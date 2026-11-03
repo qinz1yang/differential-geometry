@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

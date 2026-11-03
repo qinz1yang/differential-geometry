@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+module
+
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

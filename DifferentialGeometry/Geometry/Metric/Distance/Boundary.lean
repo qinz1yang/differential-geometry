@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Topology.FirstExit
-import DifferentialGeometry.Topology.MetricSpace.FirstExit
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Topology.MetricSpace.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

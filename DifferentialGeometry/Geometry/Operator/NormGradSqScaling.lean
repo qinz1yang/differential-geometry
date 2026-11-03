@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

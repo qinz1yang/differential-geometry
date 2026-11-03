@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Homotopy.LoopModel
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+
+@[expose] public section
 
 noncomputable section
 

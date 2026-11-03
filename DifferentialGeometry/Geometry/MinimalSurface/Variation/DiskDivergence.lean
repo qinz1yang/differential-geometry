@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
+
+@[expose] public section
 
 noncomputable section
 

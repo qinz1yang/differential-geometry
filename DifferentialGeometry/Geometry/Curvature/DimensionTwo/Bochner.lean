@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.EntropyPoisson
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Inequality
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.EntropyPoisson
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Inequality
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
-import DifferentialGeometry.Geometry.Metric.LoopEmbedding
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Topology.LoopSpace.Regular
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Geometry.Metric.LoopEmbedding
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+public import DifferentialGeometry.Topology.LoopSpace.Regular
+
+@[expose] public section
 
 section
 

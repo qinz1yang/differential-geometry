@@ -3,12 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutting
+module
+
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
+
+@[expose] public section
 
 set_option autoImplicit false
 

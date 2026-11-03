@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Trapezoid
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
-import DifferentialGeometry.Analysis.Integration.WeightedEndpointBound
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
+public import DifferentialGeometry.Analysis.Integration.WeightedEndpointBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

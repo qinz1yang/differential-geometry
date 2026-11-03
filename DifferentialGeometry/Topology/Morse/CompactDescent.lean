@@ -3,20 +3,24 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.Topology.Homotopy.Equiv
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Topology.Morse.ConnectingOrbit
-import DifferentialGeometry.Topology.Morse.Defs
+module
+
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Topology.Morse.ConnectingOrbit
+public import DifferentialGeometry.Topology.Morse.Defs
+
+@[expose] public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

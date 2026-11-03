@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDepthAdvance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceRegularity
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDepthAdvance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+module
+
+public import Batteries.Tactic.Alias
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

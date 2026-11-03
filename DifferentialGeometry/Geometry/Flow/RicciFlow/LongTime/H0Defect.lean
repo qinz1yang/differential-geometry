@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
+public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

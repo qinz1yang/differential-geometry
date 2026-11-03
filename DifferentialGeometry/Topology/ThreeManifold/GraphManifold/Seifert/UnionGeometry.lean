@@ -1,6 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -102,7 +114,7 @@ theorem interiorImage_eq_interior_of_pairing_count_zero (T : TorusPresentation W
 
 end TorusPresentation
 
-private theorem unionGeometry_piece_eq_top_of_count_one (C : CompactCarrier.{u})
+theorem unionGeometry_piece_eq_top_of_count_one (C : CompactCarrier.{u})
     (D : C.Components) (h : D.count = 1) (i : Fin D.count) : D.piece i = ⊤ := by
   apply TopologicalSpace.Opens.ext
   apply Set.eq_univ_of_forall

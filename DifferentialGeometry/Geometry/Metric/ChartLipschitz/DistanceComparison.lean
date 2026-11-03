@@ -1,6 +1,10 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
-import DifferentialGeometry.Geometry.Metric.EuclideanChart
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
+public import DifferentialGeometry.Geometry.Metric.EuclideanChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

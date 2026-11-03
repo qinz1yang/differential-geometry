@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
-import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
+public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Topology.Separation.Basic
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped ContDiff

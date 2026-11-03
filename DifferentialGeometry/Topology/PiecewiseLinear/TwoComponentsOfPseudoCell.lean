@@ -3,13 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
-import DifferentialGeometry.Topology.LocalConnectivity
-import DifferentialGeometry.Topology.Simplex
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.LocalConnectivity
+public import DifferentialGeometry.Topology.Simplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
+
+@[expose] public section
 
 open Set Topology
 

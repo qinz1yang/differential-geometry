@@ -1,7 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalAreaMinimality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
-import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalAreaMinimality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
+public import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

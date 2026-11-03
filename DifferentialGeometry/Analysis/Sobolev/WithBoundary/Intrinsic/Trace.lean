@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Boundary.SurfaceMeasure
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Geometry.Boundary.SurfaceMeasure
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M]
 
 private local instance instMeasurableSpaceM : MeasurableSpace M := borel M
 private local instance instBorelSpaceM : BorelSpace M := ⟨rfl⟩
-private local instance instMeasurableSpaceBoundary :
+local instance instMeasurableSpaceBoundary :
     MeasurableSpace
       (BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M) :=
   borel _

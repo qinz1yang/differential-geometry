@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+
+@[expose] public section
 
 noncomputable section
 

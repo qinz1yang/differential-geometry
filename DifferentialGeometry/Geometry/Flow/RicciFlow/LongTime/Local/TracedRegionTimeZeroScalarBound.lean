@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitNeckAlternatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionLocalLimitDepthSchedule
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitNeckAlternatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionLocalLimitDepthSchedule
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +18,7 @@ open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.scaleMetric_restrictOpen ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetric_restrictOpen ObservedHistory.riemannianBallOf_scaleMetric_eq)
 
 universe u
 

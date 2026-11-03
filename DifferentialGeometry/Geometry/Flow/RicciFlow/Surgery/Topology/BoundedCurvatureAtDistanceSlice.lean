@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.LevelSetChain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+public import DifferentialGeometry.Geometry.Metric.LevelSetChain
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 

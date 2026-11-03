@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
-import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
+public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 noncomputable section
 

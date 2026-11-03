@@ -1,4 +1,8 @@
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+
+@[expose] public section
 
 open Set
 

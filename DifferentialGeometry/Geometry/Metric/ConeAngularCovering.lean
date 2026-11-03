@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.SeparatedGrid
-import DifferentialGeometry.Geometry.Metric.ConeDirectionControl
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
-import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.SeparatedGrid
+public import DifferentialGeometry.Geometry.Metric.ConeDirectionControl
+public import DifferentialGeometry.Geometry.Metric.EuclideanCone
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
+
+@[expose] public section
 
 set_option autoImplicit false
 

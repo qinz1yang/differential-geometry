@@ -1,7 +1,10 @@
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartLength
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+module
+
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartLength
+
+@[expose] public section
 
 set_option autoImplicit false
 

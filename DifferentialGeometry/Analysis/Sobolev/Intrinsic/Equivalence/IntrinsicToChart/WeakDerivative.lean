@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
+
+@[expose] public section
 
 noncomputable section
 

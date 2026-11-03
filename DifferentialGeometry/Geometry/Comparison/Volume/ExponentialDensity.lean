@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComposition
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityJointSmoothness
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Exponential.Trivialization
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComposition
+public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityJointSmoothness
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Geometry.Exponential.Trivialization
+
+@[expose] public section
 
 noncomputable section
 

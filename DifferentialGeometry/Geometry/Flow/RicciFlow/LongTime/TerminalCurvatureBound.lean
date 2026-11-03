@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

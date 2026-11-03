@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyDoubleCuspInst
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadiiDoubleCusp
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySupplyDoubleCuspInst
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySupplyDoubleCuspInst
+
+@[expose] public section
 
 set_option autoImplicit false
 

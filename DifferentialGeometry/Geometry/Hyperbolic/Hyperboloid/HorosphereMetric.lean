@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.Manifold
-import DifferentialGeometry.Topology.SimplicialComplex.VertexLinkLocalEuler
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Manifold
+public import DifferentialGeometry.Topology.SimplicialComplex.VertexLinkLocalEuler
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

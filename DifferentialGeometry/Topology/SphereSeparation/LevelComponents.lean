@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Connected.Components
-import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
+module
+
+public import DifferentialGeometry.Topology.Connected.Components
+public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

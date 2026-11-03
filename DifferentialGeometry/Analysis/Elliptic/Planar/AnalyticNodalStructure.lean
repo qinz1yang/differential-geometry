@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcs
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipal
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcs
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipal
+
+@[expose] public section
 
 set_option autoImplicit false
 

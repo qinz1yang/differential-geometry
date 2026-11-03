@@ -1,9 +1,13 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

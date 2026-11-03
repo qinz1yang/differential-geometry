@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Analysis.Calculus.Hadamard.Parametric
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Analysis.Calculus.Hadamard.Parametric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

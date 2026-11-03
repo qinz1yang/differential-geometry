@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.ArcChain
-import DifferentialGeometry.Topology.PlanarJordan.ArcChainLimit
-import DifferentialGeometry.Topology.PlanarJordan.EndpointCollarChain
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.ArcChain
+public import DifferentialGeometry.Topology.PlanarJordan.ArcChainLimit
+public import DifferentialGeometry.Topology.PlanarJordan.EndpointCollarChain
+
+@[expose] public section
 
 open Set Filter Topology
 

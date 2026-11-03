@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

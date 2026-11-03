@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.FundamentalGroupRank
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellCompression
+module
+
+public import DifferentialGeometry.Topology.Homology.FundamentalGroupRank
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
+public import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellCompression
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

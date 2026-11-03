@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,8 +17,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
 variable {E : Type*} [normedE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E]
 
-open private isom_next_le isom_second_on isomNextBudget postBilin preBilin raisedKoszulOp from
-DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+open DifferentialGeometry.CheegerGromovCompactness.MetricIsometry (isom_next_le isom_second_on isomNextBudget postBilin preBilin raisedKoszulOp)
 
 private def ellipticJetEnvelope (D R : ℝ) : ℕ → ℝ
   | 0 => max 1 R

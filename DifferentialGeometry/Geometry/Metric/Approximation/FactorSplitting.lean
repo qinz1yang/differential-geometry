@@ -1,8 +1,31 @@
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Comparison.LineSplitting
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
+
 
 open Set Filter MeasureTheory
 open scoped Topology

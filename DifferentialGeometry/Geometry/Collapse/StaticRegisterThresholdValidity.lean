@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
-import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

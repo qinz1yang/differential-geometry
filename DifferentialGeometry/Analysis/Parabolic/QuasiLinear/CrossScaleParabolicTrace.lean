@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScale
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScale
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

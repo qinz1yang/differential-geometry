@@ -1,11 +1,14 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Analysis.Calculus.Inverse.WithinInverse
-import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

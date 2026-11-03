@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
-import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Topology.Manifold.Diffeomorph
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+public import DifferentialGeometry.Geometry.Curvature.RicciPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
+public import DifferentialGeometry.Geometry.Operator.Pullback
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Indexed
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Indexed
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

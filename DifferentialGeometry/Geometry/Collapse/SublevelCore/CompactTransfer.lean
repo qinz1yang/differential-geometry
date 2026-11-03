@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

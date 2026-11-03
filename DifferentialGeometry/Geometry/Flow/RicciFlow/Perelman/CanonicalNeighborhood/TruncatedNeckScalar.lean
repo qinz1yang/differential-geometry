@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.Cylinder
-import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Analysis.LinearAlgebra.TraceBound
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Cylinder
+public import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
+public import DifferentialGeometry.Analysis.LinearAlgebra.TraceBound
+public import DifferentialGeometry.Topology.Manifold.SphereOrientation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

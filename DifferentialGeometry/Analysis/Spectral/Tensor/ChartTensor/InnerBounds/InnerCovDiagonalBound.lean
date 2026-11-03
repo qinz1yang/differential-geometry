@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise

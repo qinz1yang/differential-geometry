@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

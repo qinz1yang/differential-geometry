@@ -1,5 +1,9 @@
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
+
+@[expose] public section
 
 noncomputable section
 

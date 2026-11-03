@@ -1,5 +1,9 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+
+@[expose] public section
 
 open Set Topology
 

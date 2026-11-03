@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

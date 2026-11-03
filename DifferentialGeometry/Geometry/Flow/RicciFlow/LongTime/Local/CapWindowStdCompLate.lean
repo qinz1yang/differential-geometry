@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowContinuation
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowContinuation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+local instance CapWindowStdCompLate.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem exists_standard_comparison_of_cap_window_trace_late
     (Θ : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :

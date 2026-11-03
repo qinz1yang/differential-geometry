@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+
+@[expose] public section
 
 noncomputable section
 

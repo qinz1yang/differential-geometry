@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimExitOfArcs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimExitOfArcs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

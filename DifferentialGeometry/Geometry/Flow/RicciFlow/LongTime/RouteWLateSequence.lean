@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RouteWLateSequenceCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWLateSequence
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RouteWLateSequenceCore
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

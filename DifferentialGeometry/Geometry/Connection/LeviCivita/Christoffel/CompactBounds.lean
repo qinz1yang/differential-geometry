@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Analysis.Calculus.CompactBounds
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+public import DifferentialGeometry.Analysis.Calculus.CompactBounds
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,17 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.SpectralSeriesSecondOrderSobolev
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.SpectralSeriesSecondOrderSobolev
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -28,7 +40,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private noncomputable def finiteCoeffLin
+noncomputable def finiteCoeffLin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) :
     TensorHs.finiteSupportSubmodule
         (I := I) (M := M) (g := g) (r := r) (s := s) σ →ₗ[ℝ]

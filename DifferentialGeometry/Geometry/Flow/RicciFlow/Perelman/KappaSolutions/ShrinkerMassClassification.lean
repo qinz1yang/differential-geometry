@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Curvature.ModelChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
-import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactRankReduction
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
-import DifferentialGeometry.Geometry.Operator.ModelChange
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Curvature.ModelChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+public import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactRankReduction
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
+public import DifferentialGeometry.Geometry.Operator.ModelChange
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -250,7 +254,7 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompact_mass
     exact Or.inl ⟨hcompact, hround.1, hround.2⟩
   · exact Or.inr (hnoncompactMass hcompact)
 
-private instance euclideanThreeFinrankFact :
+instance euclideanThreeFinrankFact :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 omit [CompleteSpace E] [I.Boundaryless] in

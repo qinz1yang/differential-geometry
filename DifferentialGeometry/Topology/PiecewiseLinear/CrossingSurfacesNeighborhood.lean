@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleBicollar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleBicollar
+
+@[expose] public section
 
 open Set Topology
 

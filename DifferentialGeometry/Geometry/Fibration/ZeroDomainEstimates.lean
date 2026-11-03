@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-import DifferentialGeometry.Geometry.Metric.ZeroDomainEstimates
+module
+
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Metric.ZeroDomainEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

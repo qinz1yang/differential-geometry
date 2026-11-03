@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Exponential.Variation.Radial
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+public import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
+public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

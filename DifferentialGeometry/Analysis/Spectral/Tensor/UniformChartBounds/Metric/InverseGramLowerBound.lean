@@ -1,14 +1,16 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.InverseLoewner
-import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.QuadraticFormBounds
-import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
-import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.InverseLoewner
+public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.QuadraticFormBounds
+public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

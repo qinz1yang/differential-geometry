@@ -1,7 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

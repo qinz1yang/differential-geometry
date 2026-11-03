@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Order.DenselyOrdered
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Order.DenselyOrdered
+public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology NNReal

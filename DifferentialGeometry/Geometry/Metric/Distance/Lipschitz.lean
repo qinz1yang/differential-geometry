@@ -1,9 +1,12 @@
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
-import DifferentialGeometry.Geometry.Metric.Distance.PathBound
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Manifold.LocalCompactness
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.Manifold.LocalCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle DifferentialGeometry Manifold MeasureTheory Set

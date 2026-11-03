@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Topology.Compactness.Lindelof
-import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Topology.Compactness.Lindelof
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
+
+@[expose] public section
 
 noncomputable section
 open Set

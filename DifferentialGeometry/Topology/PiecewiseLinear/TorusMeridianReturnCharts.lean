@@ -3,12 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingChartExtrema
-import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturnLift
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturn
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingChartExtrema
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturnLift
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

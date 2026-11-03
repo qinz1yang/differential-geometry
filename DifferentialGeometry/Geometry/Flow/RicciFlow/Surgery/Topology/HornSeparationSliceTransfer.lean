@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornCentralSphereSeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornCentralSphereSeparation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornCentralSphereSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -167,8 +170,7 @@ open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
 
-open private horn_sides_of_complementPair from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornCentralSphereSeparation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (horn_sides_of_complementPair)
 
 theorem exists_deep_horn_centralSphere_side_points :
     ∃ eta : ℝ, 0 < eta ∧

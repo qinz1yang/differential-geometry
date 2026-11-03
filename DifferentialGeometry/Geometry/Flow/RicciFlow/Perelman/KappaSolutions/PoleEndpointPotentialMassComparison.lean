@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Integral.ExponentialDistortion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityMeasurability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthMultiplicativeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointFractionalDensityBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleRescaledReducedLength
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.ExponentialDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityMeasurability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthMultiplicativeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointFractionalDensityBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleRescaledReducedLength
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,11 +25,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
+local instance PoleEndpointPotentialMassComparison.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointPotentialMassComparison.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance PoleEndpointPotentialMassComparison.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointPotentialMassComparison.instT2SpaceM : T2Space F.M := F.t2
+local instance PoleEndpointPotentialMassComparison.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 

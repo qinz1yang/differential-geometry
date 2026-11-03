@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.LocalPullbackRicci
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
-import DifferentialGeometry.Geometry.Metric.CylinderRotation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
-import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Metric.CylinderRotation
+public import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +21,7 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvatur
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
-private local instance : FiniteDimensional ℝ E :=
+local instance ShrinkingCylinderGauge.instFiniteDimensionalReal_differentialGeometry : FiniteDimensional ℝ E :=
   FiniteDimensional.of_fact_finrank_eq_succ 2
 
 private theorem shrinkingCylinderMetric_affine_eval {t : ℝ} (ht : t < 1)

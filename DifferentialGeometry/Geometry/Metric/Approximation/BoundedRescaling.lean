@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FixedTargetTransfer
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FixedTargetTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

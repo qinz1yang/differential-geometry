@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStability
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.EmptyBoundary
-import DifferentialGeometry.Topology.Manifold.RegularLevel.FibreDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.EmptyBoundary
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.FibreDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

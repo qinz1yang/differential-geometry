@@ -1,4 +1,31 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

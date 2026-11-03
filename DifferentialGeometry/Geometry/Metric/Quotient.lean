@@ -1,21 +1,67 @@
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Geometry.DifferentialForm.Descent
+module
 
-set_option autoImplicit false
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
+public import DifferentialGeometry.Geometry.DifferentialForm.Descent
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.NNReal.Basic
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.EMetricSpace.Basic
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 noncomputable section
 
 namespace DifferentialGeometry
 
-open Bundle Manifold Set TopologicalSpace
+open Bundle _root_.Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -104,12 +150,12 @@ theorem pullbackMetric_localPullMetric_of_comp_eq
   exact congrArg (fun f : M → P =>
     g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w)) hcomp
 
-private noncomputable def chosenPreimage
+noncomputable def chosenPreimage
     {f : M → N} (hsurj : Function.Surjective f) (y : N) : M :=
   Classical.choose (hsurj y)
 
 omit [TopologicalSpace M] [TopologicalSpace N] in
-private theorem chosenPreimage_spec
+theorem chosenPreimage_spec
     {f : M → N} (hsurj : Function.Surjective f) (y : N) :
     f (chosenPreimage hsurj y) = y :=
   Classical.choose_spec (hsurj y)
@@ -255,7 +301,7 @@ theorem metricFiberCompatible_quotientMk_of_invariant
     g q hq Phi hcomp (hinvariant gamma) y
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ N] in
-private theorem descendedInner_symm
+theorem descendedInner_symm
     (g : SmoothRiemannianMetric I M) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f)
     (hsurj : Function.Surjective f) (y : N)
@@ -272,7 +318,7 @@ private theorem descendedInner_symm
   exact g.symm x _ _
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ N] in
-private theorem descendedInner_pos
+theorem descendedInner_pos
     (g : SmoothRiemannianMetric I M) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f)
     (hsurj : Function.Surjective f) (y : N)
@@ -320,9 +366,12 @@ noncomputable def LocalSection.ofLocal
     (hsurj : Function.Surjective f) (y : N) : LocalSection I f y := by
   let x := chosenPreimage hsurj y
   have hxy : f x = y := chosenPreimage_spec hsurj y
-  let Phi := Classical.choose (hf x)
-  have hx : x ∈ Phi.source := (Classical.choose_spec (hf x)).1
-  have hPhi : Set.EqOn f Phi Phi.source := (Classical.choose_spec (hf x)).2
+  let hex : ∃ Φ : PartialDiffeomorph I I M N ∞, x ∈ Φ.source ∧ Set.EqOn f Φ Φ.source := by
+    show ∃ Φ : PartialDiffeomorph I I M N ∞, x ∈ Φ.source ∧ Set.EqOn f Φ Φ.source
+    exact hf x
+  let Phi := Classical.choose hex
+  have hx : x ∈ Phi.source := (Classical.choose_spec hex).1
+  have hPhi : Set.EqOn f Phi Phi.source := (Classical.choose_spec hex).2
   let V : Opens M := ⟨Phi.source, Phi.open_source⟩
   let U : Opens N :=
     ⟨(Phi : M → N) '' (V : Set M), image_opens_isOpen Phi Set.Subset.rfl⟩
@@ -450,7 +499,7 @@ theorem descendedInner_locally_eq
 
 end LocalSection
 
-private theorem descendedInner_coeff
+theorem descendedInner_coeff
     [T2Space M] [T2Space N]
     (g : SmoothRiemannianMetric I M) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f)
@@ -756,8 +805,8 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle Manifold Set TopologicalSpace
-open scoped Manifold ContDiff _root_.Topology
+open Bundle _root_.Manifold Set TopologicalSpace
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

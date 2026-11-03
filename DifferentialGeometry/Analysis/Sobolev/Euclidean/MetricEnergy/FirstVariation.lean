@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticBounds
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
-import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.Quadratic
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.Quadratic
+
+@[expose] public section
 
 section
 

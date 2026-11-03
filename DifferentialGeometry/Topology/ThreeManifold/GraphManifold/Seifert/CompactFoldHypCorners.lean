@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypAngles
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypAngles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
+
+@[expose] public section
 
 set_option autoImplicit false
 

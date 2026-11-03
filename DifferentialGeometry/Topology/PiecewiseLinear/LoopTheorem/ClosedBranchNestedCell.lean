@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Covering.EmbeddedProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
+module
+
+public import DifferentialGeometry.Topology.Covering.EmbeddedProjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
+
+@[expose] public section
 
 open Set Topology
 

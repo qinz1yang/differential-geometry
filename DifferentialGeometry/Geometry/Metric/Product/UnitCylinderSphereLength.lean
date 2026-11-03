@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereAntipodalLength
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereAntipodalLength
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ open scoped Manifold ContDiff _root_.Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private local instance cylinderSphereLengthDimension :
+local instance cylinderSphereLengthDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHalfDepth
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHalfDepth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

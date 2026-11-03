@@ -1,10 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Embedding.Lift
+public import DifferentialGeometry.Topology.Manifold.AddCircle
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+
+@[expose] public section
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
-import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+
+@[expose] public section
 
 set_option autoImplicit false
 

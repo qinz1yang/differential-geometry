@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.Measurability
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.PartitionOfUnitySobolevSummand
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.Measurability
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.PartitionOfUnitySobolevSummand
+public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Elliptic

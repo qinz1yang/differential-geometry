@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
-import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
-import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
-import DifferentialGeometry.Topology.Manifold.LocalCompactness
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
+public import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
+public import DifferentialGeometry.Topology.Manifold.LocalCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,9 +17,9 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Tensor DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+abbrev NormalizedInsertionDerivativeBounds.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : Fact (Module.finrank ℝ NormalizedInsertionDerivativeBounds.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : NeZero (Module.finrank ℝ NormalizedInsertionDerivativeBounds.E3) := ⟨by simp⟩
 
 theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∀ (A : ℝ) (hA : 0 < A) (m : ℕ),
@@ -27,7 +30,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
             [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
             [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
             ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k)
-              (q : insertionBall δ⁻¹), ‖(q : E3)‖ ≤ transitionEnd →
+              (q : insertionBall δ⁻¹), ‖(q : NormalizedInsertionDerivativeBounds.E3)‖ ≤ transitionEnd →
               let G := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
               (∀ j ≤ m, Real.sqrt (normSq0S G q (4 + j) (iterCov G 4 (metricRm04 G) j q)) ≤ C j) ∧
                 |metricScalarAt G q| ≤ C 0 := by
@@ -49,7 +52,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
   let G := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
   let G₀ := metric.restrictOpen (insertionBall δ⁻¹)
   have he := herror k hmk g x₀ d
-  have hq' : q ∈ {q : insertionBall δ⁻¹ | ‖(q : E3)‖ ≤ transitionEnd + 0} := by simpa using hq
+  have hq' : q ∈ {q : insertionBall δ⁻¹ | ‖(q : NormalizedInsertionDerivativeBounds.E3)‖ ≤ transitionEnd + 0} := by simpa using hq
   have hj (s : ℕ) (hs : s ≤ m + 2) : metricDerivNorm s G G₀ G₀ q ≤ 1 / 2 :=
     (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he hs hq').le
   have hl (v : TangentSpace (𝓡 3) q) : (1 / 2 : ℝ) * G₀.inner q v v ≤ G.inner q v v := by
@@ -65,7 +68,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
   · have hs : |metricScalarAt G q| ≤
         9 * Real.sqrt (normSq0S G q 4 (metricRm04 G q)) := by
       have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) q) = 3 := by
-        change Module.finrank ℝ E3 = 3
+        change Module.finrank ℝ NormalizedInsertionDerivativeBounds.E3 = 3
         simp
       change |metricScalarAt G q| ≤ 9 * Real.sqrt (normSq0S G q 4 (metricRm04At G q))
       simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using scalar_abs_le_rm G q
@@ -74,7 +77,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
     change |metricScalarAt G q| ≤ 1 + 9 * K 0
     linarith only [hs, hb]
 
-private theorem inverse_scale_curvature_norm (U : Opens E3)
+private theorem inverse_scale_curvature_norm (U : Opens NormalizedInsertionDerivativeBounds.E3)
     (G : SmoothRiemannianMetric (𝓡 3) U) (Q : ℝ) (hQ : 0 < Q) (j : ℕ) (q : U) :
     Real.sqrt (normSq0S (scaleMetric Q⁻¹ (inv_pos.mpr hQ) G) q (4 + j)
       (iterCov (scaleMetric Q⁻¹ (inv_pos.mpr hQ) G) 4
@@ -105,7 +108,7 @@ theorem exists_normalizedDatum_physicalInsertedMetric_cap_derivative_bounds :
             [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
             [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
             ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k)
-              (q : insertionBall δ⁻¹), ‖(q : E3)‖ ≤ transitionEnd →
+              (q : insertionBall δ⁻¹), ‖(q : NormalizedInsertionDerivativeBounds.E3)‖ ≤ transitionEnd →
               let Q := metricScalarAt g x₀
               let G := scaleMetric Q⁻¹ (inv_pos.mpr d.scalar_pos)
                 (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
@@ -130,13 +133,13 @@ theorem exists_normalizedDatum_physicalInsertedMetric_cap_derivative_bounds :
     exact (mul_le_mul_of_nonneg_left hs d.scalar_pos.le).trans_eq (mul_comm _ _)
 
 private theorem sigmaCompactSpace_of_secondCountable
-    {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace NormalizedInsertionDerivativeBounds.E3 M]
     [hSC : SecondCountableTopology M] : SigmaCompactSpace M :=
   DifferentialGeometry.Topology.Manifold.sigmaCompactSpace_of_chartedSpace (𝓡 3)
 
 section Isometry
-variable {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
-  [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
+variable {M N : Type*} [TopologicalSpace M] [ChartedSpace NormalizedInsertionDerivativeBounds.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+  [TopologicalSpace N] [ChartedSpace NormalizedInsertionDerivativeBounds.E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
 
 private theorem restrict_jet_normSq0S_metricRm04
     (g : SmoothRiemannianMetric (𝓡 3) M) (U : Opens M) (j : ℕ) (x : U) :
@@ -162,8 +165,8 @@ private theorem restrict_jet_normSq0S_metricRm04
   rfl
 
 private theorem curvature_jets_of_injective_local_isometry_of_sigmaCompact
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
+    {M N : Type*} [TopologicalSpace M] [ChartedSpace NormalizedInsertionDerivativeBounds.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+    [TopologicalSpace N] [ChartedSpace NormalizedInsertionDerivativeBounds.E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
     [hSigma : SigmaCompactSpace M]
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (f : M → N) (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f) (hinj : Function.Injective f)
@@ -183,9 +186,9 @@ private theorem actual_isometry_curvature_jets
     Real.sqrt (normSq0S g x (4 + j) (iterCov g 4 (metricRm04 g) j x)) =
       Real.sqrt (normSq0S h (D x) (4 + j) (iterCov h 4 (metricRm04 h) j (D x))) ∧
       metricScalarAt g x = metricScalarAt h (D x) := by
-  let U : Opens M := ⟨(chartAt E3 x).source, (chartAt E3 x).open_source⟩
-  have hxU : x ∈ U := mem_chart_source E3 x
-  have hSC : SecondCountableTopology U := (chartAt E3 x).secondCountableTopology_source
+  let U : Opens M := ⟨(chartAt NormalizedInsertionDerivativeBounds.E3 x).source, (chartAt NormalizedInsertionDerivativeBounds.E3 x).open_source⟩
+  have hxU : x ∈ U := mem_chart_source NormalizedInsertionDerivativeBounds.E3 x
+  have hSC : SecondCountableTopology U := (chartAt NormalizedInsertionDerivativeBounds.E3 x).secondCountableTopology_source
   have hSigma : SigmaCompactSpace U := sigmaCompactSpace_of_secondCountable (hSC := hSC)
   have hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun y : U => D (y : M)) :=
     DifferentialGeometry.isLocalDiffeomorph_comp D.isLocalDiffeomorph
@@ -227,11 +230,11 @@ private theorem actual_isometry_curvature_jets
 end Isometry
 
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+local instance NormalizedInsertionDerivativeBounds.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace NormalizedInsertionDerivativeBounds.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance NormalizedInsertionDerivativeBounds.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance NormalizedInsertionDerivativeBounds.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
 theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds :
@@ -264,10 +267,10 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds
   intro q hq
   let D : InsertionQuotient (inv_pos.mpr d.precision_pos) ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall δ⁻¹ :=
     radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos)
-  have hx : ‖(D q : E3)‖ ≤ transitionEnd := by
+  have hx : ‖(D q : NormalizedInsertionDerivativeBounds.E3)‖ ≤ transitionEnd := by
     obtain ⟨x, rfl⟩ := hq
     rw [show (D (adjunctionCell (radialCapBoundary transitionEnd_pos)
-      (retainedBoundary (inv_pos.mpr d.precision_pos)) x) : E3) = x.val from
+      (retainedBoundary (inv_pos.mpr d.precision_pos)) x) : NormalizedInsertionDerivativeBounds.E3) = x.val from
         radialCapAttachmentHomeomorph_cap transitionEnd_pos (inv_pos.mpr d.precision_pos) x]
     exact x.property
   obtain ⟨hj, hs⟩ := hbound k hmk g x₀ d (D q) hx

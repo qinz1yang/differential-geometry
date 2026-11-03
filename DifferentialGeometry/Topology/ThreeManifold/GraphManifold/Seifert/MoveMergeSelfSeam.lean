@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProduct
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProduct
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

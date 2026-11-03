@@ -1,6 +1,12 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Topology.Algebra.Order.Floor
-import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Topology.Algebra.Order.Floor
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
+public import DifferentialGeometry.Topology.Morse.Level.Retraction
+public import DifferentialGeometry.Topology.Morse.StableManifold.Dimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

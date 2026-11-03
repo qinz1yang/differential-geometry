@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InteriorEmbeddingLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularSublevelEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimFlowEdgeHandle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InteriorEmbeddingLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularSublevelEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimFlowEdgeHandle
+
+@[expose] public section
 
 set_option autoImplicit false
 

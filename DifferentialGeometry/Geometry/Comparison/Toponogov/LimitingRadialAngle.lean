@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-import Mathlib.Geometry.Euclidean.Triangle
-import Mathlib.Order.Filter.Prod
-import Mathlib.Topology.Order.Monotone
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EuclideanSector
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Triangle
+public import Mathlib.Order.Filter.Prod
+public import Mathlib.Topology.Order.Monotone
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EuclideanSector
+
+@[expose] public section
 
 open Filter Set Topology
 open scoped RealInnerProductSpace

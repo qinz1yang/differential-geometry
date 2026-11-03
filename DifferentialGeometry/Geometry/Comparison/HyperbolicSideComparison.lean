@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FourPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

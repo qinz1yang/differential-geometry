@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventStepGood
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventStepGood
+
+@[expose] public section
 
 set_option autoImplicit false
 

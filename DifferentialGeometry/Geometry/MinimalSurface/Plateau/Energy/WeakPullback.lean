@@ -1,16 +1,15 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Topology.Metrizable.Urysohn
-import DifferentialGeometry.Analysis.Integration.Integral.ComplexDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.PullbackEnergy
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Topology.Metrizable.Urysohn
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.PullbackEnergy
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Manifold

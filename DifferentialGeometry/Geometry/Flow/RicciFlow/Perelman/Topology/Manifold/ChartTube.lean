@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.OpenPartialHomeomorph.Defs
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+
+@[expose] public section
 
 open Set Metric
 

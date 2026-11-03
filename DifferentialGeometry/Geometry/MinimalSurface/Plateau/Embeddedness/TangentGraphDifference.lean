@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
-import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.GraphHeightDifference
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.GraphHeightDifference
+
+@[expose] public section
 
 noncomputable section
 

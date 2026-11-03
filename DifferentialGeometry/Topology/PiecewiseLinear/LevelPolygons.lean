@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePartition
-import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePartition
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
+
+@[expose] public section
 
 open Set
 

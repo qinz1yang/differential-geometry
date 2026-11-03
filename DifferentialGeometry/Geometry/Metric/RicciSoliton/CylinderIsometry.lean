@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
-import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.Product.Isometry
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Metric.Product.Isometry
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +15,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private abbrev RoundThreeCylinder :=
+abbrev RoundThreeCylinder :=
   Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real
 
 private theorem roundThreeCylinderPotential_preserving_symm
@@ -91,7 +94,7 @@ theorem roundThreeCylinderCentralSliceDiffeomorph_apply
   · rfl
   · exact roundThreeCylinderPotential_preserving_line_eq_zero Φ hpotential y
 
-private def roundThreeCylinderHorizontal
+def roundThreeCylinderHorizontal
     (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) (s : Real)
     (v : TangentSpace (𝓡 2) y) :
     TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) (y, s) :=

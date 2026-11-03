@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
-import DifferentialGeometry.Topology.Covering.Smooth.Descent
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
+public import DifferentialGeometry.Topology.Covering.Smooth.Descent
+
+@[expose] public section
 
 noncomputable section
 

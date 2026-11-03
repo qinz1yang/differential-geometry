@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinder
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinder
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,8 +11,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := sphere (0 : E3) 1
+abbrev ConnectingCylinderCover.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ConnectingCylinderCover.S2 := sphere (0 : ConnectingCylinderCover.E3) 1
 
 universe u v
 
@@ -18,18 +22,18 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (d : OrientedBallChart N.toClosedOrientedManifold) (a : BoundaryAttachment)
 
 def outerPunctured : Set c.toBallChart.Punctured :=
-  {x | x.val ∉ c.chart '' ball (0 : E3) (5 / 4)}
+  {x | x.val ∉ c.chart '' ball (0 : ConnectingCylinderCover.E3) (5 / 4)}
 
 theorem isClosed_outerPunctured : IsClosed (outerPunctured c) := by
-  have hs : ball (0 : E3) (5 / 4) ⊆ c.chart.source := by
+  have hs : ball (0 : ConnectingCylinderCover.E3) (5 / 4) ⊆ c.chart.source := by
     intro x hx
     apply c.closedBall_subset_source
     exact (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hx
   have h := c.chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball hs
   exact h.isClosed_compl.preimage continuous_subtype_val
 
-private theorem radialMap_mem_outerPunctured_iff
-    (z : S2) {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 2) :
+theorem radialMap_mem_outerPunctured_iff
+    (z : ConnectingCylinderCover.S2) {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 2) :
     c.toBallChart.radialMap z r hr ∈ outerPunctured c ↔ 5 / 4 ≤ r := by
   have hr0 : 0 ≤ r := zero_le_one.trans hr.1
   have hsrc : r • z.val ∈ c.chart.source := by
@@ -38,7 +42,7 @@ private theorem radialMap_mem_outerPunctured_iff
   constructor
   · intro h
     by_contra hn
-    have hx : r • z.val ∈ ball (0 : E3) (5 / 4) := by
+    have hx : r • z.val ∈ ball (0 : ConnectingCylinderCover.E3) (5 / 4) := by
       rw [mem_ball_zero_iff, BallChart.norm_radial z hr0]
       exact lt_of_not_ge hn
     exact h ⟨r • z.val, hx, rfl⟩
@@ -73,16 +77,16 @@ theorem isClosedEmbedding_outerRight : _root_.Topology.IsClosedEmbedding (outerR
 
 private theorem punctured_radial_of_not_outer (x : c.toBallChart.Punctured)
     (hx : x ∉ outerPunctured c) :
-    ∃ z : S2, ∃ r : ℝ, ∃ hr : r ∈ Icc (1 : ℝ) 2,
+    ∃ z : ConnectingCylinderCover.S2, ∃ r : ℝ, ∃ hr : r ∈ Icc (1 : ℝ) 2,
       r < 5 / 4 ∧ c.toBallChart.radialMap z r hr = x := by
   classical
-  have hin : x.val ∈ c.chart '' ball (0 : E3) (5 / 4) := not_not.mp hx
+  have hin : x.val ∈ c.chart '' ball (0 : ConnectingCylinderCover.E3) (5 / 4) := not_not.mp hx
   obtain ⟨y, hy, heq⟩ := hin
   have hy1 : 1 ≤ ‖y‖ := by
     by_contra h
     exact x.property ⟨y, mem_ball_zero_iff.mpr (lt_of_not_ge h), heq⟩
   have hyn : y ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt (zero_lt_one.trans_le hy1))
-  let z : S2 := ⟨‖y‖⁻¹ • y, by
+  let z : ConnectingCylinderCover.S2 := ⟨‖y‖⁻¹ • y, by
     rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, Real.norm_eq_abs, abs_norm,
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr hyn)]⟩
   have hz : ‖y‖ • z.val = y := by
@@ -142,7 +146,7 @@ theorem outer_caps_connectingCylinder_cover :
         dsimp [t]
         ring
 
-private theorem boundary_not_mem_outer (z : S2) :
+private theorem boundary_not_mem_outer (z : ConnectingCylinderCover.S2) :
     c.toBallChart.boundaryMap z ∉ outerPunctured c := by
   intro hx
   exact hx ⟨z.val, mem_ball_zero_iff.mpr (by rw [norm_eq_of_mem_sphere]; norm_num), rfl⟩
@@ -154,13 +158,13 @@ theorem disjoint_outer_caps : Disjoint (range (outerLeft c d a)) (range (outerRi
     x.val y.val).mp hy.symm
   exact boundary_not_mem_outer c z (hz.symm ▸ x.property)
 
-def outerLeftBoundary (z : S2) : outerPunctured c :=
+def outerLeftBoundary (z : ConnectingCylinderCover.S2) : outerPunctured c :=
   ⟨c.toBallChart.radialMap z (5 / 4) (by constructor <;> norm_num),
     (radialMap_mem_outerPunctured_iff c z (by constructor <;> norm_num)).mpr le_rfl⟩
 
-def outerRightBoundary (z : S2) : outerPunctured d := outerLeftBoundary d (a.val z)
+def outerRightBoundary (z : ConnectingCylinderCover.S2) : outerPunctured d := outerLeftBoundary d (a.val z)
 
-theorem connectingCylinder_eq_outerLeft_iff (q : S2 × unitInterval) (x : outerPunctured c) :
+theorem connectingCylinder_eq_outerLeft_iff (q : ConnectingCylinderCover.S2 × unitInterval) (x : outerPunctured c) :
     connectingCylinder c d a q = outerLeft c d a x ↔
       q.2 = 0 ∧ outerLeftBoundary c q.1 = x := by
   have hin (p : c.toBallChart.Punctured) :
@@ -195,7 +199,7 @@ theorem connectingCylinder_eq_outerLeft_iff (q : S2 × unitInterval) (x : outerP
     rw [show q = (q.1, (0 : unitInterval)) from Prod.ext rfl ht, connectingCylinder_zero]
     exact congrArg (inl c.toBallChart d.toBallChart a.val.toHomeomorph) (congrArg Subtype.val hx)
 
-theorem connectingCylinder_eq_outerRight_iff (q : S2 × unitInterval) (x : outerPunctured d) :
+theorem connectingCylinder_eq_outerRight_iff (q : ConnectingCylinderCover.S2 × unitInterval) (x : outerPunctured d) :
     connectingCylinder c d a q = outerRight c d a x ↔
       q.2 = 1 ∧ outerRightBoundary d a q.1 = x := by
   constructor

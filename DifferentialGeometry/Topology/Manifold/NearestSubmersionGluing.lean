@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiffMap
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.Submersion
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

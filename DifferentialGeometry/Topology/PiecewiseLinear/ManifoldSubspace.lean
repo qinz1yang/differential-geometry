@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.LinearAlgebra.Projection
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+module
+
+public import Mathlib.LinearAlgebra.Projection
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+
+@[expose] public section
 
 open Set Topology
 

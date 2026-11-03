@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+
+@[expose] public section
 
 open Set Topology
 

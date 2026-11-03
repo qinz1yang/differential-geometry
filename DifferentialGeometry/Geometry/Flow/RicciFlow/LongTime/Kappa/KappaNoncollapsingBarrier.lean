@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineTower
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineTower
+
+@[expose] public section
 
 set_option autoImplicit false
 

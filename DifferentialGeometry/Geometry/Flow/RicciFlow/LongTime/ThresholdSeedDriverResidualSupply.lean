@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffDriverResidualSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdDriverResidual
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffDriverResidualSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdDriverResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

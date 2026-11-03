@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Connection.Regularity
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Geometry.Connection.Regularity
+
+@[expose] public section
 
 noncomputable section
 

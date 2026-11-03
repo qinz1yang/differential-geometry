@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.FDeriv.Norm
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Norm
+
+@[expose] public section
 
 set_option autoImplicit false
 

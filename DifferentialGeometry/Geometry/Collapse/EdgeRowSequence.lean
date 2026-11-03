@@ -1,42 +1,16 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeight
-import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
-import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
-import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
-import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowModelSurface
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
-import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
-import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.ModelTransport
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
+public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
+public import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowModelSurface
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

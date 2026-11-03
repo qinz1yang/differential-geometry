@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
+
+@[expose] public section
 
 set_option autoImplicit false
 

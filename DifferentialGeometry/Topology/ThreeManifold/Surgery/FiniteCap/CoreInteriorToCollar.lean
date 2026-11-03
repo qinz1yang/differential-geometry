@@ -1,6 +1,25 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInteriorCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreInteriorCollar
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCorePositiveCollar
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInteriorCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreInteriorCollar
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCorePositiveCollar
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInteriorCoordinates
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,12 +27,12 @@ open Set Function TopologicalSpace Manifold Filter
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev ToCollarE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev ToCollarE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev ToCollarS2 := Metric.sphere (0 : ToCollarE3) 1
-private abbrev ToCollarIH := ModelProd ToCollarE2 (EuclideanHalfSpace 1)
-private abbrev ToCollarIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev ToCollarIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev ToCollarE3 := EuclideanSpace ℝ (Fin 3)
+abbrev ToCollarE2 := EuclideanSpace ℝ (Fin 2)
+abbrev ToCollarS2 := Metric.sphere (0 : ToCollarE3) 1
+abbrev ToCollarIH := ModelProd ToCollarE2 (EuclideanHalfSpace 1)
+abbrev ToCollarIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev ToCollarIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : Fact (Module.finrank ℝ ToCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]

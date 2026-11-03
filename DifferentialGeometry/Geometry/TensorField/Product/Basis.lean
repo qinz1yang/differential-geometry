@@ -2,8 +2,12 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+module
+
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Tensor.Product
 

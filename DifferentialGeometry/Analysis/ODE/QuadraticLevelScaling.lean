@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Pointwise

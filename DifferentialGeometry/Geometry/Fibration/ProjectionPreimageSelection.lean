@@ -1,6 +1,10 @@
-import Mathlib.Topology.UrysohnsLemma
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
+module
+
+public import Mathlib.Topology.UrysohnsLemma
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,40 +1,13 @@
-import DifferentialGeometry.Analysis.Estimates.GeometricTail
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Composition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.EndpointInverse
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
-import DifferentialGeometry.Analysis.InnerProductSpace.KernelSecondDerivative
-import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
-import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
-import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
-import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
-import DifferentialGeometry.Topology.Equicontinuity
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Ray
+public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

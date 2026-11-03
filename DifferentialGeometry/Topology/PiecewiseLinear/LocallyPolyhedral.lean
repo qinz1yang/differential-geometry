@@ -1,6 +1,10 @@
-import Mathlib.Topology.LocallyFinite
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffine
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+module
+
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffine
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+
+@[expose] public section
 
 open Set Topology Filter
 

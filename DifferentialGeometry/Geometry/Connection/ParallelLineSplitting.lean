@@ -1,8 +1,63 @@
-import DifferentialGeometry.Geometry.Connection.ParallelLine
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
-import DifferentialGeometry.Geometry.Metric.LocalProduct
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Geometry.Bundle.Section.CompactSupport
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelLine
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
+public import DifferentialGeometry.Geometry.Metric.LocalProduct
+public import DifferentialGeometry.Geometry.Bundle.Section.CompactSupport
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Calculus.MeanValue
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -61,7 +116,7 @@ private theorem perpModel_range (g : SmoothRiemannianMetric I M) (x : M)
   exact ⟨k, perpModel_apply g x e k⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-private instance perpModelBoundaryless (g : SmoothRiemannianMetric I M) (x : M)
+instance perpModelBoundaryless (g : SmoothRiemannianMetric I M) (x : M)
     (e : TangentSpace I x) : (perpModel g x e).Boundaryless :=
   ⟨perpModel_range g x e⟩
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 

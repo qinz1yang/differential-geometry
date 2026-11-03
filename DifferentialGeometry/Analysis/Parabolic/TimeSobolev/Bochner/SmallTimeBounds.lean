@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import DifferentialGeometry.Analysis.Integration.Lp.Bochner
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Integration.Lp.Bochner
+
+@[expose] public section
 
 noncomputable section
 

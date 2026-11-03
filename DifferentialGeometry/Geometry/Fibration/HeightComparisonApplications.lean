@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.ConstantComparisonApplications
-import DifferentialGeometry.Geometry.Fibration.HeightComparison
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ConstantComparisonApplications
+public import DifferentialGeometry.Geometry.Fibration.HeightComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

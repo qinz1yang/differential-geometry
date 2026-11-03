@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckScalarTime
-import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProductNeck
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProductNeck
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

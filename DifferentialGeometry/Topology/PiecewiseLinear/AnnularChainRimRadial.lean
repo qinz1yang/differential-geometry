@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Tactic
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.RadialSection
+module
+
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.Simplex.RadialSection
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

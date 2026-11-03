@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

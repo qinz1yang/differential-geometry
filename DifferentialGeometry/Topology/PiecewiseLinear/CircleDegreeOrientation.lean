@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Complex.OperatorNorm
-import DifferentialGeometry.Topology.LocalDegree.OrthogonalDegree
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
+module
+
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import DifferentialGeometry.Topology.LocalDegree.OrthogonalDegree
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
+
+@[expose] public section
 
 open Set Metric
 

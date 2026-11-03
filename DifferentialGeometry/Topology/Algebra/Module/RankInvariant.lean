@@ -1,13 +1,17 @@
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.Finsupp.Defs
-import Mathlib.RingTheory.Finiteness.Basic
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.LinearAlgebra.Finsupp.Defs
+public import Mathlib.RingTheory.Finiteness.Basic
+
+@[expose] public section
 
 open scoped TensorProduct
 

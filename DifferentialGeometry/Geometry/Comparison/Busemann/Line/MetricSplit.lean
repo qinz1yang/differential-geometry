@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Product
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Product
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Product
+public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -707,7 +710,7 @@ theorem inner_mfderiv_busemannProdDiffeomorph_inl_inr_eq
       inner_gradFun_right (I := I), hmove, hzero]
     exact mul_zero _
 
-private def splitModelEquiv
+def splitModelEquiv
     (hd : 2 < Module.finrank ℝ E) :
     E ≃L[ℝ] Topology.Morse.MorseModel
       (Module.finrank ℝ E - 1 + 1) := by

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.ProductBusemann
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.ProductBusemann
+
+@[expose] public section
 
 open Filter
 open scoped Topology

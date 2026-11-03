@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CollarStrip
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CollarStrip
+
+@[expose] public section
 
 open Set Function Filter Manifold Topology
 open scoped ContDiff

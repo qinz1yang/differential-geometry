@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Ramp
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.LineScale
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.BoundaryMomentum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.MomentumRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.ChartPiece
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Ramp
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.LineScale
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.BoundaryMomentum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.MomentumRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.ChartPiece
+
+@[expose] public section
 
 set_option autoImplicit false
 

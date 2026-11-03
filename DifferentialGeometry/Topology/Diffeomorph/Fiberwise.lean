@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Logic.Equiv.Prod
-import DifferentialGeometry.Topology.FiberwiseHomeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Logic.Equiv.Prod
+public import DifferentialGeometry.Topology.FiberwiseHomeomorph
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

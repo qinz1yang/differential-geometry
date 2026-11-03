@@ -1,48 +1,52 @@
-import Mathlib.Algebra.Group.MinimalAxioms
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
-import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
-import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Geometry.Manifold.DerivationBundle
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import Mathlib.NumberTheory.Modular
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
-import Mathlib.RingTheory.Derivation.Lie
-import Mathlib.Tactic
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Subpath
+module
+
+public import Mathlib.Algebra.Group.MinimalAxioms
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.NumberTheory.Modular
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Subpath
+
+@[expose] public section
 
 set_option autoImplicit false
 

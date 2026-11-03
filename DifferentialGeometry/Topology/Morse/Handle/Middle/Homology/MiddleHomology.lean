@@ -1,17 +1,20 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Dynamics.OmegaLimit
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.Homology.Local.LocalHomology
-import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
-import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Dynamics.OmegaLimit
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import DifferentialGeometry.Topology.Homology.Local.LocalHomology
+public import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

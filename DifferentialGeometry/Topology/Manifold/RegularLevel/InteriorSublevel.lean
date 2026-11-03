@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
-import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+module
+
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,15 +20,15 @@ variable {m : ℕ} {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (e : E ≃L[ℝ] MorseModel (m + 1))
 
 @[reducible]
-private def interiorModel := (𝓘(ℝ, E)).transContinuousLinearEquiv e
+def interiorModel := (𝓘(ℝ, E)).transContinuousLinearEquiv e
 
-private instance interiorModel_boundaryless : (interiorModel e).Boundaryless where
+instance interiorModel_boundaryless : (interiorModel e).Boundaryless where
   range_eq_univ := by
     rw [interiorModel, ModelWithCorners.transContinuousLinearEquiv_range,
       ModelWithCorners.range_eq_univ, image_univ]
     exact e.surjective.range_eq
 
-private theorem interiorFunction_smooth {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
+theorem interiorFunction_smooth {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
     let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
     let _ := interiorChartedSpace I ∞ (M := U)
     ContMDiff (interiorModel e) 𝓘(ℝ, ℝ) ∞ (fun x : U => f x) := by
@@ -35,7 +39,7 @@ private theorem interiorFunction_smooth {f : M → ℝ} (hf : ContMDiff I 𝓘(�
     hf.comp (contMDiff_intrinsicInterior_val I ∞ (show (∞ : ℕ∞ω) ≠ 0 from by simp))
   simpa only [interiorModel, ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_left] using h
 
-private theorem interiorFunction_regular {f : M → ℝ} {a : ℝ}
+theorem interiorFunction_regular {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
@@ -64,7 +68,7 @@ private theorem interiorFunction_regular {f : M → ℝ} {a : ℝ}
   exact (congrArg (fun w : E => (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f x.val) w)
     (e.symm_apply_apply v)).symm.trans hv
 
-private def interiorSublevelHomeomorph {f : M → ℝ} {a : ℝ}
+def interiorSublevelHomeomorph {f : M → ℝ} {a : ℝ}
     (hi : {x | f x ≤ a} ⊆ I.interior M) :
     {x : M // f x ≤ a} ≃ₜ
       {x : Manifold.intrinsicInterior I ∞ (by simp) (M := M) // f x ≤ a} where

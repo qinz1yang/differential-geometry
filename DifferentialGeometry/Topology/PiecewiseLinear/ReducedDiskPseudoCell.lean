@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralSphereDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellReducedTrace
-import DifferentialGeometry.Topology.Plane.Jordan
-import DifferentialGeometry.Topology.PiecewiseLinear.Transversality
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralSphereDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellReducedTrace
+
+@[expose] public section
 
 open Set
 

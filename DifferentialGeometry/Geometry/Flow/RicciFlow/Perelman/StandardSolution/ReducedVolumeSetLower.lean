@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeComplete
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeComplete
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,7 +42,7 @@ variable {E H M : Type*}
   [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-private local instance : MeasurableSpace M := borel M
+local instance ReducedVolumeSetLower.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem redVolume_set_lower

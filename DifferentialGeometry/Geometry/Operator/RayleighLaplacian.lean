@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Operator.Heat.Tensor
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+public import DifferentialGeometry.Geometry.Operator.Heat.Tensor
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

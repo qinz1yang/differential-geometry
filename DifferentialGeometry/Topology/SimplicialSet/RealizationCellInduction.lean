@@ -1,8 +1,12 @@
-import Mathlib.CategoryTheory.Adhesive.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import DifferentialGeometry.Topology.Homology.Algebra.QuasiIsoMiddle
-import DifferentialGeometry.Topology.SimplicialSet.CellAttachment
-import DifferentialGeometry.Topology.SimplicialSet.RelativeRealization
+module
+
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Topology.Homology.Algebra.QuasiIsoMiddle
+public import DifferentialGeometry.Topology.SimplicialSet.CellAttachment
+public import DifferentialGeometry.Topology.SimplicialSet.RelativeRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

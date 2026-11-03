@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

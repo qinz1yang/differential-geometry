@@ -1,5 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CurvatureJetPolynomialContinuity
-import DifferentialGeometry.Geometry.Metric.Variation.TerminalTimeDerivative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CurvatureJetPolynomialContinuity
+public import DifferentialGeometry.Geometry.Metric.Variation.TerminalTimeDerivative
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.MonoidAlgebra.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,9 +42,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance mixedTerminalC1 : IsManifold I 1 M :=
+local instance mixedTerminalC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-private local instance mixedTerminalC2 : IsManifold I 2 M :=
+local instance mixedTerminalC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 def mixedCurvatureTensor {D : RealTimeInterval}

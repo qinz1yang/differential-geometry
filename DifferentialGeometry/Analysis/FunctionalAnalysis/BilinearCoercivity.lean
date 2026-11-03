@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+
+@[expose] public section
 
 noncomputable section
 

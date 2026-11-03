@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedVariance
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
+public import DifferentialGeometry.Analysis.Integration.Integral.WeightedVariance
+
+@[expose] public section
 
 noncomputable section
 

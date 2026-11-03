@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+
+@[expose] public section
 
 set_option autoImplicit false
 

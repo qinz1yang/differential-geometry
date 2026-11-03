@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRegionBarrierTower
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRegionBarrierTower
+
+@[expose] public section
 
 set_option autoImplicit false
 

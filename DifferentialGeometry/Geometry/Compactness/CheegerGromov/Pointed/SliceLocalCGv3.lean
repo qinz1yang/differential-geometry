@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

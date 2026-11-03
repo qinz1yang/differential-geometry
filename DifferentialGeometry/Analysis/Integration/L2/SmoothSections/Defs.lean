@@ -1,19 +1,22 @@
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Geometry.Manifold.DerivationBundle
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.RingTheory.Derivation.Lie
-import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.CauchySchwarz
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+
+@[expose] public section
 
 noncomputable section
 

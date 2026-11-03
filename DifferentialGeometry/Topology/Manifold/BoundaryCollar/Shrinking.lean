@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Compactness.Strip
+module
+
+public import DifferentialGeometry.Topology.Compactness.Strip
+
+@[expose] public section
 
 open Set Function Topology Filter
 set_option autoImplicit false

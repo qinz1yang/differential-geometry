@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.HamiltonGram
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+module
+
+public import DifferentialGeometry.Analysis.Spectral.HamiltonGram
+public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

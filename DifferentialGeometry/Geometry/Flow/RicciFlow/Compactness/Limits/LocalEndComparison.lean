@@ -1,8 +1,27 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompositionComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.PointedLocalFlow
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompositionComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.PointedLocalFlow
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.Compactness.Paracompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 open Set Filter
@@ -18,7 +37,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type uN} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance LocalEndComparison.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle

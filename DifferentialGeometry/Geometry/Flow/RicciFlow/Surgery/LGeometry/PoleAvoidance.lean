@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.HistoryPinning
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.HistoryPinning
+
+@[expose] public section
 
 set_option autoImplicit false
 

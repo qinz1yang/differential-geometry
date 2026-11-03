@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.RayChordInnerProduct
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RayChordInnerProduct
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

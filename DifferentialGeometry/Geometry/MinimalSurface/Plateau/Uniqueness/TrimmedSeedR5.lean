@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundaryArc
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseScalarContinuation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseSeamChart
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskSplice
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundaryArc
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseScalarContinuation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseSeamChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskSplice
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

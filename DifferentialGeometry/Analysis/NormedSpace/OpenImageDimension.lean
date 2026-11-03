@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

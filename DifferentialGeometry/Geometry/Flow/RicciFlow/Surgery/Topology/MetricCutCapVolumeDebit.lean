@@ -1,7 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteVolumeDebit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
-import DifferentialGeometry.Topology.Manifold.WorldBridges
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteVolumeDebit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,12 +38,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+local instance MetricCutCapVolumeDebit.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance MetricCutCapVolumeDebit.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

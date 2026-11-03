@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

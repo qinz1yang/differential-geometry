@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
+
+@[expose] public section
 
 noncomputable section
 

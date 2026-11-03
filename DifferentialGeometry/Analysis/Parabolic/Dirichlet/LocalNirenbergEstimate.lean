@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalNirenbergCoercivity
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedDensityCoefficientBounds
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalNirenbergCoercivity
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedDensityCoefficientBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance LocalNirenbergEstimate.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_local_dirichlet_nirenberg_lower_bound

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+module
+
+public import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ open scoped BigOperators TensorProduct
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private def curvatureBilinearSlice
+def curvatureBilinearSlice
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ) (e f : E) :
     ContinuousMultilinearMap ℝ (fun _ : Fin 2 => E) ℝ :=
   (T.curryMid 3 f).curryMid 1 e

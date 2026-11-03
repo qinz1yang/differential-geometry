@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

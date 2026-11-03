@@ -1,9 +1,13 @@
-import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Affine
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.WeakGradient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
+module
+
+public import Mathlib.Topology.Order.IsLUB
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Affine
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.WeakGradient
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
+
+@[expose] public section
 
 noncomputable section
 

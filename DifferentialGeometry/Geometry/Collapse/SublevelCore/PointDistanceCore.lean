@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
+public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 

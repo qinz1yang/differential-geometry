@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTrace
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

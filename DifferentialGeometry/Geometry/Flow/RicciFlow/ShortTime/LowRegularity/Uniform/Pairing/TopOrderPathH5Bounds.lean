@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CenteredPathPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
-import DifferentialGeometry.Analysis.Integration.Integral.IntervalAverage
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CenteredPathPairing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
+public import DifferentialGeometry.Analysis.Integration.Integral.IntervalAverage
+
+@[expose] public section
 
 set_option autoImplicit false
 

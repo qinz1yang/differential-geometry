@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
-import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
+public import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

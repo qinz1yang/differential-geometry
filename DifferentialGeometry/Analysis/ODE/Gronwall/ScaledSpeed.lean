@@ -1,5 +1,9 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

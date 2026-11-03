@@ -2,10 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.CocompactActions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.QuasigeodesicDivergence
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.CocompactActions
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.QuasigeodesicDivergence
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
 

@@ -1,8 +1,12 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Topology.EMetricSpace.Convergence
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Topology.EMetricSpace.Convergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

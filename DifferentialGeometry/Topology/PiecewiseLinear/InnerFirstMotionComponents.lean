@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingOutsideDensity
-import DifferentialGeometry.Topology.PiecewiseLinear.TraceDeletionComponents
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingOutsideDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.TraceDeletionComponents
+
+@[expose] public section
 
 open Set Topology
 

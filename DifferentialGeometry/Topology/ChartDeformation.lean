@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homeomorph.SubsetImage
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.SubsetImage
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

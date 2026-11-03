@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.AffineScaleCover
-import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
+module
+
+public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
+public import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

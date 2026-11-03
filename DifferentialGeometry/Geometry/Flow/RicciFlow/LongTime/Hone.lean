@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Thurston.PlaneFibre
-import DifferentialGeometry.Geometry.Thurston.PlaneLattice
-import DifferentialGeometry.Geometry.Thurston.PrimitiveDeck
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
+module
+
+public import DifferentialGeometry.Geometry.Thurston.PlaneFibre
+public import DifferentialGeometry.Geometry.Thurston.PlaneLattice
+public import DifferentialGeometry.Geometry.Thurston.PrimitiveDeck
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

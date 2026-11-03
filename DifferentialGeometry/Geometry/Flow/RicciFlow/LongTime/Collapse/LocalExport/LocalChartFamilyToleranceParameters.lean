@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterBounds
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
+
+@[expose] public section
 
 set_option autoImplicit false
 

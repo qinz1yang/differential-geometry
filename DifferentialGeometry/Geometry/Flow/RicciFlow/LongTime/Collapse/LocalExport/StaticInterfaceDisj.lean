@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceDisj
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+
+@[expose] public section
 
 set_option autoImplicit false
 

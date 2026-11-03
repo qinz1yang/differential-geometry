@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

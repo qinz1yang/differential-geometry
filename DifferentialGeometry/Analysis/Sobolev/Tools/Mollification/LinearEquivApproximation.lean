@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.NonnegativeApproximation
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.NonnegativeApproximation
+
+@[expose] public section
 
 noncomputable section
 

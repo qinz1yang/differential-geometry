@@ -1,7 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
+
+@[expose] public section
 
 section
 

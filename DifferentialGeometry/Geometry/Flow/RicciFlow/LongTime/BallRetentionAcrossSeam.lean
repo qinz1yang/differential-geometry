@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDd4
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDd4
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
+
+@[expose] public section
 
 set_option autoImplicit false
 

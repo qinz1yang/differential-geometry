@@ -1,10 +1,14 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import DifferentialGeometry.External.Schoenflies.CrosscutCells
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import DifferentialGeometry.External.Schoenflies.CrosscutCells
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Dense
-import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Dense
+public import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
+
+@[expose] public section
 
 noncomputable section
 

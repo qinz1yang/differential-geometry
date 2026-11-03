@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.FDeriv.Prod
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Topology

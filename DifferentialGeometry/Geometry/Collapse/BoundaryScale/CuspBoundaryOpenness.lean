@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceLocalOnto
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceLocalOnto
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+
+@[expose] public section
 
 set_option autoImplicit false
 

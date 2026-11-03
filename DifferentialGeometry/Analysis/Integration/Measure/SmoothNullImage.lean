@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+module
+
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+
+@[expose] public section
 
 section
 

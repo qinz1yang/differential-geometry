@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabAnchorInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardEventAnchor
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabAnchorInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardEventAnchor
+
+@[expose] public section
 
 set_option autoImplicit false
 

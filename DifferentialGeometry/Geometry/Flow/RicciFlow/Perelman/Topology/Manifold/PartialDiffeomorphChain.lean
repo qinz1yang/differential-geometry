@@ -1,4 +1,14 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +20,7 @@ namespace DifferentialGeometry.Manifold
 
 universe u v
 
-private noncomputable def partialDiffeomorphToFirstAux {n : ℕ} {E : Type u} {H : Type v}
+noncomputable def partialDiffeomorphToFirstAux {n : ℕ} {E : Type u} {H : Type v}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Fin (n + 1) → Type u}
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]

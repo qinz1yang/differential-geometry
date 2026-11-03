@@ -1,54 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
-import DifferentialGeometry.Analysis.Estimates.GeometricTail
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Modulus
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Composition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.EndpointInverse
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAdditiveDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientGeometricCurveEnergy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedCostUpperBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.TwoPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Range
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.CompactCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SpeedBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SquareRootShift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.TimeParameter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.DynamicProgramming
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.MinimizerNonnegativity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Difference
-import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
-import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
-import DifferentialGeometry.Topology.Equicontinuity
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAdditiveDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalEnergy
+public import DifferentialGeometry.Geometry.Metric.Comparison.GeometricCurveEnergy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedCostUpperBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SquareRootShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.DynamicProgramming
+
+@[expose] public section
 
 noncomputable section
 
@@ -93,9 +53,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance ancientDyadicTopology : TopologicalSpace F.M := F.topology
+local instance ancientDyadicCharted : ChartedSpace H F.M := F.charted
+local instance ancientDyadicSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -120,8 +80,28 @@ private theorem lCost_le_mul_action_add_of_distance_bound
       (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) (alpha 0)).2
   have hpow (j : ℕ) : 1 ≤ (4 : ℝ) ^ j := one_le_pow₀ (by norm_num)
   have hcnonneg : 0 < c := (mul_pos hL (pow_pos (by norm_num) n)).trans hc
-  obtain ⟨j, hj, hsmall⟩ := exists_ancientKappa_riemannianEDist_sq_div_le_action
-    F hF alpha halpha hL n hc.le
+  have hsmall_exists :
+      ∃ j ≤ n,
+        (riemannianEDistOf (F.S.base.metric 0) (alpha 0)
+          (alpha (L * (4 : ℝ) ^ j))).toReal ^ 2 / (L * (4 : ℝ) ^ j) ≤
+          8 * lRegularizedAction F.S 0 alpha 0 c / (n + 1 : ℝ) := by
+    obtain ⟨j, hj, hsmall⟩ := exists_riemannianEDistOf_sq_div_le_curveEnergy
+      (F.S.base.metric 0) alpha halpha hL n
+    have hlast : 0 ≤ L * (4 : ℝ) ^ n := mul_nonneg hL.le (pow_nonneg (by norm_num) n)
+    have henergy : curveEnergy (F.S.base.metric 0) alpha 0 (L * (4 : ℝ) ^ n) ≤
+        2 * lRegularizedAction F.S 0 alpha 0 c := by
+      have hInt := integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (F.S.base.metric 0) (a := 0) (b := c) halpha.contMDiffOn
+      exact (curveEnergy_mono (F.S.base.metric 0) le_rfl hlast hc.le hInt).trans
+        (curveEnergy_terminal_le_two_mul_action_of_ancient F hF alpha halpha
+          (hlast.trans hc.le))
+    refine ⟨j, hj, hsmall.trans ?_⟩
+    have h := div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left henergy (by norm_num : (0 : ℝ) ≤ 4))
+      (by positivity : 0 ≤ (n + 1 : ℝ))
+    convert h using 1
+    ring
+  obtain ⟨j, hj, hsmall⟩ := hsmall_exists
   let s : ℝ := L * (4 : ℝ) ^ j
   let r : ℝ := Real.sqrt (s ^ 2 - d)
   let b : ℝ := Real.sqrt (c ^ 2 - d)

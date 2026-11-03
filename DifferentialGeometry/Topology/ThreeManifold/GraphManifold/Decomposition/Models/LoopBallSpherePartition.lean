@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckReparameterization
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallLatitude
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallRimInverse
-import DifferentialGeometry.Geometry.Coordinates.Spherical
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckReparameterization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallLatitude
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallRimInverse
+public import DifferentialGeometry.Geometry.Coordinates.Spherical
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

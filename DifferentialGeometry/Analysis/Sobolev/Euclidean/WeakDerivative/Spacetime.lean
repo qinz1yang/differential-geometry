@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Measure.OpenPos
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanCoordinates
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearEquiv
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanCoordinates
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearEquiv
+
+@[expose] public section
 
 noncomputable section
 

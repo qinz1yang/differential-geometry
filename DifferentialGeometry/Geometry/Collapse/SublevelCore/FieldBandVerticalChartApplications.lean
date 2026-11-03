@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChart
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChart
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

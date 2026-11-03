@@ -1,6 +1,11 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Analysis.Calculus.Deriv.Pow
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+@[expose] public section
 
 noncomputable section
 

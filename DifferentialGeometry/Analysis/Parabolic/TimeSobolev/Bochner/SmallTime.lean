@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+
+@[expose] public section
 
 open MeasureTheory
 

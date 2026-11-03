@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.Chart
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Metric.Pullback.Chart
+
+@[expose] public section
 
 noncomputable section
 

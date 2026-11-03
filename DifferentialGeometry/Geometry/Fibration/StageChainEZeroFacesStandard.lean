@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFaceSphereOrTorus
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFaceSphereOrTorus
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
+
+@[expose] public section
 
 set_option autoImplicit false
 

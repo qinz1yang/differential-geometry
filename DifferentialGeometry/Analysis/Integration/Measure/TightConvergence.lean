@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Integral.CompactlySupported
-import Mathlib.MeasureTheory.Measure.FiniteMeasure
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.MeasureTheory.Measure.Map
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.MeasureTheory.Measure.Map
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 noncomputable section
 

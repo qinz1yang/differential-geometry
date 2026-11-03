@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

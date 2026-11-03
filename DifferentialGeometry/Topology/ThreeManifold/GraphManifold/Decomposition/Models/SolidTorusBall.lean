@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCusp
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBallChart
-import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCusp
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBallChart
+public import DifferentialGeometry.Topology.Manifold.ClosedCellChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

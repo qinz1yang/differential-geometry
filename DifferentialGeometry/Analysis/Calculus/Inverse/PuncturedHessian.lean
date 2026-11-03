@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
-import DifferentialGeometry.Analysis.Calculus.Inverse.InverseHessianBound
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseHessianBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

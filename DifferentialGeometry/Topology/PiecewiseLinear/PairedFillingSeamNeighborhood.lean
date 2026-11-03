@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingCrossingNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceAlignedBandFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCrossingNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceAlignedBandFilling
+
+@[expose] public section
 
 open Set Topology
 

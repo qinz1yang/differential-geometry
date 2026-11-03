@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusCarrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

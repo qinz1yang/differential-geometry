@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

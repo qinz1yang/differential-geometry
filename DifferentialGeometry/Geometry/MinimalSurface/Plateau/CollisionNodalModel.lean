@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalChart
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalCrossing
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalTangent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Arcs
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Arcs
+
+@[expose] public section
 
 set_option autoImplicit false
 

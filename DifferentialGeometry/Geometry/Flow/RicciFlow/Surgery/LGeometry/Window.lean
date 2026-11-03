@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.PathSplitting
-import DifferentialGeometry.Analysis.Integration.Integral.FiniteCover
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+public import DifferentialGeometry.Analysis.Integration.Integral.FiniteCover
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

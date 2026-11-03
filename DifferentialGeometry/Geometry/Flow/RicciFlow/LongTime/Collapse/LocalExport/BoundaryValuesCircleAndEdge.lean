@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightBinding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvatureConsequences
-import DifferentialGeometry.Geometry.Collapse.BoundaryLocalChartFamilyConstructionCusp
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueOscillation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelCollarAndLocalChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightBinding
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvatureConsequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelCollarAndLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

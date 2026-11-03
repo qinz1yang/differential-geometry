@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Entropy
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Entropy
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M] [ConnectedSpace M]
   {T : ℝ} {hT : 0 < T}
 
-private local instance volumeMeasurable : MeasurableSpace M := borel M
+local instance volumeMeasurable : MeasurableSpace M := borel M
 private local instance volumeBorel : BorelSpace M := ⟨rfl⟩
 
 omit [I.Boundaryless] in

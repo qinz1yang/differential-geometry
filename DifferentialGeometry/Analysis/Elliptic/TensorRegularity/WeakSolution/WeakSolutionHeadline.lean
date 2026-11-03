@@ -1,10 +1,57 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartIntegrationByParts
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionGlobal
-import DifferentialGeometry.Analysis.Calculus.Coordinates
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionGlobal
+public import DifferentialGeometry.Analysis.Calculus.Coordinates
+public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.MeasureTheory.Measure.OpenPos
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_right
+  tensorInnerPointwise_zero_right)
+open DifferentialGeometry.Tensor0SBundle
 
 noncomputable section
 
@@ -239,6 +286,65 @@ lemma euclidPartial_chartPushedRaw_chartTestPullback_eqOn
     Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) (x := y)
       (Filter.eventuallyEq_of_mem (hopen.mem_nhds hy)
         (chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M) α φ))]
+
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+private lemma euclidPartial_eq_zero_of_notMem_tsupport
+    {g : EuclN → ℝ}
+    (l : Fin (Module.finrank ℝ E))
+    {y : EuclN}
+    (hy : y ∉ tsupport g) :
+    euclidPartial (E := E) l g y = 0 := by
+  classical
+  have hKc_open : IsOpen ((tsupport g)ᶜ) := (isClosed_tsupport g).isOpen_compl
+  have hy_nhds : (tsupport g)ᶜ ∈ 𝓝 y := hKc_open.mem_nhds hy
+  have hg_zero_evt : g =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
+    Filter.eventually_of_mem hy_nhds
+      (fun y' hy' => image_eq_zero_of_notMem_tsupport hy')
+  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hg_zero_evt,
+    fderiv_const_apply, zero_apply]
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+private lemma hasCompactSupport_mul_of_hasCompactSupport
+    {f g : EuclN → ℝ}
+    (hg_support : HasCompactSupport g) :
+    HasCompactSupport (fun y => f y * g y) :=
+  hg_support.mul_left
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
+    [T2Space M] [SigmaCompactSpace M] in
+private theorem chartTarget_integral_byParts
+    (α : M) (l : Fin (Module.finrank ℝ E))
+    {f g : EuclN → ℝ}
+    (hf : ContDiffOn ℝ ∞ f (chartTargetEuclid (I := I) (M := M) α))
+    (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
+    (hg_support : HasCompactSupport g)
+    (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    ∫ y in chartTargetEuclid (I := I) (M := M) α,
+        f y * euclidPartial (E := E) l g y
+        ∂(MeasureTheory.Measure.map
+            (toEuclidean : E → EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
+            (modelHaar (E := E))) =
+      -∫ y in chartTargetEuclid (I := I) (M := M) α,
+          euclidPartial (E := E) l f y * g y
+          ∂(MeasureTheory.Measure.map
+              (toEuclidean : E → EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
+              (modelHaar (E := E))) := by
+  rw [DifferentialGeometry.Integral.Measure.map_toEuclidean_modelHaar_eq_volume (E := E)]
+  have hg_global : ContDiff ℝ ∞ g :=
+    ContDiffOn.contDiff_of_tsupport_subset hg
+      (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+        (I := I) (M := M) α) hg_tsub
+  have h := integral_mul_fderiv_eq_neg_fderiv_mul_of_contDiffOn
+    (E := EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
+    (𝕜 := ℝ) (μ := volume)
+    (Ω := chartTargetEuclid (I := I) (M := M) α)
+    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+      (I := I) (M := M) α)
+    (f := f) (φ := g) (hf.of_le (by exact_mod_cast le_top))
+    (hg_global.of_le (by exact_mod_cast le_top)) hg_support hg_tsub
+    (EuclideanSpace.single l 1)
+  simpa only [euclidPartial_def] using h
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma density_scalarPrincipal_eq_principalIntegrand

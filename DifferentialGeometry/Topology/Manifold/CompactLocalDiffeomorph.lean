@@ -3,8 +3,15 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

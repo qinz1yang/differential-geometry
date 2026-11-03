@@ -1,6 +1,19 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundle
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
-import DifferentialGeometry.Topology.Embedding.Lift
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundle
+public import DifferentialGeometry.Topology.Embedding.Lift
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

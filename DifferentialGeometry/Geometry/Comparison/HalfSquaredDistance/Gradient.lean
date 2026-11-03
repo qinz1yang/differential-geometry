@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ControlledCellDecomposition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledCellDecomposition
+
+@[expose] public section
 
 open Set Topology
 

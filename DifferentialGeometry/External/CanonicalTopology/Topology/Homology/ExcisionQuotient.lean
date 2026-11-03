@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
+
+@[expose] public section
 
 /-! # The exact original relative-quotient identification for a pair of subspaces -/
 

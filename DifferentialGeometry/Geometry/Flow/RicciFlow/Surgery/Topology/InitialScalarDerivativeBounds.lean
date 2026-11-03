@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabUniqueness
-import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialScalarDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
+public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialScalarDerivativeBounds
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

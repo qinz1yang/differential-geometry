@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingCellInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
-import DifferentialGeometry.Topology.Maps.CompactEmbedding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingCellInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
+public import DifferentialGeometry.Topology.Maps.CompactEmbedding
+
+@[expose] public section
 
 open Set Topology
 

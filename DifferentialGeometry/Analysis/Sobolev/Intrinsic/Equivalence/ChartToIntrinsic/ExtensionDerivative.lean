@@ -1,29 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.FirstOrder
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.BanachManifold
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBound
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartIdentity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Defs
+public import DifferentialGeometry.Geometry.Coordinates.ChartExtension
+
+@[expose] public section
 
 noncomputable section
 

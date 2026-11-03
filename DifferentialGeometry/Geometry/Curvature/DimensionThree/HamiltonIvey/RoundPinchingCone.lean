@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Matrix.PosDef
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
-import DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite
+module
+
+public import Mathlib.Analysis.Matrix.PosDef
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+public import DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

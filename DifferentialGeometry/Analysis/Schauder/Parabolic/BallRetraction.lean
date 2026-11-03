@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
-import DifferentialGeometry.Analysis.Schauder.Holder.Composition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+public import DifferentialGeometry.Analysis.Schauder.Holder.Composition
+
+@[expose] public section
 
 noncomputable section
 

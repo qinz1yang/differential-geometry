@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.SlimPieceBundle
-import DifferentialGeometry.Geometry.Fibration.SlimPieceFibres
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundleBase
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundleBase
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBoundTruncated
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataDiagonal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBoundTruncated
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataDiagonal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
+
+@[expose] public section
 
 set_option autoImplicit false
 

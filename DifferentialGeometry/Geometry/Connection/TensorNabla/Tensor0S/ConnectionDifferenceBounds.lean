@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
+public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,30 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
-import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.DirichletEnergy
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
+public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.DirichletEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -49,10 +32,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M] {D : RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance instCompleteSpaceHeatEnergy : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance HeatEnergy.instIsManifoldRealOfNatWithTopENat : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem hasDerivAt_integral_sq_of_heat_potential
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

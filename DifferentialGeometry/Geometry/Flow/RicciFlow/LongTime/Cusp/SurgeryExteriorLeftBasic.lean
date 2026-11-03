@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTightWindow
-import DifferentialGeometry.Topology.Order.FiniteRangeMonotone
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTightWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

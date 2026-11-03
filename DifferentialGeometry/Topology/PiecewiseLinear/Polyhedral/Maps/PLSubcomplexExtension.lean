@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.GeometricRealization
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Realization.GeometricRealization
+public import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

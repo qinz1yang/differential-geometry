@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorChartFlow
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorChartFlow
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

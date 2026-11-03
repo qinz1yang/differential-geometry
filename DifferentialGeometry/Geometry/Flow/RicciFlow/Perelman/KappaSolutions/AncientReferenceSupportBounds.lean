@@ -1,11 +1,13 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSpeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.ReferenceFieldSecondDerivative
-import DifferentialGeometry.Geometry.Geodesic.Local
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSpeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.ReferenceFieldSecondDerivative
+public import DifferentialGeometry.Geometry.Geodesic.Local
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,10 +31,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance supportBoundTopology : TopologicalSpace F.M := F.topology
-private local instance supportBoundCharted : ChartedSpace H F.M := F.charted
-private local instance supportBoundSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance supportBoundT2 : T2Space F.M := F.t2
+local instance supportBoundTopology : TopologicalSpace F.M := F.topology
+local instance supportBoundCharted : ChartedSpace H F.M := F.charted
+local instance supportBoundSmooth : IsManifold I ∞ F.M := F.smooth
+local instance supportBoundT2 : T2Space F.M := F.t2
 private local instance supportBoundSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_tails

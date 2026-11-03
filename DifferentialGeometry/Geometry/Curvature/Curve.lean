@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
-import DifferentialGeometry.Geometry.Connection.SectionAlongSmooth
-import DifferentialGeometry.Geometry.Metric.CurveUnitTangent
+module
+
+public import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
+public import DifferentialGeometry.Geometry.Connection.SectionAlongSmooth
+public import DifferentialGeometry.Geometry.Metric.CurveUnitTangent
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGauge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPhase
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGauge
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.Order.Interval
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+
+@[expose] public section
 
 set_option autoImplicit false
 

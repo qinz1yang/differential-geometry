@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.HomotopyGroups
-import DifferentialGeometry.Topology.Homology.RfsHomotopyGroupsHypothesis
+module
+
+public import DifferentialGeometry.Topology.Homology.HomotopyGroups
+public import DifferentialGeometry.Topology.Homology.RfsHomotopyGroupsHypothesis
+
+@[expose] public section
 
 noncomputable section
 

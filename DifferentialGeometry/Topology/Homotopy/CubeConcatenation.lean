@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Topology.Piecewise
+module
+
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Topology.Piecewise
+
+@[expose] public section
 
 noncomputable section
 

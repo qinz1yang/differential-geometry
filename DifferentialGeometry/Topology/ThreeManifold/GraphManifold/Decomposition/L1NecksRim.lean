@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksBallChartApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksMaster
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksBallChartApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksMaster
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

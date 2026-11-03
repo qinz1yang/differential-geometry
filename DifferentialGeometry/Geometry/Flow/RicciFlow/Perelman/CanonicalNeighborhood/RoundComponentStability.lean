@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

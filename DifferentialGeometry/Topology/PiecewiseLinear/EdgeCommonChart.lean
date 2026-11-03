@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+
+@[expose] public section
 
 open Set
 

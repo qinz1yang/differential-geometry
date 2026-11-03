@@ -1,5 +1,15 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +24,7 @@ variable {E F H M X : Type*}
   [TopologicalSpace H] [TopologicalSpace M] [TopologicalSpace X]
   [ChartedSpace H M] (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M]
 
-private def openEmbeddingCoordinate (L : E ≃L[ℝ] F) (x : M) :
+def openEmbeddingCoordinate (L : E ≃L[ℝ] F) (x : M) :
     PartialDiffeomorph I 𝓘(ℝ, F) M F ∞ :=
   let d : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, F) E F ∞ :=
     ⟨L.toEquiv, L.contDiff.contMDiff, L.symm.contDiff.contMDiff⟩

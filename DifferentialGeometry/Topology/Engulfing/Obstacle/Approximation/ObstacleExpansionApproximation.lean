@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Approximation.ObstacleStellarApproximation
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleExpansionCompatibility
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Approximation.ObstacleStellarApproximation
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleExpansionCompatibility
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricSeq
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.UniformLocalVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricSeq
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.UniformLocalVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

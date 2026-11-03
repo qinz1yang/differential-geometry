@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.Tactic
-import Mathlib.Basic.Real.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.CrossProduct
+module
+
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.CrossProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

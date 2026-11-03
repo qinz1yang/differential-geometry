@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -25,7 +30,7 @@ open DifferentialGeometry.Tensor0SPartialEval
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-private def SectionSmooth (s : ℕ) (T : Π b : M, Tensor0SSpace s I b) : Prop :=
+def SectionSmooth (s : ℕ) (T : Π b : M, Tensor0SSpace s I b) : Prop :=
   letI _h_top : TopologicalSpace (TotalSpace (Tensor0SModel s ℝ E)
       (fun x : M => Tensor0SSpace s I x)) :=
     tensor0SBundleTopology s
@@ -33,7 +38,7 @@ private def SectionSmooth (s : ℕ) (T : Π b : M, Tensor0SSpace s I b) : Prop :
     (fun b : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
       (E := fun x : M => Tensor0SSpace s I x) b (T b))
 
-private def VecSmooth (Y : Π b : M, TangentSpace I b) : Prop :=
+def VecSmooth (Y : Π b : M, TangentSpace I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
     (fun b : M => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (Y b))
 

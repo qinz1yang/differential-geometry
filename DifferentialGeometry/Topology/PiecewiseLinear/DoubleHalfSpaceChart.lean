@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.EvaluationBound
+module
+
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.EvaluationBound
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent)
@@ -30,7 +35,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
+local instance CovariantDerivativeFibreExtraction.tensorRSRiemannianNormedAddCommGroup_local
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExits
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExits
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+
+@[expose] public section
 
 set_option autoImplicit false
 

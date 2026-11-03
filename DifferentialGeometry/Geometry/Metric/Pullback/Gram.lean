@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+module
+
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+
+@[expose] public section
 
 noncomputable section
 

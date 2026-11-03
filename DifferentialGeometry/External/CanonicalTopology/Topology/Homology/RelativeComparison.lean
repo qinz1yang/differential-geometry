@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
-import Mathlib.Algebra.Homology.Opposite
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
+public import Mathlib.Algebra.Homology.Opposite
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 

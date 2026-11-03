@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
-import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeVectorField
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+public import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeVectorField
+
+@[expose] public section
 
 open Set Filter Manifold
 open scoped ContDiff Topology

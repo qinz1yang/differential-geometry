@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
-import DifferentialGeometry.Analysis.Integration.L2
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Operator
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+public import DifferentialGeometry.Analysis.Integration.L2
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Operator
+
+@[expose] public section
 
 noncomputable section
 

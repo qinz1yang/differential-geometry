@@ -1,9 +1,13 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapToAbsoluteHomology
-import DifferentialGeometry.Topology.Homology.MayerVietorisCap
-import DifferentialGeometry.Topology.Homology.ModuleHomologyDegree
-import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietorisRepresentatives
-import DifferentialGeometry.Topology.Homology.SmallRelativeRepresentatives
-import DifferentialGeometry.Topology.Homology.TwoSetCoverSubdivision
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapToAbsoluteHomology
+public import DifferentialGeometry.Topology.Homology.MayerVietorisCap
+public import DifferentialGeometry.Topology.Homology.ModuleHomologyDegree
+public import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietorisRepresentatives
+public import DifferentialGeometry.Topology.Homology.SmallRelativeRepresentatives
+public import DifferentialGeometry.Topology.Homology.TwoSetCoverSubdivision
+
+@[expose] public section
 
 noncomputable section
 
@@ -161,7 +165,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type} [TopologicalSpace X]
 
-private theorem integralRelativeCohomologyCapToAbsolute_mayerVietoris_representative
+theorem integralRelativeCohomologyCapToAbsolute_mayerVietoris_representative
     (k m : ℕ) (U V A B : Set X)
     (hU : IsOpen U) (hV : IsOpen V) (hUV : ∀ x : X, x ∈ U ∨ x ∈ V)
     (α : LinearMap.ker ((integralRelativeCochains (A ∩ B)).sc k).g.hom)

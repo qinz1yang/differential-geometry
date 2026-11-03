@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyCapped
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilySectionResiduals
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCappedZeroModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyAdaptedCircleCentresAndEdgeSections
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimChartValueTolerance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyCapped
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyAdaptedCircleCentresAndEdgeSections
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimChartValueTolerance
+
+@[expose] public section
 
 set_option autoImplicit false
 

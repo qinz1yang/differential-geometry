@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerPatch
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceStruct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixInterior
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerPatch
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceStruct
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Topology.Compactness.UniformComparability
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+public import DifferentialGeometry.Topology.Compactness.UniformComparability
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance CompactVolumeEquivalence.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in

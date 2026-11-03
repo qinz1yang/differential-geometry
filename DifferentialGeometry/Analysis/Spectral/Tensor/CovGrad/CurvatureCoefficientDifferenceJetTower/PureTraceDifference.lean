@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
+
+@[expose] public section
 
 noncomputable section
 

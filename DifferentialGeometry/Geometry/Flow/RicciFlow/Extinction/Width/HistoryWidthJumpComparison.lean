@@ -1,9 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HistoryWidthJump
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Topology.Homology.IntegralChainMaps
-import DifferentialGeometry.Topology.ThreeManifold.Homology
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HistoryWidthJump
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 

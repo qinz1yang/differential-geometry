@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped BigOperators

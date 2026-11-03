@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.LinearAlgebra.CrossProduct
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.LinearAlgebra.CrossProduct
+
+@[expose] public section
 
 noncomputable section
 

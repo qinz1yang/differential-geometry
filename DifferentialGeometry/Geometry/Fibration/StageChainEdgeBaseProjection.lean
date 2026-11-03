@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
-import DifferentialGeometry.Topology.Manifold.LinearChartAtlas
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
+public import DifferentialGeometry.Topology.Manifold.LinearChartAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

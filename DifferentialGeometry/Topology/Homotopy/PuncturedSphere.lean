@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Homotopy.PuncturedSpace
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Homotopy.PuncturedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-private def twoPointComplHomeomorphNestedCompl
+def twoPointComplHomeomorphNestedCompl
     {X : Type*} [TopologicalSpace X] (p q : X) (hpq : p ≠ q) :
     ({p, q}ᶜ : Set X) ≃ₜ
       ({(⟨q, hpq.symm⟩ : ({p}ᶜ : Set X))}ᶜ : Set ({p}ᶜ : Set X)) where
@@ -43,7 +47,7 @@ private def twoPointComplHomeomorphNestedCompl
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-private noncomputable def euclideanSpherePunctureHomeomorph (n : ℕ)
+noncomputable def euclideanSpherePunctureHomeomorph (n : ℕ)
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     ({p}ᶜ : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) ≃ₜ
       EuclideanSpace ℝ (Fin n) := by

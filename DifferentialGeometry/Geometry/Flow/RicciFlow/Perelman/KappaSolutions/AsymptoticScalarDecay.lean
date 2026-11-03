@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarRatio
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarRatio
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance ascrDecayIsManifoldOne : IsManifold I 1 M :=
+local instance ascrDecayIsManifoldOne : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_scalar_distance_tail_bound_of_ascr_ne_top

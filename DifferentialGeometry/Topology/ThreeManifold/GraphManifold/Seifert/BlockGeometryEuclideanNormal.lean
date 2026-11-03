@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.FDeriv.Norm
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
-import DifferentialGeometry.Analysis.Calculus.RadialScale
-import DifferentialGeometry.Analysis.Complex.Mobius
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Norm
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+public import DifferentialGeometry.Analysis.Calculus.RadialScale
+public import DifferentialGeometry.Analysis.Complex.Mobius
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -588,7 +592,7 @@ theorem normalOuterRadialDenominator_gt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 5 /
     linarith only [hr1]
   · have hc0 : 0 ≤ seamCut r := Real.smoothTransition.nonneg _
     have hc1 : seamCut r ≤ 1 := Real.smoothTransition.le_one _
-    have hrp : 0 < r := by linarith only [hr0, hsmall]
+    have hrp : 0 < r := lt_of_le_of_ne hr0 (by rintro rfl; norm_num at hsmall)
     have ha : (3 / 2) * r < r * (7 - r) / 2 := by nlinarith only [hrp, hr1]
     have hb : (3 / 2) * r < 3 := by linarith only [hr1]
     have h1 := mul_nonneg hc0 (sub_nonneg.mpr ha.le)
@@ -1061,7 +1065,9 @@ theorem SeifertBlockCharts.productAmbient_source {W : CompactCarrier.{u}} {d : S
 
 theorem SeifertBlockCharts.productAmbient_apply {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (x : planarOpen d.k × Circle) :
-    C.productAmbient x = (C.product x : W.Carrier) := rfl
+    C.productAmbient x = (C.product x : W.Carrier) := by
+  change C.productRegion.openPartialHomeomorphSubtypeCoe ⟨C.product x⟩ (C.product x) = _
+  rw [TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_coe]
 
 theorem SeifertBlockCharts.productAmbient_target {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) : C.productAmbient.target = C.productRegion := by
@@ -2711,7 +2717,7 @@ theorem normalOuterRadialMap_transition_image :
     rw [normalOuterRadialMap_factor hH.ne', he]
     exact (normalOuterMobius (3 / 2 : ℂ)).right_inv hw.1
 
-private theorem normalOuterNormalizePDiff_exists :
+theorem normalOuterNormalizePDiff_exists :
     ∃ P : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞,
       P.source = {z : ℂ | ‖z‖ < 5 / 4} ∧
       P.target = {w : ℂ | ‖w‖ < 8 / 23} ∧ P.toFun = normalOuterRadialNormalize := by
@@ -2720,7 +2726,7 @@ private theorem normalOuterNormalizePDiff_exists :
     normalOuterRadialNormalize_injective
   exact ⟨P, hs, normalOuterRadialNormalize_image ▸ ht, hf⟩
 
-private def normalOuterNormalizePDiff :
+def normalOuterNormalizePDiff :
     PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ := normalOuterNormalizePDiff_exists.choose
 
 private theorem normalOuterNormalizePDiff_source :
@@ -2767,7 +2773,7 @@ private theorem normalOuterDisc_inverse_normalize (x : UnitDisc.{0}) :
   rw [← normalOuterNormalizePDiff_apply]
   exact normalOuterNormalizePDiff.right_inv (normalOuterDisc_scaled_target x)
 
-private def normalOuterDiscReparamInverse (x : UnitDisc.{0}) : UnitDisc.{0} :=
+def normalOuterDiscReparamInverse (x : UnitDisc.{0}) : UnitDisc.{0} :=
   ULift.up ⟨normalOuterNormalizePDiff.symm ((1 / 3 : ℝ) • x.down.val), by
     have hsrc := normalOuterNormalizePDiff.map_target (normalOuterDisc_scaled_target x)
     rw [normalOuterNormalizePDiff_source] at hsrc
@@ -2798,7 +2804,7 @@ theorem normalOuterDiscReparam_smooth :
     (unitDiscAtlas.contMDiff_iff_subtype_val _).mpr hv
   exact (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).contMDiff.comp hd
 
-private theorem normalOuterDiscReparamInverse_smooth :
+theorem normalOuterDiscReparamInverse_smooth :
     ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ normalOuterDiscReparamInverse := by
   have hv : ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℂ) ∞
       (fun x : UnitDisc.{0} =>

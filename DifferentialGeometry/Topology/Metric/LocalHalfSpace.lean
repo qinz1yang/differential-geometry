@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import DifferentialGeometry.Topology.Connected.Frontier
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import DifferentialGeometry.Topology.Connected.Frontier
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Set Topology Metric
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Compactness.Strip
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowDiffeomorph
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+module
+
+public import DifferentialGeometry.Topology.Compactness.Strip
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+
+@[expose] public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

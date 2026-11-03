@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecompositionValidity
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionResiduals
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecompositionValidity
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionResiduals
+
+@[expose] public section
 
 set_option autoImplicit false
 

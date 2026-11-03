@@ -1,5 +1,9 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+
+@[expose] public section
 
 set_option autoImplicit false
 

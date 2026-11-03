@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Defs
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
-import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Topology

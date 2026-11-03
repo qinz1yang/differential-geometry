@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.Geometry.Exponential.Flat.SmallRotations
-import DifferentialGeometry.Geometry.Exponential.Flat.UniformDisplacement
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Geometry.Exponential.Flat.SmallRotations
+public import DifferentialGeometry.Geometry.Exponential.Flat.UniformDisplacement
+
+@[expose] public section
 
 set_option autoImplicit false
 

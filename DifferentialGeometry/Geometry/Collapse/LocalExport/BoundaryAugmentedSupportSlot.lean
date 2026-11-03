@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
-import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
+public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+
+@[expose] public section
 
 set_option autoImplicit false
 

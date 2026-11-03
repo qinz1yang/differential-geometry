@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScaleManifold
-import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScaleManifold
+public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
+
+@[expose] public section
 
 set_option autoImplicit false
 

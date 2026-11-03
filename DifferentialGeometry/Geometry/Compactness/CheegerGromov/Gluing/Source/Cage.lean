@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.ChartConvergence
-import DifferentialGeometry.Topology.Compactness.Support
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.ChartConvergence
+public import DifferentialGeometry.Topology.Compactness.Support
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

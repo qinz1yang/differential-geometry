@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SelectedProperEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBandCoverage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFiniteFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFrontierOrientation
-import DifferentialGeometry.Topology.Combinatorics.FairEnumeration
-import DifferentialGeometry.Topology.Compactness.ComplementCore
-import DifferentialGeometry.Topology.Compactness.FrontierSurvival
-import DifferentialGeometry.Topology.Connected.ClosedAttachments
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.LabelledCylinders
-import DifferentialGeometry.Topology.Order.AntitoneSteps
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.Combinatorics.FairProcess
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SelectedProperEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBandCoverage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFiniteFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFrontierOrientation
+public import DifferentialGeometry.Topology.Combinatorics.FairEnumeration
+public import DifferentialGeometry.Topology.Compactness.ComplementCore
+public import DifferentialGeometry.Topology.Compactness.FrontierSurvival
+public import DifferentialGeometry.Topology.Connected.ClosedAttachments
+public import DifferentialGeometry.Topology.Manifold.ImmersionRange
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.LabelledCylinders
+public import DifferentialGeometry.Topology.Combinatorics.FairProcess
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

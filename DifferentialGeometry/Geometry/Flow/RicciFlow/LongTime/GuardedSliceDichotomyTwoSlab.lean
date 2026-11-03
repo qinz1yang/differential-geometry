@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyGuard
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLateWindow
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalStarScalarBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyGuard
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLateWindow
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

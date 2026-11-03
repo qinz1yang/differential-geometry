@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Distortion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Distortion
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
+
+@[expose] public section
 
 noncomputable section
 

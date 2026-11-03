@@ -1,11 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.Viscosity.Stability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthBaseTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HeatTest
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
-import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
-import DifferentialGeometry.Topology.LocallyUniformConvergence
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.Viscosity.Stability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthBaseTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HeatTest
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
+public import DifferentialGeometry.Topology.LocallyUniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

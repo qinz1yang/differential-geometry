@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDriverResidualEventTimeNeckReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCoreResidual
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDriverResidualEventTimeNeckReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCoreResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

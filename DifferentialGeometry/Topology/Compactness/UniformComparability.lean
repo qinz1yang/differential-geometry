@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set
 

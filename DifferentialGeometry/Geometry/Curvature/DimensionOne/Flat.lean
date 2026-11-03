@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

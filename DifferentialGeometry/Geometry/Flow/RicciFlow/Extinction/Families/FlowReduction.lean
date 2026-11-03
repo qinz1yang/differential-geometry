@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.UniformRampFrontier
-import DifferentialGeometry.Topology.Covering.AddCircleLift
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.UniformRampFrontier
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
+
+@[expose] public section
 
 noncomputable section
 

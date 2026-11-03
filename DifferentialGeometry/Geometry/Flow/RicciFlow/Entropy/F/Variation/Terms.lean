@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
+module
+
+public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

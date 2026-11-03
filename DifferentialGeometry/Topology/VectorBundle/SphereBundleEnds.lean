@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.VectorBundle.Homotopy
-import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.VectorBundle.Homotopy
+public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BlockSlot
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BlockSlot
+
+@[expose] public section
 
 set_option autoImplicit false
 

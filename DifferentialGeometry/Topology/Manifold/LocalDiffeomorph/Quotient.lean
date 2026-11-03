@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.QuotientEquivalence
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.QuotientEquivalence
+
+@[expose] public section
 
 set_option autoImplicit false
 

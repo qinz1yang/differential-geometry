@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnDisks
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnDisks
+
+@[expose] public section
 
 open Set Topology
 

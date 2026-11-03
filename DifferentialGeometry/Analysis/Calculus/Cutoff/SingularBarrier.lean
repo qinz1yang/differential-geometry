@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -76,9 +80,9 @@ private theorem contDiff_max_fourth :
   rw [h3]
   exact continuous_const.mul ((continuous_id.max continuous_const).pow 2)
 
-private def part (u : ℝ) : ℝ := max (20 * u - 1) 0
+def part (u : ℝ) : ℝ := max (20 * u - 1) 0
 
-private def denominator (u : ℝ) : ℝ := 1 - part u ^ 4
+def denominator (u : ℝ) : ℝ := 1 - part u ^ 4
 
 def value (u : ℝ) : ℝ := (denominator u ^ 4)⁻¹
 

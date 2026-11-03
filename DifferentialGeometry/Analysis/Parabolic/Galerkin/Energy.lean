@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyHierarchy
+module
+
+public import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyHierarchy
+
+@[expose] public section
 
 noncomputable section
 

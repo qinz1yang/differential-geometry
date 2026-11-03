@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

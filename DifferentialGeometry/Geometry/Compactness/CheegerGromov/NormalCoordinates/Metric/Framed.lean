@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

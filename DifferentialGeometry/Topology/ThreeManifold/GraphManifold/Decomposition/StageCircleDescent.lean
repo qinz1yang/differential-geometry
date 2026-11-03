@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
-import DifferentialGeometry.Geometry.Bundle.FibreConstant
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Geometry.Bundle.FibreConstant
+
+@[expose] public section
 
 set_option autoImplicit false
 

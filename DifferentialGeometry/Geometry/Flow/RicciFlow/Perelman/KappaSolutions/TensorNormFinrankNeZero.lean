@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

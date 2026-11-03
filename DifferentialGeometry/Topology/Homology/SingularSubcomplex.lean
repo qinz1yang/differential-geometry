@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
-import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
+module
+
+public import DifferentialGeometry.Topology.Homology.SingularPair
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex Simplicial
 

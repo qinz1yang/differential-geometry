@@ -1,7 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollarDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBinding
-import DifferentialGeometry.Topology.Uniform.Tube
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollarDomain
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBinding
+public import DifferentialGeometry.Topology.Uniform.Tube
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

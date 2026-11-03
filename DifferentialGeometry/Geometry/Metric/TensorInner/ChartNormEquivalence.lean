@@ -1,4 +1,14 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 noncomputable section
 

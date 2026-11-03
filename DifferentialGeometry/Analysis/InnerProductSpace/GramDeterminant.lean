@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Reindex
+module
+
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+
+@[expose] public section
 
 open scoped InnerProductSpace
 

@@ -1,7 +1,37 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalChartJets
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalChartJets
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.CovariantDerivativeCoordinates
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Tactic.FunProp
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
+module
+
+public import Mathlib.Tactic.FunProp
+public import DifferentialGeometry.Analysis.Calculus.SmoothMax
+public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

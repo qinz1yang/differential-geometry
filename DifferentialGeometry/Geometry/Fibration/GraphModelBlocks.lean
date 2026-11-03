@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
-import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
+public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
+
+@[expose] public section
 
 set_option autoImplicit false
 

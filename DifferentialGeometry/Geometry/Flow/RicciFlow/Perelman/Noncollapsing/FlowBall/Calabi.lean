@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

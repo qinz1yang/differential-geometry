@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Geometry.Neck.StandardCapMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceComparison
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,30 +14,30 @@ open Bundle Manifold MeasureTheory Set DifferentialGeometry
 open scoped Manifold ContDiff Topology InnerProductSpace ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Distance.E3 := EuclideanSpace ℝ (Fin 3)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private local instance metricBundle : RiemannianBundle (fun x : E3 => TangentSpace (𝓡 3) x) :=
+private local instance metricBundle : RiemannianBundle (fun x : Distance.E3 => TangentSpace (𝓡 3) x) :=
   ⟨metric.toRiemannianMetric⟩
 
 private local instance metricContinuous :
-    IsContinuousRiemannianBundle E3 (fun x : E3 => TangentSpace (𝓡 3) x) :=
+    IsContinuousRiemannianBundle Distance.E3 (fun x : Distance.E3 => TangentSpace (𝓡 3) x) :=
   ⟨metric.inner, metric.contMDiff.continuous, fun _ _ _ => rfl⟩
 
-theorem edist_le_euclidean (x y : E3) : riemannianEDistOf metric x y ≤ edist x y :=
+theorem edist_le_euclidean (x y : Distance.E3) : riemannianEDistOf metric x y ≤ edist x y :=
   DifferentialGeometry.Geometry.Metric.riemannianEDistOf_le_edist_of_inner_le
     metric (fun x v => metric_inner_le x v) x y
 
-private theorem radial_inner_sq_le (x v : E3) :
+private theorem radial_inner_sq_le (x v : Distance.E3) :
     ⟪x, v⟫_ℝ ^ 2 ≤ ‖x‖ ^ 2 * metric.inner x v v := by
   have h := real_inner_mul_inner_self_le
     (show TangentSpace (𝓡 3) x from x) (show TangentSpace (𝓡 3) x from v)
   change metric.inner x x v * metric.inner x x v ≤ metric.inner x x x * metric.inner x v v at h
   simpa only [metric_inner_radial, real_inner_self_eq_norm_sq, pow_two] using h
 
-theorem radial_difference_le_edist (x y : E3) :
+theorem radial_difference_le_edist (x y : Distance.E3) :
     ENNReal.ofReal |‖y‖ - ‖x‖| ≤ riemannianEDistOf metric x y :=
   DifferentialGeometry.Geometry.Metric.abs_norm_sub_le_riemannianEDistOf_of_radial_inner
     metric (fun x => by rw [metric_inner_radial, real_inner_self_eq_norm_sq])
@@ -42,25 +46,25 @@ theorem radial_difference_le_edist (x y : E3) :
       rw [metric_inner_radial x v, metric_inner_radial x x, real_inner_self_eq_norm_sq]
       exact radial_inner_sq_le x v) x y
 
-@[simp] theorem edist_zero (x : E3) : riemannianEDistOf metric 0 x = ENNReal.ofReal ‖x‖ := by
+@[simp] theorem edist_zero (x : Distance.E3) : riemannianEDistOf metric 0 x = ENNReal.ofReal ‖x‖ := by
   apply le_antisymm
   · simpa only [edist_dist, dist_zero_left] using edist_le_euclidean 0 x
   · simpa only [norm_zero, sub_zero, abs_of_nonneg (norm_nonneg _)] using
       radial_difference_le_edist 0 x
 
-protected theorem edist_ne_top (x y : E3) : riemannianEDistOf metric x y ≠ ⊤ :=
+protected theorem edist_ne_top (x y : Distance.E3) : riemannianEDistOf metric x y ≠ ⊤ :=
   ne_top_of_le_ne_top (_root_.edist_ne_top x y) (edist_le_euclidean x y)
 
-theorem distance_zero (x : E3) : (riemannianEDistOf metric 0 x).toReal = ‖x‖ := by
+theorem distance_zero (x : Distance.E3) : (riemannianEDistOf metric 0 x).toReal = ‖x‖ := by
   rw [edist_zero, ENNReal.toReal_ofReal (norm_nonneg _)]
 
 theorem metric_closedBall_zero (r : ℝ≥0) :
-    {x : E3 | riemannianEDistOf metric 0 x ≤ r} = Metric.closedBall (0 : E3) r := by
+    {x : Distance.E3 | riemannianEDistOf metric 0 x ≤ r} = Metric.closedBall (0 : Distance.E3) r := by
   ext x
   simp only [Set.mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right, edist_zero]
   rw [← ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_le_ofReal_iff r.coe_nonneg]
 
-theorem edist_radial {e : E3} (he : ‖e‖ = 1) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+theorem edist_radial {e : Distance.E3} (he : ‖e‖ = 1) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     riemannianEDistOf metric (a • e) (b • e) = ENNReal.ofReal |a - b| := by
   apply le_antisymm
   · refine (edist_le_euclidean (a • e) (b • e)).trans_eq ?_
@@ -69,22 +73,22 @@ theorem edist_radial {e : E3} (he : ‖e‖ = 1) {a b : ℝ} (ha : 0 ≤ a) (hb 
       abs_of_nonneg hb, abs_sub_comm] using radial_difference_le_edist (a • e) (b • e)
 
 private theorem compact_euclidean_radial_ball (r : ℝ) :
-    IsCompact {x : E3 | ‖x‖ ≤ r} := by
+    IsCompact {x : Distance.E3 | ‖x‖ ≤ r} := by
   simpa only [Metric.closedBall, dist_zero_right] using
-    (isCompact_closedBall (0 : E3) r)
+    (isCompact_closedBall (0 : Distance.E3) r)
 
-private abbrev intrinsicMetricSpace : MetricSpace E3 :=
-  letI : EMetricSpace E3 := EMetricSpace.ofRiemannianMetric (𝓡 3) E3
+private abbrev intrinsicMetricSpace : MetricSpace Distance.E3 :=
+  letI : EMetricSpace Distance.E3 := EMetricSpace.ofRiemannianMetric (𝓡 3) Distance.E3
   EMetricSpace.toMetricSpace (fun x y => StandardCap.edist_ne_top x y)
 
-private theorem intrinsicMetricSpace_dist_zero (x : E3) :
-    @dist E3 intrinsicMetricSpace.toDist 0 x = ‖x‖ := distance_zero x
+private theorem intrinsicMetricSpace_dist_zero (x : Distance.E3) :
+    @dist Distance.E3 intrinsicMetricSpace.toDist 0 x = ‖x‖ := distance_zero x
 
 private theorem intrinsicMetricSpace_proper :
-    @ProperSpace E3 intrinsicMetricSpace.toPseudoMetricSpace := by
-  let : PseudoMetricSpace E3 := intrinsicMetricSpace.toPseudoMetricSpace
-  let : Dist E3 := intrinsicMetricSpace.toDist
-  apply ProperSpace.of_seq_closedBall (x := (0 : E3)) (r := fun r : ℝ => r) Filter.tendsto_id
+    @ProperSpace Distance.E3 intrinsicMetricSpace.toPseudoMetricSpace := by
+  let : PseudoMetricSpace Distance.E3 := intrinsicMetricSpace.toPseudoMetricSpace
+  let : Dist Distance.E3 := intrinsicMetricSpace.toDist
+  apply ProperSpace.of_seq_closedBall (x := (0 : Distance.E3)) (r := fun r : ℝ => r) Filter.tendsto_id
   apply Filter.Eventually.of_forall
   intro r
   convert compact_euclidean_radial_ball r using 1
@@ -94,15 +98,15 @@ private theorem intrinsicMetricSpace_proper :
   exact Iff.of_eq (congrArg (fun s => s ≤ r) (intrinsicMetricSpace_dist_zero x))
 
 theorem metric_complete : RiemannianMetricComplete metric :=
-  ⟨@complete_of_proper E3 intrinsicMetricSpace.toPseudoMetricSpace intrinsicMetricSpace_proper⟩
+  ⟨@complete_of_proper Distance.E3 intrinsicMetricSpace.toPseudoMetricSpace intrinsicMetricSpace_proper⟩
 
-theorem isCompact_metric_closedBall (x : E3) (r : ℝ≥0) :
-    IsCompact {y : E3 | riemannianEDistOf metric x y ≤ r} := by
-  have h := @isCompact_closedBall E3 intrinsicMetricSpace.toPseudoMetricSpace
+theorem isCompact_metric_closedBall (x : Distance.E3) (r : ℝ≥0) :
+    IsCompact {y : Distance.E3 | riemannianEDistOf metric x y ≤ r} := by
+  have h := @isCompact_closedBall Distance.E3 intrinsicMetricSpace.toPseudoMetricSpace
     intrinsicMetricSpace_proper x (r : ℝ)
-  rw [← @Metric.closedEBall_coe E3 intrinsicMetricSpace.toPseudoMetricSpace x r] at h
-  have hset : @Metric.closedEBall E3 intrinsicMetricSpace.toEDist x r =
-      {y : E3 | riemannianEDistOf metric x y ≤ r} := by
+  rw [← @Metric.closedEBall_coe Distance.E3 intrinsicMetricSpace.toPseudoMetricSpace x r] at h
+  have hset : @Metric.closedEBall Distance.E3 intrinsicMetricSpace.toEDist x r =
+      {y : Distance.E3 | riemannianEDistOf metric x y ≤ r} := by
     ext y
     change riemannianEDistOf metric y x ≤ r ↔ _
     rw [show riemannianEDistOf metric y x = riemannianEDistOf metric x y from
@@ -114,12 +118,12 @@ theorem isCompact_metric_closedBall (x : E3) (r : ℝ≥0) :
 def core : Set (EuclideanSpace ℝ (Fin 3)) :=
   {x | riemannianEDistOf metric 0 x ≤ ENNReal.ofReal transitionEnd}
 
-theorem core_eq_radial : core = {x : E3 | ‖x‖ ≤ transitionEnd} := by
+theorem core_eq_radial : core = {x : Distance.E3 | ‖x‖ ≤ transitionEnd} := by
   ext x
   simp only [core, Set.mem_ofPred_eq, edist_zero,
     ENNReal.ofReal_le_ofReal_iff transitionEnd_pos.le]
 
-theorem core_eq_closedBall : core = Metric.closedBall (0 : E3) transitionEnd := by
+theorem core_eq_closedBall : core = Metric.closedBall (0 : Distance.E3) transitionEnd := by
   rw [core_eq_radial]
   ext x
   simp only [Set.mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]

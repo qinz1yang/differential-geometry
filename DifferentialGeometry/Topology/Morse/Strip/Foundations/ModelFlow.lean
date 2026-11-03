@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
+
+@[expose] public section
 
 set_option autoImplicit false
 

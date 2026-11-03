@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

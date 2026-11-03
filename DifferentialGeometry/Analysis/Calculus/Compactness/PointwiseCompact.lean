@@ -1,17 +1,21 @@
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.UniformSpace.CompleteSeparated
-import Mathlib.Topology.UniformSpace.Real
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.UniformSpace.CompleteSeparated
+public import Mathlib.Topology.UniformSpace.Real
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

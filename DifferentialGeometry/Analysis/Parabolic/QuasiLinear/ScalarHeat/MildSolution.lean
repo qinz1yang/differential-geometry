@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.HeatSemigroupInstance
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionExistence
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.HeatSemigroupInstance
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionExistence
+
+@[expose] public section
 
 noncomputable section
 

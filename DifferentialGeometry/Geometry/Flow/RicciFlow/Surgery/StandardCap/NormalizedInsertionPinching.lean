@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.OperatorScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionOuterCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionCurvature
-import DifferentialGeometry.Geometry.Neck.InsertionChart
-import DifferentialGeometry.Geometry.Neck.ScalarControl
+module
+
+public import DifferentialGeometry.Geometry.Curvature.OperatorScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionOuterCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionCurvature
+public import DifferentialGeometry.Geometry.Neck.InsertionChart
+public import DifferentialGeometry.Geometry.Neck.ScalarControl
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,14 +17,14 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev NormalizedInsertionPinching.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private abbrev S2 := Metric.sphere (0 : E3) 1
+private abbrev S2 := Metric.sphere (0 : NormalizedInsertionPinching.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ NormalizedInsertionPinching.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : NeZero (Module.finrank ℝ NormalizedInsertionPinching.E3) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ EC) := ⟨by simp⟩
-private abbrev cyl := roundCylinderMetric (E := E3) (n := 2)
+private abbrev NormalizedInsertionPinching.cyl := roundCylinderMetric (E := NormalizedInsertionPinching.E3) (n := 2)
 private local instance (U : Opens (S2 × ℝ)) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC U.isOpen)
@@ -74,7 +78,7 @@ private theorem controlled_HamiltonIvey (d : normalizedDatum g x₀ δ k)
 end Incoming
 
 private theorem outer_point {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (x : insertionBall B) (hx : conformalRadius (-A) < ‖(x : E3)‖) :
+    (x : insertionBall B) (hx : conformalRadius (-A) < ‖(x : NormalizedInsertionPinching.E3)‖) :
     ∃ q : insertionCylinder A B, insertionMap hA hAB q = x ∧ -A < q.val.2 := by
   have hxann : x.val ∈ insertionAnnulus A B := by
     constructor
@@ -86,7 +90,7 @@ private theorem outer_point {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     exact hxann
   obtain ⟨q, hq⟩ := hr
   refine ⟨q, hq, ?_⟩
-  have he : ‖(x : E3)‖ = conformalRadius q.val.2 := by
+  have he : ‖(x : NormalizedInsertionPinching.E3)‖ = conformalRadius q.val.2 := by
     rw [← hq, insertionMap_apply, conformalMap_norm]
   rw [he] at hx
   exact strictMono_conformalRadius.lt_iff_lt.mp hx
@@ -147,7 +151,7 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
   letI : IsManifold I 2 M := inferInstance
   let normOut := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
   have hclose : metricDerivENormSupOn univ 2 d.controlledMetric
-      (cyl.restrictOpen (openCylinder δ⁻¹)) (cyl.restrictOpen (openCylinder δ⁻¹)) <
+      (NormalizedInsertionPinching.cyl.restrictOpen (openCylinder δ⁻¹)) (NormalizedInsertionPinching.cyl.restrictOpen (openCylinder δ⁻¹)) <
         ENNReal.ofReal (1 / 100000000 : ℝ) := by
     exact ((metricDerivENormSupOn_mono (subset_refl univ) hk _ _ _).trans_lt
       d.controlledMetric_error_lt).trans
@@ -168,7 +172,7 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
         d.controlledMetric_cylinder_lower.1 d.controlledMetric q (le_of_not_ge hz)
       exact ⟨hR.symm.le, (congrArg (fun t : ℝ => 2 * t) hν.symm).le⟩
   have hRpos (x : insertionBall δ⁻¹) : 0 < metricScalarAt normOut x := by
-    by_cases hx : ‖(x : E3)‖ ≤ conformalRadius (-A)
+    by_cases hx : ‖(x : NormalizedInsertionPinching.E3)‖ ≤ conformalRadius (-A)
     · exact (hc k hk g x₀ d x hx).2
     · obtain ⟨q, rfl, hq⟩ := outer_point hA hAB x (lt_of_not_ge hx)
       exact (controlled_scalar_pos d hk hδtiny _).trans_le (hmono q hq).1
@@ -181,10 +185,10 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
       (metricScalarAt normOut x,
         2 * leastCurvatureOperatorEigenvalueAt normOut x (metricAlgebraicCurvatureTensorAt normOut x)) ∈
           fixedHamiltonIveyRegion (metricScalarAt g x₀ * a) := by
-    by_cases hx : ‖(x : E3)‖ ≤ conformalRadius (-A)
+    by_cases hx : ‖(x : NormalizedInsertionPinching.E3)‖ ≤ conformalRadius (-A)
     · have hs := (hc k hk g x₀ d x hx).1
       obtain ⟨B, hB⟩ := exists_orthonormalBasisAt (I := 𝓡 3) normOut x
-        (show Module.finrank ℝ E3 = 3 by simp)
+        (show Module.finrank ℝ NormalizedInsertionPinching.E3 = 3 by simp)
       exact Or.inl (mul_nonneg (by norm_num)
         (leastCurvatureOperatorEigenvalueAt_nonneg_of_sectionalCurvature_nonneg
           normOut x B hB (fun u v hv => (hs u v hv).le)))
@@ -215,13 +219,13 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
       ← mul_div_assoc]
     exact ht
 
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) :=
+local instance NormalizedInsertionPinching.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace NormalizedInsertionPinching.E3 (InsertionQuotient hB) :=
   DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+local instance NormalizedInsertionPinching.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance NormalizedInsertionPinching.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) :=
   DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_t2Space transitionEnd_pos hB
 

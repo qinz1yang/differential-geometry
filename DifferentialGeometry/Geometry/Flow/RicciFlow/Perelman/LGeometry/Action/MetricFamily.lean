@@ -1,9 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
+
+@[expose] public section
 
 noncomputable section
 

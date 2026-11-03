@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
-import DifferentialGeometry.Geometry.Connection.NormalSection
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
+public import DifferentialGeometry.Geometry.Connection.NormalSection
+
+@[expose] public section
 
 noncomputable section
 

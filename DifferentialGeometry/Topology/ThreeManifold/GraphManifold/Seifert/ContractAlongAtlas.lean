@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlong
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Topology.Manifold.CollarStretch
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Pullback
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlong
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Topology.Manifold.CollarStretch
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Pullback
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

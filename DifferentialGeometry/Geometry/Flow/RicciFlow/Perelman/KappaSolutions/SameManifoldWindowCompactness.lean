@@ -1,9 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
 
-set_option autoImplicit false
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -66,17 +68,18 @@ noncomputable def PointedCGHMaps.ofDiffeomorphFamily
   refine ⟨psi, ?_, ?_, ?_⟩
   · have hsrc : (fun k : Nat => (psi k).source) = fun _ : Nat => (Set.univ : Set P.M) := by
       funext k
-      simp [psi, Diffeomorph.toPartialDiffeomorph]
+      exact (by simp [psi, Diffeomorph.toPartialDiffeomorph])
     rw [hsrc]
     exact _root_.DifferentialGeometry.CheegerGromovCompactness.ExhaustsByOpen.univ P.M
   · intro k
     have h : (psi k).source = (Set.univ : Set P.M) := by
-      simp [psi, Diffeomorph.toPartialDiffeomorph]
+      exact (by simp [psi, Diffeomorph.toPartialDiffeomorph])
     rw [h]
     exact Set.mem_univ _
   · intro k
-    change (phi k) P.basepoint = (X.term (subseq k)).basepoint
-    exact hbase k
+    exact (by
+      change (phi k) P.basepoint = (X.term (subseq k)).basepoint
+      exact hbase k)
 
 @[simp] theorem PointedCGHMaps.ofDiffeomorphFamily_map
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -95,7 +98,7 @@ noncomputable def PointedCGHMaps.ofDiffeomorphFamily
       letI : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
       phi k P.basepoint = (X.term (subseq k)).basepoint)
     (k : Nat) (x : P.M) :
-    (PointedCGHMaps.ofDiffeomorphFamily (I := I) phi hbase).map k x = phi k x :=
+    (PointedCGHMaps.ofDiffeomorphFamily (I := I) phi hbase).map k x = phi k x := by
   rfl
 
 end CheegerGromovCompactness

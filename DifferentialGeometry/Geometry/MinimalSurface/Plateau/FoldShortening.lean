@@ -1,10 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.FoldFirstVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalAreaMinimality
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.FoldFirstVariation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalAreaMinimality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

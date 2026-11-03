@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAnnulusCoordinatesPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBoundaryChord
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
-import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAnnulusCoordinatesPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBoundaryChord
+public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
+public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

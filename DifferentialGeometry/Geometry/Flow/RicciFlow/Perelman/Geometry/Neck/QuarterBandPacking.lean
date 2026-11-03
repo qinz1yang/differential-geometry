@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBandReturn
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBandReturn
+
+@[expose] public section
 
 noncomputable section
 

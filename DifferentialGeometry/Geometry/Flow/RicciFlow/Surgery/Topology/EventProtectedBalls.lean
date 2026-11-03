@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 noncomputable section
 
@@ -77,7 +80,7 @@ theorem exists_survivor_ambient_ball_images
 private local instance : MeasurableSpace E.incoming.terminalRegularOpen :=
   borel E.incoming.terminalRegularOpen
 private local instance : BorelSpace E.incoming.terminalRegularOpen := ⟨rfl⟩
-private local instance : SigmaCompactSpace E.incoming.terminalRegularOpen :=
+local instance EventProtectedBalls.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpenIncoming : SigmaCompactSpace E.incoming.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel E.incoming.terminalRegularOpen.isOpen)
 
@@ -234,7 +237,7 @@ private local instance : BorelSpace Q.Carrier := ⟨rfl⟩
 private local instance : MeasurableSpace E.incoming.terminalRegularOpen :=
   borel E.incoming.terminalRegularOpen
 private local instance : BorelSpace E.incoming.terminalRegularOpen := ⟨rfl⟩
-private local instance : SigmaCompactSpace E.incoming.terminalRegularOpen :=
+local instance instSigmaCompactSpaceEventProtectedBalls : SigmaCompactSpace E.incoming.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel E.incoming.terminalRegularOpen.isOpen)
 

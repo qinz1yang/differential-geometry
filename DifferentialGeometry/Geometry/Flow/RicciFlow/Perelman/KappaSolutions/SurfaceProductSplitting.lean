@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductModelTransport
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Basepoint
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductModelTransport
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Basepoint
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

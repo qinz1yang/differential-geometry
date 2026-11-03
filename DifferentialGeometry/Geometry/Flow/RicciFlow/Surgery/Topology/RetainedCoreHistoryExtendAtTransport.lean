@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

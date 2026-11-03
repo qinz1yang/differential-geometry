@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

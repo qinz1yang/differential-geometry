@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Order.WithTop
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_nonneg)

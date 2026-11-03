@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleInnerGeometry
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleInnerModel
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanDimensionInduction
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanLocalAttachment
-import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPreparedAttachment
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleInnerGeometry
+public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleInnerModel
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanDimensionInduction
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanLocalAttachment
+public import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPreparedAttachment
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

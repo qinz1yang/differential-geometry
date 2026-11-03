@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.SmallVelocity
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.SmallVelocity
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
+public import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -302,7 +306,7 @@ lemma mem_expDomain_of_norm_lt_radius
     exact hx0 (hinj hsrc h0src (by rw [hΦx, hΦ0]))
 
 omit [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
-private lemma exists_metricCoerciveConst (g : SmoothRiemannianMetric I M) (p : M) :
+lemma exists_metricCoerciveConst (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ c : ℝ, 0 < c ∧
       (∀ x : E, c * ‖x‖ ^ 2 ≤ g.inner p x x) ∧
       ∀ {d : ℝ}, (∀ x : E, d * ‖x‖ ^ 2 ≤ g.inner p x x) → d ≤ c := by
@@ -544,7 +548,7 @@ lemma radialCurve_launch_velocity
   change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun u : ℝ => u • a) 0 (1 : ℝ) = a
   exact hlaunch
 
-private def radialSpeedSq (g : SmoothRiemannianMetric I M) (p : M) (a : E) (t : ℝ) : ℝ :=
+def radialSpeedSq (g : SmoothRiemannianMetric I M) (p : M) (a : E) (t : ℝ) : ℝ :=
   g.inner
     (expMap (I := I) g p (show TangentSpace I p from (t • a)))
     (mfderiv 𝓘(ℝ, ℝ) I

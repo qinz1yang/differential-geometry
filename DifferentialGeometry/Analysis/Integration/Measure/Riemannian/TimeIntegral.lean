@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {T : Type*} [MeasurableSpace T]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-private local instance : MeasurableSpace M := borel M
+local instance TimeIntegral.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem aestronglyMeasurable_integral_riemannianVolumeMeasure

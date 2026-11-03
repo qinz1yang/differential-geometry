@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convolution
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import Mathlib.Analysis.Convolution
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.Topology.MetricSpace.Holder
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,13 @@
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.LinearAlgebra.Basis.Prod
-import Mathlib.LinearAlgebra.Alternating.Curry
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FinCases
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation.Split
-import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
+module
+
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import Mathlib.LinearAlgebra.Alternating.Curry
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

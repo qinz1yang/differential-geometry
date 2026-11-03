@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
-import DifferentialGeometry.Topology.Manifold.Submersion.Descent
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
+public import DifferentialGeometry.Topology.Manifold.Submersion.Descent
+
+@[expose] public section
 
 set_option autoImplicit false
 

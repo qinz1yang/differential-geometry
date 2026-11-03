@@ -1,32 +1,13 @@
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
-import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeBasepoint
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeTransport
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczThreeReduction
-import DifferentialGeometry.Topology.Homology.PathCones
-import DifferentialGeometry.Topology.Homology.SpherePuncture
-import DifferentialGeometry.Topology.Homotopy.Homeomorph
-import DifferentialGeometry.Topology.LocalDegree.SphereDegree
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.Topology.Homology.HurewiczCube
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
-import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNonvacuity
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
-import DifferentialGeometry.Topology.Homotopy.BasepointTransport
-import DifferentialGeometry.Topology.Homotopy.CubeCompactification
+module
+
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeTransport
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeReduction
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+
+@[expose] public section
 
 noncomputable section
 

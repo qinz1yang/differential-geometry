@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.MarkedTupleGrid
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.ProductBounds
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Interpolation.GagliardoNirenbergTwoAnchor
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.MarkedTupleGrid
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.ProductBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Interpolation.GagliardoNirenbergTwoAnchor
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise

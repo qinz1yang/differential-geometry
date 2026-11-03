@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

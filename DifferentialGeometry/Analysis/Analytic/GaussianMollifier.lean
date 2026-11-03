@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
+
+@[expose] public section
 
 set_option autoImplicit false
 

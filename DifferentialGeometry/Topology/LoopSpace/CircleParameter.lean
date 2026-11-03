@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 section
 

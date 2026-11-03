@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.StateMass
-import DifferentialGeometry.Analysis.Calculus.ParametricLipschitz
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.LipschitzIntegral
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.StateMass
+public import DifferentialGeometry.Analysis.Calculus.ParametricLipschitz
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.LipschitzIntegral
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow

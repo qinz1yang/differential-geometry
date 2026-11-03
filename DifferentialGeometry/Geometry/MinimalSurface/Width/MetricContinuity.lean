@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.FamilyComparison
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
+module
+
+public import DifferentialGeometry.Geometry.Metric.FamilyComparison
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
+
+@[expose] public section
 
 set_option autoImplicit false
 

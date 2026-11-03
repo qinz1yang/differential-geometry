@@ -1,9 +1,13 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

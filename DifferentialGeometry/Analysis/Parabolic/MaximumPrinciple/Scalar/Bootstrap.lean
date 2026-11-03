@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Algebra.Field.Periodic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 open Set
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ScaffoldData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHistoryRestriction.BasicPort
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -28,7 +29,7 @@ theorem nat_lt_three_pow (n : ℕ) : (n : ℝ) < (3 : ℝ) ^ n := by
 
 namespace PreparedSpatialChain
 
-open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport)
 open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 end PreparedSpatialChain

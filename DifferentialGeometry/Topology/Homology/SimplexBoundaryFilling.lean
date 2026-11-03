@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.EuclideanSimplexGeneratorComputation
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+module
+
+public import DifferentialGeometry.Topology.Homology.EuclideanSimplexGeneratorComputation
+
+@[expose] public section
 
 noncomputable section
 

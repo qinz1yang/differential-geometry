@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.PointedRicciConvergence
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.PointedRicciConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

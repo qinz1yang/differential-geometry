@@ -1,11 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationDistance
-import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphBalls
-import DifferentialGeometry.Geometry.Metric.VolumeGrowth
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationDistance
+public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphBalls
+
+@[expose] public section
 
 set_option autoImplicit false
 

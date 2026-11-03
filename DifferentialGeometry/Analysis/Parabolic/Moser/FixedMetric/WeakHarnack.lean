@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
+
+@[expose] public section
 
 noncomputable section
 

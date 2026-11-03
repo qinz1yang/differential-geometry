@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+@[expose] public section
 
 set_option autoImplicit false
 

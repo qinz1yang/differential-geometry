@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Star
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Metric.LocalIsometry.PathLifting
+module
+
+public import Mathlib.Analysis.Convex.Star
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry.PathLifting
+
+@[expose] public section
 
 noncomputable section
 

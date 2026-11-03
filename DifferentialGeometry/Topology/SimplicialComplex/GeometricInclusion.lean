@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationMap
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedMaps
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationMap
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
+module
+
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Integration.Measure.Affine
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 section
 

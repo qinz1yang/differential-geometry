@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardTypeZeroLevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
+
+@[expose] public section
 
 set_option autoImplicit false
 

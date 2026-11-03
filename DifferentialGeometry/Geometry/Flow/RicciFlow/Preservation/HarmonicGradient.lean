@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CompleteHeatComparison
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CotangentNorm
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CompleteHeatComparison
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CotangentNorm
+public import DifferentialGeometry.Geometry.Metric.Variation.GradientNorm
+
+@[expose] public section
 
 noncomputable section
 

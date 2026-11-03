@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleApproximation
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.ExpansionSubcomplexNeighborhood
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.ExpansionSubcomplexNeighborhood
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

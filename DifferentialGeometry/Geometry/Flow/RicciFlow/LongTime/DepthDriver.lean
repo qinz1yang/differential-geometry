@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionWitnessControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionWitnessControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
+
+@[expose] public section
 
 set_option autoImplicit false
 

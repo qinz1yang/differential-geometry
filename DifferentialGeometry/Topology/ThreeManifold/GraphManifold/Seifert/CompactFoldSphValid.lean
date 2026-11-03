@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphLayout
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
-import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphLayout
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
+public import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

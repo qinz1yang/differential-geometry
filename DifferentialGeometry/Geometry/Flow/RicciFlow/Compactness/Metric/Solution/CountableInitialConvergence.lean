@@ -1,4 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.InitialConvergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.InitialConvergence
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

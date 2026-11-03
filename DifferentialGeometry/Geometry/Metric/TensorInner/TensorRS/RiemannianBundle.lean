@@ -1,22 +1,19 @@
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private def innerModelBilinRS
+def innerModelBilinRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] TensorRSModel r s ℝ E →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ
@@ -57,7 +54,7 @@ private def innerModelBilinRS
     innerModelBilinRS (I := I) (M := M) g r s b T S =
       tensorInnerPointwise (I := I) (M := M) g r s b T S := rfl
 
-private def innerModelLinearOuterRS
+def innerModelLinearOuterRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] (TensorRSModel r s ℝ E →L[ℝ] ℝ) where
   toFun := fun T =>
@@ -153,16 +150,16 @@ lemma tensorInnerModelContinuousLinearMap_smul_right
   rw [tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply]
   exact tensorInnerPointwise_smul_right (I := I) (M := M) g r s b c _ _
 
-private def bundleCLERS (r s : ℕ) (b : M) :
+def bundleCLERS (r s : ℕ) (b : M) :
     TensorRSSpace r s I b ≃L[ℝ] TensorRSModel r s ℝ E :=
   Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv
     (𝕜 := ℝ) (E := E) (I := I) (M := M) r s b
 
-private def bundleToModelCLMRS (r s : ℕ) (b : M) :
+def bundleToModelCLMRS (r s : ℕ) (b : M) :
     TensorRSSpace r s I b →L[ℝ] TensorRSModel r s ℝ E :=
   (bundleCLERS (I := I) (M := M) (E := E) r s b).toContinuousLinearMap
 
-private def precompBundleCLMRS (r s : ℕ) (b : M) :
+def precompBundleCLMRS (r s : ℕ) (b : M) :
     (TensorRSModel r s ℝ E →L[ℝ] ℝ) →L[ℝ]
       (TensorRSSpace r s I b →L[ℝ] ℝ) :=
   ((bundleCLERS (I := I) (M := M) (E := E) r s b).symm.arrowCongr

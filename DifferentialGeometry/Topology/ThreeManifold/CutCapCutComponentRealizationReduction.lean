@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapLocalReconstructionReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalExponentReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapLocalReconstructionReduction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -6,12 +10,12 @@ open Set DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev UniformLifetime.E3 := EuclideanSpace ℝ (Fin 3)
 
 def IsUniformStandardLifetime (τ : ℝ) : Prop :=
   0 < τ ∧ ∀ θ : ℝ, 0 ≤ θ → θ < τ →
     (∀ S : StandardSolution, ENNReal.ofReal θ < S.val.lifetime) ∧
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ S : StandardSolution, ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ S : StandardSolution, ∀ t ∈ Icc 0 θ, ∀ x : UniformLifetime.E3,
       Real.sqrt (normSq0S (S.val.metric t) x 4 (metricRm04 (S.val.metric t) x)) ≤ K
 
 def uniformStandardLifetime : ℝ≥0∞ :=
@@ -28,7 +32,7 @@ theorem le_uniformStandardLifetime (τ : ℝ) (hτ : IsUniformStandardLifetime �
 theorem uniformStandardLifetime_slab (θ : ℝ) (hθ : 0 ≤ θ)
     (hlt : ENNReal.ofReal θ < uniformStandardLifetime) :
     (∀ S : StandardSolution, ENNReal.ofReal θ < S.val.lifetime) ∧
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ S : StandardSolution, ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ S : StandardSolution, ∀ t ∈ Icc 0 θ, ∀ x : UniformLifetime.E3,
       Real.sqrt (normSq0S (S.val.metric t) x 4 (metricRm04 (S.val.metric t) x)) ≤ K := by
   obtain ⟨τ, hτ⟩ := lt_iSup_iff.mp hlt
   exact τ.property.2 θ hθ ((ENNReal.ofReal_lt_ofReal_iff τ.property.1).mp hτ)

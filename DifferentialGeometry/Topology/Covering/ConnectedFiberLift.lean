@@ -1,5 +1,9 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.ContinuousMap.Basic
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.ContinuousMap.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

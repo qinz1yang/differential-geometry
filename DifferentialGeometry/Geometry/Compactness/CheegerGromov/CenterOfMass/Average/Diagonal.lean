@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Bump
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Bump
+
+@[expose] public section
 
 set_option autoImplicit false
 

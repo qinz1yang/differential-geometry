@@ -1,6 +1,56 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.MeasureTheory.Function.L2Space
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Archimedean.Real.Hom
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.MeasureTheory.Function.L2Space
+import all Mathlib.MeasureTheory.Group.Arithmetic
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 /-!
 # Weak Formulation: Coefficient Operator
@@ -52,7 +102,7 @@ private theorem matMulE_norm_le_of_mixed_bound
         pow_two, mul_assoc, mul_left_comm, mul_comm] using hx ξ η
     nlinarith [hsq, hη_pos, A.Λ_nonneg, norm_nonneg ξ]
 
-private theorem ae_matMulE_norm_le
+theorem ae_matMulE_norm_le
     {Ω : Set E} (A : EllipticCoeff d Ω) :
     ∀ᵐ x ∂(volume.restrict Ω), ∀ ξ : E,
       ‖matMulE (A.a x) ξ‖ ≤ A.Λ * ‖ξ‖ := by
@@ -100,7 +150,7 @@ private theorem coeffAction_component_memLp
       _ ≤ A.Λ * ‖‖g x‖‖ := by
             simpa using hx (g x)
 
-private theorem coeffAction_memLp
+theorem coeffAction_memLp
     {Ω : Set E} (A : EllipticCoeff d Ω)
     {g : E → E} (hg : MemLp g 2 (volume.restrict Ω)) :
     MemLp (fun x => matMulE (A.a x) (g x)) 2 (volume.restrict Ω) := by
@@ -109,7 +159,7 @@ private theorem coeffAction_memLp
   exact coeffAction_component_memLp A hg i
 
 /-- The pointwise coefficient action viewed as an `L²` element. -/
-private noncomputable def coeffApplyLp
+noncomputable def coeffApplyLp
     {Ω : Set E} (A : EllipticCoeff d Ω)
     (g : MeasureTheory.Lp E 2 (volume.restrict Ω)) :
     MeasureTheory.Lp E 2 (volume.restrict Ω) := by
@@ -118,7 +168,7 @@ private noncomputable def coeffApplyLp
     coeffAction_memLp A hg
   exact hAg.toLp (fun x => matMulE (A.a x) (g x))
 
-private theorem coeffApplyLp_ae_eq
+theorem coeffApplyLp_ae_eq
     {Ω : Set E} (A : EllipticCoeff d Ω)
     (g : MeasureTheory.Lp E 2 (volume.restrict Ω)) :
     coeffApplyLp A g =ᵐ[volume.restrict Ω] fun x => matMulE (A.a x) (g x) := by

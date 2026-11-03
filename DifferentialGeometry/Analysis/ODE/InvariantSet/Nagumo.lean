@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
-import DifferentialGeometry.Analysis.Convex.NormalCone
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
+public import DifferentialGeometry.Analysis.Convex.NormalCone
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology NNReal RealInnerProductSpace

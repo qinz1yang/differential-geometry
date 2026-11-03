@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
-import DifferentialGeometry.Topology.Manifold.CollarReparametrization
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
+public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+public import DifferentialGeometry.Topology.Manifold.CollarReparametrization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

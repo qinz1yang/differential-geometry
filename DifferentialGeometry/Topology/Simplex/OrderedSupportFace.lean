@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Sort
-import DifferentialGeometry.Topology.Simplex.MapInjectivity
-import DifferentialGeometry.Topology.Simplex.Reindex
-import DifferentialGeometry.Topology.Simplex.SupportFace
+module
+
+public import Mathlib.Data.Finset.Sort
+public import DifferentialGeometry.Topology.Simplex.MapInjectivity
+public import DifferentialGeometry.Topology.Simplex.Reindex
+public import DifferentialGeometry.Topology.Simplex.SupportFace
+
+@[expose] public section
 
 noncomputable section
 

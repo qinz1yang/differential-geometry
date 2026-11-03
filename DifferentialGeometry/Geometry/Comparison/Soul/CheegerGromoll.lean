@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import DifferentialGeometry.Geometry.Comparison.Soul.Defs
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import DifferentialGeometry.Geometry.Comparison.Soul.Defs
+public import DifferentialGeometry.Geometry.Curvature.Nonnegative
+
+@[expose] public section
 
 set_option autoImplicit false
 

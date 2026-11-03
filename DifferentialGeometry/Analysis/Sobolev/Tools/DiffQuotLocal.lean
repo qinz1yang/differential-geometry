@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeBound
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeBound
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+module
+
+public import DifferentialGeometry.Geometry.Metric.Cylinder
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff RealInnerProductSpace

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Data.Fin.SuccPredOrder
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Data.Fin.SuccPredOrder
+
+@[expose] public section
 
 open Set
 

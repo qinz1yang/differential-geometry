@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.CircleGram
-import DifferentialGeometry.Geometry.Fibration.RawAlignment
-import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
-import DifferentialGeometry.Geometry.Geodesic.Rescaling
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleGram
+public import DifferentialGeometry.Geometry.Fibration.RawAlignment
+public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

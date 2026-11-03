@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
+
+@[expose] public section
 
 noncomputable section
 

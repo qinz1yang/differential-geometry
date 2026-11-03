@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualIncomingSlabScalarComparison
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualIncomingSlabScalarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

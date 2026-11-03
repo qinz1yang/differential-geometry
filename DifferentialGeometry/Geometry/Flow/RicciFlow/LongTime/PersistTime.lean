@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.MetricFamilyContinuity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MetricFamilyContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialJets
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

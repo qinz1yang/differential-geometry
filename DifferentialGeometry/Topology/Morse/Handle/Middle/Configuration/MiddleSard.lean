@@ -1,15 +1,19 @@
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.CategoryTheory.Abelian.CommSq
-import Mathlib.Dynamics.OmegaLimit
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPosition
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.Dynamics.OmegaLimit
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPosition
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

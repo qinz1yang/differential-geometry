@@ -1,16 +1,20 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.DerivationBundle
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.RingTheory.Derivation.Lie
-import Mathlib.Tactic.Cases
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+
+@[expose] public section
 
 noncomputable section
 

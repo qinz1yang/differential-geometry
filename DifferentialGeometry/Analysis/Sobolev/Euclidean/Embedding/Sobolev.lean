@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.MeasureTheory.Integral.Average
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
+
+@[expose] public section
 
 noncomputable section
 

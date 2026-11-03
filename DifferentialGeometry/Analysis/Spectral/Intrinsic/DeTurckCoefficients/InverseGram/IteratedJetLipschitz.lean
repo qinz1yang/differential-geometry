@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RicciStructuralDifference
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RicciStructuralDifference
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature

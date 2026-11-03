@@ -1,35 +1,18 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleContinuousComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeCompositionContinuity
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleFirstJet
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeTameComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLpCompositionContinuity
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.LpInclusion
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
+module
 
-open private
-  CircleHsPi
-  circleHsPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CircleHsPi
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circleHsPiInclusion from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  circleHsPiCongr
-  circleHsPiCongr_apply
-  DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr
-  DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr_apply from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  vectorTensorHsNormedSpace from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeCompositionContinuity
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.LpInclusion
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr circleHsPiCongr_apply)
 
 noncomputable section
 
@@ -42,7 +25,7 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] ShiftedCoefficients.vectorTensorHsNormedSpace
 
 variable {n : ℕ}
 
@@ -415,14 +398,14 @@ theorem exists_continuousOn_principal_coefficient
     fun x => (hbound x).mono fun _ h => h.1,
     fun x => (hbound x).mono fun _ h => h.2⟩
 
-private def circleDerivativeH1
+def circleDerivativeH1
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     TensorHs g 0 0 (1 + 1) →L[ℝ] TensorHs g 0 0 1 :=
   (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)).comp
     ((AddCircle.parameterDerivativeHs g 1).comp
       (tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1)))
 
-private def circleFirstJet
+def circleFirstJet
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) →L[ℝ]

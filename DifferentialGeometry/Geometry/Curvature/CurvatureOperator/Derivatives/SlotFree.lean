@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
+import all DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

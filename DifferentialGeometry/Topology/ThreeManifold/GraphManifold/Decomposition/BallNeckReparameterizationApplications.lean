@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckReparameterization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckReparameterization
+
+@[expose] public section
 
 set_option autoImplicit false
 

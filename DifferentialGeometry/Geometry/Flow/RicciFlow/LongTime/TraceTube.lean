@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

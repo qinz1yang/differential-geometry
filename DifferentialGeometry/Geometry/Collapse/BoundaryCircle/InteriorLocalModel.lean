@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
-import DifferentialGeometry.Topology.Ehresmann.ArcInteriorOpen
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+public import DifferentialGeometry.Topology.Ehresmann.ArcInteriorOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

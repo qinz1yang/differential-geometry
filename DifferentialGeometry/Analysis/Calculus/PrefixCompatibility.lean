@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Order.Monotone.Basic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Order.Monotone.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

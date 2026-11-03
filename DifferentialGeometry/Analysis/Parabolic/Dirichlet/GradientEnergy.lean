@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartFlux
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeEquation
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartFlux
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeEquation
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
+
+@[expose] public section
 
 noncomputable section
 

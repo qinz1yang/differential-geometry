@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleProduct
-import DifferentialGeometry.Analysis.Calculus.Derivative.Radial
-import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleProduct
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointNormalizedPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointNormalizedPrefix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
+
+@[expose] public section
 
 set_option autoImplicit false
 

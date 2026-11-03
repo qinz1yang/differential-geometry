@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLocalFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPiecePartition
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLocalFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPiecePartition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CompactProductTraceSurvival
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckConvergence
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
+import all DifferentialGeometry.Geometry.Neck.CrossSectionGraph
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,17 +20,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private exists_stage_covering_time_before from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CompactProductTraceSurvival
-open private exists_subsequence_prospective_historical_neck_recognition from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckConvergence
-open private exists_pointed_cylinder_convergence_of_selected_necks
-  exists_actual_reset_pointed_convergence actual_reset_point_trace_on_compact_of_selected_chart
-  exists_neck_restrictions_in_growing_source_slabs exists_growing_selected_neck_trace_subsequence
-  selected_neck_slab_traces_mono_depth exists_threeModel_cylinder selectedChartExtension
-  selected_chart_image_trace_of_extended_points reset_time_bounds_of_scale_lower_bound
-  ObservedHistory.scalar_deriv_bound_at_actual_source_reset BackwardPointTrace.concat from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_stage_covering_time_before)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_subsequence_prospective_historical_neck_recognition)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_pointed_cylinder_convergence_of_selected_necks exists_actual_reset_pointed_convergence actual_reset_point_trace_on_compact_of_selected_chart exists_neck_restrictions_in_growing_source_slabs exists_growing_selected_neck_trace_subsequence selected_neck_slab_traces_mono_depth exists_threeModel_cylinder selectedChartExtension selected_chart_image_trace_of_extended_points)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (scalar_deriv_bound_at_actual_source_reset)
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -35,7 +34,7 @@ private local instance {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+local instance ProspectiveNeckSurvivalVariableThreshold.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 private theorem common_backward_trace_window_of_threshold_ratio
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -581,7 +580,7 @@ private theorem uniform_trace_extension_of_threshold_ratio
       (A.point (last (subseq i)) le_rfl (hlater (subseq i))) := by
     rw [← hA]
     exact B
-  exact ⟨BackwardPointTrace.concat A hle B'⟩
+  exact ⟨BackwardPointTrace.ProspectiveNeckSurvival.concat A hle B'⟩
 
 private theorem selected_neck_trace_extension_of_threshold_ratio
     (D r tol a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)

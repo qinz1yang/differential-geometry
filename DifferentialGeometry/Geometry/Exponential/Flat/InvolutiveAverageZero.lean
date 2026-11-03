@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.GroupTheory.SpecificGroups.KleinFour
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
-import DifferentialGeometry.Geometry.Affine.Crystallographic.MatrixAverage
+module
+
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.MatrixAverage
+
+@[expose] public section
 
 set_option autoImplicit false
 

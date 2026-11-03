@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

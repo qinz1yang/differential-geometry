@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+
+@[expose] public section
 
 noncomputable section
 

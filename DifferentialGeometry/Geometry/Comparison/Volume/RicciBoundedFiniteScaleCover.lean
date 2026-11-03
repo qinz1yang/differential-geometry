@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicityFamily
-import DifferentialGeometry.Geometry.Metric.LipschitzScaleFiniteFamily
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicityFamily
+public import DifferentialGeometry.Geometry.Metric.LipschitzScaleFiniteFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

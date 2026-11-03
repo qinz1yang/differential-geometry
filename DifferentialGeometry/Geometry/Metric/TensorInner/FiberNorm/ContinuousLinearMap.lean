@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Topology.VectorBundle.HomNorm
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.VectorBundle.HomNorm
+
+@[expose] public section
 
 noncomputable section
 

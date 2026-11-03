@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.PlanarJordan.PlanarLocalAffine
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.PlanarJordan.PlanarLocalAffine
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

@@ -1,11 +1,13 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.MeasureTheory.Integral.Average
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Filter

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
-import DifferentialGeometry.Topology.Maps.SaturatedFaces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
+public import DifferentialGeometry.Topology.Maps.SaturatedFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

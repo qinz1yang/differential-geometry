@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Analysis.Calculus.SqrtPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
+public import DifferentialGeometry.Analysis.Calculus.SqrtPerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 

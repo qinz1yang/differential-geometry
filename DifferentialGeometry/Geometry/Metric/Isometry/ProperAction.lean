@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.ProperAction.Basic
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

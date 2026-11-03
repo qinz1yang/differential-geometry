@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosenessEndpointWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformSlabStartDerivativeBounds
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosenessEndpointWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformSlabStartDerivativeBounds
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

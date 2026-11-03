@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 

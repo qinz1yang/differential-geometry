@@ -1,16 +1,10 @@
-import Mathlib.Topology.Homotopy.Basic
-import DifferentialGeometry.Geometry.Neck.FiniteSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Homotopy.PreconnectedFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.GraphIsotopy
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import DifferentialGeometry.Geometry.Neck.FiniteSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.GraphIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -156,7 +150,7 @@ theorem exists_spatial_neck_center_isotopy_tolerance :
     rw [hHfun] at h
     exact h
 
-private theorem SpatialNeck.continuous_center_sphere
+theorem SpatialNeck.continuous_center_sphere
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
     Continuous (fun q : Sphere 2 => nk.map (q, 0)) := by

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.HyperbolicSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
-import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
+module
+
+public import DifferentialGeometry.Analysis.ODE.HyperbolicSupport
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Manifold Set

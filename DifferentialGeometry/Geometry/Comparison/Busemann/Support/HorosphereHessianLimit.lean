@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
-import DifferentialGeometry.Analysis.Calculus.BilinearLimit
-import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
+module
+
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
+public import DifferentialGeometry.Analysis.Calculus.BilinearLimit
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
-import DifferentialGeometry.Geometry.Metric.Family.OpenSubtypeCoefficients
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+public import DifferentialGeometry.Geometry.Metric.Family.OpenSubtypeCoefficients
+public import DifferentialGeometry.Topology.UniformConvergence
+
+@[expose] public section
 
 noncomputable section
 open Set

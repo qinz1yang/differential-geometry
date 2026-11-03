@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalPresentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalProof
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalPresentation
+
+@[expose] public section
 
 set_option autoImplicit false
 

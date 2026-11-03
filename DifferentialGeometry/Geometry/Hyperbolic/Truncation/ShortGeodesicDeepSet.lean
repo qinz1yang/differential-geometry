@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepLevel
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

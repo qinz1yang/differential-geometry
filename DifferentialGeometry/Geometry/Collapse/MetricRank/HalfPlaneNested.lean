@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
-import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
+module
+
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
+
+@[expose] public section
 
 set_option autoImplicit false
 

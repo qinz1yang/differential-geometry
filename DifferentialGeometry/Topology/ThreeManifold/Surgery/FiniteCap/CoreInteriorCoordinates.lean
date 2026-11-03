@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -35,15 +40,15 @@ noncomputable def diffeomorphOfContinuousLinearEquivEuclideanProd
 end ModelWithCorners
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev InteriorE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev InteriorIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev InteriorIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev InteriorIH := ModelProd InteriorE2 (EuclideanHalfSpace 1)
+abbrev InteriorE2 := EuclideanSpace ℝ (Fin 2)
+abbrev InteriorIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev CoreInteriorCoordinates.InteriorIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev InteriorIH := ModelProd InteriorE2 (EuclideanHalfSpace 1)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable (hdim : Module.finrank ℝ E = 3)
 
-def coreInteriorModelDiffeomorph : H ≃ₘ⟮I, InteriorIC⟯ (InteriorE2 × ℝ) where
+def coreInteriorModelDiffeomorph : H ≃ₘ⟮I, CoreInteriorCoordinates.InteriorIC⟯ (InteriorE2 × ℝ) where
   toEquiv := (ModelWithCorners.diffeomorphOfContinuousLinearEquivEuclideanProd I
     (LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ)
       (by simpa using hdim)).toContinuousLinearEquiv).toEquiv
@@ -181,7 +186,7 @@ theorem cutCoreInteriorHalfChart_comp_contMDiffAt
   have hchart : ContMDiffAt I I ∞ (chartAt H x.val) (F p).val :=
     (contMDiffOn_chart (I := I) (n := ∞) (x := x.val)).contMDiffAt
       ((chartAt H x.val).open_source.mem_nhds (hval ▸ hqM))
-  have hmod : ContMDiffAt J InteriorIC ∞ C p :=
+  have hmod : ContMDiffAt J CoreInteriorCoordinates.InteriorIC ∞ C p :=
     D.contMDiff.contMDiffAt.comp p (hchart.comp p hF)
   have hfst : ContMDiffAt J (𝓡 2) ∞ (fun y => (C y).1) p :=
     contMDiff_fst.contMDiffAt.comp p hmod

@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Euclidean.Projection
+module
+
+public import Mathlib.Geometry.Euclidean.Projection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,13 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

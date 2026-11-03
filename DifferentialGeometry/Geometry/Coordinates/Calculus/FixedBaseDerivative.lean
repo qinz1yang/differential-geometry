@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+
+@[expose] public section
 
 set_option autoImplicit false
 

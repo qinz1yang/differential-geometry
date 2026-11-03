@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Topology.Embedding.CompactFrontier
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Topology.ProperMap.HalfCylinderTruncation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Topology.Embedding.CompactFrontier
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.ProperMap.HalfCylinderTruncation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

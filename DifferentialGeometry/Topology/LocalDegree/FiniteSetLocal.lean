@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Local.FiniteSetDecomposition
-import DifferentialGeometry.Topology.Homology.Local.NeighborhoodGenerator
-import DifferentialGeometry.Topology.LocalDegree.Relative
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.FiniteSetDecomposition
+public import DifferentialGeometry.Topology.Homology.Local.NeighborhoodGenerator
+public import DifferentialGeometry.Topology.LocalDegree.Relative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

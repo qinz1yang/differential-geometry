@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
-import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
-import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
+public import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
+public import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

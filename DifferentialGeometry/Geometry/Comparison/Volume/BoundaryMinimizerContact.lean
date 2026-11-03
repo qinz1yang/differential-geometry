@@ -1,9 +1,13 @@
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryIntrinsicSegment
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Boundary.ConvexContact
+module
+
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryIntrinsicSegment
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Boundary.ConvexContact
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

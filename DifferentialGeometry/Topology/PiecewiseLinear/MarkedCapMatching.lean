@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeChain
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeModel
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationModelLift
-import DifferentialGeometry.Geometry.Collapse.ClosedModelUniverseLift
-import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisj
+module
+
+public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
+
+@[expose] public section
 
 set_option autoImplicit false
 

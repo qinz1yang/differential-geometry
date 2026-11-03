@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

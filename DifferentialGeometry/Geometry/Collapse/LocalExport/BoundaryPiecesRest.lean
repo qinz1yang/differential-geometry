@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePartitionOfRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePartitionOfRows
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
+
+@[expose] public section
 
 set_option autoImplicit false
 

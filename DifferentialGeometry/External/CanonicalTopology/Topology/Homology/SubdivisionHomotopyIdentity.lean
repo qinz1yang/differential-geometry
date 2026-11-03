@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionHomotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionHomotopy
+
+@[expose] public section
 
 /-! # The exact affine subdivision homotopy identity -/
 

@@ -1,4 +1,8 @@
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
+
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+
+@[expose] public section
 
 noncomputable section
 

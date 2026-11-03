@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Implicit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.Phase
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CageScale
+module
+
+public import Mathlib.Analysis.Calculus.Implicit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.Phase
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CageScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

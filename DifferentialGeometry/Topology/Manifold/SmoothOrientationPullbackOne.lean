@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 

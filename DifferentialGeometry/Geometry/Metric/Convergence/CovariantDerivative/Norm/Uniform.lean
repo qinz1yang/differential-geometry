@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -33,7 +37,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance normalizedNormC1 : IsManifold I 1 M :=
+local instance normalizedNormC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem weighted_error_covariant_norm_tendsto

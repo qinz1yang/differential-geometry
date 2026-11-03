@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
+
+@[expose] public section
 
 section
 

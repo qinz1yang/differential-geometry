@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterDrill
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterDrill
+public import DifferentialGeometry.Topology.Embedding.FiniteDimension
+import all Mathlib.Geometry.Manifold.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

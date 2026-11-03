@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.CurvatureOperator
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ForceBounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ForceBounds
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

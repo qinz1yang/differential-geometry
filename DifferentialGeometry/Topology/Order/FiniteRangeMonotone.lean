@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

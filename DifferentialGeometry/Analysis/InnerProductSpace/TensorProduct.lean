@@ -1,12 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,17 +24,17 @@ namespace InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
 
-private def stdBasis (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+def stdBasis (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : OrthonormalBasis (Fin (Module.finrank ℝ V)) ℝ V :=
   stdOrthonormalBasis ℝ V
 
-private noncomputable def tensorInnerPointwiseBasis {ι : Type*} [Fintype ι]
+noncomputable def tensorInnerPointwiseBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) (r : ℕ)
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin r => V) ℝ) : ℝ :=
   ∑ J : Fin r → ι,
     S (fun k => b (J k)) * T (fun k => b (J k))
 
-private noncomputable def gramMatrix (g : V →L[ℝ] V →L[ℝ] ℝ) :
+noncomputable def gramMatrix (g : V →L[ℝ] V →L[ℝ] ℝ) :
     Matrix (Fin (Module.finrank ℝ V)) (Fin (Module.finrank ℝ V)) ℝ :=
   Matrix.of (fun i j => g (stdBasis V i) (stdBasis V j))
 

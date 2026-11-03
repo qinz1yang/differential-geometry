@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
-import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
+public import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

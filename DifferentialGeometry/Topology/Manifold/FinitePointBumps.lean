@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

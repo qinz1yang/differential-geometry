@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
-import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
-import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
+public import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+
+@[expose] public section
 
 noncomputable section
 

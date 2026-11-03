@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
-import DifferentialGeometry.Topology.GraphBandComplement
-import DifferentialGeometry.Topology.Manifold.FiniteGraphBand
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarReturn
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
+public import DifferentialGeometry.Topology.GraphBandComplement
+public import DifferentialGeometry.Topology.Manifold.FiniteGraphBand
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarReturn
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

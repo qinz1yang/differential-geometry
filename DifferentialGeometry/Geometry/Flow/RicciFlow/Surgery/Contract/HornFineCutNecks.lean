@@ -1,16 +1,20 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
+module
 
-open private normalized_neck_scalar_bounds_of_small reparametrized_prefix_scalar_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-open private scalar_le_on_retainedCore_of_truncated_bound from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
+@[expose] public section
 
-open private exists_common_deep_coordinates_after_rescaling
-  scalar_le_on_rescaled_reparametrized_truncatedRegion exists_oriented_horn_neck_data_of_matching
-  exists_finite_oriented_neck_data_of_chosen_family from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
+open DifferentialGeometry.RicciFlow.Surgery.Topology (normalized_neck_scalar_bounds_of_small)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (reparametrized_prefix_scalar_le)
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (scalar_le_on_retainedCore_of_truncated_bound)
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (exists_common_deep_coordinates_after_rescaling scalar_le_on_rescaled_reparametrized_truncatedRegion)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_oriented_horn_neck_data_of_matching exists_finite_oriented_neck_data_of_chosen_family)
 
 set_option autoImplicit false
 

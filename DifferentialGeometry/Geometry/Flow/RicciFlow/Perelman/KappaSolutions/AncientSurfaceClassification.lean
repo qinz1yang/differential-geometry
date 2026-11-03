@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceSmoothModels
-import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalSurfaceOrientation
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceSmoothModels
+public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalSurfaceOrientation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance surfaceClassificationSphereDimension :
+local instance surfaceClassificationSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 universe u uE uH
@@ -27,9 +31,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance surfaceClassificationTopology : TopologicalSpace F.M := F.topology
-private local instance surfaceClassificationCharted : ChartedSpace H F.M := F.charted
-private local instance surfaceClassificationSmooth : IsManifold I ∞ F.M := F.smooth
+local instance surfaceClassificationTopology : TopologicalSpace F.M := F.topology
+local instance surfaceClassificationCharted : ChartedSpace H F.M := F.charted
+local instance surfaceClassificationSmooth : IsManifold I ∞ F.M := F.smooth
 
 theorem ancientKappaSurface_two_dimensional_classification
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

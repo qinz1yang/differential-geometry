@@ -1,9 +1,12 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

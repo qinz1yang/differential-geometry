@@ -1,9 +1,66 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ProductGridRankLeftBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CotangentCovariantDerivative
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
-import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CotangentCovariantDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+import all DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+import all DifferentialGeometry.Geometry.TensorField.Defs
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.DedekindDomain.Basic
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.RegularLocalRing.Defs
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
@@ -42,7 +99,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance tensorRSRiemannianNormedAddCommGroup
+local instance JetTower.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ)
     [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
@@ -1972,7 +2029,7 @@ theorem norm_iteratedCovGrad_two_ccTensor02Symm_le
         (fun y : M => Tensor0SBundle.TensorRSSpace 0 4 I y) :=
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
     letI : ∀ y : M, NormedAddCommGroup (Tensor0SBundle.TensorRSSpace 0 4 I y) :=
-      fun y => tensorRSRiemannianNormedAddCommGroup (I := I) 0 4 (h := instTens) y
+      fun y => JetTower.tensorRSRiemannianNormedAddCommGroup (I := I) 0 4 (h := instTens) y
     ‖((iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)).toSection x :
         Tensor0SBundle.TensorRSSpace 0 4 I x)‖ ≤
       ‖((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
@@ -1981,7 +2038,7 @@ theorem norm_iteratedCovGrad_two_ccTensor02Symm_le
       (fun y : M => Tensor0SBundle.TensorRSSpace 0 4 I y) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
   let : ∀ y : M, NormedAddCommGroup (Tensor0SBundle.TensorRSSpace 0 4 I y) :=
-    fun y => tensorRSRiemannianNormedAddCommGroup (I := I) 0 4 (h := instTens) y
+    fun y => JetTower.tensorRSRiemannianNormedAddCommGroup (I := I) 0 4 (h := instTens) y
   have h := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
     (I := I) (M := M) g₀ T 2 x
   rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 4 x,

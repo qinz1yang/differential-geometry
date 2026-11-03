@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ManifoldFlowOrbitReduction
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ManifoldFlowOrbitReduction
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

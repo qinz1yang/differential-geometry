@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

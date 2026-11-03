@@ -1,14 +1,18 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Measure.Map
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Map
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Invariance.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in

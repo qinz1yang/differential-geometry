@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeCircle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCarrierRims
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierDiskFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.CarryingTraceDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.ContactSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingForeignSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorInnermostDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCarrierRims
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierDiskFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarryingTraceDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ContactSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingForeignSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorInnermostDisk
+
+@[expose] public section
 
 open Set Topology
 

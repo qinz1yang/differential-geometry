@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
-import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric

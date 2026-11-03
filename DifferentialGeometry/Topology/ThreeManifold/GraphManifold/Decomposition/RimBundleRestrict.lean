@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Geometry.Bundle.Restrict
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Geometry.Bundle.Restrict
+
+@[expose] public section
 
 set_option autoImplicit false
 

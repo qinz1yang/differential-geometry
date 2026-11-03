@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
+
+@[expose] public section
 
 set_option autoImplicit false
 

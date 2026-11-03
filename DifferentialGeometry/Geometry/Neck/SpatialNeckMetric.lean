@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.SpatialNeck
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
+public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private local instance spatialNeckMetricC1 : IsManifold I 1 N :=
+local instance spatialNeckMetricC1 : IsManifold I 1 N :=
   IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
 
 def spatialNeckNormalizedMetric (h : SmoothRiemannianMetric I N) (p : N)

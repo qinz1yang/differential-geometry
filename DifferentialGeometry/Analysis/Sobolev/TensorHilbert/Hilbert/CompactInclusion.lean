@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.TensorChartComponentSobolev.TensorChartComponentSobolevIntrinsic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.TensorL2SubsequenceExtraction
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.TensorChartComponentSobolev.TensorChartComponentSobolevIntrinsic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.TensorL2SubsequenceExtraction
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 open DifferentialGeometry.Geometry.Curvature

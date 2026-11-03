@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+
+@[expose] public section
 
 noncomputable section
 

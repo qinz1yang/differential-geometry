@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.AffineContraction
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

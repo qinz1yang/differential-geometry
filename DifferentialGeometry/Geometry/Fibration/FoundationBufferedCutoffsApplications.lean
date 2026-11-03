@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.FoundationBufferedCutoffs
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FoundationBufferedCutoffs
+
+@[expose] public section
 
 set_option autoImplicit false
 

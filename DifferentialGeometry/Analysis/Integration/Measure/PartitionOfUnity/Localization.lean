@@ -1,7 +1,11 @@
-import Mathlib.Topology.PartitionOfUnity
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Basic.ENNReal.BigOperators
+module
+
+public import Mathlib.Topology.PartitionOfUnity
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Basic.ENNReal.BigOperators
+
+@[expose] public section
 
 noncomputable section
 

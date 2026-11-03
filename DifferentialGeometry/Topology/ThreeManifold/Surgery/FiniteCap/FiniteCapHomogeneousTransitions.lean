@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.ModelThreeSmooth
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.ModelThreeSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

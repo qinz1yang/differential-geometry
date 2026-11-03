@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartFromTrivialization
-import DifferentialGeometry.Topology.Embedding.Graph
-import DifferentialGeometry.Topology.Handle.Embedding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartFromTrivialization
+public import DifferentialGeometry.Topology.Embedding.Graph
+public import DifferentialGeometry.Topology.Handle.Embedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

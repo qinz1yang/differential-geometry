@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
+
+@[expose] public section
 
 noncomputable section
 

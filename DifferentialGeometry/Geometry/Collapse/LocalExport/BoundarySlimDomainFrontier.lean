@@ -1,6 +1,10 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFaces
-import DifferentialGeometry.Topology.Maps.Proper.Frontier
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFaces
+public import DifferentialGeometry.Topology.Maps.Proper.Frontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

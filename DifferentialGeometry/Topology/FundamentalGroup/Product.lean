@@ -3,10 +3,14 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

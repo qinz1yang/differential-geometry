@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.TensorField.Evaluation
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Data.Set.Prod
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Data.Set.Prod
+
+@[expose] public section
 
 noncomputable section
 

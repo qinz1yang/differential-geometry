@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
-import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

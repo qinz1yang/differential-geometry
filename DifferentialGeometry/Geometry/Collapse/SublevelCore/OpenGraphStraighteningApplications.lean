@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenGraphStraightening
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenGraphStraightening
+
+@[expose] public section
 
 set_option autoImplicit false
 

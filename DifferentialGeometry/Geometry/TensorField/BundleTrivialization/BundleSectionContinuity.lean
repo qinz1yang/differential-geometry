@@ -1,15 +1,19 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+
+@[expose] public section
 
 noncomputable section
 

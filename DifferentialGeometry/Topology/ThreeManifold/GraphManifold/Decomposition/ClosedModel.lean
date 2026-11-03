@@ -1,6 +1,20 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -52,8 +66,9 @@ def boundaryEmptyOrientation :
   DifferentialGeometry.Topology.Manifold.manifoldOrientationPullback (𝓡 3) W.model
     finrank_euclideanSpace_fin (boundaryEmptyDiffeomorph W h).symm
     (boundaryEmptyDiffeomorph W h).symm.contMDiff
-    (fun x => ((boundaryEmptyDiffeomorph W h).symm.mfderivToContinuousLinearEquiv
-      (by simp) x).bijective) W.orientation
+    (fun x => by
+      exact ((boundaryEmptyDiffeomorph W h).symm.mfderivToContinuousLinearEquiv
+        (by simp) x).bijective) W.orientation
 
 theorem boundaryEmptyDiffeomorph_symm_preservesOrientation :
     letI := boundaryEmptyChartedSpace W h

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.Chart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.Chart
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

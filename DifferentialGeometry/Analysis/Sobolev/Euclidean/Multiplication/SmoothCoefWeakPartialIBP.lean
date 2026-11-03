@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+
+@[expose] public section
 
 noncomputable section
 

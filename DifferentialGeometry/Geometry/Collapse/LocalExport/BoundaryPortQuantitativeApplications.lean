@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

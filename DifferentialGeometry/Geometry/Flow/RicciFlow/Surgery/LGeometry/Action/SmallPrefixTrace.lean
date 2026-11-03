@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Algebra.BigOperators.WithTop
-import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Algebra.BigOperators.WithTop
+public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

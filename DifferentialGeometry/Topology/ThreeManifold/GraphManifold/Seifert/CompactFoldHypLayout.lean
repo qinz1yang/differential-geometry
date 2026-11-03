@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBlend
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
-import Mathlib.Analysis.Complex.Trigonometric
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBlend
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
+public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
+
+@[expose] public section
 
 set_option autoImplicit false
 

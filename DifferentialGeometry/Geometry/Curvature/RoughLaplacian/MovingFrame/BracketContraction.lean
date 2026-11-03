@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.RemainderCarrierSection
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.RemainderCarrierSection
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise)

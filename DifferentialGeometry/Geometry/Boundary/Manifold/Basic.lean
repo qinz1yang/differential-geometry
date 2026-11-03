@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+
+@[expose] public section
 
 noncomputable section
 

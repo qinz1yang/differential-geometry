@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+
+@[expose] public section
 
 /-! # Original sphere homology vanishes outside its dimension -/
 

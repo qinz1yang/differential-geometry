@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -57,7 +61,7 @@ variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private instance sphereModel_neZero :
+instance RadialLog.sphereModel_neZero :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
   rw [finrank_euclideanSpace_fin]
   infer_instance

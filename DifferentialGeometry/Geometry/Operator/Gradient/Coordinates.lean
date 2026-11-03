@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
+module
+
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

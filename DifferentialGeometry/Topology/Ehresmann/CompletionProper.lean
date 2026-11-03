@@ -1,6 +1,10 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Compactness.SigmaCompact
-import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

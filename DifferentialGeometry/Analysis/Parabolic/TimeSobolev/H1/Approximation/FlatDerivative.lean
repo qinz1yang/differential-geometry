@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Integration.Lp.SmoothCompactSupport
+module
+
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Integration.Lp.SmoothCompactSupport
+
+@[expose] public section
 
 open Set MeasureTheory Metric
 open scoped ENNReal Topology

@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.Order.LeftRightNhds
+module
+
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Order.LeftRightNhds
+
+@[expose] public section
 
 set_option autoImplicit false
 

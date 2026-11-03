@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Set
 

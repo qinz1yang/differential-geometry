@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelInputs
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelStandard
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimLevelInputs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimLevelInputs
+
+@[expose] public section
 
 set_option autoImplicit false
 

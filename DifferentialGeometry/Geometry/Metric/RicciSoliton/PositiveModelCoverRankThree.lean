@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCover
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCover
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

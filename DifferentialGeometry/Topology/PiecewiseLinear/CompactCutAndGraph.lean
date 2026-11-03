@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSolidTorusSandwich
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCutFrame
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactExteriorNeighborhoods
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphNeighborhoods
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactRimNeighborhoods
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSolidTorusSandwich
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCutFrame
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactExteriorNeighborhoods
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphNeighborhoods
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactRimNeighborhoods
+
+@[expose] public section
 
 open Set Topology
 

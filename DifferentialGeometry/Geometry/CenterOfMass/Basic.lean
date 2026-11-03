@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Topology.MetricSpace.ArgminContinuity
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Topology.MetricSpace.ArgminContinuity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

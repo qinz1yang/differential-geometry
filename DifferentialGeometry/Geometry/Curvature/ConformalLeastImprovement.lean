@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.ScaledLowSpectralCluster
-import DifferentialGeometry.Geometry.Curvature.ConformalOperatorIncrement
-import DifferentialGeometry.Geometry.Curvature.ConformalRoundCylinderComparison
+module
+
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.ScaledLowSpectralCluster
+public import DifferentialGeometry.Geometry.Curvature.ConformalOperatorIncrement
+public import DifferentialGeometry.Geometry.Curvature.ConformalRoundCylinderComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -79,64 +83,64 @@ private theorem rounding_numeric_bounds {F p D ε s : ℝ}
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev Cyl := Metric.sphere (0 : E) 1 × ℝ
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ConformalLeastImprovement.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev ConformalLeastImprovement.Cyl := Metric.sphere (0 : E) 1 × ℝ
+private abbrev ConformalLeastImprovement.E3 := EuclideanSpace ℝ (Fin 3)
 
-private theorem restricted_height_smooth (U : TopologicalSpace.Opens (Cyl (E := E))) :
-    ContMDiff IC 𝓘(ℝ) ∞ (fun y : U => (y : Cyl (E := E)).2) :=
-  contMDiff_snd.comp (contMDiff_subtype_val (I := IC) (U := U))
+private theorem restricted_height_smooth (U : TopologicalSpace.Opens (ConformalLeastImprovement.Cyl (E := E))) :
+    ContMDiff ConformalLeastImprovement.IC 𝓘(ℝ) ∞ (fun y : U => (y : ConformalLeastImprovement.Cyl (E := E)).2) :=
+  contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.IC) (U := U))
 
-private theorem restricted_height_geometry (U : TopologicalSpace.Opens (Cyl (E := E))) (x : U) :
+private theorem restricted_height_geometry (U : TopologicalSpace.Opens (ConformalLeastImprovement.Cyl (E := E))) (x : U) :
     let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-    let u := fun y : U => (y : Cyl (E := E)).2
+    let u := fun y : U => (y : ConformalLeastImprovement.Cyl (E := E)).2
     g.inner x (gradFun g u x) (gradFun g u x) = 1 ∧
-      ∀ v w : TangentSpace IC x, hessFun g u x v w = 0 := by
+      ∀ v w : TangentSpace ConformalLeastImprovement.IC x, hessFun g u x v w = 0 := by
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   constructor
   · have h := gradFun_restrictOpen (roundCylinderMetric (E := E) (n := 2))
       U Prod.snd x mdifferentiableAt_snd
     rw [mfderiv_subtype_val_apply] at h
-    have haxis := gradFun_height_eq_cylinderAxis gS (x : Cyl (E := E))
+    have haxis := gradFun_height_eq_cylinderAxis gS (x : ConformalLeastImprovement.Cyl (E := E))
     have hgrad : gradFun ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
-        (fun y : U => (y : Cyl (E := E)).2) x =
-        cylinderAxis (I := 𝓡 2) (x : Cyl (E := E)) := h.trans haxis
-    change (roundCylinderMetric (E := E) (n := 2)).inner (x : Cyl (E := E)) _ _ = 1
+        (fun y : U => (y : ConformalLeastImprovement.Cyl (E := E)).2) x =
+        cylinderAxis (I := 𝓡 2) (x : ConformalLeastImprovement.Cyl (E := E)) := h.trans haxis
+    change (roundCylinderMetric (E := E) (n := 2)).inner (x : ConformalLeastImprovement.Cyl (E := E)) _ _ = 1
     erw [hgrad]
-    exact cylinderMetric_axis_unit gS (x : Cyl (E := E))
+    exact cylinderMetric_axis_unit gS (x : ConformalLeastImprovement.Cyl (E := E))
   · intro v w
     apply (hessFun_restrictOpen_of_contMDiff (roundCylinderMetric (E := E) (n := 2))
       U Prod.snd contMDiff_snd x v w).trans
-    have h := hessFun_comp_height_cylinderMetric gS (f := id) contDiff_id (x : Cyl (E := E))
-      (mfderiv IC IC (Subtype.val : U → Cyl (E := E)) x v)
-      (mfderiv IC IC (Subtype.val : U → Cyl (E := E)) x w)
+    have h := hessFun_comp_height_cylinderMetric gS (f := id) contDiff_id (x : ConformalLeastImprovement.Cyl (E := E))
+      (mfderiv ConformalLeastImprovement.IC ConformalLeastImprovement.IC (Subtype.val : U → ConformalLeastImprovement.Cyl (E := E)) x v)
+      (mfderiv ConformalLeastImprovement.IC ConformalLeastImprovement.IC (Subtype.val : U → ConformalLeastImprovement.Cyl (E := E)) x w)
     rw [deriv_id', deriv_const] at h
     simpa only [id_eq, roundCylinderMetric, gS, zero_mul] using! h
 
 private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets_of_manifold
-    (U : TopologicalSpace.Opens (Cyl (E := E)))
-    [IsManifold IC ∞ U] [T2Space U]
-    (h : SmoothRiemannianMetric IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
+    (U : TopologicalSpace.Opens (ConformalLeastImprovement.Cyl (E := E)))
+    [IsManifold ConformalLeastImprovement.IC ∞ U] [T2Space U]
+    (h : SmoothRiemannianMetric ConformalLeastImprovement.IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
-    (hf0 : f (x : Cyl (E := E)).2 ≤ 0)
-    (hfsmall : |f (x : Cyl (E := E)).2| ≤ 1 / 10000)
-    (hfrel : |f (x : Cyl (E := E)).2| ≤ -deriv (deriv f) (x : Cyl (E := E)).2 / 10000)
-    (hp0 : 0 ≤ deriv f (x : Cyl (E := E)).2)
-    (hpsmall : deriv f (x : Cyl (E := E)).2 ≤ 1 / 10000)
-    (hprel : deriv f (x : Cyl (E := E)).2 ≤ -deriv (deriv f) (x : Cyl (E := E)).2 / 10000)
-    (hdsmall : -deriv (deriv f) (x : Cyl (E := E)).2 ≤ 1 / 10000) :
-    let h' := conformalMetricOfContDiff h (fun y : U => f (y : Cyl (E := E)).2)
-      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := IC) (U := U))))
+    (hf0 : f (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ 0)
+    (hfsmall : |f (x : ConformalLeastImprovement.Cyl (E := E)).2| ≤ 1 / 10000)
+    (hfrel : |f (x : ConformalLeastImprovement.Cyl (E := E)).2| ≤ -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 / 10000)
+    (hp0 : 0 ≤ deriv f (x : ConformalLeastImprovement.Cyl (E := E)).2)
+    (hpsmall : deriv f (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ 1 / 10000)
+    (hprel : deriv f (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 / 10000)
+    (hdsmall : -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ 1 / 10000) :
+    let h' := conformalMetricOfContDiff h (fun y : U => f (y : ConformalLeastImprovement.Cyl (E := E)).2)
+      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.IC) (U := U))))
     2 * leastCurvatureOperatorEigenvalueAt h x (metricAlgebraicCurvatureTensorAt h x) +
-        (-deriv (deriv f) (x : Cyl (E := E)).2) / 2 ≤
+        (-deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2) / 2 ≤
       2 * leastCurvatureOperatorEigenvalueAt h' x (metricAlgebraicCurvatureTensorAt h' x) := by
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-  let u := fun y : U => (y : Cyl (E := E)).2
+  let u := fun y : U => (y : ConformalLeastImprovement.Cyl (E := E)).2
   let F := fun y : U => f (u y)
-  let hF : ContMDiff IC 𝓘(ℝ) ∞ F := hf.contMDiff.comp (restricted_height_smooth U)
+  let hF : ContMDiff ConformalLeastImprovement.IC 𝓘(ℝ) ∞ F := hf.contMDiff.comp (restricted_height_smooth U)
   let h' := conformalMetricOfContDiff h F hF
   let p := deriv f (u x)
   let D := -deriv (deriv f) (u x)
@@ -144,9 +148,9 @@ private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_je
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hhalf : ε ≤ 1 / 2 := hε.trans (by norm_num)
   have hD : 0 ≤ D := by
-    change 0 ≤ -deriv (deriv f) (x : Cyl (E := E)).2
+    change 0 ≤ -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2
     linarith only [hp0, hprel]
-  let B : Module.Basis (Fin 3) ℝ (TangentSpace IC x) :=
+  let B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalLeastImprovement.IC x) :=
     (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x).choose.reindex (finCongr (by
       change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3
       simp))
@@ -194,11 +198,11 @@ private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_je
   have hdabs : |deriv (deriv f) (u x)| = D := abs_of_nonpos (neg_nonneg.mp hD)
   rw [hdabs, hpabs] at hNew
   have hNewNorm : ‖Bop - Q‖ ≤ 1 / 8 := hNew.trans hn.2.1
-  have hcloseA (c : E3) : ‖(Aop - Q) c‖ ≤ (7207 * ε) * ‖c‖ :=
+  have hcloseA (c : ConformalLeastImprovement.E3) : ‖(Aop - Q) c‖ ≤ (7207 * ε) * ‖c‖ :=
     ((Aop - Q).le_opNorm c).trans (mul_le_mul_of_nonneg_right hOld (norm_nonneg c))
-  have hcloseB (c : E3) : ‖(Bop - Q) c‖ ≤ (1 / 8 : ℝ) * ‖c‖ :=
+  have hcloseB (c : ConformalLeastImprovement.E3) : ‖(Bop - Q) c‖ ≤ (1 / 8 : ℝ) * ‖c‖ :=
     ((Bop - Q).le_opNorm c).trans (mul_le_mul_of_nonneg_right hNewNorm (norm_nonneg c))
-  have hinc (c : E3) :
+  have hinc (c : ConformalLeastImprovement.E3) :
       2 * t * D * s * (‖c‖ ^ 2 - ⟪v, c⟫_ℝ ^ 2) -
         2 * t * (96 * ε * p + 2 * p ^ 2) * ‖c‖ ^ 2 ≤ ⟪(Bop - t • Aop) c, c⟫_ℝ := by
     have hh := traceNormalizedCurvatureOperatorAt_comp_increment_lower
@@ -213,31 +217,31 @@ private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_je
     (traceNormalizedCurvatureOperatorAt_isSelfAdjoint h x B)
     (traceNormalizedCurvatureOperatorAt_isSelfAdjoint h' x B') hv hcloseA hcloseB hn.1
     (show 0 ≤ 2 * t * D * s by dsimp only [t, s]; positivity) hinc
-  have hfinal : (⨅ c : {c : E3 // c ≠ 0}, Aop.rayleighQuotient c) + D / 2 ≤
-      (⨅ c : {c : E3 // c ≠ 0}, Bop.rayleighQuotient c) := by
+  have hfinal : (⨅ c : {c : ConformalLeastImprovement.E3 // c ≠ 0}, Aop.rayleighQuotient c) + D / 2 ≤
+      (⨅ c : {c : ConformalLeastImprovement.E3 // c ≠ 0}, Bop.rayleighQuotient c) := by
     linarith only [hgain, hn.2.2]
   rw [iInf_rayleigh_traceNormalizedCurvatureOperatorAt h x B hB,
     iInf_rayleigh_traceNormalizedCurvatureOperatorAt h' x B' hB'] at hfinal
   exact hfinal
 
 theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets
-    (U : TopologicalSpace.Opens (Cyl (E := E)))
-    (h : SmoothRiemannianMetric IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
+    (U : TopologicalSpace.Opens (ConformalLeastImprovement.Cyl (E := E)))
+    (h : SmoothRiemannianMetric ConformalLeastImprovement.IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
-    (hf0 : f (x : Cyl (E := E)).2 ≤ 0)
-    (hfsmall : |f (x : Cyl (E := E)).2| ≤ 1 / 10000)
-    (hfrel : |f (x : Cyl (E := E)).2| ≤ -deriv (deriv f) (x : Cyl (E := E)).2 / 10000)
-    (hp0 : 0 ≤ deriv f (x : Cyl (E := E)).2)
-    (hpsmall : deriv f (x : Cyl (E := E)).2 ≤ 1 / 10000)
-    (hprel : deriv f (x : Cyl (E := E)).2 ≤ -deriv (deriv f) (x : Cyl (E := E)).2 / 10000)
-    (hdsmall : -deriv (deriv f) (x : Cyl (E := E)).2 ≤ 1 / 10000) :
-    let h' := conformalMetricOfContDiff h (fun y : U => f (y : Cyl (E := E)).2)
-      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := IC) (U := U))))
+    (hf0 : f (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ 0)
+    (hfsmall : |f (x : ConformalLeastImprovement.Cyl (E := E)).2| ≤ 1 / 10000)
+    (hfrel : |f (x : ConformalLeastImprovement.Cyl (E := E)).2| ≤ -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 / 10000)
+    (hp0 : 0 ≤ deriv f (x : ConformalLeastImprovement.Cyl (E := E)).2)
+    (hpsmall : deriv f (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ 1 / 10000)
+    (hprel : deriv f (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 / 10000)
+    (hdsmall : -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ 1 / 10000) :
+    let h' := conformalMetricOfContDiff h (fun y : U => f (y : ConformalLeastImprovement.Cyl (E := E)).2)
+      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.IC) (U := U))))
     2 * leastCurvatureOperatorEigenvalueAt h x (metricAlgebraicCurvatureTensorAt h x) +
-        (-deriv (deriv f) (x : Cyl (E := E)).2) / 2 ≤
+        (-deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2) / 2 ≤
       2 * leastCurvatureOperatorEigenvalueAt h' x (metricAlgebraicCurvatureTensorAt h' x) := by
   exact least_curvature_conformal_improvement_of_roundCylinder_metric_jets_of_manifold
     U h x ε hε hsmall f hf hf0 hfsmall hfrel hp0 hpsmall hprel hdsmall

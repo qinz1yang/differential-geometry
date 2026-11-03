@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularContractible
-import DifferentialGeometry.Topology.LoopSpace.RegularMetricNearby
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.RegularContractible
+public import DifferentialGeometry.Topology.LoopSpace.RegularMetricNearby
+
+@[expose] public section
 
 noncomputable section
 

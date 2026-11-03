@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,10 +12,10 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-private abbrev ProjectiveSphereSpace := EuclideanSpace ℝ (Fin 4)
+abbrev ProjectiveSphereSpace := EuclideanSpace ℝ (Fin 4)
 private abbrev ProjectiveSphereThree := Metric.sphere (0 : ProjectiveSphereSpace) 1
 
-private noncomputable def antipodalIsometry :
+noncomputable def antipodalIsometry :
     ProjectiveSphereSpace ≃ₗᵢ[ℝ] ProjectiveSphereSpace :=
   LinearIsometryEquiv.neg ℝ
 

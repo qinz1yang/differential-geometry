@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.RankStrata
-import DifferentialGeometry.Geometry.Metric.Approximation.NonslimEndpointRecognition
-import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankStrata
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonslimEndpointRecognition
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

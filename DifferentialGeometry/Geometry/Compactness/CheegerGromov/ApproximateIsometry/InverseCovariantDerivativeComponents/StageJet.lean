@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseChartConvergence.StageJet
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.StageJet
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseChartConvergence.StageJet
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.StageJet
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

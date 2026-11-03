@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphArcSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphPatches
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.RefinedResidualBalls
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphArcSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphPatches
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.RefinedResidualBalls
+
+@[expose] public section
 
 open Set
 

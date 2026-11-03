@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Lp
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Lp
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

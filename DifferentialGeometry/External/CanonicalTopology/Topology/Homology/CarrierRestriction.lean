@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainsIn
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionNaturality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainsIn
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionNaturality
+
+@[expose] public section
 
 /-! # Exact restriction of original singular chains to their carrier -/
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleClausesB
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleClausesB
+
+@[expose] public section
 
 set_option autoImplicit false
 

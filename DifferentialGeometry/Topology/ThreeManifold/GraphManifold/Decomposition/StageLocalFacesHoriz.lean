@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesDatum
-import DifferentialGeometry.Topology.Maps.SaturatedFaces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesDatum
+public import DifferentialGeometry.Topology.Maps.SaturatedFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

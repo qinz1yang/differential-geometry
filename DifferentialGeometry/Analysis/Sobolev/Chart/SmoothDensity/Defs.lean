@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+
+@[expose] public section
 
 noncomputable section
 

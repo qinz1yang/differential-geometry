@@ -1,6 +1,33 @@
-import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Rat
+import all Mathlib.Algebra.Star.Rat
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Rat.Cast.Defs
+import all Mathlib.Data.Rat.Star
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -124,7 +151,7 @@ theorem matrix_closedHoleEquiv (j : Fin 3) :
   rw [C.matrix_eq, C.holeOrder_cast hc h3 j]
   rfl
 
-private theorem sum_cones_eq_holes (f : ℕ × ℤ → ℚ) :
+theorem sum_cones_eq_holes (f : ℕ × ℤ → ℚ) :
     (d.cones.map f).sum = ∑ j : Fin 3, f (d.cones[Fin.cast
       (d.fillingCount_eq_cones_of_closedTriangle hc h3) (C.closedHoleEquiv hc h3 j)]) := by
   rw [← List.ofFn_getElem_eq_map, List.sum_ofFn]

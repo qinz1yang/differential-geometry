@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+
+@[expose] public section
 
 set_option autoImplicit false
 

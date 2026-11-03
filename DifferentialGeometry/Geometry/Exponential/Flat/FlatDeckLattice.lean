@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeckCover
-import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeckCover
+public import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

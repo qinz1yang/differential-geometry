@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingBefore
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingBefore
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -231,8 +235,7 @@ theorem exists_window_sum_action_gt_of_nonregular_node
     (hf.trans i.castSucc_lt_succ.le) hbirth v hv hvE hlower hstart.le
     alpha halpha hint hscalar hterminal hnode z hbirthLabel
 
-open private exists_contMDiff_family_action_lt from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_contMDiff_family_action_lt)
 
 theorem exists_window_regularCrossing_of_sum_action_lt
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)

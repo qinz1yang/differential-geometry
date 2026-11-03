@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AlignedFillingCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedAnnulusRecognition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AlignedFillingCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedAnnulusRecognition
+
+@[expose] public section
 
 open Set
 

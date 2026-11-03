@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianHeightSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianHeightSides
+
+@[expose] public section
 
 open Set Topology
 

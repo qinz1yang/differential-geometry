@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

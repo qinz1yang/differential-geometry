@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance instCompleteSpaceCurvatureScaleRestriction : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem sectionalBoundedBelowAt_restrictOpen_iff

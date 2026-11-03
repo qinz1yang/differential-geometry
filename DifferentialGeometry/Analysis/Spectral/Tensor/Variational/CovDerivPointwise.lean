@@ -1,31 +1,18 @@
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.ContinuousOn
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.KroneckerQuadraticForm
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt

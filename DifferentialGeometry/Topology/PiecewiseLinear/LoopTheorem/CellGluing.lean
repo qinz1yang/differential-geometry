@@ -3,12 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
-import DifferentialGeometry.Topology.PlanarJordan.CutPair
-import DifferentialGeometry.Topology.Connected.FrontierCover
+module
+
+public import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+public import DifferentialGeometry.External.Schoenflies.MatchedArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
+public import DifferentialGeometry.Topology.Connected.FrontierCover
+
+@[expose] public section
 
 open Set Topology
 

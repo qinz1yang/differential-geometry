@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergenceGradient
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergenceGradient
+
+@[expose] public section
 
 noncomputable section
 

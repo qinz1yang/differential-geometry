@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarEnlargement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarEnlargement
+
+@[expose] public section
 
 open Set
 

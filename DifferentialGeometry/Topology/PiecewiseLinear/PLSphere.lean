@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+
+@[expose] public section
 
 open Set
 

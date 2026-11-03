@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.DifferentialForm.Basic
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
+module
+
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+
+@[expose] public section
 
 open ContinuousAlternatingMap
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.UniversalSubdivisionFaces
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.UniversalSubdivisionFaces
+
+@[expose] public section
 
 /-! # The same universal homotopy with its exact original boundary -/
 

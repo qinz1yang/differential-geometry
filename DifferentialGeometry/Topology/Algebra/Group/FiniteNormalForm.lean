@@ -1,7 +1,12 @@
-import Mathlib.Algebra.BigOperators.Group.List.Defs
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.List.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Defs
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.List.Basic
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

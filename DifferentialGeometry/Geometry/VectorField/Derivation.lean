@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.RingTheory.Derivation.Basic
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.RingTheory.Derivation.Basic
+public import DifferentialGeometry.Geometry.Bundle.Section
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.VectorField
 

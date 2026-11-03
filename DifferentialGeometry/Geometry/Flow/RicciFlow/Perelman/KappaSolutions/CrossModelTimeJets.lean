@@ -1,4 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance timeTensorSourceC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance timeTensorTargetC1 : IsManifold J 1 N :=
+local instance timeTensorTargetC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [CompleteSpace E] [CompleteSpace F] [T2Space M] [T2Space N] in

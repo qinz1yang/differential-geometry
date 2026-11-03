@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBase
-import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBase
+public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

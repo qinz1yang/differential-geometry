@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Order.CompleteLattice.Basic
-import Mathlib.Topology.Order.Real
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Order.CompleteLattice.Basic
+public import Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 

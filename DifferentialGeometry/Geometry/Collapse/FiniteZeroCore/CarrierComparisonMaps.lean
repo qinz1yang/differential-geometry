@@ -1,14 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierConvergenceTransferApplications
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Topology.FiberBundle.Separation
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactTarget
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierConvergenceTransferApplications
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
+public import DifferentialGeometry.Topology.FiberBundle.Separation
+
+@[expose] public section
 
 set_option autoImplicit false
 

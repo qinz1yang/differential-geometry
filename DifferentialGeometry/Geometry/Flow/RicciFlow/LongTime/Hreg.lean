@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedPieces
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
+
+@[expose] public section
 
 set_option autoImplicit false
 

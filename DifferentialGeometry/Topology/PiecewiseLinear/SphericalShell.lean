@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.ClosedBall.AnnulusImage
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.AnnulusImage
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
+
+@[expose] public section
 
 open Set
 

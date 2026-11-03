@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
-import DifferentialGeometry.Topology.Ehresmann.ZeroDomainLocal
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
+public import DifferentialGeometry.Topology.Ehresmann.ZeroDomainLocal
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

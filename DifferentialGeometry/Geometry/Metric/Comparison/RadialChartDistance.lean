@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
-import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
+public import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

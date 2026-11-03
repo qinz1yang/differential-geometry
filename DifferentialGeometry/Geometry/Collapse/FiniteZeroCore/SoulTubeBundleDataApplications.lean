@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

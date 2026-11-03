@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
+module
+
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
+
+@[expose] public section
 
 set_option autoImplicit false
 

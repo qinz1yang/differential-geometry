@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakPotential
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineVolumeDensity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakPotential
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineVolumeDensity
+
+@[expose] public section
 
 noncomputable section
 

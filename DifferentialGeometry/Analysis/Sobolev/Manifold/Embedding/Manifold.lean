@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Manifold.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [IsManifold I ∞ M] in

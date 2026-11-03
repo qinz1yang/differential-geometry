@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
-import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSourceBound
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSourceBound
+
+@[expose] public section
 
 noncomputable section
 

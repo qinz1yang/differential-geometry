@@ -1,8 +1,10 @@
-import Mathlib.Topology.Instances.Matrix
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Analysis.InnerProductSpace.GramMatrix
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramMatrix
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance timeCoefficientC1 : IsManifold I 1 M :=
+local instance timeCoefficientC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem basisInvMetric_eq_matrix_inv {n : ℕ} {x : M}

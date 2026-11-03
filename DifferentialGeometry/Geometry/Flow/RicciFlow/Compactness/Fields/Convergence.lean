@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

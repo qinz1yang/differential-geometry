@@ -1,11 +1,14 @@
-import Mathlib.GroupTheory.Perm.Fin
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.ChartTensor0SCovariantDerivativeAgreementSucc
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SScalarLiftCovariantDerivativeAgreement
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
+module
+
+public import Mathlib.GroupTheory.Perm.Fin
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.ChartTensor0SCovariantDerivativeAgreementSucc
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUpperIndices
   lowerAllUpperIndices_apply riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -41,7 +44,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private noncomputable def permuteTensor0S {s : ℕ} {x : M}
+noncomputable def permuteTensor0S {s : ℕ} {x : M}
     (σ : Equiv.Perm (Fin s)) (T : Tensor0SSpace s I x) : Tensor0SSpace s I x :=
   (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) s x).symm
     (ContinuousMultilinearMap.domDomCongr σ
@@ -87,7 +90,7 @@ private lemma permuteTensor0S_zero {x : M} (σ : Equiv.Perm (Fin 0))
   funext i
   exact i.elim0
 
-private def covDerivUnitModel (g : SmoothRiemannianMetric I M) (s : ℕ)
+def covDerivUnitModel (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g 0 s) (x : M) (v : TangentSpace I x) : Tensor0SModel s ℝ E :=
   Tensor0SSpace.toModel
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from

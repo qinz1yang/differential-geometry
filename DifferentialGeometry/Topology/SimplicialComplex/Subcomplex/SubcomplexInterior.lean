@@ -1,5 +1,9 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

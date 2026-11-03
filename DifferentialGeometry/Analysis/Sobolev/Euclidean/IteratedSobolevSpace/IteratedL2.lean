@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import DifferentialGeometry.Analysis.Estimates.LpNormEquivalence
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+public import DifferentialGeometry.Analysis.Estimates.LpNormEquivalence
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialCapWindowWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataDiagonal
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialCapWindowWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataDiagonal
+
+@[expose] public section
 
 set_option autoImplicit false
 

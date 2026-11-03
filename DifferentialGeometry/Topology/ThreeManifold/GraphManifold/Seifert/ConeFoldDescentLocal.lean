@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentCarrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +19,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
+abbrev ConeFoldDescentLocal.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 private theorem injective_of_det_ne_zero {A : ℂ →L[ℝ] ℂ} (h : A.det ≠ 0) :
@@ -51,7 +54,7 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
   have hS : IsOpen S := hO.preimage hLc.continuous
   have hK : ContDiffOn ℝ ∞ (fun p : ModelCoordinates => (f (L p), p 2 - θ (L p))) S :=
     (hf.comp hLc.contDiffOn (mapsTo_preimage L O)).prodMk
-      ((coord 2).contDiff.contDiffOn.sub (hθ.comp hLc.contDiffOn (mapsTo_preimage L O)))
+      ((ConeFoldDescentLocal.coord 2).contDiff.contDiffOn.sub (hθ.comp hLc.contDiffOn (mapsTo_preimage L O)))
   refine isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv hS hp₀
     (contMDiffOn_iff_contDiffOn.2 hK) ?_
   have hfd : HasFDerivAt f (fderiv ℝ f (L p₀)) (L p₀) :=
@@ -60,10 +63,10 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
     ((hθ.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)).hasFDerivAt
   have hL : HasFDerivAt L (logPointDeriv p₀) p₀ := hasFDerivAt_logPoint p₀
   have h1 := hfd.comp p₀ hL
-  have h2 := ((coord 2).hasFDerivAt (x := p₀)).sub (hθd.comp p₀ hL)
+  have h2 := ((ConeFoldDescentLocal.coord 2).hasFDerivAt (x := p₀)).sub (hθd.comp p₀ hL)
   have hK' : HasFDerivAt (fun p : ModelCoordinates => (f (L p), p 2 - θ (L p)))
       ((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
-        (coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
+        (ConeFoldDescentLocal.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
   rw [hK'.hasMFDerivAt.mfderiv]
   apply isInvertible_of_injective_of_finrank_eq
     (finrank_euclideanSpace_fin.trans finrank_complex_prod_real.symm)
@@ -308,7 +311,7 @@ theorem isLocalDiffeomorphOn_mirrorMap (hσ : σ.θ₂ = 0) :
   rcases lt_trichotomy (p 0) 0 with h | h | h
   · have hev : D.mirrorMap.{u} c =ᶠ[𝓝 p] conjMap ∘ D.totalMap c ∘ flipMap := by
       have ho : IsOpen {p' : ModelCoordinates | p' 0 < 0} :=
-        isOpen_lt (coord 0).continuous continuous_const
+        isOpen_lt (ConeFoldDescentLocal.coord 0).continuous continuous_const
       exact Filter.eventually_of_mem (ho.mem_nhds h) fun p' hp' => ite_eq_left hp'
     have hz : (logPoint (flipMap p) : ℂ) ∈ D.patches c hθ := by
       rw [coe_logPoint_flipMap]
@@ -338,7 +341,7 @@ theorem isLocalDiffeomorphOn_mirrorMap (hσ : σ.θ₂ = 0) :
       (D.isLocalDiffeomorphAt_totalMap c hθ hσ hz (by rw [logPoint_re_eq, h]))
   · have hev : D.mirrorMap.{u} c =ᶠ[𝓝 p] D.totalMap c := by
       have ho : IsOpen {p' : ModelCoordinates | 0 < p' 0} :=
-        isOpen_lt continuous_const (coord 0).continuous
+        isOpen_lt continuous_const (ConeFoldDescentLocal.coord 0).continuous
       exact Filter.eventually_of_mem (ho.mem_nhds h) fun p' hp' => ite_eq_right (not_lt.2 hp'.le)
     have hz : (logPoint p : ℂ) ∈ D.patches c hθ :=
       D.mem_patches_of_mem_descentBase c hθ hp (by rw [logPoint_re_eq]; exact h.le)

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

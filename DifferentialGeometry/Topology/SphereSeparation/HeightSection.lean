@@ -1,9 +1,14 @@
-import DifferentialGeometry.Topology.Connected.FiniteClosedCover
-import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.PlanarJordan.CutPair
-import DifferentialGeometry.Topology.PlanarJordan.Innermost
-import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
-import DifferentialGeometry.Topology.PlanarJordan.FiniteFamily
+module
+
+public import DifferentialGeometry.Topology.Connected.FiniteClosedCover
+public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+public import DifferentialGeometry.Topology.PlanarJordan.CutPair
+public import DifferentialGeometry.Topology.PlanarJordan.Innermost
+public import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
+public import DifferentialGeometry.Topology.PlanarJordan.FiniteFamily
+public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff Manifold

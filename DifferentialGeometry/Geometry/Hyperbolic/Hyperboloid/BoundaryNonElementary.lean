@@ -1,9 +1,13 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.DisplacementBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HoroballBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDisplacement
-import DifferentialGeometry.Topology.GroupAction.CompactLifting
-import DifferentialGeometry.Topology.GroupAction.ThickPart
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.DisplacementBoundary
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HoroballBoundary
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDisplacement
+public import DifferentialGeometry.Topology.GroupAction.ThickPart
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 open scoped Topology
 

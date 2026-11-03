@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Analysis.InnerProductSpace.ConformalComposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.LocalImmersionFactor
+module
+
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalComposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.LocalImmersionFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

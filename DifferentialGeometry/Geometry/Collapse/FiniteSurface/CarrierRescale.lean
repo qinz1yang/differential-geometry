@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteScaledMinimizingDirections
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteScaledMinimizingDirections
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+import all DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -104,7 +109,7 @@ end DifferentialGeometry.Analysis
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-open private pullbackCoefficients from DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+open Bundle.ContMDiffRiemannianMetric (pullbackCoefficients)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

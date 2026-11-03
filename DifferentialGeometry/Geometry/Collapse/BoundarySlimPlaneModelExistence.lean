@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTableApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTableApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

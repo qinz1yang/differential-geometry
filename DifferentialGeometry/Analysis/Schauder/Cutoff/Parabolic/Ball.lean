@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.BallHessian
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Basic
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.BallHessian
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Basic
+
+@[expose] public section
 
 noncomputable section
 

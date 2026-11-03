@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.ReplacementEdgeBall
-import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeLimit
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.ReplacementEdgeBall
+public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeLimit
+
+@[expose] public section
 
 noncomputable section
 
@@ -51,8 +53,10 @@ theorem height_lt_of_low (C : StageChain P Kj Ξ Γ S eg c cw) {p : X}
     (ht : P.edge.smoothing p / ρ p ≤ 36 / 10 * Δ) :
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
       C.scale p < 4 * Δ := by
-  obtain ⟨-, hΔ, -⟩ := C.std
-  obtain ⟨-, -, hc0, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
+  let C' := C
+  obtain ⟨hstd, hnumbers, -, -, -, -, -, -, -⟩ := C'
+  obtain ⟨-, hΔ, -⟩ := hstd
+  obtain ⟨-, -, hc0, -, -, -, -, -, -, -, -, -, hc2, -⟩ := hnumbers
   have hrp := hρ p
   have hsp := (C.scale_pos p).2
   have hs : (1 - c 0) * ρ p < C.scale p := by
@@ -69,7 +73,9 @@ theorem vertical_eq (C : StageChain P Kj Ξ Γ S eg c cw) :
         C.scale p ≤ 4 * Δ} =
     {p | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ} := by
-  obtain ⟨-, hΔ, -⟩ := C.std
+  let C' := C
+  obtain ⟨hstd, -, -, -, -, -, -, -, -⟩ := C'
+  obtain ⟨-, hΔ, -⟩ := hstd
   ext p
   simp only [mem_union, mem_ofPred_eq]
   constructor
@@ -120,8 +126,10 @@ theorem edge_vector_lt (C : StageChain P Kj Ξ Γ S eg c cw)
     (hζ : P.edge.cutoff j.1 q = 1) :
     ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q)‖ < (|P.edge.coord j.1 q| + 10001 / 5120000) * ρ j.1 := by
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
+  let C' := C
+  obtain ⟨hstd, hnumbers, -, -, -, -, -, -, -⟩ := C'
+  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := hstd
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := hnumbers
   have hc2pos : 0 < c 2 := by
     obtain ⟨h0, h1, h2⟩ := C.accuracy_order
     linarith
@@ -182,7 +190,9 @@ theorem isOpen_edgeCandidate (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
   have hk := (Set.Finite.mem_toFinset _).mp k.2
   obtain ⟨hball, hη, ht, -⟩ := C.toChain.limit_point k hv hu.le
     (Or.inr ⟨(C.toChain.scale_pos x).2, hxT'.le⟩)
-  obtain ⟨-, hΔ, -⟩ := C.toChain.std
+  let C' := C.toChain
+  obtain ⟨hstd, -, -, -, -, -, -, -, -⟩ := C'
+  obtain ⟨-, hΔ, -⟩ := hstd
   refine ⟨{y | y ∈ ball k.1 (100 * Δ * ρ k.1) ∧ |P.edge.coord k.1 y| < 6 * Δ ∧
       -1 < P.edge.smoothing y / ρ y ∧ P.edge.smoothing y / ρ y < 6 * Δ} ∩
     {y | ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
@@ -210,7 +220,9 @@ theorem smaller_set_interior (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
           (.inr (.inr (.inl k))) (C.toChain.E x) = ρ k.1 ∧
         ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) (C.toChain.E x)‖ < 4 * Δ * ρ k.1}) := by
-  obtain ⟨-, hΔ, -⟩ := C.toChain.std
+  let C' := C.toChain
+  obtain ⟨hstd, -, -, -, -, -, -, -, -⟩ := C'
+  obtain ⟨-, hΔ, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith
   have hk := (Set.Finite.mem_toFinset _).mp k.2
   rw [C.isOpen_edgeCandidate.interior_eq]
@@ -236,7 +248,9 @@ theorem coverage_by_zero_circle_slim_or_interior (C : StageChainWithPlanes P Kj 
           (.inr (.inr (.inl k))) (C.toChain.E x) = ρ k.1 ∧
         ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) (C.toChain.E x)‖ < 4 * Δ * ρ k.1}) := by
-  obtain ⟨hΛ, hΔ, hμ, -, hLΛ, -⟩ := C.toChain.std
+  let C' := C.toChain
+  obtain ⟨hstd, -, -, -, -, -, -, -, -⟩ := C'
+  obtain ⟨hΛ, hΔ, hμ, -, hLΛ, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
   rcases edge_alternative P.toLocalChartFamily hΔ0 hσc hμ hΛ hΔΛ x with

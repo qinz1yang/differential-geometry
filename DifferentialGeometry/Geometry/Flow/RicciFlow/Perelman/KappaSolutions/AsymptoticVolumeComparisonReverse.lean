@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Order.Field
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+module
+
+public import Mathlib.Topology.Algebra.Order.Field
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance avrReverseMeasurable : MeasurableSpace M := borel M
 private local instance avrReverseBorel : BorelSpace M := ⟨rfl⟩
-private local instance avrReverseC1 : IsManifold I 1 M :=
+local instance avrReverseC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 variable [ConnectedSpace M]

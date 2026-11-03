@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ConeExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FixedDepthEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedWindowedSegment
-import DifferentialGeometry.Geometry.Neck.FiniteEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.ConeExclusion
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FixedDepthEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedWindowedSegment
+public import DifferentialGeometry.Geometry.Neck.FiniteEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.ConeExclusion
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +25,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
+local instance FixedDepthEscape.pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance

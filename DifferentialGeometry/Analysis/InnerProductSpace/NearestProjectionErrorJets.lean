@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import DifferentialGeometry.Analysis.Calculus.ScaledLocalComposition
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestTangentCorrectionJets
+module
+
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import DifferentialGeometry.Analysis.Calculus.ScaledLocalComposition
+public import DifferentialGeometry.Analysis.InnerProductSpace.NearestTangentCorrectionJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.StageOne
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.StageOne
+
+@[expose] public section
 
 /-!
 # Chapter 06: Supersolution Estimates

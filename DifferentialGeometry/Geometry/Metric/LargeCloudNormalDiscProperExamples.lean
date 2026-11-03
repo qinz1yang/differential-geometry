@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscExamples
-import DifferentialGeometry.Topology.Manifold.NormalDiscProper
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscExamples
+public import DifferentialGeometry.Topology.Manifold.NormalDiscProper
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

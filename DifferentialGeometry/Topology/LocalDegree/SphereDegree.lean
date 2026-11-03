@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

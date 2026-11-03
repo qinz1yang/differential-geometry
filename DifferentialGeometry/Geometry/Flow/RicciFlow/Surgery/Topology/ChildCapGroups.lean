@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInterior
-import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplicityFrontierReduction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInterior
+public import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
+public import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplicityFrontierReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

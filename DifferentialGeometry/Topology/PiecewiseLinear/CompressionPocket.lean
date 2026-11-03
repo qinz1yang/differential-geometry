@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.CompactRegion
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallSeparation
+
+@[expose] public section
 
 open Set Topology
 

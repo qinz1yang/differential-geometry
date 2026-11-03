@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Straighten
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Straighten
+
+@[expose] public section
 
 set_option autoImplicit false
 

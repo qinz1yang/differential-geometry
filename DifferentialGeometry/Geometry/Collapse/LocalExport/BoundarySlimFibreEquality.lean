@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontierSaturation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimZeroFibreIsolation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontierSaturation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimZeroFibreIsolation
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

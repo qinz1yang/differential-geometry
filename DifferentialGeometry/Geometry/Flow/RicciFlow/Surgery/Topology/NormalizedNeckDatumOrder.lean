@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
-import DifferentialGeometry.Geometry.Neck.OrderReduction
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
+public import DifferentialGeometry.Geometry.Neck.OrderReduction
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,8 +19,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck
 
 universe u v
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+local instance instFactNormalizedNeckDatumOrder : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+local instance NormalizedNeckDatumOrder.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]

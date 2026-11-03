@@ -1,6 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
-import DifferentialGeometry.Analysis.Calculus.BumpFunction.Gluing
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
+public import DifferentialGeometry.Analysis.Calculus.BumpFunction.Gluing
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.Separation.Lemmas
+
+@[expose] public section
 
 noncomputable section
 

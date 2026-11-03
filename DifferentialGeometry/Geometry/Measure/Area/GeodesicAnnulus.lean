@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripArea
-import DifferentialGeometry.Topology.LoopSpace.CylinderLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripArea
+public import DifferentialGeometry.Topology.LoopSpace.CylinderLipschitz
+
+@[expose] public section
 
 noncomputable section
 

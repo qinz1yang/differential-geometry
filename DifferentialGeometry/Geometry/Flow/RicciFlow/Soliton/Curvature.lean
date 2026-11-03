@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+
+@[expose] public section
 
 noncomputable section
 

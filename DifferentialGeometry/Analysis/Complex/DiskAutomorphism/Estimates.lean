@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+module
+
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+
+@[expose] public section
 
 noncomputable section
 

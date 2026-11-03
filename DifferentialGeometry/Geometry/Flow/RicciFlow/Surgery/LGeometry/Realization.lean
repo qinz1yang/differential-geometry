@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.VariationalStrip
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.VariationalStrip
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+
+@[expose] public section
 
 set_option autoImplicit false
 

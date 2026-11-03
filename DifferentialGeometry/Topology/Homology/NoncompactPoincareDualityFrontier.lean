@@ -1,11 +1,15 @@
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Homology.CohomologyHomeomorphInvariance
+module
+
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Homology.CohomologyHomeomorphInvariance
+
+@[expose] public section
 
 noncomputable section
 

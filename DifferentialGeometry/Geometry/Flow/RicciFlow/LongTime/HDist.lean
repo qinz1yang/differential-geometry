@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CollarLength
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CollarLength
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

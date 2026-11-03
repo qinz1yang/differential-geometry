@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.SectionOperations
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityInduction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.NhdsSet
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.SectionOperations
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.NhdsSet
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

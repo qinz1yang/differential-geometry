@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,28 @@
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Hom
-import DifferentialGeometry.Geometry.Connection.Subbundle
+module
+
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Hom
+public import DifferentialGeometry.Geometry.Connection.Subbundle
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.ContinuousInverse
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +44,7 @@ variable [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
 namespace ContMDiffVectorSubbundle
 
-private def fiberRetraction
+def fiberRetraction
     (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞)) (x : M) :
     V x →L[ℝ] S.fiber x := by
   let _ : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
@@ -30,7 +52,7 @@ private def fiberRetraction
   exact (ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional
     (f := (S.fiber x).subtypeL) (S.fiber x).injective_subtype).leftInverse
 
-private theorem fiberRetraction_apply
+theorem fiberRetraction_apply
     (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞))
     (x : M) (v : S.fiber x) : S.fiberRetraction x (v : V x) = v := by
   let _ : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
@@ -38,7 +60,7 @@ private theorem fiberRetraction_apply
   exact (ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional
     (f := (S.fiber x).subtypeL) (S.fiber x).injective_subtype).leftInverse_leftInverse v
 
-private def projectedCovariantDerivative
+def projectedCovariantDerivative
     (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞))
     (cov : CovariantDerivative I F V) :
     letI := S.totalSpaceTopology
@@ -103,7 +125,7 @@ private theorem projectedCovariantDerivative_subtypeVal
   have h := congrArg Subtype.val (S.fiberRetraction_apply x (⟨cov τ x v, hmem⟩ : S.fiber x))
   simpa only [projectedCovariantDerivative_apply, τ, ContMDiffSection.coeFn_mk] using h
 
-private theorem exists_covariantDerivative_subtypeVal
+theorem exists_covariantDerivative_subtypeVal
     (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞))
     (cov : CovariantDerivative I F V)
     (hcov : DifferentialGeometry.Geometry.Connection.IsCovariantlyInvariantSubmoduleFamily cov S.fiber) :

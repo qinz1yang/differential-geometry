@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
-import DifferentialGeometry.Analysis.Complex.NormSq
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
+public import DifferentialGeometry.Analysis.Complex.NormSq
+
+@[expose] public section
 
 set_option autoImplicit false
 

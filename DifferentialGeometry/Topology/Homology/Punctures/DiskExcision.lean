@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Punctures.ChartDiskRetract
-import DifferentialGeometry.Topology.Homology.Relative.DeltaIso
-import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.ChartDiskRetract
+public import DifferentialGeometry.Topology.Homology.Relative.DeltaIso
+public import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
+
+@[expose] public section
 
 open CategoryTheory Limits Set
 
@@ -84,7 +88,7 @@ theorem closure_preimage_val_halfDisk_subset (h₀ : isChartDisk e₀) :
     (interior_maximal (preimage_mono (image_subset_range _ _))
       (h₀.isOpen_image_diskInterior.preimage continuous_subtype_val))
 
-private def relativeHomologyDiskCollarExpansionIso (h₀ : isChartDisk e₀) (hdisj : Disjoint (range e₀) (range e₁)) (k : ℕ) :
+def relativeHomologyDiskCollarExpansionIso (h₀ : isChartDisk e₀) (hdisj : Disjoint (range e₀) (range e₁)) (k : ℕ) :
     relativeHomology R (TopCat.of ((e₀ '' diskInterior n ∪ e₁ '' diskInterior n)ᶜ : Set M))
         (Subtype.val ⁻¹' (e₀ '' diskSphere n)) k ≅
       relativeHomology R (TopCat.of ((e₀ '' halfDisk n ∪ e₁ '' diskInterior n)ᶜ : Set M))
@@ -96,7 +100,7 @@ private def relativeHomologyDiskCollarExpansionIso (h₀ : isChartDisk e₀) (hd
     h₀.isHomotopyEquivInclusion_image_diskSphere k
 
 omit [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] in
-private def relativeHomologyHalfDiskRangeIso (k : ℕ) :
+def relativeHomologyHalfDiskRangeIso (k : ℕ) :
     relativeHomology R (TopCat.of ((e₀ '' halfDisk n ∪ e₁ '' diskInterior n)ᶜ : Set M))
         (Subtype.val ⁻¹' (range e₀ \ e₀ '' halfDisk n)) k ≅
       relativeHomology R (TopCat.of ((e₀ '' halfDisk n ∪ e₁ '' diskInterior n)ᶜ : Set M))
@@ -104,7 +108,7 @@ private def relativeHomologyHalfDiskRangeIso (k : ℕ) :
   relativeHomologyIsoOfEq R _ preimage_val_range_sdiff_halfDisk k
 
 omit [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] in
-private def relativeHomologyHalfDiskComplementIso (k : ℕ) :
+def relativeHomologyHalfDiskComplementIso (k : ℕ) :
     relativeHomology R (TopCat.of ((e₀ '' halfDisk n ∪ e₁ '' diskInterior n)ᶜ : Set M))
         (Subtype.val ⁻¹' (range e₀)) k ≅
       relativeHomology R (TopCat.of ((Subtype.val ⁻¹' (e₀ '' halfDisk n))ᶜ :
@@ -119,7 +123,7 @@ private def relativeHomologyHalfDiskComplementIso (k : ℕ) :
         compl_preimage_val_halfDisk_eq.symm)
       (fun _ => by exact Iff.rfl) k
 
-private def relativeHomologyHalfDiskExcisionIso (h₀ : isChartDisk e₀) (k : ℕ) :
+def relativeHomologyHalfDiskExcisionIso (h₀ : isChartDisk e₀) (k : ℕ) :
     relativeHomology R (TopCat.of ((Subtype.val ⁻¹' (e₀ '' halfDisk n))ᶜ :
           Set ((e₁ '' diskInterior n)ᶜ : Set M)))
         (Subtype.val ⁻¹' (Subtype.val ⁻¹' (range e₀))) k ≅

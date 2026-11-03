@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Topology.Connected.InteriorUnion
-import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
+public import DifferentialGeometry.Topology.Connected.InteriorUnion
+public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
+
+@[expose] public section
 
 noncomputable section
 

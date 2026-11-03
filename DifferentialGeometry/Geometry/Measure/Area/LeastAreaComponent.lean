@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaAnnulus
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaAnnulus
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
+
+@[expose] public section
 
 noncomputable section
 

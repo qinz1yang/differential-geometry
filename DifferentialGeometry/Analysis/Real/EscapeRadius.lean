@@ -1,13 +1,16 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
-import DifferentialGeometry.Analysis.Calculus.EscapeRadius
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
+
+@[expose] public section
 
 noncomputable section
 

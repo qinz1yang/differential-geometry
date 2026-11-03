@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
+module
+
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
+
+@[expose] public section
 
 noncomputable section
 

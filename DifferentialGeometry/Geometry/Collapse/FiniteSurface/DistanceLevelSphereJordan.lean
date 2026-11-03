@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelCircle
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

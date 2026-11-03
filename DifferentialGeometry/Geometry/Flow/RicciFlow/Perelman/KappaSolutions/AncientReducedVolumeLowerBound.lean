@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRescaledVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Scaling
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRescaledVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,11 +19,11 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
+local instance AncientReducedVolumeLowerBound.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceAncientReducedVolumeLowerBound : ChartedSpace H F.M := F.charted
+local instance instIsManifoldAncientReducedVolumeLowerBound : IsManifold I ∞ F.M := F.smooth
+local instance AncientReducedVolumeLowerBound.instT2SpaceM : T2Space F.M := F.t2
+local instance AncientReducedVolumeLowerBound.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 

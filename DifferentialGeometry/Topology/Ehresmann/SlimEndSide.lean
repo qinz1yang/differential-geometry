@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Ehresmann.ArcEndSide
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndSide
+
+@[expose] public section
 
 set_option autoImplicit false
 

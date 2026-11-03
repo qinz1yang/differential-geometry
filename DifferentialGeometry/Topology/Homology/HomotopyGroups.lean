@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeTransport
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeTransport
+
+@[expose] public section
 
 noncomputable section
 

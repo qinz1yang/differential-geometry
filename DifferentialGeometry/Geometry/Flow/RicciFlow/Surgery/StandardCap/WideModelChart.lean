@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ModelWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ModelWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,12 +11,12 @@ open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
+abbrev WideModelChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev WideModelChart.S2 := Metric.sphere (0 : WideModelChart.E3) 1
+abbrev WideModelChart.Cap := {x : WideModelChart.E3 // ‖x‖ ≤ transitionEnd}
+local instance WideModelChart.instChartedSpaceE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace WideModelChart.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance WideModelChart.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 def wideModelMap {B : ℝ} (hB : 0 < B) : insertionBall B → InsertionQuotient hB :=
@@ -35,29 +39,29 @@ theorem wideModelMap_restrict {R B : ℝ} (hB : 0 < B) (hfit : R ≤ transitionE
     wideModelMap hB (Opens.inclusion (modelWindow_le_insertionBall hfit) x) =
       modelWindowMap hB hfit x := rfl
 
-private def capPoint {B : ℝ} (hB : 0 < B) (x : Cap) : insertionBall B :=
+def WideModelChart.capPoint {B : ℝ} (hB : 0 < B) (x : WideModelChart.Cap) : insertionBall B :=
   ⟨x.val, x.property.trans_lt (lt_add_of_pos_right transitionEnd hB)⟩
 
-theorem wideModelMap_cap {B : ℝ} (hB : 0 < B) (x : Cap) :
-    wideModelMap hB (capPoint hB x) =
+theorem wideModelMap_cap {B : ℝ} (hB : 0 < B) (x : WideModelChart.Cap) :
+    wideModelMap hB (WideModelChart.capPoint hB x) =
       adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x := by
   apply (radialCapAttachmentDiffeomorph transitionEnd_pos hB).injective
-  refine (wideModelMap_realization hB (capPoint hB x)).trans ?_
+  refine (wideModelMap_realization hB (WideModelChart.capPoint hB x)).trans ?_
   apply Subtype.ext
   exact (radialCapAttachmentHomeomorph_cap transitionEnd_pos hB x).symm
 
-private def retainedPoint {B : ℝ} (q : S2 × Ico (0 : ℝ) B) : insertionBall B :=
-  ⟨(transitionEnd + q.2.val) • (q.1 : E3), by
-    change ‖(transitionEnd + q.2.val) • (q.1 : E3)‖ < transitionEnd + B
+def WideModelChart.retainedPoint {B : ℝ} (q : WideModelChart.S2 × Ico (0 : ℝ) B) : insertionBall B :=
+  ⟨(transitionEnd + q.2.val) • (q.1 : WideModelChart.E3), by
+    change ‖(transitionEnd + q.2.val) • (q.1 : WideModelChart.E3)‖ < transitionEnd + B
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (add_pos_of_pos_of_nonneg transitionEnd_pos q.2.property.1),
       mem_sphere_zero_iff_norm.mp q.1.property, mul_one]
     linarith [q.2.property.2]⟩
 
-theorem wideModelMap_retained {B : ℝ} (hB : 0 < B) (q : S2 × Ico (0 : ℝ) B) :
-    wideModelMap hB (retainedPoint q) =
+theorem wideModelMap_retained {B : ℝ} (hB : 0 < B) (q : WideModelChart.S2 × Ico (0 : ℝ) B) :
+    wideModelMap hB (WideModelChart.retainedPoint q) =
       adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB) q := by
   apply (radialCapAttachmentDiffeomorph transitionEnd_pos hB).injective
-  refine (wideModelMap_realization hB (retainedPoint q)).trans ?_
+  refine (wideModelMap_realization hB (WideModelChart.retainedPoint q)).trans ?_
   apply Subtype.ext
   exact (radialCapAttachmentHomeomorph_retained transitionEnd_pos hB q).symm
 

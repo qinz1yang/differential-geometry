@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Integral.GradientCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowReducedVolume
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.GradientCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowReducedVolume
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -18,7 +21,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-private local instance (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+local instance instMeasurableBackwardFlowDensityFlux
+    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     MeasurableSpace L.M := borel L.M
 private local instance (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     BorelSpace L.M := ⟨rfl⟩

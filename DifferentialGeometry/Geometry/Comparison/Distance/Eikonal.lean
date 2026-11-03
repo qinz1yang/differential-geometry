@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
-import DifferentialGeometry.Geometry.Comparison.Distance.LocalSmoothness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
+public import DifferentialGeometry.Geometry.Comparison.Distance.LocalSmoothness
+
+@[expose] public section
 
 noncomputable section
 

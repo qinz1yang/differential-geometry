@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedTopology
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedTopology
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+
+@[expose] public section
 
 noncomputable section
 

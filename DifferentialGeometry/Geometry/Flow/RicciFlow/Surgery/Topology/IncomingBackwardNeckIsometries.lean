@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.TensorTimeJets
-import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.TensorTimeJets
+public import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
     {N N' : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
-private theorem pullback_metric_smooth (B : IncomingBackwardNeck H i N r)
+theorem pullback_metric_smooth (B : IncomingBackwardNeck H i N r)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ) :
     ∀ p : neckBuffer δ, ∀ t ∈ Icc (-1 : ℝ) 0,
       ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
@@ -50,7 +54,7 @@ private theorem pullback_metric_smooth (B : IncomingBackwardNeck H i N r)
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun u hu x hx v w => heq u hu.2 x hx v w⟩
 
-private theorem pullback_metric_on_slab (B : IncomingBackwardNeck H i N r)
+theorem pullback_metric_on_slab (B : IncomingBackwardNeck H i N r)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
     (j : Fin H.eventCount) (hj : j.val ≤ i.val)
     (ha : H.time i.succ - r ^ 2 < H.time j.succ) (v : ℝ) (hv : v ∈ Ico (-1 : ℝ) 0)
@@ -175,7 +179,7 @@ variable (B : IncomingBackwardNeck H i N r)
 
 end PullbackProjections
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+local instance IncomingBackwardNeckIsometries.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 open DifferentialGeometry.Geometry.Neck
 

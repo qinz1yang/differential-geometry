@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Antilipschitz
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation.Distance
-import DifferentialGeometry.Topology.Compactness.AsymptoticLipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation.Distance
+public import DifferentialGeometry.Topology.Compactness.AsymptoticLipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

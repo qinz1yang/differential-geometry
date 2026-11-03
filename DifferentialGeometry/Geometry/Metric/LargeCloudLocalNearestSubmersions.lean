@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphCoverage
-import DifferentialGeometry.Topology.Manifold.BufferedNormalGraphSubmersion
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphCoverage
+public import DifferentialGeometry.Topology.Manifold.BufferedNormalGraphSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

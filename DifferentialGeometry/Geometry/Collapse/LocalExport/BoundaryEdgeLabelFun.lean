@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCuspFaceFun
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFun
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFun
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCuspFaceFun
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFun
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFun
+
+@[expose] public section
 
 set_option autoImplicit false
 

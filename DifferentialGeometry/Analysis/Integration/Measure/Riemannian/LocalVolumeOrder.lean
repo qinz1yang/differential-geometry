@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance localVolumeOrderModelMeasurable : MeasurableSpace E := borel E
 private local instance localVolumeOrderModelBorel : BorelSpace E := ⟨rfl⟩
-private local instance localVolumeOrderMeasurable : MeasurableSpace M := borel M
+local instance localVolumeOrderMeasurable : MeasurableSpace M := borel M
 private local instance localVolumeOrderBorel : BorelSpace M := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_le_on

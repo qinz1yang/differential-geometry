@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Order.Ring.Star
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

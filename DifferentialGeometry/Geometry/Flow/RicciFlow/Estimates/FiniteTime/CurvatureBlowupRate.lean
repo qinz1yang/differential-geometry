@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CubicBarrier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CubicBarrier
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic

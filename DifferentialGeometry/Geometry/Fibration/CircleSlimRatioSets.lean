@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
-import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
-import DifferentialGeometry.Analysis.Calculus.LinearPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
+public import DifferentialGeometry.Analysis.Calculus.LinearPerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -144,7 +148,7 @@ theorem marker_bounds (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000
         ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero i) (C.E p)‖ <
           11 / 2 * ℓ * ρ (cgpMarkerCentre P.toLocalChartFamily i)) := by
-  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.1
   exact Collapse.marker_bounds P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ C.small_scale_bound C.E hc
     hℓ i (C.prefix_am0.2.2 i) C.stage_error_lt.2.2
 
@@ -173,7 +177,7 @@ theorem circle_full_block (C : StageChain P Kj Ξ Γ S eg c cw)
       blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl i)
           (cgpGlobalMap P.toLocalChartFamily P.zero p) = ρ i.1 ∧
       ρ p ≤ 5 * ρ i.1 / 4 := by
-  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.1
   have hcut : P.circle.cutoff i.1 p = 1 :=
     circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyQ P.zero i hpi hη
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inl i) p = 1 := hcut
@@ -194,7 +198,7 @@ theorem slim_full_block (C : StageChain P Kj Ξ Γ S eg c cw)
       blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i))
           (cgpGlobalMap P.toLocalChartFamily P.zero p) = ρ i.1 ∧
       ρ p ≤ 5 * ρ i.1 / 4 := by
-  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.1
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hcut : P.slim.cutoff i.1 p = 1 := by
     rw [slimFamily_cutoff_eq P.toLocalChartFamily hj]
@@ -235,7 +239,7 @@ theorem slim_first_inclusion (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1
     (hη : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
       7 / 2 * (10 ^ 5 * Δ)) :
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ slimRatio P := by
-  obtain ⟨-, hΔ, -⟩ := C.std
+  obtain ⟨-, hΔ, -⟩ := C.1
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
   obtain ⟨-, hu, hv, hsc⟩ := C.slim_full_block i hpi (by nlinarith)
   have key := ratio_lt_of_full_block
@@ -326,7 +330,7 @@ theorem slim_coordinate (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 10
         a →
       |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| <
         401 / 100 * (10 ^ 5 * Δ) := by
-  obtain ⟨-, hΔ, -⟩ := C.std
+  obtain ⟨-, hΔ, -⟩ := C.1
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
   obtain ⟨-, hu, -, hsc⟩ := C.slim_full_block i hpi (by nlinarith)
   have hw := vector_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i))

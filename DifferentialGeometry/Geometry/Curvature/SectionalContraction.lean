@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+
+@[expose] public section
 
 noncomputable section
 

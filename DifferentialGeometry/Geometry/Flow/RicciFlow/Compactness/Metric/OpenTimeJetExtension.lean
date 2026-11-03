@@ -1,9 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.IntrinsicTimeJetConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.IntrinsicTimeJetConvergence
+public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+import all DifferentialGeometry.Geometry.TensorField.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-private local instance openMetricJetsC1 : IsManifold I 1 M :=
+local instance openMetricJetsC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance openMetricJetsC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)

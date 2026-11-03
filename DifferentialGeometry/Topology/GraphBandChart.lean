@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.OpensChartRegion
-import DifferentialGeometry.Topology.GraphBand
+module
+
+public import DifferentialGeometry.Topology.Embedding.OpensChartRegion
+public import DifferentialGeometry.Topology.GraphBand
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

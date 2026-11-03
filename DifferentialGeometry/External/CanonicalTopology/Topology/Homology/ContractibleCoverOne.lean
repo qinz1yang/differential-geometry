@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePairOne
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePairOne
+
+@[expose] public section
 
 /-! # The exact degree-one homology kernel for the original contractible cover -/
 

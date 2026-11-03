@@ -1,6 +1,10 @@
-import Mathlib.Topology.UniformSpace.Real
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Topology.FiberwiseHomeomorph
+module
+
+public import Mathlib.Topology.UniformSpace.Real
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.FiberwiseHomeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set

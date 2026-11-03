@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+
+@[expose] public section
 
 noncomputable section
 

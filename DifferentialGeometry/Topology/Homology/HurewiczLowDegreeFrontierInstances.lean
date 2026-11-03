@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+module
+
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+
+@[expose] public section
 
 noncomputable section
 

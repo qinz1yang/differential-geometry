@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

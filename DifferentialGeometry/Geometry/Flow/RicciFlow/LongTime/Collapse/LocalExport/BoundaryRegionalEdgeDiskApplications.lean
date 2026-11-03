@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFibre
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDiskApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalEdgeDisk
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDiskApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalEdgeDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

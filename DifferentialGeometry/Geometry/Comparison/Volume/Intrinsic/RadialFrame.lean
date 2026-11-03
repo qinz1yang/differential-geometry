@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

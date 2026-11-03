@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import Mathlib.Topology.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
+
+@[expose] public section
 
 open Set Function Filter Bundle
 open scoped Topology ContDiff

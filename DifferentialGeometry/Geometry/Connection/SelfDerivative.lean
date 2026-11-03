@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

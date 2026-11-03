@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalizedPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BaseTimePosition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalizedPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BaseTimePosition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
+
+@[expose] public section
 
 set_option autoImplicit false
 

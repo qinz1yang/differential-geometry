@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import DifferentialGeometry.Geometry.Bundle.Section
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Geometry.Bundle.Section
+
+@[expose] public section
 
 noncomputable section
 

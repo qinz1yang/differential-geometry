@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellDiskOrientationCorrection
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubePiercingConditions
-import DifferentialGeometry.Topology.PiecewiseLinear.ReferenceBallMaps
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeEdgeCharacter
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellDiskOrientationCorrection
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubePiercingConditions
+public import DifferentialGeometry.Topology.PiecewiseLinear.ReferenceBallMaps
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeEdgeCharacter
+
+@[expose] public section
 
 open Set Topology
 

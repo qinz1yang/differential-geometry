@@ -1,8 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
+
+@[expose] public section
 
 noncomputable section
 

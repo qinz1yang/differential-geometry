@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
-import DifferentialGeometry.Topology.VanKampen.Generation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

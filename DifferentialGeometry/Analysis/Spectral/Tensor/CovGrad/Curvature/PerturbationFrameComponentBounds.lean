@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.PerturbationOperatorBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.PerturbationOperatorBounds
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
@@ -34,7 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
+local instance PerturbationFrameComponentBounds.tensorRSRiemannianNormedAddCommGroup_local
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology

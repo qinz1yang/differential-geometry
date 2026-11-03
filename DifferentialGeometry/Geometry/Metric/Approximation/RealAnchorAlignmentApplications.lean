@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
-import DifferentialGeometry.Analysis.Calculus.ApproximateIsometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

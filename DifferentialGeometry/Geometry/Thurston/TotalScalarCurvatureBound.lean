@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowAreaBound
-import DifferentialGeometry.Geometry.Thurston.BallVolumeDiameterBound
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 open scoped InnerProductSpace

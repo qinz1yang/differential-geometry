@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualIncomingSlabScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixScalarLowerBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixDerivativeRescale
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualIncomingSlabScalarComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixScalarLowerBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixDerivativeRescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

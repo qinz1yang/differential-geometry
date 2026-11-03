@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.PuncturedConnected
-import DifferentialGeometry.Geometry.Neck.CapRegionStructure
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
+public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+
+@[expose] public section
 
 section
 set_option autoImplicit false

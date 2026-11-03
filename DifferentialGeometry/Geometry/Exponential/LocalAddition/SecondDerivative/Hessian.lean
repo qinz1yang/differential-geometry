@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.SectionComposition
-import DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates.VerticalInverse
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.SectionRecovery
+module
+
+public import DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates.VerticalInverse
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.SectionRecovery
+
+@[expose] public section
 
 noncomputable section
 

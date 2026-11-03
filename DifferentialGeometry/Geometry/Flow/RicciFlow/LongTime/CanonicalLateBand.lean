@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupplyContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventInteriorBlowupExclusion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventInteriorBlowupExclusion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

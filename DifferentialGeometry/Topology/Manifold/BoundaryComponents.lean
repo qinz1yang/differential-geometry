@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

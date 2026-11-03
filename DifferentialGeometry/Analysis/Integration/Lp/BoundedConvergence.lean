@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+
+@[expose] public section
 
 namespace MeasureTheory.Lp
 

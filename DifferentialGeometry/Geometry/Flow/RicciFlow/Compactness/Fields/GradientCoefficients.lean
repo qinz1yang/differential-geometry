@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
-import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
+public import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
+
+@[expose] public section
 
 noncomputable section
 

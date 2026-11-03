@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,8 +14,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private actual_window_quad_bounds from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+open DifferentialGeometry.RicciFlow.Surgery.Topology (actual_window_quad_bounds)
 
 universe u
 

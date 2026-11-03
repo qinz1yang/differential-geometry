@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreOrientation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreOrientation
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

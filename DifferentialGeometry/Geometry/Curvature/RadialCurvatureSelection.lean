@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import DifferentialGeometry.Geometry.Curvature.PointPicking
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import DifferentialGeometry.Geometry.Curvature.PointPicking
+
+@[expose] public section
 
 set_option autoImplicit false
 

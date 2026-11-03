@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Bilipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Geometry.Metric.Bilipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredReplacement
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

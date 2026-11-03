@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.AlmostStraightTriangle
-import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AlmostStraightTriangle
+public import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
-import DifferentialGeometry.Topology.Manifold.InteriorImage
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
+public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
+public import DifferentialGeometry.Topology.Manifold.InteriorImage
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

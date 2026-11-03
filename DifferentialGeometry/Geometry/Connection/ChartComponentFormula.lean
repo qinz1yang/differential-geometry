@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 noncomputable section
 

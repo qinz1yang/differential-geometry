@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 noncomputable section
 

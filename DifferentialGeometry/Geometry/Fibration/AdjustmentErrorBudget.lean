@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
-import DifferentialGeometry.Geometry.Fibration.StagePerturbedRows
+module
+
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
+public import DifferentialGeometry.Geometry.Fibration.StagePerturbedRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

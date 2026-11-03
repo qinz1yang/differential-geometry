@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import DifferentialGeometry.Analysis.Calculus.ChartEquation
-import DifferentialGeometry.Analysis.ODE.JetBootstrap
+module
+
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import DifferentialGeometry.Analysis.Calculus.ChartEquation
+public import DifferentialGeometry.Analysis.ODE.JetBootstrap
+
+@[expose] public section
 
 set_option autoImplicit false
 

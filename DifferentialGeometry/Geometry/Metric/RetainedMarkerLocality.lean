@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
+module
+
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
+
+@[expose] public section
 
 set_option autoImplicit false
 

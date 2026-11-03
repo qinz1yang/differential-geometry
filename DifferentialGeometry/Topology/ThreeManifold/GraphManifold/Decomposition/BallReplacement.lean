@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.RelativeBallReplacement
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.RelativeBallReplacement
+
+@[expose] public section
 
 set_option autoImplicit false
 

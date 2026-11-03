@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Coordinate
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Coordinate
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

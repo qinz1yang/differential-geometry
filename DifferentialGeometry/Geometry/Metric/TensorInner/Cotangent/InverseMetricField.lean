@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Operator

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

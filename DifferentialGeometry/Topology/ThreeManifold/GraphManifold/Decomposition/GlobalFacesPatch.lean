@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+@[expose] public section
 
 set_option autoImplicit false
 

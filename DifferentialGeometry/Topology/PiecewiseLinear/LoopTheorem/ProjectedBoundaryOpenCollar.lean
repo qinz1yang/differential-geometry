@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryCollar
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryCollar
+
+@[expose] public section
 
 open Set Filter Topology
 

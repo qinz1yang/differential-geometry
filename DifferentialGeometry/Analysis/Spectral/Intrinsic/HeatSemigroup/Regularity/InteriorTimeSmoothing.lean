@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Duhamel.Smoothing
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.WeightedMass
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.WeightedMass
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

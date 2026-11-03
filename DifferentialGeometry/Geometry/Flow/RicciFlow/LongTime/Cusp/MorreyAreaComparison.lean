@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,12 +1,16 @@
-import Mathlib.Algebra.Homology.Opposite
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.CategoryTheory.Linear.Yoneda
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+module
+
+public import Mathlib.Algebra.Homology.Opposite
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+
+@[expose] public section
 
 noncomputable section
 

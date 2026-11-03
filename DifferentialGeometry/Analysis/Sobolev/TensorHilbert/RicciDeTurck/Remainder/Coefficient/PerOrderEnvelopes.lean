@@ -1,13 +1,15 @@
-import Mathlib.Analysis.MeanInequalities
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbationC2
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.HigherOrderTame
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.JetTower
-import DifferentialGeometry.Analysis.Calculus.Inequalities
-import DifferentialGeometry.Geometry.Connection.Koszul
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbationC2
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
+public import DifferentialGeometry.Analysis.Calculus.Inequalities
+public import DifferentialGeometry.Geometry.Connection.Koszul
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise

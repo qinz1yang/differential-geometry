@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.Monotone
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Topology.Instances.EReal.Lemmas
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 open Set Filter MeasureTheory
 open scoped Topology

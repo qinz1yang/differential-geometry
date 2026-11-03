@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneCoordinates
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneCoordinates
+
+@[expose] public section
 
 open Set Topology
 

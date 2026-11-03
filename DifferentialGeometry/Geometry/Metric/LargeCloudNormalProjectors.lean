@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
-import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
+public import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

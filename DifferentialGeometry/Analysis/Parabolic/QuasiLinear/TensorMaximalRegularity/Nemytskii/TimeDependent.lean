@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

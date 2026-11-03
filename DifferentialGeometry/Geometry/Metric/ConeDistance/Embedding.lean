@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Defs
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Topology.Compactness.MapLimits
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import DifferentialGeometry.Geometry.Metric.ConeDistance
+public import DifferentialGeometry.Topology.Compactness.MapLimits
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

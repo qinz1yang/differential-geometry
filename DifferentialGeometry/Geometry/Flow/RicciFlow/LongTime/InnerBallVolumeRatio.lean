@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Comparison.Volume.BallChainVolumeLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompactBallChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalScalarGapBallVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BallChainVolumeLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompactBallChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalScalarGapBallVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

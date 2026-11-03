@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
+
+@[expose] public section
 
 noncomputable section
 

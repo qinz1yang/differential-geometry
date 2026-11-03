@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+
+@[expose] public section
 
 noncomputable section
 

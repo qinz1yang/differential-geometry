@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.Topology.Order.LeftRight
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.Topology.Order.LeftRight
+public import Mathlib.Topology.Order.AtTopBotIxx
+
+@[expose] public section
 
 noncomputable section
 

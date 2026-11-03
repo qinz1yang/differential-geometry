@@ -1,7 +1,11 @@
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
-import DifferentialGeometry.Topology.Ends.CylindricalCore
+module
+
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
+public import DifferentialGeometry.Topology.Ends.CylindricalCore
+
+@[expose] public section
 
 noncomputable section
 

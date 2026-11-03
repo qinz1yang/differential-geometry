@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimFibreLevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimLevelAdjusted
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimFibreLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

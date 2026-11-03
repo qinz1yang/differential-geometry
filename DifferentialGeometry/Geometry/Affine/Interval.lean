@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Group.Pointwise.Interval
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.AffineInterval
+module
+
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.AffineInterval
+
+@[expose] public section
 
 open Set
 

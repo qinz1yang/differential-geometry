@@ -1,12 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FibreSaturation
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.ProperRestriction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.DegreeTwoMultigraph
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FibreSaturation
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.ProperRestriction
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

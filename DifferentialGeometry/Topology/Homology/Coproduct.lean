@@ -1,17 +1,20 @@
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import Mathlib.Algebra.Homology.HomologicalComplexLimits
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Topology.Homotopy.Contractible
-import DifferentialGeometry.Topology.Category.TopCat.SingularCoproduct
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
+module
+
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Topology.Category.TopCat.SingularCoproduct
+public import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

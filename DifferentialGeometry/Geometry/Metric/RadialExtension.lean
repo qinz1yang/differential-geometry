@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

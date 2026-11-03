@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalWitnessPositiveAge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalWitnessPositiveAge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+
+@[expose] public section
 
 set_option autoImplicit false
 

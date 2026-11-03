@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Analysis.Calculus.Inverse.UniformInverse
-import DifferentialGeometry.Topology.Manifold.ParameterizedInverse
-import DifferentialGeometry.Topology.Manifold.StripExtension
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformInverse
+public import DifferentialGeometry.Topology.Manifold.ParameterizedInverse
+public import DifferentialGeometry.Topology.Manifold.StripExtension
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

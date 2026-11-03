@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactImageNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphNeighborhoodSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphNeighborhoodSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

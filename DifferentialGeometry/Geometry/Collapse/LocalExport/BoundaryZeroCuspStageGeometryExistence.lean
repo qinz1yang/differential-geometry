@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

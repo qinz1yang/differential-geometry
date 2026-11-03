@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
+
+@[expose] public section
 
 noncomputable section
 

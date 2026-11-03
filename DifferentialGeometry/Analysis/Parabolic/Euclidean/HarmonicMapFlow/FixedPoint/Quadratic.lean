@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.State.Quadratic
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.State.Quadratic
+
+@[expose] public section
 
 noncomputable section
 

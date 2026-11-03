@@ -1,18 +1,21 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

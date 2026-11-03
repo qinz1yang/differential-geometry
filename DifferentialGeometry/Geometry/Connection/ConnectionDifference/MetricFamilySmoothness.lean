@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
-import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -30,20 +30,20 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-private local instance connectionDifferenceJointTensorRSModelNormedAddCommGroup (r s : ℕ) :
+local instance connectionDifferenceJointTensorRSModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
 
-private local instance connectionDifferenceJointTensorRSModelNormedSpace (r s : ℕ) :
+local instance connectionDifferenceJointTensorRSModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace r s
 
-private local instance connectionDifferenceJointTensorRSTotalSpaceTopology (r s : ℕ) :
+local instance connectionDifferenceJointTensorRSTotalSpaceTopology (r s : ℕ) :
     TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x)) :=
   Tensor0SBundle.tensorRSBundleTopology r s
 
-private local instance connectionDifferenceJointTensorRSFiberBundle (r s : ℕ) :
+local instance connectionDifferenceJointTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 

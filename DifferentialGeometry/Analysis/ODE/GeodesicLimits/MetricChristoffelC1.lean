@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 

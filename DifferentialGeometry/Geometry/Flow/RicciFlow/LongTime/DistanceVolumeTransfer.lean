@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSetVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeTransferMargin
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentBallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSetVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeTransferMargin
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +26,7 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [SigmaCompactSpace N]
 
 omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
-private theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetric ThreeSpaceModel M)
+theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetric ThreeSpaceModel M)
     {f : N → M} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f) (w : N) :
     ∃ e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞, e.source = range f ∧ (∀ y, e (f y) = y) ∧
       ∀ z ∈ e.source, ∀ v u : TangentSpace ThreeSpaceModel z,
@@ -185,8 +190,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.mem_Icc_of_mem_window from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window)
 
 universe u
 

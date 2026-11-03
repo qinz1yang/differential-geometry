@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Packing
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

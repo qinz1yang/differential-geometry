@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -31,7 +35,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [ConnectedSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-private instance roundSphereFinFact (n : ℕ) :
+instance SphericalSpaceForm.roundSphereFinFact (n : ℕ) :
     Fact (Module.finrank ℝ
       (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
   ⟨by rw [finrank_euclideanSpace_fin]⟩

@@ -1,6 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalStarConvex
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Sets.Compacts
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalStarConvex
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Sets.Compacts
+
+@[expose] public section
+
 noncomputable section
 
 open Set

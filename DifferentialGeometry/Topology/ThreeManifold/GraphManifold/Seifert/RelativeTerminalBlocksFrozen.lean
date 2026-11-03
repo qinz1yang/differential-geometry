@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+
+@[expose] public section
 
 set_option autoImplicit false
 

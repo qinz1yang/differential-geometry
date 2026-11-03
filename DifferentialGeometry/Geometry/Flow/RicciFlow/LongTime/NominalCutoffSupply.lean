@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutoffRecordsOfAntitoneNeckRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutoffRecordsOfAntitoneNeckRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

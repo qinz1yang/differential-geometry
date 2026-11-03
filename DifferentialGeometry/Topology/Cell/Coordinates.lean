@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.Simplex.NormedBall
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

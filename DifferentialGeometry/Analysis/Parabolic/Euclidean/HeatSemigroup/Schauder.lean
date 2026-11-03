@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
+
+@[expose] public section
 
 noncomputable section
 

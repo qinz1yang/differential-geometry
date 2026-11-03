@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceError
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceError
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
-import DifferentialGeometry.Topology.Maps.CollisionPairs
-import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+public import DifferentialGeometry.Topology.Maps.CollisionPairs
+public import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

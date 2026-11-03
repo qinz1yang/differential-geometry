@@ -1,28 +1,33 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.TietzeExtension
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.CategoryTheory.Abelian.CommSq
-import Mathlib.Dynamics.OmegaLimit
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.Dynamics.OmegaLimit
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

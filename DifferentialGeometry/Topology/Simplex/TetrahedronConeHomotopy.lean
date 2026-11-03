@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.FourSimplexJoin
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.FourSimplexJoin
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +13,7 @@ open Convexity.StdSimplex
 
 namespace DifferentialGeometry.Simplex
 
-private def coneJoinLine {X : Type*} [TopologicalSpace X]
+def coneJoinLine {X : Type*} [TopologicalSpace X]
     (f : C(coordinateSet ℝ (Fin 4), X)) :
     C(unitInterval × (unitInterval × unitInterval × unitInterval), X) where
   toFun p :=

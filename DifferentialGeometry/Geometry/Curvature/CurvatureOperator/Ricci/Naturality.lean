@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

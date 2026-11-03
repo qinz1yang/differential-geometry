@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
+public import Mathlib.Tactic.CategoryTheory.Slice
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +21,7 @@ namespace TimeSobolev
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 variable {T a b : ℝ}
 
-private theorem shift_preserving (a b : ℝ) :
+theorem shift_preserving (a b : ℝ) :
     MeasurePreserving (fun t : ℝ => t + a) (timeMeasure (b - a))
       (volume.restrict (Icc a b)) := by
   have h := (measurePreserving_add_right volume a).restrict_image_emb

@@ -1,4 +1,8 @@
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+module
+
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+
+@[expose] public section
 
 set_option autoImplicit false
 

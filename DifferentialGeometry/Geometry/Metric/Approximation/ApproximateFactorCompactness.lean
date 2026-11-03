@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FactorNetTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FactorNetTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+
+@[expose] public section
 
 set_option autoImplicit false
 

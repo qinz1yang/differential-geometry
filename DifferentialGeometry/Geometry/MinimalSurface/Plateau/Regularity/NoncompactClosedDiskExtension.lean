@@ -1,8 +1,12 @@
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformTruncatedCampanato
-import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundedProbeEnergy
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.TargetBoundaryIdentity
+module
+
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformTruncatedCampanato
+public import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundedProbeEnergy
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.TargetBoundaryIdentity
+
+@[expose] public section
 
 section
 

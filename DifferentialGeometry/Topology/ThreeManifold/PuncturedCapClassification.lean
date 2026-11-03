@@ -1,19 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapCoreCapping
-import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
-import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapCover
-import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryBallHoles
-import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryProjectiveHoles
-import DifferentialGeometry.Geometry.Neck.CapRegionStructure
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapIncidence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapCoreCapping
+public import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapCover
+
+@[expose] public section
 
 noncomputable section
 

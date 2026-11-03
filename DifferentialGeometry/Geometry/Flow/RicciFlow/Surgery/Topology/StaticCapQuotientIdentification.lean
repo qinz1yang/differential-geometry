@@ -1,5 +1,42 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalRetainedMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalRetainedMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Defs.Prop
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.MulAction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +58,7 @@ def quotientEqvGenHomeomorph {α : Type*} [TopologicalSpace α] (r : α → α �
   continuous_toFun := continuous_quot_lift _ continuous_quot_mk
   continuous_invFun := continuous_quot_lift _ continuous_quot_mk
 
-private def sumHomeomorphCongr {X X' Y Y' : Type*}
+def sumHomeomorphCongr {X X' Y Y' : Type*}
     [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
     (e₁ : X ≃ₜ X') (e₂ : Y ≃ₜ Y') : X ⊕ Y ≃ₜ X' ⊕ Y' where
   toFun := Sum.map e₁ e₂
@@ -31,7 +68,7 @@ private def sumHomeomorphCongr {X X' Y Y' : Type*}
   continuous_toFun := Continuous.sumMap e₁.continuous e₂.continuous
   continuous_invFun := Continuous.sumMap e₁.symm.continuous e₂.symm.continuous
 
-private def capOneHomeomorphThreeBall :
+def capOneHomeomorphThreeBall :
     {x : ThreeSpace // ‖x‖ ≤ 1} ≃ₜ ThreeBall where
   toFun := fun x => ⟨x.1, by rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]; exact x.2⟩
   invFun := fun y => ⟨y.1, by
@@ -48,7 +85,7 @@ private def capOneHomeomorphThreeBall :
       rw [Metric.mem_closedBall, dist_eq_norm, sub_zero] at h
       exact h)
 
-private def staticCapGluingEquiv (δ : ℝ) :
+def staticCapGluingEquiv (δ : ℝ) :
     {x : ThreeSpace // ‖x‖ ≤ 1} ⊕ (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)) ≃ₜ
       neckRetainedCollar δ ⊕ ThreeBall :=
   (Homeomorph.sumComm _ _).trans
@@ -86,7 +123,7 @@ private theorem eqvGen_comp_of_eqvGen {α β : Type*} {r : β → β → Prop} (
   | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
   | trans a b c _ _ ih1 ih2 => exact Relation.EqvGen.trans _ _ _ ih1 ih2
 
-private theorem eqvGen_adjunction_iff_staticCapGluing (δ : ℝ) (hδ : 0 < δ) :
+theorem eqvGen_adjunction_iff_staticCapGluing (δ : ℝ) (hδ : 0 < δ) :
     ∀ u v : {x : ThreeSpace // ‖x‖ ≤ 1} ⊕ (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)),
       Relation.EqvGen (adjunctionRel (radialCapBoundary (L := 1) one_pos)
           (retainedBoundary (B := δ⁻¹) (inv_pos.mpr hδ))) u v ↔
@@ -211,19 +248,19 @@ theorem staticCapQuotient_secondCountableTopology (δ : ℝ) (hδ : 0 < δ) :
       (inv_pos.mpr hδ)
   exact (staticCapQuotientHomeomorphAdjunction δ hδ).secondCountableTopology
 
-private theorem norm_smul_transitionEnd_le {x : ThreeSpace} (hx : ‖x‖ ≤ 1) :
+theorem norm_smul_transitionEnd_le {x : ThreeSpace} (hx : ‖x‖ ≤ 1) :
     ‖StandardCap.transitionEnd • x‖ ≤ StandardCap.transitionEnd := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos StandardCap.transitionEnd_pos]
   nlinarith [hx, StandardCap.transitionEnd_pos]
 
-private theorem norm_smul_transitionEndInv_le {y : ThreeSpace}
+theorem norm_smul_transitionEndInv_le {y : ThreeSpace}
     (hy : ‖y‖ ≤ StandardCap.transitionEnd) :
     ‖StandardCap.transitionEnd⁻¹ • y‖ ≤ 1 := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr StandardCap.transitionEnd_pos)]
   have h := mul_le_mul_of_nonneg_left hy (le_of_lt (inv_pos.mpr StandardCap.transitionEnd_pos))
   rwa [inv_mul_cancel₀ (ne_of_gt StandardCap.transitionEnd_pos)] at h
 
-private def capOneHomeomorphCapTransitionEnd :
+def capOneHomeomorphCapTransitionEnd :
     {x : ThreeSpace // ‖x‖ ≤ 1} ≃ₜ
       {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} where
   toFun := fun x => ⟨StandardCap.transitionEnd • x.1, norm_smul_transitionEnd_le x.2⟩
@@ -275,7 +312,7 @@ private theorem capOneHomeomorphCapTransitionEnd_radialCapBoundary (z : Sphere 2
   apply Subtype.ext
   simp [capOneHomeomorphCapTransitionEnd, radialCapBoundary, one_smul]
 
-private theorem adjunctionRel_capOne_iff (δ : ℝ) (hδ : 0 < δ) :
+theorem adjunctionRel_capOne_iff (δ : ℝ) (hδ : 0 < δ) :
     ∀ u v : {x : ThreeSpace // ‖x‖ ≤ 1} ⊕ (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)),
       adjunctionRel (radialCapBoundary (L := 1) one_pos)
           (retainedBoundary (B := δ⁻¹) (inv_pos.mpr hδ)) u v ↔
@@ -357,10 +394,10 @@ open DifferentialGeometry.Topology.Handle
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (StandardCap.InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace StandardCap.transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (StandardCap.InsertionQuotient hB) :=
   radialCapAttachment_isManifold StandardCap.transitionEnd_pos hB
 

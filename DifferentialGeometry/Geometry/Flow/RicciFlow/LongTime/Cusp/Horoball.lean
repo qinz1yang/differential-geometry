@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.HoroballFlat
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.HoroballTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PeripheralReduction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.HoroballFlat
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.HoroballTop
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PeripheralReduction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

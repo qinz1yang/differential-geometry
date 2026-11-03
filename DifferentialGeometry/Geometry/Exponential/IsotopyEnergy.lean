@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyCk
+module
+
+public import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyCk
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenDistance
-import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

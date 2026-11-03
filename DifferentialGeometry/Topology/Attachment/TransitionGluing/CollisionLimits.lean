@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingCoordinates
-import DifferentialGeometry.Topology.Attachment.TransitionGluing
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingCoordinates
+public import DifferentialGeometry.Topology.Attachment.TransitionGluing
+
+@[expose] public section
 
 section
 

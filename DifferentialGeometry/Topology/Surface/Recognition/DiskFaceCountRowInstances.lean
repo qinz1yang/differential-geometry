@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
-import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
+public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
+
+@[expose] public section
 
 set_option autoImplicit false
 

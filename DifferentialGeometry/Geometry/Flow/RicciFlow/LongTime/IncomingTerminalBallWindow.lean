@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivatives2Window
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlowWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureDerivativeBoundsWindow
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivatives2Window
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlowWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureDerivativeBoundsWindow
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

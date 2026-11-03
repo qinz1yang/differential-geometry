@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatchings
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatchings
+
+@[expose] public section
 
 namespace Fin
 

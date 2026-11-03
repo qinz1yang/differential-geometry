@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.BicollarComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+module
+
+public import DifferentialGeometry.Topology.Connected.BicollarComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+
+@[expose] public section
 
 open Set Topology
 

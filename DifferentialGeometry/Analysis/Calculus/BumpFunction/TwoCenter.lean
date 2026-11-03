@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

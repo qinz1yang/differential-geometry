@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
-import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
+module
+
+public import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
+public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

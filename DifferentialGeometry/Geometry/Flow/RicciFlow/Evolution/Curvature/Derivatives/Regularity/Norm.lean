@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Coordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

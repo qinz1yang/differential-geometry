@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlug
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugFibre
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlug
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

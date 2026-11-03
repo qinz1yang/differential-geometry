@@ -1,34 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
-import DifferentialGeometry.Geometry.Neck.ScalarNormalization
-import DifferentialGeometry.Geometry.Neck.BallVolume
-import DifferentialGeometry.Geometry.Neck.SpatialIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Neck.CapProfile
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Geometry.Neck.StandardCapMetric
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactDomain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckPerturbation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactDomain
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

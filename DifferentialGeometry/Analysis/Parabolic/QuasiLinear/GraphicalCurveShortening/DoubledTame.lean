@@ -1,11 +1,16 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open private shifted_tame_estimate from DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+open DifferentialGeometry.Analysis.Parabolic (shifted_tame_estimate)
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 

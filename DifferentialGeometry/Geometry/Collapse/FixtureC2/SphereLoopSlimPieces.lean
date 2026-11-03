@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
-import DifferentialGeometry.Geometry.Fibration.StageChainPieces
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

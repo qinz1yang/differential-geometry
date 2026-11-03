@@ -1,12 +1,12 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
-import DifferentialGeometry.Geometry.Connection.ParsevalFrameField
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.CometricSlotPairing
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.CometricSlotPairing
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent tensorInnerPointwise tensorInnerPointwise_eq_sum_componentS_mul)

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Heat.MultiNormHeat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
-import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
-import DifferentialGeometry.Analysis.Parabolic.HigherCurvatureContraction
+module
+
+public import DifferentialGeometry.Analysis.Heat.MultiNormHeat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
+public import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
+public import DifferentialGeometry.Analysis.Parabolic.HigherCurvatureContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

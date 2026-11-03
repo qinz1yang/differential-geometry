@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Grid.H3Integral
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBounds
+
+@[expose] public section
 
 noncomputable section
 

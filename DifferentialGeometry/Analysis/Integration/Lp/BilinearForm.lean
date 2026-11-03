@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
-import DifferentialGeometry.Analysis.Integration.Lp.Product
+module
+
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+
+@[expose] public section
 
 noncomputable section
 

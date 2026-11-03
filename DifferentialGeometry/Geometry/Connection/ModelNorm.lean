@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Geometry.Metric.HomModelNorm
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Metric.HomModelNorm
+
+@[expose] public section
 
 noncomputable section
 

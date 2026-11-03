@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFaces
-import DifferentialGeometry.Topology.FiberBundle.Proper
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFaces
+public import DifferentialGeometry.Topology.FiberBundle.Proper
+
+@[expose] public section
 
 set_option autoImplicit false
 

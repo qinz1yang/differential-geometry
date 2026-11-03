@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Hyperbolic.Approximation
-import DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
-import DifferentialGeometry.Geometry.Metric.Approximation.Maps
-import DifferentialGeometry.Topology.MetricSpace.CompactSup
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Hyperbolic.Approximation
+public import DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
+public import DifferentialGeometry.Geometry.Metric.Approximation.Maps
+public import DifferentialGeometry.Topology.MetricSpace.CompactSup
+
+@[expose] public section
 
 noncomputable section
 

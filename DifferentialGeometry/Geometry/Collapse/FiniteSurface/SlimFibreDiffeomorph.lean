@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProjection
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.BijectiveDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProjection
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.BijectiveDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

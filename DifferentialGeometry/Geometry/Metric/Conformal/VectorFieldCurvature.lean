@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.Hessian
-import DifferentialGeometry.Geometry.Connection.NormalSection
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+public import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,10 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Integration.MeasureComparison
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
+public import DifferentialGeometry.Analysis.Integration.MeasureComparison
+
+@[expose] public section
 
 noncomputable section
 

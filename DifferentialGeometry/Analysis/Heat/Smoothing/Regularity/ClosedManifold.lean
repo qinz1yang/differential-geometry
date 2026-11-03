@@ -1,6 +1,24 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Regularity
-import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
-import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Regularity
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 

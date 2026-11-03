@@ -1,6 +1,43 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricSeam
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricSeam
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Finite.Range
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.MinMax
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,9 +49,9 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
+abbrev FullMetricScalarBound.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FullMetricScalarBound.IC := (𝓡 2).prod 𝓘(ℝ)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricScalarBound.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -29,7 +66,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FullMetricScalarBound.IC I ∞ (f i))
 local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f (fun i =>
   _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i)))
   hdisj
@@ -61,7 +98,7 @@ theorem finiteFullPreparedMetric_scalar_le_of_retained_bound {C : ℕ → ℝ}
     (K : ℝ) (hin : ∀ p : retainedCore f R,
       metricScalarAt g (retainedCoreDomainMap f R U hRet p) ≤ K) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace E3 Q :=
+    let : ChartedSpace FullMetricScalarBound.E3 Q :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -72,7 +109,7 @@ theorem finiteFullPreparedMetric_scalar_le_of_retained_bound {C : ℕ → ℝ}
       max K (sSup (range (fun b : Boundary =>
         C 0 * metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))))) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace E3 Q :=
+  let : ChartedSpace FullMetricScalarBound.E3 Q :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -137,7 +174,7 @@ theorem finiteFullPreparedMetric_scalar_le_of_neck_scale_bound {C : ℕ → ℝ}
       metricScalarAt g (retainedCoreDomainMap f R U hRet p) ≤ K)
     (hscale : ∀ b : Boundary, metricScalarAt g (x₀ b.val.1) ≤ Qmax) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace E3 Q :=
+    let : ChartedSpace FullMetricScalarBound.E3 Q :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -146,7 +183,7 @@ theorem finiteFullPreparedMetric_scalar_le_of_neck_scale_bound {C : ℕ → ℝ}
       x₀ order d₀ hOriginal hrec d hmap hside w
     ∀ q : Ret, metricScalarAt gRet q ≤ max K (2 * C 0 * Qmax) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace E3 Q :=
+  let : ChartedSpace FullMetricScalarBound.E3 Q :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs

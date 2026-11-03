@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
+
+@[expose] public section
 
 set_option autoImplicit false
 

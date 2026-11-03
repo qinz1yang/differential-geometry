@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

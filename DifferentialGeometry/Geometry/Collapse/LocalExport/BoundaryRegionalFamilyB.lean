@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircleResidual
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Mathlib.Topology.PartitionOfUnity
+module
+
+public import Mathlib.Topology.PartitionOfUnity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

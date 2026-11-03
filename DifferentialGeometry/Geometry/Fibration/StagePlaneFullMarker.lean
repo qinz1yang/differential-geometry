@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

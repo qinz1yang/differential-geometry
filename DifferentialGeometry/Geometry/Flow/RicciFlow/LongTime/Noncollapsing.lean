@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabRegularityBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabRegularityBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

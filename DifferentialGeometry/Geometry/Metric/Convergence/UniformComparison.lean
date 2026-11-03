@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
+@[expose] public section
 
 set_option autoImplicit false
 

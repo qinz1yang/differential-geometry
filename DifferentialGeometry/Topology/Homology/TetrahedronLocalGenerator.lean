@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
-import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
-import DifferentialGeometry.Topology.Homology.SimplexLocalHomology
+module
+
+public import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
+public import DifferentialGeometry.Topology.Homology.SimplexLocalHomology
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
-import DifferentialGeometry.Analysis.Calculus.WeightedInequalities
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+public import DifferentialGeometry.Analysis.Calculus.WeightedInequalities
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

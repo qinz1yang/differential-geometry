@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+
+@[expose] public section
 
 set_option autoImplicit false
 

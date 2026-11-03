@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

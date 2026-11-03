@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Calculus.Descent
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import DifferentialGeometry.Analysis.Integration.Lp.Operator
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Integration.Lp.Operator
+
+@[expose] public section
 
 noncomputable section
 

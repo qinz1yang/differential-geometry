@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainFourPieceCover
-import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainFourPieceCover
+public import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

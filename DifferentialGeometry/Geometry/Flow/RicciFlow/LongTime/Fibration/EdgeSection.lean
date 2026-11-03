@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSectionExistence
-import DifferentialGeometry.Geometry.Fibration.EdgeSection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyEdgeDiskSection
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+public import DifferentialGeometry.Geometry.Fibration.EdgeSection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyEdgeDiskSection
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceGradient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceGradient
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
+
+@[expose] public section
 
 noncomputable section
 

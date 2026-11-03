@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.MetricExistence
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.MetricExistence
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

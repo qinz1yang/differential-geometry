@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepQuotient
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepQuotient
+
+@[expose] public section
 
 noncomputable section
 

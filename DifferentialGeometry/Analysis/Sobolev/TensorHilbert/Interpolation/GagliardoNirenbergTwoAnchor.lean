@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
-import DifferentialGeometry.Analysis.Integration.L2.Interpolation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
+public import DifferentialGeometry.Analysis.Integration.L2.Interpolation
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)

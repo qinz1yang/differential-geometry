@@ -1,38 +1,24 @@
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TensorRS
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.RankOneTwo
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -53,7 +39,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-private instance tangentSpace_finiteDimensional (x : M) :
+instance tangentSpace_finiteDimensional (x : M) :
     FiniteDimensional Real (TangentSpace I x) :=
   inferInstanceAs (FiniteDimensional Real E)
 

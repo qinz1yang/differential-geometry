@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 
@@ -330,7 +334,7 @@ noncomputable instance tensor0SCovariantDerivative_succ_contMDiff {s : ℕ}
   }
 
 omit [SigmaCompactSpace M] in
-private structure SmoothCov (s : ℕ)
+structure SmoothCov (s : ℕ)
     (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] where
   toCov : CovariantDerivative I (Tensor0SModel s ℝ E)
@@ -338,7 +342,7 @@ private structure SmoothCov (s : ℕ)
   smooth : ContMDiffCovariantDerivative toCov ∞
 
 omit [SigmaCompactSpace M] in
-private noncomputable def tensor0SCovariantDerivative_aux
+noncomputable def tensor0SCovariantDerivative_aux
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞] :
     (s : ℕ) → SmoothCov (E := E) s I M

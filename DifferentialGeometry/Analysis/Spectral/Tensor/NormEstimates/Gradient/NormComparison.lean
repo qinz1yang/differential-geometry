@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise)

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocalLine
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocalLine
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

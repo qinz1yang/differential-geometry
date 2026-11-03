@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+
+@[expose] public section
 
 noncomputable section
 

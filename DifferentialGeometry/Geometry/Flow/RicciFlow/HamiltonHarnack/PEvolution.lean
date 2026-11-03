@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Reaction
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Reaction
+
+@[expose] public section
 
 set_option autoImplicit false
 

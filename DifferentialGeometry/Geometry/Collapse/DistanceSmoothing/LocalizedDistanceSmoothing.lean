@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.GlobalSmoothing
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalApproximation
-import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.GlobalSmoothing
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalApproximation
+public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

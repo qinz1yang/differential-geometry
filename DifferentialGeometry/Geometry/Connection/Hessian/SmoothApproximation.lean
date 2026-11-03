@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
-import DifferentialGeometry.Topology.Compactness.EventualLocality
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extension
+module
+
+public import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
+public import DifferentialGeometry.Topology.Compactness.EventualLocality
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extension
+
+@[expose] public section
 
 set_option autoImplicit false
 

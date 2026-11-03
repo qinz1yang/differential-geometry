@@ -1,9 +1,12 @@
-import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
-import DifferentialGeometry.Geometry.Metric.Distance.Boundary
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

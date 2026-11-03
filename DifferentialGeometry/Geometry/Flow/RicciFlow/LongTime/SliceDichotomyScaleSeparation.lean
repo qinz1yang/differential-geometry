@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyLocal
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +22,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-private local instance (priority := 2000) instStageCarrierManifoldOne_P6SD
+local instance (priority := 2000) instStageCarrierManifoldOne_P6SD
     (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
   IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
 

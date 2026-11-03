@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PlanarJordan.SaddleIsotopy
-import DifferentialGeometry.Topology.SphereSeparation.HeightSection
-import DifferentialGeometry.Topology.SphereSeparation.OneSaddleCapNormalForm
-import DifferentialGeometry.Topology.SphereSeparation.SaddleCapClosingArc
-import DifferentialGeometry.Topology.SphereSeparation.SaddleCapTransport
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.SaddleIsotopy
+public import DifferentialGeometry.Topology.SphereSeparation.HeightSection
+public import DifferentialGeometry.Topology.SphereSeparation.OneSaddleCapNormalForm
+public import DifferentialGeometry.Topology.SphereSeparation.SaddleCapClosingArc
+public import DifferentialGeometry.Topology.SphereSeparation.SaddleCapTransport
+
+@[expose] public section
 
 open Set Metric Manifold Schoenflies
 open scoped ContDiff Manifold Topology

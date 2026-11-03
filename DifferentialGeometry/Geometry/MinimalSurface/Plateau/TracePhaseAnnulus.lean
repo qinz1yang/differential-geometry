@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceReparametrization
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceReparametrization
+
+@[expose] public section
 
 noncomputable section
 

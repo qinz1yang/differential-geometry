@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Regularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Regularity
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 

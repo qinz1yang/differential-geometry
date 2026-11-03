@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
-import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
-import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
-import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+module
+
+public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
+public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import Mathlib.Topology.Homeomorph.Quotient
-import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+module
+
+public import Mathlib.Topology.Homeomorph.Quotient
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+
+@[expose] public section
 
 set_option autoImplicit false
 

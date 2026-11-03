@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExit
-import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExit
+public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
+
+@[expose] public section
 
 set_option autoImplicit false
 

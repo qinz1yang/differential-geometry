@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.ScaledVolumeLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarWindowMonotonicity
-import DifferentialGeometry.Geometry.Curvature.WeightedRadialSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedVolumeTransfer
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledVolumeLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarWindowMonotonicity
+public import DifferentialGeometry.Geometry.Curvature.WeightedRadialSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedVolumeTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
-import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+
+@[expose] public section
 
 set_option autoImplicit false
 

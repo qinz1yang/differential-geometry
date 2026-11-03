@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesKernel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesKernel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+
+@[expose] public section
 
 set_option autoImplicit false
 

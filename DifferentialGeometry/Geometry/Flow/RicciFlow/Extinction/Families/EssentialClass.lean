@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
-import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
-import DifferentialGeometry.Geometry.Metric.ShortLoopFilling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
+public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+public import DifferentialGeometry.Geometry.Metric.ShortLoopFilling
+
+@[expose] public section
 
 noncomputable section
 

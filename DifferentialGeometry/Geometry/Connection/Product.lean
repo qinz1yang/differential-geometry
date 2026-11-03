@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
-import DifferentialGeometry.Geometry.Metric.Evaluation
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.VectorField.Product
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
+public import DifferentialGeometry.Geometry.Metric.Evaluation
+public import DifferentialGeometry.Geometry.Metric.Product
+public import DifferentialGeometry.Geometry.VectorField.Product
+
+@[expose] public section
 
 noncomputable section
 open Bundle

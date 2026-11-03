@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

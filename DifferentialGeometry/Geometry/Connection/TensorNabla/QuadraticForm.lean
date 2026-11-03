@@ -1,13 +1,12 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+
+@[expose] public section
 
 set_option autoImplicit false
 

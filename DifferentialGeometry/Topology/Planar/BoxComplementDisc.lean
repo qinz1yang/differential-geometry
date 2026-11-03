@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 set_option autoImplicit false
 

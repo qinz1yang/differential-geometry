@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Morse
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Morse
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
-import DifferentialGeometry.Analysis.Calculus.MeanValueInequality
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Basic
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+public import DifferentialGeometry.Analysis.Calculus.MeanValueInequality
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Basic
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 

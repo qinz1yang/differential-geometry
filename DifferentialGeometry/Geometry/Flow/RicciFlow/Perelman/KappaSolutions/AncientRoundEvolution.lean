@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceMetricEvolution
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Analysis.ODE.Riccati
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceMetricEvolution
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Analysis.ODE.Riccati
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -65,7 +69,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance AncientRoundEvolution.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 omit [I.Boundaryless] [T2Space M] in
 private theorem einstein3_ricci_reaction

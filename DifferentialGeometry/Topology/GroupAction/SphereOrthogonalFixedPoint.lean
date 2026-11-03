@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
-import DifferentialGeometry.Topology.GroupAction.OrthogonalSphere
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import DifferentialGeometry.Topology.GroupAction.OrthogonalSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +34,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-private local instance : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
+local instance Existence.instInnerProductSpaceRealTangentSpace_differentialGeometry : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
   let hRb : RiemannianBundle (fun x : M ↦ TangentSpace I x) := inferInstance
   InnerProductSpace.ofCoreOfTopology (hRb.g.toCore x) (hRb.g.continuousAt x)
     (hRb.g.isVonNBounded x)

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabAnchorInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Calculus.RealInequalities
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabAnchorInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

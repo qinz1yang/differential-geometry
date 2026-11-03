@@ -1,36 +1,39 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Order.Interval.Set.UnorderedInterval
-import Mathlib.Tactic.Positivity
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Topology.Order.DenselyOrdered
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Convex.SegmentSigns
-import DifferentialGeometry.Analysis.Convex.TriangleComplement
-import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonDeletion
-import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
-import DifferentialGeometry.Topology.Diffeomorph.Graph
-import DifferentialGeometry.Topology.Planar.CornerNormalization
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
-import DifferentialGeometry.Analysis.Calculus.AffineGraph
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Gluing
-import DifferentialGeometry.Analysis.Convex.AffineHalfspace
-import DifferentialGeometry.Analysis.Convex.TwoSegmentGraph
-import DifferentialGeometry.Topology.PlanarJordan.Regions
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Order.Interval.Set.UnorderedInterval
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.Order.DenselyOrdered
+public import DifferentialGeometry.Analysis.Convex.SegmentSigns
+public import DifferentialGeometry.Analysis.Convex.TriangleComplement
+public import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonDeletion
+public import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
+public import DifferentialGeometry.Topology.Diffeomorph.Graph
+public import DifferentialGeometry.Topology.Planar.CornerNormalization
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+public import DifferentialGeometry.Analysis.Calculus.AffineGraph
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Gluing
+public import DifferentialGeometry.Analysis.Convex.AffineHalfspace
+public import DifferentialGeometry.Analysis.Convex.TwoSegmentGraph
+public import DifferentialGeometry.Topology.PlanarJordan.Regions
+
+@[expose] public section
 
 namespace LeanEval.Topology.ClassificationOfSurfaces.Moise
 

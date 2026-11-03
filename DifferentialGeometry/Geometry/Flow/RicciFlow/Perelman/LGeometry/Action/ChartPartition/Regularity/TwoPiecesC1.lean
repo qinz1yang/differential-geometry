@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ManifoldC1Gluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.VelocityUnderChartChange
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ManifoldC1Gluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.VelocityUnderChartChange
+
+@[expose] public section
 
 set_option autoImplicit false
 

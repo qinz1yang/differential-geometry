@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+module
+
+public import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+
+@[expose] public section
 
 noncomputable section
 

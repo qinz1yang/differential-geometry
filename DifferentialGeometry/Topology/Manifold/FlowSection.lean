@@ -3,10 +3,33 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.TransverseDerivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.TransverseDerivative
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open Set Function
 open scoped ContDiff Manifold Topology

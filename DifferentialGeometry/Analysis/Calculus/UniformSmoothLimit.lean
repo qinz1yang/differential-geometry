@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.MetricSpace.Cauchy
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.MetricSpace.Cauchy
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Order.Interval.Set.Infinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

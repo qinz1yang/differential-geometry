@@ -1,8 +1,12 @@
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
+
+@[expose] public section
 
 noncomputable section
 

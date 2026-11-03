@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.Interval
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

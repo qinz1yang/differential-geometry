@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Envelope
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Envelope
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg tensorInnerPointwise)

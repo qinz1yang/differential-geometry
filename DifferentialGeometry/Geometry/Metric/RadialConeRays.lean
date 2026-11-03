@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
+module
+
+public import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
+
+@[expose] public section
 
 set_option autoImplicit false
 

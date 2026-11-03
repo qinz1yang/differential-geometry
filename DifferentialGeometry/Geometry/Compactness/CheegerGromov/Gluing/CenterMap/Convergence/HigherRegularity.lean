@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.TransitionLimits
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
-import DifferentialGeometry.Topology.Compactness.FiniteSubsequence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.TransitionLimits
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
+public import DifferentialGeometry.Topology.Compactness.FiniteSubsequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

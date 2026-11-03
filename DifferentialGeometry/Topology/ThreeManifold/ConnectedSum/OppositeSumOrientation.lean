@@ -1,5 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +25,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev OppositeSumOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 
 noncomputable def orientedReflectChart (M : ConnectedClosedOrientedManifold.{u} 3) :
     OrientedBallChart M.opposite.toClosedOrientedManifold where

@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
-import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+module
+
+public import DifferentialGeometry.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
+public import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

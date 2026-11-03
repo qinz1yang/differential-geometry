@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

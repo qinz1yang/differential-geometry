@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

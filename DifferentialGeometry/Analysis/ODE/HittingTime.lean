@@ -1,7 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Monotone
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Monotone
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

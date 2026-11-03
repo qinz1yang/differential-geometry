@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+
+@[expose] public section
 
 noncomputable section
 

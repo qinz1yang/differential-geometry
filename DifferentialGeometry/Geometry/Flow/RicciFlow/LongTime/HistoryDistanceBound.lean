@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

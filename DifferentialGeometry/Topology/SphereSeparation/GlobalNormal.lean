@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
-import DifferentialGeometry.Topology.Embedding.LocalRetraction
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
+public import DifferentialGeometry.Topology.Embedding.LocalRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

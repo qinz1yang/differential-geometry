@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusionFromCompactness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusionFromCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

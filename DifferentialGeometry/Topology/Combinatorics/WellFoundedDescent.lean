@@ -1,4 +1,8 @@
-import Mathlib.Data.Nat.Init
+module
+
+public import Mathlib.Data.Nat.Init
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Combinatorics
 

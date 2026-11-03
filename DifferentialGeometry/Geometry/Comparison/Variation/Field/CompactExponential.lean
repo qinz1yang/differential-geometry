@@ -1,17 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Exponential.Defs
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
+
+@[expose] public section
 
 set_option autoImplicit false
 

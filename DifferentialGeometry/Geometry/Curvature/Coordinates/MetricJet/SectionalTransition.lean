@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
+
+@[expose] public section
 
 noncomputable section
 

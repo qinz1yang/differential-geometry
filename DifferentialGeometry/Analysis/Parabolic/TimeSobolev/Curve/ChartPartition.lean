@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+
+@[expose] public section
 
 noncomputable section
 

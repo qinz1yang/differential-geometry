@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SingularSubcomplex
-import DifferentialGeometry.Topology.Homology.Subdivision.DiameterBound
+module
+
+public import DifferentialGeometry.Topology.Homology.SingularSubcomplex
+public import DifferentialGeometry.Topology.Homology.Subdivision.DiameterBound
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 open scoped Simplicial

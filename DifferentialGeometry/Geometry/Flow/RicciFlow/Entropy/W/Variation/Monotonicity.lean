@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Classical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Flow
-import DifferentialGeometry.Geometry.Curvature.Bochner.Weighted
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Classical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Flow
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Weighted
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -34,8 +37,8 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-private local instance : MeasurableSpace M := borel M
+local instance Monotonicity.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
+local instance instMeasurableSpaceMonotonicity : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem w_rev_hasDerivAt

@@ -1,5 +1,9 @@
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallCutoffs
+module
+
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallCutoffs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

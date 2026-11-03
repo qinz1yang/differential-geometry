@@ -1,7 +1,11 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapFrontierFilling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapFrontierFilling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold
@@ -12,16 +16,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private RecordedNeckSphere RecordedNeckSphere.map RecordedNeckSphere.range_map
-  RecordedNeckSphere.point RecordedNeckSphere.neck RecordedNeckSphere.level
-  RecordedNeckSphere.bound RecordedNeckSphere.param RecordedNeckSphere.mk
-  NeckFrontierState.region NeckFrontierState.compact NeckFrontierState.nonempty
-  NeckFrontierState.regular NeckFrontierState.alive NeckFrontierState.sphere
-  NeckFrontierState.frontier NeckFrontierState.disjoint NeckFrontierState.mk
-  NeckFrontierState OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove
-  NeckFrontierState.exists_step_at_of_neck_central NeckFrontierState.alive_nonempty
-  NeckFrontierState.exists_saved_end_family_of_fair_process
-  NeckFrontierState.exists_proper_end_of_process from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RecordedNeckSphere NeckFrontierState OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.RecordedNeckSphere (map range_map point neck level bound param mk)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.NeckFrontierState (region compact nonempty regular alive sphere frontier disjoint mk exists_step_at_of_neck_central alive_nonempty exists_saved_end_family_of_fair_process exists_proper_end_of_process)
 
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

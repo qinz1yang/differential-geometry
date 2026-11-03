@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiInitial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiScale
-import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiInitial
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyFirstExitExtension
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Calculus.Descent
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyFirstExitExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

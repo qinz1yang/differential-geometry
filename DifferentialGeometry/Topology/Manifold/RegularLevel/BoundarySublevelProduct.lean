@@ -1,23 +1,26 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.POUReduction
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
-import DifferentialGeometry.Geometry.Boundary.InteriorCollar
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
-import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

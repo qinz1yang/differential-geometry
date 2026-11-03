@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Estimates.BilinearMapPerturbation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
+module
+
+public import DifferentialGeometry.Analysis.Estimates.BilinearMapPerturbation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

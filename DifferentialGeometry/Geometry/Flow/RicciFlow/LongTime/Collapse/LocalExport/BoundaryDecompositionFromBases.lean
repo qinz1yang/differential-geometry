@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesWithGeometricExports
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsRimProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsRimProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

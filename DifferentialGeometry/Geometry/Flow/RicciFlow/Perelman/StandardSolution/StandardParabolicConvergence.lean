@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardParabolicConvergence.E3 := EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -22,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 @[simp] theorem standardParabolicSequence_atTime_zero
     (B : ℝ) (hB : 0 < B) (S : ℕ → PartialStandardSolution)
-    (time : ℕ → ℝ) (point : ℕ → E3)
+    (time : ℕ → ℝ) (point : ℕ → StandardParabolicConvergence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) :
     (standardParabolicSequence B hB S time point htime).atTime 0 =
       (⟨fun i => ((S i).pointedFlow.atTime (time i)).repoint (point i)⟩ :
@@ -39,7 +43,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_standard_parabolic_pointed_convergence_within_radius
     (B : ℝ) (hB : 0 < B) (S : ℕ → PartialStandardSolution)
-    (time : ℕ → ℝ) (point : ℕ → E3) {rho : ℝ} (hrho : 0 < rho)
+    (time : ℕ → ℝ) (point : ℕ → StandardParabolicConvergence.E3) {rho : ℝ} (hrho : 0 < rho)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1)
     (hscalar : ∀ r : ℝ, 0 < r → r < rho → ∃ A : ℝ, ∀ᶠ i in atTop,
       ∀ y ∈ riemannianClosedBallOf ((S i).metric (time i)) (point i) r,

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeBranch
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleCurvatureRadiusLowerBound
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeBranch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleCurvatureRadiusLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
+module
+
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
-import DifferentialGeometry.Analysis.Calculus.GrowthBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
+public import DifferentialGeometry.Analysis.Calculus.GrowthBounds
+
+@[expose] public section
 
 noncomputable section
 

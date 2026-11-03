@@ -1,10 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.InitialTime
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.InitialTime
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold

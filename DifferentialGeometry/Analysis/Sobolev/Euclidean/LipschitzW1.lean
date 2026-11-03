@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+
+@[expose] public section
 
 noncomputable section
 

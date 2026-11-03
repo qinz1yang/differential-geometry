@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.AxisProjectionPerturbation
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Metric.AxisProjectionPerturbation
+public import DifferentialGeometry.Geometry.Metric.LengthPerturbation
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

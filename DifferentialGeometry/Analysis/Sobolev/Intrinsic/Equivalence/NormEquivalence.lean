@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.ExtensionDerivative
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.GradientPartition
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.NormBound
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientMinimal
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.ExtensionDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.GradientPartition
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.NormBound
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientMinimal
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

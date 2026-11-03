@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LongitudeFoliation
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedMeridianDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSeam
-import DifferentialGeometry.Topology.PiecewiseLinear.ProductFiberCarriers
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LongitudeFoliation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedMeridianDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSeam
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProductFiberCarriers
+
+@[expose] public section
 
 open Set
 

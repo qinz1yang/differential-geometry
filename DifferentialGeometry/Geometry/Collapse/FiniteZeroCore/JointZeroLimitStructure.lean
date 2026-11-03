@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroCompactModel
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroCompactModel
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
+
+@[expose] public section
 
 set_option autoImplicit false
 

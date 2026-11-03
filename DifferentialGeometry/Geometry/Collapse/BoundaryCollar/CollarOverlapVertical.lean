@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

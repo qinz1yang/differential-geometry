@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

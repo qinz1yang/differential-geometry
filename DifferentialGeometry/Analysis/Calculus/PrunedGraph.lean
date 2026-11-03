@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Linear
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import DifferentialGeometry.Analysis.InnerProductSpace.PrunedGraphRank
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Linear
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import DifferentialGeometry.Analysis.InnerProductSpace.PrunedGraphRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

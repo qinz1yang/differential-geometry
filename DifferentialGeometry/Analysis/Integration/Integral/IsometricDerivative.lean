@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+@[expose] public section
 
 noncomputable section
 

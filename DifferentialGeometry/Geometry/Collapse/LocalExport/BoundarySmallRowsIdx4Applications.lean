@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroRankScaleAtSuccessor
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportApplicationsIdx
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsApplicationsIdx
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroRankScaleAtSuccessor
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportApplicationsIdx
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsApplicationsIdx
+
+@[expose] public section
 
 set_option autoImplicit false
 

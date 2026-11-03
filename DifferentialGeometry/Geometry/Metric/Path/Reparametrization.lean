@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Path.Length
-import DifferentialGeometry.Topology.Manifold.Path.Reparametrization
+module
+
+public import DifferentialGeometry.Geometry.Metric.Path.Length
+public import DifferentialGeometry.Topology.Manifold.Path.Reparametrization
+
+@[expose] public section
 
 noncomputable section
 

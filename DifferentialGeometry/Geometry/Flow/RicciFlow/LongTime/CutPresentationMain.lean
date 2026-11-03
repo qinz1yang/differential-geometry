@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationInterior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Components
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationInterior
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Components
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

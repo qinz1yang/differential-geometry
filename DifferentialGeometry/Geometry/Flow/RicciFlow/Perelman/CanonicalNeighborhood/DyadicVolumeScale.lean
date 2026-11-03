@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.CompactSlabVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarCutoff
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSlabVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

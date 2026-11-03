@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.HamiltonEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
-import DifferentialGeometry.Geometry.Curvature.PIdentities
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PerturbedEvolution
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
-import DifferentialGeometry.Analysis.Calculus.Multilinear.AffineSlots
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.HamiltonEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
+public import DifferentialGeometry.Geometry.Curvature.PIdentities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PerturbedEvolution
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import all Mathlib.Geometry.Manifold.VectorField.LieBracket
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.DivergenceTheorem
   DifferentialGeometry.Integral.Measure in
-private theorem freezeAllBut0SField_chartBasis_contMDiffOn
+theorem freezeAllBut0SField_chartBasis_contMDiffOn
     {q : Nat}
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) q)
@@ -63,7 +67,7 @@ private theorem freezeAllBut0SField_chartBasis_contMDiffOn
     (fun _ => hvec)
 
 open DifferentialGeometry.Integral.DivergenceTheorem in
-private noncomputable def frozenSlotSharpSection
+noncomputable def frozenSlotSharpSection
     {q : Nat}
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -791,7 +795,7 @@ theorem tensorGradientRicciIdentityComponents_of_orthonormalBasis
   rw [hDA]
   simpa only [hslots] using hcomm e a (Fin.cons e slots)
 
-private noncomputable def metricNabla3RicField
+noncomputable def metricNabla3RicField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -815,7 +819,7 @@ noncomputable def hamiltonNablaPField
       3 (metricCov (I := I) (M := M) g)
       (metricCov_smooth (I := I) (M := M) g) (hamiltonPField (I := I) g))
 
-private noncomputable def hamiltonNabla2PField
+noncomputable def hamiltonNabla2PField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -837,7 +841,7 @@ noncomputable def hamiltonNabla3PField
       5 (metricCov (I := I) (M := M) g)
       (metricCov_smooth (I := I) (M := M) g) (hamiltonNabla2PField (I := I) g))
 
-private def vec6 {x : M} (A B C D E F : TangentSpace I x) : Fin 6 -> TangentSpace I x :=
+def vec6 {x : M} (A B C D E F : TangentSpace I x) : Fin 6 -> TangentSpace I x :=
   fun i => if i = 0 then A else if i = 1 then B else if i = 2 then C else
     if i = 3 then D else if i = 4 then E else F
 
@@ -876,7 +880,7 @@ theorem hamiltonNablaPField_apply
   funext q
   fin_cases q <;> rfl
 
-private def hamiltonRicciSquareFieldPerm : Equiv.Perm (Fin 4) where
+def hamiltonRicciSquareFieldPerm : Equiv.Perm (Fin 4) where
   toFun q := if q = 0 then 2 else if q = 1 then 0 else if q = 2 then 1 else 3
   invFun q := if q = 0 then 1 else if q = 1 then 2 else if q = 2 then 0 else 3
   left_inv q := by
@@ -884,7 +888,7 @@ private def hamiltonRicciSquareFieldPerm : Equiv.Perm (Fin 4) where
   right_inv q := by
     fin_cases q <;> simp
 
-private def hamiltonCurvatureRicciFieldPerm : Equiv.Perm (Fin 6) where
+def hamiltonCurvatureRicciFieldPerm : Equiv.Perm (Fin 6) where
   toFun q :=
     if q = 0 then 4 else if q = 1 then 0 else if q = 2 then 2 else
       if q = 3 then 5 else if q = 4 then 1 else 3
@@ -896,7 +900,7 @@ private def hamiltonCurvatureRicciFieldPerm : Equiv.Perm (Fin 6) where
   right_inv q := by
     fin_cases q <;> simp
 
-private noncomputable def hamiltonRicciSquareField
+noncomputable def hamiltonRicciSquareField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -920,7 +924,7 @@ noncomputable def hamiltonCurvatureRicciField
           (metricRm04 (I := I) (M := M) g)
           (metricRicci (I := I) (M := M) g))))
 
-private noncomputable def metricRicciTimeDerivativeField
+noncomputable def metricRicciTimeDerivativeField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -930,7 +934,7 @@ private noncomputable def metricRicciTimeDerivativeField
     (2 : Real) • hamiltonCurvatureRicciField (I := I) g +
     (-2 : Real) • hamiltonRicciSquareField (I := I) g
 
-private noncomputable def metricNablaRicciTimeDerivativeField
+noncomputable def metricNablaRicciTimeDerivativeField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -943,7 +947,7 @@ private noncomputable def metricNablaRicciTimeDerivativeField
       (metricCov_smooth (I := I) (M := M) g)
       (metricRicciTimeDerivativeField (I := I) g))
 
-private noncomputable def metricNablaRm04Field
+noncomputable def metricNablaRm04Field
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -956,7 +960,7 @@ private noncomputable def metricNablaRm04Field
       (metricCov_smooth (I := I) (M := M) g)
       (metricRm04 (I := I) (M := M) g))
 
-private noncomputable def metricNablaRoughRicciField
+noncomputable def metricNablaRoughRicciField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -965,7 +969,7 @@ private noncomputable def metricNablaRoughRicciField
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
       (traceNablaShuffle 2) (metricNabla3RicField (I := I) g))
 
-private noncomputable def hamiltonRicciSquareProductNablaField
+noncomputable def hamiltonRicciSquareProductNablaField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -979,7 +983,7 @@ private noncomputable def hamiltonRicciSquareProductNablaField
         (metricRicci (I := I) (M := M) g)
         (metricNablaRic (I := I) (M := M) g))
 
-private noncomputable def hamiltonNablaRicciSquareField
+noncomputable def hamiltonNablaRicciSquareField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -990,7 +994,7 @@ private noncomputable def hamiltonNablaRicciSquareField
         (frontExtendEquiv hamiltonRicciSquareFieldPerm)
         (hamiltonRicciSquareProductNablaField (I := I) g)))
 
-private noncomputable def hamiltonCurvatureRicciProductNablaField
+noncomputable def hamiltonCurvatureRicciProductNablaField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1004,7 +1008,7 @@ private noncomputable def hamiltonCurvatureRicciProductNablaField
         (metricRm04 (I := I) (M := M) g)
         (metricNablaRic (I := I) (M := M) g))
 
-private noncomputable def hamiltonCurvatureRicciInnerNablaField
+noncomputable def hamiltonCurvatureRicciInnerNablaField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1015,7 +1019,7 @@ private noncomputable def hamiltonCurvatureRicciInnerNablaField
         (frontExtendEquiv hamiltonCurvatureRicciFieldPerm)
         (hamiltonCurvatureRicciProductNablaField (I := I) g)))
 
-private noncomputable def hamiltonNablaCurvatureRicciField
+noncomputable def hamiltonNablaCurvatureRicciField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1082,7 +1086,7 @@ private theorem hamiltonNablaCurvatureRicciField_realizes
   simpa [cov, Rm, Ric, hamiltonCurvatureRicciField,
     hamiltonNablaCurvatureRicciField] using hOuter
 
-private noncomputable def metricNablaRicciTimeDerivativeExpandedField
+noncomputable def metricNablaRicciTimeDerivativeExpandedField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1091,7 +1095,7 @@ private noncomputable def metricNablaRicciTimeDerivativeExpandedField
     (2 : Real) • hamiltonNablaCurvatureRicciField (I := I) g +
     (-2 : Real) • hamiltonNablaRicciSquareField (I := I) g
 
-private def ricciFlowConnectionVariationFieldPerm : Equiv.Perm (Fin 3) where
+def ricciFlowConnectionVariationFieldPerm : Equiv.Perm (Fin 3) where
   toFun q := if q = 0 then 2 else if q = 1 then 0 else 1
   invFun q := if q = 0 then 1 else if q = 1 then 2 else 0
   left_inv q := by
@@ -1099,7 +1103,7 @@ private def ricciFlowConnectionVariationFieldPerm : Equiv.Perm (Fin 3) where
   right_inv q := by
     fin_cases q <;> simp
 
-private noncomputable def ricciFlowConnectionVariationField
+noncomputable def ricciFlowConnectionVariationField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1111,7 +1115,7 @@ private noncomputable def ricciFlowConnectionVariationField
       ricciFlowConnectionVariationFieldPerm
       (metricNablaRic (I := I) (M := M) g)
 
-private def connectionVariationRicciFirstFieldPerm : Equiv.Perm (Fin 5) where
+def connectionVariationRicciFirstFieldPerm : Equiv.Perm (Fin 5) where
   toFun q :=
     if q = 0 then 2 else if q = 1 then 4 else if q = 2 then 0 else
       if q = 3 then 1 else 3
@@ -1123,7 +1127,7 @@ private def connectionVariationRicciFirstFieldPerm : Equiv.Perm (Fin 5) where
   right_inv q := by
     fin_cases q <;> simp
 
-private def connectionVariationRicciSecondFieldPerm : Equiv.Perm (Fin 5) where
+def connectionVariationRicciSecondFieldPerm : Equiv.Perm (Fin 5) where
   toFun q :=
     if q = 0 then 3 else if q = 1 then 4 else if q = 2 then 0 else
       if q = 3 then 1 else 2
@@ -1135,7 +1139,7 @@ private def connectionVariationRicciSecondFieldPerm : Equiv.Perm (Fin 5) where
   right_inv q := by
     fin_cases q <;> simp
 
-private noncomputable def connectionVariationRicciFirstField
+noncomputable def connectionVariationRicciFirstField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1147,7 +1151,7 @@ private noncomputable def connectionVariationRicciFirstField
         (ricciFlowConnectionVariationField (I := I) g)
         (metricRicci (I := I) (M := M) g)))
 
-private noncomputable def connectionVariationRicciSecondField
+noncomputable def connectionVariationRicciSecondField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1159,7 +1163,7 @@ private noncomputable def connectionVariationRicciSecondField
         (ricciFlowConnectionVariationField (I := I) g)
         (metricRicci (I := I) (M := M) g)))
 
-private noncomputable def hamiltonPTimeDerivativeField
+noncomputable def hamiltonPTimeDerivativeField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1241,7 +1245,7 @@ private noncomputable def metricNabla2Rm04Field
       (metricCov_smooth (I := I) (M := M) g)
       (metricNablaRm04Field (I := I) g))
 
-private noncomputable def hamiltonNabla2CurvatureRicciField
+noncomputable def hamiltonNabla2CurvatureRicciField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1562,7 +1566,7 @@ noncomputable def hamiltonMOriginField
     (1 / (2 * (time - origin)) : Real) •
       metricRicci (I := I) (M := M) g
 
-private def nablaRicPFirstFieldPerm : Equiv.Perm (Fin 6) where
+def nablaRicPFirstFieldPerm : Equiv.Perm (Fin 6) where
   toFun q := if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else
     if q = 3 then 1 else if q = 4 then 4 else 5
   invFun q := if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else
@@ -1570,7 +1574,7 @@ private def nablaRicPFirstFieldPerm : Equiv.Perm (Fin 6) where
   left_inv q := by fin_cases q <;> simp
   right_inv q := by fin_cases q <;> simp
 
-private def nablaRicPSecondFieldPerm : Equiv.Perm (Fin 6) where
+def nablaRicPSecondFieldPerm : Equiv.Perm (Fin 6) where
   toFun q := if q = 0 then 2 else if q = 1 then 4 else if q = 2 then 0 else
     if q = 3 then 3 else if q = 4 then 1 else 5
   invFun q := if q = 0 then 2 else if q = 1 then 4 else if q = 2 then 0 else
@@ -1578,7 +1582,7 @@ private def nablaRicPSecondFieldPerm : Equiv.Perm (Fin 6) where
   left_inv q := by fin_cases q <;> simp
   right_inv q := by fin_cases q <;> simp
 
-private def nablaRicPThirdFieldPerm : Equiv.Perm (Fin 6) where
+def nablaRicPThirdFieldPerm : Equiv.Perm (Fin 6) where
   toFun q := if q = 0 then 2 else if q = 1 then 5 else if q = 2 then 0 else
     if q = 3 then 3 else if q = 4 then 4 else 1
   invFun q := if q = 0 then 2 else if q = 1 then 5 else if q = 2 then 0 else
@@ -1586,7 +1590,7 @@ private def nablaRicPThirdFieldPerm : Equiv.Perm (Fin 6) where
   left_inv q := by fin_cases q <;> simp
   right_inv q := by fin_cases q <;> simp
 
-private noncomputable def nablaRicPContractionField
+noncomputable def nablaRicPContractionField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (perm : Equiv.Perm (Fin 6)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1597,7 +1601,7 @@ private noncomputable def nablaRicPContractionField
         (metricNablaRic (I := I) (M := M) g)
         (hamiltonPField (I := I) g)))
 
-private noncomputable def nablaRicPActionField
+noncomputable def nablaRicPActionField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -5287,7 +5291,7 @@ private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame
     simp_rw [Finset.sum_add_distrib]
     ring
 
-private def connectionVariationPFirstFieldPerm : Equiv.Perm (Fin 6) where
+def connectionVariationPFirstFieldPerm : Equiv.Perm (Fin 6) where
   toFun q :=
     if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else
       if q = 3 then 1 else if q = 4 then 4 else 5
@@ -5299,7 +5303,7 @@ private def connectionVariationPFirstFieldPerm : Equiv.Perm (Fin 6) where
   right_inv q := by
     fin_cases q <;> simp
 
-private def connectionVariationPSecondFieldPerm : Equiv.Perm (Fin 6) where
+def connectionVariationPSecondFieldPerm : Equiv.Perm (Fin 6) where
   toFun q :=
     if q = 0 then 2 else if q = 1 then 4 else if q = 2 then 0 else
       if q = 3 then 3 else if q = 4 then 1 else 5
@@ -5311,7 +5315,7 @@ private def connectionVariationPSecondFieldPerm : Equiv.Perm (Fin 6) where
   right_inv q := by
     fin_cases q <;> simp
 
-private def connectionVariationPThirdFieldPerm : Equiv.Perm (Fin 6) where
+def connectionVariationPThirdFieldPerm : Equiv.Perm (Fin 6) where
   toFun q :=
     if q = 0 then 2 else if q = 1 then 5 else if q = 2 then 0 else
       if q = 3 then 3 else if q = 4 then 4 else 1
@@ -5323,7 +5327,7 @@ private def connectionVariationPThirdFieldPerm : Equiv.Perm (Fin 6) where
   right_inv q := by
     fin_cases q <;> simp
 
-private noncomputable def connectionVariationPFirstField
+noncomputable def connectionVariationPFirstField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -5335,7 +5339,7 @@ private noncomputable def connectionVariationPFirstField
         (ricciFlowConnectionVariationField (I := I) g)
         (hamiltonPField (I := I) g)))
 
-private noncomputable def connectionVariationPSecondField
+noncomputable def connectionVariationPSecondField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -5347,7 +5351,7 @@ private noncomputable def connectionVariationPSecondField
         (ricciFlowConnectionVariationField (I := I) g)
         (hamiltonPField (I := I) g)))
 
-private noncomputable def connectionVariationPThirdField
+noncomputable def connectionVariationPThirdField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)

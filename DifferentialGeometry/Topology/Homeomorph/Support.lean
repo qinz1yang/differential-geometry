@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.NhdsWithin
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 open Set
 

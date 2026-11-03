@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Topology.Morse.RegularLevel.Band
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
+public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Band
+
+@[expose] public section
 
 set_option autoImplicit false
 

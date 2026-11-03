@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
-import DifferentialGeometry.Topology.PiecewiseLinear.CommonWallComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCrossing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+public import DifferentialGeometry.Topology.PiecewiseLinear.CommonWallComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCrossing
+
+@[expose] public section
 
 open Set Topology Metric Filter
 

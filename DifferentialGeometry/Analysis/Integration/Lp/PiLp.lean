@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.Analysis.Normed.Lp.PiLp
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+
+@[expose] public section
 
 noncomputable section
 open scoped ENNReal BigOperators
@@ -14,7 +18,7 @@ variable {α ι : Type*} [MeasurableSpace α] [Fintype ι]
   {X : ι → Type*} [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace 𝕜 (X i)]
   (μ : Measure α)
 
-private def piLpForward :
+def piLpForward :
     Lp (PiLp 2 X) 2 μ →L[𝕜] PiLp 2 (fun i => Lp (X i) 2 μ) :=
   (PiLp.continuousLinearEquiv 2 𝕜 (fun i => Lp (X i) 2 μ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun i => (PiLp.proj (𝕜 := 𝕜) 2 X i).compLpL 2 μ)
@@ -23,7 +27,7 @@ private theorem piLpForward_apply (u : Lp (PiLp 2 X) 2 μ) (i : ι) :
     (piLpForward (𝕜 := 𝕜) μ u i : α → X i) =ᵐ[μ] (fun a => u a i) := by
   exact (PiLp.proj (𝕜 := 𝕜) 2 X i).coeFn_compLpL u
 
-private def piLpBackward (u : PiLp 2 (fun i => Lp (X i) 2 μ)) :
+def piLpBackward (u : PiLp 2 (fun i => Lp (X i) 2 μ)) :
     Lp (PiLp 2 X) 2 μ :=
   (MemLp.of_eval_piLp (fun i => Lp.memLp (u i))).toLp
     (fun a => WithLp.toLp 2 (fun i => u i a))
@@ -34,7 +38,7 @@ private theorem piLpBackward_apply (u : PiLp 2 (fun i => Lp (X i) 2 μ)) :
       (fun a => WithLp.toLp 2 (fun i => u i a)) :=
   MemLp.coeFn_toLp _
 
-private theorem piLpBackward_forward (u : Lp (PiLp 2 X) 2 μ) :
+theorem piLpBackward_forward (u : Lp (PiLp 2 X) 2 μ) :
     piLpBackward μ (piLpForward (𝕜 := 𝕜) μ u) = u := by
   apply Lp.ext
   have hf : ∀ᵐ a ∂μ, ∀ i, piLpForward (𝕜 := 𝕜) μ u i a = u a i :=
@@ -43,7 +47,7 @@ private theorem piLpBackward_forward (u : Lp (PiLp 2 X) 2 μ) :
   rw [hb]
   exact PiLp.ext hf
 
-private theorem piLpForward_backward (u : PiLp 2 (fun i => Lp (X i) 2 μ)) :
+theorem piLpForward_backward (u : PiLp 2 (fun i => Lp (X i) 2 μ)) :
     piLpForward (𝕜 := 𝕜) μ (piLpBackward μ u) = u := by
   apply PiLp.ext
   intro i
@@ -66,7 +70,7 @@ private theorem integrable_norm_sq {Y : Type*} [NormedAddCommGroup Y]
     (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
   simpa using (memLp_one_iff_integrable.mp h)
 
-private theorem piLpForward_norm (u : Lp (PiLp 2 X) 2 μ) :
+theorem piLpForward_norm (u : Lp (PiLp 2 X) 2 μ) :
     ‖piLpForward (𝕜 := 𝕜) μ u‖ = ‖u‖ := by
   have hn : ‖piLpForward (𝕜 := 𝕜) μ u‖ ^ 2 = ‖u‖ ^ 2 := by
     rw [PiLp.norm_sq_eq_of_L2, norm_sq_eq_integral μ]

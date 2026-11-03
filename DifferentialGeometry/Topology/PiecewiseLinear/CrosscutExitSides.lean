@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+
+@[expose] public section
 
 open Set Topology
 

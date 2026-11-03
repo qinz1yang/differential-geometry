@@ -1,7 +1,11 @@
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Algebra.Order.Group.Nat
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.GroupWithZero.Basic
+module
+
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Algebra.Order.Group.Nat
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

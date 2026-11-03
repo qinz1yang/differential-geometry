@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+
+@[expose] public section
 
 noncomputable section
 

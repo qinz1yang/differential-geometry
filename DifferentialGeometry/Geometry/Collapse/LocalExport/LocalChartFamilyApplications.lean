@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

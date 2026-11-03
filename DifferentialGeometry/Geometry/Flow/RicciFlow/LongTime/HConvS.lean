@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

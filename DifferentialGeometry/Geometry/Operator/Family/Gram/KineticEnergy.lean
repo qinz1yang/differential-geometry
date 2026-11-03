@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Curve
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Curve
+
+@[expose] public section
 
 noncomputable section
 

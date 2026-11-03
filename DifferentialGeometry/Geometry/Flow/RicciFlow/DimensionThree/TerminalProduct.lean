@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.TerminalRound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductFactor
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Line
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.TerminalRound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductFactor
+
+@[expose] public section
 
 noncomputable section
 open Set

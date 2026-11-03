@@ -1,8 +1,11 @@
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+
+@[expose] public section
 
 set_option autoImplicit false
 

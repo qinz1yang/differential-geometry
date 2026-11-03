@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixInterior
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

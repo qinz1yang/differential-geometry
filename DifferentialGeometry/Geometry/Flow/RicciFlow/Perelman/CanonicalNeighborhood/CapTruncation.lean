@@ -1,12 +1,18 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
 
-open private exists_compactDomain_of_cylinder_slab from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
-open private slab_boundary_chart from DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
+import all DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_compactDomain_of_cylinder_slab)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (slab_boundary_chart)
 
 set_option autoImplicit false
 noncomputable section
@@ -221,7 +227,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
-open private SpatialNeck.slice_isSmoothEmbedding SpatialNeck.exists_slice_collar from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialNeck.slice_isSmoothEmbedding SpatialNeck.exists_slice_collar)
 
 set_option autoImplicit false
 noncomputable section

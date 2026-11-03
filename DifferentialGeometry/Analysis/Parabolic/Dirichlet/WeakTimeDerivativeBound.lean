@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.Atlas
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Atlas
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,9 +15,9 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+local instance ConnectionMetrics.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+local instance ConnectionMetrics.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry_1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 structure BaseCoframe where
   xScale : ℝ → ℝ → ℝ

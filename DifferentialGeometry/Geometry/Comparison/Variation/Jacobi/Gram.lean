@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.GramDensity
-import Mathlib.Analysis.InnerProductSpace.NormDet
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramDensity
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

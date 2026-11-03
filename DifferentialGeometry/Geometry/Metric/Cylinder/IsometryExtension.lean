@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Prod
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Extension
-import DifferentialGeometry.Geometry.Metric.Product.Isometry
+module
+
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Extension
+public import DifferentialGeometry.Geometry.Metric.Product.Isometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

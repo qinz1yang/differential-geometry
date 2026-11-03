@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.ConeTriangleHomotopy
-import DifferentialGeometry.Topology.Simplex.BoundaryHomotopy
-import DifferentialGeometry.Topology.Simplex.ConeContraction
-import DifferentialGeometry.Topology.Simplex.TetrahedronSphere
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeTriangleHomotopy
+public import DifferentialGeometry.Topology.Simplex.BoundaryHomotopy
+public import DifferentialGeometry.Topology.Simplex.ConeContraction
+public import DifferentialGeometry.Topology.Simplex.TetrahedronSphere
+
+@[expose] public section
 
 noncomputable section
 

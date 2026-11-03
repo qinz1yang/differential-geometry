@@ -1,6 +1,10 @@
-import Mathlib.Basic.ENNReal.Real
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

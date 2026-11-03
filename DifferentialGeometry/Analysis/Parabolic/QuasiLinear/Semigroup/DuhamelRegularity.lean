@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.MetricSpace.HolderNorm
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.Conformal
-import DifferentialGeometry.Analysis.Complex.Univalent
-import DifferentialGeometry.External.RiemannMapping.RiemannMapExtremal
+module
+
+public import Mathlib.Analysis.Complex.Conformal
+public import DifferentialGeometry.Analysis.Complex.Univalent
+public import DifferentialGeometry.External.RiemannMapping.RiemannMapExtremal
+
+@[expose] public section
 
 section
 

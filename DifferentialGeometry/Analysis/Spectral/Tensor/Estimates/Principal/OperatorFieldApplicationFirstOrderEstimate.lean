@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 

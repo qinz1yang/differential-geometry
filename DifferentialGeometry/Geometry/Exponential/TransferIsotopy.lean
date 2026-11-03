@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.TransferIsotopyAmbient
-import DifferentialGeometry.Geometry.Exponential.ChartAtlas
+module
+
+public import DifferentialGeometry.Topology.Embedding.TransferIsotopyAmbient
+public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal

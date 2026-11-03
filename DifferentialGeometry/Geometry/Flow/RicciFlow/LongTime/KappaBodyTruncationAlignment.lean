@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyTruncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
+
+@[expose] public section
 
 set_option autoImplicit false
 

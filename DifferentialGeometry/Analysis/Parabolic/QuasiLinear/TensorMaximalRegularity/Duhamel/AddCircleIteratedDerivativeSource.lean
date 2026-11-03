@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedMultiplication
+module
+
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedMultiplication
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set
@@ -10,7 +14,7 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleIteratedDerivativeSource.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def iteratedParameterDerivativeSourceHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -84,7 +88,7 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleIteratedDerivativeSource.instNeZeroNatFinrankReal_differentialGeometry_1 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem tensorHsInclusion_iteratedParameterDerivativeSourceHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -234,7 +238,7 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleIteratedDerivativeSource.instNeZeroNatFinrankReal_differentialGeometry_3 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem tensorHsInclusion_iteratedParameterDerivativeSourceHs_ae_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -323,7 +327,7 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance instNeZeroAddCircleIteratedDerivativeSource : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem exists_timeL2_tensorHsInclusion_eq_iteratedParameterDerivativeSource
     {ι : Type*} [Fintype ι]

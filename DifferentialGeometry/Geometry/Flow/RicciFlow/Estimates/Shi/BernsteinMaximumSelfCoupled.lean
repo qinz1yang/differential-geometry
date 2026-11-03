@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.SelfCoupled
-import DifferentialGeometry.Analysis.Estimates.PolynomialAbsorption
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.SelfCoupled
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

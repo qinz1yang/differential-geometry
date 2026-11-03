@@ -1,8 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,13 +49,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance ancientBoundsTopology : TopologicalSpace F.M := F.topology
-private local instance ancientBoundsCharted : ChartedSpace H F.M := F.charted
-private local instance ancientBoundsSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance ancientBoundsC1 : IsManifold I 1 F.M :=
+local instance ancientBoundsTopology : TopologicalSpace F.M := F.topology
+local instance ancientBoundsCharted : ChartedSpace H F.M := F.charted
+local instance ancientBoundsSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientBoundsC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := (∞ : WithTop ℕ∞))
     (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-private local instance ancientBoundsT2 : T2Space F.M := F.t2
+local instance ancientBoundsT2 : T2Space F.M := F.t2
 private local instance ancientBoundsTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
 private local instance ancientBoundsSigma : SigmaCompactSpace F.M := F.sigmaCompact
 

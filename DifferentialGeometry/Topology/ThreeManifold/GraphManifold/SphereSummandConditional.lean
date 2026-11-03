@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

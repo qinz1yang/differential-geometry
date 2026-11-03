@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.InjectivityRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.NoncollapseInjectivity
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.ExponentialDecay
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.InjectivityRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.NoncollapseInjectivity
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.ExponentialDecay
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

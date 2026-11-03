@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Attachment.CellExtension
-import DifferentialGeometry.Topology.Cell.Coordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.SmoothBoundarySphereCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.SmoothCapAttachment
+module
+
+public import DifferentialGeometry.Topology.Attachment.CellExtension
+public import DifferentialGeometry.Topology.Cell.Coordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothBoundarySphereCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothCapAttachment
+
+@[expose] public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

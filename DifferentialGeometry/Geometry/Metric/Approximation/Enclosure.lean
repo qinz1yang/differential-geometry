@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 set_option autoImplicit false
 

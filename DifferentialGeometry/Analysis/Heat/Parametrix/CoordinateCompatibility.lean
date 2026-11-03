@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.Coefficient
-import DifferentialGeometry.Analysis.Integration.RadialIntegralCongruence
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianCompatibility
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.Coefficient
+public import DifferentialGeometry.Analysis.Integration.RadialIntegralCongruence
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianCompatibility
+
+@[expose] public section
 
 noncomputable section
 

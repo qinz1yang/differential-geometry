@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimGlobalCutPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimGlobalCutPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

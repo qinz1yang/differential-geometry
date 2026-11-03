@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.MetricSignature
-import DifferentialGeometry.Topology.VectorField.GradientLinearization
-import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
-import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinearization
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.MetricSignature
+public import DifferentialGeometry.Topology.VectorField.GradientLinearization
+public import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
+public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

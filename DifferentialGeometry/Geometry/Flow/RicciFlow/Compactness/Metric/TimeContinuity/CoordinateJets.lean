@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

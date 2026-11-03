@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySmallScaleBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentBallVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Comparison.Volume.CentreVolume
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySmallScaleBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
+public import DifferentialGeometry.Geometry.Comparison.Volume.CentreVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

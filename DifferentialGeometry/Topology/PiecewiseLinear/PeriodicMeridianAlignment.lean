@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
-import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
-import DifferentialGeometry.Topology.PiecewiseLinear.PeriodicLateralExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
+public import DifferentialGeometry.Topology.PiecewiseLinear.PeriodicLateralExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
+
+@[expose] public section
 
 open Set
 

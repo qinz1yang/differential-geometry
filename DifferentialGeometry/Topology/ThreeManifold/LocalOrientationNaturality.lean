@@ -1,9 +1,45 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Homology.LocalGerm
-import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import DifferentialGeometry.Topology.Homology.LocalGerm
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+import all Mathlib.Geometry.Convex.ConvexSpace.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Complex.RealDeriv
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import Mathlib.Analysis.Complex.RealDeriv
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+@[expose] public section
 
 noncomputable section
 

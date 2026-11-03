@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.DerivedData
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.DifferentiatedData
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.DerivedData
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.DifferentiatedData
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -376,13 +379,13 @@ lemma chosenMthMixedPartialChartPushedU_memLp_weighted
     h_absCont.ae_eq h_u_eq_ind
   exact (memLp_congr_ae h_u_eq_ind_weighted).mpr h_indicator_memLp_weighted
 
-private noncomputable def iterated_u_chart
+noncomputable def iterated_u_chart
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) (m : ℕ)
     (dirs : Fin m → Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m dirs
 
-private noncomputable def iterated_weak_partial
+noncomputable def iterated_weak_partial
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) (m : ℕ)
     (dirs : Fin m → Fin (Module.finrank ℝ E))
@@ -392,7 +395,7 @@ private noncomputable def iterated_weak_partial
     (chartTargetEuclid (I := I) (M := M) α)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma iterated_weak_partial_isWeakPartial
+lemma iterated_weak_partial_isWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) (m : ℕ)
     (h_parent_m_plus_1 : MemWkp (d := Module.finrank ℝ E) (m + 1) 2
@@ -412,7 +415,7 @@ private lemma iterated_weak_partial_isWeakPartial
   exact chosenWeakPartialOrZero_isWeakPartial_of_mem h_memW1p i
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma iterated_weak_partial_locally_memLp
+lemma iterated_weak_partial_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) (m : ℕ)
     (h_parent_m_plus_1 : MemWkp (d := Module.finrank ℝ E) (m + 1) 2

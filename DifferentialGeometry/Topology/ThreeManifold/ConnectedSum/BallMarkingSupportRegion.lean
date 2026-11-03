@@ -1,6 +1,34 @@
-import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingSupport
+module
+
+public import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingSupport
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,77 +39,77 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev E₃ := EuclideanSpace ℝ (Fin 3)
+abbrev BallMarkingSupportRegion.E₃ := EuclideanSpace ℝ (Fin 3)
 
 namespace BallMarking
 
 variable {M : ClosedOrientedManifold.{u} 3} {I : Type u} [Fintype I]
 
-def relativeSupportRegion (B B' : BallMarking M I) (V : I → Set E₃) : Prop :=
+def relativeSupportRegion (B B' : BallMarking M I) (V : I → Set BallMarkingSupportRegion.E₃) : Prop :=
   (∀ i, IsOpen (V i)) ∧
     (∀ i, V i ⊆ (B'.ball i).chart.source) ∧
-    (∀ i, Metric.closedBall (0 : E₃) 2 ⊆ V i) ∧
-    (∀ i, ∀ x ∈ Metric.closedBall (0 : E₃) 2,
+    (∀ i, Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2 ⊆ V i) ∧
+    (∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2,
       (B.ball i).chart x ∈ (B'.ball i).chart '' V i) ∧
     (∀ i j, i ≠ j → Disjoint ((B'.ball i).chart '' V i) ((B'.ball j).chart '' V j))
 
-def straightLineTube (B B' : BallMarking M I) (V : I → Set E₃) : Prop :=
+def straightLineTube (B B' : BallMarking M I) (V : I → Set BallMarkingSupportRegion.E₃) : Prop :=
   ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) 1,
-    (1 - t) • ((B'.ball i).chart.symm) ((B.ball i).chart (0 : E₃)) + t • (0 : E₃) ∈ V i
+    (1 - t) • ((B'.ball i).chart.symm) ((B.ball i).chart (0 : BallMarkingSupportRegion.E₃)) + t • (0 : BallMarkingSupportRegion.E₃) ∈ V i
 
 def orientationCompatible (B B' : BallMarking M I) : Prop :=
-  ∀ i, 0 < (fderiv ℝ (fun x : E₃ => (B'.ball i).chart.symm ((B.ball i).chart x))
-    (0 : E₃)).det
+  ∀ i, 0 < (fderiv ℝ (fun x : BallMarkingSupportRegion.E₃ => (B'.ball i).chart.symm ((B.ball i).chart x))
+    (0 : BallMarkingSupportRegion.E₃)).det
 
 theorem orientationCompatible_self (B : BallMarking M I) : orientationCompatible B B := by
   intro i
-  have h0 : (0 : E₃) ∈ (B.ball i).chart.source :=
+  have h0 : (0 : BallMarkingSupportRegion.E₃) ∈ (B.ball i).chart.source :=
     (B.ball i).closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-  have hev : (fun x : E₃ => (B.ball i).chart.symm ((B.ball i).chart x)) =ᶠ[𝓝 (0 : E₃)] id :=
-    Filter.mem_of_superset (Metric.closedBall_mem_nhds (0 : E₃) (by norm_num : (0 : ℝ) < 2))
+  have hev : (fun x : BallMarkingSupportRegion.E₃ => (B.ball i).chart.symm ((B.ball i).chart x)) =ᶠ[𝓝 (0 : BallMarkingSupportRegion.E₃)] id :=
+    Filter.mem_of_superset (Metric.closedBall_mem_nhds (0 : BallMarkingSupportRegion.E₃) (by norm_num : (0 : ℝ) < 2))
       fun x hx => PartialDiffeomorph.symm_apply_apply (B.ball i).chart
         ((B.ball i).closedBall_subset_source hx)
   rw [Filter.EventuallyEq.fderiv_eq hev, fderiv_id]
-  rw [show (ContinuousLinearMap.id ℝ E₃).det = 1 from map_one _]
+  rw [show (ContinuousLinearMap.id ℝ BallMarkingSupportRegion.E₃).det = 1 from map_one _]
   norm_num
 
-theorem isotopic_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Set E₃}
+theorem isotopic_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Set BallMarkingSupportRegion.E₃}
     (hV : relativeSupportRegion B B' V) (htube : straightLineTube B B' V)
     (hori : orientationCompatible B B') : B.Isotopic B' := by
   classical
   obtain ⟨hopen, hVsrc, hballV, hsrcV, hdisjV⟩ := hV
-  have hres_sub : ∀ i, (B.ball i).chart '' Metric.closedBall (0 : E₃) 2 ⊆
+  have hres_sub : ∀ i, (B.ball i).chart '' Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2 ⊆
       (B'.ball i).chart '' V i := by
     intro i y hy
     obtain ⟨x, hx, rfl⟩ := hy
     exact hsrcV i x hx
-  have hdata : ∀ i, ∃ (J : ℝ → Diffeomorph 𝓘(ℝ, E₃) 𝓘(ℝ, E₃) E₃ E₃ ∞) (K : Set E₃),
-      ContDiff ℝ ∞ (fun q : ℝ × E₃ => J q.1 q.2) ∧
-      ContDiff ℝ ∞ (fun q : ℝ × E₃ => (J q.1).symm q.2) ∧
-      J 0 = Diffeomorph.refl 𝓘(ℝ, E₃) E₃ ∞ ∧
+  have hdata : ∀ i, ∃ (J : ℝ → Diffeomorph 𝓘(ℝ, BallMarkingSupportRegion.E₃) 𝓘(ℝ, BallMarkingSupportRegion.E₃) BallMarkingSupportRegion.E₃ BallMarkingSupportRegion.E₃ ∞) (K : Set BallMarkingSupportRegion.E₃),
+      ContDiff ℝ ∞ (fun q : ℝ × BallMarkingSupportRegion.E₃ => J q.1 q.2) ∧
+      ContDiff ℝ ∞ (fun q : ℝ × BallMarkingSupportRegion.E₃ => (J q.1).symm q.2) ∧
+      J 0 = Diffeomorph.refl 𝓘(ℝ, BallMarkingSupportRegion.E₃) BallMarkingSupportRegion.E₃ ∞ ∧
       IsCompact K ∧ K ⊆ V i ∧
       (∀ t y, y ∉ K → J t y = y ∧ (J t).symm y = y) ∧
-      (∀ x ∈ Metric.closedBall (0 : E₃) 2,
+      (∀ x ∈ Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2,
         J 1 ((B'.ball i).chart.symm ((B.ball i).chart x)) = x) := by
     intro i
-    let φ₀ : PartialDiffeomorph 𝓘(ℝ, E₃) 𝓘(ℝ, E₃) E₃ E₃ ∞ :=
+    let φ₀ : PartialDiffeomorph 𝓘(ℝ, BallMarkingSupportRegion.E₃) 𝓘(ℝ, BallMarkingSupportRegion.E₃) BallMarkingSupportRegion.E₃ BallMarkingSupportRegion.E₃ ∞ :=
       (B.ball i).chart.trans (B'.ball i).chart.symm
-    let φ₁ : PartialDiffeomorph 𝓘(ℝ, E₃) 𝓘(ℝ, E₃) E₃ E₃ ∞ :=
-      (Diffeomorph.refl 𝓘(ℝ, E₃) E₃ ∞).toPartialDiffeomorph
-    have hφ₀coe : (φ₀ : E₃ → E₃) =
-        fun x : E₃ => (B'.ball i).chart.symm ((B.ball i).chart x) := rfl
-    have hφ₁coe : (φ₁ : E₃ → E₃) = id := rfl
+    let φ₁ : PartialDiffeomorph 𝓘(ℝ, BallMarkingSupportRegion.E₃) 𝓘(ℝ, BallMarkingSupportRegion.E₃) BallMarkingSupportRegion.E₃ BallMarkingSupportRegion.E₃ ∞ :=
+      (Diffeomorph.refl 𝓘(ℝ, BallMarkingSupportRegion.E₃) BallMarkingSupportRegion.E₃ ∞).toPartialDiffeomorph
+    have hφ₀coe : (φ₀ : BallMarkingSupportRegion.E₃ → BallMarkingSupportRegion.E₃) =
+        fun x : BallMarkingSupportRegion.E₃ => (B'.ball i).chart.symm ((B.ball i).chart x) := rfl
+    have hφ₁coe : (φ₁ : BallMarkingSupportRegion.E₃ → BallMarkingSupportRegion.E₃) = id := rfl
     have himg_sub : (B'.ball i).chart '' V i ⊆ (B'.ball i).chart.target := by
       rintro y ⟨z, hz, rfl⟩
       exact (B'.ball i).chart.map_source (hVsrc i hz)
-    have h₀ : Metric.closedBall (0 : E₃) 2 ⊆ φ₀.source := by
+    have h₀ : Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2 ⊆ φ₀.source := by
       intro x hx
       rw [PartialDiffeomorph.trans_source]
       refine ⟨(B.ball i).closedBall_subset_source hx, ?_⟩
       rw [PartialDiffeomorph.symm_source]
       exact himg_sub (hsrcV i x hx)
-    have h₁ : Metric.closedBall (0 : E₃) 2 ⊆ φ₁.source := fun x _ => mem_univ x
-    have hV₀ : φ₀ '' Metric.closedBall (0 : E₃) 2 ⊆ V i := by
+    have h₁ : Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2 ⊆ φ₁.source := fun x _ => mem_univ x
+    have hV₀ : φ₀ '' Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2 ⊆ V i := by
       rintro y ⟨x, hx, rfl⟩
       obtain ⟨z, hz, hzy⟩ := hsrcV i x hx
       rw [show ((B.ball i).chart.trans (B'.ball i).chart.symm) x
@@ -90,20 +118,20 @@ theorem isotopic_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Se
           rw [← hzy]
           exact PartialDiffeomorph.symm_apply_apply (B'.ball i).chart (hVsrc i hz)]
       exact hz
-    have hV₁ : φ₁ '' Metric.closedBall (0 : E₃) 2 ⊆ V i := by
+    have hV₁ : φ₁ '' Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2 ⊆ V i := by
       rintro y ⟨x, hx, rfl⟩
       exact hballV i hx
     have hseg : ∀ t ∈ Set.Icc (0 : ℝ) 1, (1 - t) • φ₀ 0 + t • φ₁ 0 ∈ V i := by
       intro t ht
-      have h0 : φ₀ 0 = (B'.ball i).chart.symm ((B.ball i).chart (0 : E₃)) := rfl
-      have h1 : φ₁ 0 = (0 : E₃) := rfl
+      have h0 : φ₀ 0 = (B'.ball i).chart.symm ((B.ball i).chart (0 : BallMarkingSupportRegion.E₃)) := rfl
+      have h1 : φ₁ 0 = (0 : BallMarkingSupportRegion.E₃) := rfl
       rw [h0, h1]
       exact htube i t ht
-    have hdet₁ : (fderiv ℝ (φ₁ : E₃ → E₃) 0).det = 1 := by
+    have hdet₁ : (fderiv ℝ (φ₁ : BallMarkingSupportRegion.E₃ → BallMarkingSupportRegion.E₃) 0).det = 1 := by
       rw [hφ₁coe, fderiv_id]
       exact map_one _
-    have hori' : 0 < (fderiv ℝ (φ₀ : E₃ → E₃) 0).det *
-        (fderiv ℝ (φ₁ : E₃ → E₃) 0).det := by
+    have hori' : 0 < (fderiv ℝ (φ₀ : BallMarkingSupportRegion.E₃ → BallMarkingSupportRegion.E₃) 0).det *
+        (fderiv ℝ (φ₁ : BallMarkingSupportRegion.E₃ → BallMarkingSupportRegion.E₃) 0).det := by
       rw [hdet₁, mul_one, hφ₀coe]
       exact hori i
     obtain ⟨J, hJc, hJi, hJ0, hJact, K, hKc, hKV, hKfix⟩ :=
@@ -117,7 +145,7 @@ theorem isotopic_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Se
       J' 0 = Diffeomorph.refl (𝓡 3) M.Carrier ∞ ∧
       U ⊆ (B'.ball i).chart '' V i ∧
       (∀ t y, y ∉ U → J' t y = y ∧ (J' t).symm y = y) ∧
-      (∀ x ∈ Metric.closedBall (0 : E₃) 2, J' 1 ((B.ball i).chart x) = (B'.ball i).chart x) := by
+      (∀ x ∈ Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2, J' 1 ((B.ball i).chart x) = (B'.ball i).chart x) := by
     intro i
     obtain ⟨J, K, hJc, hJi, hJ0, hKc, hKV, hKfix, hJact⟩ := hdata i
     have himg_sub : (B'.ball i).chart '' V i ⊆ (B'.ball i).chart.target := by
@@ -142,7 +170,7 @@ theorem isotopic_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Se
       rintro y ⟨k, hk, rfl⟩
       refine ⟨k, hKV hk, ?_⟩
       rfl
-    have hfinal : ∀ x ∈ Metric.closedBall (0 : E₃) 2,
+    have hfinal : ∀ x ∈ Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2,
         J' 1 ((B.ball i).chart x) = (B'.ball i).chart x := by
       intro x hx
       have hover : (B.ball i).chart x ∈ (B'.ball i).chart.target :=
@@ -158,7 +186,7 @@ theorem isotopic_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Se
     exact Set.disjoint_left.mp ((hdisjV i j hij).mono_left (hres_sub i))
       ⟨x, hx, rfl⟩ (hUsub j hxu)
 
-theorem disjoint_reserve_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Set E₃}
+theorem disjoint_reserve_of_relativeSupportRegion (B B' : BallMarking M I) {V : I → Set BallMarkingSupportRegion.E₃}
     (hV : relativeSupportRegion B B' V) {i j : I} (hij : i ≠ j) :
     Disjoint (B.reserve i) ((B'.ball j).chart '' V j) := by
   obtain ⟨-, -, -, hsrcV, hdisjV⟩ := hV
@@ -167,10 +195,10 @@ theorem disjoint_reserve_of_relativeSupportRegion (B B' : BallMarking M I) {V : 
   obtain ⟨x, hx, rfl⟩ := hy
   exact hsrcV i x hx
 
-theorem disjoint_reserve_of_relativeSupportRegion_self (B : BallMarking M I) {V : I → Set E₃}
+theorem disjoint_reserve_of_relativeSupportRegion_self (B : BallMarking M I) {V : I → Set BallMarkingSupportRegion.E₃}
     (hV : relativeSupportRegion B B V) {i j : I} (hij : i ≠ j) :
     Disjoint (B.reserve i) (B.reserve j) := by
-  have hsrcV : ∀ k, ∀ x ∈ Metric.closedBall (0 : E₃) 2,
+  have hsrcV : ∀ k, ∀ x ∈ Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2,
       (B.ball k).chart x ∈ (B.ball k).chart '' V k := fun k => hV.2.2.2.1 k
   refine (B.disjoint_reserve_of_relativeSupportRegion B hV hij).mono_right ?_
   intro y hy
@@ -178,7 +206,7 @@ theorem disjoint_reserve_of_relativeSupportRegion_self (B : BallMarking M I) {V 
   exact hsrcV j x hx
 
 theorem exists_relativeSupportRegion_self_of_subsingleton (B : BallMarking M I) [Subsingleton I] :
-    ∃ V : I → Set E₃, relativeSupportRegion B B V ∧ straightLineTube B B V := by
+    ∃ V : I → Set BallMarkingSupportRegion.E₃, relativeSupportRegion B B V ∧ straightLineTube B B V := by
   refine ⟨fun i => (B.ball i).chart.source, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
   · exact fun i => (B.ball i).chart.open_source
   · exact fun _ => subset_rfl
@@ -188,9 +216,9 @@ theorem exists_relativeSupportRegion_self_of_subsingleton (B : BallMarking M I) 
   · intro i j hij
     exact absurd (Subsingleton.elim i j) hij
   · intro i t ht
-    have h0 : (0 : E₃) ∈ (B.ball i).chart.source :=
+    have h0 : (0 : BallMarkingSupportRegion.E₃) ∈ (B.ball i).chart.source :=
       (B.ball i).closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-    have hsymm : (B.ball i).chart.symm ((B.ball i).chart (0 : E₃)) = (0 : E₃) :=
+    have hsymm : (B.ball i).chart.symm ((B.ball i).chart (0 : BallMarkingSupportRegion.E₃)) = (0 : BallMarkingSupportRegion.E₃) :=
       PartialDiffeomorph.symm_apply_apply (B.ball i).chart h0
     rw [hsymm]
     simpa using h0
@@ -202,10 +230,10 @@ theorem isotopic_self_of_subsingleton (B : BallMarking M I) [Subsingleton I] : B
 theorem exists_relativeSupportRegion_of_disjoint_support_regions (B B' : BallMarking M I)
     (W : I → Set M.Carrier) (hopen : ∀ i, IsOpen (W i))
     (htarget : ∀ i, W i ⊆ (B'.ball i).chart.target)
-    (hsrc : ∀ i, (B.ball i).chart '' Metric.closedBall (0 : E₃) 2 ⊆ W i)
-    (htgt : ∀ i, (B'.ball i).chart '' Metric.closedBall (0 : E₃) 2 ⊆ W i)
+    (hsrc : ∀ i, (B.ball i).chart '' Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2 ⊆ W i)
+    (htgt : ∀ i, (B'.ball i).chart '' Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2 ⊆ W i)
     (hdisj : ∀ i j, i ≠ j → Disjoint (W i) (W j)) :
-    ∃ V : I → Set E₃, relativeSupportRegion B B' V := by
+    ∃ V : I → Set BallMarkingSupportRegion.E₃, relativeSupportRegion B B' V := by
   have himg : ∀ i, (B'.ball i).chart ''
       ((B'.ball i).chart.symm.toOpenPartialHomeomorph '' W i) = W i := by
     intro i
@@ -237,7 +265,7 @@ theorem exists_relativeSupportRegion_of_disjoint_support_regions (B B' : BallMar
     exact hdisj i j hij
 
 theorem exists_relativeSupportRegion_of_isEmpty (B B' : BallMarking M I) [IsEmpty I] :
-    ∃ V : I → Set E₃, relativeSupportRegion B B' V ∧ straightLineTube B B' V := by
+    ∃ V : I → Set BallMarkingSupportRegion.E₃, relativeSupportRegion B B' V ∧ straightLineTube B B' V := by
   refine ⟨fun i => (B'.ball i).chart.source, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
   · exact fun i => (B'.ball i).chart.open_source
   · exact fun _ => subset_rfl
@@ -259,25 +287,25 @@ private theorem preservesOrientation_of_eqOn_closedBall_chart
     {M : ConnectedClosedOrientedManifold.{u} 3}
     {c c' : OrientedBallChart M.toClosedOrientedManifold}
     (Φ : Diffeomorph (𝓡 3) (𝓡 3) M.Carrier M.Carrier ∞)
-    (hΦ : ∀ x ∈ Metric.closedBall (0 : E₃) 2,
+    (hΦ : ∀ x ∈ Metric.closedBall (0 : BallMarkingSupportRegion.E₃) 2,
       Φ (c.toBallChart.chart x) = c'.toBallChart.chart x) :
     Φ.preservesOrientation M.orientation M.orientation := by
-  have h0c : (0 : E₃) ∈ c.toBallChart.chart.source :=
+  have h0c : (0 : BallMarkingSupportRegion.E₃) ∈ c.toBallChart.chart.source :=
     c.toBallChart.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-  have h0c' : (0 : E₃) ∈ c'.toBallChart.chart.source :=
+  have h0c' : (0 : BallMarkingSupportRegion.E₃) ∈ c'.toBallChart.chart.source :=
     c'.toBallChart.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-  have hEq : (fun x : E₃ => Φ (c.toBallChart.chart x)) =ᶠ[𝓝 (0 : E₃)]
-      (fun x : E₃ => c'.toBallChart.chart x) :=
-    Filter.eventually_of_mem (Metric.closedBall_mem_nhds (0 : E₃) (by norm_num)) hΦ
-  have hchain : mfderiv (𝓡 3) (𝓡 3) (fun x : E₃ => Φ (c.toBallChart.chart x)) 0
+  have hEq : (fun x : BallMarkingSupportRegion.E₃ => Φ (c.toBallChart.chart x)) =ᶠ[𝓝 (0 : BallMarkingSupportRegion.E₃)]
+      (fun x : BallMarkingSupportRegion.E₃ => c'.toBallChart.chart x) :=
+    Filter.eventually_of_mem (Metric.closedBall_mem_nhds (0 : BallMarkingSupportRegion.E₃) (by norm_num)) hΦ
+  have hchain : mfderiv (𝓡 3) (𝓡 3) (fun x : BallMarkingSupportRegion.E₃ => Φ (c.toBallChart.chart x)) 0
       = mfderiv (𝓡 3) (𝓡 3) (⇑Φ) (c.toBallChart.chart 0)
-        ∘L mfderiv (𝓡 3) (𝓡 3) (fun x : E₃ => c.toBallChart.chart x) 0 :=
-    mfderiv_comp (x := (0 : E₃)) (f := fun x : E₃ => c.toBallChart.chart x) (g := ⇑Φ)
+        ∘L mfderiv (𝓡 3) (𝓡 3) (fun x : BallMarkingSupportRegion.E₃ => c.toBallChart.chart x) 0 :=
+    mfderiv_comp (x := (0 : BallMarkingSupportRegion.E₃)) (f := fun x : BallMarkingSupportRegion.E₃ => c.toBallChart.chart x) (g := ⇑Φ)
       (Φ.mdifferentiable (by simp) _)
       (PartialDiffeomorph.mdifferentiableAt c.toBallChart.chart (by simp) h0c)
   have hkey : mfderiv (𝓡 3) (𝓡 3) (⇑Φ) (c.toBallChart.chart 0)
-      ∘L mfderiv (𝓡 3) (𝓡 3) (fun x : E₃ => c.toBallChart.chart x) 0
-      = mfderiv (𝓡 3) (𝓡 3) (fun x : E₃ => c'.toBallChart.chart x) 0 := by
+      ∘L mfderiv (𝓡 3) (𝓡 3) (fun x : BallMarkingSupportRegion.E₃ => c.toBallChart.chart x) 0
+      = mfderiv (𝓡 3) (𝓡 3) (fun x : BallMarkingSupportRegion.E₃ => c'.toBallChart.chart x) 0 := by
     rw [← hchain, Filter.EventuallyEq.mfderiv_eq hEq,
       hΦ 0 (Metric.mem_closedBall_self (by norm_num))]
     rfl
@@ -314,7 +342,7 @@ theorem selfTransport_of_connectedBallMarkingIsotopy (h : connectedBallMarkingIs
 theorem connectedBallMarkingIsotopy_of_relativeSupportRegion
     (h : ∀ (M : ClosedOrientedManifold.{u} 3) [ConnectedSpace M.Carrier] (I : Type u) [Fintype I]
       (B B' : BallMarking M I),
-      (∃ V : I → Set E₃, BallMarking.relativeSupportRegion B B' V ∧
+      (∃ V : I → Set BallMarkingSupportRegion.E₃, BallMarking.relativeSupportRegion B B' V ∧
         BallMarking.straightLineTube B B' V) ∧
       BallMarking.orientationCompatible B B') :
     connectedBallMarkingIsotopy.{u} := by

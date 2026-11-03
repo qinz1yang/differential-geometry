@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmpty
+module
+
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmpty
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,24 +15,24 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PairedBallEmptySmooth.E3 := EuclideanSpace ℝ (Fin 3)
 variable {V : Type v} {E : Type w} [IsEmpty E]
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
   (endpoint : E → Bool → V)
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallEmptySmooth.E3) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : PairedBallEmptySmooth.E3) 2))
   (attachment : E → BoundaryAttachment)
   (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-      ⋃ p, flagMap N endpoint chart p '' ball (0 : E3) 1})
+      ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallEmptySmooth.E3) 1})
 
 theorem exists_smooth_quotient_atlas_of_isEmpty :
     let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
       (PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
-    ∃ Qcharts : ChartedSpace E3
+    ∃ Qcharts : ChartedSpace PairedBallEmptySmooth.E3
       (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (attachment e) x y)),
       let _ := Qcharts
       IsManifold (𝓡 3) ∞
@@ -46,7 +50,7 @@ theorem exists_smooth_quotient_atlas_of_isEmpty :
   let _ : ∀ v, IsManifold (𝓡∂ 3) ∞ (PuncturedFactor N endpoint chart v) :=
     fun v => (C v).isManifold
   let H := quotientHomeomorphOfIsEmpty N endpoint chart hdisj attachment
-  let Qcharts := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
+  let Qcharts := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PairedBallEmptySmooth.E3) H
   let _ := Qcharts
   let _ := DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback (I := 𝓡 3) (n := ∞) H
   refine ⟨Qcharts, inferInstance, ?_, fun e => isEmptyElim e,
@@ -66,7 +70,7 @@ theorem exists_smooth_quotient_atlas_of_isEmpty :
     intro x
     apply (C v).isLocalDiffeomorphAt_subtype_val
     have hK : {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-        ⋃ p, flagMap N endpoint chart p '' ball (0 : E3) 1} = univ := by
+        ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallEmptySmooth.E3) 1} = univ := by
       ext x
       simp
     simpa only [hK, interior_univ] using (mem_univ x.val)

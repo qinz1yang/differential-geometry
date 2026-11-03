@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Geometry.Metric.Radial
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Geometry.Metric.Radial
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 noncomputable section
 

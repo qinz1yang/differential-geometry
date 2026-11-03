@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
-import DifferentialGeometry.Topology.Connected.LocallyReachable
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
+public import DifferentialGeometry.Topology.Connected.LocallyReachable
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.ChristoffelSlotFiberNormBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
+public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.ChristoffelSlotFiberNormBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -432,7 +436,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance tensorRSRiemannianNormedAddCommGroup
+local instance Basic.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ)
     [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=

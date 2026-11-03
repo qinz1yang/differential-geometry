@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+
+@[expose] public section
 
 set_option autoImplicit false
 

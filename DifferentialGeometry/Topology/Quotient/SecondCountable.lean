@@ -1,8 +1,12 @@
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Homeomorph.Quotient
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Homeomorph.Quotient
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

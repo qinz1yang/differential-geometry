@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothing
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothing
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

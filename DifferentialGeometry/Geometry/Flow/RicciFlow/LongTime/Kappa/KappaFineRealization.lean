@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPort
-import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FineCapRealization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineScale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FineCapRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

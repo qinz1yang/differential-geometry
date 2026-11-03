@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShiftReducedDriverResidual
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Asymptotics.AsymptoticRatio
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShiftReducedDriverResidual
+public import DifferentialGeometry.Analysis.Asymptotics.AsymptoticRatio
+
+@[expose] public section
 
 set_option autoImplicit false
 

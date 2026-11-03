@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

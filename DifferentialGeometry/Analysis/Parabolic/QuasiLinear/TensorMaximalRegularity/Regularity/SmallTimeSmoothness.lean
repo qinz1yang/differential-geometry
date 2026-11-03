@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
-import DifferentialGeometry.Analysis.Integration.Convolution
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

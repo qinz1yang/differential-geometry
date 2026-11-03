@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Cutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Cutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

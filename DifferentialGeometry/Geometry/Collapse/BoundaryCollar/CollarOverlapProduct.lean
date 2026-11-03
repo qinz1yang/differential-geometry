@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarGlobalHeight
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapCover
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.TwoCollarGlue
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarGlobalHeight
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapCover
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.TwoCollarGlue
+
+@[expose] public section
 
 set_option autoImplicit false
 

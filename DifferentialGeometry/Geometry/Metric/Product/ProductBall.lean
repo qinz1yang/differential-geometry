@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 

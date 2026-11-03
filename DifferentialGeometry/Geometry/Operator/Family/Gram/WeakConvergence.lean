@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyBounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

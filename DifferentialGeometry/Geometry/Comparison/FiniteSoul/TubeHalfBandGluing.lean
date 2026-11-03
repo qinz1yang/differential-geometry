@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.AddCircle.Defs
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Instances.AddCircle.Defs
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 set_option autoImplicit false
 

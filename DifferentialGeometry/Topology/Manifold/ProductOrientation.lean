@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Basis.Prod
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,14 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.OperatorNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartLeviCivitaParallelCLMOpNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.IntrinsicDerivative
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
+public import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TameLadder
+
+@[expose] public section
 
 noncomputable section
 

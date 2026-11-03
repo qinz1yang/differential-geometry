@@ -1,10 +1,10 @@
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import DifferentialGeometry.Analysis.Calculus.ContinuousMapDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
-import DifferentialGeometry.Geometry.Operator.WithBoundary.TimeLaplacian
-import DifferentialGeometry.Analysis.Sobolev.Chart.TimeH1Pullback
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
+public import DifferentialGeometry.Analysis.Sobolev.Chart.TimeH1Pullback
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.WithTop
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.WithTop
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

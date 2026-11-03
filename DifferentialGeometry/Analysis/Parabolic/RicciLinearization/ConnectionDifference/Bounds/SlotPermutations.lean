@@ -1,13 +1,13 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ChristoffelCoefficients
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbationC2
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricFibreBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeQuadraticBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

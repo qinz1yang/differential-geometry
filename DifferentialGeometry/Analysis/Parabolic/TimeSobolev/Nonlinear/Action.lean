@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.EulerLagrange
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+
+@[expose] public section
 
 set_option autoImplicit false
 

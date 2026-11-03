@@ -1,12 +1,15 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegralBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.PointwiseDomination
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegralBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -45,7 +48,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance TopOrderPermutationH4Bounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

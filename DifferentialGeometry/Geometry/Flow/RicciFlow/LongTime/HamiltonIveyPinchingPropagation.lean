@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindowFromCanonicalControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallWindowSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindowFromCanonicalControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallWindowSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+
+@[expose] public section
 
 set_option autoImplicit false
 

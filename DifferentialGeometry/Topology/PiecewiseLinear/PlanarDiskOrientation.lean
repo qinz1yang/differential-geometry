@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocalDegree.HomeomorphConjugation
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskLocalDegreeOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.HomeomorphConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskLocalDegreeOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
+
+@[expose] public section
 
 open Set Metric
 

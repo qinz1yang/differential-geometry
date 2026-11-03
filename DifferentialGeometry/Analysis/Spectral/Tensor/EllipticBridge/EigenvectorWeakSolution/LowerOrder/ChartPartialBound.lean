@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.LowerOrderBounds
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.LowerOrderBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

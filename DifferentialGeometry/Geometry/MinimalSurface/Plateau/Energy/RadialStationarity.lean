@@ -1,10 +1,14 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
-import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
+public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
+
+@[expose] public section
 
 noncomputable section
 

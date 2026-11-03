@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.Deriv.SecantDerivative
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Deriv.SecantDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

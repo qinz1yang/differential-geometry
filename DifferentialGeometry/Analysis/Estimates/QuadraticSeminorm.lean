@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import DifferentialGeometry.Analysis.Estimates.ProductBounds
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 

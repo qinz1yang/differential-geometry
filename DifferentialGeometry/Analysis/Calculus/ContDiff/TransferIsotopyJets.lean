@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

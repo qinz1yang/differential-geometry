@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle

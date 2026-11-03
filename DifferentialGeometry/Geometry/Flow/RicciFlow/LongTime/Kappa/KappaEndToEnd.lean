@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedBlock
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesFromWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedBlock
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesFromWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
+
+@[expose] public section
 
 set_option autoImplicit false
 

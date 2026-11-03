@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
-import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
+public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

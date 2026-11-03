@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Analysis.Analytic.Linear
-import Mathlib.Analysis.Analytic.Composition
-import Mathlib.Analysis.InnerProductSpace.Continuous
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+module
+
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Analysis.Analytic.Linear
+public import Mathlib.Analysis.Analytic.Composition
+public import Mathlib.Analysis.InnerProductSpace.Continuous
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+
+@[expose] public section
 
 set_option autoImplicit false
 

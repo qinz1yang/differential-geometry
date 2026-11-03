@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
-import DifferentialGeometry.Topology.MetricSpace.InfDist
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
+public import DifferentialGeometry.Topology.MetricSpace.InfDist
+
+@[expose] public section
 
 set_option autoImplicit false
 

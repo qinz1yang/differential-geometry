@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Topology.Order.LiminfSum
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakLowerSemicontinuity
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+public import DifferentialGeometry.Topology.Order.LiminfSum
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeakLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+
+@[expose] public section
 
 noncomputable section
 

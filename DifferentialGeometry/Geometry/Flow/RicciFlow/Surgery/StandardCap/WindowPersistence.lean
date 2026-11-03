@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowSurvivalStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Calculus.RealInduction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowSurvivalStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+public import DifferentialGeometry.Analysis.Calculus.RealInduction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -72,7 +76,7 @@ private theorem exists_incoming_prefix_terminal_anchor
     trivial⟩
   exact ⟨G₀, L₀, z, A, fun _ => rfl, hinit, hreg, rfl, rfl, fun _ _ _ => rfl⟩
 
-private def incomingWindowControl
+def incomingWindowControl
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (D q : ℝ) (hq : 0 < q) (g₀ : SmoothRiemannianMetric ThreeModel (standardCapWindow D))

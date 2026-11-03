@@ -1,7 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+
+@[expose] public section
 
 set_option autoImplicit false
 

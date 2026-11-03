@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Topology.MetricSpace.HolderNorm
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Topology.MetricSpace.HolderNorm
+
+@[expose] public section
 
 noncomputable section
 

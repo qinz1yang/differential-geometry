@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentGluingReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCutSphericalGraphSumRealization
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentGluingReduction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCutSphericalGraphSumRealization
+
+@[expose] public section
 
 noncomputable section
 

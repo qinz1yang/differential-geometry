@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
+
+@[expose] public section
 
 open Set
 

@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCapNeighbors
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedSurfaceArcsAndCaps
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarMarkedRays
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSourceCells
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSourceSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchSurfaceSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCapNeighbors
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedSurfaceArcsAndCaps
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarMarkedRays
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSourceCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSourceSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchSurfaceSubdivision
+
+@[expose] public section
 
 open Set
 

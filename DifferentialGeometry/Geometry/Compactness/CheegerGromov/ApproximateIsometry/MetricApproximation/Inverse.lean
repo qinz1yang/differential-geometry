@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Relative
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Relative
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

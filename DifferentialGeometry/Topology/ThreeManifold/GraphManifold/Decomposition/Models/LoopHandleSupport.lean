@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleRimInverse
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

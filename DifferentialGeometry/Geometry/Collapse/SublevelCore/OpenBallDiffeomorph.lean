@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceCrossing
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
-import DifferentialGeometry.Geometry.Metric.BallComparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.BallComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

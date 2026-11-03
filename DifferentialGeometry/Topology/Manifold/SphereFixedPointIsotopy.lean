@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PlanarChartGermIsotopy
-import DifferentialGeometry.Topology.Manifold.SphereRelativeIsotopy
+module
+
+public import DifferentialGeometry.Topology.Manifold.PlanarChartGermIsotopy
+public import DifferentialGeometry.Topology.Manifold.SphereRelativeIsotopy
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold

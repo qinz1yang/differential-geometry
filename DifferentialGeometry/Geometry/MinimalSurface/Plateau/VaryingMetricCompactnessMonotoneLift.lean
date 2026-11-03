@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessRotationInvariance
-import DifferentialGeometry.Topology.Circle.Lift
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessRotationInvariance
+
+@[expose] public section
 
 set_option autoImplicit false
 

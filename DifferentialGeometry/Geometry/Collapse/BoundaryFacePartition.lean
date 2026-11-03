@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreWholeFiber
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
-import DifferentialGeometry.Topology.Ehresmann.CircleBaseCurveHalfChart
-import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfHalfCharts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreWholeFiber
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+public import DifferentialGeometry.Topology.Ehresmann.CircleBaseCurveHalfChart
+public import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfHalfCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

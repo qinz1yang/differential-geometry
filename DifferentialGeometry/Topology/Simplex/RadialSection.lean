@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Tactic
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

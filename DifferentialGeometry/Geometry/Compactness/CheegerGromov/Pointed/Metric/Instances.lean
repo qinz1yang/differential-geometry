@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Pi
-import DifferentialGeometry.Topology.Homology.Local.FiniteSet
+module
+
+public import Mathlib.LinearAlgebra.Pi
+public import DifferentialGeometry.Topology.Homology.Local.FiniteSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

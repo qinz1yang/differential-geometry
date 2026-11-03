@@ -1,18 +1,18 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciContinuityInMetricTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import Mathlib.Tactic.Linter.Style
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Analysis.Matrix.SmoothInverse
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciContinuityInMetricTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import Mathlib.Tactic.Linter.Style
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+public import DifferentialGeometry.Analysis.Matrix.SmoothInverse
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor

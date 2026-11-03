@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarSlab
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSlabSurgery
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightStarDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SlabCellDeletion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarSlab
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSlabSurgery
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightStarDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabCellDeletion
+
+@[expose] public section
 
 open Set
 

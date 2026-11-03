@@ -1,26 +1,30 @@
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Normed.Module.Dual
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Basic.Real.Sign
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Module.Dual
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

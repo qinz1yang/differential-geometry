@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Algebra.Ring.Periodic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.Ring.Periodic
+
+@[expose] public section
 
 noncomputable section
 

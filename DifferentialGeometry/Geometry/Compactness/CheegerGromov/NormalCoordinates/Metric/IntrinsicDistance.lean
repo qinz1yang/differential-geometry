@@ -1,6 +1,9 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicLipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicLipschitz
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold

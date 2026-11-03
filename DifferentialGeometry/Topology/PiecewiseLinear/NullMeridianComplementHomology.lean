@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Homology.Algebra.PrimitiveSummand
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredHomologyGeneration
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusBoundaryDeletionHomology
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Homology.Algebra.PrimitiveSummand
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredHomologyGeneration
+public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusBoundaryDeletionHomology
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap
@@ -48,7 +52,7 @@ private theorem pathConnectedSpace_frontier_complement {T G : Set E3}
     isConnected_iff_connectedSpace.mp ⟨hn, hp⟩
   exact PathConnectedSpace.of_locallyPathConnectedSpace
 
-private noncomputable def firstHomologyInclusion {X : Type*} [TopologicalSpace X]
+noncomputable def firstHomologyInclusion {X : Type*} [TopologicalSpace X]
     {A B : Set X} (hAB : A ⊆ B) :
     integralSingularHomology 1 A →ₗ[ℤ] integralSingularHomology 1 B :=
   integralSingularHomologyMap 1 ⟨inclusion hAB, continuous_inclusion hAB⟩

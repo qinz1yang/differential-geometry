@@ -3,9 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

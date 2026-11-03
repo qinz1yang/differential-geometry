@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -30,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Measurability.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in

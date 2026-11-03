@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

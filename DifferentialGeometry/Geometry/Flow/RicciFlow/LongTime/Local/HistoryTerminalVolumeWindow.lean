@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryTerminalVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.ConvergenceBallCapture
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryTerminalVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -89,7 +91,7 @@ private theorem eventually_incomingFootprint_ball_subset_and_curvature_bound_win
       (normSq0S_nonneg _ _ _ _)).trans
         (hbound v ⟨hcv, hv.2.trans_lt ht.2⟩ z hz)
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance HistoryTerminalVolumeWindow.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

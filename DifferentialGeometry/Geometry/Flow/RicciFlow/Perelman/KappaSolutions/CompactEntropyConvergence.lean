@@ -1,7 +1,12 @@
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+module
+
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

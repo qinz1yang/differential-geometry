@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
-import DifferentialGeometry.Geometry.Connection.SubbundlePullback
-import DifferentialGeometry.Geometry.Connection.TensorNabla.AlternatingEndomorphismPullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+public import DifferentialGeometry.Geometry.Connection.SubbundlePullback
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.AlternatingEndomorphismPullback
+
+@[expose] public section
 
 noncomputable section
 

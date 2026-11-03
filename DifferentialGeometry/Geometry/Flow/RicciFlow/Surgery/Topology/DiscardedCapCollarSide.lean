@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
-import DifferentialGeometry.Topology.Collar.Complement
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
+public import DifferentialGeometry.Topology.Collar.Complement
+
+@[expose] public section
 
 set_option autoImplicit false
 

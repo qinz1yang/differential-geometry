@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+
+@[expose] public section
 
 noncomputable section
 

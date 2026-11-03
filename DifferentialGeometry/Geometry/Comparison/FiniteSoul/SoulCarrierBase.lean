@@ -1,11 +1,14 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
-import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
-import DifferentialGeometry.Geometry.VectorField.VelocityExtension
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
+public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+@[expose] public section
 
 set_option autoImplicit false
 

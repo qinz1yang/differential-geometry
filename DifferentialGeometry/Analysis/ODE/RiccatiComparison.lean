@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.BackwardBarrier
+module
+
+public import DifferentialGeometry.Analysis.ODE.BackwardBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

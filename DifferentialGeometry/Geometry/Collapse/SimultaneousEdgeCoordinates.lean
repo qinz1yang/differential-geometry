@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
+
+@[expose] public section
 
 set_option autoImplicit false
 

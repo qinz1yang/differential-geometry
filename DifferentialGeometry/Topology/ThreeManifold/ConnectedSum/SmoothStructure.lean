@@ -1,17 +1,21 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Basic.Real.Sign
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorChart
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
-import DifferentialGeometry.Analysis.Calculus.NormDerivative
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorChart
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
+public import DifferentialGeometry.Analysis.Calculus.NormDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

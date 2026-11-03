@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNorm
-import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNorm
+public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+
+@[expose] public section
 
 noncomputable section
 

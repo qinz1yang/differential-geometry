@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
+
+@[expose] public section
 
 set_option autoImplicit false
 

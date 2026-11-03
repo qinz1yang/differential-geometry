@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundCuspConstructionInputs
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
-import DifferentialGeometry.Geometry.Collapse.PartialBoundaryFamilySequenceTied
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
+module
+
+public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryFamilySequenceTied
+public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

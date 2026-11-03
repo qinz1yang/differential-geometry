@@ -1,10 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacianNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ProductDifference
-import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
+
+@[expose] public section
 
 noncomputable section
 
@@ -85,7 +85,7 @@ theorem parameterDerivativeCcTensor_sub
       parameterDerivativeCcTensor g S - parameterDerivativeCcTensor g T := by
   simp only [parameterDerivativeCcTensor, covGrad_sub, operatorFieldApplication_sub_right]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleComposition.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem norm_parameterDerivativeCcTensor_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :

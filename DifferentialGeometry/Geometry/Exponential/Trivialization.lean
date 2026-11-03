@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+
+@[expose] public section
 
 noncomputable section
 

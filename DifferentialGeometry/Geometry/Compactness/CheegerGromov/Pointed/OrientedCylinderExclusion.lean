@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

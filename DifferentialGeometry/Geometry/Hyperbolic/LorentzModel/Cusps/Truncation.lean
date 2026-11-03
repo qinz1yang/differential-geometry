@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Horoballs
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialThinCompactness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Horoballs
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialThinCompactness
+
+@[expose] public section
 
 noncomputable section
 

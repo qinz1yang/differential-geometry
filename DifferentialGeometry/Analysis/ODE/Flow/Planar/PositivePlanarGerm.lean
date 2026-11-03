@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPositiveLinearGerm
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPositiveLinearGerm
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology

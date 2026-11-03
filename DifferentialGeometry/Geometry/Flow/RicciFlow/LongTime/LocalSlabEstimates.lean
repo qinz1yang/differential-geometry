@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundsAtDistanceWindow
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundsAtDistanceWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

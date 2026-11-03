@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -49,7 +53,7 @@ theorem exists_pointed_compact_normalized_nonflat_three_shrinker_round :
     rw [show (3 : ℝ) / 2 / 3 = 1 / 2 by norm_num]
     simpa only [L0, roundThreeSphereShrinkerMetric] using h
 
-private abbrev lineOffsetPotential : ℝ → ℝ := fun t => t ^ 2 / 4
+abbrev lineOffsetPotential : ℝ → ℝ := fun t => t ^ 2 / 4
 
 private abbrev planeGaussianPotential : ℝ × ℝ → ℝ := fun z => z.1 ^ 2 / 4 + z.2 ^ 2 / 4
 
@@ -64,14 +68,14 @@ private theorem measurable_planeGaussianPotential :
     (BorelSpace.measurable_eq (α := ℝ × ℝ)).symm]
   exact measurable_planeGaussianPotential_uncurried
 
-private abbrev gaussianProductPotential : (ℝ × ℝ) × ℝ → ℝ :=
+abbrev gaussianProductPotential : (ℝ × ℝ) × ℝ → ℝ :=
   fun z => z.1.1 ^ 2 / 4 + z.1.2 ^ 2 / 4 + z.2 ^ 2 / 4
 
-private abbrev planeEuclideanMetric :
+abbrev planeEuclideanMetric :
     SmoothRiemannianMetric ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) (ℝ × ℝ) :=
   (euclideanMetric (E := ℝ)).prod (euclideanMetric (E := ℝ))
 
-private abbrev productEuclideanMetric :
+abbrev productEuclideanMetric :
     SmoothRiemannianMetric (((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ))
       ((ℝ × ℝ) × ℝ) :=
   (((euclideanMetric (E := ℝ)).prod (euclideanMetric (E := ℝ))).prod

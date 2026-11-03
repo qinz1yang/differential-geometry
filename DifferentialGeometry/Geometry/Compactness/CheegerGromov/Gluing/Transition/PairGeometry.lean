@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.ProperBallExhaustion
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.ProperBallExhaustion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

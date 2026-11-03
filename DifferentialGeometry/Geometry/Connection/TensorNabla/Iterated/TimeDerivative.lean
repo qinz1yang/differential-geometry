@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

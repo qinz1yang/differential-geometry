@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -29,9 +31,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
-private local instance partialJetSourceC1 : IsManifold J 1 N :=
+local instance partialJetSourceC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance partialJetTargetC1 : IsManifold ThreeSpaceModel 1 P :=
+local instance partialJetTargetC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace P] in

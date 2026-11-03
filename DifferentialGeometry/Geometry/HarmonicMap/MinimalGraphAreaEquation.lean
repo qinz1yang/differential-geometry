@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

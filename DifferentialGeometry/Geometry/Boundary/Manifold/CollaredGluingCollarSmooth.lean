@@ -1,16 +1,19 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.WithDensity
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff

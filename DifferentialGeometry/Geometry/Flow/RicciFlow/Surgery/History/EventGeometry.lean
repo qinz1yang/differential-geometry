@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedReconstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedDiscardedGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedDiscardedGeometry
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Topology

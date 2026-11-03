@@ -1,11 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
-import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 open Filter InnerProductSpace
 open scoped Topology ContDiff InnerProductSpace

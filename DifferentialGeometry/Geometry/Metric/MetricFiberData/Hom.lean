@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Tensor0SBundle
 
@@ -286,7 +290,7 @@ theorem homFlatLinear_self_eq_zero_iff [AddCommGroup V] [Module Real V]
   rw [hA]
   exact trace_adjoint_comp_eq_zero_iff A
 
-private theorem hom_nonneg [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
+theorem hom_nonneg [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
     [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
     (DV : MetricFiberData V) (DW : MetricFiberData W) :
     Function.Injective (homFlatLinear DV DW) ∧

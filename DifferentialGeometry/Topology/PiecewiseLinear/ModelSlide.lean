@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
-import DifferentialGeometry.Analysis.Calculus.CompactSupportShear
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import DifferentialGeometry.Analysis.Calculus.CompactSupportShear
+
+@[expose] public section
 
 open Set
 open DifferentialGeometry.Analysis.Calculus

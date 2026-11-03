@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.FiniteDimension
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Interior
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszulDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TimeDerivative
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+module
+
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimension
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Interior
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszulDerivative
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TimeDerivative
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+
+@[expose] public section
 
 set_option autoImplicit false
 

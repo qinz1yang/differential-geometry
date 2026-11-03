@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
-import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
-import DifferentialGeometry.Analysis.Calculus.Barrier
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
+public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
+public import DifferentialGeometry.Analysis.Calculus.Barrier
+
+@[expose] public section
 
 open Set Metric Filter Topology
 open scoped ContDiff Manifold

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Laplacian
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Laplacian
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

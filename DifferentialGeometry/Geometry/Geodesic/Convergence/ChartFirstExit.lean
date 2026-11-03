@@ -1,6 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

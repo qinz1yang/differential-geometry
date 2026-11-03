@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.ExponentialMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HamiltonBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.ExponentialMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HamiltonBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

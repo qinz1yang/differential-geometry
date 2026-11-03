@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.ExtensionUniqueness
+module
+
+public import DifferentialGeometry.Topology.Homotopy.ExtensionUniqueness
+
+@[expose] public section
 
 noncomputable section
 

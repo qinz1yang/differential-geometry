@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.Connected.FiniteComponents
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.Connected.FiniteComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

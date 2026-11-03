@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -89,7 +93,7 @@ def contractAlongFrozen (F : Finset (Fin T.components.count)) (hFS : Disjoint F 
   exact Finset.univ.image fun i : {i : Fin T.components.count // i ∈ F} =>
     T.contractAlongKeptIndex S K hK hext hk hconn (T.contractAlongFrozen_not_mem S F hFS i)
 
-private theorem frozenIndex_injective (F : Finset (Fin T.components.count))
+theorem frozenIndex_injective (F : Finset (Fin T.components.count))
     (hFS : Disjoint F S) :
     Injective (fun i : {i : Fin T.components.count // i ∈ F} =>
       T.contractAlongKeptIndex S K hK hext hk hconn (T.contractAlongFrozen_not_mem S F hFS i)) := by

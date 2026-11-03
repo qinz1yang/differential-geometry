@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
-import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

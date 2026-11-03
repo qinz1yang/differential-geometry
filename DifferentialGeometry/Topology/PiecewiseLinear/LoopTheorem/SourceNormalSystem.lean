@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexBoundaryNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImageIn
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexBoundaryNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImageIn
+
+@[expose] public section
 
 open Set Topology
 

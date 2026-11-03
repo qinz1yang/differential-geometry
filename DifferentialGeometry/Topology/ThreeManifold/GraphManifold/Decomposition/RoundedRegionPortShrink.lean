@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
+
+@[expose] public section
 
 noncomputable section
 
@@ -86,7 +88,14 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
       ⟨mem_univ _, _, ⟨mul_nonneg hδ'.le h0, ?_⟩, rfl⟩, ?_⟩
     · nlinarith
     · conv_rhs => rw [← S.right_inv hy]
-      rfl
+      change c ((S.symm y).1, halfSpaceOneLift (δ' * (S.symm y).2.1 0)) =
+        (E.shrink hδ' (hδ'δ.le.trans hδ1)).collar i (S.symm y)
+      rw [E.shrink_collar_apply]
+      have he : halfSpaceOneLift (δ' * (S.symm y).2.1 0) =
+          halfSpaceScale hδ' (S.symm y).2 := by
+        rw [← halfSpaceScale_coord hδ' (S.symm y).2]
+        exact halfSpaceOneLift_coord _
+      exact congrArg (fun s => c ((S.symm y).1, s)) he
   have h2 : c '' A ⊆ ((E.shrink hδ hδ1).collar i).target := by
     rintro _ ⟨⟨t, _⟩, ⟨-, s, hs, rfl⟩, rfl⟩
     set L := (E.shrink hδ hδ1).collar i
@@ -96,9 +105,13 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
       rw [Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (div_nonneg hs.1 hδ.le), div_lt_one hδ]
       exact hs.2.trans_lt hδ'δ
     have hval : L (t, halfSpaceOneLift (s / δ)) = c (t, halfSpaceOneLift s) := by
-      change c (t, halfSpaceOneLift (δ * (halfSpaceOneLift (s / δ)).1 0)) = _
-      rw [Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (div_nonneg hs.1 hδ.le),
-        mul_div_cancel₀ s hδ.ne']
+      change (E.shrink hδ hδ1).collar i (t, halfSpaceOneLift (s / δ)) = _
+      rw [E.shrink_collar_apply]
+      have he : halfSpaceScale hδ (halfSpaceOneLift (s / δ)) = halfSpaceOneLift s := by
+        rw [← halfSpaceOneLift_coord (halfSpaceScale hδ (halfSpaceOneLift (s / δ))),
+          halfSpaceScale_coord, Geometry.Collapse.halfSpaceOneLift_val_zero,
+          max_eq_left (div_nonneg hs.1 hδ.le), mul_div_cancel₀ s hδ.ne']
+      exact congrArg (fun z => c (t, z)) he
     rw [← hval]
     exact L.map_source hq
   exact (closure_minimal h1 hK.isClosed).trans h2

@@ -1,16 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

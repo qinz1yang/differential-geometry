@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Geometry.Manifold.BumpFunction
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -25,7 +29,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor0SBundle
 
-private noncomputable def chartFrameNormFiber
+noncomputable def chartFrameNormFiber
     (g : SmoothRiemannianMetric I M) (α : M) (b : M)
     (i : Fin (Module.finrank ℝ E)) : TangentSpace I b :=
   let v : TangentSpace I b := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b
@@ -125,7 +129,7 @@ private lemma chartFrameNormFiber_at_zero_norm
   rw [h1, hs_sq]
   exact inv_mul_cancel₀ (ne_of_gt hpos)
 
-private noncomputable def chartBumpAt (α : M) : SmoothBumpFunction I α :=
+noncomputable def chartBumpAt (α : M) : SmoothBumpFunction I α :=
   Classical.arbitrary (SmoothBumpFunction I α)
 
 noncomputable def smoothOrthoFrame

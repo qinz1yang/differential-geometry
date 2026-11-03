@@ -1,8 +1,13 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedRange
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Perturbation
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentContinuation
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Response
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedRange
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Perturbation
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentContinuation
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Response
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentContinuation
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,18 +26,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-private abbrev HsPi (q : ℝ) := PiLp 2 (fun _ : ι => TensorHs g r s q)
+abbrev LinearTimeDependentStability.HsPi (q : ℝ) := PiLp 2 (fun _ : ι => TensorHs g r s q)
 
-private local instance vectorTensorHsNormedSpace (q : ℝ) :
+local instance LinearTimeDependentStability.vectorTensorHsNormedSpace (q : ℝ) :
     NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g r s q)) := inferInstance
 
-private def heatForcingInclusion : HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-    HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
+def heatForcingInclusion : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+    LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
 
 private theorem heatForcingInclusion_field_bound (hT : 0 < T)
-    (F : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+    (F : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
     ∀ᵐ t ∂timeMeasure T,
       ‖heatForcingInclusion (maximalRegularityVectorFieldL a hT.le F t)‖ ≤
         Real.sqrt (1 + T) * ‖F‖ := by
@@ -40,20 +45,20 @@ private theorem heatForcingInclusion_field_bound (hT : 0 < T)
   exact maximalRegularityDuhamelVectorField_Ha1_ae_pointwise_le hT F
 
 def heatVectorForcingResidualL (hT : 0 < T)
-    (A2 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T)) :
-    timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T →L[ℝ]
-      timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T :=
-  let L : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T →L[ℝ]
-      timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2)) T :=
+    timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T →L[ℝ]
+      timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T :=
+  let L : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T →L[ℝ]
+      timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2)) T :=
     maximalRegularityVectorFieldL a hT.le
-  let J : HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) := heatForcingInclusion
+  let J : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) := heatForcingInclusion
   let C : ℝ≥0 := ⟨Real.sqrt (1 + T), Real.sqrt_nonneg _⟩
   have hC : ∀ F, ∀ᵐ t ∂timeMeasure T, ‖J (L F t)‖ ≤ (C : ℝ) * ‖F‖ := by
     intro F
@@ -68,14 +73,14 @@ def heatVectorForcingResidualL (hT : 0 < T)
     timeResponseL L J C hC A1 hA1
 
 theorem heatVectorForcingResidualL_apply_ae (hT : 0 < T)
-    (A2 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (F : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+    (F : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
     heatVectorForcingResidualL hT A2 hA2 C2 hC2 A1 hA1 F =ᵐ[timeMeasure T]
       fun t => F t - A2 t (maximalRegularityDuhamelVectorField hT 0 F t) -
         A1 t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -96,14 +101,14 @@ theorem heatVectorForcingResidualL_apply_ae (hT : 0 < T)
   rfl
 
 theorem heatVectorForcingResidualL_eq_iff (hT : 0 < T)
-    (A2 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (F R : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+    (F R : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
     heatVectorForcingResidualL hT A2 hA2 C2 hC2 A1 hA1 F = R ↔
       ∀ᵐ t ∂timeMeasure T,
         F t = A2 t (maximalRegularityDuhamelVectorField hT 0 F t) +
@@ -126,14 +131,14 @@ theorem heatVectorForcingResidualL_eq_iff (hT : 0 < T)
 
 theorem heatVectorForcingResidualL_eq_iff_heat (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (F R : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+    (F R : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
     heatVectorForcingResidualL hT A2 hA2 C2 hC2 A1 hA1 F = R ↔
       ∀ᵐ t ∂timeMeasure T,
         F t = A2 t (heatDuhamelVectorField hT 0 F t) +
@@ -151,19 +156,19 @@ variable {b : ℝ}
 theorem heatVectorForcingResidualL_comp_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2h : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2h : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1h : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1h : MemLp A1h 2 (timeMeasure T))
-    (A2l : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2l : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1l : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1l : MemLp A1l 2 (timeMeasure T))
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -179,24 +184,24 @@ theorem heatVectorForcingResidualL_comp_tensorHsInclusion
       (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T)
     (heatVectorForcingResidualL hT A2l hA2l C2l hC2l A1l hA1l).comp J0L =
       J0L.comp (heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h) := by
-  let J0 : HsPi (ι := ι) (g := g) (r := r) (s := s) b →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a :=
+  let J0 : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
-  let J1 : HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
+  let J1 : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))
-  let J2 : HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) :=
+  let J2 : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))
-  let Kh : HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) :=
+  let Kh : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) (show b + 1 ≤ b + 2 by linarith))
-  let Kl : HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
+  let Kl : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
   let J0L := J0.compLpL 2 (timeMeasure T)
@@ -216,7 +221,7 @@ theorem heatVectorForcingResidualL_comp_tensorHsInclusion
     have h := J2.coeFn_compLpL (p := 2) (μ := timeMeasure T) DH
     rw [hfield] at h
     exact h.symm
-  have hJK (x : HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2)) :
+  have hJK (x : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2)) :
       J1 (Kh x) = Kl (J2 x) := by
     apply PiLp.ext
     intro i
@@ -240,19 +245,19 @@ theorem heatVectorForcingResidualL_comp_tensorHsInclusion
 theorem exists_heat_vector_forcing_norm_le_of_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2h : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2h : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1h : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1h : MemLp A1h 2 (timeMeasure T))
-    (A2l : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2l : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1l : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1l : MemLp A1l 2 (timeMeasure T))
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -265,13 +270,13 @@ theorem exists_heat_vector_forcing_norm_le_of_tensorHsInclusion
         A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x))
     (hC2h_lt : (C2h : ℝ) < 1) (hC2l_lt : (C2l : ℝ) < 1) :
-    ∃ C ≥ (0 : ℝ), ∀ F : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) b) T,
+    ∃ C ≥ (0 : ℝ), ∀ F : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T,
       ‖F‖ ≤ C * max
         ‖(ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
           (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) F‖
         ‖heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h F‖ := by
-  let J₀ : HsPi (ι := ι) (g := g) (r := r) (s := s) b →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a :=
+  let J₀ : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
   let J := J₀.compLpL 2 (timeMeasure T)
@@ -295,8 +300,8 @@ theorem exists_heat_vector_forcing_norm_le_of_tensorHsInclusion
   have hcomm : QL.comp J = J.comp QH :=
     heatVectorForcingResidualL_comp_tensorHsInclusion hab hT hc
       A2h hA2h C2h hC2h A1h hA1h A2l hA2l C2l hC2l A1l hA1l hA2 hA1
-  have hlift (FL : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
-      (RH : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
+  have hlift (FL : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+      (RH : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
       (hR : QL FL = J RH) : ∃ FH, J FH = FL ∧ QH FH = RH := by
     have hlow := (heatVectorForcingResidualL_eq_iff_heat
       hT hc A2l hA2l C2l hC2l A1l hA1l FL (J RH)).mp hR
@@ -322,24 +327,24 @@ private theorem norm_neg_comp_sub_le
       (mul_le_mul hP hL (norm_nonneg L) hD)) hR)
 
 theorem heatVectorForcingResidualL_sub_norm_le (hT : 0 < T)
-    (A2 B2 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 B2 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (hB2 : AEStronglyMeasurable B2 (timeMeasure T))
     (CA CB D : ℝ≥0)
     (hCA : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ CA)
     (hCB : ∀ᵐ t ∂timeMeasure T, ‖B2 t‖ ≤ CB)
     (hD : ∀ᵐ t ∂timeMeasure T, ‖A2 t - B2 t‖ ≤ D)
-    (A1 B1 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 B1 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T)) (hB1 : MemLp B1 2 (timeMeasure T)) :
     ‖heatVectorForcingResidualL hT A2 hA2 CA hCA A1 hA1 -
       heatVectorForcingResidualL hT B2 hB2 CB hCB B1 hB1‖ ≤
         (D : ℝ) * (1 + T) +
           Real.sqrt (1 + T) * ‖hA1.toLp A1 - hB1.toLp B1‖ := by
   let L := maximalRegularityVectorFieldL (ι := ι) (g := g) (r := r) (s := s) a hT.le
-  let J : HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
+  let J : LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
   let C : ℝ≥0 := ⟨Real.sqrt (1 + T), Real.sqrt_nonneg _⟩
@@ -377,22 +382,22 @@ open Filter in
 open scoped _root_.Topology in
 theorem tendsto_heatVectorForcingResidualL
     {P : Type*} {l : Filter P} (hT : 0 < T)
-    (A2 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (CA : ℝ≥0) (hCA : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ CA)
-    (A1 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (B2 : P → ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (B2 : P → ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hB2 : ∀ p, AEStronglyMeasurable (B2 p) (timeMeasure T))
     (CB D : P → ℝ≥0)
     (hCB : ∀ p, ∀ᵐ t ∂timeMeasure T, ‖B2 p t‖ ≤ CB p)
     (hD : ∀ᶠ p in l, ∀ᵐ t ∂timeMeasure T, ‖B2 p t - A2 t‖ ≤ D p)
     (hDlim : Tendsto (fun p => (D p : ℝ)) l (𝓝 0))
-    (B1 : P → ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (B1 : P → ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hB1 : ∀ p, MemLp (B1 p) 2 (timeMeasure T))
     (hB1lim : Tendsto (fun p => (hB1 p).toLp (B1 p)) l (𝓝 (hA1.toLp A1))) :
     Tendsto (fun p => heatVectorForcingResidualL hT (B2 p) (hB2 p) (CB p)
@@ -415,19 +420,19 @@ open Filter in
 theorem tendsto_heat_vector_forcing_of_tendsto_residual
     {P : Type*} {l : Filter P} (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2h : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2h : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1h : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1h : MemLp A1h 2 (timeMeasure T))
-    (A2l : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2l : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1l : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1l : MemLp A1l 2 (timeMeasure T))
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -440,15 +445,15 @@ theorem tendsto_heat_vector_forcing_of_tendsto_residual
         A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x))
     (hC2h_lt : (C2h : ℝ) < 1) (hC2l_lt : (C2l : ℝ) < 1)
-    (A2p : P → ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2p : P → ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2p : ∀ p, AEStronglyMeasurable (A2p p) (timeMeasure T))
     (C2p : P → ℝ≥0) (hC2p : ∀ p, ∀ᵐ t ∂timeMeasure T, ‖A2p p t‖ ≤ C2p p)
-    (A1p : P → ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1p : P → ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1p : ∀ p, MemLp (A1p p) 2 (timeMeasure T))
-    (F₀ : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
-    (F : P → timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
+    (F₀ : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
+    (F : P → timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
     (hQ : Tendsto
       (fun p => heatVectorForcingResidualL hT (A2p p) (hA2p p) (C2p p) (hC2p p)
         (A1p p) (hA1p p)) l
@@ -476,19 +481,19 @@ theorem tendsto_heat_vector_forcing_of_tendsto_residual
 theorem heatVectorForcingResidualL_eq_iff_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2h : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2h : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1h : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1h : MemLp A1h 2 (timeMeasure T))
-    (A2l : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2l : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1l : ℝ → LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1l : MemLp A1l 2 (timeMeasure T))
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -500,7 +505,7 @@ theorem heatVectorForcingResidualL_eq_iff_tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A1h t x) =
         A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x))
-    (FH R : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) b) T) :
+    (FH R : timeL2 (LinearTimeDependentStability.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T) :
     let J := (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T)
     heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h FH = R ↔
@@ -617,7 +622,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-private local instance vectorTensorHsNormedSpace_residualCongr (q : ℝ) :
+local instance vectorTensorHsNormedSpace_residualCongr (q : ℝ) :
     NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g r s q)) := inferInstance
 
 theorem heatVectorForcingResidualL_congr_ae (hT : 0 < T)

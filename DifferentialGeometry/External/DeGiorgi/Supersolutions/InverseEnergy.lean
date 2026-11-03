@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.RegularizationSupport
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.Caccioppoli
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.RegularizationSupport
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.Caccioppoli
+
+@[expose] public section
 
 /-!
 # Supersolutions Inverse Energy

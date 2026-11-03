@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.CutPiece
-import DifferentialGeometry.Geometry.Collapse.ThinBoundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryBoundary
-import DifferentialGeometry.Topology.Manifold.EmbeddingLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.PieceLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryRightLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationRecon
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.CutPiece
+public import DifferentialGeometry.Geometry.Collapse.ThinBoundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryBoundary
+public import DifferentialGeometry.Topology.Manifold.EmbeddingLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.PieceLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryRightLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

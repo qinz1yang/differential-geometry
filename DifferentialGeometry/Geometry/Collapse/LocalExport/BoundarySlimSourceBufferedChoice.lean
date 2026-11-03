@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseAtlas
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervals
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseAtlas
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervals
+
+@[expose] public section
 
 set_option autoImplicit false
 

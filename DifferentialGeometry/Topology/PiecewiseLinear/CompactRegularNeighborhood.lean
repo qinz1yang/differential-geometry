@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
+
+@[expose] public section
 
 open Set Topology DifferentialGeometry.Topology.Homotopy
 

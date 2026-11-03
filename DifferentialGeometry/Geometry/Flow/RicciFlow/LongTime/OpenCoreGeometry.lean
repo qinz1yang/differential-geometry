@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

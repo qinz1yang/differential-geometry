@@ -1,6 +1,31 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor
@@ -31,7 +56,7 @@ theorem metricTrace_input_vec2_eq_vec4 {x : M}
   funext a
   fin_cases a <;> rfl
 
-private def freezeHead03Slots
+def freezeHead03Slots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -40,7 +65,7 @@ private def freezeHead03Slots
   | ⟨1, _⟩ => coordinateFrameAt (I := I) x₀ (σ 0)
   | ⟨2, _⟩ => coordinateFrameAt (I := I) x₀ (σ 1)
 
-private theorem freezeHead03Slots_vec3
+theorem freezeHead03Slots_vec3
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -165,7 +190,7 @@ noncomputable def freezeHeadFieldOfRankThree
   unfold freezeHeadFieldOfRankThree
   rfl
 
-private def freezeTail04Slots
+def freezeTail04Slots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -175,7 +200,7 @@ private def freezeTail04Slots
   | ⟨2, _⟩ => fun y => Y y
   | ⟨3, _⟩ => fun y => Z y
 
-private theorem freezeTail04Slots_vec4
+theorem freezeTail04Slots_vec4
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -303,7 +328,7 @@ noncomputable def freezeTailFieldOfRankFour
   unfold freezeTailFieldOfRankFour
   rfl
 
-private def freezeMiddle04Slots
+def freezeMiddle04Slots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -313,7 +338,7 @@ private def freezeMiddle04Slots
   | ⟨2, _⟩ => fun y => Z y
   | ⟨3, _⟩ => coordinateFrameAt (I := I) x₀ (σ 1)
 
-private theorem freezeMiddle04Slots_vec4
+theorem freezeMiddle04Slots_vec4
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :

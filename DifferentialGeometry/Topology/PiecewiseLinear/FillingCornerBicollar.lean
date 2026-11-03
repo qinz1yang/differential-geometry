@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCoreAlignment
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingRibbonContacts
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCoreAlignment
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingRibbonContacts
+
+@[expose] public section
 
 open Set
 

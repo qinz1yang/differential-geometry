@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactLinearGerm
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
-import Mathlib.Analysis.InnerProductSpace.NormDet
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactLinearGerm
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology

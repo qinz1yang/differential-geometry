@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchExpansion
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchOrder
-import DifferentialGeometry.Topology.Covering.ComplexPowerExpansion
+module
+
+public import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchExpansion
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchOrder
+public import DifferentialGeometry.Topology.Covering.ComplexPowerExpansion
+
+@[expose] public section
 
 set_option autoImplicit false
 

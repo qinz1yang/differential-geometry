@@ -1,5 +1,9 @@
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Geometry.Metric.RadialConeRays
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Geometry.Metric.RadialConeRays
+
+@[expose] public section
 
 set_option autoImplicit false
 

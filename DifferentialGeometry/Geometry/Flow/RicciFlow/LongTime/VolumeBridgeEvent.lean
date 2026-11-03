@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeSmooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}}
 
-private local instance sigmaCompactTRO_S10 {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance VolumeBridgeEvent.sigmaCompactTRO_S10 {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

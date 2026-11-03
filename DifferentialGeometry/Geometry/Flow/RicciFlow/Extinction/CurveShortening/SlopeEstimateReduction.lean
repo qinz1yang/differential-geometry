@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
-import DifferentialGeometry.Analysis.ODE.DiniComparison
-import DifferentialGeometry.Analysis.ODE.Gronwall.IntegralComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegralComparison
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
-import DifferentialGeometry.Geometry.Metric.GrowingInitialCylinderCharts
-import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+public import DifferentialGeometry.Geometry.Metric.GrowingInitialCylinderCharts
+public import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,21 +14,21 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metr
 open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev StandardInitialCylinderCharts.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardInitialCylinderCharts.S2 := Metric.sphere (0 : StandardInitialCylinderCharts.E3) 1
+local instance StandardInitialCylinderCharts.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardInitialCylinderCharts.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem standard_uniform_initial_cylinder_charts (A : ℝ) (hA : 0 < A) :
-    ∃ D : ℝ, 0 < D ∧ ∀ S : DifferentialGeometry.RicciFlow.StandardSolution, ∀ x : E3,
+    ∃ D : ℝ, 0 < D ∧ ∀ S : DifferentialGeometry.RicciFlow.StandardSolution, ∀ x : StandardInitialCylinderCharts.E3,
       D ≤ (riemannianEDistOf (S.val.metric 0) 0 x).toReal →
       ∃ hfit : transitionEnd + (A + 1) ≤ ‖x‖,
         (initialCylinderChart (pointedInitialRotation x) ‖x‖ (A + 1) hfit
-          ⟨(spherePoint, 0), by constructor <;> linarith⟩ : E3) = x ∧
+          ⟨(spherePoint, 0), by constructor <;> linarith⟩ : StandardInitialCylinderCharts.E3) = x ∧
         Diffeomorph.pullbackMetricCross
           ((S.val.metric 0).restrictOpen
             (initialCylinderImage (pointedInitialRotation x) ‖x‖ (A + 1) hfit))
           (initialCylinderChart (pointedInitialRotation x) ‖x‖ (A + 1) hfit) =
-          (roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder (A + 1)) := by
+          (roundCylinderMetric (E := StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen (openCylinder (A + 1)) := by
   refine ⟨transitionEnd + A + 2, by linarith [transitionEnd_pos], ?_⟩
   intro S x hx
   rw [S.val.initial, distance_zero] at hx
@@ -34,16 +38,16 @@ theorem standard_uniform_initial_cylinder_charts (A : ℝ) (hA : 0 < A) :
   exact initialCylinderChart_pullback _ _ _ _
 
 theorem escaping_initial_centers_exhaust
-    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → E3)
+    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → StandardInitialCylinderCharts.E3)
     (hescape : Tendsto (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal)
-      atTop atTop) {K : Set (S2 × ℝ)} (hK : IsCompact K) :
-    ∃ L : ℝ, 0 < L ∧ K ⊆ (openCylinder L : Set (S2 × ℝ)) ∧
+      atTop atTop) {K : Set (StandardInitialCylinderCharts.S2 × ℝ)} (hK : IsCompact K) :
+    ∃ L : ℝ, 0 < L ∧ K ⊆ (openCylinder L : Set (StandardInitialCylinderCharts.S2 × ℝ)) ∧
       ∀ᶠ i in atTop, ∃ hfit : transitionEnd + L ≤ ‖x i‖,
         Diffeomorph.pullbackMetricCross
           (((S i).val.metric 0).restrictOpen
             (initialCylinderImage (pointedInitialRotation (x i)) ‖x i‖ L hfit))
           (initialCylinderChart (pointedInitialRotation (x i)) ‖x i‖ L hfit) =
-          (roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder L) := by
+          (roundCylinderMetric (E := StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen (openCylinder L) := by
   obtain ⟨L, hL, hKL⟩ := compact_subset_openCylinder hK
   refine ⟨L, hL, hKL, ?_⟩
   filter_upwards [hescape.eventually_ge_atTop (transitionEnd + L)] with i hi
@@ -53,7 +57,7 @@ theorem escaping_initial_centers_exhaust
   exact initialCylinderChart_pullback _ _ _ _
 
 theorem escaping_initial_centers_growing_subsequence
-    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → E3)
+    (S : ℕ → DifferentialGeometry.RicciFlow.StandardSolution) (x : ℕ → StandardInitialCylinderCharts.E3)
     (hescape : Tendsto (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal)
       atTop atTop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ k : ℕ,
@@ -63,14 +67,14 @@ theorem escaping_initial_centers_growing_subsequence
           ⟨(spherePoint, 0), by
             change -((k : ℝ) + 1) < 0 ∧ (0 : ℝ) < (k : ℝ) + 1
             have hk : (0 : ℝ) < (k : ℝ) + 1 := by positivity
-            exact ⟨neg_neg_of_pos hk, hk⟩⟩ : E3) = x (φ k) ∧
+            exact ⟨neg_neg_of_pos hk, hk⟩⟩ : StandardInitialCylinderCharts.E3) = x (φ k) ∧
         Diffeomorph.pullbackMetricCross
           (((S (φ k)).val.metric 0).restrictOpen
             (initialCylinderImage (pointedInitialRotation (x (φ k))) ‖x (φ k)‖
               ((k : ℝ) + 1) hfit))
           (initialCylinderChart (pointedInitialRotation (x (φ k))) ‖x (φ k)‖
             ((k : ℝ) + 1) hfit) =
-          (roundCylinderMetric (E := E3) (n := 2)).restrictOpen
+          (roundCylinderMetric (E := StandardInitialCylinderCharts.E3) (n := 2)).restrictOpen
             (openCylinder ((k : ℝ) + 1)) := by
   classical
   have hN : ∀ k : ℕ, ∃ N : ℕ, ∀ i ≥ N,

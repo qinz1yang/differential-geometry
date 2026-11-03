@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
-import DifferentialGeometry.Analysis.Order.GeometricBands
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+public import DifferentialGeometry.Analysis.Order.GeometricBands
+
+@[expose] public section
 
 set_option autoImplicit false
 

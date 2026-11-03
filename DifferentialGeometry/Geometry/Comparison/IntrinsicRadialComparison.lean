@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicBufferComparison
-import DifferentialGeometry.Geometry.Comparison.PointOnSideModel
-import DifferentialGeometry.Topology.MetricSpace.RadialBall
+module
+
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicBufferComparison
+public import DifferentialGeometry.Geometry.Comparison.PointOnSideModel
+public import DifferentialGeometry.Topology.MetricSpace.RadialBall
+import all DifferentialGeometry.Geometry.Comparison.IntrinsicBufferComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

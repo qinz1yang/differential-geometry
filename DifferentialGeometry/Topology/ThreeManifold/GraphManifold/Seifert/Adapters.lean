@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Algebra.Group.TorusIntersection
-import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusBoundaryTori
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusMeridian
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.TorusIntersection
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusBoundaryTori
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusMeridian
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
+
+@[expose] public section
 
 set_option autoImplicit false
 

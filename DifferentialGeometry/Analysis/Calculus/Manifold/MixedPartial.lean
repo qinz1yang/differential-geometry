@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.VectorField
+
+@[expose] public section
 
 set_option autoImplicit false
 

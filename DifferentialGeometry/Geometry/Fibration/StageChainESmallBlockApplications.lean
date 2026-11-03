@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainESmallBlock
-import DifferentialGeometry.Geometry.Fibration.StageChainPatches
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainESmallBlock
+public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

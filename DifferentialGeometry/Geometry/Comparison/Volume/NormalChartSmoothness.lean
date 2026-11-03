@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensitySmoothness
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensitySmoothness
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+
+@[expose] public section
 
 noncomputable section
 

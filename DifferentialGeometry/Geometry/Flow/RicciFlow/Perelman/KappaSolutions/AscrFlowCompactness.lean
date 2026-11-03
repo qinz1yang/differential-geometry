@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrNormalizedSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrSelectedInjectivity
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrNormalizedSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrSelectedInjectivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

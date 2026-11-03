@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigon
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonInnermost
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonMinimal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassNormal
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigon
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonInnermost
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonMinimal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonTorus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassNormal
+
+@[expose] public section
 
 set_option autoImplicit false
 

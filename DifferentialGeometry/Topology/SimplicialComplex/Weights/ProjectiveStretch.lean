@@ -1,5 +1,9 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.ProjectiveSimplex
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.SimplicialComplex.Weights.ProjectiveSimplex
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

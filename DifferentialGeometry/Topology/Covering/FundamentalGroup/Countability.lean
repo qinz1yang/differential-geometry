@@ -1,11 +1,15 @@
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Subpath
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
-import DifferentialGeometry.Topology.Covering.Truncation.Homotopy
+module
+
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Subpath
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
+public import DifferentialGeometry.Topology.Covering.Truncation.Homotopy
+
+@[expose] public section
 
 open Set Function
 

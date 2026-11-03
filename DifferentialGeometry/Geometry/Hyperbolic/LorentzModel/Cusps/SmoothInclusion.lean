@@ -1,19 +1,22 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Cylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
+import all DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
+import all DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,10 +31,10 @@ open Busemann (busemann horosphere horoball)
 
 variable {m : ℕ}
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance SmoothInclusion.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
+local instance SmoothInclusion.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
 
 variable {Γ : Subgroup (PO (m + 1) 1)} {r : ℝ}
@@ -74,17 +77,17 @@ theorem openHoroballQuotient_nonempty : (U : Set QP).Nonempty := by
 
 variable [IsCancelSMul Γ (HUpper (m + 1))]
 
-private theorem peripheral_isCancelSMul : IsCancelSMul P (HUpper (m + 1)) :=
+theorem peripheral_isCancelSMul : IsCancelSMul P (HUpper (m + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
 omit [IsCancelSMul Γ (HUpper (m + 1))] in
 include hΓ in
-private theorem peripheral_properlyDiscontinuousSMul : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
+theorem peripheral_properlyDiscontinuousSMul : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P (hΓ.mono inf_le_left)
 
 omit [IsCancelSMul Γ (HUpper (m + 1))] in
 include hΓ in
-private theorem ambient_properlyDiscontinuousSMul : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+theorem ambient_properlyDiscontinuousSMul : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
 private theorem quotientInclusion_localDiffeomorph :
@@ -97,7 +100,7 @@ private theorem quotientInclusion_localDiffeomorph :
   let _ := ambient_properlyDiscontinuousSMul hΓ
   exact EquivariantMap.isLocalDiffeomorph_quotientInclusion (show P ≤ Γ from inf_le_left) ∞
 
-private theorem exists_openHoroballQuotientPartialDiffeomorph :
+theorem exists_openHoroballQuotientPartialDiffeomorph :
     let _ := peripheral_isCancelSMul D ξ
     let _ := peripheral_properlyDiscontinuousSMul D hΓ ξ
     let _ := ambient_properlyDiscontinuousSMul hΓ

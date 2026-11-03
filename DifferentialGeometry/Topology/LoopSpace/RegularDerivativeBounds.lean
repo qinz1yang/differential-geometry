@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
-import DifferentialGeometry.Geometry.Metric.CurveLength
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Topology.LoopSpace.Regular
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
+public import DifferentialGeometry.Geometry.Metric.CurveLength
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+public import DifferentialGeometry.Topology.LoopSpace.Regular
+
+@[expose] public section
 
 noncomputable section
 

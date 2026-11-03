@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.ConnectionDifferenceDerivative.TopOrderBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.RaisedGrid
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise

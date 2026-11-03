@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapTransitionSkeleton
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapTransitionSkeleton
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -90,7 +93,7 @@ local instance : IsManifold ThreeModel ∞ PEmpty where
     intro e _ he _
     exact he.elim
 
-private def emptyTangentOrientationSection : TangentOrientationSection PEmpty where
+def emptyTangentOrientationSection : TangentOrientationSection PEmpty where
   orientation := fun x => PEmpty.elim x
   locally_constant := fun p => PEmpty.elim p
 

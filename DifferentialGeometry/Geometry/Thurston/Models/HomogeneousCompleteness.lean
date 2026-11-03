@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

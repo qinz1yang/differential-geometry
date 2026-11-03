@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerLocal
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -88,7 +92,7 @@ theorem selectedCarrier_interior_connected (j : Fin σ.toTorus.pairing.count) :
   exact ⟨Manifold.dense_manifold_interior.nonempty,
     Manifold.isPreconnected_manifold_interior⟩
 
-private theorem selectedBoundary_ne_pairSide (j : Fin σ.toTorus.pairing.count)
+theorem selectedBoundary_ne_pairSide (j : Fin σ.toTorus.pairing.count)
     (a : σ.toTorus.AlongBoundarySide (σ.toTorus.seamPair j) {j}) (b : Bool) :
     a.val ≠ σ.toTorus.pairSide j b := by
   intro he
@@ -96,7 +100,7 @@ private theorem selectedBoundary_ne_pairSide (j : Fin σ.toTorus.pairing.count)
   rw [he] at hh
   cases b <;> simp [TorusPresentation.pairSide] at hh
 
-private def selectedHostSide (j : Fin σ.toTorus.pairing.count) (b : Bool) :
+def selectedHostSide (j : Fin σ.toTorus.pairing.count) (b : Bool) :
     σ.toTorus.OwnedSide (σ.hostPiece j b) :=
   ⟨σ.toTorus.pairSide j (!b), by
     change σ.toTorus.sidePiece (σ.toTorus.pairSide j (!b)) = σ.seamPiece j (!b)

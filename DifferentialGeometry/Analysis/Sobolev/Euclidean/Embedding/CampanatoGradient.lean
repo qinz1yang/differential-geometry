@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.MeasureTheory.Measure.OpenPos
-import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
-import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
+public import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+
+@[expose] public section
 
 noncomputable section
 

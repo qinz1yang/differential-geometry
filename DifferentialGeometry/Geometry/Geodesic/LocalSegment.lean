@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
-import DifferentialGeometry.Geometry.Geodesic.Local
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
+public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+public import DifferentialGeometry.Geometry.Geodesic.Local
+
+@[expose] public section
 
 noncomputable section
 

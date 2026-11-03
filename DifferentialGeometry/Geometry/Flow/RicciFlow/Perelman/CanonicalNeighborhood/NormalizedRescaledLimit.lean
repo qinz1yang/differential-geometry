@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompositionComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedEndCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedLocalBackwardFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedSourceComparison
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompositionComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedEndCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedLocalBackwardFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedSourceComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -282,7 +284,7 @@ theorem exists_terminal_rescaled_local_backward_limit {kappa : ℝ} (hkappa : 0 
   refine ⟨hratio.comp hj.tendsto_atTop, P, hpath, tau, htau, S, C, hS, hterminal,
     hsec, hscalar, hbase, r, hr, hK, hcapture, hdist⟩
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
+local instance NormalizedRescaledLimit.pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance

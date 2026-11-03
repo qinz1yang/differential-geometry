@@ -1,9 +1,13 @@
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Module.ULift
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Module.ULift
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+
+@[expose] public section
 
 noncomputable section
 

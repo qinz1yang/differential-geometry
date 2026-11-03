@@ -1,7 +1,25 @@
-import Mathlib.MeasureTheory.Measure.Restrict
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +39,7 @@ variable {E H M : Type*}
 
 include I in
 omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-private theorem openSubtype_sigmaCompact (U : Opens M) : SigmaCompactSpace U := by
+theorem openSubtype_sigmaCompact (U : Opens M) : SigmaCompactSpace U := by
   let : ProperSpace E := FiniteDimensional.proper ℝ E
   let : SecondCountableTopology H := I.secondCountableTopology
   let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
@@ -31,9 +49,9 @@ private theorem openSubtype_sigmaCompact (U : Opens M) : SigmaCompactSpace U := 
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance OpenSubtypeVolume.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance (U : Opens M) : MeasurableSpace U := borel U
+local instance OpenSubtypeVolume.instMeasurableSpaceSubtype_differentialGeometry (U : Opens M) : MeasurableSpace U := borel U
 private local instance (U : Opens M) : BorelSpace U := ⟨rfl⟩
 
 private def volumeChartParam (p : M) : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 where

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHyp
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPairs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphFoldData
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHyp
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPairs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphFoldData
+
+@[expose] public section
 
 set_option autoImplicit false
 

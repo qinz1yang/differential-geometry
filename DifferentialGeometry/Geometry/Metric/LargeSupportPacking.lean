@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
-import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

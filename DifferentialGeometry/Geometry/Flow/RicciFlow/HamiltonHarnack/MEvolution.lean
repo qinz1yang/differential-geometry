@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PEvolution
+module
+
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PEvolution
+
+@[expose] public section
 
 set_option autoImplicit false
 

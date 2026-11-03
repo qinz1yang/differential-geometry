@@ -1,8 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.StereographicChart
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
+public import DifferentialGeometry.Topology.Embedding.LinearEquiv
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.Manifold.StereographicChart
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,18 +17,17 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CapE4 := EuclideanSpace ℝ (Fin 4)
-private abbrev CapS3 := Metric.sphere (0 : CapE4) 1
+abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
+abbrev CapE4 := EuclideanSpace ℝ (Fin 4)
+abbrev CapS3 := Metric.sphere (0 : CapE4) 1
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactStandardNeckCapImmersion : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
-open private isEmbedding_standardNeckCapFun
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+open DifferentialGeometry.RicciFlow.Surgery.Topology (isEmbedding_standardNeckCapFun)
 
-private def capE4Embed (v : CapE3) : CapE4 :=
+def capE4Embed (v : CapE3) : CapE4 :=
   WithLp.toLp 2 (snocR (fun i : Fin 3 => v.ofLp i) 0)
 
 private theorem capE4Embed_ofLp_last (v : CapE3) :
@@ -33,7 +38,7 @@ private theorem capE4Embed_ofLp_castSucc (v : CapE3) (i : Fin 3) :
     (capE4Embed v).ofLp i.castSucc = v.ofLp i := by
   rw [capE4Embed, WithLp.ofLp_toLp, snocR_castSucc]
 
-private theorem capE4Embed_add (u v : CapE3) :
+theorem capE4Embed_add (u v : CapE3) :
     capE4Embed (u + v) = capE4Embed u + capE4Embed v := by
   apply WithLp.ofLp_injective 2
   funext i
@@ -42,7 +47,7 @@ private theorem capE4Embed_add (u v : CapE3) :
   · rw [capE4Embed_ofLp_castSucc, PiLp.add_apply, PiLp.add_apply,
       capE4Embed_ofLp_castSucc, capE4Embed_ofLp_castSucc]
 
-private theorem capE4Embed_smul (c : ℝ) (v : CapE3) :
+theorem capE4Embed_smul (c : ℝ) (v : CapE3) :
     capE4Embed (c • v) = c • capE4Embed v := by
   apply WithLp.ofLp_injective 2
   funext i
@@ -62,7 +67,7 @@ private theorem capE4Embed_norm_sq (v : CapE3) : ‖capE4Embed v‖ ^ 2 = ‖v�
   rw [h1, capE4Embed_ofLp_last, norm_zero]
   ring
 
-private def capE4Unit : CapE4 := EuclideanSpace.single (Fin.last 3) (1 : ℝ)
+def capE4Unit : CapE4 := EuclideanSpace.single (Fin.last 3) (1 : ℝ)
 
 private theorem capE4Unit_ofLp_last : capE4Unit.ofLp (Fin.last 3) = 1 := by
   simp [capE4Unit]
@@ -75,7 +80,7 @@ private theorem capE4Unit_norm : ‖capE4Unit‖ = 1 := by
   rw [capE4Unit]
   simp
 
-private def capPole : CapS3 :=
+def capPole : CapS3 :=
   -⟨capE4Unit, by rw [Metric.mem_sphere, dist_eq_norm, sub_zero, capE4Unit_norm]⟩
 
 private theorem capPole_coe : (capPole : CapE4) = -capE4Unit := rfl
@@ -86,21 +91,21 @@ private theorem capPole_ofLp_last : (capPole : CapE4).ofLp (Fin.last 3) = -1 := 
 private theorem capPole_ofLp_castSucc (i : Fin 3) : (capPole : CapE4).ofLp i.castSucc = 0 := by
   rw [capPole_coe, PiLp.neg_apply, capE4Unit_ofLp_castSucc, neg_zero]
 
-private def capBasis : (ℝ ∙ (capPole : CapE4))ᗮ ≃ₗᵢ[ℝ] CapE3 :=
+def capBasis : (ℝ ∙ (capPole : CapE4))ᗮ ≃ₗᵢ[ℝ] CapE3 :=
   (OrthonormalBasis.fromOrthogonalSpanSingleton 3 (ne_zero_of_mem_unit_sphere capPole)).repr
 
-private theorem capE4Embed_mem (v : CapE3) : capE4Embed v ∈ (ℝ ∙ (capPole : CapE4))ᗮ := by
+theorem capE4Embed_mem (v : CapE3) : capE4Embed v ∈ (ℝ ∙ (capPole : CapE4))ᗮ := by
   rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
   rw [capPole_coe, inner_neg_left, neg_eq_zero]
   rw [capE4Unit, EuclideanSpace.inner_single_left]
   simpa using capE4Embed_ofLp_last v
 
-private def capEmbedLinear : CapE3 →ₗ[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ where
+def capEmbedLinear : CapE3 →ₗ[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ where
   toFun v := ⟨capE4Embed v, capE4Embed_mem v⟩
   map_add' u v := Subtype.ext (capE4Embed_add u v)
   map_smul' c v := Subtype.ext (capE4Embed_smul c v)
 
-private theorem capEmbedLinear_injective : Function.Injective capEmbedLinear := by
+theorem capEmbedLinear_injective : Function.Injective capEmbedLinear := by
   intro u v huv
   have h : capE4Embed u = capE4Embed v := congrArg Subtype.val huv
   have h2 : ∀ i : Fin 3, u.ofLp i = v.ofLp i := by
@@ -117,7 +122,7 @@ private theorem capE4_mem_orthogonal_last {y : CapE4} (hy : y ∈ (ℝ ∙ (capP
     EuclideanSpace.inner_single_left] at h
   simpa using h
 
-private theorem capEmbedLinear_surjective : Function.Surjective capEmbedLinear := by
+theorem capEmbedLinear_surjective : Function.Surjective capEmbedLinear := by
   intro y
   refine ⟨WithLp.toLp 2 (fun i : Fin 3 => (y : CapE4).ofLp i.castSucc), ?_⟩
   apply Subtype.ext
@@ -128,21 +133,21 @@ private theorem capEmbedLinear_surjective : Function.Surjective capEmbedLinear :
   · rw [capE4Embed_ofLp_last, capE4_mem_orthogonal_last y.2]
   · rw [capE4Embed_ofLp_castSucc]
 
-private def capEmbedEquiv : CapE3 ≃ₗ[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ :=
+def capEmbedEquiv : CapE3 ≃ₗ[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ :=
   LinearEquiv.ofBijective capEmbedLinear ⟨capEmbedLinear_injective, capEmbedLinear_surjective⟩
 
-private def capEmbedCLE : CapE3 ≃L[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ :=
+def capEmbedCLE : CapE3 ≃L[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ :=
   capEmbedEquiv.toContinuousLinearEquiv
 
-private def capScaleFactor : ℝ := 2 * standardNeckCapAmbientRadius
+def capScaleFactor : ℝ := 2 * standardNeckCapAmbientRadius
 
-private theorem capScaleFactor_ne_zero : capScaleFactor ≠ 0 :=
+theorem capScaleFactor_ne_zero : capScaleFactor ≠ 0 :=
   mul_ne_zero two_ne_zero (ne_of_gt standardNeckCapRadius_pos)
 
-private def capScaleCLE : CapE3 ≃L[ℝ] CapE3 :=
+def capScaleCLE : CapE3 ≃L[ℝ] CapE3 :=
   (LinearEquiv.smulOfNeZero ℝ CapE3 capScaleFactor capScaleFactor_ne_zero).toContinuousLinearEquiv
 
-private def capStereoEquiv : CapE3 ≃L[ℝ] CapE3 :=
+def capStereoEquiv : CapE3 ≃L[ℝ] CapE3 :=
   capScaleCLE.trans (capEmbedCLE.trans capBasis.toContinuousLinearEquiv)
 
 theorem capStereoEquiv_apply (v : CapE3) :

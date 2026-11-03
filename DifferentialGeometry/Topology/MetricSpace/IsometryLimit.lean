@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Topology.Compactness.MapLimits
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Topology.Compactness.MapLimits
+
+@[expose] public section
 
 set_option autoImplicit false
 

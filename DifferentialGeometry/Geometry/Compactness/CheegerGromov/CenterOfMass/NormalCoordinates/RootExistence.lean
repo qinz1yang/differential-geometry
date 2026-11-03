@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuration
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.InverseVelocityConvergence
-import DifferentialGeometry.Analysis.Calculus.Inverse.WeightedInverseVelocity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuration
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.InverseVelocityConvergence
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+
+@[expose] public section
 
 noncomputable section
 open Set

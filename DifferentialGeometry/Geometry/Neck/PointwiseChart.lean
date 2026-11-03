@@ -1,5 +1,38 @@
-import DifferentialGeometry.Geometry.Metric.CylinderRotation
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+module
+
+public import DifferentialGeometry.Geometry.Metric.CylinderRotation
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,15 +42,15 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev PointwiseChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PointwiseChart.S2 := Metric.sphere (0 : PointwiseChart.E3) 1
+abbrev PointwiseChart.IC := (𝓡 2).prod 𝓘(ℝ)
+local instance PointwiseChart.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ PointwiseChart.E3 = 2 + 1) := ⟨by simp⟩
 
-def openCylinder (L : ℝ) : Opens (S2 × ℝ) :=
+def openCylinder (L : ℝ) : Opens (PointwiseChart.S2 × ℝ) :=
   ⟨{q | q.2 ∈ Ioo (-L) L}, isOpen_Ioo.preimage continuous_snd⟩
 
-theorem roundCylinderImage_bufferedCylinder_le (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ)
+theorem roundCylinderImage_bufferedCylinder_le (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ)
     {d B L : ℝ} (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     roundCylinderImage (n := 2) e z₀ (bufferedCylinder d) ≤ openCylinder L := by
   rintro q ⟨z, hz, rfl⟩
@@ -26,18 +59,18 @@ theorem roundCylinderImage_bufferedCylinder_le (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ 
   change -d⁻¹ - 1 < z.2 ∧ z.2 < d⁻¹ + 1 at hz
   constructor <;> linarith [hz.1, hz.2, neg_abs_le z₀, le_abs_self z₀]
 
-def pointwiseCylinderMap (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B L : ℝ}
+def pointwiseCylinderMap (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) : bufferedCylinder d → openCylinder L :=
   Opens.inclusion (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL) ∘
     roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)
 
-theorem pointwiseCylinderMap_val (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B L : ℝ}
+theorem pointwiseCylinderMap_val (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) (q : bufferedCylinder d) :
-    (pointwiseCylinderMap e z₀ hfit hBL q : S2 × ℝ) =
+    (pointwiseCylinderMap e z₀ hfit hBL q : PointwiseChart.S2 × ℝ) =
       (sphereDiffeo (n := 2) e q.val.1, z₀ + q.val.2) :=
   roundCylinderRestrict_apply e z₀ (bufferedCylinder d) q
 
-theorem pointwiseCylinderMap_height_mem_Ioo (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ)
+theorem pointwiseCylinderMap_height_mem_Ioo (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ)
     {d B L : ℝ} (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
     (q : bufferedCylinder d) :
     (pointwiseCylinderMap e z₀ hfit hBL q).val.2 ∈ Ioo (-B) B := by
@@ -47,13 +80,13 @@ theorem pointwiseCylinderMap_height_mem_Ioo (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : �
   change -B < z₀ + q.val.2 ∧ z₀ + q.val.2 < B
   constructor <;> linarith [hq.1, hq.2, neg_abs_le z₀, le_abs_self z₀]
 
-theorem contMDiff_pointwiseCylinderMap (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B L : ℝ}
+theorem contMDiff_pointwiseCylinderMap (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
-    ContMDiff IC IC ∞ (pointwiseCylinderMap e z₀ hfit hBL) :=
+    ContMDiff PointwiseChart.IC PointwiseChart.IC ∞ (pointwiseCylinderMap e z₀ hfit hBL) :=
   (contMDiff_inclusion (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL)).comp
     (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)).contMDiff
 
-theorem injective_pointwiseCylinderMap (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B L : ℝ}
+theorem injective_pointwiseCylinderMap (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     Injective (pointwiseCylinderMap e z₀ hfit hBL) := by
   intro x y hxy
@@ -61,7 +94,7 @@ theorem injective_pointwiseCylinderMap (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {
   apply Subtype.ext
   exact congrArg (fun q : openCylinder L => q.val) hxy
 
-theorem range_pointwiseCylinderMap (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B L : ℝ}
+theorem range_pointwiseCylinderMap (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     range (pointwiseCylinderMap e z₀ hfit hBL) =
       {q : openCylinder L | q.val ∈ roundCylinderImage (n := 2) e z₀ (bufferedCylinder d)} := by
@@ -76,20 +109,20 @@ theorem range_pointwiseCylinderMap (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B 
     change (a (a.symm ⟨q.val, hq⟩)).val = q.val
     rw [a.apply_symm_apply]
 
-theorem pointwiseCylinderMap_mfderiv (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B L : ℝ}
+theorem pointwiseCylinderMap_mfderiv (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) (q : bufferedCylinder d)
-    (v : TangentSpace IC q) :
-    mfderiv IC IC (pointwiseCylinderMap e z₀ hfit hBL) q v =
+    (v : TangentSpace PointwiseChart.IC q) :
+    mfderiv PointwiseChart.IC PointwiseChart.IC (pointwiseCylinderMap e z₀ hfit hBL) q v =
       (mfderiv (𝓡 2) (𝓡 2) (sphereDiffeo (n := 2) e) q.val.1 v.1, v.2) := by
-  have hinc := (contMDiff_inclusion (I := IC) (n := ∞)
+  have hinc := (contMDiff_inclusion (I := PointwiseChart.IC) (n := ∞)
     (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL)).mdifferentiable (by simp)
   have hax := (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)).contMDiff
     |>.mdifferentiable (by simp)
   rw [pointwiseCylinderMap, mfderiv_comp q (hinc _) (hax _), mfderiv_opens_incl]
-  change mfderiv IC IC (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)) q v = _
+  change mfderiv PointwiseChart.IC PointwiseChart.IC (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)) q v = _
   exact roundCylinderRestrict_mfderiv e z₀ (bufferedCylinder d) q v
 
-theorem image_pointwiseCylinderMap_controlledCylinder_subset (e : E3 ≃ₗᵢ[ℝ] E3)
+theorem image_pointwiseCylinderMap_controlledCylinder_subset (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3)
     (z₀ : ℝ) {d B L : ℝ} (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     pointwiseCylinderMap e z₀ hfit hBL '' controlledCylinder d ⊆
       {q : openCylinder L | q.val.2 ∈ Icc (-B) B} := by
@@ -100,7 +133,7 @@ theorem image_pointwiseCylinderMap_controlledCylinder_subset (e : E3 ≃ₗᵢ[�
   change -d⁻¹ ≤ z.val.2 ∧ z.val.2 ≤ d⁻¹ at hz
   constructor <;> linarith [hz.1, hz.2, neg_abs_le z₀, le_abs_self z₀]
 
-theorem point_mem_openCylinder_of_fit (y : S2) (z₀ : ℝ) {d B L : ℝ}
+theorem point_mem_openCylinder_of_fit (y : PointwiseChart.S2) (z₀ : ℝ) {d B L : ℝ}
     (hd : 0 < d) (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     (y, z₀) ∈ openCylinder L := by
   change -L < z₀ ∧ z₀ < L
@@ -111,12 +144,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-def pointwiseChart {L : ℝ} (Φ : openCylinder L → M) (e : E3 ≃ₗᵢ[ℝ] E3)
+def pointwiseChart {L : ℝ} (Φ : openCylinder L → M) (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3)
     (z₀ : ℝ) {d B : ℝ} (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     bufferedCylinder d → M := Φ ∘ pointwiseCylinderMap e z₀ hfit hBL
 
 omit [TopologicalSpace M] in
-theorem pointwiseChart_apply {L : ℝ} (Φ : openCylinder L → M) (e : E3 ≃ₗᵢ[ℝ] E3)
+theorem pointwiseChart_apply {L : ℝ} (Φ : openCylinder L → M) (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3)
     (z₀ : ℝ) {d B : ℝ} (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
     (q : bufferedCylinder d) :
     pointwiseChart Φ e z₀ hfit hBL q = Φ
@@ -128,23 +161,23 @@ theorem pointwiseChart_apply {L : ℝ} (Φ : openCylinder L → M) (e : E3 ≃�
   exact pointwiseCylinderMap_val e z₀ hfit hBL q
 
 theorem contMDiff_pointwiseChart {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff IC I ∞ Φ) (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B : ℝ}
+    (hΦ : ContMDiff PointwiseChart.IC I ∞ Φ) (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
-    ContMDiff IC I ∞ (pointwiseChart Φ e z₀ hfit hBL) :=
+    ContMDiff PointwiseChart.IC I ∞ (pointwiseChart Φ e z₀ hfit hBL) :=
   hΦ.comp (contMDiff_pointwiseCylinderMap e z₀ hfit hBL)
 
 omit [TopologicalSpace M] in
 theorem injective_pointwiseChart {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : Injective Φ) (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B : ℝ}
+    (hΦ : Injective Φ) (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     Injective (pointwiseChart Φ e z₀ hfit hBL) :=
   hΦ.comp (injective_pointwiseCylinderMap e z₀ hfit hBL)
 
 theorem immersion_pointwiseChart {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff IC I ∞ Φ) (hm : ∀ q, Injective (mfderiv IC I Φ q))
-    (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B : ℝ}
+    (hΦ : ContMDiff PointwiseChart.IC I ∞ Φ) (hm : ∀ q, Injective (mfderiv PointwiseChart.IC I Φ q))
+    (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) (q : bufferedCylinder d) :
-    Injective (mfderiv IC I (pointwiseChart Φ e z₀ hfit hBL) q) := by
+    Injective (mfderiv PointwiseChart.IC I (pointwiseChart Φ e z₀ hfit hBL) q) := by
   have hd := hΦ.mdifferentiable (by simp)
   have hc := (contMDiff_pointwiseCylinderMap e z₀ hfit hBL).mdifferentiable (by simp)
   rw [pointwiseChart, mfderiv_comp q (hd _) (hc _)]
@@ -160,7 +193,7 @@ theorem immersion_pointwiseChart {L : ℝ} (Φ : openCylinder L → M)
 
 omit [TopologicalSpace M] in
 theorem pointwiseChart_center {L : ℝ} (Φ : openCylinder L → M)
-    (e : E3 ≃ₗᵢ[ℝ] E3) (yₚ : S2) (he : sphereDiffeo (n := 2) e spherePoint = yₚ)
+    (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (yₚ : PointwiseChart.S2) (he : sphereDiffeo (n := 2) e spherePoint = yₚ)
     (z₀ : ℝ) {d B : ℝ} (hd : 0 < d)
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     pointwiseChart Φ e z₀ hfit hBL (cylinderCenter d hd) =

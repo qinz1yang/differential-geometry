@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -25,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance GlobalBounds.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 section BallUpper

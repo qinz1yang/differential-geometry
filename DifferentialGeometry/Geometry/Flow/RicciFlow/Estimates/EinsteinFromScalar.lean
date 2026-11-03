@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Analysis.Calculus.Real.SumSquares
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+module
+
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Analysis.Calculus.Real.SumSquares
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

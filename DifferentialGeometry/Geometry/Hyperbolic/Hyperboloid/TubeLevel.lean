@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
+
+@[expose] public section
 
 noncomputable section
 

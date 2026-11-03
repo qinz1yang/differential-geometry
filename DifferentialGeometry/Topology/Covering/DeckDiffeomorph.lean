@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Covering.DeckGroup
-import DifferentialGeometry.Topology.Manifold.Quotient
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+public import DifferentialGeometry.Topology.Manifold.Quotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

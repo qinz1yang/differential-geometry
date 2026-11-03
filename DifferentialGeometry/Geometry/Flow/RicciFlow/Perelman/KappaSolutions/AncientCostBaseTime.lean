@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.AncientScalarTimeControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMetricMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.BaseTimeSemicontinuity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.AncientScalarTimeControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMetricMonotonicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Comparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.BaseTimeSemicontinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,10 +26,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance terminalCostTopology : TopologicalSpace F.M := F.topology
-private local instance terminalCostCharted : ChartedSpace H F.M := F.charted
-private local instance terminalCostSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance terminalCostC1 : IsManifold I 1 F.M :=
+local instance AncientCostBaseTime.terminalCostTopology : TopologicalSpace F.M := F.topology
+local instance AncientCostBaseTime.terminalCostCharted : ChartedSpace H F.M := F.charted
+local instance AncientCostBaseTime.terminalCostSmooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientCostBaseTime.terminalCostC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance terminalCostT2 : T2Space F.M := F.t2
 private local instance terminalCostSigma : SigmaCompactSpace F.M := F.sigmaCompact

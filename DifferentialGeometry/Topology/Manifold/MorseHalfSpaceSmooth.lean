@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceModel
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+module
+
+public import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceModel
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

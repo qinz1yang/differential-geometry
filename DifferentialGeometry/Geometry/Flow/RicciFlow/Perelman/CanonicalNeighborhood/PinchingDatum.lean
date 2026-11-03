@@ -1,13 +1,16 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
-import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
+public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Geometry.Neck.PinchingDatum
+
+@[expose] public section
 
 set_option autoImplicit false
 

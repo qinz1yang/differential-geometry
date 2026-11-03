@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
-import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
+public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

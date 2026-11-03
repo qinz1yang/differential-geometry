@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.Loops
-import DifferentialGeometry.Topology.Homotopy.SphereVanishing
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.Loops
+public import DifferentialGeometry.Topology.Homotopy.SphereVanishing
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Topology

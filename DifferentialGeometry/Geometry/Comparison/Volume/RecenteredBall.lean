@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
-import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
+public import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

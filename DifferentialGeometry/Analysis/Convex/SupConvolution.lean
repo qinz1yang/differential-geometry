@@ -1,16 +1,20 @@
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FunProp
-import DifferentialGeometry.Analysis.Convex.Differentiability
+module
+
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FunProp
+public import DifferentialGeometry.Analysis.Convex.Differentiability
+
+@[expose] public section
 
 noncomputable section
 

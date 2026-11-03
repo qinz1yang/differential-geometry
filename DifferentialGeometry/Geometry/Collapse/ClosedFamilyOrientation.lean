@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,16 +27,16 @@ def ClosedModel.orientation {W : CompactCarrier.{u}}
     ManifoldOrientation (𝓡 3) M.X 3 :=
   DifferentialGeometry.Topology.Manifold.manifoldOrientationPullback (𝓡 3) W.model
     finrank_euclideanSpace_fin M.ψ M.ψ.contMDiff
-    (fun x => (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective) W.orientation
+    (fun x => by exact (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective) W.orientation
 
 theorem ClosedModel.orientation_map_eq {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (x : M.X) :
     Orientation.map (Fin 3) (DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective
-      (𝓡 3) W.model M.ψ (fun x => (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective)
+      (𝓡 3) W.model M.ψ (fun x => by exact (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective)
         x).toLinearEquiv (M.orientation.orientation x) = W.orientation.orientation (M.ψ x) :=
   DifferentialGeometry.Topology.Manifold.orientation_map_manifoldOrientationPullback (𝓡 3) W.model
     finrank_euclideanSpace_fin M.ψ M.ψ.contMDiff
-    (fun x => (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective) W.orientation x
+    (fun x => by exact (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective) W.orientation x
 
 structure ClosedFamilyInstanceOriented (K : ℕ) {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) {W : CompactCarrier.{u}}

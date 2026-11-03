@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.Submersion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import DifferentialGeometry.Topology.Manifold.Submersion
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {X A B : Type*} [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B]
 
-private def sliceChart (s : Set X) (x₀ : s) (e : OpenPartialHomeomorph X (A × B))
+def sliceChart (s : Set X) (x₀ : s) (e : OpenPartialHomeomorph X (A × B))
     (a : A) (hs : ∀ x ∈ e.source, x ∈ s ↔ (e x).1 = a) :
     OpenPartialHomeomorph s B := by
   classical
@@ -76,7 +80,7 @@ variable {E F K H H' M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'} [I.Boundaryless]
   {f : M → N} {x : M}
 
-private def projectionChart (h : Manifold.IsSubmersionAtOfComplement K I J ∞ f x) :
+def projectionChart (h : Manifold.IsSubmersionAtOfComplement K I J ∞ f x) :
     OpenPartialHomeomorph M (F × K) :=
   (h.domChart.trans I.toHomeomorph.toOpenPartialHomeomorph).trans
     h.equiv.toHomeomorph.toOpenPartialHomeomorph
@@ -126,7 +130,7 @@ private theorem projectionChart_fiber_iff
       exact h.source_subset_preimage_source (by simpa only [projectionChart_source] using hz)
     · simpa only [OpenPartialHomeomorph.extend_source] using h.mem_codChart_source
 
-private def fiberChart (y : N) (x₀ : {z : M // f z = y})
+def fiberChart (y : N) (x₀ : {z : M // f z = y})
     (h : Manifold.IsSubmersionAtOfComplement K I J ∞ f x₀.1) :
     OpenPartialHomeomorph {z : M // f z = y} K :=
   sliceChart {z : M | f z = y} x₀ (projectionChart h) ((h.codChart.extend J) y)

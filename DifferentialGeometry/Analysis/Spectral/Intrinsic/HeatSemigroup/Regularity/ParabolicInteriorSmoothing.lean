@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelopeApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleSmooth
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleSmoothApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleSmoothApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

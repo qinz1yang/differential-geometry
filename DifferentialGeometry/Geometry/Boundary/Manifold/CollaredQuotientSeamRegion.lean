@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff

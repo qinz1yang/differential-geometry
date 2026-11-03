@@ -1,8 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
-import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
-import DifferentialGeometry.Topology.Manifold.NormalProjectorSmooth
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.Manifold.NormalProjectorSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

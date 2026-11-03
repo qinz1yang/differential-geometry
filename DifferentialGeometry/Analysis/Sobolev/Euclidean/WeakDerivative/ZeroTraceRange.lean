@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceExtension
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceExtension
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+
+@[expose] public section
 
 section
 

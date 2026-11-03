@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

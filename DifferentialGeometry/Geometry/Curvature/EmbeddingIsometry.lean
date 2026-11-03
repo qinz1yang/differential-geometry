@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
+module
+
+public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
+public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

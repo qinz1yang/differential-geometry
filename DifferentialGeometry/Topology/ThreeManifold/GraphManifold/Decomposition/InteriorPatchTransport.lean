@@ -1,4 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +24,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
-private def interiorPatchFold (x : T.cutCarrier.interior) :
+def interiorPatchFold (x : T.cutCarrier.interior) :
     PartialDiffeomorph T.cutCarrier.model W.model T.cutCarrier.Carrier W.Carrier ∞ :=
   let a := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
     T.cutCarrier.model T.cutCarrier.interior ⟨x⟩

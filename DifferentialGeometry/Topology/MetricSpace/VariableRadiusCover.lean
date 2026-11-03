@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Covering.Vitali
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

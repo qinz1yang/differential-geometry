@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
-import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
-import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+
+@[expose] public section
 
 open Set
 

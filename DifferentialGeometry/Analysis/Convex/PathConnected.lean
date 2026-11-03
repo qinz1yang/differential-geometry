@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Topology.Homotopy.Path
+module
+
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Topology.Homotopy.Path
+
+@[expose] public section
 
 open Set
 

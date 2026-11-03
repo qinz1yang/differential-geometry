@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Homotopy.Contractible
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Topology.Homotopy.SphereFilling
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.Homotopy.SphereFilling
+
+@[expose] public section
 
 noncomputable section
 

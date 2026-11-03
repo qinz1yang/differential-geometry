@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.TwoFullProductLimits
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.TwoFullProductLimits
+
+@[expose] public section
 
 set_option autoImplicit false
 

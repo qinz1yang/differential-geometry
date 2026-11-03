@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
 
-open private slab_boundary_chart slab_lower_boundary_chart from DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+import all DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (slab_boundary_chart slab_lower_boundary_chart)
 
 set_option autoImplicit false
 noncomputable section

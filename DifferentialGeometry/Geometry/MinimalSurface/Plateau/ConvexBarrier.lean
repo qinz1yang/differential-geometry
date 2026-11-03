@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

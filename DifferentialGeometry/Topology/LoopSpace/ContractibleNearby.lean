@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.ShortGeodesic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Geometry.Metric.ShortGeodesic
+
+@[expose] public section
 
 noncomputable section
 

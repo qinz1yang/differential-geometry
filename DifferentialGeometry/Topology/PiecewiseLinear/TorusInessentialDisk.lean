@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+
+@[expose] public section
 
 open Set Topology
 

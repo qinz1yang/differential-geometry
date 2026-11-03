@@ -1,11 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.PointwiseCurvatureBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

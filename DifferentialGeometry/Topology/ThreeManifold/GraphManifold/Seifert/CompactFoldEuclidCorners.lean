@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
-import Mathlib.Analysis.Complex.Trigonometric
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,14 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+
+@[expose] public section
 
 section
 

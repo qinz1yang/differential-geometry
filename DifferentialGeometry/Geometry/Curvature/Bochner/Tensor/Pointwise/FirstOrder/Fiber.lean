@@ -1,19 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedCovariantTensor
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.DifferentialOperatorProportionalBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.LocalValues
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Bounds
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FiberNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.SmoothTensor
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.TensorIdentification
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.SlotZeroFrameTrace
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.CovariantDerivativeGrid
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.DifferentiatedCurvature
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Weitzenbock.IntegratedSecondOrder
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceIntertwining
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Bounds
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensor00Scalar
@@ -45,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance Fiber.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in

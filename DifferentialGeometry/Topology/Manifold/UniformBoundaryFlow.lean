@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Data.Finset.Lattice.Fold
-import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Data.Finset.Lattice.Fold
+public import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

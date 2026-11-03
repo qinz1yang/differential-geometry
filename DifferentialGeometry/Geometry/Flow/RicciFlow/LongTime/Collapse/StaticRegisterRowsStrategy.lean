@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Collapse.ClosedDensityFamilyRealization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.PartialClosedFamilyRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.PartialClosedFamilyRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

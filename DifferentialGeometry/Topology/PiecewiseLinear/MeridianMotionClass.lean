@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.Contractible
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+module
+
+public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+
+@[expose] public section
 
 open Set
 

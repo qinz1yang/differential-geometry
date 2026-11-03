@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.Identity
-import DifferentialGeometry.Analysis.Elliptic.GreenIdentity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.Identity
+
+@[expose] public section
 
 noncomputable section
 
@@ -126,7 +127,7 @@ lemma continuous_compactSupport_memLp_chartPulledWeighted_restrict
   refine h_top.mono_exponent_of_measure_support_ne_top h_zero_off h_support_finite ?_
   exact le_top
 
-private def principalMultiplier
+def principalMultiplier
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) (ψ : EuclN → ℝ) : EuclN → ℝ :=
   fun y =>
@@ -184,7 +185,7 @@ private lemma principalMultiplier_continuousOn
   exact h_inv.mul h_fder.continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
-private lemma principalMultiplier_continuous
+lemma principalMultiplier_continuous
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) {ψ : EuclN → ℝ}
     (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -209,7 +210,7 @@ private lemma principalMultiplier_continuous
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
-private lemma principalMultiplier_hasCompactSupport
+lemma principalMultiplier_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) {ψ : EuclN → ℝ}
     (hψ_cs : HasCompactSupport ψ) :
@@ -220,7 +221,7 @@ private lemma principalMultiplier_hasCompactSupport
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
-private lemma principalMultiplier_tsupport_subset
+lemma principalMultiplier_tsupport_subset
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) {ψ : EuclN → ℝ}
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -233,7 +234,7 @@ private lemma principalMultiplier_tsupport_subset
   by_contra hyψ
   exact hy (principalMultiplier_eq_zero_off_tsupport (I := I) (M := M) g α i hyψ)
 
-private noncomputable def principalMultiplierLp
+noncomputable def principalMultiplierLp
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) {ψ : EuclN → ℝ}
     (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψ_cs : HasCompactSupport ψ)

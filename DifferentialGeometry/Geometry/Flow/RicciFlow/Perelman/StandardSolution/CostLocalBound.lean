@@ -1,8 +1,11 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostUpperSemicontinuity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.Compactness.LocallyBounded
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostUpperSemicontinuity
+public import DifferentialGeometry.Topology.Compactness.LocallyBounded
+
+@[expose] public section
 
 set_option autoImplicit false
 

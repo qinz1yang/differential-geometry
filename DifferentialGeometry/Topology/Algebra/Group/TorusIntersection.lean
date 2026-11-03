@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Algebra.Group.IntegerTorsion
-import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.IntegerTorsion
+public import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

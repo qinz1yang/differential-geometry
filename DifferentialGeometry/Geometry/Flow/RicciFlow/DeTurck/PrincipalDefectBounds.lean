@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.DimensionBound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalPath.Decomposition
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.DimensionBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.CoefficientBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,7 +39,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance instCompleteSpaceE : CompleteSpace E :=
+local instance PrincipalDefectBounds.instCompleteSpaceE : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 private theorem exists_principalDefect_path_bound_h2

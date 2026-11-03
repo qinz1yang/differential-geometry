@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+public import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
+
+@[expose] public section
 
 set_option autoImplicit false
 

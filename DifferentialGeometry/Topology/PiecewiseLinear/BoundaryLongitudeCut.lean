@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
-import DifferentialGeometry.Topology.PiecewiseLinear.ProperLongitudeArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProperLongitudeArc
+
+@[expose] public section
 
 open Set
 

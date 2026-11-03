@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocalDegree.BoundarySphereDegree
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleDegreeOrientation
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.BoundarySphereDegree
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleDegreeOrientation
+
+@[expose] public section
 
 open Set Metric
 

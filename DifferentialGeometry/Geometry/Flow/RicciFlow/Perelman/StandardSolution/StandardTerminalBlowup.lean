@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardBoundedDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompleteLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardBoundedDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompleteLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardTerminalBlowup.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem StandardSolution.terminalRegularRegion_eq_bot (S : StandardSolution) :
     terminalRegularRegion S.val.metric 0 1 = ⊥ := by
@@ -42,7 +46,7 @@ theorem StandardSolution.terminalRegularRegion_eq_bot (S : StandardSolution) :
     have hrm := hbound p hpU (time n) ⟨hn.le, (htime n).2⟩
     have hsc := scalar_abs_le_rm (S.val.metric (time n)) p
     change |metricScalarAt (S.val.metric (time n)) p| ≤
-      (Module.finrank ℝ E3 : ℝ) ^ 2 * _ at hsc
+      (Module.finrank ℝ StandardTerminalBlowup.E3 : ℝ) ^ 2 * _ at hsc
     norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at hsc
     exact (le_abs_self _).trans (hsc.trans (mul_le_mul_of_nonneg_left hrm (by norm_num)))
   have hballs : ∀ r : ℝ, 0 < r → ∃ A : ℝ, ∀ᶠ n in atTop,
@@ -59,7 +63,7 @@ theorem StandardSolution.terminalRegularRegion_eq_bot (S : StandardSolution) :
   exact S.not_exists_complete_bounded_terminal_limit time p htime hlim ⟨P, hcanonical, A, hA⟩
 
 theorem exists_standard_scalar_lower_bound :
-    ∃ c : ℝ, 0 < c ∧ ∀ (S : StandardSolution) (x : E3),
+    ∃ c : ℝ, 0 < c ∧ ∀ (S : StandardSolution) (x : StandardTerminalBlowup.E3),
       ∀ t ∈ Ico (0 : ℝ) 1, c / (1 - t) ≤ metricScalarAt (S.val.metric t) x := by
   obtain ⟨c, hc, hb⟩ := exists_standard_scalar_lower_bound_at_nonregular_point
   refine ⟨c, hc, fun S x t ht => hb S.val S.one_le_lifetime x ?_ t ht⟩

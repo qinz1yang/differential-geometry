@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.LinearAlgebra.Determinant
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.LinearAlgebra.Determinant
+
+@[expose] public section
 
 set_option autoImplicit false
 

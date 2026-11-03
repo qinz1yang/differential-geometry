@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
+
+@[expose] public section
 
 noncomputable section
 

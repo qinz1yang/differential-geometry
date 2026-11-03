@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceBoundary
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSharedRemoved
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceBoundary
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSharedRemoved
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

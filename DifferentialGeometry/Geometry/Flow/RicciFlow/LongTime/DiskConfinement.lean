@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftCriterion
-import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
-import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftCriterion
+public import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

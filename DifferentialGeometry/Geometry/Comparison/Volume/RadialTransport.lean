@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Shape
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Shape
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+
+@[expose] public section
 
 noncomputable section
 

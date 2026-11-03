@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PlanarJordan.ClosedInterior
-import DifferentialGeometry.Topology.PlanarJordan.PeriodicOrbit
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.ClosedInterior
+public import DifferentialGeometry.Topology.PlanarJordan.PeriodicOrbit
+
+@[expose] public section
 
 open Set Metric
 

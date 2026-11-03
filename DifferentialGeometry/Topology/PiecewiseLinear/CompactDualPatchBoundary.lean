@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTetraBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactPatchRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraces
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTetraBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactPatchRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraces
+
+@[expose] public section
 
 open Set
 

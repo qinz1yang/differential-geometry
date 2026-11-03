@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistance
-import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistance
+public import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

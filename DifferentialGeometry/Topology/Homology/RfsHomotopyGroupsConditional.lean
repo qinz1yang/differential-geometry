@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+module
+
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+
+@[expose] public section
 
 noncomputable section
 

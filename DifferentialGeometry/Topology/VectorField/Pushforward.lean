@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

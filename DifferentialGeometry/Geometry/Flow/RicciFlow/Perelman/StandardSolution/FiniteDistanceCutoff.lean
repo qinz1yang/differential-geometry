@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Calabi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallMovingControl
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Calabi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallMovingControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +19,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private def profileGradientCost : ℝ :=
+def profileGradientCost : ℝ :=
   Classical.choose DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq
 
 private theorem profileGradientCost_spec :
@@ -242,7 +243,7 @@ private theorem profile_of_scaled_support
     grad_sq_le := hgradient
     parabolic_le := hpar }⟩
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance FiniteDistanceCutoff.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem finite_cost_bounds {n R : ℝ} (hn : 1 ≤ n) (hR : 0 < R) :
     let U := Real.exp (n ^ 2)

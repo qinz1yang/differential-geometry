@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

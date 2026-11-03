@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.Connected.SeparatingComponent
-import DifferentialGeometry.Topology.UniformSpace.Chain
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.Connected.SeparatingComponent
+public import DifferentialGeometry.Topology.UniformSpace.Chain
+
+@[expose] public section
 
 open Set Topology
 

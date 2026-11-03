@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Operator
-import DifferentialGeometry.Geometry.Connection.Laplacian.Trace
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Operator
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Trace
+
+@[expose] public section
 
 noncomputable section
 open Bundle CovariantDerivative Filter Set

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
-import DifferentialGeometry.Geometry.Metric.CoarseBorder
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
+public import DifferentialGeometry.Geometry.Metric.CoarseBorder
+
+@[expose] public section
 
 set_option autoImplicit false
 

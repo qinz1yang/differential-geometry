@@ -1,23 +1,27 @@
-import Mathlib.Tactic.DefEqTransformations
-import Mathlib.Analysis.Calculus.FDeriv.WithLp
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Tactic.Module
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Normed.Operator.NNNorm
-import Mathlib.Tactic.Positivity
-import Mathlib.Analysis.Calculus.ContDiff.WithLp
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpOperators
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.FiniteProduct
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.ShiftedTame
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeInterval
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+module
+
+public import Mathlib.Tactic.DefEqTransformations
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Tactic.Module
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Normed.Operator.NNNorm
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpOperators
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.FiniteProduct
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.ShiftedTame
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeInterval
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+
+@[expose] public section
 
 section
 noncomputable section
@@ -34,7 +38,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private def coordinateMultiplication
+def coordinateMultiplication
     {ι X : Type*} [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]
     (m : X →L[ℝ] X →L[ℝ] X) :
     X →L[ℝ] PiLp 2 (fun _ : ι => X) →L[ℝ] PiLp 2 (fun _ : ι => X) :=
@@ -267,15 +271,15 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private abbrev CircleHs
+abbrev CircleHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :=
   TensorHs g 0 0 a
 
-private abbrev CircleHsPi
+abbrev CircleHsPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (ι : Type*) (a : ℝ) :=
   PiLp 2 (fun _ : ι => CircleHs g a)
 
-private def circleHsPiInclusion
+def circleHsPiInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (ι : Type*) [hι : Fintype ι] {a b : ℝ} (hab : a ≤ b) :
     CircleHsPi g ι b →L[ℝ] CircleHsPi g ι a :=
@@ -786,7 +790,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private def circleHsPiCongr
+def circleHsPiCongr
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (ι : Type*) [Fintype ι] {a b : ℝ} (h : a = b) :
     PiLp 2 (fun _ : ι => TensorHs g 0 0 a) ≃ₗᵢ[ℝ]
@@ -907,12 +911,12 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-private local instance scalarTensorHsNormedSpace
+local instance AddCircleShiftedCoefficients.instNeZeroNatFinrankReal_differentialGeometry_3 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
+local instance AddCircleShiftedCoefficients.scalarTensorHsNormedSpace
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     NormedSpace ℝ (TensorHs g 0 0 a) := inferInstance
 variable {ι : Type*} [Fintype ι]
-private local instance vectorTensorHsNormedSpace
+local instance AddCircleShiftedCoefficients.vectorTensorHsNormedSpace
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
 

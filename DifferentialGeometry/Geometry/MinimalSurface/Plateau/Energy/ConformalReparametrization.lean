@@ -1,12 +1,18 @@
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.RingTheory.Complex
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
-import Mathlib.Analysis.Complex.OperatorNorm
-import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Conformal
+module
+
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Conformal
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 noncomputable section
 

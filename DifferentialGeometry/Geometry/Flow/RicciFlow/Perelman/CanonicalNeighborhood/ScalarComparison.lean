@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -99,7 +103,7 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 variable [T2Space M'] [BoundarylessManifold I M']
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ScalarComparison.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem metricScalarAt_eq_sum_ricciTensor
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -445,7 +449,7 @@ variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 variable [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance instCompleteSpaceScalarComparison : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem modelComparison_scalar_sub_le_of_ricciBound

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ variable {E F H G M N : Type*}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance instMeasurableSpaceImageVolume : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 private local instance (U : Opens M) : MeasurableSpace U := borel U
 private local instance (U : Opens M) : BorelSpace U := ⟨rfl⟩

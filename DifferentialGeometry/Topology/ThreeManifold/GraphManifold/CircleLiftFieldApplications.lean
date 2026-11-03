@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftField
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftField
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
+
+@[expose] public section
 
 set_option autoImplicit false
 

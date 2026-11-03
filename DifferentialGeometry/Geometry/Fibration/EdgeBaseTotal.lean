@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

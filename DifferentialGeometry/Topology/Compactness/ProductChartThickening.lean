@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Topology.Compactness.FiniteSeparation
-import DifferentialGeometry.Topology.Compactness.TimeInterval
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Compactness.FiniteSeparation
+public import DifferentialGeometry.Topology.Compactness.TimeInterval
+
+@[expose] public section
 
 noncomputable section
 

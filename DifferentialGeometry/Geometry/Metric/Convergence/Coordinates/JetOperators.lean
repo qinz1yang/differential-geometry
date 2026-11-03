@@ -1,9 +1,12 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Jet
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformParameter
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Jet
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformParameter
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance coordinateJetC1 : IsManifold I 1 M :=
+local instance coordinateJetC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 private theorem chartGramPi_smooth (g : SmoothRiemannianMetric I M) (p : M)

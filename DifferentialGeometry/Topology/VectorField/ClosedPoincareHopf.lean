@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.ClosedMorseReference
-import DifferentialGeometry.Topology.VectorField.IndexComparison
+module
+
+public import DifferentialGeometry.Topology.VectorField.ClosedMorseReference
+public import DifferentialGeometry.Topology.VectorField.IndexComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

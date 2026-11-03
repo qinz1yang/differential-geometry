@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

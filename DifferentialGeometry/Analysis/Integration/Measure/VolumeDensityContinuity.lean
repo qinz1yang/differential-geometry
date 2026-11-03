@@ -1,5 +1,9 @@
-import Mathlib.Topology.Instances.Matrix
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+
+@[expose] public section
 
 noncomputable section
 

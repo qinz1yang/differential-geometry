@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.SixElementHolonomy
-import DifferentialGeometry.Geometry.Thurston.CyclicRaw
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.SixElementHolonomy
+public import DifferentialGeometry.Geometry.Thurston.CyclicRaw
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 section
 

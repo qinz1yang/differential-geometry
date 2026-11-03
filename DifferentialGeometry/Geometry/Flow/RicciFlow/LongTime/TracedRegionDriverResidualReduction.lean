@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlabScalarLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformDepthExtensionDriverResidualOnTerminalSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualDefinitions
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlabScalarLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformDepthExtensionDriverResidualOnTerminalSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualDefinitions
+
+@[expose] public section
 
 set_option autoImplicit false
 

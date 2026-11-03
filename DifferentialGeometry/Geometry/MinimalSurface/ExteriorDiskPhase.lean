@@ -1,8 +1,12 @@
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
-import DifferentialGeometry.Topology.Manifold.AddCircle.RegularLiftExtension
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
+public import DifferentialGeometry.Topology.Manifold.AddCircle.RegularLiftExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

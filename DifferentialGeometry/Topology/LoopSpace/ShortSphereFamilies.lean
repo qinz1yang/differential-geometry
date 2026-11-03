@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homotopy.SphereVanishing
-import DifferentialGeometry.Topology.LoopSpace.RegularFamily
-import DifferentialGeometry.Topology.LoopSpace.ShortFamilies
+module
+
+public import DifferentialGeometry.Topology.Homotopy.SphereVanishing
+public import DifferentialGeometry.Topology.LoopSpace.RegularFamily
+public import DifferentialGeometry.Topology.LoopSpace.ShortFamilies
+
+@[expose] public section
 
 noncomputable section
 

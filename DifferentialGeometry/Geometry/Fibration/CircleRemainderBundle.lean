@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundle
-import DifferentialGeometry.Geometry.Fibration.CircleRemainder
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundle
+public import DifferentialGeometry.Geometry.Fibration.CircleRemainder
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

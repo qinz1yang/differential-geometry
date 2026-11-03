@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 set_option autoImplicit false
 

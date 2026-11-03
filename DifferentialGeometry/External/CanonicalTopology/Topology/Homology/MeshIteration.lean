@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionMesh
-import Mathlib.Algebra.Order.Archimedean.Basic
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionMesh
+public import Mathlib.Algebra.Order.Archimedean.Basic
+
+@[expose] public section
 
 /-! # Finite original chains and iterated geometric mesh shrinking -/
 

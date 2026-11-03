@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.GlobalImageLineFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.GlobalImageLineFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
+
+@[expose] public section
 
 noncomputable section
 

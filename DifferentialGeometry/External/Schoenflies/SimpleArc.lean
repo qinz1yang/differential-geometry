@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.OverlayGraph
-import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
+module
+
+public import DifferentialGeometry.External.Schoenflies.OverlayGraph
+public import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
+
+@[expose] public section
 
 /-!
 # Simple polygonal arcs

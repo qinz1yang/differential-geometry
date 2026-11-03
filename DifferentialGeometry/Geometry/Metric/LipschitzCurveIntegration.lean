@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
-import DifferentialGeometry.Geometry.Metric.LipschitzCurves
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+module
+
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+
+@[expose] public section
 
 noncomputable section
 

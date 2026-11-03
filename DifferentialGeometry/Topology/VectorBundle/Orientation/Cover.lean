@@ -1,6 +1,10 @@
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Topology.Covering.Basic
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.Covering.Basic
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

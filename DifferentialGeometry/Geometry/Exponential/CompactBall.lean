@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.CompactBall
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.CompactBall
+public import DifferentialGeometry.Geometry.Exponential.Defs
+public import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
+
+@[expose] public section
 
 noncomputable section
 

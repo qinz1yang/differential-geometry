@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [IsManifold J ∞ N]
 
 omit [FiniteDimensional Real E] [FiniteDimensional Real F] in
-private theorem prodInner_symm
+theorem prodInner_symm
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x : M × N) (v w : TangentSpace (I.prod J) x) :
     (localPullInner (I := I.prod J) (J := I) g Prod.fst x +
@@ -37,7 +41,7 @@ private theorem prodInner_symm
   exact congrArg₂ (· + ·) (g.symm x.1 v.1 w.1) (h.symm x.2 v.2 w.2)
 
 omit [FiniteDimensional Real E] [FiniteDimensional Real F] in
-private theorem prodInner_pos
+theorem prodInner_pos
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x : M × N) (v : TangentSpace (I.prod J) x) (hv : v ≠ 0) :
     0 < (localPullInner (I := I.prod J) (J := I) g Prod.fst x +

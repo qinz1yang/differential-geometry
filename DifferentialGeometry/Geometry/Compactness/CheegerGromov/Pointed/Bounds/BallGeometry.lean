@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.LocalJetSubsequence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.LocalJetSubsequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

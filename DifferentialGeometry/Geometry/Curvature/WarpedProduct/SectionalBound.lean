@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SplitPlane
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Metric.CompactUniformity
+
+@[expose] public section
 
 set_option autoImplicit false
 

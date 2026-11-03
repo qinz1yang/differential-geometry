@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalHalves
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalHalves
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -81,7 +85,7 @@ structure EmbeddedSphereNormalChart
   neighborhood_inter_range_subset_image :
     neighborhood ∩ Set.range e ⊆ e '' normalForm.domChart.source
 
-private noncomputable def toEmbeddedSphereNormalChart
+noncomputable def toEmbeddedSphereNormalChart
     [ChartedSpace EuclideanThree N] {e : SphereTwo → N} {x : SphereTwo}
     (c : DifferentialGeometry.Manifold.EmbeddedHypersurface.EmbeddedHypersurfaceNormalChart
       (m := 2) e x) :

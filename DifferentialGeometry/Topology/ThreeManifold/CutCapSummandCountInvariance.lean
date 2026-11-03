@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+
+@[expose] public section
 
 noncomputable section
 

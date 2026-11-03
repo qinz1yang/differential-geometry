@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+module
+
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+@[expose] public section
 
 open scoped ContDiff
 

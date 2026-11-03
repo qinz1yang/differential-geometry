@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleMonotone
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleMonotone
+
+@[expose] public section
 
 set_option autoImplicit false
 

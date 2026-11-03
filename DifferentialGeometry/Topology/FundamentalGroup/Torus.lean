@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
-private noncomputable def euclideanCircleHomeomorph :
+noncomputable def euclideanCircleHomeomorph :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ Circle :=
   (Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
     change z ∈ Metric.sphere (0 : ℂ) 1 ↔

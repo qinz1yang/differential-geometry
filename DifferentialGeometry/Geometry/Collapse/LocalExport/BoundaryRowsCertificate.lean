@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExit
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfSourceBufferedDecomposition
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroDomainsOfSelectedCores
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExit
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfSourceBufferedDecomposition
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroDomainsOfSelectedCores
+
+@[expose] public section
 
 set_option autoImplicit false
 

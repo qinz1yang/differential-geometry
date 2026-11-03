@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatInput
-import Mathlib.Analysis.Complex.Trigonometric
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatInput
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

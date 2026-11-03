@@ -1,6 +1,10 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.ClosedCover
-import DifferentialGeometry.Topology.Simplex.Skeleton
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.ClosedCover
+public import DifferentialGeometry.Topology.Simplex.Skeleton
+
+@[expose] public section
 
 noncomputable section
 

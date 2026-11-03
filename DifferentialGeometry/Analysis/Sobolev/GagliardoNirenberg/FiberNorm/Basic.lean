@@ -1,11 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Lowering
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.DiscreteLogConvexity
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.HolderIntegrability
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.DiscreteLogConvexity
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.HolderIntegrability
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)

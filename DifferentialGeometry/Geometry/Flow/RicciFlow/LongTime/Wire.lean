@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarToCanonical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarToCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

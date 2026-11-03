@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+
+@[expose] public section
 
 open Filter
 open scoped Topology

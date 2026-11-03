@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Group.Uniform
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
-import DifferentialGeometry.Analysis.Parabolic.ScalarComparison
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
+public import DifferentialGeometry.Analysis.Parabolic.ScalarComparison
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

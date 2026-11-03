@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 

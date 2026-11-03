@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,8 +19,7 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-open private exceptional_mem_inner_window from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exceptional_mem_inner_window)
 
 theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)

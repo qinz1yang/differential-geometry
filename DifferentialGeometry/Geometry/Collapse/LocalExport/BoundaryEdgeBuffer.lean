@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitness
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSmoothEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitness
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSmoothEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

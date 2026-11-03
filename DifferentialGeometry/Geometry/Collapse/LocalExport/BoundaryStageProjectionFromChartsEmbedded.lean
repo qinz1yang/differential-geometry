@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
+
+@[expose] public section
 
 set_option autoImplicit false
 

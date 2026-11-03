@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistance
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

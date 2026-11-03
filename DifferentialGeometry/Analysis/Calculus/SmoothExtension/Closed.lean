@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.Calculus.ContDiff.Comp
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientSourceRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientSourceRegularity
+
+@[expose] public section
 
 noncomputable section
 

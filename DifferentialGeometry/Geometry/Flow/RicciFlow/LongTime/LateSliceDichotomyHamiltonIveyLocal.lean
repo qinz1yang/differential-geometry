@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLocal
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLocal
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Algebra.Field.Periodic
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannPerturbation
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import DifferentialGeometry.Geometry.Connection.Hessian.Geodesic
+module
+
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Algebra.Field.Periodic
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannPerturbation
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Geometry.Connection.Hessian.Geodesic
+
+@[expose] public section
 
 noncomputable section
 

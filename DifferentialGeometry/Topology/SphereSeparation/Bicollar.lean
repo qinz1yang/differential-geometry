@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.SphereSeparation.LocalSides
-import DifferentialGeometry.Topology.SphereSeparation.SameDimension
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.SphereSeparation.LocalSides
+public import DifferentialGeometry.Topology.SphereSeparation.SameDimension
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

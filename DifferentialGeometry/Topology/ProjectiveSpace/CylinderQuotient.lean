@@ -1,10 +1,14 @@
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.ApplyFun
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+module
+
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Tactic.ApplyFun
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Topology.Manifold.Quotient
+public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ def cylinderDiagonal :
       Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real :=
   fun x => (-x.1, -x.2)
 
-private noncomputable def roundTwoSphereAntipodalDiffeomorph :
+noncomputable def roundTwoSphereAntipodalDiffeomorph :
     Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 ≃ₘ⟮𝓡 2, 𝓡 2⟯
       Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 := by
   let : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) :=

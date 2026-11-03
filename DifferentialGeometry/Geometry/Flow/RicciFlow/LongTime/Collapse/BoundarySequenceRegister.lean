@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOver
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
+
+@[expose] public section
 
 set_option autoImplicit false
 

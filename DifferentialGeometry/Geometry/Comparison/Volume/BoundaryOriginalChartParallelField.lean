@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallel
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorphApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsReordered
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorphApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsReordered
+
+@[expose] public section
 
 set_option autoImplicit false
 

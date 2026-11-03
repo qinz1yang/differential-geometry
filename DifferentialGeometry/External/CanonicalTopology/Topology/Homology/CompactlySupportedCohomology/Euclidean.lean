@@ -1,6 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanCompactHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.NormedLocalCapDuality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Cap
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanCompactHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.NormedLocalCapDuality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Cap
+
+@[expose] public section
+
 noncomputable section
 
 open TopologicalSpace Set Metric

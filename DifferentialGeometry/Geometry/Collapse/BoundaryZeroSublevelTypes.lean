@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCarrierWitnesses
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSuccessor
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroSublevelTypesCarrier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+
+@[expose] public section
 
 set_option autoImplicit false
 

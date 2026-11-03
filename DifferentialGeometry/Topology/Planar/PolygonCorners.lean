@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
+module
+
+public import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
+
+@[expose] public section
 
 open Set Metric
 

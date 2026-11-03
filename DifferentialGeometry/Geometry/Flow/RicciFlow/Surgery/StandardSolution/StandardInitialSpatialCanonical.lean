@@ -1,18 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.SpatialCapFrontier
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
-import DifferentialGeometry.Geometry.Neck.ScalarNormalization
-import DifferentialGeometry.Geometry.Neck.BallVolume
-import DifferentialGeometry.Geometry.Neck.SpatialIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialSpatialCanonical
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
 
-open private exists_compactDomain_of_cylinder_slab from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+public import DifferentialGeometry.Geometry.Neck.SpatialIsometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialSpatialCanonical
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 

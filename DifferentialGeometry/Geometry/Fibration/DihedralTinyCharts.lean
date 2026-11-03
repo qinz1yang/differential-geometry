@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
-import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

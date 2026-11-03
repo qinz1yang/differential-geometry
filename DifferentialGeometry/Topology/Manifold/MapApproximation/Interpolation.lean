@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ChartPatch.Interpolation
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartPatch.Interpolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

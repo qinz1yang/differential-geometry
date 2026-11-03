@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
-import DifferentialGeometry.Topology.Order.IntervalDistance
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+public import DifferentialGeometry.Topology.Order.IntervalDistance
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

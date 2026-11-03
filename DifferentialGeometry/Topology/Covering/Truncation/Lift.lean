@@ -1,10 +1,14 @@
-import Mathlib.Topology.Path
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Topology.Subpath
+module
+
+public import Mathlib.Topology.Path
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Topology.Subpath
+
+@[expose] public section
 
 noncomputable section
 

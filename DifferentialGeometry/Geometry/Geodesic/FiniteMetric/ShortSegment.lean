@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SegmentKernel
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SegmentKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

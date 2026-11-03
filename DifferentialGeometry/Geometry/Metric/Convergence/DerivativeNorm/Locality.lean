@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

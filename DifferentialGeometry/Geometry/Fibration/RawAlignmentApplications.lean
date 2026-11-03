@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.RawAlignment
+module
+
+public import DifferentialGeometry.Geometry.Fibration.RawAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

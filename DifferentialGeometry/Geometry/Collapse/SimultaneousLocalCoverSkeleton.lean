@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
-import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
-import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
+public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
+public import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
+
+@[expose] public section
 
 set_option autoImplicit false
 

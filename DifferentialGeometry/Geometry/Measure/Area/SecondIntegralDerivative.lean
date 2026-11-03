@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Measure.Area.Pullback
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
-import DifferentialGeometry.Topology.Diffeomorph.Flow
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.Measure.Area.Pullback
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

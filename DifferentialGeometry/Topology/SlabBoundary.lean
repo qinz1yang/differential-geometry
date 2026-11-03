@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Algebra.Module.LinearMap.DivisionRing
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.Tauto
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic.Tauto
+
+@[expose] public section
 
 open Set
 

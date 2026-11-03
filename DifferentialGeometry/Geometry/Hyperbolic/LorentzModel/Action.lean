@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Defs
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Center
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Defs
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Center
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

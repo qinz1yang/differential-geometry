@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityComplete
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityComplete
+
+@[expose] public section
 
 set_option autoImplicit false
 

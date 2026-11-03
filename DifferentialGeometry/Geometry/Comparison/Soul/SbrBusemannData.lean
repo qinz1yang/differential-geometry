@@ -1,7 +1,11 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Order.Compact
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Order.Compact
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

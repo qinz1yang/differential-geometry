@@ -1,9 +1,15 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrder
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.LowOrderRicciBounds
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.DimensionBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.DimensionBound
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -3852,7 +3858,7 @@ private theorem metricPrincipalDefect_pair_lip
       dsimp only [C]
       nlinarith [mul_nonneg hCt hN]
 
-private noncomputable def secondOrderCoefficientPathKernel
+noncomputable def secondOrderCoefficientPathKernel
     (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) {δ : ℝ}
     (hTδ : gFibreOpBound (I := I) (M := M) g
@@ -3865,7 +3871,7 @@ private noncomputable def secondOrderCoefficientPathKernel
     rhsDecompositionTop (I := I) (M := M) g T hTδ hZδ s +
       RicciDeTurckLowOrder.ricciDeTurckSelfTopOrderCoefficient (I := I) (M := M) g T hTδ hZδ s
 
-private theorem secondOrderCoefficientPathKernel_joint
+theorem secondOrderCoefficientPathKernel_joint
     (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) {δ : ℝ}
     (hδlt : δ < 1)

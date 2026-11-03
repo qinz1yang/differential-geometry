@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
+
+@[expose] public section
 
 noncomputable section
 

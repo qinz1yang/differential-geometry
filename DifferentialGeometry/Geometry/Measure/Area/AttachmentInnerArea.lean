@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
-import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+
+@[expose] public section
 
 noncomputable section
 

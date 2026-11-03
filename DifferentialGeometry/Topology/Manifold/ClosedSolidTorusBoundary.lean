@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusTwist
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusTwist
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

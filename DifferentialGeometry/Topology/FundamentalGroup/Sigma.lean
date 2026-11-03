@@ -1,6 +1,10 @@
-import Mathlib.Topology.Constructions
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+module
+
+public import Mathlib.Topology.Constructions
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

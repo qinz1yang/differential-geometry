@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativesJetBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Evolution.Curvature.MixedJetPolynomials
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.WorldBridges
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativesJetBridge
+import all Mathlib.Algebra.MonoidAlgebra.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

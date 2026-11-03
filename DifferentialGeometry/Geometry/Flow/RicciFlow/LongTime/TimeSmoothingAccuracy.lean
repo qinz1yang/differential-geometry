@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCoresEmpty
-import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCoresEmpty
+public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedIntegratedHarnack
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedIntegratedHarnack
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,16 +26,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance traceLimitTopology {D : RealTimeInterval}
+local instance traceLimitTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance traceLimitCharted {D : RealTimeInterval}
+local instance traceLimitCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance traceLimitSmooth {D : RealTimeInterval}
+local instance traceLimitSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance traceLimitC1 {D : RealTimeInterval}
+local instance traceLimitC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance traceLimitT2 {D : RealTimeInterval}
+local instance traceLimitT2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
 
 private local instance traceLimitSigma {D : RealTimeInterval}

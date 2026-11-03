@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

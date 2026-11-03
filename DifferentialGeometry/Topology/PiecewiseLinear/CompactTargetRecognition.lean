@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactFacePoset
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFacePoset
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
+
+@[expose] public section
 
 open Set
 

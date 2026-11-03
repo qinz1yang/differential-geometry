@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.BarrierProfile
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFlow
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.BarrierProfile
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFlow
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

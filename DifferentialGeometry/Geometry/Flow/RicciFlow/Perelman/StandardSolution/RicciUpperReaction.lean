@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciReaction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciReaction
+
+@[expose] public section
 
 set_option autoImplicit false
 

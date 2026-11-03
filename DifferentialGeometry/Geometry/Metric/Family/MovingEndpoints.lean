@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+
+@[expose] public section
 
 open Filter Manifold Set
 open scoped Manifold ContDiff Topology ENNReal

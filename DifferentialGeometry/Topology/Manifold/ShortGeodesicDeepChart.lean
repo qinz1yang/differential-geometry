@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarOfEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarOfEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

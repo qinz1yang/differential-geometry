@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
+public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTracelessHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 

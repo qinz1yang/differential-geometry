@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.CollarExtension
-import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZero
+module
+
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+public import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZero
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set

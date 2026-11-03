@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+
+@[expose] public section
 
 open Set Metric
 

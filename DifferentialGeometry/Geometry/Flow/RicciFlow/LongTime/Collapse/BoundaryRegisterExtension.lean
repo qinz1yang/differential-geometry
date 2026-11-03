@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
-import DifferentialGeometry.Geometry.Fibration.StageChainERow
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsequences
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterExt
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterExt
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectionalConcavity
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectionalConcavity
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

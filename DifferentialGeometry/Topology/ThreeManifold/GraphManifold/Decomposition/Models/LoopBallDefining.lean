@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallProfile
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallSupport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallProfile
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

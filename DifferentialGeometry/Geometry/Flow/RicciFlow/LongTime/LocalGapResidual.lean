@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapCutoffEstimates
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.PositiveShrink
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapCutoffEstimates
+public import DifferentialGeometry.Analysis.Calculus.PositiveShrink
+
+@[expose] public section
 
 set_option autoImplicit false
 

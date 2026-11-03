@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTranslationSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Curvature.ProductCurvature
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTranslationSlab
+public import DifferentialGeometry.Geometry.Curvature.ProductCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +28,7 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance ancientCylinderSphereDimension :
+local instance ancientCylinderSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance ancientCylinderSphereNonempty : Nonempty SphereTwo :=
   ⟨⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), by

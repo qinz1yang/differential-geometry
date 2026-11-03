@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+
+@[expose] public section
 
 noncomputable section
 

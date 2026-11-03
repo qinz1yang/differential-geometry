@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.Order.Hom.Set
-import Mathlib.Topology.Order.MonotoneContinuity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import DifferentialGeometry.Topology.Order.PeriodicHomeomorph
+module
+
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Order.Hom.Set
+public import Mathlib.Topology.Order.MonotoneContinuity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import DifferentialGeometry.Topology.Order.PeriodicHomeomorph
+
+@[expose] public section
 
 noncomputable section
 

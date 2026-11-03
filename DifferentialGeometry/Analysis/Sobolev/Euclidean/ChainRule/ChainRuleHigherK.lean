@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.Defs
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.Defs
+
+@[expose] public section
 
 noncomputable section
 

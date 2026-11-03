@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
+module
+
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
+import all DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,8 +19,7 @@ variable {V E W : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-open private bundleMapCovDeriv_curvature from
-  DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+open DifferentialGeometry.Geometry.Connection (bundleMapCovDeriv_curvature)
 
 @[simp]
 theorem pullbackConnectionForm_id

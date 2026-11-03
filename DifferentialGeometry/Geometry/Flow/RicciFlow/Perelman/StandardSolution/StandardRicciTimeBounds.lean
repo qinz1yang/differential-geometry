@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciTimeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.RicciTimeBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.RicciTimeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,11 +15,11 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardRicciTimeBounds.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem uniformStandardLifetime_ordinary_ricci_time_bound_positive
     (τ : ℝ) (hτ : 0 ≤ τ) (hlt : ENNReal.ofReal τ < uniformStandardLifetime) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ S : StandardSolution, ∀ t ∈ Ioc 0 τ, ∀ x : E3,
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ S : StandardSolution, ∀ t ∈ Ioc 0 τ, ∀ x : StandardRicciTimeBounds.E3,
       DifferentiableWithinAt ℝ (fun r => metricRicciAt (S.val.metric r) x)
         S.val.domain t ∧
       Real.sqrt (normSq0S (S.val.metric t) x 2
@@ -35,7 +38,7 @@ theorem uniformStandardLifetime_ordinary_ricci_time_bound_positive
   have hb := ricci_ordinary_time_derivative_bound S.val.toSolutionOn S.val.isSolutionOn
     ⟨t, hreg⟩ x C hC (fun k hk => hnorm S k hk t ⟨ht.1.le, ht.2⟩ x)
   exact hb.trans_eq (congrArg (fun d => ricciOrdinaryTimeBound d C)
-    (by simp : Module.finrank ℝ E3 = 3))
+    (by simp : Module.finrank ℝ StandardRicciTimeBounds.E3 = 3))
 
 end DifferentialGeometry.RicciFlow
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
-import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProduct
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

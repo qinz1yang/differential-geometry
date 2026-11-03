@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelAtlasBridge
-import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelAtlasBridge
+public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+
+@[expose] public section
 
 set_option autoImplicit false
 

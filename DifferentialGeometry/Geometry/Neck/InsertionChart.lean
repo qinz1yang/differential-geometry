@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.InsertionInput
+module
+
+public import DifferentialGeometry.Geometry.Neck.InsertionInput
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +12,9 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private abbrev InsertionChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev InsertionChart.IC := (𝓡 2).prod 𝓘(ℝ)
+private local instance : Fact (Module.finrank ℝ InsertionChart.E3 = 2 + 1) := ⟨by simp⟩
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -22,7 +26,7 @@ namespace normalizedDatum
 variable {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
 theorem controlledMap_isLocalDiffeomorph (d : normalizedDatum g x₀ δ k) :
-    IsLocalDiffeomorph IC I ∞ d.controlledMap := by
+    IsLocalDiffeomorph InsertionChart.IC I ∞ d.controlledMap := by
   apply isLocalDiffeomorph_of_injective_mfderiv d.controlledMap d.controlledMap_smooth
   · intro q v w hvw
     rw [controlledMap_mfderiv, controlledMap_mfderiv] at hvw
@@ -51,7 +55,7 @@ theorem center_mem_controlledImage (d : normalizedDatum g x₀ δ k) :
   exact d.center_eq
 
 def controlledChart (d : normalizedDatum g x₀ δ k) :
-    openCylinder δ⁻¹ ≃ₘ⟮IC, I⟯ d.controlledImage :=
+    openCylinder δ⁻¹ ≃ₘ⟮InsertionChart.IC, I⟯ d.controlledImage :=
   diffeomorphOntoImage d.controlledMap d.controlledMap_isLocalDiffeomorph
     d.controlledMap_isOpenEmbedding.injective
 
@@ -70,8 +74,8 @@ theorem controlledChart_symm_controlledMap (d : normalizedDatum g x₀ δ k)
   d.controlledChart.symm_apply_apply q
 
 theorem controlledChart_mfderiv (d : normalizedDatum g x₀ δ k) (q : openCylinder δ⁻¹)
-    (v : TangentSpace IC q) :
-    mfderiv IC I d.controlledChart q v = mfderiv IC I d.controlledMap q v := by
+    (v : TangentSpace InsertionChart.IC q) :
+    mfderiv InsertionChart.IC I d.controlledChart q v = mfderiv InsertionChart.IC I d.controlledMap q v := by
   have he : (Subtype.val : d.controlledImage → M) ∘ d.controlledChart = d.controlledMap := rfl
   rw [← he, mfderiv_comp q
     (contMDiff_subtype_val.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
@@ -95,8 +99,8 @@ theorem controlledMetric_eq_pullback_controlledChart (d : normalizedDatum g x₀
 
 private theorem controlledChart_mfderiv_symm (d : normalizedDatum g x₀ δ k)
     (p : d.controlledImage) (v : TangentSpace I p) :
-    mfderiv IC I d.controlledChart (d.controlledChart.symm p)
-      (mfderiv I IC d.controlledChart.symm p v) = v := by
+    mfderiv InsertionChart.IC I d.controlledChart (d.controlledChart.symm p)
+      (mfderiv I InsertionChart.IC d.controlledChart.symm p v) = v := by
   have hc := mfderiv_comp p
     (d.controlledChart.contMDiff.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
     (d.controlledChart.symm.contMDiff.mdifferentiableAt (by decide))

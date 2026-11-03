@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
-import DifferentialGeometry.Analysis.Calculus.SlopeLimits
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
+public import DifferentialGeometry.Analysis.Calculus.SlopeLimits
+
+@[expose] public section
 
 noncomputable section
 

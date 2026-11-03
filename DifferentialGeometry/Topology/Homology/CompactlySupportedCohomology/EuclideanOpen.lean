@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapBasis
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.EuclideanHomeomorph
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.VanishingBasis
-import DifferentialGeometry.Topology.OpenBox
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapBasis
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.EuclideanHomeomorph
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.VanishingBasis
+public import DifferentialGeometry.Topology.OpenBox
+
+@[expose] public section
 
 noncomputable section
 

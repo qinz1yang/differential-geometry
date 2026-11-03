@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Matrix.Diagonal
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Matrix.Diagonal
+
+@[expose] public section
 
 noncomputable section
 

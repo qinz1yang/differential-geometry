@@ -1,5 +1,9 @@
-import Mathlib.Topology.FiberBundle.Constructions
-import Mathlib.Algebra.Torsor.Basic
+module
+
+public import Mathlib.Topology.FiberBundle.Constructions
+public import Mathlib.Algebra.Torsor.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeDerivativeEquation
-import DifferentialGeometry.Analysis.Parabolic.Semilinear
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
+public import DifferentialGeometry.Analysis.Parabolic.Semilinear
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,11 +1,16 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def ballProfileCutoff (r : ℝ) : ℝ := Real.smoothTransition (32 * (19 / 16 - r))
+def ballProfileCutoff (r : ℝ) : ℝ := Real.smoothTransition (32 * (19 / 16 - r))
 
 def loopBallProfile (r : ℝ) : ℝ := -1 + ballProfileCutoff r * (17 - 16 * r)
 

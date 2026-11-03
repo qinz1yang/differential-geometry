@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeFace
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeFace
+
+@[expose] public section
 
 open Set
 open DifferentialGeometry.Analysis.Convex

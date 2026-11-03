@@ -1,4 +1,24 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TriangleEdges
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TriangleEdges
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Convex.ConvexSpace.Defs
+import all Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-! # Exact ordered barycentric faces of the original planar triangle -/
 

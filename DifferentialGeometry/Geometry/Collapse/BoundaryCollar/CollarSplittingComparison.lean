@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightChordEstimate
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
-import DifferentialGeometry.Geometry.Comparison.MeanValue
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightChordEstimate
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
+public import DifferentialGeometry.Geometry.Comparison.MeanValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
-import DifferentialGeometry.Topology.Connected.ComponentFilling
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
+public import DifferentialGeometry.Topology.Connected.ComponentFilling
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

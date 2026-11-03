@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 

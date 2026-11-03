@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.ChartConvergence
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.ChartConvergence
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

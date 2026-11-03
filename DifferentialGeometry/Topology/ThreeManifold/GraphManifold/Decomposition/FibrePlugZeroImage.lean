@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSignSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSignSides
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
+
+@[expose] public section
 
 set_option autoImplicit false
 

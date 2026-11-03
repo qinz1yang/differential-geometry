@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Convex.Radon
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
+module
+
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

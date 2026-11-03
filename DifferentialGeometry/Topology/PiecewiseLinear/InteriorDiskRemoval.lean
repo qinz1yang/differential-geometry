@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.InnerFirstMotionStep
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskTraceDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetFirstDiskCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnerFirstMotionStep
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskTraceDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetFirstDiskCancellation
+
+@[expose] public section
 
 open Set Topology
 

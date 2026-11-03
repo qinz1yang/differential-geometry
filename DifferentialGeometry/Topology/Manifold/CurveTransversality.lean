@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+@[expose] public section
 
 noncomputable section
 

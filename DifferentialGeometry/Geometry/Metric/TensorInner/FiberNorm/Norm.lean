@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+
+@[expose] public section
 
 noncomputable section
 

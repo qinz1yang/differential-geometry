@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Constructions
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,17 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.BoundedGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.NoncollapseInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.Compatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Blowup
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.NoncollapseInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Blowup
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.BoundedGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.Compatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Blowup
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -43,7 +43,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
-private theorem srm_eq_of_inner
+theorem srm_eq_of_inner
     {g g' : SmoothRiemannianMetric I M}
     (h : ∀ (x : M) (v w : TangentSpace I x),
       g.inner x v w = g'.inner x v w) :
@@ -57,7 +57,7 @@ private theorem srm_eq_of_inner
   subst hi
   rfl
 
-private def hamiltonCommonD :
+def hamiltonCommonD :
     DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
   DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed
     (-(hamiltonReferenceRadius ^ 2)) 0 (neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius))
@@ -65,14 +65,14 @@ private def hamiltonCommonD :
 def hamiltonShiLeft : Real :=
   -(2 * hamiltonReferenceRadius ^ 2)
 
-private noncomputable def hamiltonWinStart
+noncomputable def hamiltonWinStart
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius) : Nat :=
   Classical.choose hwindow
 
-private noncomputable def hamiltonBufStart
+noncomputable def hamiltonBufStart
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M)
@@ -119,7 +119,7 @@ theorem hamiltonBuf_spec
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_car_subset
+theorem hamilton_car_subset
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
@@ -167,7 +167,7 @@ private theorem hamilton_car_subset
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_regularity_subset
+theorem hamilton_regularity_subset
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
@@ -332,7 +332,7 @@ theorem hamilton_shi_car
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_shi_regularity
+theorem hamilton_shi_regularity
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
@@ -976,7 +976,7 @@ theorem hamilton_limit_is_solution
   · simpa only [hcarrier] using hrm04Cont
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem nablaK_restrict
+theorem nablaK_restrict
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (k : Nat) (t : Real) (x : M) :

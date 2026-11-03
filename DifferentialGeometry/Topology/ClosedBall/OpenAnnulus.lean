@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

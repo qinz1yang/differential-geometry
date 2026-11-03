@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Quotient
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Topology.Attachment.Defs
+module
+
+public import Mathlib.Topology.Homeomorph.Quotient
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Topology.Attachment.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

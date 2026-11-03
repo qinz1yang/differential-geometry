@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+
+@[expose] public section
 
 set_option autoImplicit false
 

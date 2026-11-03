@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
-import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
+public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
+
+@[expose] public section
 
 set_option autoImplicit false
 

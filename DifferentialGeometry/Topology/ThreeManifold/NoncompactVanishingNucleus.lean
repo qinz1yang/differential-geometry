@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingFrontier
-import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingFrontier
+public import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
+
+@[expose] public section
 
 noncomputable section
 

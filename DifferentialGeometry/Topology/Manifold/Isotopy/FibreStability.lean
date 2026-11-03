@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

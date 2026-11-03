@@ -1,9 +1,13 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Topology.MetricSpace.CompactMargin
-import DifferentialGeometry.Geometry.Submersion.Open
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.MetricSpace.CompactMargin
+public import DifferentialGeometry.Geometry.Submersion.Open
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyProduct
-import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
-import DifferentialGeometry.Topology.Homology.SmallChains.Union
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+public import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyProduct
+public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
+public import DifferentialGeometry.Topology.Homology.SmallChains.Union
+
+@[expose] public section
 
 open Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
+
+@[expose] public section
 
 set_option autoImplicit false
 

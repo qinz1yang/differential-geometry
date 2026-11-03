@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
-import DifferentialGeometry.Geometry.Operator.CutoffSupport
+module
+
+public import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
+public import DifferentialGeometry.Geometry.Operator.CutoffSupport
+
+@[expose] public section
 
 noncomputable section
 

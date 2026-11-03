@@ -1,10 +1,15 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Product
+
+@[expose] public section
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private noncomputable def graphHeight (s a t : ℝ) : ℝ :=
+noncomputable def graphHeight (s a t : ℝ) : ℝ :=
   max (min t (max ((t - a) / 2) (2 * t - a)))
     (min (t + s) (max t (min (2 * t + a) ((t + a) / 2))))
 

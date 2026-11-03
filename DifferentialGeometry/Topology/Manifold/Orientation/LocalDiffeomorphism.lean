@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

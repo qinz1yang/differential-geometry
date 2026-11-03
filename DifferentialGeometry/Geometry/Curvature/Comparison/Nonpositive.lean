@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+
+@[expose] public section
 
 noncomputable section
 

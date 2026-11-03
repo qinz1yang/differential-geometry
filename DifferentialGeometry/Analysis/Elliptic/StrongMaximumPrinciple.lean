@@ -1,13 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
-import DifferentialGeometry.External.DeGiorgi.StrongMinimum
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
+public import DifferentialGeometry.External.DeGiorgi.StrongMinimum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

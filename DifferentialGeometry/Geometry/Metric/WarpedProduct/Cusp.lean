@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
-import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

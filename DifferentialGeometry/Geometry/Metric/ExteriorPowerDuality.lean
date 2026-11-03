@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.BundleAlternating
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.BundleAlternating
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,17 +14,17 @@ namespace exteriorPower
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private instance alternatingFiniteDimensional (k : ℕ) :
+instance alternatingFiniteDimensional (k : ℕ) :
     FiniteDimensional ℝ (E [⋀^Fin k]→L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
     (Module.finBasis ℝ E)).finiteDimensional_of_finite
 
-private def evaluationLinearMap (k : ℕ) :
+def evaluationLinearMap (k : ℕ) :
     (⋀[ℝ]^k E) →ₗ[ℝ] (E [⋀^Fin k]→L[ℝ] ℝ) →ₗ[ℝ] ℝ :=
   (alternatingMapLinearEquiv.toLinearMap.comp
     (ContinuousAlternatingMap.toAlternatingMapLinear (R := ℝ))).flip
 
-private theorem evaluationLinearMap_injective (k : ℕ) :
+theorem evaluationLinearMap_injective (k : ℕ) :
     Function.Injective (evaluationLinearMap (E := E) k) := by
   intro u v h
   have heq (w : ⋀[ℝ]^k E) : ⟪w, u⟫ = ⟪w, v⟫ := by

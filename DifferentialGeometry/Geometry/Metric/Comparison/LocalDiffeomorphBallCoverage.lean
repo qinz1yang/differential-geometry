@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallImageLower
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallImageLower
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

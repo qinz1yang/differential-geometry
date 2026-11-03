@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
+
+@[expose] public section
 
 set_option autoImplicit false
 

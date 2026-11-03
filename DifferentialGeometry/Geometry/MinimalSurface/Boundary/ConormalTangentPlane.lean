@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

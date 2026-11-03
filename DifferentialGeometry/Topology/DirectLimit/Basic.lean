@@ -1,7 +1,12 @@
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 set_option autoImplicit false
 

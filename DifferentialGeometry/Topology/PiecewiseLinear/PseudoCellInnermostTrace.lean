@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralTrace
-import DifferentialGeometry.Topology.Cell.Jordan
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralTrace
+public import DifferentialGeometry.Topology.Cell.Jordan
+
+@[expose] public section
 
 open Set Topology
 

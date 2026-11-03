@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
+public import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Topology.Metric.CompactUniformity
+
+@[expose] public section
 
 set_option autoImplicit false
 

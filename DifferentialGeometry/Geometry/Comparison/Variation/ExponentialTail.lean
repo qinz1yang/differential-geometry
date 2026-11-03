@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
-import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
+
+@[expose] public section
 
 noncomputable section
 

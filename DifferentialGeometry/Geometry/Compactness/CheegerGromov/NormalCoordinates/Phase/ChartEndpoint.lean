@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.GeodesicRealization
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Geodesic
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.GeodesicRealization
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Geodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

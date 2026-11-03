@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Analysis.Calculus.Normed.BasisBilinear
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+public import DifferentialGeometry.Analysis.Calculus.Normed.BasisBilinear
+
+@[expose] public section
 
 open scoped Manifold BigOperators ContDiff
 

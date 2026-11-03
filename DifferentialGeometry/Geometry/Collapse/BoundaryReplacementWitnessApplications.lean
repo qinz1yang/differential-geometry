@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

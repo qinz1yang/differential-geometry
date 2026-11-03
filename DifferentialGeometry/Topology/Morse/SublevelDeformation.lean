@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Topology.Homotopy.EquivUnder
-import DifferentialGeometry.Topology.Manifold.RegularLevel.DescendingField
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Homotopy.EquivUnder
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.DescendingField
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Geometry.Comparison.MetricTransfer
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
+public import DifferentialGeometry.Geometry.Comparison.LineSplitting
+public import DifferentialGeometry.Geometry.Comparison.MetricTransfer
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter Topology

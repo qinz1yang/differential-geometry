@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceParametrization
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceParametrization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+
+@[expose] public section
 
 set_option autoImplicit false
 

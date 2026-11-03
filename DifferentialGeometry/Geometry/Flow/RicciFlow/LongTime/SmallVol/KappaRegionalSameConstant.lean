@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaRegionalNoncollapsingTower
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaRegionalNoncollapsingTower
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.Point
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Point
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

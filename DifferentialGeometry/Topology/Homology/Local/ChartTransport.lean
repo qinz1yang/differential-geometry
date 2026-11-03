@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Local.CompactEuclidean
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.CompactEuclidean
+
+@[expose] public section
 
 open CategoryTheory Limits Metric
 

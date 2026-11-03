@@ -1,6 +1,10 @@
-import Mathlib.Topology.Gluing
-import Mathlib.Topology.Compactness.SigmaCompact
-import DifferentialGeometry.Topology.Attachment.TransitionGluing
+module
+
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import DifferentialGeometry.Topology.Attachment.TransitionGluing
+
+@[expose] public section
 
 open Set
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 open Set
 

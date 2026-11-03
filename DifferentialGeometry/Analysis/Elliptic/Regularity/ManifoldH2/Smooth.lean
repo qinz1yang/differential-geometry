@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
+
+@[expose] public section
 
 noncomputable section
 

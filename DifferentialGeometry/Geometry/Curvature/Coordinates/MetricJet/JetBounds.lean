@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 

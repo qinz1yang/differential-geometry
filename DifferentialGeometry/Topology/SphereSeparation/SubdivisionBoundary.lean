@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionAlternative
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
+
+@[expose] public section
 
 set_option autoImplicit false
 

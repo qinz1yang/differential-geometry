@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Normed.Module.RCLike.Basic
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import DifferentialGeometry.Topology.Homeomorph.SphereExtension
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import DifferentialGeometry.Topology.Homeomorph.SphereExtension
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Rolle
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Rolle
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 open Set Topology
 

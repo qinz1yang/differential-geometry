@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.AlignedEuclideanCoordinates
-import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AlignedEuclideanCoordinates
+public import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

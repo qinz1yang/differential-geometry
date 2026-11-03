@@ -1,4 +1,19 @@
-import DifferentialGeometry.Topology.VectorField.CollarIndex
+module
+
+public import DifferentialGeometry.Topology.VectorField.CollarIndex
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set
@@ -9,7 +24,7 @@ open DifferentialGeometry.LocalDegree
 variable {d : ℕ} {H M : Type*} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M] (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (d + 1))) H)
 
-private def productCoordinateDiffeomorph (d : ℕ) :
+def productCoordinateDiffeomorph (d : ℕ) :
     Diffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 2)))
       ((𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1)))).prod 𝓘(ℝ, ℝ))
       (EuclideanSpace ℝ (Fin (d + 2))) (EuclideanSpace ℝ (Fin (d + 1)) × ℝ) 1 where
@@ -21,7 +36,7 @@ private def productCoordinateDiffeomorph (d : ℕ) :
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     exact (euclideanProductChart d).symm.contDiff.contMDiff
 
-private def productWithIdentity
+def productWithIdentity
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I
       (EuclideanSpace ℝ (Fin (d + 1))) M 1) :
     PartialDiffeomorph ((𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1)))).prod 𝓘(ℝ, ℝ))
@@ -42,12 +57,12 @@ def collarParametrization
 theorem collarParametrization_apply
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I
       (EuclideanSpace ℝ (Fin (d + 1))) M 1) (z : EuclideanSpace ℝ (Fin (d + 2))) :
-    collarParametrization I f z = (f (euclideanProductChart d z).1, (euclideanProductChart d z).2) := rfl
+    collarParametrization I f z = (f (euclideanProductChart d z).1, (euclideanProductChart d z).2) := (rfl)
 
 theorem collarParametrization_symm_apply
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I
       (EuclideanSpace ℝ (Fin (d + 1))) M 1) (p : M × ℝ) :
-    (collarParametrization I f).symm p = euclideanProductPoint d (f.symm p.1) p.2 := rfl
+    (collarParametrization I f).symm p = euclideanProductPoint d (f.symm p.1) p.2 := (rfl)
 
 theorem collarParametrization_mem_source
     (f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I

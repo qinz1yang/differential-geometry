@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Calculus.LogNorm
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 noncomputable section
 

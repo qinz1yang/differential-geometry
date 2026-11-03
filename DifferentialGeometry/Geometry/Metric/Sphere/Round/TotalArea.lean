@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Area
-import DifferentialGeometry.Topology.Manifold.SphereDirection
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Area
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +20,7 @@ namespace DifferentialGeometry.Geometry
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+instance TotalArea.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private instance : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
 
 private local instance : MeasurableSpace E2 := borel E2

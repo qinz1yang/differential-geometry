@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
-import DifferentialGeometry.Geometry.Curvature.UniformSectionalBound
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
+public import DifferentialGeometry.Geometry.Curvature.UniformSectionalBound
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.Analysis.Normed.Operator.Prod
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphVariableRemainder
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphVariableRemainder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

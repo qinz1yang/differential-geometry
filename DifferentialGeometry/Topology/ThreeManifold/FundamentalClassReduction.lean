@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
+
+@[expose] public section
 
 noncomputable section
 

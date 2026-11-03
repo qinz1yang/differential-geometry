@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.LocallyPolygonal
-import DifferentialGeometry.External.Schoenflies.PolygonalCarrier
+module
+
+public import DifferentialGeometry.External.Schoenflies.LocallyPolygonal
+public import DifferentialGeometry.External.Schoenflies.PolygonalCarrier
+
+@[expose] public section
 
 /-!
 # Local polygonal connectedness, in the form brick B7 consumes

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
+
+@[expose] public section
 
 set_option autoImplicit false
 

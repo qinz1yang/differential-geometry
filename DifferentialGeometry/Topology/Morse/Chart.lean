@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 

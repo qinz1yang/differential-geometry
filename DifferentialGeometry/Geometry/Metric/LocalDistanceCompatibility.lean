@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Path.Variation
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Metric.Path.Variation
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicLipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.ScaledLocalComposition
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestTangentCorrectionAllJets
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ScaledLocalComposition
+public import DifferentialGeometry.Analysis.InnerProductSpace.NearestTangentCorrectionAllJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

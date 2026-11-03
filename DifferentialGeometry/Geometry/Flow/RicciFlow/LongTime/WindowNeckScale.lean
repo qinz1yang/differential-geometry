@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.DistanceRateBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
-import DifferentialGeometry.Analysis.Asymptotics.Composition
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.DistanceRateBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
+public import DifferentialGeometry.Analysis.Asymptotics.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 

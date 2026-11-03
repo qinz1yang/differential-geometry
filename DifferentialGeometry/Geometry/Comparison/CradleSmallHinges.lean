@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CradleComparison
-import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CradleComparison
+public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

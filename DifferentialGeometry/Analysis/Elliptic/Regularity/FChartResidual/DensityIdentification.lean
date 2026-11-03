@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
+public import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.HigherOrder
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
+
+@[expose] public section
 
 noncomputable section
 

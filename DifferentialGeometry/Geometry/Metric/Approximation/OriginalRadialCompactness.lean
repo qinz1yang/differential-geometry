@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduct
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCalibration
-import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduct
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCalibration
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

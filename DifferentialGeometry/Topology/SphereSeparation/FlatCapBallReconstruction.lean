@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.FlatCapAbsorption
-import DifferentialGeometry.Topology.SphereSeparation.FlatCapReconstruction
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.FlatCapAbsorption
+public import DifferentialGeometry.Topology.SphereSeparation.FlatCapReconstruction
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

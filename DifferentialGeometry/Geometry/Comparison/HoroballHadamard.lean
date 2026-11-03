@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+module
+
+public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Formula
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Formula
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

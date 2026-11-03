@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUpperSemicontinuity
-import DifferentialGeometry.Analysis.Order.FirstExitWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUpperSemicontinuity
+public import DifferentialGeometry.Analysis.Order.FirstExitWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
+
+@[expose] public section
 
 set_option autoImplicit false
 

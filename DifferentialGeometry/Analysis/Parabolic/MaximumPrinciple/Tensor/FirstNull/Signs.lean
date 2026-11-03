@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

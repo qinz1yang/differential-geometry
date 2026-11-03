@@ -1,6 +1,10 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Cylinder
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.Cylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

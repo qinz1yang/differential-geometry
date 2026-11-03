@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Analysis.Analytic.GaussianSmoothing
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.Analytic.GaussianSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

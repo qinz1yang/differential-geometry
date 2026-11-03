@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Order.Filter.IsBounded
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
-import DifferentialGeometry.Analysis.Integration.Integral.Selection
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interval.UniformConvergence
-import DifferentialGeometry.Topology.MetricSpace.CompactInterpolation
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Order.Filter.IsBounded
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+public import DifferentialGeometry.Analysis.Integration.Integral.Selection
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Interval.UniformConvergence
+public import DifferentialGeometry.Topology.MetricSpace.CompactInterpolation
+
+@[expose] public section
 
 noncomputable section
 

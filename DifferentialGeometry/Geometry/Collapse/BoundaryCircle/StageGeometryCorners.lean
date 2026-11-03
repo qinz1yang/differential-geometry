@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseCornerCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseCornerCharts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
+
+@[expose] public section
 
 set_option autoImplicit false
 

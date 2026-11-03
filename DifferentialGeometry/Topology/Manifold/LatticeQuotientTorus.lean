@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.Diffeomorph.FiniteProduct
-import DifferentialGeometry.Topology.Diffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
-import DifferentialGeometry.Topology.Manifold.AddCircle.PiQuotient
-import DifferentialGeometry.Topology.Quotient.LatticeCoordinates
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.Diffeomorph.FiniteProduct
+public import DifferentialGeometry.Topology.Diffeomorph.Product
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PiQuotient
+public import DifferentialGeometry.Topology.Quotient.LatticeCoordinates
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

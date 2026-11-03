@@ -1,6 +1,10 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Set

@@ -1,8 +1,30 @@
-import Mathlib.Basic.Sign.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+module
+
+public import Mathlib.Basic.Sign.Basic
+public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundaryArc
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCrosscut
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundaryArc
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCrosscut
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

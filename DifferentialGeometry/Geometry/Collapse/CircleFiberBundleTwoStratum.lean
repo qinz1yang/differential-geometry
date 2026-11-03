@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleFamily
-import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleSupport
-import DifferentialGeometry.Geometry.Collapse.RankStrata
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleFamily
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleSupport
+public import DifferentialGeometry.Geometry.Collapse.RankStrata
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

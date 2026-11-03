@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.ReplacementCentreDecisionApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.ReplacementCentreDecisionApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
+
+@[expose] public section
 
 noncomputable section
 
@@ -71,8 +73,8 @@ theorem eventually_exists_edge_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw C j hj q hq hηq htq hZ hS
-  obtain ⟨hΛ, -, -, -, hLΛ, -, -, hT, hσs, hσs1, -⟩ := C.std
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
+  obtain ⟨hΛ, -, -, -, hLΛ, -, -, hT, hσs, hσs1, -⟩ := C.1
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.2
   have hT' : 1000 * Δ ≤ T := by nlinarith
   have h1 := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
     hβ2 hb hbη hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hT' hσs hσs1 P j hj q hq hηq htq hZ hS

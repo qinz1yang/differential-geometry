@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.Geometry.Exponential.Flat.SmallRotations
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Geometry.Exponential.Flat.SmallRotations
+
+@[expose] public section
 
 set_option autoImplicit false
 

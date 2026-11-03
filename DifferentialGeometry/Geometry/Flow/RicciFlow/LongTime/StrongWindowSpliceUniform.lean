@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceGlue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCylinderCloseness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCylinderCloseness
+
+@[expose] public section
 
 set_option autoImplicit false
 

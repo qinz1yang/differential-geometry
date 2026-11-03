@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
-import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneConvolution
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+public import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneConvolution
+
+@[expose] public section
 
 noncomputable section
 

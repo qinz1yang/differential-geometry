@@ -1,6 +1,10 @@
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

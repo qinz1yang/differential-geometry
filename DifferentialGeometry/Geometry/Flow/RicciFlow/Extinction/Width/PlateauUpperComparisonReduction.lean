@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LeastAreaAttainment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
-import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LeastAreaAttainment
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Manifold.SphereDirection
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

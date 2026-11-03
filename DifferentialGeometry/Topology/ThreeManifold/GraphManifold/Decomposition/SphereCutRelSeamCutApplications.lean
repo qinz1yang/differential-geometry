@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelCutDataBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelSeamCut
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelCutDataBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelSeamCut
+
+@[expose] public section
 
 set_option autoImplicit false
 

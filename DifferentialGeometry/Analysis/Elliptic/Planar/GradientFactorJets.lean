@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-import DifferentialGeometry.Analysis.Calculus.Taylor
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

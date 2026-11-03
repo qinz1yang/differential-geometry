@@ -1,5 +1,17 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Map
-import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Map
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold

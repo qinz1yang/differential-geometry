@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+
+@[expose] public section
 
 noncomputable section
 

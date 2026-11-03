@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

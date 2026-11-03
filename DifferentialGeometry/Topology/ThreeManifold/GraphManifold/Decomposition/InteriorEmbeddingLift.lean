@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+module
+
+public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

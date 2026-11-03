@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SquareCylindricalCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SquareCylindricalCancellation
+
+@[expose] public section
 
 open Set Topology
 

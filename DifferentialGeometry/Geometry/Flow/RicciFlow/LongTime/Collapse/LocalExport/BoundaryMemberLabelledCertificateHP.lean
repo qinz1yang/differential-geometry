@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadHP
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateHP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryStrongCertificateHeadHP
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryStrongCertificateHeadHP
+
+@[expose] public section
 
 set_option autoImplicit false
 

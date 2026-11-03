@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+
+@[expose] public section
 
 noncomputable section
 

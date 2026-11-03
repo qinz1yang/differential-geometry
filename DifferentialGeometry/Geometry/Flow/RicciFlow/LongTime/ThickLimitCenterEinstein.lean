@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.EinsteinFromScalar
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.EinsteinFromScalar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

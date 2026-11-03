@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

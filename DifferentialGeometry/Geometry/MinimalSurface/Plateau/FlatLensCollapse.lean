@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

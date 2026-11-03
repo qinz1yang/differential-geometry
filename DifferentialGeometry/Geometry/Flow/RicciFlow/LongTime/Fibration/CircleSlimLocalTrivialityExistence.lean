@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibrePropertiesApplications
-import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopyApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimChartBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimLocalTriviality
+module
+
+public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimChartBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimLocalTriviality
+
+@[expose] public section
 
 set_option autoImplicit false
 

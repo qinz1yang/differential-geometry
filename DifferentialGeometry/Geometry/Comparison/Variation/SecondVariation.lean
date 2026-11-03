@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+
+@[expose] public section
 
 noncomputable section
 

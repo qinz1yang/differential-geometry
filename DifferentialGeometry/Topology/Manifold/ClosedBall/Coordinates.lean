@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Topology.Manifold.ClosedBall
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
+
+@[expose] public section
 
 set_option autoImplicit false
 

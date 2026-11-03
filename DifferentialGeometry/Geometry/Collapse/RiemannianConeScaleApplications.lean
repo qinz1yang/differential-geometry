@@ -1,8 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
-import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

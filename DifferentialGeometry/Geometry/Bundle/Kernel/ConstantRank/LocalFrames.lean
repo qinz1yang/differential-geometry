@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
-import DifferentialGeometry.Analysis.LinearAlgebra.BlockKernelGraph
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+public import DifferentialGeometry.Analysis.LinearAlgebra.BlockKernelGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

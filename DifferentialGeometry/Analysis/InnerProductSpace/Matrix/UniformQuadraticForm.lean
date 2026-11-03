@@ -1,7 +1,11 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Matrix
 

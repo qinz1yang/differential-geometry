@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.SpatialCapFrontier
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
-import DifferentialGeometry.Geometry.Neck.ScalarNormalization
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.SpatialCapFrontier
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
+public import DifferentialGeometry.Geometry.Neck.ScalarNormalization
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,10 +17,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev EndNeckPerturbation.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance EndNeckPerturbation.instFactEqNatFinrankRealE3OfNat : Fact (Module.finrank ℝ EndNeckPerturbation.E3 = 3) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ EndNeckPerturbation.E3 = 2 + 1) := ⟨by simp⟩
 
 private theorem end_neck_raw_metric_eq_reference
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
@@ -26,8 +30,8 @@ private theorem end_neck_raw_metric_eq_reference
     pullbackMetricOfInjectiveLocalDiffeomorph metric d.map hd d.injective = referenceMetric δ := by
   let d := endNeckDatum r δ hδ hδ1 hr k side
   let hd := isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion (by simp)
-  have hscalar : metricScalarAt metric (r • (spherePoint : E3)) = 1 := by
-    have hcenter : endNeckMap r δ (cylinderCenter δ hδ) = r • (spherePoint : E3) := by
+  have hscalar : metricScalarAt metric (r • (spherePoint : EndNeckPerturbation.E3)) = 1 := by
+    have hcenter : endNeckMap r δ (cylinderCenter δ hδ) = r • (spherePoint : EndNeckPerturbation.E3) := by
       rw [endNeckMap_apply]
       simp only [cylinderCenter, add_zero]
     rw [← hcenter]
@@ -42,7 +46,7 @@ private theorem end_neck_raw_metric_eq_reference
 theorem endNeckDatum_metric_derivative_error
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (side : Bool)
-    (g : SmoothRiemannianMetric (𝓡 3) E3) :
+    (g : SmoothRiemannianMetric (𝓡 3) EndNeckPerturbation.E3) :
     let d := endNeckDatum r δ hδ hδ1 hr k side
     let hd := isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion (by simp)
     metricDerivENormSupOn (controlledCylinder δ) k

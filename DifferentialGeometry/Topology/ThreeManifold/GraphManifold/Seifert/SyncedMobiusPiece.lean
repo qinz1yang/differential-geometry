@@ -1,19 +1,19 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSystem
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceMap
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceRestrict
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceCollar
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

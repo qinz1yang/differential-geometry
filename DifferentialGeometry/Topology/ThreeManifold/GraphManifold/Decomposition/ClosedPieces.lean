@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModelApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InverseSmooth
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRawApplications
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModelApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InverseSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRawApplications
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
+
+@[expose] public section
 
 set_option autoImplicit false
 

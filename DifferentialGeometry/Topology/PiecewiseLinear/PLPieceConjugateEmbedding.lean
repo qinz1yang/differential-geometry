@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
+
+@[expose] public section
 
 open Set Topology
 

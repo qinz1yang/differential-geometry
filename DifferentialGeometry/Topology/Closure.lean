@@ -1,5 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Closure
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Closure
+
+@[expose] public section
 
 set_option autoImplicit false
 

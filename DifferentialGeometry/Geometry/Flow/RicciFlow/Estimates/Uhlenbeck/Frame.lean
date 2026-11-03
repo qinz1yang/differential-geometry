@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
-import DifferentialGeometry.Analysis.ODE.MatrixGram
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+public import DifferentialGeometry.Analysis.ODE.MatrixGram
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

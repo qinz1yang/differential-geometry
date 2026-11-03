@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Operator.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.BochnerIdentity
+import all DifferentialGeometry.Geometry.Operator.Family.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

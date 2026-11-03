@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
-import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
+
+@[expose] public section
 
 set_option autoImplicit false
 

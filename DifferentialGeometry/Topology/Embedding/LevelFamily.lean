@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
-import DifferentialGeometry.Topology.Embedding.Factor
+module
+
+public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Topology

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.CompactReplacement
-import DifferentialGeometry.Topology.Embedding.CylinderCap
+module
+
+public import DifferentialGeometry.Topology.Embedding.CompactReplacement
+public import DifferentialGeometry.Topology.Embedding.CylinderCap
+
+@[expose] public section
 
 open Set Metric
 

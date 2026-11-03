@@ -1,4 +1,8 @@
-import Mathlib.Topology.Defs.Induced
+module
+
+public import Mathlib.Topology.Defs.Induced
+
+@[expose] public section
 
 set_option autoImplicit false
 

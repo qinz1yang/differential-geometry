@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskRim
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskRim
+
+@[expose] public section
 
 set_option autoImplicit false
 

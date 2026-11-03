@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

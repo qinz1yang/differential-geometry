@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Ring.Commute
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Algebra.Ring.Commute
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

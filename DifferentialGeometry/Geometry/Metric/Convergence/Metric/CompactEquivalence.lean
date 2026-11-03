@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+
+@[expose] public section
 
 set_option autoImplicit false
 

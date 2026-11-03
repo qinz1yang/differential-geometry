@@ -1,9 +1,13 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Topology.UniformSpace.Cauchy
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 section
 

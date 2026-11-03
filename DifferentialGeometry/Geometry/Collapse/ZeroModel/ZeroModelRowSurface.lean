@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.UnitMapClassification
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
-import DifferentialGeometry.Topology.VectorBundle.LineSurfaceRows
-import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Topology.Morse.Defs
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

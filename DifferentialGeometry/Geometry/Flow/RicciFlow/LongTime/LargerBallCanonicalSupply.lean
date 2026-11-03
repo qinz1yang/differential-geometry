@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Estimation.Accuracy
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+public import DifferentialGeometry.Analysis.Estimation.Accuracy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

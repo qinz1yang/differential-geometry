@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.PlanarJordan.Innermost
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+public import DifferentialGeometry.Topology.PlanarJordan.Innermost
+
+@[expose] public section
 
 open Set Metric
 

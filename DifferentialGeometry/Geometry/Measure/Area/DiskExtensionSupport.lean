@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Analysis.Normed.Group.Uniform
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
-import DifferentialGeometry.Analysis.InnerProductSpace.ConvexProjectionBall
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+public import DifferentialGeometry.Analysis.InnerProductSpace.ConvexProjectionBall
+
+@[expose] public section
 
 section
 

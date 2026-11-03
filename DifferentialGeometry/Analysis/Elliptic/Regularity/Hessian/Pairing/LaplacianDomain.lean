@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -542,7 +546,7 @@ noncomputable def hessPairingChartLocalLp
       hessPairingChartLocal (I := I) (M := M) g α φ (u_h := u_h) :=
   MemLp.coeFn_toLp _
 
-private noncomputable def hessPairingChartLocalMExt
+noncomputable def hessPairingChartLocalMExt
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (x : M) : ℝ :=

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
+public import DifferentialGeometry.Geometry.Curvature.RicciPullback
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 

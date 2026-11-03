@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

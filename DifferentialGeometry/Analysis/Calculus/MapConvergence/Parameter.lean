@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

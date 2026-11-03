@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

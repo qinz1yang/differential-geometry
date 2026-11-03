@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.DerivativeRegularity
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Operator.Gradient.OperatorNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.DerivativeRegularity
+public import DifferentialGeometry.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Operator.Gradient.OperatorNorm
+
+@[expose] public section
 
 section
 noncomputable section

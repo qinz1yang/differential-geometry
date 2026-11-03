@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
-import DifferentialGeometry.Geometry.Curvature.OperatorScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
+public import DifferentialGeometry.Geometry.Curvature.OperatorScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

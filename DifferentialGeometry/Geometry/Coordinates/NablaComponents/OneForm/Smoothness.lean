@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

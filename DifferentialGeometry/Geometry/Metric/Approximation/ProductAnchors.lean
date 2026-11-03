@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Geometry.Metric.L2ProductAnchors
+module
+
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Metric.L2ProductAnchors
+
+@[expose] public section
 
 set_option autoImplicit false
 

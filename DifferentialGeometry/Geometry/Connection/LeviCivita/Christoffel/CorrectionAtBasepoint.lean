@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersDry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersJunction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersDry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersJunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

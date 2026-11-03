@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.CuspVolume
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Cusp
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+module
+
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

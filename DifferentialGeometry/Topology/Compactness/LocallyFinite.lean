@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Data.Set.Finite.Basic
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Data.Set.Finite.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

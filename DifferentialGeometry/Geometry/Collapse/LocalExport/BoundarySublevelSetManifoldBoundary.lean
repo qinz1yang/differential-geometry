@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySublevelSetManifold
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainFrontier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySublevelSetManifold
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

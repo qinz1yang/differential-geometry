@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
-import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+public import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.VanKampen.ConnectedSum
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+public import DifferentialGeometry.Topology.VanKampen.ConnectedSum
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -122,7 +126,7 @@ private theorem ballChartCollarCore_isOpenEmbedding {M : Type u} [TopologicalSpa
   ((chartPuncturedOpens c).isOpen.isOpenEmbedding_subtypeVal).comp
     ((chartPuncturedMap_isOpenEmbedding c).comp radialHomeomorph.isOpenEmbedding)
 
-private noncomputable def ballChartCollarMap {M : Type u} [TopologicalSpace M]
+noncomputable def ballChartCollarMap {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) : CellBoundary 3 × ℝ → M :=
   fun p => c.chart
     ((1 + ((TwoSidedCollar.realHomeomorphIoo 1 one_pos) p.2 : Set.Ioo (-1 : ℝ) 1) : ℝ) •
@@ -146,14 +150,14 @@ private theorem one_add_radius_zero :
   rw [TwoSidedCollar.realHomeomorphIoo_zero]
   norm_num
 
-private theorem ballChartCollarMap_isOpenEmbedding {M : Type u} [TopologicalSpace M]
+theorem ballChartCollarMap_isOpenEmbedding {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) :
     IsOpenEmbedding (ballChartCollarMap c) :=
   (ballChartCollarCore_isOpenEmbedding c).comp
     (((Homeomorph.refl (CellBoundary 3)).prodCongr
       (TwoSidedCollar.realHomeomorphIoo 1 one_pos)).isOpenEmbedding)
 
-private noncomputable def closedCellOfBallChart {M : Type u} [TopologicalSpace M]
+noncomputable def closedCellOfBallChart {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) : ClosedCell 3 → M :=
   fun d => c.chart (d : E3)
 
@@ -164,7 +168,7 @@ private theorem closedCellOfBallChart_mem_chart_source {M : Type u} [Topological
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
   linarith [d.2]
 
-private theorem closedCellOfBallChart_injective {M : Type u} [TopologicalSpace M]
+theorem closedCellOfBallChart_injective {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) :
     Function.Injective (closedCellOfBallChart c) := by
   intro d e h
@@ -172,7 +176,7 @@ private theorem closedCellOfBallChart_injective {M : Type u} [TopologicalSpace M
     (closedCellOfBallChart_mem_chart_source c d)
     (closedCellOfBallChart_mem_chart_source c e) h)
 
-private theorem closedCellOfBallChart_continuous {M : Type u} [TopologicalSpace M]
+theorem closedCellOfBallChart_continuous {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) :
     Continuous (closedCellOfBallChart c) :=
   c.chart.contMDiffOn_toFun.continuousOn.comp_continuous continuous_subtype_val
@@ -187,7 +191,7 @@ private theorem range_cellInteriorInclusion_three :
   · intro hd
     exact ⟨⟨(d : E3), hd⟩, Subtype.ext rfl⟩
 
-private theorem embeddedCellInteriorImage_closedCellOfBallChart {M : Type u}
+theorem embeddedCellInteriorImage_closedCellOfBallChart {M : Type u}
     [TopologicalSpace M] [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) :
     embeddedCellInteriorImage (closedCellOfBallChart c) = c.chart '' Metric.ball (0 : E3) 1 := by
   rw [embeddedCellInteriorImage, range_cellInteriorInclusion_three]
@@ -210,7 +214,7 @@ private theorem chart_mem_chart_ball_iff {M : Type u} [TopologicalSpace M]
   · intro hx'
     exact ⟨x, hx', rfl⟩
 
-private theorem ballChartCollarMap_mem_complement_iff {M : Type u} [TopologicalSpace M]
+theorem ballChartCollarMap_mem_complement_iff {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) (p : CellBoundary 3 × ℝ) :
     ballChartCollarMap c p ∈ embeddedCellComplement (closedCellOfBallChart c) ↔ 0 ≤ p.2 := by
   have hsrc : (1 + ((TwoSidedCollar.realHomeomorphIoo 1 one_pos) p.2 : Set.Ioo (-1 : ℝ) 1) : ℝ) •
@@ -223,7 +227,7 @@ private theorem ballChartCollarMap_mem_complement_iff {M : Type u} [TopologicalS
     one_add_radius_lt_one_iff]
   exact not_lt
 
-private theorem ballChartCollarMap_zero {M : Type u} [TopologicalSpace M]
+theorem ballChartCollarMap_zero {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) (b : CellBoundary 3) :
     ballChartCollarMap c (b, 0) = closedCellOfBallChart c (cellBoundaryInclusion 3 b) := by
   rw [ballChartCollarMap, closedCellOfBallChart, one_add_radius_zero, one_smul]
@@ -256,7 +260,7 @@ private theorem isSmoothEmbedding_cellInteriorInclusion :
   ⟨isImmersionOfComplement_cellInteriorInclusion.isImmersion,
     Topology.IsEmbedding.subtypeVal⟩
 
-private theorem isSmoothEmbedding_closedCellOfBallChart_interior {M : Type u}
+theorem isSmoothEmbedding_closedCellOfBallChart_interior {M : Type u}
     [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
     (c : BallChart 3 (𝓡 3) M) :
     Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
@@ -268,7 +272,7 @@ private theorem isSmoothEmbedding_closedCellOfBallChart_interior {M : Type u}
   exact DifferentialGeometry.Topology.isSmoothEmbedding_comp_partialDiffeomorph c.chart
       isSmoothEmbedding_cellInteriorInclusion hsub
 
-private noncomputable def ballChartTwoSidedCellCollar {M : Type u} [TopologicalSpace M]
+noncomputable def ballChartTwoSidedCellCollar {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) :
     TwoSidedCellCollar (closedCellOfBallChart c) where
   toFun := ballChartCollarMap c

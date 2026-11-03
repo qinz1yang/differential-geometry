@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
+
+@[expose] public section
 
 noncomputable section
 
@@ -560,7 +564,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance OnManifold.instMeasurableSpace_differentialGeometry_3 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]

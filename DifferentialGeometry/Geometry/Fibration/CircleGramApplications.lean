@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.CircleGram
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleGram
+
+@[expose] public section
 
 set_option autoImplicit false
 

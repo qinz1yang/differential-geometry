@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapExterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactAncientSphericalCover
-import DifferentialGeometry.Topology.Covering.SphericalBall
-import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapExterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactAncientSphericalCover
+public import DifferentialGeometry.Topology.Covering.SphericalBall
+public import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 section
 set_option autoImplicit false

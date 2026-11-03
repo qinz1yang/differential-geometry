@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Covering.Basic
-import DifferentialGeometry.Geometry.Comparison.SurfaceCurvatureDecay
-import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Covering.Basic
+public import DifferentialGeometry.Geometry.Comparison.SurfaceCurvatureDecay
+public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance upstreamSurfaceCoverSphereDimension :
+local instance upstreamSurfaceCoverSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 

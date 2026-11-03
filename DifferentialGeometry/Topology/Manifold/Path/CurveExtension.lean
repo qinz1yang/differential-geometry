@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
+public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 

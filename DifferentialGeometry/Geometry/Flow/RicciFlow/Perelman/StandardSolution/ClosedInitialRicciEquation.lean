@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricDerivative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.DistanceExponential
-import DifferentialGeometry.Geometry.Metric.Distance.ExponentialWeight
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.DistanceExponential
+public import DifferentialGeometry.Geometry.Metric.Distance.ExponentialWeight
+
+@[expose] public section
 
 noncomputable section
 

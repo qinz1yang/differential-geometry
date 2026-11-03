@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
+
+@[expose] public section
 
 open Set Manifold
 open scoped Manifold ContDiff RealInnerProductSpace

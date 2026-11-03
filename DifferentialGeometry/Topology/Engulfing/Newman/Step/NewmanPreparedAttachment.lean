@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleAttachmentPreparation
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerIteration
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanRefinementTransport
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleAttachmentPreparation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerIteration
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanRefinementTransport
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

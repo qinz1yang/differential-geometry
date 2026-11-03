@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
-import DifferentialGeometry.Geometry.Measure.Area.PullbackDensity
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Manifold
+public import DifferentialGeometry.Geometry.Measure.Area.PullbackDensity
+
+@[expose] public section
 
 open Filter Set MeasureTheory Metric
 open scoped Manifold ContDiff Topology

@@ -1,7 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereCapDuality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalCohomologyVanishing
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereCapDuality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalCohomologyVanishing
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
+
+@[expose] public section
 
 noncomputable section
 

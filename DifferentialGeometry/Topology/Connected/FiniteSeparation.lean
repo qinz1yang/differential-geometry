@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Order.FiniteSeparation
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Order.FiniteSeparation
+
+@[expose] public section
 
 open Set
 

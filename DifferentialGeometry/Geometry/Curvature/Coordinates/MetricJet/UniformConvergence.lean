@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
-import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
+public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

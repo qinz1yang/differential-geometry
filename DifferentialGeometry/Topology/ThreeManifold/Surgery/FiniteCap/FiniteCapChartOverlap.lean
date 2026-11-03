@@ -1,14 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreInteriorCollar
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapOpenChart
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreInteriorCollar
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapOpenChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev RadialE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev RadialS2 := Metric.sphere (0 : RadialE3) 1
-private abbrev RadialCollar (δ : ℝ) := RadialS2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
+abbrev RadialE3 := EuclideanSpace ℝ (Fin 3)
+abbrev RadialS2 := Metric.sphere (0 : RadialE3) 1
+abbrev RadialCollar (δ : ℝ) := RadialS2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ} {L : ℝ}
 

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

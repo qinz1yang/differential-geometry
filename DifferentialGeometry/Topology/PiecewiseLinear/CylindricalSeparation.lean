@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.SeparatorLocation
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismFrontier
+module
+
+public import DifferentialGeometry.Topology.Connected.SeparatorLocation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismFrontier
+
+@[expose] public section
 
 open Set Topology
 

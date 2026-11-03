@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
+module
+
+public import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

@@ -1,23 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.PointwiseBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature.DecompositionMonomialBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.CurvatureJetBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ConnectionCommutator
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.RicciContraction
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.SharpGradientKoszul
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2JetBound
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.Bound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
-import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.DoubleContraction
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
+public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.DoubleContraction
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
+import all DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
@@ -78,7 +68,7 @@ theorem ccTensorFourUnitValueSection_contMDiff (g : SmoothRiemannianMetric I M)
     (v := fun y : M => unitZeroSec (I := I) (M := M) y)
     G.toSection.contMDiff (unitZeroSec (I := I) (M := M)).contMDiff
 
-private def decompositionKernelArgumentPairEvalCLM (x : M) (v : Fin 2 → E) :
+def decompositionKernelArgumentPairEvalCLM (x : M) (v : Fin 2 → E) :
     Tensor0SSpace 2 I x →L[ℝ] ℝ :=
   haveI : FiniteDimensional ℝ (Tensor0SSpace 2 I x) := inferInstance
   LinearMap.toContinuousLinearMap

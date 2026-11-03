@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopDefiningFamily
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopPieceInteriors
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRawRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRawSublevel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopDefiningFamily
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopPieceInteriors
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRawRim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRawSublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

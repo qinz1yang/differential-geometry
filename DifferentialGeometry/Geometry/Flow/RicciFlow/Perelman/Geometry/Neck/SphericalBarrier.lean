@@ -1,14 +1,16 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SliceEmbedding
-import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
+module
 
-open private exists_compactDomain_of_cylinder_slab from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SliceEmbedding
+public import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+import all DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_compactDomain_of_cylinder_slab)
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

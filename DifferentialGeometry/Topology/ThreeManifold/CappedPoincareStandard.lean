@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosure
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Order.CommonProfile
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+module
+
+public import DifferentialGeometry.Analysis.Order.CommonProfile
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

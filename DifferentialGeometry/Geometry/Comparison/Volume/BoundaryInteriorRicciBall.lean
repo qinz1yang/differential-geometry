@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
+
+@[expose] public section
 
 set_option autoImplicit false
 

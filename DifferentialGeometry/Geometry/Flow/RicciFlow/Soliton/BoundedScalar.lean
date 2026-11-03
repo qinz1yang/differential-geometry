@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StageRowFacts
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumerics
-import DifferentialGeometry.Geometry.Fibration.FourPieceDecomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimEdgeDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StageRowFacts
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumerics
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimEdgeDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

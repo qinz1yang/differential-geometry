@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

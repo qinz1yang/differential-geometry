@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 noncomputable section
 

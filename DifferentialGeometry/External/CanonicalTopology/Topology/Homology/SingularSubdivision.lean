@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexEvaluation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionHomotopyNaturality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexEvaluation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionHomotopyNaturality
+
+@[expose] public section
 
 /-! # Subdivision and its same homotopy on all original singular chains -/
 

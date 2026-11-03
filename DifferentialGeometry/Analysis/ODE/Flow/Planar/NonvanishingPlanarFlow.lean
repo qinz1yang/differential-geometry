@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.InvariantDiskFlow
-import DifferentialGeometry.Topology.PlanarJordan.InvariantDisk
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.InvariantDiskFlow
+public import DifferentialGeometry.Topology.PlanarJordan.InvariantDisk
+
+@[expose] public section
 
 open Set
 

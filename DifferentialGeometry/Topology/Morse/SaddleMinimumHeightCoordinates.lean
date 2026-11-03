@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.StripHeightCoordinates
-import DifferentialGeometry.Topology.Morse.SaddleMinimumEndTransitions
+module
+
+public import DifferentialGeometry.Topology.Manifold.StripHeightCoordinates
+public import DifferentialGeometry.Topology.Morse.SaddleMinimumEndTransitions
+
+@[expose] public section
 
 open Set Filter Function Topology
 open scoped ContDiff Manifold

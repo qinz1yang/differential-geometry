@@ -1,9 +1,16 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Measure.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+public import DifferentialGeometry.Geometry.Measure.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.AlgebraicTopology.SimplicialSet.CoherentIso
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,13 +26,13 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+local instance StaticWindowVolume.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+local instance StaticWindowVolume.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance StaticWindowVolume.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -39,14 +46,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : MeasurableSpace ThreeSpace := borel ThreeSpace
 private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
 
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : MeasurableSpace V := borel V
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : BorelSpace V := ⟨rfl⟩
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
+local instance instMeasurableSpaceStaticWindowVolume (V : TopologicalSpace.Opens ThreeSpace) : MeasurableSpace V := borel V
+local instance instBorelSpaceStaticWindowVolume (V : TopologicalSpace.Opens ThreeSpace) : BorelSpace V := ⟨rfl⟩
+local instance instSigmaCompactSpaceStaticWindowVolume (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-private local instance {B : ℝ} {hB : 0 < B} : SecondCountableTopology (InsertionQuotient hB) :=
+local instance StaticWindowVolume.instSecondCountableTopologyInsertionQuotient {B : ℝ} {hB : 0 < B} : SecondCountableTopology (InsertionQuotient hB) :=
   radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : LocallyCompactSpace (InsertionQuotient hB) := by
+local instance StaticWindowVolume.instLocallyCompactSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : LocallyCompactSpace (InsertionQuotient hB) := by
   let : LocallyCompactSpace {x : ThreeSpace // ‖x‖ < transitionEnd + B} :=
     (isOpen_lt continuous_norm continuous_const).locallyCompactSpace
   exact (radialCapAttachmentHomeomorph transitionEnd_pos hB :

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+
+@[expose] public section
 
 noncomputable section
 

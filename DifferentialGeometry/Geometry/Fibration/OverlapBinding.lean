@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

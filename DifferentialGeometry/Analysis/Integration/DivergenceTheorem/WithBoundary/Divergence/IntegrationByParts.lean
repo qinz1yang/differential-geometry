@@ -1,13 +1,16 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.POUReduction
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.POUReduction
+
+@[expose] public section
 
 noncomputable section
 

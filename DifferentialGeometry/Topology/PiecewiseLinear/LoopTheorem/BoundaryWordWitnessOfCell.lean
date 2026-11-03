@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LoopSpace.InjectivePathReparam
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordWitness
-import DifferentialGeometry.Topology.Embedding.LiftPath
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.InjectivePathReparam
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordWitness
+public import DifferentialGeometry.Topology.Embedding.LiftPath
+
+@[expose] public section
 
 open Set Topology
 

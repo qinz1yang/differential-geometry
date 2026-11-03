@@ -1,5 +1,10 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 open Filter Function Set intervalIntegral
 open scoped ENNReal Topology InnerProductSpace

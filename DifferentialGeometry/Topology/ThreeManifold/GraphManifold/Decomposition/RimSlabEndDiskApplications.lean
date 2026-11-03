@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimAxialCoordinateApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimSlabEndDisk
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimAxialCoordinateApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimSlabEndDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

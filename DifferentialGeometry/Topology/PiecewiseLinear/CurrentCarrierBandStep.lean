@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentBandForbiddenBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCarrierBandFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentSeamMarkedBandFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamFillingTraceMotion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentBandForbiddenBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCarrierBandFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentSeamMarkedBandFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamFillingTraceMotion
+
+@[expose] public section
 
 open Set Topology
 

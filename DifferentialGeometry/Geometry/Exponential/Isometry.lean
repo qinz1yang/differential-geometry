@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

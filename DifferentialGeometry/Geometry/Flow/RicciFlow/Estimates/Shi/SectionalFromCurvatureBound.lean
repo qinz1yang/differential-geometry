@@ -1,8 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
-import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

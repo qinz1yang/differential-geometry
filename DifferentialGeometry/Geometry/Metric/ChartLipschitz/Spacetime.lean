@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+public import DifferentialGeometry.Topology.LocallyLipschitzOperations
+public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 

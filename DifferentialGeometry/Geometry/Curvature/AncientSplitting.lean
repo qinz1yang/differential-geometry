@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-import DifferentialGeometry.Topology.Covering.CylindricalModel
+module
+
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import DifferentialGeometry.Topology.Covering.CylindricalModel
+
+@[expose] public section
 
 open Manifold DifferentialGeometry
 open scoped ContDiff

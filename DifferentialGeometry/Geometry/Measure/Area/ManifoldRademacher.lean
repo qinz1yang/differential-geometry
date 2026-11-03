@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
+
+@[expose] public section
 
 noncomputable section
 

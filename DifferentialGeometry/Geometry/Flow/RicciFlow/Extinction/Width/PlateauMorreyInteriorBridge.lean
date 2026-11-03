@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorConstDiskWitness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorConstDiskWitness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
-import DifferentialGeometry.Analysis.Multilinear.Flip
+module
+
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import DifferentialGeometry.Analysis.Multilinear.Flip
+
+@[expose] public section
 
 open ContinuousAlternatingMap
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Comparison.RayChordInnerProduct
-import DifferentialGeometry.Geometry.Comparison.RayDensity
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Comparison.RayChordInnerProduct
+public import DifferentialGeometry.Geometry.Comparison.RayDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

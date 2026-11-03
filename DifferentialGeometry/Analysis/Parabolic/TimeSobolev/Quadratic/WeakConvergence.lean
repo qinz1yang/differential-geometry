@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+module
+
+public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

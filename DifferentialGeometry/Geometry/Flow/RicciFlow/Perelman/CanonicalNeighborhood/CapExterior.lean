@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
-import DifferentialGeometry.Topology.Connected.OpenPartition
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Embedding.LocalSeparation
-import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+public import DifferentialGeometry.Topology.Connected.OpenPartition
+public import DifferentialGeometry.Topology.Embedding.Factor
+public import DifferentialGeometry.Topology.Embedding.LocalSeparation
+public import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 section
 set_option autoImplicit false

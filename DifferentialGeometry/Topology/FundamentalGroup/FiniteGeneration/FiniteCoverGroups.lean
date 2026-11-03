@@ -1,13 +1,18 @@
-import Mathlib.GroupTheory.Finiteness
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverSubdivision
-import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+module
+
+public import Mathlib.GroupTheory.Finiteness
+public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverSubdivision
+public import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+import all DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Set CategoryTheory
 open DifferentialGeometry.Topology.VanKampen
-open private conjugationFunctor from DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+open DifferentialGeometry.Topology.VanKampen (conjugationFunctor)
 namespace DifferentialGeometry.Topology
 universe u v
 variable {X : Type u} [TopologicalSpace X] {ι : Type v} (V : ι → Set X) (x₀ : X)

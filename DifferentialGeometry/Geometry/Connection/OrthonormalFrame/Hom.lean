@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.General
-import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
+
+@[expose] public section
 
 noncomputable section
 

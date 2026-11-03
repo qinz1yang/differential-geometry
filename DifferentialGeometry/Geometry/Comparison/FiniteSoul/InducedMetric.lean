@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricGauss
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricGauss
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.PoincareStandard
-import DifferentialGeometry.Topology.VanKampen.ParenthesizedFiniteConnectedSum
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.PoincareStandard
+public import DifferentialGeometry.Topology.VanKampen.ParenthesizedFiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 

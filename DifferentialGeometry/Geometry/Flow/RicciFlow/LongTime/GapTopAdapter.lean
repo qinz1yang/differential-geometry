@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+
+@[expose] public section
 
 set_option autoImplicit false
 

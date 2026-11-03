@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorFillingQuadrantRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorFillingQuadrantRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFilling
+
+@[expose] public section
 
 open Set Topology
 

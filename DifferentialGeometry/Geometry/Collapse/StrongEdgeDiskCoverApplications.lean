@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

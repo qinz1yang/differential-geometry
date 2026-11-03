@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+
+@[expose] public section
 
 noncomputable section
 

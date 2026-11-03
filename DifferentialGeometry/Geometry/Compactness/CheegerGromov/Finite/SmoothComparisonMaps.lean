@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullbackSequence
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSourceEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullbackSequence
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSourceEmbedding
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

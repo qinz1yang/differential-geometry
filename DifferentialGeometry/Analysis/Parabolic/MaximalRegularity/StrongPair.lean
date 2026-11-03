@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupLaw
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupLaw
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+@[expose] public section
 
 noncomputable section
 

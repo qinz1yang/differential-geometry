@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CompositionPoints
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Identity
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CompositionPoints
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Identity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

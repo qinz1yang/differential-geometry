@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskCancellation
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskTraceDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInessentialFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskCancellation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskTraceDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInessentialFilling
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

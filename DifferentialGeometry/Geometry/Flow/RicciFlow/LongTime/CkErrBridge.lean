@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Metric.Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

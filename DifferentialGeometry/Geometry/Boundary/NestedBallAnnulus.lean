@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.SmoothParametrization
-import DifferentialGeometry.Topology.Manifold.NestedBallShell
+module
+
+public import DifferentialGeometry.Geometry.Boundary.SmoothParametrization
+public import DifferentialGeometry.Topology.Manifold.NestedBallShell
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Topology Manifold

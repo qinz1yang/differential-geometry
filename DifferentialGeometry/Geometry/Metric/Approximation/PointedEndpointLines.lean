@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OppositeEndpointLines
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeEndpointLines
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

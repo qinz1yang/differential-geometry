@@ -1,7 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Calculus.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
+public import DifferentialGeometry.Analysis.Calculus.Sqrt
+
+@[expose] public section
 
 noncomputable section
 

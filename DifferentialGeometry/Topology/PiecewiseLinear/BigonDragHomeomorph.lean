@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Data.Set.Card
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartSlide
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartSlide
+
+@[expose] public section
 
 open Set
 

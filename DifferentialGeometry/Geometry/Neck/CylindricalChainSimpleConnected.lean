@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
-import DifferentialGeometry.Topology.VanKampen.SphericalBoundaryChain
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+public import DifferentialGeometry.Topology.VanKampen.SphericalBoundaryChain
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Topology Manifold

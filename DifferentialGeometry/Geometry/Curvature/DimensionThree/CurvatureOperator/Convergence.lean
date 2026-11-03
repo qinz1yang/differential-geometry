@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
-import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+module
+
+public import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+
+@[expose] public section
 
 noncomputable section
 

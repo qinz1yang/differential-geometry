@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 

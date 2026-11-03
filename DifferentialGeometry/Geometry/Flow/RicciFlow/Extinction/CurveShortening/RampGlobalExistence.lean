@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampExtension
+
+@[expose] public section
 
 noncomputable section
 

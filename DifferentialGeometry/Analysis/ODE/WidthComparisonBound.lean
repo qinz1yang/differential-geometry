@@ -1,8 +1,12 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+
+@[expose] public section
 
 noncomputable section
 

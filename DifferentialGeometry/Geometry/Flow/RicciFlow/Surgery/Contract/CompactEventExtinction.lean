@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PositiveComponentSpaceForm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionCutCapEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
-import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PositiveComponentSpaceForm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionCutCapEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts
+
+@[expose] public section
 
 noncomputable section
 open Set

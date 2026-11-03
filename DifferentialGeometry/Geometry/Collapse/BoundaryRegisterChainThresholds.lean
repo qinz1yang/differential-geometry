@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterSmallParameterBounds
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStd
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterSmallParameterBounds
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStd
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

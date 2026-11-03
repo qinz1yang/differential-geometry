@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Covering.Basic
-import DifferentialGeometry.Geometry.Comparison.Soul.Euclidean
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Covering.Basic
+public import DifferentialGeometry.Geometry.Comparison.Soul.Euclidean
+
+@[expose] public section
 
 noncomputable section
 open Manifold Topology

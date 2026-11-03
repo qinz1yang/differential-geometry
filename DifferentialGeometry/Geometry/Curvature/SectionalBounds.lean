@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransitionProfile
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransitionProfile
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature

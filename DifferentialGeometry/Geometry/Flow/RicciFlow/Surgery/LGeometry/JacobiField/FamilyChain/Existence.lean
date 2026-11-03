@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LocalFamilies
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LocalFamilies
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private exists_stage_of_le LWindowChain.exists_contMDiff_eqOn LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_stage_of_le LWindowChain.exists_contMDiff_eqOn LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain)
 
 universe u
 

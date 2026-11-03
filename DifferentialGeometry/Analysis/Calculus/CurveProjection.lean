@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Calculus.Displacement
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Calculus.Displacement
+
+@[expose] public section
 
 open Set MeasureTheory
 open scoped InnerProductSpace

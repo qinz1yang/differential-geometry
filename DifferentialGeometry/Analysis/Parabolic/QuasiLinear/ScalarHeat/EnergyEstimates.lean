@@ -1,8 +1,11 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionGrowth
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionGrowth
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
-import DifferentialGeometry.Topology.Manifold.ClosedDiskRotation
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
+public import DifferentialGeometry.Topology.Manifold.ClosedDiskRotation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

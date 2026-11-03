@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.Compactness.Lindelof
+module
+
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Compactness.Lindelof
+
+@[expose] public section
 
 section
 

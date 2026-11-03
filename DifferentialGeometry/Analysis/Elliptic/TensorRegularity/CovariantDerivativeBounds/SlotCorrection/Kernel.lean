@@ -1,19 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.ChartComponentFormula
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartLeviCivitaParallelCLMOpNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.JinvContinuity
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerPointwiseUpperBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.ChartTwistBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
+import all DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.ChartComponentFormula
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -43,23 +36,23 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance slotChartKernelNormedAddCommGroup (r s : ℕ) :
+local instance slotChartKernelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup
       (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance slotChartKernelNormedSpace (r s : ℕ) :
+local instance slotChartKernelNormedSpace (r s : ℕ) :
     NormedSpace ℝ
       (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance slotChartKernelEndNormedAddCommGroup (r s : ℕ) :
+local instance slotChartKernelEndNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup
       ((Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) →L[ℝ]
         (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E)) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance slotChartKernelEndNormedSpace (r s : ℕ) :
+local instance slotChartKernelEndNormedSpace (r s : ℕ) :
     NormedSpace ℝ
       ((Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) →L[ℝ]
         (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E)) :=

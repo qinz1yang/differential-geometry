@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapShell
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapShell
+
+@[expose] public section
 
 set_option autoImplicit false
 

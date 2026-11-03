@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitSupport
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
-import DifferentialGeometry.Geometry.Operator.GradientTouchingSupport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitSupport
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
+public import DifferentialGeometry.Geometry.Operator.GradientTouchingSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

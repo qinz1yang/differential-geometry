@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

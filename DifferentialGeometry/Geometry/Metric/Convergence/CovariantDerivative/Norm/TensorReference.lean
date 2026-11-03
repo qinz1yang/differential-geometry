@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -13,8 +18,8 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance TensorReference.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance TensorReference.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 private theorem tensor02_norm_eq_iterCov
     (A : Tensor0SField (I := I) (M := M) ∞ 2)

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+
+@[expose] public section
 
 noncomputable section
 

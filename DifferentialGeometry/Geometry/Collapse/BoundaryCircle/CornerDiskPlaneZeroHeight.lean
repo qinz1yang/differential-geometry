@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlane
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependenceFaceHeight
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlane
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependenceFaceHeight
+
+@[expose] public section
 
 set_option autoImplicit false
 

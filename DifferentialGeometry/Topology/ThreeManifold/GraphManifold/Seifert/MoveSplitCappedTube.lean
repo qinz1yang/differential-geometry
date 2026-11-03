@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+module
+
+public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

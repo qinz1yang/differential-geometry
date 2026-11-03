@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -82,9 +86,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private local instance backwardForwardC1 : IsManifold I 1 F.M :=
+local instance backwardForwardC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance backwardForwardLimitC1 (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
+local instance backwardForwardLimitC1 (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem backwardScalarFactor_tendsto_one

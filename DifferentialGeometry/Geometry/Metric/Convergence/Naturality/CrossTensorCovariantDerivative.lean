@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -55,7 +58,7 @@ private local instance tensorJetSourceC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance tensorJetSourceC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance tensorJetTargetC1 : IsManifold J 1 N :=
+local instance tensorJetTargetC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance tensorJetTargetC2 : IsManifold J 2 N :=
   IsManifold.of_le (n := ∞) (by decide)

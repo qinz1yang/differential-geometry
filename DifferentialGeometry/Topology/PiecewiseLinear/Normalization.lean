@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonSlide
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionLeaf
-import DifferentialGeometry.Topology.PiecewiseLinear.TraceNormalization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonSlide
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionLeaf
+public import DifferentialGeometry.Topology.PiecewiseLinear.TraceNormalization
+
+@[expose] public section
 
 open Set Topology
 

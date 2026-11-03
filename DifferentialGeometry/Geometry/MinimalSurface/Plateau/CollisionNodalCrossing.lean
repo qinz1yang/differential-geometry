@@ -1,10 +1,12 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Arcs
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Arcs
+
+@[expose] public section
 
 set_option autoImplicit false
 

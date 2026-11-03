@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.MvPolynomial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+module
+
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -43,9 +47,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance jetPolynomialC1 : IsManifold I 1 M :=
+local instance jetPolynomialC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-private local instance jetPolynomialC2 : IsManifold I 2 M :=
+local instance jetPolynomialC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 def tensorOfPolynomialComponents {n r : ℕ} {σ : Type*} {x : M}

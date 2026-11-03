@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.LineProductSplitting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedSpatialNeckLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ScaledPointedLimitLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionWindowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionWindowProductNeck
-import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.LineNeckSimplyConnected
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.LineProductSplitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedSpatialNeckLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ScaledPointedLimitLine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionWindowLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionWindowProductNeck
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.LineNeckSimplyConnected
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

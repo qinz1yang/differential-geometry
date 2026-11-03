@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.Bases
-import Mathlib.Topology.IsLocalHomeomorph
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 

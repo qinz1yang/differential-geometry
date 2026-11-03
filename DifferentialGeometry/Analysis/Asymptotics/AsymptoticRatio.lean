@@ -1,6 +1,10 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 set_option autoImplicit false
 

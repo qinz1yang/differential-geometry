@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion
+module
+
+public import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion
+
+@[expose] public section
 
 set_option autoImplicit false
 

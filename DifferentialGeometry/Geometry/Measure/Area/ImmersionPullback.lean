@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

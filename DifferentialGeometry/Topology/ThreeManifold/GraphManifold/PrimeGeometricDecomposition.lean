@@ -1,15 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgame
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.RefinementEndgame
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriProfile
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySph
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.RefinementEndgame
+
+@[expose] public section
 
 set_option autoImplicit false
 

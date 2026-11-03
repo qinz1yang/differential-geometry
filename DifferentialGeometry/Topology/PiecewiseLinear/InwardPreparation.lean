@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardComponentTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingInwardMotion
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingInwardPreprocessing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardComponentTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingInwardMotion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingInwardPreprocessing
+
+@[expose] public section
 
 open Set Topology
 

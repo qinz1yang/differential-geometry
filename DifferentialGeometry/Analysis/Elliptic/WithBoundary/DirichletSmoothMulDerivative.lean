@@ -1,11 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevSupportPromotion
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,7 +32,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletSmoothMulDerivative.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 omit [T2Space M] [CompactSpace M] in

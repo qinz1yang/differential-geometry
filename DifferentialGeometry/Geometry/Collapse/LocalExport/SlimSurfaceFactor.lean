@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

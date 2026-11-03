@@ -1,9 +1,12 @@
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Viscosity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHamiltonJacobi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHeatTestPullback
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Viscosity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHamiltonJacobi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHeatTestPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -227,7 +230,7 @@ section BackwardFlow
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance BackwardFlowHeatTest.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted

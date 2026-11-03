@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

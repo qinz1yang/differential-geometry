@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.TameBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
-import DifferentialGeometry.Analysis.Elliptic.LaplacianDifference.TameBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
+public import DifferentialGeometry.Analysis.Elliptic.LaplacianDifference.TameBound
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral

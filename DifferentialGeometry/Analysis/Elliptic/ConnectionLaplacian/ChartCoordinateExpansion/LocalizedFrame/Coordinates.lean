@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
-import DifferentialGeometry.Analysis.LinearAlgebra.Gram
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.Gram
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

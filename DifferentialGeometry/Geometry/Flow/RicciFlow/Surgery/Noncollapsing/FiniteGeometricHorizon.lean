@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricHorizons
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.InitialScalarBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricHorizons
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
-import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
-import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
+public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
+public import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
+public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
+
+@[expose] public section
 
 noncomputable section
 

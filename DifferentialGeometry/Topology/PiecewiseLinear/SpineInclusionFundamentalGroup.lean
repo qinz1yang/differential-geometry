@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellInclusionHomotopyEquiv
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellInclusionHomotopyEquiv
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Germs
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Germs
+
+@[expose] public section
 
 noncomputable section
 

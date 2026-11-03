@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.RadialNormalization
-import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RadialNormalization
+public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

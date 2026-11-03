@@ -1,15 +1,19 @@
-import Mathlib.Algebra.Homology.HomologicalComplexBiprod
-import Mathlib.Algebra.Homology.Opposite
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.CategoryTheory.Linear.Yoneda
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+module
+
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import Mathlib.Algebra.Homology.Opposite
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+
+@[expose] public section
 
 noncomputable section
 

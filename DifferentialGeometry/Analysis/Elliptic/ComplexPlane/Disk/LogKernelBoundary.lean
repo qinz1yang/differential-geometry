@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
-import DifferentialGeometry.Analysis.Calculus.LogNorm
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
+
+@[expose] public section
 
 noncomputable section
 

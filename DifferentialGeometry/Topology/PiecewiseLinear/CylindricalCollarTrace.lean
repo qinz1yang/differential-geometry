@@ -1,50 +1,54 @@
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.CategoryTheory.Adhesive.Basic
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import Mathlib.CategoryTheory.Limits.Types.Pushouts
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Data.Nat.Nth
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.Geometry.Euclidean.Sphere.Basic
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Instances.ENat
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.MetricSpace.PartitionOfUnity
-import Mathlib.Topology.NatEmbedding
-import Mathlib.Topology.Separation.Connected
-import Mathlib.Topology.Subpath
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Separation.Connected
+public import Mathlib.Topology.Subpath
+
+@[expose] public section
 
 open Set
 

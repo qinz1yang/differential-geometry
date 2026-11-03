@@ -1,9 +1,52 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
-import DifferentialGeometry.Analysis.Integration.Measure.AEEq
-import DifferentialGeometry.Analysis.Integration.Measure.ChangeOfVariables
-import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
+public import DifferentialGeometry.Analysis.Integration.Measure.AEEq
+public import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.MeasureTheory.Measure.CompleteLattice
+import all Mathlib.MeasureTheory.Measure.Filter
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -68,7 +111,7 @@ private lemma transportCoeffManifold_eq_zero_of_cutoffβ_zero
     transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x = 0 := by
   rw [transportCoeffManifold_apply, hx]; ring
 
-private def transportSupportSet (α β : M) : Set M :=
+def transportSupportSet (α β : M) : Set M :=
   tsupport ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ∩
     tsupport ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ)
 
@@ -240,7 +283,7 @@ theorem exists_bound_transportCoeffManifold
   rw [Real.norm_eq_abs] at hx
   exact hx.trans (le_max_left _ _)
 
-private def transportCoeffPushed
+def transportCoeffPushed
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
   chartPushedRaw (I := I) (M := M) α
@@ -262,7 +305,7 @@ private lemma exists_bound_transportCoeffPushed
   · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy, abs_zero]
     exact hC_nn
 
-private structure TransportDiffeoData
+structure TransportDiffeoData
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s) where
   Ωαβ : Set EuclN
@@ -277,7 +320,7 @@ private structure TransportDiffeoData
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_transportDiffeoData
+lemma exists_transportDiffeoData
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s) :
     Nonempty (TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) := by
@@ -326,7 +369,7 @@ private lemma exists_transportDiffeoData
       (by unfold transportCoeffPushed
           exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy_target) hy
 
-private def transportFun
+def transportFun
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ :=
@@ -553,7 +596,7 @@ private lemma exists_eLpNorm_transportFun_bound
           rw [ENNReal.ofReal_mul hC_nn, mul_assoc]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma memLp_transportFun
+lemma memLp_transportFun
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
@@ -626,7 +669,7 @@ private lemma transportFun_ae_eq_of_coeFn_ae_eq
       transportFun (I := I) (M := M) r s β α P₀ Q f₂ :=
   transportFun_aux_ae_eq (I := I) (M := M) r s β α P₀ Q D h
 
-private def transportLp
+def transportLp
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
@@ -648,7 +691,7 @@ private lemma transportLp_coeFn
   exact MemLp.coeFn_toLp _
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma transportLp_add
+lemma transportLp_add
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
@@ -684,7 +727,7 @@ private lemma transportLp_add
     (Lp.coeFn_add _ _).symm
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma transportLp_smul
+lemma transportLp_smul
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
@@ -715,7 +758,7 @@ private lemma transportLp_smul
   refine ((transportLp_coeFn (I := I) (M := M) r s β α P₀ Q D f).const_smul
     c).symm.trans (Lp.coeFn_smul c _).symm
 
-private def transportLpLin
+def transportLpLin
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) :
@@ -735,7 +778,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
       transportLp (I := I) (M := M) r s β α P₀ Q D f := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma transportLpLin_norm_le
+lemma transportLpLin_norm_le
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) :
@@ -771,7 +814,7 @@ private lemma transportLpLin_norm_le
   refine h_toReal_le.trans ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hK_nn, h_f_norm]
 
-private def transportDiffeoData
+def transportDiffeoData
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s) :
     TransportDiffeoData (I := I) (M := M) r s β α P₀ Q :=

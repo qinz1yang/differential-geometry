@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.PiQuotient
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Quotient.LatticeCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PiQuotient
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Quotient.LatticeCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

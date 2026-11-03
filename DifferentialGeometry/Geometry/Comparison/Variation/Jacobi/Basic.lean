@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

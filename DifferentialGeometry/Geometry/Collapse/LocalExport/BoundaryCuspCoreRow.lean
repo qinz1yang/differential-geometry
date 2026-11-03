@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlowW
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupply
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlowW
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupply
+
+@[expose] public section
 
 set_option autoImplicit false
 

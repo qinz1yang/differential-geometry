@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
+
+@[expose] public section
 
 attribute [local instance]
   DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts

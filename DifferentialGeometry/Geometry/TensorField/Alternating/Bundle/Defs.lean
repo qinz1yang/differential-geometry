@@ -4,16 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Heather Macbeth
 Coauthors: Jack McCarthy
 -/
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Data.Bundle
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
+module
+
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Data.Bundle
+public import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.BallVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
+public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.BallVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
+public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

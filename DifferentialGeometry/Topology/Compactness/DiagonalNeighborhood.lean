@@ -1,5 +1,9 @@
-import Mathlib.Topology.EMetricSpace.Basic
-import Mathlib.Topology.UniformSpace.Compact
+module
+
+public import Mathlib.Topology.EMetricSpace.Basic
+public import Mathlib.Topology.UniformSpace.Compact
+
+@[expose] public section
 
 open Set Filter Uniformity UniformSpace
 open scoped Topology NNReal ENNReal

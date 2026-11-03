@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CloudCrossTests
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudCrossTests
+
+@[expose] public section
 
 set_option autoImplicit false
 

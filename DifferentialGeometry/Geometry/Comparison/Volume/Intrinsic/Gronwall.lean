@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 

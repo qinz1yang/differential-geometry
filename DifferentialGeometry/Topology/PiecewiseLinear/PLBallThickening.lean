@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+
+@[expose] public section
 
 open Set
 

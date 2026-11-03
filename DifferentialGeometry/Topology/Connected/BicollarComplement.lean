@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.Connected.BicollarSeparation
-import DifferentialGeometry.Topology.Connected.ClosedCover
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.Connected.BicollarSeparation
+public import DifferentialGeometry.Topology.Connected.ClosedCover
+
+@[expose] public section
 
 open Set Topology
 

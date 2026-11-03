@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionsOfModelProfile
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerParabolicSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTraceExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeedRegional
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionsOfModelProfile
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerParabolicSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTraceExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeedRegional
+
+@[expose] public section
 
 set_option autoImplicit false
 

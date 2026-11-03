@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodExistence
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingModelRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTubeFillingRecognition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodExistence
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingModelRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTubeFillingRecognition
+
+@[expose] public section
 
 open Set Topology
 

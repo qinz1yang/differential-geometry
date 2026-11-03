@@ -2,7 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
+module
+
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
+
+@[expose] public section
 
 noncomputable section
 

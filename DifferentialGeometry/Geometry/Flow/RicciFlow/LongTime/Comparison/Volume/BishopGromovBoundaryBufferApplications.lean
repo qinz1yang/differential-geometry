@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBufferApplications
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

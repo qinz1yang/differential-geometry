@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

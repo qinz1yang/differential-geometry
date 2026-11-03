@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.CompMul
-import Mathlib.Algebra.Order.Field.Pointwise
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.CompMul
+public import Mathlib.Algebra.Order.Field.Pointwise
+
+@[expose] public section
 
 open Set
 

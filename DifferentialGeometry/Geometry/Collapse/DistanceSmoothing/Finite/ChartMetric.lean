@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.NhdsSet
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.NhdsSet
+
+@[expose] public section
 
 open Set Topology
 

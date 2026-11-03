@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

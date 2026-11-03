@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

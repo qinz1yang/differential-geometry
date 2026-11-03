@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionWitnessControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Counterexample
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionWitnessControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Counterexample
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Data.Nat.Find
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 namespace Filter
 

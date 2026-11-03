@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellPredicate
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeReading
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
-import DifferentialGeometry.Topology.Connected.Preimage
-import DifferentialGeometry.Topology.NowhereDense
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellPredicate
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeReading
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
+public import DifferentialGeometry.Topology.Connected.Preimage
+public import DifferentialGeometry.Topology.NowhereDense
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,10 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

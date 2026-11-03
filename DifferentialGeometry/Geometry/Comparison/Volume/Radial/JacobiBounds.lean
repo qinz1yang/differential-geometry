@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
-import DifferentialGeometry.Geometry.Exponential.Variation.Radial
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormBounds
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
+public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormBounds
+
+@[expose] public section
 
 noncomputable section
 

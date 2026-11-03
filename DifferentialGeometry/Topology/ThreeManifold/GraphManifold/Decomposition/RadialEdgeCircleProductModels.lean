@@ -1,5 +1,16 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeRegistry
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeRegistry
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

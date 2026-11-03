@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Basis.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

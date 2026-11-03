@@ -1,5 +1,8 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff Topology

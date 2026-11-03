@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerBoundary
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerLaplacian
-import DifferentialGeometry.Geometry.Curvature.ConformalCircle
-import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerBoundary
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerLaplacian
+public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
+public import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Real
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Real
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+@[expose] public section
 
 open Set Filter MeasureTheory
 open scoped _root_.Topology Interval

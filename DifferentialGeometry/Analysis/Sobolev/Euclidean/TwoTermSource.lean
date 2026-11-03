@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
+
+@[expose] public section
 
 noncomputable section
 

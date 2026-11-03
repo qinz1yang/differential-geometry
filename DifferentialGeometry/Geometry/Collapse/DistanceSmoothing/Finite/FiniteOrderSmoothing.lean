@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

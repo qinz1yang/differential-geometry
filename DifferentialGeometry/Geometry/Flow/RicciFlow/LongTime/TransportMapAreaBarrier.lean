@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

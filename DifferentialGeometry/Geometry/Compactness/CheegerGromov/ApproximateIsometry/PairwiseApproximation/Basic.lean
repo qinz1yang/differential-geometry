@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Congruence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
+public import DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

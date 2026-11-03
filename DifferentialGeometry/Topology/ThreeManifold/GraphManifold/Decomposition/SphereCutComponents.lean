@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -249,7 +253,7 @@ def sphereCutSideOpen (b : Bool) : Opens (sphereCutCarrier c hs hd).Carrier :=
 
 include hs hd hconnected hopen hcover hgerm in
 set_option backward.isDefEq.respectTransparency false in
-private theorem sphereCutSideInterior_connected (b : Bool) :
+theorem sphereCutSideInterior_connected (b : Bool) :
     ConnectedSpace ((sphereCutCarrier c hs hd).pieceInterior
       (sphereCutSideOpen c hs hd A hopen hgerm b)) := by
   let K := sphereCutCarrier c hs hd

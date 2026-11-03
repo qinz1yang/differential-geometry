@@ -3,11 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

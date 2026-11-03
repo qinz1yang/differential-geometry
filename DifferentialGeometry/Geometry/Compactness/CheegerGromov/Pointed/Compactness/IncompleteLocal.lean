@@ -1,11 +1,16 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Local
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricExtension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ControlledDomains
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.LocalProperness
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Local
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ControlledDomains
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.LocalProperness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

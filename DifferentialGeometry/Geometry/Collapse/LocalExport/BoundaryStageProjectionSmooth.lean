@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionFromChartsSmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionFromChartsSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

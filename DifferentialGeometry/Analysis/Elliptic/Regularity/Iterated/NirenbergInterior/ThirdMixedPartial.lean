@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThreeSmooth
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThreeSmooth
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

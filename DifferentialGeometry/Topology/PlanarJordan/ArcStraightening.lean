@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskFrontierPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarArcNeighborhood
-import DifferentialGeometry.Topology.PlanarJordan.CrosscutFamily
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFrontierPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarArcNeighborhood
+public import DifferentialGeometry.Topology.PlanarJordan.CrosscutFamily
+
+@[expose] public section
 
 open Set Topology
 

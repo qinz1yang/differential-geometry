@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelConstruction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

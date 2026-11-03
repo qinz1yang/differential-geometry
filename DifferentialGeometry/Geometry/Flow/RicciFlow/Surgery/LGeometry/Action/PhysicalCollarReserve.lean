@@ -1,13 +1,16 @@
-import Mathlib.Algebra.BigOperators.Fin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
-import DifferentialGeometry.Topology.Manifold.SmoothInterval
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Combinatorics.FinInterval
-import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
-import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
+public import DifferentialGeometry.Topology.Manifold.SmoothInterval
+public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
+public import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
+public import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -772,7 +775,7 @@ private theorem exists_ordered_positive_stage_pieces
           (e l).val (e l).property.1]
       exact (hc (e l)).2.1
 
-private theorem exists_ordered_prefix_piece_intervals
+theorem exists_ordered_prefix_piece_intervals
     (H : ObservedHistory.{u}) (first cut : Fin (H.eventCount + 1)) (hfc : first ≤ cut)
     {T v b : ℝ} (hcut : T ∈ Ioc (H.time cut) (H.stageEndTime cut))
     (hpast : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))

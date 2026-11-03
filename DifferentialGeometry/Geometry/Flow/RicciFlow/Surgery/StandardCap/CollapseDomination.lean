@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionDomination
-import DifferentialGeometry.Geometry.Measure.ProductLevel
-import DifferentialGeometry.Geometry.Metric.WeakLength
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionDomination
+public import DifferentialGeometry.Geometry.Measure.ProductLevel
+public import DifferentialGeometry.Geometry.Metric.WeakLength
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,24 +16,24 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Laplacian
 open scoped Manifold ContDiff InnerProductSpace Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev CollapseDomination.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev S2 := Metric.sphere (0 : CollapseDomination.E3) 1
+abbrev CollapseDomination.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CollapseDomination.EC := EuclideanSpace ℝ (Fin 2) × ℝ
+local instance CollapseDomination.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ CollapseDomination.E3 = 2 + 1) := ⟨by simp⟩
 
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC O.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen CollapseDomination.IC O.isOpen)
 private local instance (O : Opens (S2 × ℝ)) : MeasurableSpace O := borel O
 private local instance (O : Opens (S2 × ℝ)) : BorelSpace O := ⟨rfl⟩
 
 private theorem radial_metric_bound (y : S2) (r s z : ℝ) (hr : 0 < r)
-    (hs : s ∈ Icc (0 : ℝ) 1) (v : TangentSpace IC (y, z)) :
-    metric.inner (r • (y : E3))
-      ((s * v.2) • (y : E3) + r • dIncl (n := 2) y v.1)
-      ((s * v.2) • (y : E3) + r • dIncl (n := 2) y v.1) ≤
-      (roundCylinderMetric (E := E3) (n := 2)).inner (y, z) v v := by
+    (hs : s ∈ Icc (0 : ℝ) 1) (v : TangentSpace CollapseDomination.IC (y, z)) :
+    metric.inner (r • (y : CollapseDomination.E3))
+      ((s * v.2) • (y : CollapseDomination.E3) + r • dIncl (n := 2) y v.1)
+      ((s * v.2) • (y : CollapseDomination.E3) + r • dIncl (n := 2) y v.1) ≤
+      (roundCylinderMetric (E := CollapseDomination.E3) (n := 2)).inner (y, z) v v := by
   rw [metric_inner_polar (norm_eq_of_mem_sphere y)
     (dIncl_orth y v.1) (dIncl_orth y v.1) hr, roundCylinderMetric_inner]
   have hi : 0 ≤ ⟪dIncl (n := 2) y v.1, dIncl (n := 2) y v.1⟫_ℝ := real_inner_self_nonneg
@@ -43,7 +47,7 @@ private theorem radial_metric_bound (y : S2) (r s z : ℝ) (hr : 0 < r)
 
 private theorem collapseMap_deep_radius {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (q : DifferentialGeometry.Geometry.Neck.openCylinder B) (hq : q.val.2 ≤ -2 * A) :
-    ‖(collapseMap hA hAB q : E3)‖ < conformalRadius (-7 * A / 4) := by
+    ‖(collapseMap hA hAB q : CollapseDomination.E3)‖ < conformalRadius (-7 * A / 4) := by
   change ‖collapseMapAmbient A q.val‖ < _
   rw [collapseMapAmbient_norm]
   apply max_lt
@@ -55,14 +59,14 @@ private theorem collapseMap_deep_radius {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < 
 
 private theorem collapseMap_deep_inner_le {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (h : SmoothRiemannianMetric CollapseDomination.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (q : DifferentialGeometry.Geometry.Neck.openCylinder B)
     (htip : collapseTip A < q.val.2) (hq : q.val.2 ≤ -2 * A)
-    (v : TangentSpace IC q) :
+    (v : TangentSpace CollapseDomination.IC q) :
     (insertedMetric hA hAB hη h).inner (collapseMap hA hAB q)
-      (mfderiv IC (𝓡 3) (collapseMap hA hAB) q v)
-      (mfderiv IC (𝓡 3) (collapseMap hA hAB) q v) ≤
-      η * (roundCylinderMetric (E := E3) (n := 2)).inner q.val v v := by
+      (mfderiv CollapseDomination.IC (𝓡 3) (collapseMap hA hAB) q v)
+      (mfderiv CollapseDomination.IC (𝓡 3) (collapseMap hA hAB) q v) ≤
+      η * (roundCylinderMetric (E := CollapseDomination.E3) (n := 2)).inner q.val v v := by
   rw [insertedMetric_inner_of_inner hA hAB hη h _ (collapseMap_deep_radius hA hAB q hq)]
   rw [collapseMap_mfderiv_of_tip_lt hA hAB q htip,
     collapseMap_radial hA hAB q htip.le]
@@ -73,10 +77,10 @@ private theorem collapseMap_deep_inner_le {A B η : ℝ}
 
 private theorem collapseMap_collar_mfderiv {A B : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (q : insertionCylinder A B)
-    (v : TangentSpace IC q) :
-    mfderiv IC (𝓡 3) (collapseMap hA hAB)
+    (v : TangentSpace CollapseDomination.IC q) :
+    mfderiv CollapseDomination.IC (𝓡 3) (collapseMap hA hAB)
       (Opens.inclusion (insertionCylinder_le_original hAB) q) v =
-      mfderiv IC (𝓡 3) (insertionMap hA hAB) q v := by
+      mfderiv CollapseDomination.IC (𝓡 3) (insertionMap hA hAB) q v := by
   have htip := collapseTip_lt A
   have hL := transitionEnd_pos
   have hne : (Opens.inclusion (insertionCylinder_le_original hAB) q).val.2 ≠
@@ -95,13 +99,13 @@ private theorem collapseMap_collar_mfderiv {A B : ℝ}
 
 theorem collapseMap_inner_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (h : SmoothRiemannianMetric CollapseDomination.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (q : DifferentialGeometry.Geometry.Neck.openCylinder B) (hq : q.val.2 ≠ collapseTip A)
-    (v : TangentSpace IC q)
-    (hlower : η * (roundCylinderMetric (E := E3) (n := 2)).inner q.val v v ≤ h.inner q v v) :
+    (v : TangentSpace CollapseDomination.IC q)
+    (hlower : η * (roundCylinderMetric (E := CollapseDomination.E3) (n := 2)).inner q.val v v ≤ h.inner q v v) :
     (insertedMetric hA hAB hη h).inner (collapseMap hA hAB q)
-      (mfderiv IC (𝓡 3) (collapseMap hA hAB) q v)
-      (mfderiv IC (𝓡 3) (collapseMap hA hAB) q v) ≤ h.inner q v v := by
+      (mfderiv CollapseDomination.IC (𝓡 3) (collapseMap hA hAB) q v)
+      (mfderiv CollapseDomination.IC (𝓡 3) (collapseMap hA hAB) q v) ≤ h.inner q v v := by
   rcases lt_or_gt_of_ne hq with hlt | hgt
   · rw [collapseMap_mfderiv_of_height_lt hA hAB q hlt]
     simpa using metric_inner_self_nonneg h q v
@@ -111,8 +115,8 @@ theorem collapseMap_inner_le_of_cylinder_lower {A B η : ℝ}
       have hq' : Opens.inclusion (insertionCylinder_le_original hAB) q' = q := Subtype.ext rfl
       have heq := collapseMap_insertionMap hA hAB q'
       rw [hq'] at heq
-      have hd : mfderiv IC (𝓡 3) (collapseMap hA hAB) q v =
-          mfderiv IC (𝓡 3) (insertionMap hA hAB) q' v := by
+      have hd : mfderiv CollapseDomination.IC (𝓡 3) (collapseMap hA hAB) q v =
+          mfderiv CollapseDomination.IC (𝓡 3) (insertionMap hA hAB) q' v := by
         simpa only [hq'] using! collapseMap_collar_mfderiv hA hAB q' v
       erw [heq, hd]
       exact insertedMetric_inner_le_of_cylinder_lower hA hAB hη h q' v hlower
@@ -121,19 +125,19 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem collapseMap_eVariationOn_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (g : SmoothRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (hlower : ∀ q : DifferentialGeometry.Geometry.Neck.openCylinder B, ∀ v : TangentSpace IC q,
-      η * (roundCylinderMetric (E := E3) (n := 2)).inner q.val v v ≤ g.inner q v v)
+    (g : SmoothRiemannianMetric CollapseDomination.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (hlower : ∀ q : DifferentialGeometry.Geometry.Neck.openCylinder B, ∀ v : TangentSpace CollapseDomination.IC q,
+      η * (roundCylinderMetric (E := CollapseDomination.E3) (n := 2)).inner q.val v v ≤ g.inner q v v)
     (γ : ℝ → DifferentialGeometry.Geometry.Neck.openCylinder B) (a b : ℝ)
     (hγ : ContinuousOn γ (Icc a b)) :
     (let cg := g.toContinuousRiemannianMetric
-     letI : RiemannianBundle (TangentSpace IC : DifferentialGeometry.Geometry.Neck.openCylinder B → Type _) :=
+     letI : RiemannianBundle (TangentSpace CollapseDomination.IC : DifferentialGeometry.Geometry.Neck.openCylinder B → Type _) :=
        ⟨cg.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle EC
-       (TangentSpace IC : DifferentialGeometry.Geometry.Neck.openCylinder B → Type _) :=
+     letI : IsContinuousRiemannianBundle CollapseDomination.EC
+       (TangentSpace CollapseDomination.IC : DifferentialGeometry.Geometry.Neck.openCylinder B → Type _) :=
        inferInstance
      letI sourceMetric : PseudoEMetricSpace (DifferentialGeometry.Geometry.Neck.openCylinder B) :=
-       .ofRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B)
+       .ofRiemannianMetric CollapseDomination.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)
      letI : WeakPseudoEMetricSpace (DifferentialGeometry.Geometry.Neck.openCylinder B) :=
        @PseudoEMetricSpace.toWeakPseudoEMetricSpace
          (DifferentialGeometry.Geometry.Neck.openCylinder B) sourceMetric
@@ -141,14 +145,14 @@ theorem collapseMap_eVariationOn_le_of_cylinder_lower {A B η : ℝ}
      let ck := k.toContinuousRiemannianMetric
      letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall B → Type _) :=
        ⟨ck.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall B → Type _) :=
+     letI : IsContinuousRiemannianBundle CollapseDomination.E3 (TangentSpace (𝓡 3) : insertionBall B → Type _) :=
        inferInstance
      letI targetMetric : PseudoEMetricSpace (insertionBall B) :=
        .ofRiemannianMetric (𝓡 3) (insertionBall B)
      letI : WeakPseudoEMetricSpace (insertionBall B) :=
        @PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall B) targetMetric
      eVariationOn (collapseMap hA hAB ∘ γ) (Icc a b) ≤ eVariationOn γ (Icc a b)) := by
-  refine eVariationOn_comp_le_of_ae_mfderiv (I := IC) (J := 𝓡 3)
+  refine eVariationOn_comp_le_of_ae_mfderiv (I := CollapseDomination.IC) (J := 𝓡 3)
     g (insertedMetric hA hAB hη g) (collapseMap hA hAB)
     (collapseMap_local_intrinsic_bound hA hAB g _) ?_ γ a b hγ
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp

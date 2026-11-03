@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Affine.Isometry
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+module
+
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+
+@[expose] public section
 
 noncomputable section
 

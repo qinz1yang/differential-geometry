@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.ResidualMemW1p
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.ResidualMemW1p
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

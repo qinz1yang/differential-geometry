@@ -1,21 +1,69 @@
-import Mathlib.Topology.ContinuousMap.CompactlySupported
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
-import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
-import DifferentialGeometry.Analysis.Integration.Measure.TightConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.IntegralConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedCutoffs
+module
+
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
+public import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
+public import DifferentialGeometry.Analysis.Integration.Measure.TightConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.IntegralConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedCutoffs
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.MeasureTheory.Measure.AEMeasurable
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Interval.Finset.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Instances.Discrete
+import all Mathlib.Topology.Instances.Nat
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+import all Mathlib.Topology.UrysohnsLemma
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Probability.Kernel.Disintegration.Density
+
+@[expose] public section
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -88,9 +136,9 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private local instance : MeasurableSpace P.M := borel P.M
+local instance MeasureConvergence.instMeasurableSpaceM : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
-private local instance (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
+local instance instMeasurableSpaceMeasureConvergence (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
 private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -241,7 +289,6 @@ end
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -267,7 +314,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 private local instance : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
-private local instance (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
+local instance instMeasurableSpaceMeasureConvergence2 (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
 private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 
 theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompactSupport
@@ -349,7 +396,6 @@ end
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -416,7 +462,6 @@ end
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -443,9 +488,9 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private local instance : MeasurableSpace P.M := borel P.M
+local instance MeasureConvergence.instMeasurableSpaceInverseMapTails : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
-private local instance (j : ℕ) : MeasurableSpace (X.term j).M := borel (X.term j).M
+local instance instMeasurableSpaceMeasureConvergence3 (j : ℕ) : MeasurableSpace (X.term j).M := borel (X.term j).M
 private local instance (j : ℕ) : BorelSpace (X.term j).M := ⟨rfl⟩
 
 theorem HalfLineMetricConvergenceData.exists_isCompact_inverse_map_compl_le_of_ball_tails
@@ -501,7 +546,6 @@ end
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -525,9 +569,9 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private local instance : MeasurableSpace P.M := borel P.M
+local instance MeasureConvergence.instMeasurableSpaceIntegral : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
-private local instance (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
+local instance instMeasurableSpaceMeasureConvergence4 (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
 private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 
 theorem FlowMetricConvergenceData.tendsto_integral_map_density_of_hasCompactSupport
@@ -588,7 +632,6 @@ end
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -612,9 +655,9 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private local instance : MeasurableSpace P.M := borel P.M
+local instance MeasureConvergence.instMeasurableSpaceHalfLine : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
-private local instance (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
+local instance instMeasurableSpaceMeasureConvergence5 (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
 private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 
 theorem HalfLineMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSupport
@@ -704,7 +747,6 @@ end
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -730,7 +772,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 private local instance : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
-private local instance (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
+local instance instMeasurableSpaceMeasureConvergence6 (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
 private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 
 theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails

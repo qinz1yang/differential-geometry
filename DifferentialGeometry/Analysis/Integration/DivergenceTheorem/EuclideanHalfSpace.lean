@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Calculus.Trace
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import DifferentialGeometry.Analysis.Calculus.Trace
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
+public import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped Topology
 
-private local instance euclideanMeasurableSpace (n : Nat) :
+local instance EuclideanHalfSpace.euclideanMeasurableSpace (n : Nat) :
     MeasurableSpace (EuclideanSpace Real (Fin (n + 1))) := borel _
-private local instance euclideanBorelSpace (n : Nat) :
+local instance EuclideanHalfSpace.euclideanBorelSpace (n : Nat) :
     BorelSpace (EuclideanSpace Real (Fin (n + 1))) := ⟨rfl⟩
 
 namespace DifferentialGeometry.Analysis

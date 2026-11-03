@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Buffer
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Buffer
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

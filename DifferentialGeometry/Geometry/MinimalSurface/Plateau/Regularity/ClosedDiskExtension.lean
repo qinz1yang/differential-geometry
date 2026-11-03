@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Topology.ContinuousMap.Compact
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryPower
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryPower
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+
+@[expose] public section
 
 noncomputable section
 

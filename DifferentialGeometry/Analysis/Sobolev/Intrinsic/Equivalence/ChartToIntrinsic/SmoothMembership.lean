@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -22,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance SmoothMembership.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 open DifferentialGeometry.Integral.Measure

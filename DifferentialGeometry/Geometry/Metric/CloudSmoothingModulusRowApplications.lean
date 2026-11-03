@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

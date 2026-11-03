@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBaseDomain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreDisk
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRankTwo
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBaseDomain
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreDisk
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRankTwo
+
+@[expose] public section
 
 set_option autoImplicit false
 

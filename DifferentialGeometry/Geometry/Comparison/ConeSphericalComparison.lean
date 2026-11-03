@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.ConeSecantLift
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Comparison.SphericalFourPointComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConeSecantLift
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Comparison.SphericalFourPointComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

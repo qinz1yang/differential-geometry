@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequest
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequest
+
+@[expose] public section
 
 set_option autoImplicit false
 

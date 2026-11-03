@@ -1,8 +1,11 @@
-import Mathlib.Topology.Connected.TotallyDisconnected
-import DifferentialGeometry.Analysis.Integration.Measure.BallContinuity
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.Analysis.Integration.Measure.BallContinuity
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+
+@[expose] public section
 
 set_option autoImplicit false
 

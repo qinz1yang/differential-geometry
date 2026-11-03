@@ -1,10 +1,14 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Topology.Ends.FiniteEnds
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Ends.FiniteEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

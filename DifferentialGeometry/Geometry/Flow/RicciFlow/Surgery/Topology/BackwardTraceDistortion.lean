@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ForwardTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
-import DifferentialGeometry.Geometry.Metric.ForwardTransfer
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

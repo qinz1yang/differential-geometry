@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance LocalRestriction.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_hasCompactSupport
@@ -85,10 +89,10 @@ theorem riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict
 
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : MeasurableSpace EuStd :=
+local instance LocalRestriction.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
 
-private def chartInverseOn (α : M) (Ω : Set EuStd) : EuStd → M := by
+def chartInverseOn (α : M) (Ω : Set EuStd) : EuStd → M := by
   classical
   exact Ω.piecewise (fun z => (extChartAt I α).symm ((toEuclidean (E := E)).symm z))
     (fun _ => α)
@@ -102,7 +106,7 @@ private theorem chartInverseOn_apply_of_mem (α : M) {Ω : Set EuStd} {z : EuStd
   exact Set.piecewise_eq_of_mem _ _ _ hz
 
 omit [IsManifold I ∞ M] in
-private theorem measurable_chartInverseOn (α : M) {Ω : Set EuStd}
+theorem measurable_chartInverseOn (α : M) {Ω : Set EuStd}
     (hΩ : MeasurableSet Ω)
     (hΩs : Ω ⊆ toEuclidean (E := E) '' (extChartAt I α).target) :
     Measurable (chartInverseOn (I := I) α Ω) := by
@@ -169,7 +173,7 @@ private theorem map_chartInverseOn_le_smul_chartLocalMeasure
   rw [Measure.map_smul _ hm] at h
   exact h
 
-private theorem exists_map_chartInverseOn_le_smul_riemannianVolumeMeasure
+theorem exists_map_chartInverseOn_le_smul_riemannianVolumeMeasure
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) {Ω : Set EuStd}
     (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))

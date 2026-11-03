@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev EnergyDuality.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -27,13 +31,13 @@ open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Integral.Measure
 
 def dirichletHsOneEquivH1Compl
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M) :
     DirichletHs g 1 ≃ₗᵢ[ℝ] H1ComplDirichlet g :=
   (DirichletHs.rescaleEquivL2 (g := g) (σ := 1)).trans
     (dirichletH1HilbertBasis g).repr.symm
 
 @[simp] theorem dirichletHsOneEquivH1Compl_repr
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g 1) :
     (dirichletH1HilbertBasis g).repr
         (dirichletHsOneEquivH1Compl g u) =
@@ -42,13 +46,13 @@ def dirichletHsOneEquivH1Compl
     LinearIsometryEquiv.apply_symm_apply]
 
 def dirichletHsNegOneRieszEquivH1Compl
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M) :
     DirichletHs g (-1) ≃ₗᵢ[ℝ] H1ComplDirichlet g :=
   (DirichletHs.rescaleEquivL2 (g := g) (σ := -1)).trans
     (dirichletH1HilbertBasis g).repr.symm
 
 @[simp] theorem dirichletHsNegOneRieszEquivH1Compl_repr
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g (-1)) :
     (dirichletH1HilbertBasis g).repr
         (dirichletHsNegOneRieszEquivH1Compl g u) =
@@ -58,14 +62,14 @@ def dirichletHsNegOneRieszEquivH1Compl
     LinearIsometryEquiv.apply_symm_apply]
 
 def dirichletHsNegOneEquivH1Dual
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M) :
     DirichletHs g (-1) ≃L[ℝ] (H1ComplDirichlet g →L[ℝ] ℝ) :=
   (dirichletHsNegOneRieszEquivH1Compl g).toContinuousLinearEquiv.trans
     (InnerProductSpace.toDual ℝ
       (H1ComplDirichlet g)).toContinuousLinearEquiv
 
 def dirichletEnergyForm
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M) :
     H1ComplDirichlet g →L[ℝ] H1ComplDirichlet g →L[ℝ] ℝ :=
   let L := H1ComplDirichletToLp g
   (innerSL ℝ :
@@ -73,7 +77,7 @@ def dirichletEnergyForm
     (innerSL ℝ).bilinearComp L L
 
 @[simp] theorem dirichletEnergyForm_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u v : H1ComplDirichlet g) :
     dirichletEnergyForm g u v =
       inner ℝ u v - inner ℝ
@@ -81,14 +85,14 @@ def dirichletEnergyForm
   rfl
 
 @[simp] theorem dirichletHsNegOneEquivH1Dual_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g (-1)) (v : H1ComplDirichlet g) :
     dirichletHsNegOneEquivH1Dual g u v =
       inner ℝ (dirichletHsNegOneRieszEquivH1Compl g u) v :=
   rfl
 
 theorem dirichletHsNegOneEquivH1Dual_norm
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g (-1)) :
     ‖dirichletHsNegOneEquivH1Dual g u‖ = ‖u‖ := by
   calc
@@ -100,7 +104,7 @@ theorem dirichletHsNegOneEquivH1Dual_norm
       (dirichletHsNegOneRieszEquivH1Compl g).norm_map u
 
 def dirichletBilinearFormToHs
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (B : H1ComplDirichlet g →L[ℝ] H1ComplDirichlet g →L[ℝ] ℝ) :
     DirichletHs g 1 →L[ℝ] DirichletHs g (-1) :=
   (dirichletHsNegOneEquivH1Dual g).symm.toContinuousLinearMap.comp
@@ -108,7 +112,7 @@ def dirichletBilinearFormToHs
       (dirichletHsOneEquivH1Compl g).toContinuousLinearEquiv.toContinuousLinearMap)
 
 @[simp] theorem dirichletBilinearFormToHs_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (B : H1ComplDirichlet g →L[ℝ] H1ComplDirichlet g →L[ℝ] ℝ)
     (u : DirichletHs g 1) :
     dirichletBilinearFormToHs g B u =
@@ -117,7 +121,7 @@ def dirichletBilinearFormToHs
   rfl
 
 theorem dirichletHsNegOneEquivH1Dual_bilinearFormToHs
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (B : H1ComplDirichlet g →L[ℝ] H1ComplDirichlet g →L[ℝ] ℝ)
     (u : DirichletHs g 1) :
     dirichletHsNegOneEquivH1Dual g
@@ -127,7 +131,7 @@ theorem dirichletHsNegOneEquivH1Dual_bilinearFormToHs
     ContinuousLinearEquiv.apply_symm_apply]
 
 theorem dirichletBilinearFormToHs_norm_le
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (B : H1ComplDirichlet g →L[ℝ] H1ComplDirichlet g →L[ℝ] ℝ) :
     ‖dirichletBilinearFormToHs g B‖ ≤ ‖B‖ := by
   apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B)
@@ -151,9 +155,9 @@ theorem dirichletBilinearFormToHs_norm_le
       rw [(dirichletHsOneEquivH1Compl g).norm_map]
 
 def dirichletL2BilinearFormToHs
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (B : Lp ℝ 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
+        (riemannianVolumeMeasure (I := EnergyDuality.I_half n) (M := M) g) →L[ℝ]
       H1ComplDirichlet g →L[ℝ] ℝ) :
     DirichletHs g 0 →L[ℝ] DirichletHs g (-1) :=
   (dirichletHsNegOneEquivH1Dual g).symm.toContinuousLinearMap.comp
@@ -161,9 +165,9 @@ def dirichletL2BilinearFormToHs
       (dirichletHsZeroEquivL2 g).toContinuousLinearEquiv.toContinuousLinearMap)
 
 @[simp] theorem dirichletL2BilinearFormToHs_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (B : Lp ℝ 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
+        (riemannianVolumeMeasure (I := EnergyDuality.I_half n) (M := M) g) →L[ℝ]
       H1ComplDirichlet g →L[ℝ] ℝ)
     (u : DirichletHs g 0) :
     dirichletL2BilinearFormToHs g B u =
@@ -172,9 +176,9 @@ def dirichletL2BilinearFormToHs
   rfl
 
 theorem dirichletHsNegOneEquivH1Dual_l2BilinearFormToHs
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (B : Lp ℝ 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
+        (riemannianVolumeMeasure (I := EnergyDuality.I_half n) (M := M) g) →L[ℝ]
       H1ComplDirichlet g →L[ℝ] ℝ)
     (u : DirichletHs g 0) :
     dirichletHsNegOneEquivH1Dual g
@@ -184,9 +188,9 @@ theorem dirichletHsNegOneEquivH1Dual_l2BilinearFormToHs
     ContinuousLinearEquiv.apply_symm_apply]
 
 theorem dirichletL2BilinearFormToHs_norm_le
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (B : Lp ℝ 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
+        (riemannianVolumeMeasure (I := EnergyDuality.I_half n) (M := M) g) →L[ℝ]
       H1ComplDirichlet g →L[ℝ] ℝ) :
     ‖dirichletL2BilinearFormToHs g B‖ ≤ ‖B‖ := by
   apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B)
@@ -210,7 +214,7 @@ theorem dirichletL2BilinearFormToHs_norm_le
       rw [(dirichletHsZeroEquivL2 g).norm_map]
 
 private theorem dirichletEnergyForm_apply_basis
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : H1ComplDirichlet g) (i : DirichletLaplacianEigenIndex g) :
     dirichletEnergyForm g u (dirichletH1HilbertBasis g i) =
       (1 - i.1.1) * inner ℝ u (dirichletH1HilbertBasis g i) := by
@@ -222,7 +226,7 @@ private theorem dirichletEnergyForm_apply_basis
   ring
 
 private theorem dirichletSobolevWeight_one_eq_resolvent_eigenvalue_inv
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (EnergyDuality.I_half n) M}
     (i : DirichletLaplacianEigenIndex g) :
     dirichletSobolevWeight i (1 : ℝ) = i.1.1⁻¹ := by
   unfold dirichletSobolevWeight dirichletLaplacianEigenvalue
@@ -231,7 +235,7 @@ private theorem dirichletSobolevWeight_one_eq_resolvent_eigenvalue_inv
   ring
 
 private theorem dirichletSobolevWeight_neg_one_eq_resolvent_eigenvalue
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (EnergyDuality.I_half n) M}
     (i : DirichletLaplacianEigenIndex g) :
     dirichletSobolevWeight i (-1 : ℝ) = i.1.1 := by
   unfold dirichletSobolevWeight dirichletLaplacianEigenvalue
@@ -242,7 +246,7 @@ private theorem dirichletSobolevWeight_neg_one_eq_resolvent_eigenvalue
   rw [h, inv_inv]
 
 theorem H1ComplDirichletToLp_dirichletHsOneEquivH1Compl
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g 1) :
     H1ComplDirichletToLp g (dirichletHsOneEquivH1Compl g u) =
       dirichletHsZeroEquivL2 g
@@ -281,7 +285,7 @@ theorem H1ComplDirichletToLp_dirichletHsOneEquivH1Compl
   exact mul_left_cancel₀ (ne_of_gt (resolvent_eigenvalue_pos g i.1.property)) hcoord
 
 private theorem dirichletBilinearFormToHs_neg_energyForm_coeff
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g 1) (i : DirichletLaplacianEigenIndex g) :
     (dirichletBilinearFormToHs g (-dirichletEnergyForm g) u).coeff i =
       -dirichletLaplacianEigenvalue i * u.coeff i := by
@@ -321,7 +325,7 @@ private theorem dirichletBilinearFormToHs_neg_energyForm_coeff
   ring
 
 theorem dirichletBilinearFormToHs_neg_energyForm_eq_laplacian
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M) :
     (dirichletBilinearFormToHs g (-dirichletEnergyForm g)).comp
         (dirichletHsInclusion (show (1 : ℝ) ≤ -1 + 2 by norm_num)) =
       dirichletHsLaplacian g (-1) := by
@@ -334,7 +338,7 @@ theorem dirichletBilinearFormToHs_neg_energyForm_eq_laplacian
     DirichletHs.dirichletHsInclusion_coeff, dirichletHsLaplacian_coeff]
 
 theorem dirichletHsNegOneRieszEquivH1Compl_inclusion_zero
-    (g : SmoothRiemannianMetric (I_half n) M) (u : DirichletHs g 0) :
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M) (u : DirichletHs g 0) :
     dirichletHsNegOneRieszEquivH1Compl g
         (dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) u) =
       resolventDirichlet g (dirichletHsZeroEquivL2 g u) := by
@@ -353,7 +357,7 @@ theorem dirichletHsNegOneRieszEquivH1Compl_inclusion_zero
   rw [DirichletHs.dirichletHsZeroEquivL2_dirichletL2Coeff]
 
 theorem dirichletHsNegOneEquivH1Dual_inclusion_zero_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g 0) (v : H1ComplDirichlet g) :
     dirichletHsNegOneEquivH1Dual g
         (dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) u) v =
@@ -362,13 +366,13 @@ theorem dirichletHsNegOneEquivH1Dual_inclusion_zero_apply
     resolventDirichlet_inner_eq_lpFunctional, real_inner_comm]
 
 theorem dirichletEnergyForm_apply_smooth_right
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : H1ComplDirichlet g) (φ : SmoothScalarDirichlet g) :
     dirichletEnergyForm g u (smoothToH1ComplDirichlet g φ) =
       -∫ x, H1ComplDirichletToLp g u x *
         DifferentialGeometry.Geometry.Operator.WithBoundary.ΔGWithBoundary
-          (I := I_half n) g φ.smooth φ.interior_support x
-        ∂riemannianVolumeMeasure (I := I_half n) (M := M) g := by
+          (I := EnergyDuality.I_half n) g φ.smooth φ.interior_support x
+        ∂riemannianVolumeMeasure (I := EnergyDuality.I_half n) (M := M) g := by
   have hres := resolventDirichlet_inner_eq_lpFunctional g φ.oneSubLapClassicalLp u
   rw [← smoothToH1ComplDirichlet_eq_resolventDirichlet_oneSubLap φ, real_inner_comm] at hres
   rw [dirichletEnergyForm_apply, hres, H1ComplDirichletToLp_smoothToH1ComplDirichlet,
@@ -376,8 +380,8 @@ theorem dirichletEnergyForm_apply_smooth_right
   calc
     _ = ∫ x, -(H1ComplDirichletToLp g u x *
         DifferentialGeometry.Geometry.Operator.WithBoundary.ΔGWithBoundary
-          (I := I_half n) g φ.smooth φ.interior_support x)
-        ∂riemannianVolumeMeasure (I := I_half n) (M := M) g := by
+          (I := EnergyDuality.I_half n) g φ.smooth φ.interior_support x)
+        ∂riemannianVolumeMeasure (I := EnergyDuality.I_half n) (M := M) g := by
       apply integral_congr_ae
       filter_upwards [Lp.coeFn_sub φ.oneSubLapClassicalLp (smoothToLpDirichlet g φ),
         φ.oneSubLap_memLp.coeFn_toLp, φ.memLp_two.coeFn_toLp] with x hs hΔ hφ
@@ -388,15 +392,15 @@ theorem dirichletEnergyForm_apply_smooth_right
     _ = _ := integral_neg _
 
 theorem dirichletHsNegOneEquivH1Dual_laplacian_apply_smooth
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g (-1 + 2)) (φ : SmoothScalarDirichlet g) :
     dirichletHsNegOneEquivH1Dual g (dirichletHsLaplacian g (-1) u)
         (smoothToH1ComplDirichlet g φ) =
       ∫ x, dirichletHsZeroEquivL2 g
           (dirichletHsInclusion (show (0 : ℝ) ≤ -1 + 2 by norm_num) u) x *
         DifferentialGeometry.Geometry.Operator.WithBoundary.ΔGWithBoundary
-          (I := I_half n) g φ.smooth φ.interior_support x
-        ∂riemannianVolumeMeasure (I := I_half n) (M := M) g := by
+          (I := EnergyDuality.I_half n) g φ.smooth φ.interior_support x
+        ∂riemannianVolumeMeasure (I := EnergyDuality.I_half n) (M := M) g := by
   rw [← dirichletBilinearFormToHs_neg_energyForm_eq_laplacian,
     ContinuousLinearMap.comp_apply, dirichletHsNegOneEquivH1Dual_bilinearFormToHs]
   change -(dirichletEnergyForm g
@@ -406,13 +410,13 @@ theorem dirichletHsNegOneEquivH1Dual_laplacian_apply_smooth
     H1ComplDirichletToLp_dirichletHsOneEquivH1Compl, ← DirichletHs.dirichletHsInclusion_trans_apply]
 
 theorem dirichletHsNegOneEquivH1Dual_inclusion_zero_apply_smooth
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (EnergyDuality.I_half n) M)
     (u : DirichletHs g 0) (φ : SmoothScalarDirichlet g) :
     dirichletHsNegOneEquivH1Dual g
         (dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) u)
         (smoothToH1ComplDirichlet g φ) =
       ∫ x, dirichletHsZeroEquivL2 g u x * φ.toFun x
-        ∂riemannianVolumeMeasure (I := I_half n) (M := M) g := by
+        ∂riemannianVolumeMeasure (I := EnergyDuality.I_half n) (M := M) g := by
   rw [dirichletHsNegOneEquivH1Dual_inclusion_zero_apply,
     H1ComplDirichletToLp_smoothToH1ComplDirichlet, L2.inner_def]
   apply integral_congr_ae

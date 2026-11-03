@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SimpleArc
-import DifferentialGeometry.External.Schoenflies.PolygonalCrosscut
-import DifferentialGeometry.External.Schoenflies.TwoArcs
+module
+
+public import DifferentialGeometry.External.Schoenflies.SimpleArc
+public import DifferentialGeometry.External.Schoenflies.PolygonalCrosscut
+public import DifferentialGeometry.External.Schoenflies.TwoArcs
+
+@[expose] public section
 
 /-!
 # Realizing a polygonal Jordan curve as a `ClosedPolygon`

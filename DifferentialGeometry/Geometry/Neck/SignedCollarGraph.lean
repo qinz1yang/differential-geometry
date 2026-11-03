@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.CollarGraphBand
+module
+
+public import DifferentialGeometry.Geometry.Neck.CollarGraphBand
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

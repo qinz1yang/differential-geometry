@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.ModelRiccati
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelRiccati
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

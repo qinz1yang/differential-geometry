@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MemberOfDrift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
+
+@[expose] public section
 
 set_option autoImplicit false
 

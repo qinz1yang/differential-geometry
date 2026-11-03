@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

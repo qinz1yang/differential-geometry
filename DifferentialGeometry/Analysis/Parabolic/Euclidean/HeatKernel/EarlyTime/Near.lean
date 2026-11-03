@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
+
+@[expose] public section
 
 noncomputable section
 

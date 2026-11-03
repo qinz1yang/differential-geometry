@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Geometry.Connection.SelfDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.SelfDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

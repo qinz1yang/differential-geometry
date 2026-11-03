@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.QuadraticJetZeroExtension
-import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FineChart
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.QuadraticJetZeroExtension
+public import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FineChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

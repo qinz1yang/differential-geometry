@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Approximation.WeakSolution.H1
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Substitution
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmoothChartBilinear
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Substitution
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmoothChartBilinear
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.TranslatedCutoffDiffQuot
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 noncomputable section
 

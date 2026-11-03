@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
+
+@[expose] public section
 
 noncomputable section
 
@@ -60,7 +64,7 @@ theorem IsMetricCompatible.alternating_endomorphism_self_adjoint
   exact DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isSymmetric
     (CovariantDerivative.alternating cov k) hcov' A hA' x X a b
 
-private instance alternatingModelFiniteDimensional (k : ℕ) :
+instance AlternatingEndomorphism.alternatingModelFiniteDimensional (k : ℕ) :
     FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
     (Module.finBasis ℝ F)).finiteDimensional_of_finite

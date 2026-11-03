@@ -1,8 +1,12 @@
-import Mathlib.Order.Filter.AtTopBot.Archimedean
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import Mathlib.Topology.Order.Real
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 

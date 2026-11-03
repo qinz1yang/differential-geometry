@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RadialReparametrization
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Topology
-import DifferentialGeometry.Topology.Manifold.IntervalDiffeomorphism
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RadialReparametrization
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Topology
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -42,14 +45,14 @@ end DoubleCylinder
 
 namespace Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev Collar.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Collar.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Collar.S2 := Metric.sphere (0 : Collar.E3) 1
+abbrev Collar.S3 := Metric.sphere (0 : Collar.E4) 1
+private local instance : Fact (Module.finrank ℝ Collar.E3 = 2 + 1) := ⟨by simp⟩
+local instance Collar.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ Collar.E4 = 3 + 1) := ⟨by simp⟩
 
-variable (P : S3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
+variable (P : Collar.S3) (a : Collar.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Collar.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
 
@@ -75,7 +78,7 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_band (p : DoubleCylinder.Cy
   rw [sphereSelfAttachmentReparametrizedHomeomorph, Homeomorph.trans_apply,
     DoubleCylinder.reparametrizationHomeomorph_band, doubleCylinderSphereSelfAttachmentHomeomorph_band]
 
-private def reversedCollarParameter (p : DoubleCylinder.seamDomain) : SelfAttachment.CollarDomain :=
+def reversedCollarParameter (p : DoubleCylinder.seamDomain) : SelfAttachment.CollarDomain :=
   (p.val.1, ⟨-p.val.2, by constructor <;> linarith [p.property.2.1, p.property.2.2]⟩)
 
 def sphereSelfAttachmentLowerCollar (p : DoubleCylinder.seamDomain) : SphereSelfAttachment P a :=
@@ -106,7 +109,7 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam
     rfl
 
 theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam_eventually
-    (hgerm : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : S2) :
+    (hgerm : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : Collar.S2) :
     (fun p : DoubleCylinder.seamDomain =>
       sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
         (DoubleCylinder.lowerSeam (sphereSelfAttachmentMonodromy a) p)) =ᶠ[
@@ -118,7 +121,7 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam_eventually
     (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain))] with p hp
   exact sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam P a D hI h0 h1 p hp
 
-theorem oppositeStereographicSmallBallChart_radial (z : S2) {r : ℝ} (hr : 0 < r) :
+theorem oppositeStereographicSmallBallChart_radial (z : Collar.S2) {r : ℝ} (hr : 0 < r) :
     (oppositeStereographicSmallBallChart P).chart (r • (-z).val) =
       (stereographic' 3 P).symm ((-8 / r) • z.val) := by
   rw [oppositeStereographicSmallBallChart_apply, stereographicSmallBallChart_apply]
@@ -134,7 +137,7 @@ theorem oppositeStereographicSmallBallChart_radial (z : S2) {r : ℝ} (hr : 0 < 
   field_simp
   ring
 
-private def reversedUpperCollarParameter (p : DoubleCylinder.seamDomain) : SelfAttachment.CollarDomain :=
+def reversedUpperCollarParameter (p : DoubleCylinder.seamDomain) : SelfAttachment.CollarDomain :=
   ((sphereSelfAttachmentMonodromy a) p.val.1,
     ⟨-p.val.2, by constructor <;> linarith [p.property.2.1, p.property.2.2]⟩)
 
@@ -187,7 +190,7 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam
     module
 
 theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam_eventually
-    (hgerm : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : S2) :
+    (hgerm : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : Collar.S2) :
     (fun p : DoubleCylinder.seamDomain =>
       sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
         (DoubleCylinder.upperSeam (sphereSelfAttachmentMonodromy a) p)) =ᶠ[

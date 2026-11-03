@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbedding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspDefiningFunction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspProductEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingLevel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspDefiningFunction
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiece
+
+@[expose] public section
 
 set_option autoImplicit false
 

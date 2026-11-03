@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCollarSheetLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentFillingBoundaryCollar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCollarSheetLocalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentFillingBoundaryCollar
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,77 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointJets
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.ChartComponentFrameTrace
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalSecondDerivativeFormula
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Coordinates
-import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SmoothExtensionExpansion
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.LocalSecondCovariantDerivativeProjection
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.SmoothExtensionComponent
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Completeness
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.JinvContinuity
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonBirthPhase
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuation
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowExitDomain
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardTransfer
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryLaunchContinuation
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelField
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Analysis.Calculus.CalculusBackground
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
-import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Topology.LoopSpace.FamilySphere
-import DifferentialGeometry.Topology.LoopSpace.RegularBounds
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.Linearization
-import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuation
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -88,20 +22,20 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayContinuationHalfSpace
 
-private instance halfT2C_OX124 : T2Space (EuclideanHalfSpace 3) := by
+instance halfT2C_OX124 : T2Space (EuclideanHalfSpace 3) := by
   unfold EuclideanHalfSpace
   infer_instance
 
 private instance halfDimensionC_OX124 :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
 
-private def halfMetricC_OX124 : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3) :=
+def halfMetricC_OX124 : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3) :=
   (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin 3))).pullback
     (𝓡∂ 3) (𝓡∂ 3).contMDiff (fun p => by
       rw [(𝓡∂ 3).hasMFDerivAt.mfderiv]
       exact Function.injective_id)
 
-private abbrev halfInteriorC_OX124 : Opens (EuclideanHalfSpace 3) :=
+abbrev halfInteriorC_OX124 : Opens (EuclideanHalfSpace 3) :=
   Manifold.intrinsicInterior (𝓡∂ 3) ∞ Analysis.inftyW_ne_zero
 
 private abbrev halfYC_OX124 : EuclideanSpace ℝ (Fin 3) :=

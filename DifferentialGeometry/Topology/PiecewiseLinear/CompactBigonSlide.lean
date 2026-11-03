@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartBigonRemoval
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonChart
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonModelUpdate
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBigonRemoval
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonModelUpdate
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

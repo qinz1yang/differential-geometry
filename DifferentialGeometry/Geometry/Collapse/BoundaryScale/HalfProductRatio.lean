@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Basic.Real.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+
+@[expose] public section
 
 set_option autoImplicit false
 

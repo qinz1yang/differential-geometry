@@ -1,5 +1,20 @@
-import DifferentialGeometry.Topology.Manifold.NativeRetainedBoundary
-import DifferentialGeometry.Topology.Manifold.Boundary.Map
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary.Map
+public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,54 +22,54 @@ open Set Function Module Manifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev E1 := EuclideanSpace ℝ (Fin 1)
-private abbrev ER := E2 × E1
-private abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
-private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : HasSmoothBoundary ER IH IR := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH IR) := show Nonempty E2 from inferInstance
-private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace IH M]
-    [IsManifold IR ∞ M] : ChartedSpace E2 (BoundaryManifold IR M) := BoundaryManifold.chartedSpace (I := IR)
-private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace IH M]
-    [IsManifold IR ∞ M] : IsManifold (𝓡 2) ∞ (BoundaryManifold IR M) := BoundaryManifold.isManifold (I := IR)
-variable {M N : Type*} [TopologicalSpace M] [ChartedSpace IH M] [IsManifold IR ∞ M]
-variable [TopologicalSpace N] [ChartedSpace IH N] [IsManifold IR ∞ N]
+abbrev ProductBoundaryMap.E2 := EuclideanSpace ℝ (Fin 2)
+abbrev ProductBoundaryMap.E1 := EuclideanSpace ℝ (Fin 1)
+abbrev ProductBoundaryMap.ER := ProductBoundaryMap.E2 × ProductBoundaryMap.E1
+abbrev ProductBoundaryMap.IH := ModelProd ProductBoundaryMap.E2 (EuclideanHalfSpace 1)
+abbrev ProductBoundaryMap.IR := (𝓡 2).prod (𝓡∂ 1)
+local instance ProductBoundaryMap.instHasSmoothBoundaryERIHIR : HasSmoothBoundary ProductBoundaryMap.ER IH ProductBoundaryMap.IR := productHalfSpaceBoundaryModel
+private local instance : Nonempty (HasSmoothBoundary.boundaryH ProductBoundaryMap.IR) := show Nonempty ProductBoundaryMap.E2 from inferInstance
+local instance ProductBoundaryMap.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {M : Type*} [TopologicalSpace M] [ChartedSpace ProductBoundaryMap.IH M]
+    [IsManifold ProductBoundaryMap.IR ∞ M] : ChartedSpace ProductBoundaryMap.E2 (BoundaryManifold ProductBoundaryMap.IR M) := BoundaryManifold.chartedSpace (I := ProductBoundaryMap.IR)
+private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ProductBoundaryMap.IH M]
+    [IsManifold ProductBoundaryMap.IR ∞ M] : IsManifold (𝓡 2) ∞ (BoundaryManifold ProductBoundaryMap.IR M) := BoundaryManifold.isManifold (I := ProductBoundaryMap.IR)
+variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ProductBoundaryMap.IH M] [IsManifold ProductBoundaryMap.IR ∞ M]
+variable [TopologicalSpace N] [ChartedSpace ProductBoundaryMap.IH N] [IsManifold ProductBoundaryMap.IR ∞ N]
 
-def productBoundaryMap (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f) :
-    BoundaryManifold IR M → BoundaryManifold IR N :=
+def productBoundaryMap (f : M → N) (hf : IsLocalDiffeomorph ProductBoundaryMap.IR ProductBoundaryMap.IR ∞ f) :
+    BoundaryManifold ProductBoundaryMap.IR M → BoundaryManifold ProductBoundaryMap.IR N :=
   fun b => ⟨f b.val, ((hf b.val).isBoundaryPoint_iff (by simp)).mp b.property⟩
 
-omit [IsManifold IR ∞ M] [IsManifold IR ∞ N] in
-theorem productBoundaryMap_apply (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f) (b : BoundaryManifold IR M) :
+omit [IsManifold ProductBoundaryMap.IR ∞ M] [IsManifold ProductBoundaryMap.IR ∞ N] in
+theorem productBoundaryMap_apply (f : M → N) (hf : IsLocalDiffeomorph ProductBoundaryMap.IR ProductBoundaryMap.IR ∞ f) (b : BoundaryManifold ProductBoundaryMap.IR M) :
     (productBoundaryMap f hf b).val = f b.val := by
   exact boundaryMap_apply f hf b
 
-theorem productBoundaryMap_contMDiff (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f) :
+theorem productBoundaryMap_contMDiff (f : M → N) (hf : IsLocalDiffeomorph ProductBoundaryMap.IR ProductBoundaryMap.IR ∞ f) :
     ContMDiff (𝓡 2) (𝓡 2) ∞ (productBoundaryMap f hf) := by
-  exact boundaryMap_contMDiff (I := IR) (M := M) (N := N) f hf
+  exact boundaryMap_contMDiff (I := ProductBoundaryMap.IR) (M := M) (N := N) f hf
 
-private def sourceInclusionDerivative (b : BoundaryManifold IR M) : E2 →L[ℝ] ER :=
-  mfderiv (𝓡 2) IR (boundaryInclusion IR M) b
-private def targetInclusionDerivative (b : BoundaryManifold IR N) : E2 →L[ℝ] ER :=
-  mfderiv (𝓡 2) IR (boundaryInclusion IR N) b
-private def ambientDerivative (f : M → N) (b : BoundaryManifold IR M) : ER →L[ℝ] ER :=
-  mfderiv IR IR f b.val
-private def restrictedDerivative (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f)
-    (b : BoundaryManifold IR M) : E2 →L[ℝ] E2 :=
+private def sourceInclusionDerivative (b : BoundaryManifold ProductBoundaryMap.IR M) : ProductBoundaryMap.E2 →L[ℝ] ProductBoundaryMap.ER :=
+  mfderiv (𝓡 2) ProductBoundaryMap.IR (boundaryInclusion ProductBoundaryMap.IR M) b
+private def targetInclusionDerivative (b : BoundaryManifold ProductBoundaryMap.IR N) : ProductBoundaryMap.E2 →L[ℝ] ProductBoundaryMap.ER :=
+  mfderiv (𝓡 2) ProductBoundaryMap.IR (boundaryInclusion ProductBoundaryMap.IR N) b
+private def ambientDerivative (f : M → N) (b : BoundaryManifold ProductBoundaryMap.IR M) : ProductBoundaryMap.ER →L[ℝ] ProductBoundaryMap.ER :=
+  mfderiv ProductBoundaryMap.IR ProductBoundaryMap.IR f b.val
+private def restrictedDerivative (f : M → N) (hf : IsLocalDiffeomorph ProductBoundaryMap.IR ProductBoundaryMap.IR ∞ f)
+    (b : BoundaryManifold ProductBoundaryMap.IR M) : ProductBoundaryMap.E2 →L[ℝ] ProductBoundaryMap.E2 :=
   mfderiv (𝓡 2) (𝓡 2) (productBoundaryMap f hf) b
 
-theorem productBoundaryMap_mfderiv_chain (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f)
-    (b : BoundaryManifold IR M) :
-    let DN : E2 →L[ℝ] ER := mfderiv (𝓡 2) IR (boundaryInclusion IR N) (productBoundaryMap f hf b)
-    let DB : E2 →L[ℝ] E2 := mfderiv (𝓡 2) (𝓡 2) (productBoundaryMap f hf) b
-    let DF : ER →L[ℝ] ER := mfderiv IR IR f b.val
-    let DM : E2 →L[ℝ] ER := mfderiv (𝓡 2) IR (boundaryInclusion IR M) b
+theorem productBoundaryMap_mfderiv_chain (f : M → N) (hf : IsLocalDiffeomorph ProductBoundaryMap.IR ProductBoundaryMap.IR ∞ f)
+    (b : BoundaryManifold ProductBoundaryMap.IR M) :
+    let DN : ProductBoundaryMap.E2 →L[ℝ] ProductBoundaryMap.ER := mfderiv (𝓡 2) ProductBoundaryMap.IR (boundaryInclusion ProductBoundaryMap.IR N) (productBoundaryMap f hf b)
+    let DB : ProductBoundaryMap.E2 →L[ℝ] ProductBoundaryMap.E2 := mfderiv (𝓡 2) (𝓡 2) (productBoundaryMap f hf) b
+    let DF : ProductBoundaryMap.ER →L[ℝ] ProductBoundaryMap.ER := mfderiv ProductBoundaryMap.IR ProductBoundaryMap.IR f b.val
+    let DM : ProductBoundaryMap.E2 →L[ℝ] ProductBoundaryMap.ER := mfderiv (𝓡 2) ProductBoundaryMap.IR (boundaryInclusion ProductBoundaryMap.IR M) b
     DN.comp DB = DF.comp DM := by
-  exact boundaryMap_mfderiv_chain (I := IR) (M := M) (N := N) f hf b
+  exact boundaryMap_mfderiv_chain (I := ProductBoundaryMap.IR) (M := M) (N := N) f hf b
 
-theorem productBoundaryMap_mfderiv_bijective (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f)
-    (b : BoundaryManifold IR M) :
+theorem productBoundaryMap_mfderiv_bijective (f : M → N) (hf : IsLocalDiffeomorph ProductBoundaryMap.IR ProductBoundaryMap.IR ∞ f)
+    (b : BoundaryManifold ProductBoundaryMap.IR M) :
     Bijective (mfderiv (𝓡 2) (𝓡 2) (productBoundaryMap f hf) b) := by
-  exact boundaryMap_mfderiv_bijective (I := IR) (M := M) (N := N) f hf b
+  exact boundaryMap_mfderiv_bijective (I := ProductBoundaryMap.IR) (M := M) (N := N) f hf b
 end DifferentialGeometry.Topology.Manifold

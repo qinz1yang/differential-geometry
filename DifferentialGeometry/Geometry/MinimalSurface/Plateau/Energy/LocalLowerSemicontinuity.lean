@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+
+@[expose] public section
 
 section
 

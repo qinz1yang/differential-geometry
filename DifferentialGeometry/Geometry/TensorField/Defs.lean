@@ -2,11 +2,15 @@
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 
@@ -277,7 +281,7 @@ protected theorem Tensor0SSpace.map_sum {s : ℕ} {x : M}
   ContinuousMultilinearMap.map_sum A g
 
 omit [FiniteDimensional 𝕜 E] in
-private theorem tensor0SSpace_topology_eq (s : ℕ) (x : M) :
+theorem tensor0SSpace_topology_eq (s : ℕ) (x : M) :
     (inferInstance : TopologicalSpace (Tensor0SSpace s I x)) =
     (inferInstanceAs (TopologicalSpace (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => E) 𝕜))) :=
   @Bundle.continuousMultilinearMap.topology_eq
@@ -501,7 +505,7 @@ private theorem tensor0SSpace_type_eq (s : ℕ) (x : M) :
   rfl
 
 omit [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
-private def tensor0SModelContinuousLinearEquiv (s : ℕ) (x : M) :
+def tensor0SModelContinuousLinearEquiv (s : ℕ) (x : M) :
     ContinuousMultilinearMap 𝕜 (fun _ : Fin s => TangentSpace I x) 𝕜 ≃L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : Fin s => E) 𝕜 where
   toFun T := T.compContinuousLinearMap fun _ =>
@@ -761,7 +765,7 @@ private theorem tensorRSSpace_type_eq (r s : ℕ) (x : M) :
   unfold TensorRSSpace Tensor0SSpace Bundle.continuousMultilinearMap
   congr 1 <;> exact tensor0SSpace_topology_eq (I := I) _ x
 
-private def tensorRSSpace_toModelAddHom (r s : ℕ) (x : M) :
+def tensorRSSpace_toModelAddHom (r s : ℕ) (x : M) :
     TensorRSSpace r s I x →+ TensorRSModel r s 𝕜 E :=
   { toFun := fun T => tensorRSSpaceContinuousLinearEquiv (I := I) r s x T
     map_zero' := map_zero (tensorRSSpaceContinuousLinearEquiv (I := I) r s x)

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnack
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnack
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [NeZero (Module.finrank ℝ E)]
 
-private local instance scalarTerminalIsManifoldOne : IsManifold I 1 M :=
+local instance scalarTerminalIsManifoldOne : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 variable {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

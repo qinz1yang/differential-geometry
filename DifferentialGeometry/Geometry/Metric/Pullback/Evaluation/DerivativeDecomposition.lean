@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Pullback
 

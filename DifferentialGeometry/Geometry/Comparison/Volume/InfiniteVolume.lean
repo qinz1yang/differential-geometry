@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+
+@[expose] public section
 
 set_option autoImplicit false
 

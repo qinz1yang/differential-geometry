@@ -1,4 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedStaticInsertion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedStaticInsertion
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,12 +30,14 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.A
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
+abbrev FixedRecenteredInsertion.E3 := EuclideanSpace ℝ (Fin 3)
+local instance FixedRecenteredInsertion.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} :
+    ChartedSpace FixedRecenteredInsertion.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance FixedRecenteredInsertion.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} :
+    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
+local instance FixedRecenteredInsertion.instT2SpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
 
 theorem exists_fixed_recentered_insertion :

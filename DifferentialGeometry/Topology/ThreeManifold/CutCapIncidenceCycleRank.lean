@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssociativeFlattening
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
-import DifferentialGeometry.Topology.ThreeManifold.CutCapStandardReconstruction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssociativeFlattening
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapStandardReconstruction
+
+@[expose] public section
 
 noncomputable section
 

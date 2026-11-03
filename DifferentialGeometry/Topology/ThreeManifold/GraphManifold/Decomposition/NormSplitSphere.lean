@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRimShrinkApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRimShrinkApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
+
+@[expose] public section
 
 set_option autoImplicit false
 

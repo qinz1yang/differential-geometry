@@ -1,9 +1,13 @@
-import Mathlib.Topology.Homotopy.LocallyContractible
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Subpath
+module
+
+public import Mathlib.Topology.Homotopy.LocallyContractible
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Subpath
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

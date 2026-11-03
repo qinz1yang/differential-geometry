@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Components
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Components
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum towerReactionSum_mono_const)
 

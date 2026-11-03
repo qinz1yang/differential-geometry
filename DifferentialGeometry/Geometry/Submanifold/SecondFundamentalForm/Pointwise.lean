@@ -1,10 +1,14 @@
-import Batteries.Tactic.Alias
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Topology.Manifold.CurveExtension
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+public import DifferentialGeometry.Topology.Manifold.CurveExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -146,7 +150,7 @@ private theorem deriv_deriv_comp
   simpa only [Function.iterate_succ_apply, Function.iterate_zero_apply,
     iteratedFDeriv_two_apply] using hchain
 
-private def gaussDefectModelValue
+def gaussDefectModelValue
     (gN : SmoothRiemannianMetric IN N)
     (gM : SmoothRiemannianMetric I M) (iota : N → M) (x : N)
     (u v : EN) : E :=
@@ -187,7 +191,7 @@ private theorem gaussDefectModelValue_smul_left
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
     [IN.Boundaryless] [I.Boundaryless] in
-private theorem gaussDefectModelValue_add_right
+theorem gaussDefectModelValue_add_right
     (gN : SmoothRiemannianMetric IN N)
     (gM : SmoothRiemannianMetric I M) (iota : N → M) (x : N)
     (u v₁ v₂ : EN) :
@@ -209,7 +213,7 @@ private theorem gaussDefectModelValue_smul_right
   simp only [gaussDefectModelValue, map_smul,
     ChartChristoffel.contraction_smul_right, smul_add, smul_sub]
 
-private def gaussDefectModel
+def gaussDefectModel
     (gN : SmoothRiemannianMetric IN N)
     (gM : SmoothRiemannianMetric I M) (iota : N → M) (x : N) :
     EN →L[ℝ] EN →L[ℝ] E :=

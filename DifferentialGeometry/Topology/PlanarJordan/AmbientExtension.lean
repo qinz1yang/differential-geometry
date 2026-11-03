@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
+
+@[expose] public section
 
 open Set
 

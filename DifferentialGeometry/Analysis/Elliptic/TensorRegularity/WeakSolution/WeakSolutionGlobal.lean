@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.SourcePairing
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartIntegrationByParts
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.SourcePairing
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.Defs
+public import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -767,6 +772,17 @@ theorem tensorComponentWeakRHS_contDiff
   have hdensity : ContDiffOn ℝ ∞ (densityOnEuclid (I := I) g α)
       (chartTargetEuclid (I := I) (M := M) α) :=
     densityOnEuclid_contDiffOn (I := I) g α
+  have hsp : ContDiffOn ℝ ∞
+      (sourcePairingCoeff (I := I) (M := M) g r s F α P₀)
+      (chartTargetEuclid (I := I) (M := M) α) := by
+    classical
+    refine ContDiffOn.sum (fun Q _ => ?_)
+    refine ContDiffOn.mul ?_ ?_
+    · exact covChartMetricGramInv_entry_contDiffOn (I := I) (M := M) g r s α Q P₀
+    · refine ContDiffOn.sum (fun P _ => ?_)
+      refine ContDiffOn.mul ?_ ?_
+      · exact covChartMetricGram_contDiffOn (I := I) (M := M) g r s α P Q
+      · exact tensorComponentEuclid_contDiffOn (I := I) (M := M) g r s F α P
   have hbody : ContDiffOn ℝ ∞
       (fun y : EuclN =>
         densityOnEuclid (I := I) g α y *
@@ -788,8 +804,7 @@ theorem tensorComponentWeakRHS_contDiff
       refine euclidPartial_contDiffOn_target (I := I) (M := M) α l ?_
       exact hdensity.mul (covLowerOrderRotationGradCoeff_contDiffOn
         (I := I) (M := M) g r s T α P₀ l)
-    refine (((hdensity.mul (sourcePairingCoeff_contDiffOn
-      (I := I) (M := M) g r s F α P₀)).sub
+    refine (((hdensity.mul hsp).sub
       (hdensity.mul (covPrincipalRotationCoeff_contDiffOn
         (I := I) (M := M) g r s T α P₀))).sub
       (hdensity.mul (covLowerOrderRotationValueCoeff_contDiffOn
@@ -810,7 +825,7 @@ theorem tensorComponentWeakRHS_contDiff
     · rw [tensorComponentWeakRHS_apply_of_mem (I := I) (M := M)
         g r s T F α P₀ hyT]
       have hS0 : sourcePairingCoeff (I := I) (M := M) g r s F α P₀ y = 0 := by
-        rw [sourcePairingCoeff_def]
+        unfold sourcePairingCoeff
         refine Finset.sum_eq_zero (fun Q _ => ?_)
         refine mul_eq_zero_of_right _ (Finset.sum_eq_zero (fun P _ => ?_))
         rw [tensorComponentEuclid_eq_zero_off_image (I := I) (M := M)
@@ -900,8 +915,12 @@ theorem tensorComponentWeakRHS_contDiff
       exact Finset.sum_eq_zero (fun l _ => hGrad0 l)
     · exact tensorComponentWeakRHS_apply_of_notMem (I := I) (M := M)
         g r s T F α P₀ hyT
-  exact contDiff_of_contDiffOn_of_eq_zero_off_closed (E := E) hopen
-    hK'_compact.isClosed hK'_target hcontDiffOn hzero
+  refine ContDiffOn.contDiff_of_tsupport_subset hcontDiffOn hopen ?_
+  refine (closure_minimal ?_ hK'_compact.isClosed).trans hK'_target
+  intro z hz
+  rw [Function.mem_support] at hz
+  by_contra hzK
+  exact hz (hzero z hzK)
 
 end TensorRegularity
 end Laplacian

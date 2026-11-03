@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Geometry.Connection.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+public import DifferentialGeometry.Geometry.Connection.Pullback
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

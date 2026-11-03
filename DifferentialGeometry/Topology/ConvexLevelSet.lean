@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Analysis.Convex.LevelSet
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.Convex.LevelSet
+
+@[expose] public section
 
 open Set
 

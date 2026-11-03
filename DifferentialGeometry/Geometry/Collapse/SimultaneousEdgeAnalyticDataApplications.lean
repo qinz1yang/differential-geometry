@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
+
+@[expose] public section
 
 set_option autoImplicit false
 

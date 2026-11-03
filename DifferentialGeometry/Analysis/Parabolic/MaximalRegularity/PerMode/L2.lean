@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+@[expose] public section
 
 noncomputable section
 

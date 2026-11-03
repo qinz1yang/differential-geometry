@@ -1,6 +1,10 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
+
+@[expose] public section
 
 set_option autoImplicit false
 

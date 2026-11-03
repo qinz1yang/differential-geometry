@@ -1,8 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.Product
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.SuccessorExistence
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.ZerothOrderExistence
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.SuccessorExistence
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.ZerothOrderExistence
+
+@[expose] public section
 
 noncomputable section
 

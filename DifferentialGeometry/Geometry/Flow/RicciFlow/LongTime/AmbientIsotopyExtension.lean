@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
-import DifferentialGeometry.Topology.Manifold.IsotopyExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
+public import DifferentialGeometry.Topology.Manifold.IsotopyExtension
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,10 +1,61 @@
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.Geometry.Neck.StandardCapMetric
-import DifferentialGeometry.Geometry.Metric.Gluing
-import DifferentialGeometry.Geometry.Metric.RadialTranslation
-import DifferentialGeometry.Topology.Manifold.RadialExponential
-import DifferentialGeometry.Topology.Manifold.StereographicChart
-import DifferentialGeometry.Topology.Manifold.StereographicCover
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Geometry.Metric.RadialTranslation
+public import DifferentialGeometry.Topology.Manifold.RadialExponential
+public import DifferentialGeometry.Topology.Manifold.StereographicChart
+public import DifferentialGeometry.Topology.Manifold.StereographicCover
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,34 +63,34 @@ open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff InnerProductSpace Topology Pointwise
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev CompactDouble.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CompactDouble.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev CompactDouble.S3 := Metric.sphere (0 : CompactDouble.E4) 1
+local instance CompactDouble.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ CompactDouble.E4 = 3 + 1) := ⟨by simp⟩
 
-def compactDoubleCapMap (north : S3) (R : ℝ) (x : E3) : S3 :=
+def compactDoubleCapMap (north : CompactDouble.S3) (R : ℝ) (x : CompactDouble.E3) : CompactDouble.S3 :=
   (stereographic' 3 north).symm ((2 * Real.exp (-R)) • radialExponentialDiffeomorph x)
 
-def compactDoubleCapChart (north : S3) (R : ℝ) :
-    E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ stereographicImage north :=
+def compactDoubleCapChart (north : CompactDouble.S3) (R : ℝ) :
+    CompactDouble.E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ stereographicImage north :=
   (radialExponentialDiffeomorph.trans
-    (LinearEquiv.smulOfNeZero ℝ E3 (2 * Real.exp (-R))
+    (LinearEquiv.smulOfNeZero ℝ CompactDouble.E3 (2 * Real.exp (-R))
       (mul_ne_zero (by norm_num) (Real.exp_ne_zero _))).toContinuousLinearEquiv.toDiffeomorph).trans
     (stereographicDiffeomorph north)
 
-theorem compactDoubleCapChart_coe (north : S3) (R : ℝ) (x : E3) :
-    (compactDoubleCapChart north R x : S3) = compactDoubleCapMap north R x := rfl
+theorem compactDoubleCapChart_coe (north : CompactDouble.S3) (R : ℝ) (x : CompactDouble.E3) :
+    (compactDoubleCapChart north R x : CompactDouble.S3) = compactDoubleCapMap north R x := rfl
 
-private def chartMetric (north : S3) (R : ℝ) :
+def chartMetric (north : CompactDouble.S3) (R : ℝ) :
     SmoothRiemannianMetric (𝓡 3) (stereographicImage north) :=
   Diffeomorph.pullbackMetricCross metric (compactDoubleCapChart north R).symm
 
-private theorem chartMetric_pullback (north : S3) (R : ℝ) (x v w : E3) :
+private theorem chartMetric_pullback (north : CompactDouble.S3) (R : ℝ) (x v w : CompactDouble.E3) :
     (chartMetric north R).inner (compactDoubleCapChart north R x)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x w) = metric.inner x v w := by
   let D := compactDoubleCapChart north R
-  have he : (D.symm : stereographicImage north → E3) ∘ D = id := funext D.symm_apply_apply
+  have he : (D.symm : stereographicImage north → CompactDouble.E3) ∘ D = id := funext D.symm_apply_apply
   have hd := mfderiv_comp x (D.symm.contMDiff.mdifferentiable (by simp) (D x))
     (D.contMDiff.mdifferentiable (by simp) x)
   rw [he, mfderiv_id] at hd
@@ -52,25 +103,25 @@ private theorem chartMetric_pullback (north : S3) (R : ℝ) (x v w : E3) :
   erw [hv, hw, D.symm_apply_apply]
   rfl
 
-private def leftOpen (north : S3) : TopologicalSpace.Opens S3 :=
+def leftOpen (north : CompactDouble.S3) : TopologicalSpace.Opens CompactDouble.S3 :=
   stereographicBallImage (n := 3) north (2 * Real.exp 1)
 
-private def rightOpen (north : S3) : TopologicalSpace.Opens S3 :=
-  ⟨(sphereAntipodalDiffeomorph (n := 3)) ⁻¹' (leftOpen north : Set S3),
+def rightOpen (north : CompactDouble.S3) : TopologicalSpace.Opens CompactDouble.S3 :=
+  ⟨(sphereAntipodalDiffeomorph (n := 3)) ⁻¹' (leftOpen north : Set CompactDouble.S3),
     (leftOpen north).isOpen.preimage (sphereAntipodalDiffeomorph (n := 3)).contMDiff.continuous⟩
 
-private theorem left_subset (north : S3) : leftOpen north ≤ stereographicImage north := by
+theorem left_subset (north : CompactDouble.S3) : leftOpen north ≤ stereographicImage north := by
   intro p hp
-  change p ∈ (stereographicImage north : Set S3)
+  change p ∈ (stereographicImage north : Set CompactDouble.S3)
   rw [stereographicImage_eq]
   exact stereographicBallImage_subset_punctured (n := 3) north (2 * Real.exp 1) hp
 
-private theorem open_cover (north : S3) (p : S3) : p ∈ leftOpen north ∨ p ∈ rightOpen north := by
+theorem open_cover (north : CompactDouble.S3) (p : CompactDouble.S3) : p ∈ leftOpen north ∨ p ∈ rightOpen north := by
   apply stereographicBallImage_antipodal_cover (n := 3) north (2 * Real.exp 1) _ p
   have he : 1 < Real.exp (1 : ℝ) := Real.one_lt_exp_iff.mpr (by norm_num)
   linarith
 
-private def antipodalBetween (north : S3) :
+def antipodalBetween (north : CompactDouble.S3) :
     rightOpen north ≃ₘ⟮𝓡 3, 𝓡 3⟯ leftOpen north where
   toFun := fun p => ⟨sphereAntipodalDiffeomorph (n := 3) p.val, p.property⟩
   invFun := fun p => ⟨sphereAntipodalDiffeomorph (n := 3) p.val, by
@@ -85,18 +136,18 @@ private def antipodalBetween (north : S3) :
     apply (ContMDiff.subtypeVal_comp_iff (rightOpen north) _).mp
     exact (sphereAntipodalDiffeomorph (n := 3)).contMDiff.comp contMDiff_subtype_val
 
-private def leftMetric (north : S3) (R : ℝ) : SmoothRiemannianMetric (𝓡 3) (leftOpen north) :=
+def leftMetric (north : CompactDouble.S3) (R : ℝ) : SmoothRiemannianMetric (𝓡 3) (leftOpen north) :=
   (chartMetric north R).restrictOpenOfSubset (left_subset north)
 
-private def rightMetric (north : S3) (R : ℝ) : SmoothRiemannianMetric (𝓡 3) (rightOpen north) :=
+def rightMetric (north : CompactDouble.S3) (R : ℝ) : SmoothRiemannianMetric (𝓡 3) (rightOpen north) :=
   Diffeomorph.pullbackMetricCross (leftMetric north R) (antipodalBetween north)
 
-private theorem cap_antipodal_overlap (north : S3) (R : ℝ) (x : E3)
+private theorem cap_antipodal_overlap (north : CompactDouble.S3) (R : ℝ) (x : CompactDouble.E3)
     (hx : max transitionEnd 2 ≤ ‖x‖) (hy : max transitionEnd 2 ≤ 2 * R - ‖x‖) :
-    let F := fun y : E3 => (stereographic' 3 north).symm
+    let F := fun y : CompactDouble.E3 => (stereographic' 3 north).symm
       ((2 * Real.exp (-R)) • radialExponentialDiffeomorph y)
     sphereAntipodalDiffeomorph (n := 3) (F x) = F (radialTranslation (-2 * R) x) ∧
-      ∀ v w : E3,
+      ∀ v w : CompactDouble.E3,
         metric.inner (radialTranslation (-2 * R) x)
           (mfderiv (𝓡 3) (𝓡 3) (radialTranslation (-2 * R)) x v)
           (mfderiv (𝓡 3) (𝓡 3) (radialTranslation (-2 * R)) x w) = metric.inner x v w := by
@@ -135,7 +186,7 @@ private theorem cap_antipodal_overlap (north : S3) (R : ℝ) (x : E3)
       field_simp [hρ.ne', hr.ne']
       ring
     exact (stereographicInverse_antipodal north z hz).symm.trans
-      (congrArg (fun u : E3 => (stereographic' 3 north).symm u) he)
+      (congrArg (fun u : CompactDouble.E3 => (stereographic' 3 north).symm u) he)
   · intro v w
     rw [mfderiv_eq_fderiv]
     calc
@@ -157,7 +208,7 @@ private theorem cap_antipodal_overlap (north : S3) (R : ℝ) (x : E3)
         ring
       _ = _ := (metric_inner_cylindrical ((le_max_left _ _).trans hx) v w).symm
 
-private theorem cap_mem_left (north : S3) (R : ℝ) (hR : 2 ≤ R + 1) (x : E3) :
+private theorem cap_mem_left (north : CompactDouble.S3) (R : ℝ) (hR : 2 ≤ R + 1) (x : CompactDouble.E3) :
     compactDoubleCapMap north R x ∈ leftOpen north ↔ ‖x‖ < R + 1 := by
   change (stereographic' 3 north).symm _ ∈ stereographicBallImage (n := 3) north _ ↔ _
   rw [mem_stereographicBallImage_inverse, norm_smul, Real.norm_eq_abs,
@@ -169,8 +220,8 @@ private theorem cap_mem_left (north : S3) (R : ℝ) (hR : 2 ≤ R + 1) (x : E3) 
   rw [he, mul_lt_mul_iff_right₀ (mul_pos (by norm_num) (Real.exp_pos _))]
   exact norm_radialExponentialDiffeomorph_lt_iff x (R + 1) hR
 
-private theorem overlap_radii (north : S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (x : E3)
+private theorem overlap_radii (north : CompactDouble.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (x : CompactDouble.E3)
     (hxL : compactDoubleCapMap north R x ∈ leftOpen north)
     (hxR : compactDoubleCapMap north R x ∈ rightOpen north) :
     max transitionEnd 2 < ‖x‖ ∧ max transitionEnd 2 < 2 * R - ‖x‖ := by
@@ -179,9 +230,9 @@ private theorem overlap_radii (north : S3) (R : ℝ)
   let z := (2 * Real.exp (-R)) • radialExponentialDiffeomorph x
   have hz : z ≠ 0 := by
     intro hz
-    have hzero : (stereographic' 3 north).symm (0 : E3) = -north := by
+    have hzero : (stereographic' 3 north).symm (0 : CompactDouble.E3) = -north := by
       apply Subtype.ext
-      change ((stereographic' 3 north).symm 0 : E4) = -(north : E4)
+      change ((stereographic' 3 north).symm 0 : CompactDouble.E4) = -(north : CompactDouble.E4)
       norm_num [stereographic'_symm_apply, smul_smul]
     have hp : compactDoubleCapMap north R x = -north := by
       change (stereographic' 3 north).symm z = -north
@@ -226,24 +277,24 @@ private theorem overlap_radii (north : S3) (R : ℝ)
     linarith
   constructor <;> linarith
 
-theorem contMDiff_compactDoubleCapMap (north : S3) (R : ℝ) :
+theorem contMDiff_compactDoubleCapMap (north : CompactDouble.S3) (R : ℝ) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (compactDoubleCapMap north R) :=
   contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff
 
-private theorem compactDoubleCapChart_mfderiv (north : S3) (R : ℝ) (x : E3) :
+private theorem compactDoubleCapChart_mfderiv (north : CompactDouble.S3) (R : ℝ) (x : CompactDouble.E3) :
     mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x =
       mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x := by
-  have he : (Subtype.val : stereographicImage north → S3) ∘ compactDoubleCapChart north R =
+  have he : (Subtype.val : stereographicImage north → CompactDouble.S3) ∘ compactDoubleCapChart north R =
       compactDoubleCapMap north R := rfl
   rw [← he, mfderiv_comp x (contMDiff_subtype_val.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
     ((compactDoubleCapChart north R).contMDiff.mdifferentiableAt (by simp)), mfderiv_subtype_val]
   rfl
 
-private theorem antipodalBetween_mfderiv (north : S3) (p : rightOpen north) :
+private theorem antipodalBetween_mfderiv (north : CompactDouble.S3) (p : rightOpen north) :
     mfderiv (𝓡 3) (𝓡 3) (antipodalBetween north) p =
       mfderiv (𝓡 3) (𝓡 3) (sphereAntipodalDiffeomorph (n := 3)) p.val := by
-  have he : (Subtype.val : leftOpen north → S3) ∘ antipodalBetween north =
-      (sphereAntipodalDiffeomorph (n := 3) : S3 → S3) ∘ Subtype.val := rfl
+  have he : (Subtype.val : leftOpen north → CompactDouble.S3) ∘ antipodalBetween north =
+      (sphereAntipodalDiffeomorph (n := 3) : CompactDouble.S3 → CompactDouble.S3) ∘ Subtype.val := rfl
   have hh := mfderiv_congr (I := 𝓡 3) (I' := 𝓡 3) (x := p) he
   rw [mfderiv_comp p (contMDiff_subtype_val.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
       ((antipodalBetween north).contMDiff.mdifferentiableAt (by simp)),
@@ -252,16 +303,16 @@ private theorem antipodalBetween_mfderiv (north : S3) (p : rightOpen north) :
     mfderiv_subtype_val] at hh
   exact hh
 
-private theorem overlap_differential (north : S3) (R : ℝ) (x : E3)
+private theorem overlap_differential (north : CompactDouble.S3) (R : ℝ) (x : CompactDouble.E3)
     (hx : max transitionEnd 2 < ‖x‖) (hy : max transitionEnd 2 < 2 * R - ‖x‖) :
     (mfderiv (𝓡 3) (𝓡 3) (sphereAntipodalDiffeomorph (n := 3))
       (compactDoubleCapMap north R x)).comp
         (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x) =
     (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) (radialTranslation (-2 * R) x)).comp
       (mfderiv (𝓡 3) (𝓡 3) (radialTranslation (-2 * R)) x) := by
-  have he : ((sphereAntipodalDiffeomorph (n := 3) : S3 → S3) ∘ compactDoubleCapMap north R)
+  have he : ((sphereAntipodalDiffeomorph (n := 3) : CompactDouble.S3 → CompactDouble.S3) ∘ compactDoubleCapMap north R)
       =ᶠ[𝓝 x] (compactDoubleCapMap north R ∘ radialTranslation (-2 * R)) := by
-    have hO : IsOpen {y : E3 | max transitionEnd 2 < ‖y‖ ∧
+    have hO : IsOpen {y : CompactDouble.E3 | max transitionEnd 2 < ‖y‖ ∧
         max transitionEnd 2 < 2 * R - ‖y‖} :=
       (isOpen_lt continuous_const continuous_norm).inter
         (isOpen_lt continuous_const (continuous_const.sub continuous_norm))
@@ -275,8 +326,8 @@ private theorem overlap_differential (north : S3) (R : ℝ) (x : E3)
       ((contDiffAt_radialTranslation (-2 * R) hx0).contMDiffAt.mdifferentiableAt (by simp))] at hh
   exact hh
 
-private theorem leftMetric_pullback (north : S3) (R : ℝ) (x : E3)
-    (hx : compactDoubleCapMap north R x ∈ leftOpen north) (v w : E3) :
+private theorem leftMetric_pullback (north : CompactDouble.S3) (R : ℝ) (x : CompactDouble.E3)
+    (hx : compactDoubleCapMap north R x ∈ leftOpen north) (v w : CompactDouble.E3) :
     (leftMetric north R).inner ⟨compactDoubleCapMap north R x, hx⟩
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) = metric.inner x v w := by
@@ -285,10 +336,10 @@ private theorem leftMetric_pullback (north : S3) (R : ℝ) (x : E3)
   erw [compactDoubleCapChart_mfderiv] at hh
   exact hh
 
-private theorem rightMetric_pullback_on_overlap (north : S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (x : E3)
+private theorem rightMetric_pullback_on_overlap (north : CompactDouble.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (x : CompactDouble.E3)
     (hxL : compactDoubleCapMap north R x ∈ leftOpen north)
-    (hxR : compactDoubleCapMap north R x ∈ rightOpen north) (v w : E3) :
+    (hxR : compactDoubleCapMap north R x ∈ rightOpen north) (v w : CompactDouble.E3) :
     (rightMetric north R).inner ⟨compactDoubleCapMap north R x, hxR⟩
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) = metric.inner x v w := by
@@ -314,9 +365,9 @@ private theorem rightMetric_pullback_on_overlap (north : S3) (R : ℝ)
   exact (chartMetric_pullback north R y _ _).trans
     ((cap_antipodal_overlap north R x hx.le hy.le).2 v w)
 
-private theorem metric_overlap (north : S3) (R : ℝ)
+theorem metric_overlap (north : CompactDouble.S3) (R : ℝ)
     (hR : max transitionEnd 2 + 2 ≤ R)
-    (p : S3) (hpL : p ∈ leftOpen north) (hpR : p ∈ rightOpen north)
+    (p : CompactDouble.S3) (hpL : p ∈ leftOpen north) (hpR : p ∈ rightOpen north)
     (v w : TangentSpace (𝓡 3) p) :
     (leftMetric north R).inner ⟨p, hpL⟩ v w = (rightMetric north R).inner ⟨p, hpR⟩ v w := by
   obtain ⟨x, hx⟩ := (compactDoubleCapChart north R).surjective ⟨p, left_subset north hpL⟩
@@ -332,8 +383,8 @@ private theorem metric_overlap (north : S3) (R : ℝ)
   exact (leftMetric_pullback north R x hpL a b).trans
     (rightMetric_pullback_on_overlap north R hR x hpL hpR a b).symm
 
-private def wholeUnionChart (north : S3) :
-    S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ ↥(leftOpen north ⊔ rightOpen north) where
+def wholeUnionChart (north : CompactDouble.S3) :
+    CompactDouble.S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ ↥(leftOpen north ⊔ rightOpen north) where
   toFun := fun p => ⟨p, open_cover north p⟩
   invFun := Subtype.val
   left_inv := fun _ => rfl
@@ -343,9 +394,9 @@ private def wholeUnionChart (north : S3) :
     exact contMDiff_id
   contMDiff_invFun := contMDiff_subtype_val
 
-private theorem wholeUnionChart_mfderiv (north : S3) (p : S3) :
-    mfderiv (𝓡 3) (𝓡 3) (wholeUnionChart north) p = ContinuousLinearMap.id ℝ E3 := by
-  have he : (Subtype.val : ↥(leftOpen north ⊔ rightOpen north) → S3) ∘
+private theorem wholeUnionChart_mfderiv (north : CompactDouble.S3) (p : CompactDouble.S3) :
+    mfderiv (𝓡 3) (𝓡 3) (wholeUnionChart north) p = ContinuousLinearMap.id ℝ CompactDouble.E3 := by
+  have he : (Subtype.val : ↥(leftOpen north ⊔ rightOpen north) → CompactDouble.S3) ∘
       wholeUnionChart north = id := rfl
   have hh := mfderiv_congr (I := 𝓡 3) (I' := 𝓡 3) (x := p) he
   rw [mfderiv_comp p (contMDiff_subtype_val.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
@@ -353,15 +404,15 @@ private theorem wholeUnionChart_mfderiv (north : S3) (p : S3) :
     mfderiv_id] at hh
   exact hh
 
-def compactDoubleMetric (north : S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R) :
-    SmoothRiemannianMetric (𝓡 3) S3 :=
+def compactDoubleMetric (north : CompactDouble.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R) :
+    SmoothRiemannianMetric (𝓡 3) CompactDouble.S3 :=
   Diffeomorph.pullbackMetricCross
     (DifferentialGeometry.Geometry.Metric.glueMetric (leftOpen north) (rightOpen north)
       (leftMetric north R) (rightMetric north R) (metric_overlap north R hR))
     (wholeUnionChart north)
 
-private theorem compactDoubleMetric_left (north : S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (p : S3) (hp : p ∈ leftOpen north)
+private theorem compactDoubleMetric_left (north : CompactDouble.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (p : CompactDouble.S3) (hp : p ∈ leftOpen north)
     (v w : TangentSpace (𝓡 3) p) :
     (compactDoubleMetric north R hR).inner p v w = (leftMetric north R).inner ⟨p, hp⟩ v w := by
   unfold compactDoubleMetric
@@ -369,8 +420,8 @@ private theorem compactDoubleMetric_left (north : S3) (R : ℝ)
   exact DifferentialGeometry.Geometry.Metric.glueMetric_inner_left (leftOpen north) (rightOpen north)
     (leftMetric north R) (rightMetric north R) (metric_overlap north R hR) ⟨p, hp⟩ v w
 
-private theorem compactDoubleMetric_right (north : S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (p : S3) (hp : p ∈ rightOpen north)
+private theorem compactDoubleMetric_right (north : CompactDouble.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (p : CompactDouble.S3) (hp : p ∈ rightOpen north)
     (v w : TangentSpace (𝓡 3) p) :
     (compactDoubleMetric north R hR).inner p v w = (rightMetric north R).inner ⟨p, hp⟩ v w := by
   unfold compactDoubleMetric
@@ -378,8 +429,8 @@ private theorem compactDoubleMetric_right (north : S3) (R : ℝ)
   exact DifferentialGeometry.Geometry.Metric.glueMetric_inner_right (leftOpen north) (rightOpen north)
     (leftMetric north R) (rightMetric north R) (metric_overlap north R hR) ⟨p, hp⟩ v w
 
-theorem compactDoubleMetric_cap_pullback (north : S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (x : E3) (hx : x ∈ Metric.ball 0 (R + 1)) (v w : E3) :
+theorem compactDoubleMetric_cap_pullback (north : CompactDouble.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (x : CompactDouble.E3) (hx : x ∈ Metric.ball 0 (R + 1)) (v w : CompactDouble.E3) :
     (compactDoubleMetric north R hR).inner (compactDoubleCapMap north R x)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) = metric.inner x v w := by
@@ -387,9 +438,9 @@ theorem compactDoubleMetric_cap_pullback (north : S3) (R : ℝ)
     (by simpa only [Metric.mem_ball, dist_zero_right] using hx)
   exact (compactDoubleMetric_left north R hR _ hp _ _).trans (leftMetric_pullback north R x hp v w)
 
-theorem compactDoubleMetric_antipodal_cap_pullback (north : S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (x : E3) (hx : x ∈ Metric.ball 0 (R + 1)) (v w : E3) :
-    let F := (sphereAntipodalDiffeomorph (n := 3) : S3 → S3) ∘ compactDoubleCapMap north R
+theorem compactDoubleMetric_antipodal_cap_pullback (north : CompactDouble.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (x : CompactDouble.E3) (hx : x ∈ Metric.ball 0 (R + 1)) (v w : CompactDouble.E3) :
+    let F := (sphereAntipodalDiffeomorph (n := 3) : CompactDouble.S3 → CompactDouble.S3) ∘ compactDoubleCapMap north R
     (compactDoubleMetric north R hR).inner (F x)
       (mfderiv (𝓡 3) (𝓡 3) F x v) (mfderiv (𝓡 3) (𝓡 3) F x w) = metric.inner x v w := by
   intro F
@@ -398,7 +449,7 @@ theorem compactDoubleMetric_antipodal_cap_pullback (north : S3) (R : ℝ)
   have hq : F x ∈ rightOpen north := by
     change -(-(compactDoubleCapMap north R x)) ∈ leftOpen north
     simpa only [neg_neg] using hp
-  have he : (sphereAntipodalDiffeomorph (n := 3) : S3 → S3) ∘ F = compactDoubleCapMap north R := by
+  have he : (sphereAntipodalDiffeomorph (n := 3) : CompactDouble.S3 → CompactDouble.S3) ∘ F = compactDoubleCapMap north R := by
     funext y
     exact neg_neg _
   have hF : ContMDiff (𝓡 3) (𝓡 3) ∞ F :=
@@ -424,8 +475,8 @@ theorem compactDoubleMetric_antipodal_cap_pullback (north : S3) (R : ℝ)
       erw [hbase, antipodalBetween_mfderiv, hv, hw]
     _ = _ := leftMetric_pullback north R x hp v w
 
-private theorem cap_ball_image (north : S3) (R : ℝ) :
-    let F := fun x : E3 => (stereographic' 3 north).symm
+private theorem cap_ball_image (north : CompactDouble.S3) (R : ℝ) :
+    let F := fun x : CompactDouble.E3 => (stereographic' 3 north).symm
       ((2 * Real.exp (-R)) • radialExponentialDiffeomorph x)
     ∀ b : ℝ, 2 ≤ R + b → F '' Metric.ball 0 (R + b) =
       (stereographic' 3 north).symm '' Metric.ball 0 (2 * Real.exp b) := by
@@ -438,17 +489,17 @@ private theorem cap_ball_image (north : S3) (R : ℝ) :
     ring
   calc
     _ = (stereographic' 3 north).symm ''
-        ((fun y : E3 => (2 * Real.exp (-R)) • y) ''
-          (radialExponentialDiffeomorph '' Metric.ball (0 : E3) (R + b))) := by
+        ((fun y : CompactDouble.E3 => (2 * Real.exp (-R)) • y) ''
+          (radialExponentialDiffeomorph '' Metric.ball (0 : CompactDouble.E3) (R + b))) := by
       rw [image_image, image_image]
     _ = (stereographic' 3 north).symm ''
-        ((2 * Real.exp (-R)) • Metric.ball (0 : E3) (Real.exp (R + b))) := by
+        ((2 * Real.exp (-R)) • Metric.ball (0 : CompactDouble.E3) (Real.exp (R + b))) := by
       rw [radialExponentialDiffeomorph_image_ball (R + b) hb]
       rfl
     _ = _ := by rw [_root_.smul_ball hs, smul_zero, he]
 
-theorem compactDoubleCapMap_cover (north : S3) (R : ℝ) (hR : 2 ≤ R + 1) :
-    ∀ p : S3, ∃ x ∈ Metric.ball (0 : E3) (R + 1),
+theorem compactDoubleCapMap_cover (north : CompactDouble.S3) (R : ℝ) (hR : 2 ≤ R + 1) :
+    ∀ p : CompactDouble.S3, ∃ x ∈ Metric.ball (0 : CompactDouble.E3) (R + 1),
       compactDoubleCapMap north R x = p ∨
         sphereAntipodalDiffeomorph (n := 3) (compactDoubleCapMap north R x) = p := by
   let F := compactDoubleCapMap north R
@@ -457,12 +508,12 @@ theorem compactDoubleCapMap_cover (north : S3) (R : ℝ) (hR : 2 ≤ R + 1) :
     have he : 1 < Real.exp (1 : ℝ) := Real.one_lt_exp_iff.mpr (by norm_num)
     linarith
   have himage : F '' Metric.ball 0 (R + 1) =
-      (stereographicBallImage (n := 3) north (2 * Real.exp 1) : Set S3) :=
+      (stereographicBallImage (n := 3) north (2 * Real.exp 1) : Set CompactDouble.S3) :=
     cap_ball_image north R 1 hR
-  have hpreimage (q : S3)
+  have hpreimage (q : CompactDouble.S3)
       (hq : q ∈ stereographicBallImage (n := 3) north (2 * Real.exp 1)) :
-      ∃ x ∈ Metric.ball (0 : E3) (R + 1), F x = q := by
-    change q ∈ F '' Metric.ball (0 : E3) (R + 1)
+      ∃ x ∈ Metric.ball (0 : CompactDouble.E3) (R + 1), F x = q := by
+    change q ∈ F '' Metric.ball (0 : CompactDouble.E3) (R + 1)
     rw [himage]
     exact hq
   rcases stereographicBallImage_antipodal_cover (n := 3) north (2 * Real.exp 1) hr p with hp | hp
@@ -470,7 +521,7 @@ theorem compactDoubleCapMap_cover (north : S3) (R : ℝ) (hR : 2 ≤ R + 1) :
     exact ⟨x, hx, Or.inl he⟩
   · obtain ⟨x, hx, he⟩ := hpreimage _ hp
     refine ⟨x, hx, Or.inr ?_⟩
-    have ha := congrArg (sphereAntipodalDiffeomorph (n := 3) : S3 → S3) he
+    have ha := congrArg (sphereAntipodalDiffeomorph (n := 3) : CompactDouble.S3 → CompactDouble.S3) he
     change -(F x) = -(-p) at ha
     change -(F x) = p
     simpa only [neg_neg] using ha

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
-import DifferentialGeometry.Geometry.Metric.FamilyComparison
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
+public import DifferentialGeometry.Geometry.Metric.FamilyComparison
+
+@[expose] public section
 
 noncomputable section
 

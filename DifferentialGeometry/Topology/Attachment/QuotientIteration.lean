@@ -1,6 +1,10 @@
-import Mathlib.Data.Setoid.Basic
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Homeomorph.Quotient
+module
+
+public import Mathlib.Data.Setoid.Basic
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Homeomorph.Quotient
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPrefixCeilingContradiction
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPrefixCeilingContradiction
+
+@[expose] public section
 
 set_option autoImplicit false
 

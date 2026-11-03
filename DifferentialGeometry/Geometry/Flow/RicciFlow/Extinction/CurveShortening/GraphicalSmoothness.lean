@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Graphical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductProjection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SobolevExistence
-import DifferentialGeometry.Geometry.Metric.ProductGraph
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Graphical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductProjection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SobolevExistence
+
+@[expose] public section
 
 noncomputable section
 

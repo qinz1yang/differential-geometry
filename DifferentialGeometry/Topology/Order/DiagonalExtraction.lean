@@ -1,6 +1,10 @@
-import Mathlib.Data.Finset.Basic
-import Mathlib.Order.Filter.AtTopBot.Tendsto
-import Mathlib.Topology.Basic
+module
+
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Order.Filter.AtTopBot.Tendsto
+public import Mathlib.Topology.Basic
+
+@[expose] public section
 
 open Filter Topology
 

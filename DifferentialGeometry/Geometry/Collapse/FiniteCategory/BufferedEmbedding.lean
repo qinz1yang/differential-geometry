@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsManifold
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+module
+
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsManifold
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceSeparation
+module
+
+public import DifferentialGeometry.Topology.Embedding.Factor
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

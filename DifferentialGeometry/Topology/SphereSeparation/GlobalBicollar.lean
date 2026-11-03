@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.NestingSeparation
-import DifferentialGeometry.Topology.SphereSeparation.Separation
-import DifferentialGeometry.Topology.SphereSeparation.TubularBicollar
-import DifferentialGeometry.Topology.SphereSeparation.TubularExcision
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.NestingSeparation
+public import DifferentialGeometry.Topology.SphereSeparation.Separation
+public import DifferentialGeometry.Topology.SphereSeparation.TubularBicollar
+public import DifferentialGeometry.Topology.SphereSeparation.TubularExcision
+
+@[expose] public section
 
 set_option autoImplicit false
 

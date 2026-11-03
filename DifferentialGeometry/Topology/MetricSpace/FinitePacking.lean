@@ -1,7 +1,11 @@
-import Mathlib.Data.ENat.Lattice
-import Mathlib.Data.Finset.Card
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

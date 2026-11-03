@@ -1,24 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureConvergence
-import DifferentialGeometry.Geometry.Compactness.CurvaturePolynomialConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.CurvatureTimePolynomialEvolution
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimeJetFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureConvergence
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.MonoidAlgebra.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -38,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-private local instance ordinaryConvergenceC1 : IsManifold I 1 M :=
+local instance TimeJetConvergence.ordinaryConvergenceC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 omit [BoundarylessManifold I M] in

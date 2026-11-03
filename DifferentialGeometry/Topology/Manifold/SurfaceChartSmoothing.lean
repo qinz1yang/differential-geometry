@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Topology.Homeomorph.PlanarGermIsotopy
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Topology.Homeomorph.PlanarGermIsotopy
+
+@[expose] public section
 
 open Set Metric Filter Topology Manifold Schoenflies
 open scoped ContDiff Manifold

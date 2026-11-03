@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
+
+@[expose] public section
 
 noncomputable section
 

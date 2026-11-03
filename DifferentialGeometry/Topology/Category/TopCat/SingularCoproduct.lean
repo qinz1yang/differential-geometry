@@ -1,7 +1,11 @@
-import Mathlib.AlgebraicTopology.SingularSet
-import Mathlib.Topology.ContinuousMap.Sigma
-import Mathlib.CategoryTheory.Limits.Types.Coproducts
-import Mathlib.Topology.Category.TopCat.Limits.Products
+module
+
+public import Mathlib.AlgebraicTopology.SingularSet
+public import Mathlib.Topology.ContinuousMap.Sigma
+public import Mathlib.CategoryTheory.Limits.Types.Coproducts
+public import Mathlib.Topology.Category.TopCat.Limits.Products
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

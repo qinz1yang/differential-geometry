@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory
@@ -10,7 +14,7 @@ open scoped ENNReal
 namespace MeasureTheory
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-private def lpMulCLM (c : Lp ℝ ∞ μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
+def lpMulCLM (c : Lp ℝ ∞ μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
   LinearMap.mkContinuous
     { toFun := fun f => c • f
       map_add' := fun f g => Lp.add_smul c f g
@@ -49,7 +53,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletWeakPartialDual.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem chart_weak_partial_ibp_smooth

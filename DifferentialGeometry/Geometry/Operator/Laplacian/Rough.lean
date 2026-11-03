@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

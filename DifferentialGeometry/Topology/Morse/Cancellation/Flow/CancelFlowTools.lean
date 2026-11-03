@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlow
-import DifferentialGeometry.Topology.FirstHit
-import DifferentialGeometry.Topology.Flow.Lyapunov
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlow
+public import DifferentialGeometry.Topology.FirstHit
+public import DifferentialGeometry.Topology.Flow.Lyapunov
+
+@[expose] public section
 
 open Set Filter
 

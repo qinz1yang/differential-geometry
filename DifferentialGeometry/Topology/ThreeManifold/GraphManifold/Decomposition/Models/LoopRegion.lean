@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCornerBase
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCornerBase
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

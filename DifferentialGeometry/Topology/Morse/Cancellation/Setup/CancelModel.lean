@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
+
+@[expose] public section
 
 open Set Filter
 

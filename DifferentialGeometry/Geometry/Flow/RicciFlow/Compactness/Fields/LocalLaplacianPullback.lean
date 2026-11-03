@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Operator.Laplacian.LocalIsometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalIsometry
+
+@[expose] public section
 
 noncomputable section
 

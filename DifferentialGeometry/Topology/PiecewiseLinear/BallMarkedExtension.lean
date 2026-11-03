@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+
+@[expose] public section
 
 open Set
 

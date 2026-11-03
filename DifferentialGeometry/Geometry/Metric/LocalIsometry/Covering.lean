@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Geometry.Metric.LocalIsometry.Sheets
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry.Sheets
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

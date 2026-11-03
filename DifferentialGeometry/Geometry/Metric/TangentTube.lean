@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CompactTangentBall
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.CompactTangentBall
+public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
+
+@[expose] public section
 
 noncomputable section
 

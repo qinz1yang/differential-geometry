@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

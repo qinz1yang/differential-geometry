@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithTimeDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

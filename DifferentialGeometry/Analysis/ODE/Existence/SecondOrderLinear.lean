@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
+public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+
+@[expose] public section
 
 open Set WithLp
 open scoped NNReal

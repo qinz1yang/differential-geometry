@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.QuadraticGrowth
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.QuadraticGrowth
+
+@[expose] public section
 
 open Set InnerProductSpace
 open scoped Topology InnerProductSpace

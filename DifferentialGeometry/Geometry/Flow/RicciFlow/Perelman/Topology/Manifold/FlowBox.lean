@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [I.Boundaryless]
 
-private abbrev FiberModel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+abbrev FiberModel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : Type _ :=
   Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ
 

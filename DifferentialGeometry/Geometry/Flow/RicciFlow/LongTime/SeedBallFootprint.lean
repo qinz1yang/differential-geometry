@@ -1,8 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+
+@[expose] public section
 
 set_option autoImplicit false
 

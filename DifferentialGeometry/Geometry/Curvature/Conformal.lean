@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDiff
-import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDiff
+public import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

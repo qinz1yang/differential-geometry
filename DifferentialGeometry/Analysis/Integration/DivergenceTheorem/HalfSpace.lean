@@ -1,11 +1,15 @@
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.Calculus.TangentCone.Prod
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureDistanceSupport
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureDistanceSupport
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Manifold Set

@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.FundamentalGroup.Torus
-import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import Mathlib.Algebra.Ring.Fin
-import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.FundamentalGroup.Torus
+public import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+public import Mathlib.Algebra.Ring.Fin
+public import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
+
+@[expose] public section
 
 open Set Topology
 

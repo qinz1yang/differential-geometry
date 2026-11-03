@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
-import DifferentialGeometry.Analysis.Calculus.Variation.Force
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
+public import DifferentialGeometry.Analysis.Calculus.Variation.Force
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,13 +31,13 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
-private noncomputable def lGramDir
+noncomputable def lGramDir
     (S : SolutionOn (I := I) (M := M) D) (p : M)
     (i : Fin (Module.finrank Real E)) (q : Real × E) : E →L[Real] E :=
   (1 / 2 : Real) •
     (fderiv Real (chartGramOp (I := I) S.family p) q) (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
 
-private noncomputable def lScalarDir
+noncomputable def lScalarDir
     (S : SolutionOn (I := I) (M := M) D) (p : M)
     (i : Fin (Module.finrank Real E)) (q : Real × E) : Real :=
   let x := (extChartAt I p).symm q.2

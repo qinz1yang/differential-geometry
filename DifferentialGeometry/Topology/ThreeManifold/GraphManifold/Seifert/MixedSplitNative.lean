@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractClosed
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitCapped
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitFixed
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractClosed
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitFixed
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

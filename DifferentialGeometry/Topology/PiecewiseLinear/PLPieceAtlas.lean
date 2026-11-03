@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangulationExistence
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseLinearTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseLinearTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

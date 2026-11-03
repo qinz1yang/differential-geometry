@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTorusDeckQuotient
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTorusDeckQuotient
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

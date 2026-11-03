@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+public import DifferentialGeometry.Geometry.Metric.Variation.GradientNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

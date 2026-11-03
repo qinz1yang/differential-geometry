@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import DifferentialGeometry.Analysis.Convex.Compact
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import DifferentialGeometry.Analysis.Convex.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 

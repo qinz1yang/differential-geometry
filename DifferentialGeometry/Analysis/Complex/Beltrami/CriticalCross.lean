@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
+module
+
+public import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
+
+@[expose] public section
 
 section
 

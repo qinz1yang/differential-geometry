@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.FundamentalClassDegreeReduction
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassDegreeReduction
+module
+
+public import DifferentialGeometry.Topology.Homology.FundamentalClassDegreeReduction
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassDegreeReduction
+
+@[expose] public section
 
 noncomputable section
 

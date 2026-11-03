@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+
+@[expose] public section
 
 set_option autoImplicit false
 

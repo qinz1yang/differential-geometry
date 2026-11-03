@@ -1,10 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+
+@[expose] public section
 
 set_option autoImplicit false
 

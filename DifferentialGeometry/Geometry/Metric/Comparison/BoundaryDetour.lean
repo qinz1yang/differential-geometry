@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Topology.Embedding.CompactFrontier
-import DifferentialGeometry.Topology.FirstExit
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Topology.Embedding.CompactFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
+
+@[expose] public section
 
 noncomputable section
 

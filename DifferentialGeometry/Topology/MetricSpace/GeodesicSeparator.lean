@@ -1,10 +1,14 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Compactness.ConvergentFamily
-import DifferentialGeometry.Topology.Embedding.Frontier
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Compactness.ConvergentFamily
+public import DifferentialGeometry.Topology.Embedding.Frontier
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

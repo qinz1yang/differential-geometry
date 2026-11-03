@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

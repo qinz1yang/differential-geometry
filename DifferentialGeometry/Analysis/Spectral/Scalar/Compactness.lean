@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
-import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
+module
+
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

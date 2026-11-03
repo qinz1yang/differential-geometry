@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

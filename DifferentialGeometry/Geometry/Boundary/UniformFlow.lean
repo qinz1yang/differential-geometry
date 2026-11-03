@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.LocalFlow
-import DifferentialGeometry.Topology.Manifold.UniformBoundaryFlow
+module
+
+public import DifferentialGeometry.Geometry.Boundary.LocalFlow
+public import DifferentialGeometry.Topology.Manifold.UniformBoundaryFlow
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Data.Fin.Tuple.NatAntidiagonal
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 open Filter Metric Set
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
-import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M :=
+local instance DifferentiatedPalatini.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : (1 : WithTop ℕ∞) ≤ ∞)
 private local instance : IsManifold I 2 M :=
@@ -33,7 +37,7 @@ private local instance : IsManifold I 2 M :=
 private local instance : IsManifold I (1 + 1) M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : ((1 : WithTop ℕ∞) + 1) ≤ ∞)
-private local instance :
+local instance instContMDiffVectorBundleDifferentiatedPalatini :
     ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I :=
   TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
 

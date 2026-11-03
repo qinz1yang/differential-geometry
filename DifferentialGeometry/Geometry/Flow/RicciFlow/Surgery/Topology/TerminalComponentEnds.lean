@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SmoothSavedEnd
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SmoothSavedEnd
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

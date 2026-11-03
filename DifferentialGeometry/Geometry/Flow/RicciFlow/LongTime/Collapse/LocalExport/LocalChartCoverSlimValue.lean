@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleComparisonConstruction
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
-import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimChartValueTolerance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximation
+public import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimChartValueTolerance
+
+@[expose] public section
 
 set_option autoImplicit false
 

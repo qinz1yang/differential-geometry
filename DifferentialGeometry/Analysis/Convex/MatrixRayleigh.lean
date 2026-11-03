@@ -1,13 +1,17 @@
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Tactic.NormNum.RealSqrt
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
-import Mathlib.Analysis.Matrix.PosDef
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
-import DifferentialGeometry.Analysis.Matrix.Rayleigh
+module
+
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+public import Mathlib.Analysis.Matrix.PosDef
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+public import DifferentialGeometry.Analysis.Matrix.Rayleigh
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -108,7 +112,7 @@ theorem euclideanMatrixSymmetrization_matrixToEuclidean_orthogonal_conj_eigenval
       rw [euclideanMatrixSymmetrization_matrixToEuclidean_conj]
       exact charpoly_orthogonal_conj hO)
 
-private def matrixQuadraticForm3 (A : Matrix (Fin 3) (Fin 3) Real)
+def matrixQuadraticForm3 (A : Matrix (Fin 3) (Fin 3) Real)
     (x : EuclideanSpace Real (Fin 3)) : Real :=
   ∑ i : Fin 3, x i * (∑ j : Fin 3, A i j * x j)
 

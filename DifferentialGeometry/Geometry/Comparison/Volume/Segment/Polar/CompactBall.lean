@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.CompactBall
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Injectivity
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Measure
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Integration
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.CompactBall
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Injectivity
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Measure
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Integration
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,12 +27,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-private local instance tangentSpaceNormedAddCommGroup
+local instance CompactBall.tangentSpaceNormedAddCommGroup
     (x : M) : NormedAddCommGroup (TangentSpace I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TangentSpace I y) x
 
-private local instance tangentSpaceInnerProductSpace
+local instance CompactBall.tangentSpaceInnerProductSpace
     (x : M) : InnerProductSpace ℝ (TangentSpace I x) :=
   Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
 

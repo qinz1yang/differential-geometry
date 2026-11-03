@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+module
+
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

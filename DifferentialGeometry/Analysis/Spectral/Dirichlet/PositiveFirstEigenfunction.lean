@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.External.DeGiorgi.StrongMinimum
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
+public import DifferentialGeometry.External.DeGiorgi.StrongMinimum
+
+@[expose] public section
 
 set_option autoImplicit false
 

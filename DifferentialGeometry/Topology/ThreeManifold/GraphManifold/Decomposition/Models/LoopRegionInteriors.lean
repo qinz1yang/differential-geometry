@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

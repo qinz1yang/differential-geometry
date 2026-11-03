@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskSlice
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskSlice
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

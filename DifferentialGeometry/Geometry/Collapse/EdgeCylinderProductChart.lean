@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

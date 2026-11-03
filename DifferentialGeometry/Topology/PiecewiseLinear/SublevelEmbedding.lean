@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.HeightRange
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightCone
-import DifferentialGeometry.Topology.PiecewiseLinear.SlabEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.SublevelGluing
+module
+
+public import DifferentialGeometry.Topology.HeightRange
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.SublevelGluing
+
+@[expose] public section
 
 open Set
 

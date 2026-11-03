@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyRowTolerances
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
-import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyRowTolerances
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
+public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

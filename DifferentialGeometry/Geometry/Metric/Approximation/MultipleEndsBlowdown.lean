@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottCriterion
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductBlowdownRecognition
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottCriterion
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductBlowdownRecognition
+
+@[expose] public section
 
 set_option autoImplicit false
 

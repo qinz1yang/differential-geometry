@@ -1,6 +1,10 @@
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+module
+
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

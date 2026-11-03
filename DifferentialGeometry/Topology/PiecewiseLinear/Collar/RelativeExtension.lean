@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodSurgery
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
-import DifferentialGeometry.Topology.Compactness.Tube
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodSurgery
+public import DifferentialGeometry.Topology.Compactness.Tube
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionAdaptation
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionInitial
+
+@[expose] public section
 
 open Set Topology
 

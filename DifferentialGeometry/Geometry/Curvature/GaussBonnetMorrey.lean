@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

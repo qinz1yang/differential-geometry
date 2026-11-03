@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

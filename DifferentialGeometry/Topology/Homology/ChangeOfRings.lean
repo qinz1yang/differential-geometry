@@ -1,7 +1,22 @@
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
-import DifferentialGeometry.Topology.Homology.Reduced
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+public import DifferentialGeometry.Topology.Homology.Reduced
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Logic.Small.Basic
+import all Mathlib.Tactic.CategoryTheory.Reassoc
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 open scoped Simplicial
@@ -15,12 +30,12 @@ namespace DifferentialGeometry.Homology
 variable {k l : Type u} [Ring k] [Ring l] (φ : k →+* l)
   (A : ModuleCat.{u} l) (X : TopCat.{u})
 
-private instance restrictScalarsPreservesHomology :
+instance restrictScalarsPreservesHomology :
     (ModuleCat.restrictScalars φ).PreservesHomology where
   preservesKernels _ := inferInstance
   preservesCokernels _ := inferInstance
 
-private def singularChainRestrictScalarsXIso (n : ℕ) :
+def singularChainRestrictScalarsXIso (n : ℕ) :
     ((TopCat.toSSet.obj X).chainComplex ((ModuleCat.restrictScalars φ).obj A)).X n ≅
       (ModuleCat.restrictScalars φ).obj (((TopCat.toSSet.obj X).chainComplex A).X n) :=
   (PreservesCoproduct.iso (ModuleCat.restrictScalars φ)
@@ -54,7 +69,7 @@ private theorem singularAugmentation_restrictScalars :
   rw [ι_singularAugmentation, ι_singularChainRestrictScalarsXIso_hom_assoc,
     ← Functor.map_comp, ι_singularAugmentation, CategoryTheory.Functor.map_id]
 
-private def augmentedSingularChainRestrictScalarsXIso (n : ℕ) :
+def augmentedSingularChainRestrictScalarsXIso (n : ℕ) :
     (augmentedSingularChainComplex ((ModuleCat.restrictScalars φ).obj A) X).X n ≅
       (ModuleCat.restrictScalars φ).obj ((augmentedSingularChainComplex A X).X n) := by
   cases n with

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Manifold

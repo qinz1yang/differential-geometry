@@ -1,7 +1,11 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
-import DifferentialGeometry.External.GraphCoveringTheory.KuroshPathInjective
+module
+
+public import DifferentialGeometry.External.GraphCoveringTheory.KuroshPathInjective
+
+@[expose] public section
 
 -- Preserve the original standalone port elaboration setting.
 set_option autoImplicit true

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

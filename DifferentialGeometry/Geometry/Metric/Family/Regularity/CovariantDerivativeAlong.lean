@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,11 +21,11 @@ namespace DifferentialGeometry.Topology
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private def complementPointInclusion {K : Set E} {c : E} (hc : c ∈ K) :
+def complementPointInclusion {K : Set E} {c : E} (hc : c ∈ K) :
     C((Kᶜ : Set E), ({c}ᶜ : Set E)) :=
   ContinuousMap.inclusion (compl_subset_compl.mpr (singleton_subset_iff.mpr hc))
 
-private def radialExpansion (c : E) (r : ℝ) : C(unitInterval × ({c}ᶜ : Set E), E) where
+def radialExpansion (c : E) (r : ℝ) : C(unitInterval × ({c}ᶜ : Set E), E) where
   toFun p := c + (1 + (1 - p.1.val) * r / ‖p.2.val - c‖) • (p.2.val - c)
   continuous_toFun := by
     apply Continuous.add continuous_const
@@ -47,7 +51,7 @@ private theorem radialExpansion_one (c : E) (r : ℝ) (x : ({c}ᶜ : Set E)) :
     radialExpansion c r (1, x) = x.val := by
   simp [radialExpansion]
 
-private theorem radialExpansion_zero_mem_closedBall_complement
+theorem radialExpansion_zero_mem_closedBall_complement
     (c : E) (r : ℝ) (hr : 0 ≤ r) (x : ({c}ᶜ : Set E)) :
     radialExpansion c r (0, x) ∈ (closedBall c r)ᶜ := by
   simp only [mem_compl_iff, mem_closedBall, dist_eq_norm, not_le]
@@ -76,7 +80,7 @@ private theorem starConvex_radialExpansion_mem_complement
     abel
   exact heq ▸ hshrink
 
-private def starConvexComplementPush {K : Set E} (c : E) (r : ℝ) (hr : 0 ≤ r)
+def starConvexComplementPush {K : Set E} (c : E) (r : ℝ) (hr : 0 ≤ r)
     (hK : K ⊆ closedBall c r) : C(({c}ᶜ : Set E), (Kᶜ : Set E)) := by
   let f : C(({c}ᶜ : Set E), E) :=
     (radialExpansion c r).comp ⟨fun x => ((0 : unitInterval), x),
@@ -85,7 +89,7 @@ private def starConvexComplementPush {K : Set E} (c : E) (r : ℝ) (hr : 0 ≤ r
     fun hx => radialExpansion_zero_mem_closedBall_complement c r hr x (hK hx)
   exact ⟨fun x => ⟨f x, hf x⟩, f.continuous.subtype_mk hf⟩
 
-private def starConvexComplementHomotopyEquivOfBound {K : Set E} {c : E}
+def starConvexComplementHomotopyEquivOfBound {K : Set E} {c : E}
     (hc : c ∈ K) (hs : StarConvex ℝ c K) (r : ℝ) (hr : 0 ≤ r)
     (hK : K ⊆ closedBall c r) : (Kᶜ : Set E) ≃ₕ ({c}ᶜ : Set E) where
   toFun := complementPointInclusion hc

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ComponentEquiv
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexPortLayers
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ComponentEquiv
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexPortLayers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
+
+@[expose] public section
 
 set_option autoImplicit false
 

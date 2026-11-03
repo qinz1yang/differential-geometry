@@ -1,16 +1,70 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.Analysis.Calculus.BallBoundary
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Analysis.LinearAlgebra.HyperplaneInterpolation
-import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
-import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import DifferentialGeometry.Analysis.Calculus.BallBoundary
+public import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
+public import DifferentialGeometry.Analysis.LinearAlgebra.HyperplaneInterpolation
+public import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
+public import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.CongrExclamation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped Topology RealInnerProductSpace ContDiff Manifold

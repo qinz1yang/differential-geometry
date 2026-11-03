@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Topology.VectorBundle.Riemannian
-import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
-import DifferentialGeometry.Analysis.ODE.Stability.Tube
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
+public import DifferentialGeometry.Analysis.ODE.Stability.Tube
+
+@[expose] public section
 
 open Bundle Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology

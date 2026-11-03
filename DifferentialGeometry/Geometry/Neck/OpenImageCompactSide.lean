@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.CompactSide
-import DifferentialGeometry.Geometry.Neck.SpatialRestriction
-import DifferentialGeometry.Topology.SphereSeparation.OpenEmbeddingSides
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.CompactSide
+public import DifferentialGeometry.Geometry.Neck.SpatialRestriction
+public import DifferentialGeometry.Topology.SphereSeparation.OpenEmbeddingSides
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

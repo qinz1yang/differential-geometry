@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.ThirdDerivative
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.TimeDerivative
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Realization
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.ThirdDerivative
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.TimeDerivative
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Realization
+
+@[expose] public section
 
 noncomputable section
 

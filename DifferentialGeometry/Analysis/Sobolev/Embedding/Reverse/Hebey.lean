@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
+
+@[expose] public section
 
 noncomputable section
 

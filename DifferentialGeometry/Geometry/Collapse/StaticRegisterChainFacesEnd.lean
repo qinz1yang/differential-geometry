@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHorizontalDisks
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHorizontalDisks
+
+@[expose] public section
 
 set_option autoImplicit false
 

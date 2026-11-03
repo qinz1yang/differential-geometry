@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MetricPinchingLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalParabolicCompactness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MetricPinchingLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalParabolicCompactness
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold Filter

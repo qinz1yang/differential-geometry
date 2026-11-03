@@ -1,44 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepJoin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialWindowTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainJoin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineEventDistanceScalarPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedSeam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordDelayedRadiusPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedNativeCertificateDataPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.RadialWindowTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StrongStep
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedNativeCertificateDataPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
-import DifferentialGeometry.Geometry.Neck.CapProfile
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepJoin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialWindowTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainJoin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineEventDistanceScalarPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedSeam
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordDelayedRadiusPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.RadialWindowTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StrongStep
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedSeam
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -51,19 +30,14 @@ open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 
-open private exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedSeam
+open DifferentialGeometry.RicciFlow.Surgery (exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality)
 universe u
 
-open private overlapCastPoint from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open private overlapCastPoint_heq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint)
+open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint_heq)
 open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
-open private overlap_spatialWitness_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open private affine_future_neckRadius_budget from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+open DifferentialGeometry.RicciFlow.Surgery (overlap_spatialWitness_transport)
+open DifferentialGeometry.RicciFlow.Surgery (affine_future_neckRadius_budget)
 
 private theorem exists_prepared_spatial_step_with_quality_and_native_certificate_and_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)

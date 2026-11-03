@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+
+@[expose] public section
 
 section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorIsotopy
-import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorIsotopy
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

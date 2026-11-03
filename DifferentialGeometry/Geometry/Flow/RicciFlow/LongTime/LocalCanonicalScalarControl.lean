@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

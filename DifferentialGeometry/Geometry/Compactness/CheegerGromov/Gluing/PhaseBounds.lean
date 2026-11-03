@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricBounds
-import DifferentialGeometry.Analysis.Calculus.Compactness.BoundedOnBall
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

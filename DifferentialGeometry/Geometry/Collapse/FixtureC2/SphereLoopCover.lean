@@ -1,6 +1,17 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
-import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
+public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+import all DifferentialGeometry.Topology.Attachment.CappingComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -144,8 +155,7 @@ theorem loopCover_isCoveringMap (ℓ : ℝ) (hℓ : 0 < ℓ) :
     cylinderMetricComplete (loopCover_isLocalDiffeomorph ℓ hℓ)
     (loopCover_inner ℓ hℓ)
 
-open private slimSphereLine_isometry
-  from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+open DifferentialGeometry.Geometry.Collapse (slimSphereLine_isometry)
 
 def sphereDist (s s' : S2) : ℝ :=
   (riemannianEDistOf (gS2) s s').toReal

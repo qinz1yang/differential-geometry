@@ -1,50 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Smooth
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LinearChangeOfVariables
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ClassicalEquation
-import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurveShortTime
-import DifferentialGeometry.Analysis.Calculus.CalculusBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TimePolynomialField
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegionMargin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-import Mathlib.Order.Interval.Set.IsoIoo
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplicityFrontierReduction
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceSmoothEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctionTimeBound
-import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
-import DifferentialGeometry.Geometry.Metric.Conformal.Connection
-import DifferentialGeometry.Geometry.Metric.Conformal.Operators
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialCompleteness
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.FirstVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.ConductivityStream
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.RegularizedMetric
-import DifferentialGeometry.Geometry.Neck.Naturality
-import DifferentialGeometry.Geometry.Neck.Recentering
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
-import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.Homology.RayComplementCoverEvaluation
-import DifferentialGeometry.Topology.LoopSpace.FamilySphere
-import DifferentialGeometry.Topology.LoopSpace.RegularBounds
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Topology.Manifold.RelativeCollar
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.Linearization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Order.Interval.Set.IsoIoo
+
+@[expose] public section
 
 set_option autoImplicit false
 

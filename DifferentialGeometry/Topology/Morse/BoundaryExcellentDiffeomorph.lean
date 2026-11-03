@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Boundary.SublevelDiffeomorph
-import DifferentialGeometry.Topology.Morse.BoundaryExcellentSublevels
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary.SublevelDiffeomorph
+public import DifferentialGeometry.Topology.Morse.BoundaryExcellentSublevels
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

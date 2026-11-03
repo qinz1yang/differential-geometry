@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianSourceDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeDual
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianSourceDual
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeDual
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance HessianTimeEquation.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem integrable_cutoff_product

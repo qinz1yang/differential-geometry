@@ -1,13 +1,17 @@
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Topology.UniformSpace.Separation
-import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.UniformSpace.Separation
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology Pointwise

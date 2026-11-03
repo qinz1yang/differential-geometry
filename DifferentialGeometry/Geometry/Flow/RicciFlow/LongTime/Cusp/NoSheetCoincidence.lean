@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidence
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskMorreyAttainment
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidence
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskMorreyAttainment
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

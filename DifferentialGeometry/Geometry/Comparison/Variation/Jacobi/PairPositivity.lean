@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.Positivity
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Positivity
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
+
+@[expose] public section
 
 open Set Manifold
 open scoped Manifold ContDiff RealInnerProductSpace

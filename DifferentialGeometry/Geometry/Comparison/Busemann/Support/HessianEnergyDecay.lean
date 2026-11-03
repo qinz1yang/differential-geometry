@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HorosphereHessianLimit
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineSupportRiccati
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HorosphereHessianLimit
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineSupportRiccati
+
+@[expose] public section
 
 set_option autoImplicit false
 

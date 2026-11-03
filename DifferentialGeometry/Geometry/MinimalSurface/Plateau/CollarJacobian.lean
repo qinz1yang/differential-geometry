@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFlow
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

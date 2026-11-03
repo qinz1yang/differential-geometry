@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Analysis.InnerProductSpace.Trace
-import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
+module
+
+public import DifferentialGeometry.Geometry.Neck.Chart
+public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -13,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev S := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+instance ScaleComparison.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem abs_trace_le_of_metric_bound
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

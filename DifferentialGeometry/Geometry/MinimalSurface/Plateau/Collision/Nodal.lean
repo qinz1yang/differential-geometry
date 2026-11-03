@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalModel
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalModel
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalCrossing
+
+@[expose] public section
 
 set_option autoImplicit false
 

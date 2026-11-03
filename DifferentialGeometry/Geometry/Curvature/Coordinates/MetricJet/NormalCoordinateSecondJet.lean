@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchTwoJet
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
+
+@[expose] public section
 
 noncomputable section
 open Bundle Set Function Filter Manifold

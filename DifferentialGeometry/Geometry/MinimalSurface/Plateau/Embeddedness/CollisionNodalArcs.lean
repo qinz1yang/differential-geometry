@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
-import DifferentialGeometry.Analysis.Elliptic.Planar.SmoothNodalArcs
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.ConformalHarmonicRegularCollisionContact
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.SmoothNodalArcs
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.ConformalHarmonicRegularCollisionContact
+
+@[expose] public section
 
 set_option autoImplicit false
 

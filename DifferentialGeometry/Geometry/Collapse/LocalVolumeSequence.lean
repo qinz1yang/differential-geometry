@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

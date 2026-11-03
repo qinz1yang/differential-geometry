@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

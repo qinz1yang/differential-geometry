@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

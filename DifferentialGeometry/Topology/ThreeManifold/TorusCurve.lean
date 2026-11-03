@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+public import DifferentialGeometry.Topology.ClosedCover
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

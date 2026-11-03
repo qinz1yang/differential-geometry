@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingLocalDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingLocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,16 +13,16 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev TubeE3 := EuclideanSpace ℝ (Fin 3)
+abbrev TubeE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev TubeE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev TubeS2 := Metric.sphere (0 : TubeE3) 1
-private abbrev TubeIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev TubeIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev TubeS2 := Metric.sphere (0 : TubeE3) 1
+abbrev TubeIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev TubeIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : Fact (Module.finrank ℝ TubeE3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance OriginalTubularEmbedding.instFactLtRealNegOfNat_differentialGeometry : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 variable {M : Type*} [TopologicalSpace M] {δ : ℝ}
 
-private def originalTubularDomainMap (hδ : 0 < δ) (hδ1 : δ < 1) :
+def originalTubularDomainMap (hδ : 0 < δ) (hδ1 : δ < 1) :
     TubeS2 × Icc (-2 : ℝ) 2 → bufferedCylinder δ := fun q =>
   ⟨(q.1, q.2.val), by
     have hi : 1 < δ⁻¹ := (one_lt_inv₀ hδ).mpr hδ1

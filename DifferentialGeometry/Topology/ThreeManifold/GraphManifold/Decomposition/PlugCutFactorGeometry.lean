@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
-import DifferentialGeometry.Topology.ThreeManifold.SphereCut
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
+public import DifferentialGeometry.Topology.ThreeManifold.SphereCut
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

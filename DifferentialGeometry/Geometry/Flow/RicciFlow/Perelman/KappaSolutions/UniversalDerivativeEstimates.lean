@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalPrecompactness
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Topology.Manifold.WorldBridges
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalPrecompactness
+
+@[expose] public section
+
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -57,9 +57,14 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
   have hbase : (universalNormalizedFlow F hF ht x).S.scalar 0
       (universalNormalizedFlow F hF ht x).basepoint = 1 :=
     universalNormalizedFlow_scalarAtBase F hF ht x
+  have hdist : riemannianEDistOf (I := ThreeSpaceModel)
+      ((universalNormalizedFlow F hF ht x).S.base.metric 0)
+      (universalNormalizedFlow F hF ht x).basepoint
+      (universalNormalizedFlow F hF ht x).basepoint ≤ ENNReal.ofReal 0 := by
+    rw [riemannianEDistOf_self]
+    exact bot_le
   have hnorm := (hbound ancientTimeInterval (universalNormalizedFlow F hF ht x) hG hbase
-    0 le_rfl (universalNormalizedFlow F hF ht x).basepoint
-    (by simp [riemannianEDistOf_self])).2
+    0 le_rfl (universalNormalizedFlow F hF ht x).basepoint hdist).2
   have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=
     hnorm
   have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := ThreeSpaceModel) F.S F.isSolution

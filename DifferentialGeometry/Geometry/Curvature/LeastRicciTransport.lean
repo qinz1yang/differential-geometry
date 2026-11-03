@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
+module
+
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import DifferentialGeometry.Geometry.Curvature.RicciPullback
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

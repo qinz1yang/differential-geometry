@@ -1,19 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Tensor
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

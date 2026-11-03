@@ -1,17 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow2
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.LpDecomposition
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Leibniz
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.IntegralForm
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.Smooth
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.LpDecomposition
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Leibniz
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -53,7 +47,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable def preimageFun
+noncomputable def preimageFun
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) : M → ℝ :=
@@ -63,7 +57,7 @@ private noncomputable def preimageFun
           (I := I) (M := M) g 1 hu_h⟩ :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x
 
-private noncomputable def preimageSmoothMulH1ComplFun
+noncomputable def preimageSmoothMulH1ComplFun
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) : M → ℝ :=
@@ -77,7 +71,7 @@ private noncomputable def preimageSmoothMulH1ComplFun
               (I := I) (M := M) g 1 hu_h)⟩ :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x
 
-private noncomputable def rhoAlphaFun (α : M) : M → ℝ :=
+noncomputable def rhoAlphaFun (α : M) : M → ℝ :=
   fun x => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x
 
 private lemma memW1p_chartPushedRaw_rhoAlpha_mul_preimage

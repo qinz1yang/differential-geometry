@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+
+@[expose] public section
 
 open Set
 

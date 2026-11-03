@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.BallScaling
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration
-import DifferentialGeometry.External.DeGiorgi.Localization
+module
+
+public import DifferentialGeometry.External.DeGiorgi.BallScaling
+public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration
+public import DifferentialGeometry.External.DeGiorgi.Localization
+
+@[expose] public section
 
 /-!
 # Moser Iteration Constants

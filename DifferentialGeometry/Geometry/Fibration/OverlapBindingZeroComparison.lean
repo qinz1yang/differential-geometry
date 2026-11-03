@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
-import DifferentialGeometry.Geometry.Fibration.OverlapBindingZeroRows
-import DifferentialGeometry.Geometry.Fibration.ZeroOverlapBinding
-import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
+public import DifferentialGeometry.Geometry.Fibration.OverlapBindingZeroRows
+public import DifferentialGeometry.Geometry.Fibration.ZeroOverlapBinding
+public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

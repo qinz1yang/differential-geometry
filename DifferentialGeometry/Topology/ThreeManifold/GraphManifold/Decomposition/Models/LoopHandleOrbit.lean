@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleRimInverse
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -41,7 +44,7 @@ theorem loopHandleRotation_source {y : ModelSpace}
   rw [loopHandleChart_source] at hy ⊢
   exact ⟨by rw [loopHandleRotation_norm]; exact hy.1, hy.2⟩
 
-private def handleOrbitAmplitude (y : ModelSpace) : ℝ :=
+def handleOrbitAmplitude (y : ModelSpace) : ℝ :=
   (Real.sqrt 2)⁻¹ * zoneRatio (1 / 16) ‖y.1‖ (zoneHeight ‖y.1‖ y.2) * ‖y.1‖
 
 private theorem handleOrbit_coord_nonzero {y : ModelSpace}

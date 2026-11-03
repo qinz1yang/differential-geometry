@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ConvergenceIsometry
-import DifferentialGeometry.Geometry.Metric.Approximation.NormedProductBlowdown
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConvergenceIsometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.NormedProductBlowdown
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

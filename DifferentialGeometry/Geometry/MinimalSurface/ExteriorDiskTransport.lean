@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

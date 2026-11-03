@@ -1,13 +1,17 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.SetTheory.Cardinal.Finite
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphCylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ThinRegionCover
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphChart
-import DifferentialGeometry.Topology.Connected.GraphExterior
-import DifferentialGeometry.Topology.Ends.CylindricalExtension
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.SetTheory.Cardinal.Finite
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBoundary
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphCylinder
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ThinRegionCover
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphChart
+public import DifferentialGeometry.Topology.Connected.GraphExterior
+public import DifferentialGeometry.Topology.Ends.CylindricalExtension
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,7 +45,7 @@ open ProjectiveOrthogonalGroup (PO)
 open Hyperbolic (HUpper)
 open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
 
-private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
+local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (by decide) Δ
 
 theorem endStabilizer_pair_mapsTo_pair (Λ : Subgroup (PO 3 1))
@@ -80,24 +84,24 @@ private local instance (S : Set (BoundaryH 3)) :
     IsCancelSMul (CuspCrossSections.endStabilizer (Nat.succ_le_succ (Nat.zero_le 2)) Λ S) (HUpper 3) :=
   EquivariantMap.isCancelSMul_subAction (Nat.succ_le_succ (Nat.zero_le 2)) (show CuspCrossSections.endStabilizer (by decide) Λ S ≤ Λ from inf_le_left)
 
-private abbrev TargetSection (c : E.centers ⊕ Pairs) : Type :=
+abbrev TargetSection (c : E.centers ⊕ Pairs) : Type :=
   Sum.elim (fun η => (CΛ η : Type)) (fun p => AS p) c
 
 local notation "T" => TargetSection E
 
-private local instance (c : E.centers ⊕ Pairs) : TopologicalSpace (T c) := by
+local instance instTopologicalSpaceGraphExtension (c : E.centers ⊕ Pairs) : TopologicalSpace (T c) := by
   cases c with
   | inl η => exact inferInstanceAs (TopologicalSpace (CΛ η))
   | inr p => exact inferInstanceAs (TopologicalSpace (AS p))
 
-private def targetChart (c : E.centers ⊕ Pairs) : OpenPartialHomeomorph ((T c) × ℝ) QΛ := by
+def targetChart (c : E.centers ⊕ Pairs) : OpenPartialHomeomorph ((T c) × ℝ) QΛ := by
   cases c with
   | inl η => exact E.horosphereGraphChart hΛ η
   | inr p => exact OrbifoldThinRegions.axialGraphChart 2 Λ p.val.1 p.val.2 p.property (by decide) s
 
 local notation "A" => targetChart E
 
-private def targetInward (c : E.centers ⊕ Pairs) : ((T c) → ℝ) → Set QΛ := by
+def targetInward (c : E.centers ⊕ Pairs) : ((T c) → ℝ) → Set QΛ := by
   cases c with
   | inl η => exact E.openGraphRegion hΛ η
   | inr p =>

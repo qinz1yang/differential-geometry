@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

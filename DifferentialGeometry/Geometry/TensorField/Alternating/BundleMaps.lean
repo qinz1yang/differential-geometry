@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 open Bundle Filter
 open scoped Manifold ContDiff Topology

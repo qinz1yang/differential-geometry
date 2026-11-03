@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainE
-import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
-import DifferentialGeometry.Geometry.Fibration.StageChainWitness
-import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
-import DifferentialGeometry.Geometry.Metric.CloudManifoldMarkedPoint
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainE
+public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

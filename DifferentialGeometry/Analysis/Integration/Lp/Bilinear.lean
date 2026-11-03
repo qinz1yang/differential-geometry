@@ -1,5 +1,10 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidityIdx
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

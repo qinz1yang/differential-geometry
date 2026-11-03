@@ -1,6 +1,25 @@
-import DifferentialGeometry.Topology.Connected.ComponentFilling
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
-import DifferentialGeometry.Topology.ProperMap.HalfCylinder
+module
+
+public import DifferentialGeometry.Topology.Connected.ComponentFilling
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
+public import DifferentialGeometry.Topology.ProperMap.HalfCylinder
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Bornology.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 open Set
 open scoped NNReal
@@ -45,7 +64,7 @@ theorem connectedComponentIn_closed_exterior_eq_range_half_cylinder
     rw [disjoint_left]
     rintro y ⟨⟨z, t⟩, ⟨_, ht⟩, rfl⟩ ⟨w, hw⟩
     have heq := congrArg Prod.snd (hinj hw)
-    exact ht.ne' heq.symm
+    exact (show t ≠ 0 from ne_of_gt ht) heq.symm
   have hUW : Disjoint U (interior W) := by
     refine disjoint_left.mpr ?_
     intro y hyU hyW
@@ -77,7 +96,7 @@ theorem connectedComponentIn_closed_exterior_eq_range_half_cylinder
         rintro y ⟨p, _, rfl⟩
         exact Or.inr (mem_range_self p)
       exact interior_maximal hUsub hopen
-        ⟨(z, t), ⟨mem_univ _, lt_of_le_of_ne zero_le (Ne.symm ht)⟩, rfl⟩
+        ⟨(z, t), ⟨mem_univ _, show (0 : ℝ≥0) < t from lt_of_le_of_ne (zero_le : (0 : ℝ≥0) ≤ t) (Ne.symm ht)⟩, rfl⟩
   exact connectedComponentIn_closed_exterior_eq_of_subset_interior_union
     hproper.isClosed_range (isPreconnected_range hproper.continuous) hBexterior hBfill hx
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+@[expose] public section
 
 section
 

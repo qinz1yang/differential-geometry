@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Instances.Matrix
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.Algebra.Monoid
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Monoid
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 noncomputable section
 

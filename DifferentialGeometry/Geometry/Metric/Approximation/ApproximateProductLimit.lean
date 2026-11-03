@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateSources
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateSources
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
+
+@[expose] public section
 
 open Filter
 open scoped Topology

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+
+@[expose] public section
 
 noncomputable section
 

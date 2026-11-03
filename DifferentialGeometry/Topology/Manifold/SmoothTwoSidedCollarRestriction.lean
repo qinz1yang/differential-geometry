@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

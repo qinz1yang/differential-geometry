@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.TetrahedronSphereRelation
+module
+
+public import DifferentialGeometry.Topology.Homology.TetrahedronSphereRelation
+
+@[expose] public section
 
 noncomputable section
 
@@ -53,7 +57,7 @@ theorem integralSingularTetrahedronSpherePairing_boundary (b : (integralSingular
     exact halg _ _ _ _ _ h
   exact LinearMap.congr_fun heq b
 
-private theorem integralSingularTetrahedronSpherePairing_range_le_ker :
+theorem integralSingularTetrahedronSpherePairing_range_le_ker :
     LinearMap.range (integralSingularBoundaryToCycles 2 X) ≤
       ((integralSingularTetrahedronSpherePairing x).comp
         (Submodule.subtype (integralSingularCycles 2 X))).ker := by

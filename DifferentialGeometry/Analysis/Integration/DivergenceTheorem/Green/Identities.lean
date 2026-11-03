@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +28,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private theorem contMDiff_exp_neg {f : M → ℝ}
+theorem contMDiff_exp_neg {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => Real.exp (-f x)) := by
   simpa only [Function.comp_def] using Real.contDiff_exp.contMDiff.comp hf.neg

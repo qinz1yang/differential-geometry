@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.MayerVietoris
+module
+
+public import DifferentialGeometry.Topology.Homology.MayerVietoris
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

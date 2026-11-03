@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Piece
-import DifferentialGeometry.Analysis.Integration.FiniteCover
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Piece
+public import DifferentialGeometry.Analysis.Integration.FiniteCover
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 noncomputable section
 

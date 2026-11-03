@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientScalarSource
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientScalarSource
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
+
+@[expose] public section
 
 noncomputable section
 

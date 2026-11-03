@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 open scoped InnerProductSpace
 

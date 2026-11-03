@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeFoot
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeFoot
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

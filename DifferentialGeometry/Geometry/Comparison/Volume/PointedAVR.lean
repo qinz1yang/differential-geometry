@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PointedLimitAVR
-import DifferentialGeometry.Geometry.Comparison.Volume.PointedRicci
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedLimitAVR
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedRicci
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Analysis.Calculus.SmoothGluing
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+public import DifferentialGeometry.Analysis.Calculus.SmoothGluing
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+
+@[expose] public section
 
 noncomputable section
 

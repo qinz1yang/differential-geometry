@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallCycles
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
-import DifferentialGeometry.Topology.Homology.HurewiczOne
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+
+@[expose] public section
 
 open Set CategoryTheory
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
-import DifferentialGeometry.Topology.Connected.OpenMap
+module
+
+public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
+public import DifferentialGeometry.Topology.Connected.OpenMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

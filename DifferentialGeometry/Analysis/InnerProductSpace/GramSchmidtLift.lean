@@ -1,4 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+module
+
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

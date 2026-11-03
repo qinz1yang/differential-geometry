@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
+
+@[expose] public section
 
 noncomputable section
 

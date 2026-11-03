@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.LinearAlgebra.Determinant
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.LinearAlgebra.Determinant
+public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
+public import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

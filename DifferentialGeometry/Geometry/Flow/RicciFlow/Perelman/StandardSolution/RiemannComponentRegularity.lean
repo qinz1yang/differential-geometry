@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartCurvatureSmoothness
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JointRegularity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JointRegularity
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

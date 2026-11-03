@@ -1,5 +1,9 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,7 +11,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private def interpolationVector (t : unitInterval) (x y : Hyperboloid E) : ℝ × E :=
+def interpolationVector (t : unitInterval) (x y : Hyperboloid E) : ℝ × E :=
   (1 - (t : ℝ)) • (x.time, x.space) + (t : ℝ) • (y.time, y.space)
 
 private theorem one_le_neg_lorentzForm_interpolationVector
@@ -35,7 +39,7 @@ private theorem one_le_neg_lorentzForm_interpolationVector
     LinearMap.smul_apply, smul_eq_mul, hx, hy, hsym]
   nlinarith
 
-private theorem interpolationVector_time_pos (t : unitInterval) (x y : Hyperboloid E) :
+theorem interpolationVector_time_pos (t : unitInterval) (x y : Hyperboloid E) :
     0 < (interpolationVector t x y).1 := by
   change 0 < (1 - (t : ℝ)) * x.time + (t : ℝ) * y.time
   rcases eq_or_lt_of_le t.property.2 with ht | ht
@@ -43,10 +47,10 @@ private theorem interpolationVector_time_pos (t : unitInterval) (x y : Hyperbolo
   · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr ht) x.time_pos)
       (mul_nonneg t.property.1 y.time_pos.le)
 
-private def interpolationScale (t : unitInterval) (x y : Hyperboloid E) : ℝ :=
+def interpolationScale (t : unitInterval) (x y : Hyperboloid E) : ℝ :=
   Real.sqrt (-(lorentzForm E (interpolationVector t x y) (interpolationVector t x y)))
 
-private theorem interpolationScale_pos (t : unitInterval) (x y : Hyperboloid E) :
+theorem interpolationScale_pos (t : unitInterval) (x y : Hyperboloid E) :
     0 < interpolationScale t x y :=
   Real.sqrt_pos.mpr (lt_of_lt_of_le zero_lt_one
     (one_le_neg_lorentzForm_interpolationVector t x y))

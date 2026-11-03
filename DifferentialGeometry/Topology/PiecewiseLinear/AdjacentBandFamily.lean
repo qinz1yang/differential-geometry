@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedOrderedBands
-import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandSideParity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedOrderedBands
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandSideParity
+
+@[expose] public section
 
 open Set Topology
 

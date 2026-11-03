@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+
+@[expose] public section
 
 noncomputable section
 

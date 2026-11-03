@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimOrientationThreshold
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsReordered
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimOrientationThreshold
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsReordered
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

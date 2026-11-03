@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicTrace
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalTraceEnds
-import DifferentialGeometry.Geometry.Affine.Crystallographic.CrystallographicRestriction
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

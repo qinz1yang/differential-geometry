@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Linear
-import Mathlib.Analysis.Calculus.Deriv.Comp
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+@[expose] public section
 
 noncomputable section
 

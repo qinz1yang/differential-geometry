@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Complex.Isometry
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Equivariance
-import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Mobius
+module
+
+public import Mathlib.Analysis.Complex.Isometry
+public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Mobius
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,9 +11,9 @@ namespace DifferentialGeometry.Hyperboloid
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private def transverse (x : E3) : ℂ := ⟨x 1, x 2⟩
+def transverse (x : E3) : ℂ := ⟨x 1, x 2⟩
 
-private def transverseLinear (R : ℂ ≃ₗᵢ[ℝ] ℂ) : E3 →ₗ[ℝ] E3 where
+def transverseLinear (R : ℂ ≃ₗᵢ[ℝ] ℂ) : E3 →ₗ[ℝ] E3 where
   toFun x := WithLp.toLp 2 ![x 0, (R (transverse x)).re, (R (transverse x)).im]
   map_add' x y := by
     have ht : transverse (x + y) = transverse x + transverse y := rfl
@@ -36,7 +38,7 @@ private theorem transverseLinear_transverse (R : ℂ ≃ₗᵢ[ℝ] ℂ) (x : E3
     transverse (transverseLinear R x) = R (transverse x) := by
   apply Complex.ext <;> rfl
 
-private theorem transverseLinear_leftInverse (R : ℂ ≃ₗᵢ[ℝ] ℂ) (x : E3) :
+theorem transverseLinear_leftInverse (R : ℂ ≃ₗᵢ[ℝ] ℂ) (x : E3) :
     transverseLinear R.symm (transverseLinear R x) = x := by
   apply PiLp.ext
   intro i
@@ -49,7 +51,7 @@ private theorem transverseLinear_leftInverse (R : ℂ ≃ₗᵢ[ℝ] ℂ) (x : E
     rw [transverseLinear_transverse, R.symm_apply_apply]
     rfl
 
-private def transverseRotation (R : ℂ ≃ₗᵢ[ℝ] ℂ) : E3 ≃ₗᵢ[ℝ] E3 where
+def transverseRotation (R : ℂ ≃ₗᵢ[ℝ] ℂ) : E3 ≃ₗᵢ[ℝ] E3 where
   toLinearEquiv :=
     { transverseLinear R with
       invFun := transverseLinear R.symm
@@ -69,7 +71,7 @@ private def transverseRotation (R : ℂ ≃ₗᵢ[ℝ] ℂ) : E3 ≃ₗᵢ[ℝ] 
     dsimp only [transverse] at h ⊢
     nlinarith only [h]
 
-private def axialPoint (r : ℝ) (hr : 0 < r) : Hyperboloid E3 where
+def axialPoint (r : ℝ) (hr : 0 < r) : Hyperboloid E3 where
   time := (r + r⁻¹) / 2
   space := ((r - r⁻¹) / 2) • (sphereNorthPole : E3)
   time_pos := by positivity
@@ -112,10 +114,10 @@ private theorem axial_lorentzBoost_apply (r : ℝ) (hr : 0 < r) (v : ℝ × E3) 
     · simp [axialPoint, sphereNorthPole_coe, EuclideanSpace.single, PiLp.add_apply, PiLp.smul_apply]
     · simp [axialPoint, sphereNorthPole_coe, EuclideanSpace.single, PiLp.add_apply, PiLp.smul_apply]
 
-private def spatialIsometry (R : ℂ ≃ₗᵢ[ℝ] ℂ) : Hyperboloid E3 ≃ᵢ Hyperboloid E3 :=
+def spatialIsometry (R : ℂ ≃ₗᵢ[ℝ] ℂ) : Hyperboloid E3 ≃ᵢ Hyperboloid E3 :=
   lorentzIsometryEquiv (spatialLorentzEquiv (transverseRotation R)) (by change (0 : ℝ) < 1; norm_num)
 
-private def complexPhase (a : ℂ) (ha : a ≠ 0) : Circle :=
+def complexPhase (a : ℂ) (ha : a ≠ 0) : Circle :=
   ⟨a / (‖a‖ : ℂ), by
     simp [Submonoid.unitSphere, norm_ne_zero_iff.mpr ha]⟩
 

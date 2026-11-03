@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.Restriction.Ball
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.Restriction.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 

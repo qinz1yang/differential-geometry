@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +13,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeome
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance ballFaceCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballFaceCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
 private local instance ballFaceSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
@@ -30,7 +35,7 @@ theorem loopBallWholeFace_frontier : loopBallWholeFace = frontier
   exact image_boundary_eq_frontier_of_fullRank_closedEmbedding P.map P.smooth
     P.isClosedEmbedding_map (fun p => (P.mfderiv_bijective p).injective) (by simp)
 
-private def ballBoundarySphere : ((𝓡∂ 3).boundary (ClosedCell 3))
+def ballBoundarySphere : ((𝓡∂ 3).boundary (ClosedCell 3))
     ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 where
   toFun q := ⟨q.val.val, by
     have hq : ‖q.val.val‖ = 1 := (Set.ext_iff.mp
@@ -47,7 +52,7 @@ private def ballBoundarySphere : ((𝓡∂ 3).boundary (ClosedCell 3))
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-private def ballBoundaryModel : ((𝓡∂ 3).boundary
+def ballBoundaryModel : ((𝓡∂ 3).boundary
     (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).Piece)
     ≃ₜ ((𝓡∂ 3).boundary (ClosedCell 3)) :=
   (standardLoopBallHandleCycle.ballModel

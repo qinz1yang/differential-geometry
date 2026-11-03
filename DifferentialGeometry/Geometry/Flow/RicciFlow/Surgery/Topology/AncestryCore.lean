@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-import DifferentialGeometry.Topology.FiniteReverseChain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Topology.FiniteReverseChain
+
+@[expose] public section
 
 noncomputable section
 

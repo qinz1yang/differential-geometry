@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
-import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszulDerivative
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszulDerivative
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+
+@[expose] public section
 
 noncomputable section
 

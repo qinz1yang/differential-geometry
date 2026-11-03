@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCarrierBounds
-import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
-import DifferentialGeometry.Geometry.Metric.TerminalLocalBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCarrierBounds
+public import DifferentialGeometry.Geometry.Metric.TerminalLocalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

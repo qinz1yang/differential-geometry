@@ -1,12 +1,10 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Topology.LocallyFinite.Superlevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Homotopy.LoopModel
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import DifferentialGeometry.Topology.LocallyFinite.Superlevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

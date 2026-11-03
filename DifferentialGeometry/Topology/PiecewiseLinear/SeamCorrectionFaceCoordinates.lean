@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionBaseSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionBaseSides
+
+@[expose] public section
 
 open Set
 

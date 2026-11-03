@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
-import DifferentialGeometry.Topology.ThreeManifold.Poincare
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Poincare
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

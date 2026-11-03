@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
-import DifferentialGeometry.Geometry.Exponential.RadialPath
-import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.Path.Segment
+module
+
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
+public import DifferentialGeometry.Geometry.Exponential.RadialPath
+public import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
+public import DifferentialGeometry.Topology.Manifold.Path.Segment
+
+@[expose] public section
 
 set_option autoImplicit false
 

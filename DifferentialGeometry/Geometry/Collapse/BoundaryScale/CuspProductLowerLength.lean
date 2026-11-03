@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
-import DifferentialGeometry.Analysis.Integration.IntegralMinkowski
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
+public import DifferentialGeometry.Analysis.Integration.IntegralMinkowski
+
+@[expose] public section
 
 set_option autoImplicit false
 

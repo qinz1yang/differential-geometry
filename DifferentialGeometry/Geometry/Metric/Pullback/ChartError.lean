@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.PullbackModel
-import DifferentialGeometry.Geometry.Exponential.TransferField
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.ChartNormEquivalence
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.JetNormEquivalence
-import DifferentialGeometry.Analysis.Calculus.HadamardJets
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.PullbackModel
+public import DifferentialGeometry.Geometry.Exponential.TransferField
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.ChartNormEquivalence
+public import DifferentialGeometry.Analysis.Calculus.HadamardJets
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteInnerRegularity
+import all DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+
+@[expose] public section
 
 set_option autoImplicit false
 

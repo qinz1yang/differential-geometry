@@ -1,6 +1,10 @@
-import Mathlib.Topology.Covering.Basic
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
-import DifferentialGeometry.Topology.Covering.ConnectedFiberLift
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
+public import DifferentialGeometry.Topology.Covering.ConnectedFiberLift
+
+@[expose] public section
 
 noncomputable section
 

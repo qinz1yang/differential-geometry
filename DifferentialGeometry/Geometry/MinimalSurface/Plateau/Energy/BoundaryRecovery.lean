@@ -1,15 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryRecovery
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
-import DifferentialGeometry.Topology.LoopSpace.Regular
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Approximation.DiskApproximation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Approximation.DiskApproximation
+
+@[expose] public section
 
 section
 

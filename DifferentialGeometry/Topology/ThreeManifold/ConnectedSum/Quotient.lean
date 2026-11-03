@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 

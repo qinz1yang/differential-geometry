@@ -1,11 +1,16 @@
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+module
+
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

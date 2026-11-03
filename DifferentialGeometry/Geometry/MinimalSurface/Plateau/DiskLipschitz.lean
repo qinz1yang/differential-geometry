@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz
-import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz
+public import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
+public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

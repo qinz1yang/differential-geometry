@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,19 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Logic.Equiv.Basic
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Logic.Equiv.Basic
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -10,9 +21,9 @@ open Set _root_.Topology Metric
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem continuous_subtypeCongr_identity {C : Set X} (hC : IsClosed C)
+theorem continuous_subtypeCongr_identity {C : Set X} (hC : IsClosed C)
     (e : C ≃ₜ C) (hfix : ∀ x : C, (x : X) ∈ frontier C → e x = x) :
-    Continuous (by
+    Continuous (show X → X from by
       classical
       exact fun x : X => e.toEquiv.subtypeCongr (Equiv.refl {x // x ∉ C}) x) := by
   classical

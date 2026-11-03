@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import DifferentialGeometry.Topology.PuncturedConnected
-import Mathlib.Topology.ClusterPt
-import Mathlib.Analysis.Normed.Module.RCLike.Real
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import DifferentialGeometry.Topology.PuncturedConnected
+public import Mathlib.Topology.ClusterPt
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 

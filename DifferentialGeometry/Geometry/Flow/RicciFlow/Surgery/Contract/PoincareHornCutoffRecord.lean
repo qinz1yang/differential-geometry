@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentClassification
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentClassification
+
+@[expose] public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold
@@ -12,7 +14,7 @@ open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Me
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance PoincareHornCutoffRecord.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

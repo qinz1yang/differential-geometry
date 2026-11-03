@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceMixedRegularity
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationClassical
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceMixedRegularity
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationClassical
+
+@[expose] public section
 
 noncomputable section
 

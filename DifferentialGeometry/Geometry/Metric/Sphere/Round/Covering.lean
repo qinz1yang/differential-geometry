@@ -1,6 +1,10 @@
-import Mathlib.Topology.Covering.Basic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ open DifferentialGeometry (SmoothRiemannianMetric)
 
 universe u
 
-private local instance :
+local instance instFactCovering :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 

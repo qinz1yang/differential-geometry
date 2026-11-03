@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set

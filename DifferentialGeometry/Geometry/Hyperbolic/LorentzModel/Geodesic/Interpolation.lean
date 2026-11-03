@@ -2,12 +2,17 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Dynamics.Ergodic.Action.Regular
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Topology.Metrizable.Urysohn
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Defs
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Dynamics.Ergodic.Action.Regular
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Topology.Metrizable.Urysohn
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Defs
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

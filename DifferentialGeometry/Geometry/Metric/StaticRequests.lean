@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev RequestE3 := EuclideanSpace ℝ (Fin 3)
+abbrev RequestE3 := EuclideanSpace ℝ (Fin 3)
 
 def closedModelBall (D : ℝ) : Set RequestE3 :=
   {x | (riemannianEDistOf metric 0 x).toReal ≤ D}

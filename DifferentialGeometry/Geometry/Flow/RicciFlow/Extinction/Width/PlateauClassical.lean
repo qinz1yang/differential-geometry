@@ -1,11 +1,15 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDifferential
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentHarmonic
-import DifferentialGeometry.Geometry.HarmonicMap.Closure
-import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
-import DifferentialGeometry.Geometry.Metric.UniformCharts
-import DifferentialGeometry.Topology.Connected.Component
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDifferential
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentHarmonic
+public import DifferentialGeometry.Geometry.HarmonicMap.Closure
+public import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
+public import DifferentialGeometry.Geometry.Metric.UniformCharts
+public import DifferentialGeometry.Topology.Connected.Component
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

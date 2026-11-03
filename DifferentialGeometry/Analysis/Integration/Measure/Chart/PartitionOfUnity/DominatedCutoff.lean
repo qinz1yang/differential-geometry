@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+
+@[expose] public section
 
 noncomputable section
 

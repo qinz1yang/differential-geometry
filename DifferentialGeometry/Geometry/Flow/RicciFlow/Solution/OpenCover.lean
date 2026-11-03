@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
-import DifferentialGeometry.Geometry.Metric.Family.OpenCover
-import DifferentialGeometry.Geometry.Metric.Family.TimeGluing
-import DifferentialGeometry.Topology.OpenCover.ProductContinuity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
+public import DifferentialGeometry.Geometry.Metric.Family.OpenCover
+public import DifferentialGeometry.Geometry.Metric.Family.TimeGluing
+public import DifferentialGeometry.Topology.OpenCover.ProductContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

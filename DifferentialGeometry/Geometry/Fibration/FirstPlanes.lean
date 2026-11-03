@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
-import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
+public import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

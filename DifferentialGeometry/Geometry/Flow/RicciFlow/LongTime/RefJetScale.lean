@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
-import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

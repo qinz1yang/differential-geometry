@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterFace
-import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskBoundaryTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterFace
+public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskBoundaryTrace
+
+@[expose] public section
 
 open Set Topology
 

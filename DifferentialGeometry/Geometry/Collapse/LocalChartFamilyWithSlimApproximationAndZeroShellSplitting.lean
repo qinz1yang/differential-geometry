@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximation
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximation
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

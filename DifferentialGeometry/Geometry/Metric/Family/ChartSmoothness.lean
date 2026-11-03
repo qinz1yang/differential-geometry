@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

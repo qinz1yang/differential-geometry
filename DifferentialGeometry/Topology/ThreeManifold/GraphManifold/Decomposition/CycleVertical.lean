@@ -1,7 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPieceApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.Inhabitants.CircleChart
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPieceApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

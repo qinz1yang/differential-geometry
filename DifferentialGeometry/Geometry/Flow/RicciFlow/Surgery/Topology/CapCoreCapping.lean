@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoverClassification
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
-import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
-import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
-import DifferentialGeometry.Geometry.Neck.CapRegionStructure
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoverClassification
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-private local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance CapCoreCapping.cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 private local instance cellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2

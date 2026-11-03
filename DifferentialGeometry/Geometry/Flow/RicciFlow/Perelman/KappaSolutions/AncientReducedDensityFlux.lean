@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Integral.GradientCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityGradient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityIntegrability
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.GradientCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityGradient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityIntegrability
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -16,7 +19,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-private local instance : MeasurableSpace F.M := borel F.M
+local instance instMeasurableSpaceAncientReducedDensityFlux : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
 private theorem ancient_cutoff_flux_integrable_and_tendsto

@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Instances.AddCircle.Real
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 noncomputable section
 

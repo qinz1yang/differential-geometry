@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
-import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+public import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+
+@[expose] public section
 
 noncomputable section
 

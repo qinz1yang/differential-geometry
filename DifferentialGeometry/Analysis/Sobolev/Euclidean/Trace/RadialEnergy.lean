@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.MeasureTheory.Integral.Average
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
-import DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+public import DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+
+@[expose] public section
 
 noncomputable section
 

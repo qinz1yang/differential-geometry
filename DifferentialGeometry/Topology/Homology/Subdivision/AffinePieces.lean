@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Barycentric
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.Barycentric
+
+@[expose] public section
 
 set_option autoImplicit false
 

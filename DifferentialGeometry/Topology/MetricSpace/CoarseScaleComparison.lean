@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

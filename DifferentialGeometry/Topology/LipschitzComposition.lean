@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 

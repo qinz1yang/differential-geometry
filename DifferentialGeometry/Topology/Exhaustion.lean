@@ -1,7 +1,11 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Separation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

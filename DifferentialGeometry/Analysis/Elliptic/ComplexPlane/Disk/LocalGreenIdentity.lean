@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+
+@[expose] public section
 
 noncomputable section
 

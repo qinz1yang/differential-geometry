@@ -1,5 +1,9 @@
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Topology.Homotopy.Basic
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.Homotopy.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

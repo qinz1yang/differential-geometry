@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdInterior
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGraphThresholdOfRim
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGraphThresholdOfRim
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 

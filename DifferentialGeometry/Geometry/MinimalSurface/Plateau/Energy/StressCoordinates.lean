@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Complex.RadialVariation
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedDerivativePairing
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Complex.RadialVariation
+public import DifferentialGeometry.Analysis.Integration.Integral.WeightedDerivativePairing
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+public import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
+
+@[expose] public section
 
 noncomputable section
 

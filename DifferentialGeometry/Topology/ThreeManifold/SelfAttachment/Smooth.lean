@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Connected
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Connected
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,14 +12,14 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Smooth.E3 := EuclideanSpace ℝ (Fin 3)
 universe u
 
 structure SmoothSelfAttachment {M : ConnectedClosedOrientedManifold.{u} 3}
     (c d : OrientedBallChart M.toClosedOrientedManifold)
     (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
     (a : BoundaryAttachment) where
-  [charts : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph)]
+  [charts : ChartedSpace Smooth.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph)]
   [smooth : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph)]
   orientation : ManifoldOrientation (𝓡 3) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) 3
   core_localDiffeomorph : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.ParitySplitting
+module
+
+public import DifferentialGeometry.External.Schoenflies.ParitySplitting
+
+@[expose] public section
 
 /-!
 # Theorem 2.8: two-sided polygonal crosscuts

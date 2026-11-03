@@ -1,11 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Linear
-import DifferentialGeometry.Geometry.Boundary.Orientation
-import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Linear
+public import DifferentialGeometry.Geometry.Boundary.Orientation
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,10 +21,10 @@ namespace DivergenceTheorem
 namespace WithBoundary
 namespace EuclideanHalfSpaceInstance
 
-private theorem n_sub_one_add_one (n : ℕ) [NeZero n] : (n - 1) + 1 = n :=
+theorem n_sub_one_add_one (n : ℕ) [NeZero n] : (n - 1) + 1 = n :=
   Nat.sub_one_add_one_eq_of_pos (Nat.pos_of_neZero n)
 
-private def succIndex (n : ℕ) [NeZero n] : Fin (n - 1) → Fin n :=
+def succIndex (n : ℕ) [NeZero n] : Fin (n - 1) → Fin n :=
   fun j => Fin.cast (n_sub_one_add_one n) j.succ
 
 private theorem succIndex_ne_zero (n : ℕ) [NeZero n] (j : Fin (n - 1)) :
@@ -32,7 +35,7 @@ private theorem succIndex_ne_zero (n : ℕ) [NeZero n] (j : Fin (n - 1)) :
   rw [hsucc, Fin.val_zero] at hval
   exact Nat.succ_ne_zero _ hval
 
-private def predIndex (n : ℕ) [NeZero n] (i : Fin n) (h : i ≠ 0) : Fin (n - 1) :=
+def predIndex (n : ℕ) [NeZero n] (i : Fin n) (h : i ≠ 0) : Fin (n - 1) :=
   ⟨i.val - 1, by
     have hi : i.val < n := i.isLt
     have hipos : 0 < i.val := by
@@ -88,7 +91,7 @@ private theorem consZeroFun_tailFun (n : ℕ) [NeZero n] (y : Fin n → ℝ)
   · rw [dite_eq_left h, h]; exact hy.symm
   · rw [dite_eq_right h, succIndex_predIndex]
 
-private def consZeroCLM (n : ℕ) [NeZero n] :
+def consZeroCLM (n : ℕ) [NeZero n] :
     (Fin (n - 1) → ℝ) →L[ℝ] (Fin n → ℝ) :=
   ContinuousLinearMap.pi fun i =>
     if h : i = (0 : Fin n) then 0
@@ -105,7 +108,7 @@ private theorem consZeroCLM_apply (n : ℕ) [NeZero n] (x : Fin (n - 1) → ℝ)
   · rw [dite_eq_left h, dite_eq_left h]; rfl
   · rw [dite_eq_right h, dite_eq_right h]; rfl
 
-private def tailCLM (n : ℕ) [NeZero n] :
+def tailCLM (n : ℕ) [NeZero n] :
     (Fin n → ℝ) →L[ℝ] (Fin (n - 1) → ℝ) :=
   ContinuousLinearMap.pi fun j =>
     ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) (succIndex n j)
@@ -340,7 +343,7 @@ private theorem fderiv_inclEuclidean (n : ℕ) [NeZero n]
 private theorem range_inclEuclideanCLM (n : ℕ) [NeZero n] :
     Set.range (inclEuclideanCLM n) = Set.range (inclEuclidean n) := rfl
 
-private theorem single_zero_one_transverse (n : ℕ) [NeZero n] :
+theorem single_zero_one_transverse (n : ℕ) [NeZero n] :
     ∀ y : EuclideanSpace ℝ (Fin (n - 1)),
       EuclideanSpace.single (0 : Fin n) (1 : ℝ) ∉
         Set.range (fderiv ℝ
@@ -388,7 +391,7 @@ private theorem hyperplane_basisAddHaar_zero (n : ℕ) [NeZero n] :
   rw [single_zero_one_apply_zero n] at h_eval
   exact one_ne_zero (h_proj_zero.symm.trans h_eval).symm
 
-private theorem frontier_range_modelWithCorners_basisAddHaar_zero
+theorem frontier_range_modelWithCorners_basisAddHaar_zero
     (n : ℕ) [NeZero n] :
     letI : MeasurableSpace (EuclideanSpace ℝ (Fin n)) := borel _
     haveI : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩

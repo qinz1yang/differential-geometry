@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

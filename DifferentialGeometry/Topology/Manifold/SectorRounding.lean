@@ -1,10 +1,14 @@
-import Mathlib.Order.Hom.Set
-import Mathlib.Topology.Order.MonotoneContinuity
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
-import DifferentialGeometry.Topology.Embedding.Graph
-import DifferentialGeometry.Topology.Homeomorph.SupportedLocalEmbedding
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
+module
+
+public import Mathlib.Order.Hom.Set
+public import Mathlib.Topology.Order.MonotoneContinuity
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+public import DifferentialGeometry.Topology.Embedding.Graph
+public import DifferentialGeometry.Topology.Homeomorph.SupportedLocalEmbedding
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold
@@ -139,7 +143,7 @@ end DifferentialGeometry.Topology.Manifold
 
 namespace Homeomorph
 
-private noncomputable def cornerCoordinates : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ) where
+noncomputable def cornerCoordinates : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ) where
   toFun p := (p.1 - p.2, p.1 + p.2)
   invFun p := ((p.1 + p.2) / 2, (p.2 - p.1) / 2)
   map_add' := by intro p q; ext <;> dsimp <;> ring
@@ -150,7 +154,7 @@ private noncomputable def cornerCoordinates : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ
   continuous_invFun := ((continuous_fst.add continuous_snd).div_const 2).prodMk
     ((continuous_snd.sub continuous_fst).div_const 2)
 
-private noncomputable def quadrantCoordinates : {p : ℝ × ℝ | 0 ≤ p.1 ∧ 0 ≤ p.2} ≃ₜ
+noncomputable def quadrantCoordinates : {p : ℝ × ℝ | 0 ≤ p.1 ∧ 0 ≤ p.2} ≃ₜ
     {p : ℝ × ℝ | |p.1| ≤ p.2} :=
   cornerCoordinates.toHomeomorph.subtype (by
     intro p
@@ -158,7 +162,7 @@ private noncomputable def quadrantCoordinates : {p : ℝ × ℝ | 0 ≤ p.1 ∧ 
     rw [abs_le]
     constructor <;> intro h <;> constructor <;> linarith [h.1, h.2])
 
-private noncomputable def roundedQuadrantCoordinates (ε : ℝ) :
+noncomputable def roundedQuadrantCoordinates (ε : ℝ) :
     {p : ℝ × ℝ | Real.smoothAbs ε (p.1 - p.2) ≤ p.1 + p.2} ≃ₜ
       {p : ℝ × ℝ | Real.smoothAbs ε p.1 ≤ p.2} :=
   cornerCoordinates.toHomeomorph.subtype (fun _ => Iff.rfl)

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSidePoint
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSidePoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,14 +17,14 @@ open DifferentialGeometry.Hyperbolic (HUpper)
 
 variable {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H)
 
-private local instance : BoundarylessManifold Tr.core.model Tr.core.interior :=
+local instance TruncationGeometryPort.instBoundarylessManifoldRealEuclideanSpaceFinOfNatNatSpaceKindCoreModelSubtypeCarrierMemOpensInterior : BoundarylessManifold Tr.core.model Tr.core.interior :=
   DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior Tr.core.model ∞ (by simp)
 
-private local instance : SigmaCompactSpace Tr.core.interior :=
+local instance TruncationGeometryPort.instSigmaCompactSpaceSubtypeCarrierCoreMemOpensInterior : SigmaCompactSpace Tr.core.interior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen Tr.core.model Tr.core.interior.isOpen)
 
-private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
+local instance TruncationGeometryPort.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
 
 private local instance (Δ : Subgroup (PO 3 1)) : ContinuousConstSMul Δ (HUpper 3) :=

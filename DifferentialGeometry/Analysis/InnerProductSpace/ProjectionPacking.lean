@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.Topology.MetricSpace.FiniteDimensionalBallPacking
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Topology.MetricSpace.FiniteDimensionalBallPacking
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

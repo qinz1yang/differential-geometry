@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskComponents
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskComponents
+
+@[expose] public section
 
 open Set Topology
 

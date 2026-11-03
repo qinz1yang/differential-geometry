@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
+@[expose] public section
 
 noncomputable section
 

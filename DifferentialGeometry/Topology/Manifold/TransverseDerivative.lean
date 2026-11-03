@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.Normed.Operator.Banach
-import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+
+@[expose] public section
 
 set_option autoImplicit false
 

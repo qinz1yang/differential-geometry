@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
-import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
+
+@[expose] public section
 
 set_option autoImplicit false
 

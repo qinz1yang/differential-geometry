@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
-import DifferentialGeometry.Geometry.Bundle.TangentChart
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+public import DifferentialGeometry.Geometry.Bundle.TangentChart
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance pushforwardDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-private local instance pushforwardBilinNormedGroup :
+local instance pushforwardBilinNormedGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold
@@ -20,7 +23,7 @@ private local instance : IsManifold ThreeModel 1 (H.backwardSurvivorDomain first
   IsManifold.of_le (n := ∞) (by decide)
 private local instance : IsManifold ThreeModel 1 (H.backwardSurvivorTerminalFace first i hle) :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
+local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
     IsManifold ThreeModel 1 (H.backwardSurvivorFootprintInterior first i hle K) :=
   IsManifold.of_le (n := ∞) (by decide)
 

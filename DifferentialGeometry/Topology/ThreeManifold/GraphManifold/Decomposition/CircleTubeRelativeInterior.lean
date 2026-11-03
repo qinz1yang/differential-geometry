@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

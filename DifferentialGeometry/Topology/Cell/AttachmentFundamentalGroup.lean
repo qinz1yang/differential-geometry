@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap

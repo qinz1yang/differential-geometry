@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

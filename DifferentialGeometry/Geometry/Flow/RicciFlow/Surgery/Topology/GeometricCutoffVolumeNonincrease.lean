@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Continuity
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LipschitzImagePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffCollapseBands
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LipschitzImagePort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffCollapseBands
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-private local instance incomingTerminalSigmaCompact
+local instance incomingTerminalSigmaCompact
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :
     SigmaCompactSpace E.incoming.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

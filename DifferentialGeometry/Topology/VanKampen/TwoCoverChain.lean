@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+module
+
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+
+@[expose] public section
 
 set_option autoImplicit false
 

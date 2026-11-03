@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTerminalScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTerminalScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
+
+@[expose] public section
 
 set_option autoImplicit false
 

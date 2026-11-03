@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalForm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalForm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,10 +26,10 @@ local instance cycleInstanceBallConnected : ConnectedSpace (ClosedCell 3) :=
 local instance cycleInstanceSphereSecond : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
 
-private def cycleInstanceModel : ModelCycleNormalForm.{0} 2 (1 / 16) :=
+def cycleInstanceModel : ModelCycleNormalForm.{0} 2 (1 / 16) :=
   modelCycleNormalForm (by norm_num) (by norm_num) (by norm_num)
 
-private def cycleInstanceBall (k : Fin 2) :
+def cycleInstanceBall (k : Fin 2) :
     PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
   Piece := ClosedCell 3
   map := cycleInstanceModel.ball k
@@ -32,7 +37,7 @@ private def cycleInstanceBall (k : Fin 2) :
   mfderiv_bijective := cycleInstanceModel.ball_mfderiv k
   injective := cycleInstanceModel.ball_injective k
 
-private def cycleInstanceHandle (k : Fin 2) :
+def cycleInstanceHandle (k : Fin 2) :
     EdgeHandle (NoCuts.carrier standardThreeSphereLift.{0}) where
   map := cycleInstanceModel.handle k
   smooth := cycleInstanceModel.handle_smooth k
@@ -40,14 +45,14 @@ private def cycleInstanceHandle (k : Fin 2) :
   injective := cycleInstanceModel.handle_injective k
   interior := by intro q hq; exact BoundarylessManifold.isInteriorPoint
 
-private def cycleInstanceUnion : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
+def cycleInstanceUnion : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
   Piece := solidTorusSet.{0}
   map := Subtype.val
   smooth := contMDiff_solidTorus_val
   mfderiv_bijective := solidTorusAtlas.mfderiv_subtypeVal_bijective
   injective := Subtype.val_injective
 
-private def cycleInstanceRim (k : Fin 2) (b : Bool) :
+def cycleInstanceRim (k : Fin 2) (b : Bool) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) (𝓡 3)
       (Circle × (ℝ × ℝ)) SphereCarrier.{0} ∞ :=
   standardCycleRim.trans (cycleInstanceModel.neck k b)
@@ -69,7 +74,7 @@ private theorem cycleInstanceRim_source (k : Fin 2) (b : Bool) :
       |(standardCycleRim p).2| < 2 * (1 / 16 : ℝ)
     constructor <;> linarith [ht.2.1, ht.2.2]
 
-private theorem cycleInstanceRim_disjoint {k k' : Fin 2} {b b' : Bool}
+theorem cycleInstanceRim_disjoint {k k' : Fin 2} {b b' : Bool}
     (h : (k, b) ≠ (k', b')) :
     Disjoint (cycleInstanceRim k b).target (cycleInstanceRim k' b').target :=
   (cycleInstanceModel.neck_disjoint k b k' b' h).mono
@@ -90,7 +95,7 @@ private theorem cycleInstanceRim_norm {k : Fin 2} {b : Bool} {p : Circle × (ℝ
   rw [norm_smul, Real.norm_of_nonneg (by linarith), planeOfCircle,
     LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one]
 
-private theorem cycleInstanceRim_ball {k : Fin 2} {b : Bool} {p : Circle × (ℝ × ℝ)}
+theorem cycleInstanceRim_ball {k : Fin 2} {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (cycleInstanceRim k b).source) :
     cycleInstanceRim k b p ∈ range (cycleInstanceBall (rimBall 2 k b)).map ↔ p.2.2 ≤ 0 := by
   change cycleInstanceModel.neck k b (standardCycleRim p) ∈
@@ -99,7 +104,7 @@ private theorem cycleInstanceRim_ball {k : Fin 2} {b : Bool} {p : Circle × (ℝ
   change (1 / 16 : ℝ) * p.2.2 ≤ 0 ↔ p.2.2 ≤ 0
   constructor <;> intro h <;> linarith
 
-private theorem cycleInstanceRim_handle {k : Fin 2} {b : Bool} {p : Circle × (ℝ × ℝ)}
+theorem cycleInstanceRim_handle {k : Fin 2} {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (cycleInstanceRim k b).source) :
     cycleInstanceRim k b p ∈ range (cycleInstanceHandle k).map ↔
       0 ≤ p.2.2 ∧ p.2.1 ≤ 0 := by
@@ -114,7 +119,7 @@ private theorem cycleInstanceRim_handle {k : Fin 2} {b : Bool} {p : Circle × (�
   · intro h
     constructor <;> linarith [h.1, h.2]
 
-private theorem cycleInstanceRim_quadrant (k : Fin 2) (b : Bool) (p : Circle × (ℝ × ℝ))
+theorem cycleInstanceRim_quadrant (k : Fin 2) (b : Bool) (p : Circle × (ℝ × ℝ))
     (hp : p ∈ (cycleInstanceRim k b).source) (hx : 0 < p.2.1) (hy : 0 < p.2.2) :
     cycleInstanceRim k b p ∉ (⋃ j, range (cycleInstanceBall j).map) ∪
       ⋃ j, range (cycleInstanceHandle j).map := by
@@ -127,7 +132,7 @@ private theorem cycleInstanceRim_quadrant (k : Fin 2) (b : Bool) (p : Circle × 
   · have hle := (cycleInstanceRim_handle hp).mp hhandle
     linarith [hle.2]
 
-private theorem cycleInstanceRim_label (k : Fin 2) (b : Bool) :
+theorem cycleInstanceRim_label (k : Fin 2) (b : Bool) :
     cycleInstanceRim k b '' {p | p.2 = (0, 0)} =
       (fun x : ClosedCell 2 => (cycleInstanceHandle k).map (x, iccEnd b)) '' diskRim := by
   have heq : ∀ θ : Circle, cycleInstanceRim k b (θ, (0, 0)) =
@@ -149,7 +154,7 @@ private theorem cycleInstanceRim_label (k : Fin 2) (b : Bool) :
     obtain ⟨θ, rfl⟩ := exists_circleRimPoint_eq hz
     exact ⟨(θ, (0, 0)), rfl, heq θ⟩
 
-private theorem cycleInstanceEndpoint_boundary (k : Fin 2) (b : Bool) :
+theorem cycleInstanceEndpoint_boundary (k : Fin 2) (b : Bool) :
     (cycleInstanceHandle k).endDisk b ⊆
       (cycleInstanceBall (rimBall 2 k b)).map ''
         (𝓡∂ 3).boundary (cycleInstanceBall (rimBall 2 k b)).Piece := by
@@ -181,7 +186,7 @@ private theorem cycleInstanceEndpoint_boundary (k : Fin 2) (b : Bool) :
     · rfl
     · cases b <;> simp [handleEnd, endCoord, iccEnd]
 
-private def cycleInstanceRimIndex (x : SphereCarrier.{0}) : Fin 2 × Bool := by
+def cycleInstanceRimIndex (x : SphereCarrier.{0}) : Fin 2 × Bool := by
   classical
   exact if hx : ∃ i : Fin 2 × Bool, x ∈ (cycleInstanceRim i.1 i.2).target then
     Classical.choose hx else (0, false)
@@ -196,7 +201,7 @@ private theorem cycleInstanceRimIndex_eq {k : Fin 2} {b : Bool} {x : SphereCarri
   exact Set.disjoint_left.mp (cycleInstanceRim_disjoint h)
     (Classical.choose_spec hex) hx
 
-private def cycleInstanceRounding (x : SphereCarrier.{0}) : ℝ :=
+def cycleInstanceRounding (x : SphereCarrier.{0}) : ℝ :=
   standardRimRounding
     (((cycleInstanceRim (cycleInstanceRimIndex x).1 (cycleInstanceRimIndex x).2).symm x).2)
 
@@ -208,7 +213,7 @@ private theorem cycleInstanceRounding_pullback (k : Fin 2) (b : Bool)
   exact congrArg (fun q : Circle × (ℝ × ℝ) => standardRimRounding q.2)
     ((cycleInstanceRim k b).left_inv hp)
 
-private theorem cycleInstanceRim_union {k : Fin 2} {b : Bool} {p : Circle × (ℝ × ℝ)}
+theorem cycleInstanceRim_union {k : Fin 2} {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (cycleInstanceRim k b).source) :
     cycleInstanceRim k b p ∈ range cycleInstanceUnion.map ↔ standardRimRounding p.2 ≤ 0 := by
   have hr : range cycleInstanceUnion.map = solidTorusSet.{0} := Subtype.range_coe
@@ -225,7 +230,7 @@ private theorem cycleInstanceRim_union {k : Fin 2} {b : Bool} {p : Circle × (�
     ring
   rw [hx, hy]
 
-private theorem cycleInstanceUnion_away :
+theorem cycleInstanceUnion_away :
     range cycleInstanceUnion.map \ (⋃ k, ⋃ b, (cycleInstanceRim k b).target) =
       ((⋃ k, range (cycleInstanceBall k).map) ∪ ⋃ k, range (cycleInstanceHandle k).map) \
         (⋃ k, ⋃ b, (cycleInstanceRim k b).target) := by

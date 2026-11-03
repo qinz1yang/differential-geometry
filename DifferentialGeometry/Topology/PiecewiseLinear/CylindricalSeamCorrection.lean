@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionConjugacy
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionFaceCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionFacePreservation
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionFromSides
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionPlacement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionConjugacy
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionFaceCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionFacePreservation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionFromSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.SquareChart
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

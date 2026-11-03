@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+
+@[expose] public section
 
 noncomputable section
 

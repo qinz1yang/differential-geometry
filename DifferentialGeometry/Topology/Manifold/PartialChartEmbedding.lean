@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Topology.Covering.ImmersionLift
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Topology.Covering.ImmersionLift
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

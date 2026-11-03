@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
-import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
+public import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Smoothness
-import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Smoothness
+public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

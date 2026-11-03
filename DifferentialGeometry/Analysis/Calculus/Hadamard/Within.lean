@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.Convex.Segment
-import DifferentialGeometry.Analysis.Calculus.Taylor
+module
+
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Convex.Segment
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+
+@[expose] public section
 
 section
 

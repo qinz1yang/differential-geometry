@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
+
+@[expose] public section
 
 open Function
 open scoped Manifold ContDiff

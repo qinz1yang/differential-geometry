@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.Defs
+module
+
+public import DifferentialGeometry.Topology.Attachment.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 

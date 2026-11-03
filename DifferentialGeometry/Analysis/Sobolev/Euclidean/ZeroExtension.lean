@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+
+@[expose] public section
 
 noncomputable section
 

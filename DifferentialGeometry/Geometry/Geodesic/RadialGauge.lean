@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+
+@[expose] public section
 
 noncomputable section
 

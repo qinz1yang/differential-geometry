@@ -1,5 +1,67 @@
-import DifferentialGeometry.Topology.Manifold.OrientedBallChartStraightening
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+module
+
+public import DifferentialGeometry.Topology.Manifold.OrientedBallChartStraightening
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,10 +71,10 @@ open DifferentialGeometry.Topology (BallChart)
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
+abbrev ManifoldIsotopyExtension.Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
 private def modelScaleDiffeomorph (n : ℕ) (s : ℝ) (hs : s ≠ 0) :
-    Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ where
+    Diffeomorph 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) ∞ where
   toEquiv :=
     { toFun := fun x => s • x
       invFun := fun x => s⁻¹ • x
@@ -21,125 +83,125 @@ private def modelScaleDiffeomorph (n : ℕ) (s : ℝ) (hs : s ≠ 0) :
   contMDiff_toFun := (contDiff_const_smul s).contMDiff
   contMDiff_invFun := (contDiff_const_smul s⁻¹).contMDiff
 
-private theorem modelScaleDiffeomorph_apply (n : ℕ) (s : ℝ) (hs : s ≠ 0) (x : Euc n) :
+private theorem modelScaleDiffeomorph_apply (n : ℕ) (s : ℝ) (hs : s ≠ 0) (x : ManifoldIsotopyExtension.Euc n) :
     modelScaleDiffeomorph n s hs x = s • x := rfl
 
-private theorem det_comp_clm {n : ℕ} (f g : Euc n →L[ℝ] Euc n) :
+private theorem det_comp_clm {n : ℕ} (f g : ManifoldIsotopyExtension.Euc n →L[ℝ] ManifoldIsotopyExtension.Euc n) :
     (f.comp g).det = f.det * g.det := by
-  have hcoe : (((f.comp g : Euc n →L[ℝ] Euc n)) : Euc n →ₗ[ℝ] Euc n)
-      = ((f : Euc n →ₗ[ℝ] Euc n)).comp (g : Euc n →ₗ[ℝ] Euc n) :=
+  have hcoe : (((f.comp g : ManifoldIsotopyExtension.Euc n →L[ℝ] ManifoldIsotopyExtension.Euc n)) : ManifoldIsotopyExtension.Euc n →ₗ[ℝ] ManifoldIsotopyExtension.Euc n)
+      = ((f : ManifoldIsotopyExtension.Euc n →ₗ[ℝ] ManifoldIsotopyExtension.Euc n)).comp (g : ManifoldIsotopyExtension.Euc n →ₗ[ℝ] ManifoldIsotopyExtension.Euc n) :=
     LinearMap.ext fun x => rfl
-  change LinearMap.det ((f.comp g : Euc n →L[ℝ] Euc n) : Euc n →ₗ[ℝ] Euc n)
-      = LinearMap.det (f : Euc n →ₗ[ℝ] Euc n) * LinearMap.det (g : Euc n →ₗ[ℝ] Euc n)
+  change LinearMap.det ((f.comp g : ManifoldIsotopyExtension.Euc n →L[ℝ] ManifoldIsotopyExtension.Euc n) : ManifoldIsotopyExtension.Euc n →ₗ[ℝ] ManifoldIsotopyExtension.Euc n)
+      = LinearMap.det (f : ManifoldIsotopyExtension.Euc n →ₗ[ℝ] ManifoldIsotopyExtension.Euc n) * LinearMap.det (g : ManifoldIsotopyExtension.Euc n →ₗ[ℝ] ManifoldIsotopyExtension.Euc n)
   rw [hcoe, LinearMap.det_comp]
 
 private theorem det_smul_one_clm {n : ℕ} (c : ℝ) :
-    (c • (1 : Euc n →L[ℝ] Euc n)).det = c ^ n := by
-  change LinearMap.det (c • (1 : Euc n →ₗ[ℝ] Euc n)) = c ^ n
+    (c • (1 : ManifoldIsotopyExtension.Euc n →L[ℝ] ManifoldIsotopyExtension.Euc n)).det = c ^ n := by
+  change LinearMap.det (c • (1 : ManifoldIsotopyExtension.Euc n →ₗ[ℝ] ManifoldIsotopyExtension.Euc n)) = c ^ n
   rw [LinearMap.det_smul,
-    show LinearMap.det (1 : Euc n →ₗ[ℝ] Euc n) = (1 : ℝ) from map_one _, mul_one,
-    show Module.finrank ℝ (Euc n) = n from by simp]
+    show LinearMap.det (1 : ManifoldIsotopyExtension.Euc n →ₗ[ℝ] ManifoldIsotopyExtension.Euc n) = (1 : ℝ) from map_one _, mul_one,
+    show Module.finrank ℝ (ManifoldIsotopyExtension.Euc n) = n from by simp]
 
 theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radius {n : ℕ}
-    (φ₀ φ₁ : PartialDiffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞)
+    (φ₀ φ₁ : PartialDiffeomorph 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) ∞)
     {ρ : ℝ} (hρ : 0 < ρ)
-    (h₀ : closedBall (0 : Euc n) ρ ⊆ φ₀.source)
-    (h₁ : closedBall (0 : Euc n) ρ ⊆ φ₁.source)
-    {V : Set (Euc n)} (hV : IsOpen V)
-    (hV₀ : φ₀ '' closedBall (0 : Euc n) ρ ⊆ V)
-    (hV₁ : φ₁ '' closedBall (0 : Euc n) ρ ⊆ V)
+    (h₀ : closedBall (0 : ManifoldIsotopyExtension.Euc n) ρ ⊆ φ₀.source)
+    (h₁ : closedBall (0 : ManifoldIsotopyExtension.Euc n) ρ ⊆ φ₁.source)
+    {V : Set (ManifoldIsotopyExtension.Euc n)} (hV : IsOpen V)
+    (hV₀ : φ₀ '' closedBall (0 : ManifoldIsotopyExtension.Euc n) ρ ⊆ V)
+    (hV₁ : φ₁ '' closedBall (0 : ManifoldIsotopyExtension.Euc n) ρ ⊆ V)
     (hseg : ∀ t ∈ Icc (0 : ℝ) 1, (1 - t) • φ₀ 0 + t • φ₁ 0 ∈ V)
-    (hori : 0 < (fderiv ℝ (φ₀ : Euc n → Euc n) 0).det *
-      (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det) :
-    ∃ J : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞,
-      ContDiff ℝ ∞ (fun q : ℝ × Euc n => J q.1 q.2) ∧
-      ContDiff ℝ ∞ (fun q : ℝ × Euc n => (J q.1).symm q.2) ∧
-      J 0 = Diffeomorph.refl 𝓘(ℝ, Euc n) (Euc n) ∞ ∧
-      (∀ x ∈ closedBall (0 : Euc n) ρ, J 1 (φ₀ x) = φ₁ x) ∧
-      ∃ K : Set (Euc n), IsCompact K ∧ K ⊆ V ∧
+    (hori : 0 < (fderiv ℝ (φ₀ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0).det *
+      (fderiv ℝ (φ₁ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0).det) :
+    ∃ J : ℝ → Diffeomorph 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) ∞,
+      ContDiff ℝ ∞ (fun q : ℝ × ManifoldIsotopyExtension.Euc n => J q.1 q.2) ∧
+      ContDiff ℝ ∞ (fun q : ℝ × ManifoldIsotopyExtension.Euc n => (J q.1).symm q.2) ∧
+      J 0 = Diffeomorph.refl 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) ∞ ∧
+      (∀ x ∈ closedBall (0 : ManifoldIsotopyExtension.Euc n) ρ, J 1 (φ₀ x) = φ₁ x) ∧
+      ∃ K : Set (ManifoldIsotopyExtension.Euc n), IsCompact K ∧ K ⊆ V ∧
         ∀ t y, y ∉ K → J t y = y ∧ (J t).symm y = y := by
   have hcpos : (0 : ℝ) < ρ / 2 := by linarith
   have hcne : ρ / 2 ≠ 0 := ne_of_gt hcpos
-  let σ : PartialDiffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ :=
+  let σ : PartialDiffeomorph 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) 𝓘(ℝ, ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) (ManifoldIsotopyExtension.Euc n) ∞ :=
     (modelScaleDiffeomorph n (ρ / 2) hcne).toPartialDiffeomorph
-  have hσcoe : (σ : Euc n → Euc n) = fun y => (ρ / 2) • y := rfl
-  have hσ0 : σ (0 : Euc n) = 0 := by
+  have hσcoe : (σ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) = fun y => (ρ / 2) • y := rfl
+  have hσ0 : σ (0 : ManifoldIsotopyExtension.Euc n) = 0 := by
     rw [hσcoe]
     simp
-  have hsmul_mem : ∀ y : Euc n, ‖y‖ ≤ 2 → ‖(ρ / 2) • y‖ ≤ ρ := by
+  have hsmul_mem : ∀ y : ManifoldIsotopyExtension.Euc n, ‖y‖ ≤ 2 → ‖(ρ / 2) • y‖ ≤ ρ := by
     intro y hy
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hcpos]
     have h := mul_le_mul_of_nonneg_left hy hcpos.le
     linarith
-  have hφ₀diff : DifferentiableAt ℝ (φ₀ : Euc n → Euc n) (0 : Euc n) :=
+  have hφ₀diff : DifferentiableAt ℝ (φ₀ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) (0 : ManifoldIsotopyExtension.Euc n) :=
     (φ₀.contMDiffOn_toFun.contDiffOn.contDiffAt
       (φ₀.open_source.mem_nhds (h₀ (mem_closedBall_self hρ.le)))).differentiableAt (by simp)
-  have hφ₁diff : DifferentiableAt ℝ (φ₁ : Euc n → Euc n) (0 : Euc n) :=
+  have hφ₁diff : DifferentiableAt ℝ (φ₁ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) (0 : ManifoldIsotopyExtension.Euc n) :=
     (φ₁.contMDiffOn_toFun.contDiffOn.contDiffAt
       (φ₁.open_source.mem_nhds (h₁ (mem_closedBall_self hρ.le)))).differentiableAt (by simp)
-  have hσdiff : DifferentiableAt ℝ (fun y : Euc n => (ρ / 2) • y) (0 : Euc n) :=
-    (ContinuousLinearMap.hasFDerivAt ((ρ / 2) • (1 : Euc n →L[ℝ] Euc n))
-      (x := (0 : Euc n))).differentiableAt
-  have hσfderiv : fderiv ℝ (fun y : Euc n => (ρ / 2) • y) (0 : Euc n)
-      = (ρ / 2) • (1 : Euc n →L[ℝ] Euc n) :=
-    (ContinuousLinearMap.hasFDerivAt ((ρ / 2) • (1 : Euc n →L[ℝ] Euc n))
-      (x := (0 : Euc n))).fderiv
-  have hdetσ : (fderiv ℝ (fun y : Euc n => (ρ / 2) • y) 0).det = (ρ / 2) ^ n := by
+  have hσdiff : DifferentiableAt ℝ (fun y : ManifoldIsotopyExtension.Euc n => (ρ / 2) • y) (0 : ManifoldIsotopyExtension.Euc n) :=
+    (ContinuousLinearMap.hasFDerivAt ((ρ / 2) • (1 : ManifoldIsotopyExtension.Euc n →L[ℝ] ManifoldIsotopyExtension.Euc n))
+      (x := (0 : ManifoldIsotopyExtension.Euc n))).differentiableAt
+  have hσfderiv : fderiv ℝ (fun y : ManifoldIsotopyExtension.Euc n => (ρ / 2) • y) (0 : ManifoldIsotopyExtension.Euc n)
+      = (ρ / 2) • (1 : ManifoldIsotopyExtension.Euc n →L[ℝ] ManifoldIsotopyExtension.Euc n) :=
+    (ContinuousLinearMap.hasFDerivAt ((ρ / 2) • (1 : ManifoldIsotopyExtension.Euc n →L[ℝ] ManifoldIsotopyExtension.Euc n))
+      (x := (0 : ManifoldIsotopyExtension.Euc n))).fderiv
+  have hdetσ : (fderiv ℝ (fun y : ManifoldIsotopyExtension.Euc n => (ρ / 2) • y) 0).det = (ρ / 2) ^ n := by
     rw [hσfderiv, det_smul_one_clm]
-  have hφ₀diff' : DifferentiableAt ℝ (φ₀ : Euc n → Euc n) ((ρ / 2) • (0 : Euc n)) := by
+  have hφ₀diff' : DifferentiableAt ℝ (φ₀ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) ((ρ / 2) • (0 : ManifoldIsotopyExtension.Euc n)) := by
     rw [smul_zero]
     exact hφ₀diff
-  have hφ₁diff' : DifferentiableAt ℝ (φ₁ : Euc n → Euc n) ((ρ / 2) • (0 : Euc n)) := by
+  have hφ₁diff' : DifferentiableAt ℝ (φ₁ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) ((ρ / 2) • (0 : ManifoldIsotopyExtension.Euc n)) := by
     rw [smul_zero]
     exact hφ₁diff
-  have hchain₀ : fderiv ℝ ((σ.trans φ₀ : PartialDiffeomorph _ _ _ _ _) : Euc n → Euc n) 0
-      = (fderiv ℝ (φ₀ : Euc n → Euc n) 0).comp
-        (fderiv ℝ (fun y : Euc n => (ρ / 2) • y) 0) := by
-    have hcoe : ((σ.trans φ₀ : PartialDiffeomorph _ _ _ _ _) : Euc n → Euc n)
-        = fun y : Euc n => φ₀ ((ρ / 2) • y) := rfl
+  have hchain₀ : fderiv ℝ ((σ.trans φ₀ : PartialDiffeomorph _ _ _ _ _) : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0
+      = (fderiv ℝ (φ₀ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0).comp
+        (fderiv ℝ (fun y : ManifoldIsotopyExtension.Euc n => (ρ / 2) • y) 0) := by
+    have hcoe : ((σ.trans φ₀ : PartialDiffeomorph _ _ _ _ _) : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n)
+        = fun y : ManifoldIsotopyExtension.Euc n => φ₀ ((ρ / 2) • y) := rfl
     rw [hcoe]
-    have h := fderiv_comp (x := (0 : Euc n)) hφ₀diff' hσdiff
+    have h := fderiv_comp (x := (0 : ManifoldIsotopyExtension.Euc n)) hφ₀diff' hσdiff
     simpa only [Function.comp_def, smul_zero] using h
-  have hchain₁ : fderiv ℝ ((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) : Euc n → Euc n) 0
-      = (fderiv ℝ (φ₁ : Euc n → Euc n) 0).comp
-        (fderiv ℝ (fun y : Euc n => (ρ / 2) • y) 0) := by
-    have hcoe : ((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) : Euc n → Euc n)
-        = fun y : Euc n => φ₁ ((ρ / 2) • y) := rfl
+  have hchain₁ : fderiv ℝ ((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0
+      = (fderiv ℝ (φ₁ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0).comp
+        (fderiv ℝ (fun y : ManifoldIsotopyExtension.Euc n => (ρ / 2) • y) 0) := by
+    have hcoe : ((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n)
+        = fun y : ManifoldIsotopyExtension.Euc n => φ₁ ((ρ / 2) • y) := rfl
     rw [hcoe]
-    have h := fderiv_comp (x := (0 : Euc n)) hφ₁diff' hσdiff
+    have h := fderiv_comp (x := (0 : ManifoldIsotopyExtension.Euc n)) hφ₁diff' hσdiff
     simpa only [Function.comp_def, smul_zero] using h
   have hdet₀ : (fderiv ℝ (((σ.trans φ₀ : PartialDiffeomorph _ _ _ _ _) :
-        Euc n → Euc n)) 0).det
-      = (fderiv ℝ (φ₀ : Euc n → Euc n) 0).det * (ρ / 2) ^ n := by
+        ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n)) 0).det
+      = (fderiv ℝ (φ₀ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0).det * (ρ / 2) ^ n := by
     rw [hchain₀, det_comp_clm, hdetσ]
   have hdet₁ : (fderiv ℝ (((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) :
-        Euc n → Euc n)) 0).det
-      = (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det * (ρ / 2) ^ n := by
+        ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n)) 0).det
+      = (fderiv ℝ (φ₁ : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0).det * (ρ / 2) ^ n := by
     rw [hchain₁, det_comp_clm, hdetσ]
   have hpow : (0 : ℝ) < ((ρ / 2) ^ n) * ((ρ / 2) ^ n) := by positivity
   have hori' : 0 < (fderiv ℝ ((σ.trans φ₀ : PartialDiffeomorph _ _ _ _ _) :
-        Euc n → Euc n) 0).det *
-      (fderiv ℝ ((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) : Euc n → Euc n) 0).det := by
+        ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0).det *
+      (fderiv ℝ ((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n) 0).det := by
     rw [hdet₀, hdet₁]
     nlinarith [hori, hpow]
-  have h₀' : closedBall (0 : Euc n) 2 ⊆ (σ.trans φ₀).source := by
+  have h₀' : closedBall (0 : ManifoldIsotopyExtension.Euc n) 2 ⊆ (σ.trans φ₀).source := by
     intro y hy
     rw [PartialDiffeomorph.trans_source]
     refine ⟨mem_univ y, ?_⟩
     have hy' : ‖y‖ ≤ 2 := by simpa [mem_closedBall_zero_iff] using hy
     exact h₀ (by simpa [hσcoe, mem_closedBall_zero_iff] using hsmul_mem y hy')
-  have h₁' : closedBall (0 : Euc n) 2 ⊆ (σ.trans φ₁).source := by
+  have h₁' : closedBall (0 : ManifoldIsotopyExtension.Euc n) 2 ⊆ (σ.trans φ₁).source := by
     intro y hy
     rw [PartialDiffeomorph.trans_source]
     refine ⟨mem_univ y, ?_⟩
     have hy' : ‖y‖ ≤ 2 := by simpa [mem_closedBall_zero_iff] using hy
     exact h₁ (by simpa [hσcoe, mem_closedBall_zero_iff] using hsmul_mem y hy')
-  have hV₀' : (σ.trans φ₀) '' closedBall (0 : Euc n) 2 ⊆ V := by
+  have hV₀' : (σ.trans φ₀) '' closedBall (0 : ManifoldIsotopyExtension.Euc n) 2 ⊆ V := by
     rintro y ⟨x, hx, rfl⟩
     refine hV₀ ⟨(ρ / 2) • x, ?_, rfl⟩
     have hx' : ‖x‖ ≤ 2 := by simpa [mem_closedBall_zero_iff] using hx
     simpa [mem_closedBall_zero_iff] using hsmul_mem x hx'
-  have hV₁' : (σ.trans φ₁) '' closedBall (0 : Euc n) 2 ⊆ V := by
+  have hV₁' : (σ.trans φ₁) '' closedBall (0 : ManifoldIsotopyExtension.Euc n) 2 ⊆ V := by
     rintro y ⟨x, hx, rfl⟩
     refine hV₁ ⟨(ρ / 2) • x, ?_, rfl⟩
     have hx' : ‖x‖ ≤ 2 := by simpa [mem_closedBall_zero_iff] using hx
@@ -166,10 +228,10 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radiu
     rw [inv_mul_le_iff₀ hcpos]
     linarith
   have h := hJact ((ρ / 2)⁻¹ • x) (by simpa [mem_closedBall_zero_iff] using hzmem)
-  have hcoe₀ : ((σ.trans φ₀ : PartialDiffeomorph _ _ _ _ _) : Euc n → Euc n)
-      = fun y : Euc n => φ₀ ((ρ / 2) • y) := rfl
-  have hcoe₁ : ((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) : Euc n → Euc n)
-      = fun y : Euc n => φ₁ ((ρ / 2) • y) := rfl
+  have hcoe₀ : ((σ.trans φ₀ : PartialDiffeomorph _ _ _ _ _) : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n)
+      = fun y : ManifoldIsotopyExtension.Euc n => φ₀ ((ρ / 2) • y) := rfl
+  have hcoe₁ : ((σ.trans φ₁ : PartialDiffeomorph _ _ _ _ _) : ManifoldIsotopyExtension.Euc n → ManifoldIsotopyExtension.Euc n)
+      = fun y : ManifoldIsotopyExtension.Euc n => φ₁ ((ρ / 2) • y) := rfl
   rw [hcoe₀, hcoe₁] at h
   simpa only [hσinv] using h
 

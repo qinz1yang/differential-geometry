@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

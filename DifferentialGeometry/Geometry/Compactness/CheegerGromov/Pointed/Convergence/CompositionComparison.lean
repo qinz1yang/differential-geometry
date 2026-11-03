@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.InverseComposition
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.InverseComposition
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

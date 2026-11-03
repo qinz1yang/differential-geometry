@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Associated
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
-import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.SelfAdjointRegion
-import DifferentialGeometry.Geometry.Metric.SelfAdjointAssociated
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Associated
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+public import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.SelfAdjointRegion
+public import DifferentialGeometry.Geometry.Metric.SelfAdjointAssociated
+
+@[expose] public section
 
 noncomputable section
 
@@ -39,10 +43,10 @@ variable {F B : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {HP : Type*} [TopologicalSpace HP] (IP : ModelWithCorners ℝ EP HP)
   [ChartedSpace HP (TotalSpace (F ≃ₗᵢ[ℝ] F) P)]
 
-private local instance selfAdjointNormedAddCommGroup : NormedAddCommGroup (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
+local instance selfAdjointNormedAddCommGroup : NormedAddCommGroup (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
   (selfAdjoint.submodule ℝ (F →L[ℝ] F)).normedAddCommGroup
 
-private local instance selfAdjointNormedSpace : NormedSpace ℝ (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
+local instance selfAdjointNormedSpace : NormedSpace ℝ (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
   (selfAdjoint.submodule ℝ (F →L[ℝ] F)).normedSpace
 
 theorem isParallelClosedConvexFamily_associated_hamiltonIveyRegion

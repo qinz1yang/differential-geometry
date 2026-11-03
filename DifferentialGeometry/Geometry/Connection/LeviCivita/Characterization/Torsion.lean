@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

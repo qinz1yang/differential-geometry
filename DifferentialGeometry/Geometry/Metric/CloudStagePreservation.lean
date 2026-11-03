@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

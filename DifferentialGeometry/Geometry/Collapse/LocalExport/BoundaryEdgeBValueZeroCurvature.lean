@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValue
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

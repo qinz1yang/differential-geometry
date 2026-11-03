@@ -1,4 +1,18 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PrescribedVelocityHomotopy
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.Morse.Defs
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.VectorBundle.ZeroSection
+
+@[expose] public section
 
 set_option autoImplicit false
 

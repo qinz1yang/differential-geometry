@@ -1,7 +1,11 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 open Set Metric
 

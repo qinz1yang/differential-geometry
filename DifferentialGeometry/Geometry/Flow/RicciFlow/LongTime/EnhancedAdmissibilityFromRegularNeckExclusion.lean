@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromSpineAndCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromSpineAndCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +29,7 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 
 namespace ObservedHistory
 
-private abbrev GapJ (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.GapJ (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -246,7 +247,7 @@ private abbrev GapJ (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-private abbrev GapJ8 (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.GapJ8 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -467,7 +468,7 @@ private abbrev GapJ8 (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-private abbrev GapJF (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.GapJF (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -740,7 +741,7 @@ private abbrev GapJF (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-private abbrev GapJF8 (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.GapJF8 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -1016,7 +1017,7 @@ private abbrev GapJF8 (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-private abbrev Margin (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.Margin (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1081,7 +1082,7 @@ private abbrev Margin (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
             ENNReal.ofReal δ
 
-private abbrev Records (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.Records (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1152,7 +1153,7 @@ private abbrev Records (P : OrientedThreeStage.{u}) (g : P.Metric)
             ‖w.val‖ < Dcap + 1 ∧
             t - (Kh k).time i'.succ ≤ 1 / 2 * (((records i' hT).static b).neck.scale)⁻¹
 
-private abbrev Pinch (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.Pinch (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1209,7 +1210,7 @@ private abbrev Pinch (P : OrientedThreeStage.{u}) (g : P.Metric)
         Perelman.PhiAlmostNonnegative ((Kh k).event i').incoming.flow
           (Ico ((Kh k).time i'.castSucc) ((Kh k).time i'.succ)) phi)
 
-private abbrev DerivL (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.DerivL (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
@@ -1290,7 +1291,7 @@ private abbrev DerivL (P : OrientedThreeStage.{u}) (g : P.Metric)
                   (Iic v') v'| ≤
                 Cder * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2
 
-private abbrev GradL (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.GradL (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
@@ -1361,7 +1362,7 @@ private abbrev GradL (P : OrientedThreeStage.{u}) (g : P.Metric)
                     Real.sqrt
                       ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ)
 
-private abbrev DistLA (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.DistLA (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1442,7 +1443,7 @@ private abbrev DistLA (P : OrientedThreeStage.{u}) (g : P.Metric)
               riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
                 ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1
 
-private abbrev ScaleSep (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.ScaleSep (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1557,17 +1558,17 @@ theorem enhancedAdmissibilityFull_of_regularNeckExclusion_and_cutoffEstimates (P
       2 ≤ pB.modelOrder →
       Monotone (T₀sel Γ T F q) ∧ Monotone (Qtsel Γ T F q))
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ)
-    (hgapJ : GapJ P g εP6 Csel T₀sel Qtsel)
-    (hgapJ8 : GapJ8 P g εP6 Csel T₀sel Qtsel)
-    (hgapJF : GapJF P g εP6 Csel T₀sel Qtsel)
-    (hgapJF8 : GapJF8 P g εP6 Csel T₀sel Qtsel)
-    (hmargin : Margin P g εP6)
-    (hrecords : Records P g εP6)
-    (hpinch : Pinch P g εP6)
-    (hderivL : DerivL P g εP6 Cgsel)
-    (hgradL : GradL P g εP6 Cgsel)
-    (hdistLA : DistLA P g εP6)
-    (hscaleSep : ScaleSep P g εP6)
+    (hgapJ : EnhancedAdmissibilityFromRegularNeckExclusion.GapJ P g εP6 Csel T₀sel Qtsel)
+    (hgapJ8 : EnhancedAdmissibilityFromRegularNeckExclusion.GapJ8 P g εP6 Csel T₀sel Qtsel)
+    (hgapJF : EnhancedAdmissibilityFromRegularNeckExclusion.GapJF P g εP6 Csel T₀sel Qtsel)
+    (hgapJF8 : EnhancedAdmissibilityFromRegularNeckExclusion.GapJF8 P g εP6 Csel T₀sel Qtsel)
+    (hmargin : EnhancedAdmissibilityFromRegularNeckExclusion.Margin P g εP6)
+    (hrecords : EnhancedAdmissibilityFromRegularNeckExclusion.Records P g εP6)
+    (hpinch : EnhancedAdmissibilityFromRegularNeckExclusion.Pinch P g εP6)
+    (hderivL : EnhancedAdmissibilityFromRegularNeckExclusion.DerivL P g εP6 Cgsel)
+    (hgradL : EnhancedAdmissibilityFromRegularNeckExclusion.GradL P g εP6 Cgsel)
+    (hdistLA : EnhancedAdmissibilityFromRegularNeckExclusion.DistLA P g εP6)
+    (hscaleSep : EnhancedAdmissibilityFromRegularNeckExclusion.ScaleSep P g εP6)
     (hcollar :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →

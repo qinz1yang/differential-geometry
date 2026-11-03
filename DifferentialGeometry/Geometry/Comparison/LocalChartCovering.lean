@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.RadialContraction
-import DifferentialGeometry.Topology.MetricSpace.RadialChartNet
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialContraction
+public import DifferentialGeometry.Topology.MetricSpace.RadialChartNet
+
+@[expose] public section
 
 set_option autoImplicit false
 

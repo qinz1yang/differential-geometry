@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
+
+@[expose] public section
 
 set_option autoImplicit false
 

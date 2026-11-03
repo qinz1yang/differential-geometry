@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
+
+@[expose] public section
 
 noncomputable section
 

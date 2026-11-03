@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

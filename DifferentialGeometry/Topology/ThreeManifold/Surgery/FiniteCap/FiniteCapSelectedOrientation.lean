@@ -1,22 +1,46 @@
-import DifferentialGeometry.Topology.Manifold.ClopenOrientation
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallOrientation
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.Manifold.ClopenOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
+import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallOrientation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
+
 noncomputable section
 open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Ball (L : ℝ) := {x : E3 // ‖x‖ ≤ L}
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev ER := E2 × EuclideanSpace ℝ (Fin 1)
-private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev FiniteCapSelectedOrientation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCapSelectedOrientation.Ball (L : ℝ) := {x : FiniteCapSelectedOrientation.E3 // ‖x‖ ≤ L}
+abbrev FiniteCapSelectedOrientation.E2 := EuclideanSpace ℝ (Fin 2)
+private abbrev ER := FiniteCapSelectedOrientation.E2 × EuclideanSpace ℝ (Fin 1)
+abbrev FiniteCapSelectedOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev FiniteCapSelectedOrientation.IH := ModelProd FiniteCapSelectedOrientation.E2 (EuclideanHalfSpace 1)
+abbrev FiniteCapSelectedOrientation.S2 := Metric.sphere (0 : FiniteCapSelectedOrientation.E3) 1
+abbrev FiniteCapSelectedOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
+private local instance : Fact (Module.finrank ℝ FiniteCapSelectedOrientation.E3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -25,7 +49,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FiniteCapSelectedOrientation.IC I ∞ (f i))
 local notation "OrientedQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 theorem exists_finiteCapSelectedSmoothOrientations
@@ -33,22 +57,22 @@ theorem exists_finiteCapSelectedSmoothOrientations
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    let : ChartedSpace E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapSelectedOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold FiniteCapSelectedOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace FiniteCapSelectedOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     let F := finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R
-    ∃ oE : (ι × Bool) → Orientation ℝ E3 (Fin (Module.finrank ℝ E3)),
+    ∃ oE : (ι × Bool) → Orientation ℝ FiniteCapSelectedOrientation.E3 (Fin (Module.finrank ℝ FiniteCapSelectedOrientation.E3)),
       ∃ oQ : SmoothOrientation (𝓡 3) OrientedQ,
       ∃ oRet : SmoothOrientation (𝓡 3) (finiteCapRetained hL hδ f hf hdisj R),
       ∃ oDisc : SmoothOrientation (𝓡 3) (finiteCapDiscarded hL hδ f hf hdisj R),
       ∃ oSum : SmoothOrientation (𝓡 3)
         (finiteCapRetained hL hδ f hf hdisj R ⊕ finiteCapDiscarded hL hδ f hf hdisj R),
-        (∀ b, oE b = (Module.finBasis ℝ E3).orientation ∨ oE b = -(Module.finBasis ℝ E3).orientation) ∧
+        (∀ b, oE b = (Module.finBasis ℝ FiniteCapSelectedOrientation.E3).orientation ∨ oE b = -(Module.finBasis ℝ FiniteCapSelectedOrientation.E3).orientation) ∧
         (∀ b : ι × Bool,
           letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
           letI := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
-          ∀ q : S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)),
+          ∀ q : FiniteCapSelectedOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)),
             (radialCollarSmoothOrientation hL (cuttingCollarWidth_pos (hδ b.1)) (oE b)).val q =
               (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q) ∧
         (∀ p : finiteCoreInteriorOpens hL hδ f hf hdisj,
@@ -56,14 +80,14 @@ theorem exists_finiteCapSelectedSmoothOrientations
         (∀ (b : ι × Bool) (p : finiteCapNeighborhoodOpens hL hδ f hf hdisj b),
           oQ.val p.val = (finiteCapNeighborhoodSmoothOrientation I hdim hL hδ f hf hdisj hs b (oE b)).val p) ∧
         (∀ p : cutCore f,
-          tangentOrientationEquiv (differentialEquivOfBijective IR (𝓡 3)
+          tangentOrientationEquiv (differentialEquivOfBijective FiniteCapSelectedOrientation.IR (𝓡 3)
             (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
             (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p).toLinearEquiv
               ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p) =
                 oQ.val (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj p) ) ∧
-        (∀ (b : ι × Bool) (x : Ball L),
+        (∀ (b : ι × Bool) (x : FiniteCapSelectedOrientation.Ball L),
           tangentOrientationEquiv (differentialEquivOfBijective (𝓡∂ 3) (𝓡 3)
-            (fun y : Ball L => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩)
+            (fun y : FiniteCapSelectedOrientation.Ball L => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩)
             (finiteCapInclusion_ball_mfderiv_bijective I hdim hL hδ f hf hdisj hs b) x).toLinearEquiv
               ((closedBallSmoothOrientation hL (oE b)).val x) =
                 oQ.val (finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩) ) ∧
@@ -73,18 +97,22 @@ theorem exists_finiteCapSelectedSmoothOrientations
         (∀ p : finiteCapDiscarded hL hδ f hf hdisj R, oSum.val (Sum.inr p) = oDisc.val p) ∧
         (∀ p : finiteCapRetained hL hδ f hf hdisj R ⊕ finiteCapDiscarded hL hδ f hf hdisj R,
           tangentOrientationEquiv (differentialEquivOfBijective (𝓡 3) (𝓡 3) F
-            (fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
+            (fun x => by
+              rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe F (by simp) (x := x)]
+              exact (F.mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
               (oSum.val p) = oQ.val (F p)) ∧
         ∀ p : OrientedQ,
           tangentOrientationEquiv (differentialEquivOfBijective (𝓡 3) (𝓡 3) F.symm
-            (fun x => (F.symm.mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
+            (fun x => by
+              rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := F.symm) (by simp) (x := x)]
+              exact (F.symm.mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
               (oQ.val p) = oSum.val (F.symm p) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  let : ChartedSpace E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapSelectedOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold FiniteCapSelectedOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : ChartedSpace FiniteCapSelectedOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let F := finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R
   obtain ⟨oE, oQ, hsign, hcollar, hOld, hCap, hCore, hBall⟩ :=

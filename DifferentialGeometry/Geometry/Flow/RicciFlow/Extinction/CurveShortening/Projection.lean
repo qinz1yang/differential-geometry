@@ -1,49 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.LocallyLipschitzModulus
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ClassicalEquation
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Duhamel.Smoothing
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Continuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.IntegralBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectionFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAreaEstimates
-import DifferentialGeometry.Analysis.Calculus.CalculusBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.LoopSpace.FamilySphere
-import DifferentialGeometry.Topology.LoopSpace.RegularBounds
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.Linearization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
-import DifferentialGeometry.Analysis.ODE.DiniComparison
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectionFrontier
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 noncomputable section
 

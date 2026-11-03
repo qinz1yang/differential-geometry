@@ -1,6 +1,51 @@
-import DifferentialGeometry.Geometry.Curvature.Closure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
-import DifferentialGeometry.Geometry.Metric.RadialCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Closure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,9 +54,9 @@ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attach
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology InnerProductSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FixedRegionMargin.E3 := EuclideanSpace ℝ (Fin 3)
 
-theorem metricRm04_round_region {x : E3} (hx : ‖x‖ < transitionStart) (u v : E3) :
+theorem metricRm04_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < transitionStart) (u v : FixedRegionMargin.E3) :
     metricRm04StandardAt metric x u v v u = (1 / 2 : ℝ) *
       (metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2) := by
   by_cases hx0 : x = 0
@@ -37,7 +82,7 @@ theorem metricRm04_round_region {x : E3} (hx : ‖x‖ < transitionStart) (u v :
     rw [hdd, hd]
     ring
 
-theorem sectionalCurvature_round_region {x : E3} (hx : ‖x‖ < transitionStart) (u v : E3)
+theorem sectionalCurvature_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < transitionStart) (u v : FixedRegionMargin.E3)
     (hplane : metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2 ≠ 0) :
     sectionalCurvature metric x u v = 1 / 2 := by
   exact (sectionalCurvature_eq_metricRm04StandardAt_div metric x u v).trans
@@ -62,15 +107,15 @@ theorem fixed_positive_region_uniform_margin (A : ℝ) :
   intro x hx u v hplane
   exact sectionalCurvature_round_region ((hx.trans_lt hp).trans_le hhalf) u v hplane
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+private local instance : Fact (Module.finrank ℝ FixedRegionMargin.E3 = 2 + 1) := ⟨by simp⟩
+local instance FixedRegionMargin.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace FixedRegionMargin.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance FixedRegionMargin.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance FixedRegionMargin.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
-private local instance (O : Opens E3) : SigmaCompactSpace O :=
+private local instance (O : Opens FixedRegionMargin.E3) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
 
@@ -104,7 +149,7 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
     (d : DifferentialGeometry.Geometry.Neck.normalizedDatum g x₀ δ k) {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹)
-    (x : {x : E3 // ‖x‖ ≤ transitionEnd}) (hx : x.val ∈ positiveRegion A) :
+    (x : {x : FixedRegionMargin.E3 // ‖x‖ ≤ transitionEnd}) (hx : x.val ∈ positiveRegion A) :
     let p := adjunctionCell (radialCapBoundary transitionEnd_pos)
       (retainedBoundary (inv_pos.mpr d.precision_pos)) x
     let out := d.positiveSideInsertionMetric hA hAB
@@ -121,8 +166,8 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
   let c := Q⁻¹ * η
   have hη : 0 < η := d.controlledMetric_cylinder_lower.1
   have hQ : 0 < Q := d.scalar_pos
-  have hpoint : (e p : E3) = x.val := rfl
-  have hinner : ‖(e p : E3)‖ < conformalRadius (-7 * A / 4) := by
+  have hpoint : (e p : FixedRegionMargin.E3) = x.val := rfl
+  have hinner : ‖(e p : FixedRegionMargin.E3)‖ < conformalRadius (-7 * A / 4) := by
     rw [hpoint]
     exact (hx.trans_lt (fixed_radii_bounds A).2.1).trans (fixed_radii_bounds A).2.2.2
   have hm (a b : TangentSpace (𝓡 3) p) :

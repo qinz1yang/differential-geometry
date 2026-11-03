@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

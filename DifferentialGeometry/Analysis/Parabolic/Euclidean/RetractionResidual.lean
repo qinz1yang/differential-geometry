@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
+
+@[expose] public section
 
 open Set
 open scoped ContDiff NNReal

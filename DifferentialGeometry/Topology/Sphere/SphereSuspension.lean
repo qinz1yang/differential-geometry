@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
+module
+
+public import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

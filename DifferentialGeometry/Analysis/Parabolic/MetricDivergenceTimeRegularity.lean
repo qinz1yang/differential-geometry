@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceSecondTimeDerivative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeSecondWeakDerivative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakPartialRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceSecondTimeDerivative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeSecondWeakDerivative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakPartialRegularity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.SectionLimit
-import DifferentialGeometry.Analysis.Integration.Lp.Support
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.SectionLimit
+public import DifferentialGeometry.Analysis.Integration.Lp.Support
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

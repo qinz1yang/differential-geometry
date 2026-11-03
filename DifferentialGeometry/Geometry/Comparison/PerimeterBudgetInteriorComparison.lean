@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
-import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
-import DifferentialGeometry.Topology.MetricSpace.BudgetAlmostMinimum
-import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
+public import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
+public import DifferentialGeometry.Topology.MetricSpace.BudgetAlmostMinimum
+public import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

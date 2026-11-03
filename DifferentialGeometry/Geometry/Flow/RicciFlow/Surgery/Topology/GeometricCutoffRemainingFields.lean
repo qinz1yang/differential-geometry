@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction
-import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.ParameterSelection.ReciprocalScale
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction
+public import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
+public import DifferentialGeometry.Analysis.ParameterSelection.ReciprocalScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

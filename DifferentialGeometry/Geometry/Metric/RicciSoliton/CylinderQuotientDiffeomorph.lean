@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
+module
+
+public import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ open Filter Topology
 
 namespace DifferentialGeometry.Geometry
 
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
+local instance instFactCylinderQuotientDiffeomorph : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 noncomputable def cylinderAntipodalQuotientDiffeomorph :
     CylinderAntipodalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real),

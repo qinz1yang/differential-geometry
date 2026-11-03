@@ -1,38 +1,12 @@
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.BanachManifold
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBound
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartIdentity
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.EvenReflectionExtension
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.IteratedTower
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Morrey
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TensorRS
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.RankOneTwo
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+
+@[expose] public section
 
 noncomputable section
 
@@ -51,12 +25,12 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev WeakCompactness.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 theorem exists_weakly_convergent_subsequence_timeL2
-    (q : SmoothRiemannianMetric (I_half n) M) {T C : ℝ}
+    (q : SmoothRiemannianMetric (WeakCompactness.I_half n) M) {T C : ℝ}
     (U : ℕ → timeL2 (H1ComplDirichlet q) T)
     (hU : ∀ m, ‖U m‖ ≤ C) :
     ∃ φ : ℕ → ℕ, ∃ u : timeL2 (H1ComplDirichlet q) T,

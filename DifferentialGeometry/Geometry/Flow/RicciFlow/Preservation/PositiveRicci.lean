@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lichnerowicz
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Pinching
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lichnerowicz
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Pinching
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

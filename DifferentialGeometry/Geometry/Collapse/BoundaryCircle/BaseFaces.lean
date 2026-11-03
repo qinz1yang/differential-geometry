@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpen
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

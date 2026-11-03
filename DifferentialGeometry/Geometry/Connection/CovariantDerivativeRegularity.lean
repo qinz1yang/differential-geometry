@@ -1,10 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

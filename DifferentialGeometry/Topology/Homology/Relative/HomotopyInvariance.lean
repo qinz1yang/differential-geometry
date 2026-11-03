@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
-import DifferentialGeometry.Topology.Homology.Relative.SingularExcision
+module
+
+public import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
+public import DifferentialGeometry.Topology.Homology.Relative.SingularExcision
+
+@[expose] public section
 
 open CategoryTheory Limits HomologicalComplex
 open scoped ContinuousMap

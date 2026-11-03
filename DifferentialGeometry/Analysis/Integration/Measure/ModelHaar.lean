@@ -1,16 +1,20 @@
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+module
+
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+
+@[expose] public section
 
 open MeasureTheory Set Bundle Manifold DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff
 
-private local instance euclideanMeasurableSpace (n : Nat) :
+local instance ModelHaar.euclideanMeasurableSpace (n : Nat) :
     MeasurableSpace (EuclideanSpace Real (Fin (n + 1))) := borel _
-private local instance euclideanBorelSpace (n : Nat) :
+local instance ModelHaar.euclideanBorelSpace (n : Nat) :
     BorelSpace (EuclideanSpace Real (Fin (n + 1))) := ⟨rfl⟩
 
 namespace EuclideanSpace
@@ -60,9 +64,9 @@ end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Integral.Measure
 
-private local instance modelMeasurableSpace (V : Type*) [TopologicalSpace V] :
+local instance modelMeasurableSpace (V : Type*) [TopologicalSpace V] :
     MeasurableSpace V := borel V
-private local instance modelBorelSpace (V : Type*) [TopologicalSpace V] :
+local instance modelBorelSpace (V : Type*) [TopologicalSpace V] :
     BorelSpace V := ⟨rfl⟩
 
 theorem modelHaar_eq_det_smul_volume
@@ -134,9 +138,9 @@ theorem modelHaarScalarFactor_mul_chartDensity
 
 section
 
-private local instance euclideanIndexMeasurableSpace (i : Type*) :
+local instance euclideanIndexMeasurableSpace (i : Type*) :
     MeasurableSpace (EuclideanSpace Real i) := borel _
-private local instance euclideanIndexBorelSpace (i : Type*) :
+local instance euclideanIndexBorelSpace (i : Type*) :
     BorelSpace (EuclideanSpace Real i) := ⟨rfl⟩
 
 theorem modelHaarScalarFactor_mul_chartDensity_self_euclideanSpace

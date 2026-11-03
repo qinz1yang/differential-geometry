@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraph
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraph
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

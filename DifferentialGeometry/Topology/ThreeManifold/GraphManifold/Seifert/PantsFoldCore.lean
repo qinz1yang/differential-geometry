@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreJordan
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldInjective
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreJordan
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldInjective
+
+@[expose] public section
 
 set_option autoImplicit false
 

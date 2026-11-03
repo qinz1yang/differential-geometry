@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

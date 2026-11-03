@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalIterCov
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalIterCov
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-private local instance : IsManifold I 1 N := IsManifold.of_le (n := ∞) (by decide)
+local instance instIsManifoldLocalNorm : IsManifold I 1 N := IsManifold.of_le (n := ∞) (by decide)
 
 theorem normSq0S_metricRm04At_localPullMetric
     (g : SmoothRiemannianMetric I N) (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f) (x : M) :

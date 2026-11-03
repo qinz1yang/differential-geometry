@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Topology.Algebra.Group.LinearRelations
+module
+
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Topology.Algebra.Group.LinearRelations
+
+@[expose] public section
 
 set_option autoImplicit false
 

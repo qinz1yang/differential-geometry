@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

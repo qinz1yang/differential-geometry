@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Instances.AddCircle.Real
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimit
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

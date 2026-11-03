@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Analytic.CompatibleAtlas
+module
+
+public import DifferentialGeometry.Geometry.Analytic.CompatibleAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

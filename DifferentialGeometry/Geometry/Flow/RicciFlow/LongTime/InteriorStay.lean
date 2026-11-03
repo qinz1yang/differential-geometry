@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallGridTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallGridTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.RealDeriv
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
-import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Complex.RealDeriv
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
+public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

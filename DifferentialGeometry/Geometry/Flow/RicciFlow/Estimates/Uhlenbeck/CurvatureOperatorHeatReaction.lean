@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Componentwise
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Componentwise
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+
+@[expose] public section
 
 set_option autoImplicit false
 

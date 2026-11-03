@@ -1,4 +1,8 @@
-import Mathlib.Topology.IsLocalHomeomorph
+module
+
+public import Mathlib.Topology.IsLocalHomeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

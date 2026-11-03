@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ConnectionDifferenceNorm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifferenceNorm
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

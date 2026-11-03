@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Analysis.Calculus.TangentCone.Basic
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Analysis.Calculus.TangentCone.Basic
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 noncomputable section
 

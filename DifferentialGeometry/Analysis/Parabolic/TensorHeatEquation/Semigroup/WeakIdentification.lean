@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.StrongBackwardIdentification
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.SobolevInclusion
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongPair
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.StrongBackwardIdentification
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.SobolevInclusion
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeRegularity
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongPair
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set

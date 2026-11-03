@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.CubePrism
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubePrism
+
+@[expose] public section
 
 noncomputable section
 

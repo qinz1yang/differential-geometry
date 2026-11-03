@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
-import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevels
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevels
+
+@[expose] public section
 
 set_option autoImplicit false
 

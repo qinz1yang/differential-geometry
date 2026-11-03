@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

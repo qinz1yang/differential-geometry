@@ -1,12 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.RepresentationTheory.Character
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThree
-import DifferentialGeometry.Geometry.Affine.Crystallographic.Involution
-import DifferentialGeometry.Geometry.Affine.Crystallographic.CrystallographicRestriction
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.RepresentationTheory.Character
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThree
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.CrystallographicRestriction
+public import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

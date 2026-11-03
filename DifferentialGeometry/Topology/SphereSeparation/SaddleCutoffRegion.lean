@@ -1,13 +1,18 @@
-import DifferentialGeometry.Topology.Embedding.ArcGluing
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Embedding.LevelArcCollar
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
-import DifferentialGeometry.Topology.PlanarJordan.ArcCollar
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
-import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
-import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
+module
+
+public import DifferentialGeometry.Topology.Embedding.ArcGluing
+public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+public import DifferentialGeometry.Topology.Embedding.LevelArcCollar
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
+public import DifferentialGeometry.Topology.PlanarJordan.ArcCollar
+public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+public import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
+public import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 open Set Filter Metric Manifold
 open scoped ContDiff Manifold Topology

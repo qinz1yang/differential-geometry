@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.OpenPos
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+module
+
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+
+@[expose] public section
 
 section
 

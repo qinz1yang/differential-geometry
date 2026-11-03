@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Analysis.Calculus.RegularizedExp
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeightedResolvent
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Analysis.Calculus.RegularizedExp
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeightedResolvent
+
+@[expose] public section
 
 noncomputable section
 

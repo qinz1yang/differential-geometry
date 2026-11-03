@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+
+@[expose] public section
 
 set_option autoImplicit false
 

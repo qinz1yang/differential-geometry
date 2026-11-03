@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
-import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+public import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

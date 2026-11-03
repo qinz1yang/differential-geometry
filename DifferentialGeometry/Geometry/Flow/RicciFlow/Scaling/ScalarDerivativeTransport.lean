@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+module
+
+public import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 noncomputable section
 

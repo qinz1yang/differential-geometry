@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenWithBoundary
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.WeightedStokes
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenWithBoundary
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.WeightedStokes
+
+@[expose] public section
 
 noncomputable section
 

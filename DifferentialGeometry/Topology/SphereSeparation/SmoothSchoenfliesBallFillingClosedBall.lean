@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
+
+@[expose] public section
 
 set_option autoImplicit false
 

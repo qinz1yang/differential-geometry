@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Geometry.Boundary.BoundaryLevelStrips
-import DifferentialGeometry.Geometry.Boundary.LevelComponents
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Geometry.Boundary.BoundaryLevelStrips
+public import DifferentialGeometry.Geometry.Boundary.LevelComponents
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Dynamics.Flow
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.Topology.Separation.CompletelyRegular
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Dynamics.Flow
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,9 +27,9 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private instance realFinrankPos : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+instance realFinrankPos : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private instance realContinuousRiemannian :
+instance realContinuousRiemannian :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
   Geodesic.isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 

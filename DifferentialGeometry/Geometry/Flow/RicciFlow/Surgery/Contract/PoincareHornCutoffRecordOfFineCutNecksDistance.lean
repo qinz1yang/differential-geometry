@@ -1,52 +1,18 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepCutoffNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmits
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
-import DifferentialGeometry.Geometry.Neck.CapProfile
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Geometry.Neck.Orientation
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
 
-open private nonempty_incomingBackwardNeck_record_of_selected_restrictions from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepCutoffNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
 
-open private incoming_terminal_and_poincareStandardDiscarded_of_retainedEvent_heq
-  RetainedCoreHistory.hasCanonicalCutoffRecords_of_appendEvent_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (nonempty_incomingBackwardNeck_record_of_selected_restrictions)
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (incoming_terminal_and_poincareStandardDiscarded_of_retainedEvent_heq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (hasCanonicalCutoffRecords_of_appendEvent_eq)
 
 set_option autoImplicit false
 
@@ -59,11 +25,12 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance instSigmaCompactSpaceTerminalRegularOpenPoincareHornCutoffRecordOfFineCutNecksDistance
+    {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars :
+theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
     (4 ≤ recenterConstant ∧ ∃ (A : ℝ) (hA : 0 < A),

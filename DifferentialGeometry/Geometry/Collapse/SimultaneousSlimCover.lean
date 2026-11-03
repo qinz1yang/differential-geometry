@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
-import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

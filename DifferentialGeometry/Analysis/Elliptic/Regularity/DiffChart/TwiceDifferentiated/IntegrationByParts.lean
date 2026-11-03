@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.BaseLocalIntegrability
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.EffectiveSource
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.TestFunctionCalculus
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.BaseLocalIntegrability
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.TestFunctionCalculus
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

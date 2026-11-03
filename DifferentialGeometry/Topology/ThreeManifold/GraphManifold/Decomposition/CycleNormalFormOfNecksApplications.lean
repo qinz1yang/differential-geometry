@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleNormalFormOfNecks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleNormalFormOfNecks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+public import Mathlib.RingTheory.Etale.Weakly
+
+@[expose] public section
 
 set_option autoImplicit false
 

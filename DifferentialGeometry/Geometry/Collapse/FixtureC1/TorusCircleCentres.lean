@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
-import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

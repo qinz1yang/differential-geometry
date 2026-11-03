@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Order.Filter.AtTopBot.Tendsto
+
+@[expose] public section
 
 set_option autoImplicit false
 

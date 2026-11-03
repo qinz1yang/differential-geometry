@@ -1,9 +1,27 @@
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.TubeFrameSign
+module
+
+public import DifferentialGeometry.Topology.Manifold.SphereOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.TubeFrameSign
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,8 +35,8 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactCapAttachingOrientation : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance instFactCapAttachingOrientation2 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)

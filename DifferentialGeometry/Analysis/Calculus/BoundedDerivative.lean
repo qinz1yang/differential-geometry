@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.UniformSpace.Cauchy
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.UniformSpace.Cauchy
+
+@[expose] public section
 
 noncomputable section
 

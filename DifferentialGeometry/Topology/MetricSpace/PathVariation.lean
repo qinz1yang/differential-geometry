@@ -1,7 +1,11 @@
-import Mathlib.Topology.Path
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Topology.Path
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 

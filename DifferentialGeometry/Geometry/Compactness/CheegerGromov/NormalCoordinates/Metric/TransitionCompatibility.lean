@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.LimitIdentities
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.PointedLimits
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LimitIdentities
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.PointedLimits
+
+@[expose] public section
 
 section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
-import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
+module
+
+public import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
+public import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
+
+@[expose] public section
 
 set_option autoImplicit false
 

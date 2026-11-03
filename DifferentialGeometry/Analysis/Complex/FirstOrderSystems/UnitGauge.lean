@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

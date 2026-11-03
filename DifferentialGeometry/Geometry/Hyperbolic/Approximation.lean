@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Isometry
-import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
-import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
-import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Isometry
+public import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
+public import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
+
+@[expose] public section
 
 open scoped Manifold ContDiff ENNReal
 

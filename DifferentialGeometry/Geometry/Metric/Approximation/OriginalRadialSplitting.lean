@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialAnchors
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialStrainer
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialAnchors
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialStrainer
+
+@[expose] public section
 
 set_option autoImplicit false
 

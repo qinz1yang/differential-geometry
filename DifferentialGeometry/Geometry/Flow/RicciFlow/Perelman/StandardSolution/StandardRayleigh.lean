@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,10 +15,10 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardRayleigh.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.upperRicciTensorAt_eq_sec
-    (S : PartialStandardSolution) (t : ℝ) (x : E3) :
+    (S : PartialStandardSolution) (t : ℝ) (x : StandardRayleigh.E3) :
     upperRicciTensorAt (S.metric t) x = ricciUpperBoundSec S.toSolutionOn t x := by
   rw [ricci_upper_bound_sec_at_point]
   change
@@ -29,37 +33,37 @@ theorem PartialStandardSolution.upperRicciTensorAt_eq_sec
 
 theorem PartialStandardSolution.leastUpperRicciAt_continuousOn
     (S : PartialStandardSolution) :
-    ContinuousOn (fun p : ℝ × E3 => leastUpperRicciAt (S.metric p.1) p.2)
-      (S.domain ×ˢ (univ : Set E3)) := by
-  let P := ↥(S.domain ×ˢ (univ : Set E3))
-  have hp : Continuous (fun z : P × ↥(Metric.sphere (0 : E3) 1) => z.1.val) :=
+    ContinuousOn (fun p : ℝ × StandardRayleigh.E3 => leastUpperRicciAt (S.metric p.1) p.2)
+      (S.domain ×ˢ (univ : Set StandardRayleigh.E3)) := by
+  let P := ↥(S.domain ×ˢ (univ : Set StandardRayleigh.E3))
+  have hp : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) => z.1.val) :=
     continuous_subtype_val.comp continuous_fst
-  have hv : Continuous (fun z : P × ↥(Metric.sphere (0 : E3) 1) => (z.2 : E3)) :=
+  have hv : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) => (z.2 : StandardRayleigh.E3)) :=
     continuous_subtype_val.comp continuous_snd
-  have hg : Continuous (fun z : P × ↥(Metric.sphere (0 : E3) 1) =>
+  have hg : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
       cartesianMetricFamily S.metric z.1.val) :=
     S.smooth.continuousOn.comp_continuous hp (fun z => z.1.property)
-  have hRic : Continuous (fun z : P × ↥(Metric.sphere (0 : E3) 1) =>
+  have hRic : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
       cartesianRicciFamily S.metric z.1.val) :=
     S.ricci_contDiffOn.continuousOn.comp_continuous hp (fun z => z.1.property)
-  have hsc : Continuous (fun z : P × ↥(Metric.sphere (0 : E3) 1) =>
+  have hsc : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
       metricScalarAt (S.metric z.1.val.1) z.1.val.2) :=
     S.scalar_contDiffOn.continuousOn.comp_continuous hp (fun z => z.1.property)
-  have hd : Continuous (fun z : P × ↥(Metric.sphere (0 : E3) 1) =>
-      (S.metric z.1.val.1).inner z.1.val.2 (z.2 : E3) (z.2 : E3)) :=
+  have hd : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
+      (S.metric z.1.val.1).inner z.1.val.2 (z.2 : StandardRayleigh.E3) (z.2 : StandardRayleigh.E3)) :=
     (hg.clm_apply hv).clm_apply hv
-  have hRq : Continuous (fun z : P × ↥(Metric.sphere (0 : E3) 1) =>
-      ricciTensor (S.metric z.1.val.1) z.1.val.2 (z.2 : E3) (z.2 : E3)) :=
+  have hRq : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
+      ricciTensor (S.metric z.1.val.1) z.1.val.2 (z.2 : StandardRayleigh.E3) (z.2 : StandardRayleigh.E3)) :=
     (hRic.clm_apply hv).clm_apply hv
-  have hquot : Continuous (fun z : P × ↥(Metric.sphere (0 : E3) 1) =>
+  have hquot : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
       upperRicciRayleighAt (S.metric z.1.val.1) z.1.val.2 z.2.val) :=
     (((hsc.div_const 2).mul hd).sub hRq).div hd
       (fun z => ne_of_gt ((S.metric z.1.val.1).pos z.1.val.2 z.2.val
         (Metric.ne_of_mem_sphere z.2.property one_ne_zero)))
   have hmin : Continuous (fun p : P => leastUpperRicciAt (S.metric p.val.1) p.val.2) := by
     have h :=
-      (isCompact_univ : IsCompact (Set.univ : Set ↥(Metric.sphere (0 : E3) 1))).continuous_sInf
-          (f := fun p : P => fun v : ↥(Metric.sphere (0 : E3) 1) =>
+      (isCompact_univ : IsCompact (Set.univ : Set ↥(Metric.sphere (0 : StandardRayleigh.E3) 1))).continuous_sInf
+          (f := fun p : P => fun v : ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
             upperRicciRayleighAt (S.metric p.val.1) p.val.2 v.val)
           hquot
     simpa only [leastUpperRicciAt, Set.image_univ] using h
@@ -67,12 +71,12 @@ theorem PartialStandardSolution.leastUpperRicciAt_continuousOn
 
 theorem PartialStandardSolution.neg_leastUpperRicciAt_continuousOn
     (S : PartialStandardSolution) :
-    ContinuousOn (fun p : ℝ × E3 => -leastUpperRicciAt (S.metric p.1) p.2)
-      (S.domain ×ˢ (univ : Set E3)) :=
+    ContinuousOn (fun p : ℝ × StandardRayleigh.E3 => -leastUpperRicciAt (S.metric p.1) p.2)
+      (S.domain ×ˢ (univ : Set StandardRayleigh.E3)) :=
   S.leastUpperRicciAt_continuousOn.neg
 
 theorem PartialStandardSolution.leastUpperRicciAt_zero_nonneg
-    (S : PartialStandardSolution) (x : E3) :
+    (S : PartialStandardSolution) (x : StandardRayleigh.E3) :
     0 ≤ leastUpperRicciAt (S.metric 0) x := by
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 :=
     finrank_euclideanSpace_fin
@@ -93,7 +97,7 @@ theorem PartialStandardSolution.leastUpperRicciAt_zero_nonneg
   rwa [metricRicciAt_apply_eq_ricciTensor (S.metric 0) x v v] at h
 
 theorem PartialStandardSolution.curvatureOperator_nonneg_of_leastUpperRicciAt_nonneg
-    (S : PartialStandardSolution) (t : ℝ) (x : E3)
+    (S : PartialStandardSolution) (t : ℝ) (x : StandardRayleigh.E3)
     (hmin : 0 ≤ leastUpperRicciAt (S.metric t) x) :
     metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone := by
@@ -111,11 +115,11 @@ theorem PartialStandardSolution.exists_upperRicciRayleigh_bounds_closed
     (S : PartialStandardSolution) (T : ℝ)
     (hT : 0 ≤ T) (hTl : ENNReal.ofReal T < S.lifetime) :
     ∃ K : ℝ, 0 ≤ K ∧
-      (∀ t ∈ Icc 0 T, ∀ x : E3,
+      (∀ t ∈ Icc 0 T, ∀ x : StandardRayleigh.E3,
         Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) ∧
-      (∀ t ∈ Icc 0 T, ∀ x : E3,
+      (∀ t ∈ Icc 0 T, ∀ x : StandardRayleigh.E3,
         -leastUpperRicciAt (S.metric t) x ≤ 8 * K) ∧
-      (∀ t ∈ Icc 0 T, ∀ x : E3,
+      (∀ t ∈ Icc 0 T, ∀ x : StandardRayleigh.E3,
         ∀ basis : Module.Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x),
         OrthonormalBasisAt (I := 𝓡 3) (S.metric t) x basis →
         ∀ r : ℝ,
@@ -133,9 +137,9 @@ theorem PartialStandardSolution.exists_upperRicciRayleigh_bounds_closed
         (S.metric t) x K (hRm t ht x) basis horth r hr)
 
 theorem PartialStandardSolution.eventually_shifted_upperRicci_lower_support
-    (S : PartialStandardSolution) (t : ℝ) (x : E3)
-    (V : E3 → E3) (hV : ContinuousAt V x) (hVx : V x ≠ 0)
-    (ell : ℝ) (K : Set (ℝ × E3)) :
+    (S : PartialStandardSolution) (t : ℝ) (x : StandardRayleigh.E3)
+    (V : StandardRayleigh.E3 → StandardRayleigh.E3) (hV : ContinuousAt V x) (hVx : V x ≠ 0)
+    (ell : ℝ) (K : Set (ℝ × StandardRayleigh.E3)) :
     ∀ᶠ p in 𝓝[K] (t, x),
       -(ell +
         (upperRicciTensorAt (S.metric p.1) p.2
@@ -143,7 +147,7 @@ theorem PartialStandardSolution.eventually_shifted_upperRicci_lower_support
           ell * (S.metric p.1).inner p.2 (V p.2) (V p.2)) /
             (S.metric p.1).inner p.2 (V p.2) (V p.2)) ≤
         -leastUpperRicciAt (S.metric p.1) p.2 := by
-  have hsnd : Filter.Tendsto (fun p : ℝ × E3 => p.2)
+  have hsnd : Filter.Tendsto (fun p : ℝ × StandardRayleigh.E3 => p.2)
       (𝓝[K] (t, x)) (𝓝 x) :=
     continuous_snd.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   filter_upwards [hsnd.eventually (hV.eventually_ne hVx)] with p hp

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannInward
-import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardAngle
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannInward
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-private local instance outwardBusemannC1 : IsManifold I 1 N :=
+local instance outwardBusemannC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 namespace SpatialNeckSideData

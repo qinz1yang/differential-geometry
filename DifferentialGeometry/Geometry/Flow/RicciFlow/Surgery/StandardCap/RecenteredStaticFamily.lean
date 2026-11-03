@@ -1,9 +1,47 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmits
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume
-import DifferentialGeometry.Geometry.Neck.OrderReduction
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmits
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume
+public import DifferentialGeometry.Geometry.Neck.OrderReduction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
+
 noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -12,20 +50,20 @@ open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev RecenteredStaticFamily.E3 := EuclideanSpace ℝ (Fin 3)
 
-private local instance : MeasurableSpace E3 := borel E3
-private local instance : BorelSpace E3 := ⟨rfl⟩
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
+private local instance : MeasurableSpace RecenteredStaticFamily.E3 := borel RecenteredStaticFamily.E3
+private local instance : BorelSpace RecenteredStaticFamily.E3 := ⟨rfl⟩
+local instance RecenteredStaticFamily.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace RecenteredStaticFamily.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance RecenteredStaticFamily.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
+local instance RecenteredStaticFamily.instT2SpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : SecondCountableTopology (InsertionQuotient hB) :=
+local instance RecenteredStaticFamily.instSecondCountableTopologyInsertionQuotient {B : ℝ} {hB : 0 < B} : SecondCountableTopology (InsertionQuotient hB) :=
   radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : LocallyCompactSpace (InsertionQuotient hB) := by
-  let : LocallyCompactSpace {x : E3 // ‖x‖ < transitionEnd + B} :=
+local instance RecenteredStaticFamily.instLocallyCompactSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : LocallyCompactSpace (InsertionQuotient hB) := by
+  let : LocallyCompactSpace {x : RecenteredStaticFamily.E3 // ‖x‖ < transitionEnd + B} :=
     (isOpen_lt continuous_norm continuous_const).locallyCompactSpace
   exact (radialCapAttachmentHomeomorph transitionEnd_pos hB :
     InsertionQuotient hB ≃ₜ insertionBall B).isClosedEmbedding.locallyCompactSpace
@@ -131,7 +169,7 @@ theorem exists_uniform_recentered_static_family_volume_bound_of_recentering (c �
             (InsertionQuotient (inv_pos.mpr (d i).precision_pos))
             (w i).data.outMetric (range (w i).data.capMap) ≤
               ENNReal.ofReal (8 * (metricScalarAt g (x₀ i)) ^ (-3 / 2 : ℝ)) *
-                riemannianVolumeMeasure (𝓡 3) E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
+                riemannianVolumeMeasure (𝓡 3) RecenteredStaticFamily.E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨C, hC, A, hA, hsmall, hfactory⟩ :=
     exists_uniform_recentered_static_preparation_of_recentering.{u, v, w} c δrec hc hδrec hrec
   obtain ⟨δv, hδv, _, hvolume⟩ :=

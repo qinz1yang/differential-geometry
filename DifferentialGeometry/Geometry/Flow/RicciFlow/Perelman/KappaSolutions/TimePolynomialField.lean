@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTimePolynomialEvolution
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
-import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.CurvatureTimePolynomialEvolution
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTimePolynomialEvolution
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance timeFieldC1 : IsManifold I 1 M :=
+local instance timeFieldC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 private def timePolynomialChartValues

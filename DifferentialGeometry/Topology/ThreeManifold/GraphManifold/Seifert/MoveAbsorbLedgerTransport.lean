@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

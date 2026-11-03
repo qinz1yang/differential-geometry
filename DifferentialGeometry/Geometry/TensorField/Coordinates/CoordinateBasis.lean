@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

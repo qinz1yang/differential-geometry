@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
-import DifferentialGeometry.Geometry.Metric.Family.Descent
-import DifferentialGeometry.Geometry.Metric.Family.DescentTensor
-import DifferentialGeometry.Geometry.Metric.Family.Product
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
+public import DifferentialGeometry.Geometry.Metric.Family.Descent
+public import DifferentialGeometry.Geometry.Metric.Family.DescentTensor
+public import DifferentialGeometry.Geometry.Metric.Family.Product
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CentreTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CentreTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
+
+@[expose] public section
 
 set_option autoImplicit false
 

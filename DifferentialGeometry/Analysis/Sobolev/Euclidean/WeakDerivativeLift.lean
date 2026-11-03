@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Lifting
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Lifting
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+
+@[expose] public section
 
 noncomputable section
 

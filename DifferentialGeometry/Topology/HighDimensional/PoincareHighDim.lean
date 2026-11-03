@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.NewmanTheorem
-import DifferentialGeometry.Topology.HighDimensional.RelativeEngulfing
-import DifferentialGeometry.Topology.Homology.Spheres.HomotopySphereCompactness
+module
+
+public import DifferentialGeometry.Topology.Engulfing.NewmanTheorem
+public import DifferentialGeometry.Topology.HighDimensional.RelativeEngulfing
+public import DifferentialGeometry.Topology.Homology.Spheres.HomotopySphereCompactness
+
+@[expose] public section
 
 open Metric (sphere)
 open ContinuousMap

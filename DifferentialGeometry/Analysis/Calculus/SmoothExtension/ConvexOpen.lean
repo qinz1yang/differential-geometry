@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+
+@[expose] public section
 
 open scoped ContDiff
 

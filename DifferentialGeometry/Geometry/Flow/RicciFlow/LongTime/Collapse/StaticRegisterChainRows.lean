@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

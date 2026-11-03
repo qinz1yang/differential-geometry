@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.DifferentialForm.Defs
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.DifferentialForm.Defs
+
+@[expose] public section
 
 noncomputable section
 

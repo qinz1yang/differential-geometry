@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskComposition
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentSet
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskComposition
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentSet
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

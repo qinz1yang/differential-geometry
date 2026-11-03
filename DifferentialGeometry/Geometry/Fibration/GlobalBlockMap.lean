@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
-import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyWithZero
-import DifferentialGeometry.Geometry.Fibration.EdgeSupportRows
-import DifferentialGeometry.Geometry.Fibration.SupportRows
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
+public import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyWithZero
+public import DifferentialGeometry.Geometry.Fibration.EdgeSupportRows
+public import DifferentialGeometry.Geometry.Fibration.SupportRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

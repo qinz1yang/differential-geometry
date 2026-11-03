@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerFiniteWindow
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusSeamDiskPair
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerFiniteWindow
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSeamDiskPair
+
+@[expose] public section
 
 open Set Topology
 

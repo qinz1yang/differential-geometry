@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Inclusion
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Inclusion
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev SmoothEmbedding.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -29,7 +33,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem dirichletL2Coeff_oneSubLaplacian
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
     (u : SmoothScalarDirichlet g)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletL2Coeff (smoothToLpDirichlet g u.oneSubLaplacian) i =
@@ -70,12 +74,12 @@ theorem dirichletL2Coeff_oneSubLaplacian
           exact real_inner_comm _ _
 
 private def smoothScalarDirichletOneSubLaplacianIterate
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
     (m : ℕ) (u : SmoothScalarDirichlet g) : SmoothScalarDirichlet g :=
   (InteriorSmoothScalar.oneSubLaplacian (g := g))^[m] u
 
 private theorem dirichletL2Coeff_oneSubLaplacianIterate
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
     (m : ℕ) (u : SmoothScalarDirichlet g)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletL2Coeff
@@ -97,7 +101,7 @@ private theorem dirichletL2Coeff_oneSubLaplacianIterate
       ring
 
 private theorem smoothScalarDirichlet_even_weighted_summable
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
     (m : ℕ) (u : SmoothScalarDirichlet g) :
     Summable (fun i : DirichletLaplacianEigenIndex g =>
       dirichletSobolevWeight i ((2 * m : ℕ) : ℝ) *
@@ -122,7 +126,7 @@ private theorem smoothScalarDirichlet_even_weighted_summable
   exact hv
 
 theorem smoothScalarDirichlet_weighted_summable
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
     (σ : ℝ) (u : SmoothScalarDirichlet g) :
     Summable (fun i : DirichletLaplacianEigenIndex g =>
       dirichletSobolevWeight i σ *
@@ -137,20 +141,20 @@ theorem smoothScalarDirichlet_weighted_summable
   exact DirichletHs.weighted_summable_of_le hσm T
 
 def smoothToDirichletHs
-    (g : SmoothRiemannianMetric (I_half n) M) (σ : ℝ)
+    (g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M) (σ : ℝ)
     (u : SmoothScalarDirichlet g) : DirichletHs g σ where
   coeff i := dirichletL2Coeff (smoothToLpDirichlet g u) i
   weighted_summable := smoothScalarDirichlet_weighted_summable σ u
 
 @[simp] theorem smoothToDirichletHs_coeff
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
     (σ : ℝ) (u : SmoothScalarDirichlet g)
     (i : DirichletLaplacianEigenIndex g) :
     (smoothToDirichletHs g σ u).coeff i =
       dirichletL2Coeff (smoothToLpDirichlet g u) i := rfl
 
 theorem dirichletHsInclusion_smoothToDirichletHs
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
     {τ σ : ℝ} (hτσ : τ ≤ σ) (u : SmoothScalarDirichlet g) :
     dirichletHsInclusion (g := g) hτσ (smoothToDirichletHs g σ u) =
       smoothToDirichletHs g τ u := by
@@ -159,7 +163,7 @@ theorem dirichletHsInclusion_smoothToDirichletHs
     smoothToDirichletHs_coeff]
 
 theorem dirichletHsZeroEquivL2_smoothToDirichletHs
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
     (u : SmoothScalarDirichlet g) :
     dirichletHsZeroEquivL2 g (smoothToDirichletHs g 0 u) =
       smoothToLpDirichlet g u := by

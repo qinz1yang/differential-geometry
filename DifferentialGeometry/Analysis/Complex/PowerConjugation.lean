@@ -1,16 +1,18 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
-import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
-import DifferentialGeometry.Analysis.Complex.NormalizedGradient
-import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.ZPow
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+public import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
+
+@[expose] public section
 
 set_option autoImplicit false
 

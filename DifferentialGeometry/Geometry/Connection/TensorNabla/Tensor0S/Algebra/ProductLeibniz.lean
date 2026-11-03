@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
-import DifferentialGeometry.Geometry.TensorField.Algebra.Product
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
+public import DifferentialGeometry.Geometry.TensorField.Algebra.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

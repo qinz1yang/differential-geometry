@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import Mathlib.Topology.Maps.Basic
+module
+
+public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import Mathlib.Topology.Maps.Basic
+
+@[expose] public section
 
 noncomputable section
 

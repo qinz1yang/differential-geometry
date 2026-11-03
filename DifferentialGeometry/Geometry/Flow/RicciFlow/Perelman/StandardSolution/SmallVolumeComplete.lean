@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjExhaustionComplete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeBounds
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjExhaustionComplete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

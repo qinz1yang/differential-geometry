@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.UniformRayComparison
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Geometry.Metric.CompactDirections
-import DifferentialGeometry.Geometry.Metric.EuclideanConeComplete
-import DifferentialGeometry.Geometry.Metric.TangentPairedNets
-import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
+module
+
+public import DifferentialGeometry.Geometry.Comparison.UniformRayComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.EuclideanConeComplete
+public import DifferentialGeometry.Geometry.Metric.TangentPairedNets
+
+@[expose] public section
 
 set_option autoImplicit false
 

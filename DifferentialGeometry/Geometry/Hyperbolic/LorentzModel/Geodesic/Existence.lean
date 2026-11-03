@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

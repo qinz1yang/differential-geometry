@@ -3,15 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductBranch
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductBranch
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology.Homotopy
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private noncomputable local instance euclideanDecidableEq :
+noncomputable local instance CrossRegluedSourceProductNeighborhood.euclideanDecidableEq :
     DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
 
 theorem isPolyhedron_crossingProductCell_boundary :

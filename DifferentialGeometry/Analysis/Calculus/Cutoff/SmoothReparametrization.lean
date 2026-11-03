@@ -1,5 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+
+@[expose] public section
 
 noncomputable section
 

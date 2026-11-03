@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

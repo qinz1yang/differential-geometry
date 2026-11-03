@@ -1,5 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -155,7 +160,7 @@ theorem symm_norm_le
       ‖u‖ ≤ ‖xi‖ / c := (le_div_iff₀ hc).mpr (by simpa [mul_comm] using hcu)
       _ = c⁻¹ * ‖xi‖ := by rw [div_eq_mul_inv, mul_comm]
 
-private noncomputable def toDualEquiv {B : E →L[Real] E →L[Real] Real}
+noncomputable def toDualEquiv {B : E →L[Real] E →L[Real] Real}
     (hco : IsCoercive B) : E ≃L[Real] (E →L[Real] Real) :=
   ContinuousLinearEquiv.ofBijective B
     (LinearMap.ker_eq_bot.mpr (bilin_injective hco))

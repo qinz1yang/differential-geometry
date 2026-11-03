@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.CovariantJet
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.CovariantJet
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open Set Topology
 

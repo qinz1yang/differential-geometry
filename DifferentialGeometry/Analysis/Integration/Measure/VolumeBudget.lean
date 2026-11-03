@@ -1,4 +1,8 @@
-import Mathlib.MeasureTheory.Measure.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

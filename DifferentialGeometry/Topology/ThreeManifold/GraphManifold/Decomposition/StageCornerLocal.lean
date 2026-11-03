@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerOpen
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerRankDescent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerOpen
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerRankDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +20,7 @@ variable (A : Bool → Set X) (Z : Set X)
 variable (hA : ∀ t, IsConnected (A t)) (hd : Disjoint (A false) (A true))
 variable (ho : ∀ t, IsOpen (A t)) (hz : Zᶜ = A false ∪ A true)
 
-private def twoOpenSidesSubtype (t : Bool) : Set ↥(Zᶜ) := Subtype.val ⁻¹' A t
+def twoOpenSidesSubtype (t : Bool) : Set ↥(Zᶜ) := Subtype.val ⁻¹' A t
 
 include hz in
 omit [TopologicalSpace X] in
@@ -34,7 +38,7 @@ private theorem twoOpenSidesSubtype_image (t : Bool) :
     inter_eq_right.mpr (twoOpenSides_subset A Z hz t)]
 
 include hA hz in
-private theorem twoOpenSidesSubtype_connected (t : Bool) :
+theorem twoOpenSidesSubtype_connected (t : Bool) :
     IsConnected (twoOpenSidesSubtype A Z t) := by
   obtain ⟨x, hx⟩ := (hA t).nonempty
   refine ⟨⟨⟨x, twoOpenSides_subset A Z hz t hx⟩, hx⟩, ?_⟩
@@ -63,7 +67,7 @@ private theorem twoOpenSidesSubtype_compl (t : Bool) :
       exact hd.le_bot ⟨hf, ht⟩
 
 include hd ho hz in
-private theorem twoOpenSidesSubtype_clopen (t : Bool) :
+theorem twoOpenSidesSubtype_clopen (t : Bool) :
     IsClopen (twoOpenSidesSubtype A Z t) := by
   have hopen (s : Bool) : IsOpen (twoOpenSidesSubtype A Z s) :=
     (ho s).preimage continuous_subtype_val
@@ -74,7 +78,7 @@ private theorem twoOpenSidesSubtype_clopen (t : Bool) :
 
 include hd in
 omit [TopologicalSpace X] in
-private theorem twoOpenSidesSubtype_disjoint :
+theorem twoOpenSidesSubtype_disjoint :
     Pairwise (fun i j => Disjoint (twoOpenSidesSubtype A Z i) (twoOpenSidesSubtype A Z j)) := by
   intro i j hij
   cases i <;> cases j
@@ -85,7 +89,7 @@ private theorem twoOpenSidesSubtype_disjoint :
 
 include hz in
 omit [TopologicalSpace X] in
-private theorem twoOpenSidesSubtype_cover : ⋃ t, twoOpenSidesSubtype A Z t = univ := by
+theorem twoOpenSidesSubtype_cover : ⋃ t, twoOpenSidesSubtype A Z t = univ := by
   ext x
   simp only [mem_iUnion, mem_univ, iff_true]
   rcases (show x.val ∈ A false ∪ A true from hz ▸ x.property) with hf | ht

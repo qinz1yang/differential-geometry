@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.Topology.Separation.Regular
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+
+@[expose] public section
 
 noncomputable section
 

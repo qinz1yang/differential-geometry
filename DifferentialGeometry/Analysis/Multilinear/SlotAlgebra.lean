@@ -1,10 +1,14 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FinCases
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 open scoped BigOperators
 

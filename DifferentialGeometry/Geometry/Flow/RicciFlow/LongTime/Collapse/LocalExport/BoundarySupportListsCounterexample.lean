@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseFourFamilyCoverIndexed
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseFourFamilyCoverIndexedApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySupportListsSuccessor
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySupportListsSuccessor
+
+@[expose] public section
 
 set_option autoImplicit false
 

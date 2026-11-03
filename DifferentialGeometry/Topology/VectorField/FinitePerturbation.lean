@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.FinitePatch
-import DifferentialGeometry.Topology.VectorField.ChartPerturbation
-import DifferentialGeometry.Topology.VectorField.FiniteZeroCharts
+module
+
+public import DifferentialGeometry.Geometry.Bundle.FinitePatch
+public import DifferentialGeometry.Topology.VectorField.ChartPerturbation
+public import DifferentialGeometry.Topology.VectorField.FiniteZeroCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

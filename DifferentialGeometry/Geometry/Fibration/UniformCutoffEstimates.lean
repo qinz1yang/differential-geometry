@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+
+@[expose] public section
 
 noncomputable section
 
@@ -88,7 +90,7 @@ theorem prior_contract (C : StageChain P Kj Ξ Γ S eg c cw) :
       |gafEdgeMarker P.toLocalChartFamily P.zero j (C.g₁ p)| ≤ ρ j.1 / 32) ∧
     ∀ (j : P.slim.finite_centres.toFinset) p, P.slim.cutoff j.1 p = 0 →
       |gafSlimMarker P.toLocalChartFamily P.zero j (C.g₂ p)| ≤ ρ j.1 / 32 := by
-  obtain ⟨-, -, -, -, hc₀κ, -, -, -, -, hc₁κ, -, -, -, -⟩ := C.numbers
+  obtain ⟨-, -, -, -, hc₀κ, -, -, -, -, hc₁κ, -, -, -, -⟩ := C.2
   obtain ⟨-, -, -, k4, k5, -, -, -, -, -, -, -, k13, k14, -, -⟩ := C.core_analytic
   exact ⟨fun q => (k4 q).le.trans (mul_le_mul_of_nonneg_right hc₀κ (hρ q).le),
     fun q => (k5 q).le.trans (mul_le_mul_of_nonneg_right hc₁κ (hρ q).le),
@@ -134,7 +136,7 @@ theorem uniform_slim_cutoff (C : StageChain P Kj Ξ Γ S eg c cw) :
       gafStageThreeCutoff P.toLocalChartFamily P.zero) ∧
     gafCutoffConstant = 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4 ∧
     gafKappa = 1 / (1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2) := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.1
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   obtain ⟨-, hpert, -, hZM⟩ := C.prior_contract
@@ -211,7 +213,7 @@ theorem uniform_edge_cutoff (C : StageChain P Kj Ξ Γ S eg c cw) :
           P.toLocalChartFamily P.zero p + t • C.g₁ p)‖ ≤ gafCutoffConstant / ρ p) ∧
     gafCutoffConstant = 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4 ∧
     gafKappa = 1 / (1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2) := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.1
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   obtain ⟨hpert, -, hZM, -⟩ := C.prior_contract

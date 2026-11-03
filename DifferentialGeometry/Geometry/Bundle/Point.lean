@@ -1,6 +1,10 @@
-import Batteries.Tactic.Alias
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

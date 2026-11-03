@@ -1,11 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Integral.Comparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.CompactBall
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.ActionComparison
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.CompactBall
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.ActionComparison
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Manifold

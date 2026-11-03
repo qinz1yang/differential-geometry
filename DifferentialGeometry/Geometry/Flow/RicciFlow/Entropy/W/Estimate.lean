@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.EntropyJensen
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
+module
+
+public import DifferentialGeometry.Analysis.Integration.EntropyJensen
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -21,7 +25,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace M := borel M
+local instance Estimate.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem w_square_form

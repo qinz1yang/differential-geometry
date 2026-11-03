@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound2C
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionTimeZeroBlockDepthScalarBound
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound2C
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionTimeZeroBlockDepthScalarBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
-import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,10 +28,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance tensorPullbackSourceC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance tensorPullbackTargetC1 : IsManifold J 1 N :=
+local instance tensorPullbackTargetC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private def crossTensorPullbackValue (Phi : M ≃ₘ⟮I, J⟯ N) (x : M)
+def crossTensorPullbackValue (Phi : M ≃ₘ⟮I, J⟯ N) (x : M)
     (A : Tensor0SSpace 2 J (Phi x)) : Tensor0SSpace 2 I x :=
   Tensor0SSpace.ofModel (I := I) (x := x)
     ((Tensor0SSpace.toModel A).compContinuousLinearMap
@@ -35,7 +39,7 @@ private def crossTensorPullbackValue (Phi : M ≃ₘ⟮I, J⟯ N) (x : M)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [FiniteDimensional ℝ F] [CompleteSpace F]
   [T2Space M] [T2Space N] in
-private theorem crossTensorPullbackValue_apply (Phi : M ≃ₘ⟮I, J⟯ N) (x : M)
+theorem crossTensorPullbackValue_apply (Phi : M ≃ₘ⟮I, J⟯ N) (x : M)
     (A : Tensor0SSpace 2 J (Phi x)) (v : Fin 2 → TangentSpace I x) :
     crossTensorPullbackValue Phi x A v = A (fun j => mfderiv I J Phi x (v j)) := by
   change Tensor0SSpace.eval (crossTensorPullbackValue Phi x A) v = _

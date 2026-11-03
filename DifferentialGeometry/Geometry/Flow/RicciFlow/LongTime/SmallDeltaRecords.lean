@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaLateRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaLateRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
+
+@[expose] public section
 
 set_option autoImplicit false
 

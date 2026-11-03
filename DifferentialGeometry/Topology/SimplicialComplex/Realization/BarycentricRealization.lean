@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.PolyhedralQuotient
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricCoverage
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.GeometricRealization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.PolyhedralQuotient
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricCoverage
+public import DifferentialGeometry.Topology.SimplicialComplex.Realization.GeometricRealization
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

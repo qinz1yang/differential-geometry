@@ -1,6 +1,10 @@
-import Mathlib.Tactic.LinearCombination
-import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
-import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
+public import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
+
+@[expose] public section
 
 section
 

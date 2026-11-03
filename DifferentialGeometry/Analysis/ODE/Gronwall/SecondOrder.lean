@@ -1,4 +1,8 @@
-import Mathlib.Analysis.ODE.Gronwall
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+
+@[expose] public section
 
 set_option autoImplicit false
 

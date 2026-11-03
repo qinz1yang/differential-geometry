@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
-import DifferentialGeometry.Topology.Order.LocalExtrema
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Manifold.LocalExtrema
+public import DifferentialGeometry.Topology.Order.LocalExtrema
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

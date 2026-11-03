@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+
+@[expose] public section
 
 noncomputable section
 

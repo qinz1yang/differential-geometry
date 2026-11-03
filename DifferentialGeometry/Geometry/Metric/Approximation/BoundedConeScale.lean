@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.BoundedRescaling
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedRescaling
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Topology.Covering.ImmersionLift
-import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Topology.Covering.ImmersionLift
+public import DifferentialGeometry.Topology.Covering.SmoothLift
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+
+@[expose] public section
 
 section
 

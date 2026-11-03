@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormal
-import DifferentialGeometry.Geometry.Operator.Restriction
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
-import DifferentialGeometry.Geometry.Operator.Laplacian.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormal
+public import DifferentialGeometry.Geometry.Operator.Restriction
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Conformal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

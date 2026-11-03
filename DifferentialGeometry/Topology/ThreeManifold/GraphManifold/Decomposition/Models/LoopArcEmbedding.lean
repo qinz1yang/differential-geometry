@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Immersion
-import DifferentialGeometry.Topology.Manifold.Interval.Embedding
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcSmooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.Interval.Embedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

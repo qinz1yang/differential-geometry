@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Analysis.Normed.Group.Continuity
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Normed.Group.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

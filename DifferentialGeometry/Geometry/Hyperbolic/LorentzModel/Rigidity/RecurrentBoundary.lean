@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Conformal.Euclidean.BoundaryRealization
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.RescalingCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.FrameRecurrence
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.MovingFrameTensor
+module
+
+public import DifferentialGeometry.Geometry.Conformal.Euclidean.BoundaryRealization
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.RescalingCompactness
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.FrameRecurrence
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.MovingFrameTensor
+
+@[expose] public section
 
 noncomputable section
 

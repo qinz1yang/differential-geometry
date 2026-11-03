@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualPatch
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualPatch
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBoundary
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainZeroDomains
-import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainZeroDomains
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

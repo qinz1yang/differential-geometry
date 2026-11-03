@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodLink
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodLink
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.JoinBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,12 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-private local instance tangentSpaceNormedAddCommGroup
+local instance CompactBall.tangentSpaceNormedAddCommGroup
     (x : M) : NormedAddCommGroup (TangentSpace I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TangentSpace I y) x
 
-private local instance tangentSpaceInnerProductSpace
+local instance CompactBall.tangentSpaceInnerProductSpace
     (x : M) : InnerProductSpace ℝ (TangentSpace I x) :=
   Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
 

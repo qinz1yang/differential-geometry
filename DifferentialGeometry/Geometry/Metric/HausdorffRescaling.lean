@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

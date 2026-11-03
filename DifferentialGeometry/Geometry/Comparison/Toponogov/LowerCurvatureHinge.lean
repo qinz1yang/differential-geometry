@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureShortening
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureShortening
+
+@[expose] public section
 
 set_option autoImplicit false
 

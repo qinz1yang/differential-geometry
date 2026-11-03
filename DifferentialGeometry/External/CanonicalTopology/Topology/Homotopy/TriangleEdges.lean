@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.PlaneTriangle
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.PlaneTriangle
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 /-! # The actual three edges of the original planar triangle -/
 

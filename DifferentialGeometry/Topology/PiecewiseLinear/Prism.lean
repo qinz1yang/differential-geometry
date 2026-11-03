@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+
+@[expose] public section
 
 open Set
 

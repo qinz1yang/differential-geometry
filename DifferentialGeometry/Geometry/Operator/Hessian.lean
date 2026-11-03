@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

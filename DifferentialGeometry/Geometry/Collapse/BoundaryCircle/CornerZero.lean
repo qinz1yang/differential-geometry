@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlaneZeroHeight
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
-import DifferentialGeometry.Topology.Manifold.SimultaneousIncrease
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlaneZeroHeight
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
+public import DifferentialGeometry.Topology.Manifold.SimultaneousIncrease
+
+@[expose] public section
 
 set_option autoImplicit false
 

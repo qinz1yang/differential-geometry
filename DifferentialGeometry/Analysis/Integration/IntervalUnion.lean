@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

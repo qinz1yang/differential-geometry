@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurve
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurve
+
+@[expose] public section
 
 set_option autoImplicit false
 

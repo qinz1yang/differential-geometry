@@ -1,6 +1,9 @@
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
+module
+
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+public import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

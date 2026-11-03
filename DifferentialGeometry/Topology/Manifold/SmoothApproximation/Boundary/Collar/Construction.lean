@@ -1,31 +1,35 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Geometry.Euclidean.Sphere.Basic
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Helpers
-import DifferentialGeometry.Topology.VectorField.CollarExtension
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

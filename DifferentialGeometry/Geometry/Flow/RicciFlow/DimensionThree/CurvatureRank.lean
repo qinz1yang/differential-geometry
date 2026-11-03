@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Metric.HomModelNorm
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRank
+public import DifferentialGeometry.Geometry.Metric.HomModelNorm
+
+@[expose] public section
 
 noncomputable section
 

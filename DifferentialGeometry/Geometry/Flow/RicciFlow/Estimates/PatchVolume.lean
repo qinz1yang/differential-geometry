@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Measure.MetricComparison
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+public import DifferentialGeometry.Geometry.Measure.MetricComparison
+
+@[expose] public section
 
 noncomputable section
 open Set Function Manifold MeasureTheory DifferentialGeometry
@@ -22,7 +25,7 @@ variable {E F H H' M N : Type*}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance instMeasurableSpacePatchVolume : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_preimage_ge_of_curvature_bound

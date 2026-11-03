@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionHalfDepth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterFamilyGate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformIncomingSlabScalarComparison
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionHalfDepth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterFamilyGate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformIncomingSlabScalarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

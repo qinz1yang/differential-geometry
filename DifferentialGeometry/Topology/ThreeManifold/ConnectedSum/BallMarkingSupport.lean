@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingIsotopy
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -103,7 +107,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev E₃ := EuclideanSpace ℝ (Fin 3)
+abbrev BallMarkingSupport.E₃ := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ClosedOrientedManifold.{u} 3} {I : Type u} [Fintype I]
 
@@ -117,8 +121,8 @@ theorem BallMarking.isotopic_of_supportFamily (B B' : BallMarking M I)
     (hJ0 : ∀ i, J i 0 = Diffeomorph.refl (𝓡 3) M.Carrier ∞)
     (hdisj : ∀ i j, i ≠ j → Disjoint (U i) (U j))
     (hfix : ∀ i t x, x ∉ U i → J i t x = x ∧ (J i t).symm x = x)
-    (hU : ∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : E₃) 2, (B.ball i).chart x ∉ U j)
-    (hJ1 : ∀ i, ∀ x ∈ Metric.closedBall (0 : E₃) 2,
+    (hU : ∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : BallMarkingSupport.E₃) 2, (B.ball i).chart x ∉ U j)
+    (hJ1 : ∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingSupport.E₃) 2,
       J i 1 ((B.ball i).chart x) = (B'.ball i).chart x) :
     B.Isotopic B' := by
   refine ⟨fun t ↦ Manifold.diffeomorphList J (Finset.univ : Finset I).toList (fun _ ↦ t),
@@ -137,8 +141,8 @@ theorem BallMarking.transport_of_supportDiffeomorphFamily (B B' : BallMarking M 
     (F : I → Diffeomorph (𝓡 3) (𝓡 3) M.Carrier M.Carrier ∞) (U : I → Set M.Carrier)
     (hdisj : ∀ i j, i ≠ j → Disjoint (U i) (U j))
     (hfix : ∀ i x, x ∉ U i → F i x = x ∧ (F i).symm x = x)
-    (hU : ∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : E₃) 2, (B.ball i).chart x ∉ U j)
-    (hF1 : ∀ i, ∀ x ∈ Metric.closedBall (0 : E₃) 2,
+    (hU : ∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : BallMarkingSupport.E₃) 2, (B.ball i).chart x ∉ U j)
+    (hF1 : ∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingSupport.E₃) 2,
       F i ((B.ball i).chart x) = (B'.ball i).chart x) :
     B.Transport B' := by
   refine ⟨Manifold.diffeomorphList (fun i _ ↦ F i) (Finset.univ : Finset I).toList
@@ -163,9 +167,9 @@ theorem connectedBallMarkingIsotopy_of_supportFamily
         (∀ i, J i 0 = Diffeomorph.refl (𝓡 3) M.Carrier ∞) ∧
         (∀ i j, i ≠ j → Disjoint (U i) (U j)) ∧
         (∀ i t x, x ∉ U i → J i t x = x ∧ (J i t).symm x = x) ∧
-        (∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : E₃) 2,
+        (∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : BallMarkingSupport.E₃) 2,
           (B.ball i).chart x ∉ U j) ∧
-        (∀ i, ∀ x ∈ Metric.closedBall (0 : E₃) 2,
+        (∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingSupport.E₃) 2,
           J i 1 ((B.ball i).chart x) = (B'.ball i).chart x)) :
     connectedBallMarkingIsotopy.{u} := by
   intro M _ I _ B B'

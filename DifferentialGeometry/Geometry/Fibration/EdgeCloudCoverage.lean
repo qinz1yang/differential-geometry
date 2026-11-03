@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
-import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
+module
+
+public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+
+@[expose] public section
 
 set_option autoImplicit false
 

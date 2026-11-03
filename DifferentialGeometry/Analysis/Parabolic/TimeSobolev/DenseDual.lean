@@ -1,5 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Support
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set

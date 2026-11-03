@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 

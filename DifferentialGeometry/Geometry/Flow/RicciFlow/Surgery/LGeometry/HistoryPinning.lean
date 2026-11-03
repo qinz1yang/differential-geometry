@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.EmptyAdmissiblePaths
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.EmptyAdmissiblePaths
+
+@[expose] public section
 
 set_option autoImplicit false
 

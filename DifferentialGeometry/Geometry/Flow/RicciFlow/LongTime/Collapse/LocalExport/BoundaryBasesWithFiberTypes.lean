@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreClosedCell
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
+
+@[expose] public section
 
 set_option autoImplicit false
 

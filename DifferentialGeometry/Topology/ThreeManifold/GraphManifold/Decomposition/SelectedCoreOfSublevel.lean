@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfDiscCore
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfDiscCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

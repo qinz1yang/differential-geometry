@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransport
-import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransport
+public import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

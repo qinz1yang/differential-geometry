@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Topology.EMetricSpace.Diam
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Topology.EMetricSpace.Diam
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

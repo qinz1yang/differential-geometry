@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ private theorem inner_upperSheet_coordinates {n : ℕ}
       (WithLp.toLp 2 (fun i : Fin n => y (Sum.inl i))) = DifferentialGeometry.Hyperbolic.sdot x y := by
   simp [PiLp.inner_apply, DifferentialGeometry.Hyperbolic.sdot, mul_comm]
 
-private def ofUpperSheet {n : ℕ} (x : DifferentialGeometry.Hyperbolic.HUpper n) :
+def ofUpperSheet {n : ℕ} (x : DifferentialGeometry.Hyperbolic.HUpper n) :
     Hyperboloid (EuclideanSpace ℝ (Fin n)) where
   time := x.val (Sum.inr 0)
   space := WithLp.toLp 2 (fun i => x.val (Sum.inl i))
@@ -24,7 +28,7 @@ private def ofUpperSheet {n : ℕ} (x : DifferentialGeometry.Hyperbolic.HUpper n
       x.val (Sum.inr 0) * x.val (Sum.inr 0) = -1 at hx
     nlinarith only [hx]
 
-private def toUpperSheet {n : ℕ} (x : Hyperboloid (EuclideanSpace ℝ (Fin n))) :
+def toUpperSheet {n : ℕ} (x : Hyperboloid (EuclideanSpace ℝ (Fin n))) :
     DifferentialGeometry.Hyperbolic.HUpper n where
   val := Sum.elim (fun i => x.space i) (fun _ => x.time)
   is_unit := by
@@ -34,7 +38,7 @@ private def toUpperSheet {n : ℕ} (x : Hyperboloid (EuclideanSpace ℝ (Fin n))
     nlinarith only [hx]
   future := x.time_pos
 
-private theorem toUpperSheet_ofUpperSheet {n : ℕ} (x : DifferentialGeometry.Hyperbolic.HUpper n) :
+theorem toUpperSheet_ofUpperSheet {n : ℕ} (x : DifferentialGeometry.Hyperbolic.HUpper n) :
     toUpperSheet (ofUpperSheet x) = x := by
   apply DifferentialGeometry.Hyperbolic.HUpper.ext
   funext i
@@ -44,14 +48,14 @@ private theorem toUpperSheet_ofUpperSheet {n : ℕ} (x : DifferentialGeometry.Hy
     subst i
     rfl
 
-private theorem ofUpperSheet_toUpperSheet {n : ℕ}
+theorem ofUpperSheet_toUpperSheet {n : ℕ}
     (x : Hyperboloid (EuclideanSpace ℝ (Fin n))) : ofUpperSheet (toUpperSheet x) = x := by
   apply Hyperboloid.ext
   apply PiLp.ext
   intro i
   rfl
 
-private theorem dist_ofUpperSheet {n : ℕ} (x y : DifferentialGeometry.Hyperbolic.HUpper n) :
+theorem dist_ofUpperSheet {n : ℕ} (x y : DifferentialGeometry.Hyperbolic.HUpper n) :
     dist (ofUpperSheet x) (ofUpperSheet y) = dist x y := by
   rw [dist_eq_arcosh]
   change Real.arcosh (x.val (Sum.inr 0) * y.val (Sum.inr 0) -

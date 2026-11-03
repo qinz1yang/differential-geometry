@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpineInterfaces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpineInterfaces
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

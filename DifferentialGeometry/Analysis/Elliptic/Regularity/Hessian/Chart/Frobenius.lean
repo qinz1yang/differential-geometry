@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Matrix
-import DifferentialGeometry.Geometry.Operator.Hessian.ChartInvariance
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Matrix
+public import DifferentialGeometry.Geometry.Operator.Hessian.ChartInvariance
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

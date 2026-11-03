@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

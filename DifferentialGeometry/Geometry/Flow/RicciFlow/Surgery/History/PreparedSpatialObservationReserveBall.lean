@@ -1,22 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveBallPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialReserveTransport
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveBallPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialReserveTransport
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -28,7 +16,7 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq)
 open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 theorem PreparedSpatialChain.isParabolicallyRmControlledBall_observation_at_reserve_of_scalar_le

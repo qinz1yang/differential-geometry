@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomainsSupported
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomainsSupported
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,11 +35,15 @@ theorem supported_isotopy_dihedralTiny (Kj : ℕ) :
           (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero k C.toChain.E := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
-  have hk : dihedralTinyBase ∈
+  obtain ⟨k, hk⟩ := Set.mem_iUnion.mp
+    ((dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.covers_stratum
+      (dihedralTiny_mem_stratum_zero (dihedralTinyRowBeta_le h) dihedralTinyBase))
+  obtain ⟨hk, -⟩ := Set.mem_iUnion.mp hk
+  have hk' : k ∈
       (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset :=
-    (Set.Finite.mem_toFinset _).mpr rfl
+    (Set.Finite.mem_toFinset _).mpr hk
   obtain ⟨-, Φ, -, -, -, hΦ0, -, -, h1, -⟩ :=
-    C.toStageChainWithPlanes.supported_isotopy (by norm_num) ⟨dihedralTinyBase, hk⟩
-  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨dihedralTinyBase, hk⟩, Φ, hΦ0, h1⟩
+    C.toStageChainWithPlanes.supported_isotopy (by norm_num) ⟨k, hk'⟩
+  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨k, hk'⟩, Φ, hΦ0, h1⟩
 
 end DifferentialGeometry.Geometry.Collapse

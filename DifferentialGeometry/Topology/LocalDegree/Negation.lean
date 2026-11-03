@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.SphereAntipodal
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+public import DifferentialGeometry.Topology.LocalDegree.SphereAntipodal
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

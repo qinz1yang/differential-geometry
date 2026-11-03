@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.Manifold.Sphere.PolarChart
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Topology.Manifold.Sphere.PolarChart
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

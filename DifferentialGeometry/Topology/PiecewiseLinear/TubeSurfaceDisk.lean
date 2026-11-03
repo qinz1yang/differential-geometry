@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionPullback
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusInessentialDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionPullback
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusInessentialDisk
+
+@[expose] public section
 
 open Set
 

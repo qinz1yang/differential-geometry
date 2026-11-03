@@ -1,6 +1,10 @@
-import Mathlib.Analysis.MeanInequalities
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)

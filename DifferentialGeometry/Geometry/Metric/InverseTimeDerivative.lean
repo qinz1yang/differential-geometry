@@ -1,12 +1,16 @@
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Analysis.Calculus.InverseDerivative
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Analysis.Calculus.InverseDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

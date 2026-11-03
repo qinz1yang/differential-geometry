@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgamePrime
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeGeometricDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgamePrime
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeGeometricDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

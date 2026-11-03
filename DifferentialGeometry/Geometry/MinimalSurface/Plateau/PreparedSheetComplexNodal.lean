@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

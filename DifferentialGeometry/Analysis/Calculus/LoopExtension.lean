@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.Homotopy.LoopModel
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+
+@[expose] public section
 
 noncomputable section
 

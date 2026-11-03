@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
-import DifferentialGeometry.Geometry.Metric.Coordinates.LieDerivativeBounds
-import DifferentialGeometry.Geometry.Connection.Coordinates.ConnectionDifference
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LieDerivativeBounds
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ConnectionDifference
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature

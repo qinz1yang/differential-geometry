@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 

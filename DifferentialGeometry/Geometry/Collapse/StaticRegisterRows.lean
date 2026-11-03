@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsCircle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsCircle
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+
+@[expose] public section
 
 set_option autoImplicit false
 

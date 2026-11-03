@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Measure.Area.CurveFactorization
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Measure.Area.CurveFactorization
+
+@[expose] public section
 
 section
 

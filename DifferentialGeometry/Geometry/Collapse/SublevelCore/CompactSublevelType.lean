@@ -1,14 +1,25 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Dynamics.Flow
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.Separation.CompletelyRegular
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Dynamics.Flow
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

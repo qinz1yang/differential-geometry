@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

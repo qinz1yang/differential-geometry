@@ -1,5 +1,9 @@
-import Mathlib.Data.Nat.Choose.Sum
-import DifferentialGeometry.Topology.SimplicialComplex.BoundaryCounting
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import DifferentialGeometry.Topology.SimplicialComplex.BoundaryCounting
+
+@[expose] public section
 
 open Finset
 

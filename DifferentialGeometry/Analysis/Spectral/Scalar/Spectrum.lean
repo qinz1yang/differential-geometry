@@ -1,7 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+public import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 noncomputable section
 

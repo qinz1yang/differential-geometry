@@ -3,14 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.NatEmbedding
-import Mathlib.Topology.Order.AtTopBotIxx
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTower
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
-import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
+module
+
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
+public import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology.Homotopy

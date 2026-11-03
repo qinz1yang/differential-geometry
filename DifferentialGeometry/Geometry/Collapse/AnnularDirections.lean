@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
-import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngleRadius
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
-import DifferentialGeometry.Analysis.InnerProductSpace.Angle
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngleRadius
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+public import DifferentialGeometry.Analysis.InnerProductSpace.Angle
+
+@[expose] public section
 
 set_option autoImplicit false
 

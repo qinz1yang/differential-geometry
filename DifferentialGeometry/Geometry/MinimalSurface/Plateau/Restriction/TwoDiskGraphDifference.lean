@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

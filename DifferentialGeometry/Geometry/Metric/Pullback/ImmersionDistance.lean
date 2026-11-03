@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Metric.Distance.Comparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.Distance.Comparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

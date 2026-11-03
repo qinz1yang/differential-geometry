@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.Analysis.Calculus.ContDiff.Comp
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+
+@[expose] public section
 
 noncomputable section
 open Set

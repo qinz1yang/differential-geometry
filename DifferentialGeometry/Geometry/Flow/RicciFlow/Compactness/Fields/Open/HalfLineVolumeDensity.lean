@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
+
+@[expose] public section
 
 noncomputable section
 

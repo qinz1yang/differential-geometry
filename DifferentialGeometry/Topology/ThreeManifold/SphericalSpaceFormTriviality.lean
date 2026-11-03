@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 

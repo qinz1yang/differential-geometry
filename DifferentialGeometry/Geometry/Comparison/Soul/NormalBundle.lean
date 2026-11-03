@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -60,13 +64,13 @@ variable (g : SmoothRiemannianMetric I M) {S : Set M}
 
 local notation "FN" => (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
 
-private structure NormalFrameData (p : S) where
+structure NormalFrameData (p : S) where
   functions : Fin (Module.finrank ℝ E - maxSliceDim I S) → M → ℝ
   domain : Set M
   mem_domain : p.1 ∈ domain
   family : IsSliceDefiningFamilyOn (I := I) g S functions domain
 
-private def normalFrameData (hEnorm : IsMetricNorm (I := I) g)
+def normalFrameData (hEnorm : IsMetricNorm (I := I) g)
     (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
     NormalFrameData g p := by
   have h : Nonempty (NormalFrameData g p) := by
@@ -87,7 +91,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 variable {g} {p : S} (D : NormalFrameData g p) (hB : relBoundary I S = ∅)
 
-private def equiv (q : S) (hq : q.1 ∈ D.domain) : FN ≃ₗ[ℝ] normalBundleFiber g S q := by
+def equiv (q : S) (hq : q.1 ∈ D.domain) : FN ≃ₗ[ℝ] normalBundleFiber g S q := by
   have hn : q.1 ∈ maxSliceLocus I S := by
     rw [relBoundary_eq_empty_iff.mp hB]
     exact q.property
@@ -149,7 +153,7 @@ private theorem pairing_contMDiff [I.Boundaryless] :
   intro z
   exact (Bundle.contMDiffAt_totalSpace.mp (happ z)).2
 
-private def pretrivialization : Pretrivialization FN
+def pretrivialization : Pretrivialization FN
     (TotalSpace.proj : TotalSpace FN (normalBundleFiber g S) → S) := by
   classical
   refine
@@ -188,14 +192,14 @@ private theorem pretrivialization_symm (q : S) (hq : q.1 ∈ D.domain) (v : FN) 
   rw [D.pretrivialization_apply hB q hq, LinearEquiv.symm_apply_apply] at h
   exact h
 
-private theorem pretrivialization_isLinear : (D.pretrivialization hB).IsLinear ℝ := by
+theorem pretrivialization_isLinear : (D.pretrivialization hB).IsLinear ℝ := by
   constructor
   intro q hq
   convert! (D.equiv hB q hq).symm.toLinearMap.isLinear using 1
   funext v
   exact congrArg Prod.snd (D.pretrivialization_apply hB q hq v)
 
-private def transition {p' : S} (D' : NormalFrameData g p') (x : M) : FN →L[ℝ] FN :=
+def transition {p' : S} (D' : NormalFrameData g p') (x : M) : FN →L[ℝ] FN :=
   (ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := FN)
     (Fin (Module.finrank ℝ E - maxSliceDim I S))).symm
     (fun j => normalGramInverse (I := I) g D'.functions x
@@ -211,7 +215,7 @@ private theorem transition_apply {p' : S} (D' : NormalFrameData g p')
   rw [LinearEquiv.piRing_symm_apply]
   simp only [normalFrameSynthesis_apply, map_sum, map_smul]
 
-private theorem transition_contMDiffAt [I.Boundaryless] (hB : relBoundary I S = ∅)
+theorem transition_contMDiffAt [I.Boundaryless] (hB : relBoundary I S = ∅)
     {p' : S} (D' : NormalFrameData g p')
     {x : M} (hx : x ∈ D'.domain) (hxS : x ∈ S) :
     ContMDiffAt I 𝓘(ℝ, FN →L[ℝ] FN) ∞ (D.transition D') x := by
@@ -227,14 +231,14 @@ private theorem transition_contMDiffAt [I.Boundaryless] (hB : relBoundary I S = 
     (Fin (Module.finrank ℝ E - maxSliceDim I S))).symm.toContinuousLinearMap.contMDiff.contMDiffAt.comp
       x hcols
 
-private theorem transition_eq_coordChange {p' : S} (D' : NormalFrameData g p')
+theorem transition_eq_coordChange {p' : S} (D' : NormalFrameData g p')
     (q : S) (hq : q.1 ∈ D.domain) (hq' : q.1 ∈ D'.domain) (v : FN) :
     D.transition D' q.1 v =
       (D'.pretrivialization hB ⟨q, (D.pretrivialization hB).symm q v⟩).2 := by
   rw [D.pretrivialization_symm hB q hq, D'.pretrivialization_apply hB q hq']
   rw [D'.equiv_symm_apply hB q hq', D.equiv_apply hB q hq, D.transition_apply]
 
-private theorem totalSpaceMk_isInducing :
+theorem totalSpaceMk_isInducing :
     _root_.Topology.IsInducing
       (D.pretrivialization hB ∘ (TotalSpace.mk p : normalBundleFiber g S p →
         TotalSpace FN (normalBundleFiber g S))) := by

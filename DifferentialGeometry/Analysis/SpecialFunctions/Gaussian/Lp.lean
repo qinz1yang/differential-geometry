@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+
+@[expose] public section
 
 noncomputable section
 

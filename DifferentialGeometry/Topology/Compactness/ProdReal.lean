@@ -1,7 +1,11 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Connected.PathConnected
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Connected.PathConnected
+
+@[expose] public section
 
 open Set
 

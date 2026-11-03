@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
+
+@[expose] public section
 
 set_option autoImplicit false
 

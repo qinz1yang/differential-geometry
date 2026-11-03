@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.CircleDistance
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CircleDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

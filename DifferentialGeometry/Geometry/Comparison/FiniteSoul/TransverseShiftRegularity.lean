@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+
+@[expose] public section
 
 set_option autoImplicit false
 

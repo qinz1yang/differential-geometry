@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

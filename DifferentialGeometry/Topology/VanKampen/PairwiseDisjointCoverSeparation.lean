@@ -1,5 +1,9 @@
-import Mathlib.Data.Fintype.Pi
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+module
+
+public import Mathlib.Data.Fintype.Pi
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+
+@[expose] public section
 
 set_option autoImplicit false
 

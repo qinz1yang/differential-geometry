@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Bilinear
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Tactic.Linarith
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

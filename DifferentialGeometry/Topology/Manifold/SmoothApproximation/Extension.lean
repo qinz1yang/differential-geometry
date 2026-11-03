@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Topology.Separation.Regular
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

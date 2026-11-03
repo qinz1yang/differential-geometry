@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapGlobalOrientation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapGlobalOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.RadialMinimizer
+
+@[expose] public section
 
 set_option autoImplicit false
 

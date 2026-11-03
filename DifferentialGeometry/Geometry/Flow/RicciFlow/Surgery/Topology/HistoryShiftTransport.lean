@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -51,12 +51,12 @@ theorem shiftIndex_le_iff {K J : ObservedHistory.{u}} {off : ℕ}
   change off + (i.val + 1) = off + i.val + 1
   omega
 
-private def sourceIndex {K J : ObservedHistory.{u}} {off : ℕ}
+def sourceIndex {K J : ObservedHistory.{u}} {off : ℕ}
     (hcount : J.eventCount = off + K.eventCount) (j : Fin (J.eventCount + 1)) :
     Fin (K.eventCount + 1) :=
   ⟨j.val - off, by have := j.isLt; have := hcount; omega⟩
 
-private theorem shiftIndex_sourceIndex {K J : ObservedHistory.{u}} {off : ℕ}
+theorem shiftIndex_sourceIndex {K J : ObservedHistory.{u}} {off : ℕ}
     (hcount : J.eventCount = off + K.eventCount) (j : Fin (J.eventCount + 1))
     (hj : off ≤ j.val) : shiftIndex hcount (sourceIndex hcount j) = j := by
   apply Fin.ext
@@ -70,10 +70,10 @@ private theorem sourceIndex_shiftIndex {K J : ObservedHistory.{u}} {off : ℕ}
   change off + j.val - off = j.val
   omega
 
-private def castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q)
+def castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q)
     (p : P.Carrier) : Q.Carrier := h ▸ p
 
-private theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
+theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
     (p : P.Carrier) : HEq (castPoint h p) p := by
   cases h
   exact HEq.rfl
@@ -87,7 +87,7 @@ private theorem trace_point_heq {H : ObservedHistory.{u}}
   cases hjk
   exact HEq.rfl
 
-private def pushTracePoint {K J : ObservedHistory.{u}} {off : ℕ}
+def pushTracePoint {K J : ObservedHistory.{u}} {off : ℕ}
     (hcount : J.eventCount = off + K.eventCount)
     (hstage : ∀ j : Fin (K.eventCount + 1), J.stage (shiftIndex hcount j) = K.stage j)
     {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
@@ -121,7 +121,7 @@ private theorem pushTracePoint_heq {K J : ObservedHistory.{u}} {off : ℕ}
   exact (castPoint_heq _ _).trans
     (trace_point_heq B (sourceIndex_shiftIndex hcount j) _ _ hf hl)
 
-private def pushTrace {K J : ObservedHistory.{u}} {off : ℕ}
+def pushTrace {K J : ObservedHistory.{u}} {off : ℕ}
     (hcount : J.eventCount = off + K.eventCount)
     (hstage : ∀ j : Fin (K.eventCount + 1), J.stage (shiftIndex hcount j) = K.stage j)
     (hcross : ∀ (i : Fin K.eventCount)
@@ -162,7 +162,7 @@ private def pushTrace {K J : ObservedHistory.{u}} {off : ℕ}
     · exact pushTracePoint_heq hcount hstage B k.succ
         (hkf.trans k.castSucc_lt_succ.le) hkl _ _
 
-private def pullTrace {K J : ObservedHistory.{u}} {off : ℕ}
+def pullTrace {K J : ObservedHistory.{u}} {off : ℕ}
     (hcount : J.eventCount = off + K.eventCount)
     (hstage : ∀ j : Fin (K.eventCount + 1), J.stage (shiftIndex hcount j) = K.stage j)
     (hcross : ∀ (i : Fin K.eventCount)
@@ -241,7 +241,7 @@ private theorem ball_mem_iff_of_metric_heq {P Q : OrientedThreeStage.{u}}
   cases eq_of_heq hp
   rfl
 
-private def traceIndexEquiv {H : ObservedHistory.{u}}
+def traceIndexEquiv {H : ObservedHistory.{u}}
     {first last first' last' : Fin (H.eventCount + 1)}
     (hf : first' = first) (hl : last' = last) (hle : first ≤ last) (hle' : first' ≤ last')
     (p : (H.stage last).Carrier) (p' : (H.stage last').Carrier) (hp : HEq p' p) :

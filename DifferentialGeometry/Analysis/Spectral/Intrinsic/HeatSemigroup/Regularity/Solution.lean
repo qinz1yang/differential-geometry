@@ -1,17 +1,21 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.MixedLipschitz
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Regularity.SmallTimeSmoothness
-import DifferentialGeometry.Analysis.ProjectedContractionFixedPoint
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.Driver
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection.TimeL2EigenProjection
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.InteriorTimeSmoothing
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.PointwiseFlowDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.MixedLipschitz
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Regularity.SmallTimeSmoothness
+public import DifferentialGeometry.Analysis.ProjectedContractionFixedPoint
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.Driver
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection.TimeL2EigenProjection
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.InteriorTimeSmoothing
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.PointwiseFlowDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
+import all Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 section
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor
@@ -749,7 +753,7 @@ private theorem galerkinPerMode_eq_perModeConvolutionSymm
       hgP_cont (fun s hs => hgP_deriv s hs) (fun s _ => Set.mem_univ _) hinit
   exact heqOn ht
 
-private noncomputable def galerkinCoordFieldSymm
+noncomputable def galerkinCoordFieldSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} → EuclideanSpace ℝ {i // i ∈ S} :=
@@ -2008,7 +2012,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (ccTensor02Symm domDomCongrSection tensorResolventHilbertEigenbasisSigma
     tensorResolventHilbertEigenbasisSigma_apply eigenvectorSmooth_toL2)
 
-private noncomputable def eigenBlockFinset (g₀ : SmoothRiemannianMetric I M)
+noncomputable def eigenBlockFinset (g₀ : SmoothRiemannianMetric I M)
     (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
   Finset.univ.map ⟨Sigma.mk i.1, sigma_mk_injective⟩
@@ -2027,7 +2031,7 @@ private lemma mem_eigenBlockFinset (g₀ : SmoothRiemannianMetric I M)
     subst hμ
     exact Finset.mem_map.mpr ⟨kk, Finset.mem_univ kk, rfl⟩
 
-private noncomputable def swapEigenCoeff (g₀ : SmoothRiemannianMetric I M)
+noncomputable def swapEigenCoeff (g₀ : SmoothRiemannianMetric I M)
     (i j : TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
   tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀)
     (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)

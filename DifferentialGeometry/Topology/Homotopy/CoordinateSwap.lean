@@ -1,6 +1,12 @@
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.Algebra.EuclideanDomain.Basic
+public import Mathlib.Algebra.EuclideanDomain.Field
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,14 +15,14 @@ open scoped unitInterval
 
 namespace DifferentialGeometry.Topology
 
-private def squareSwapDenom (r : unitInterval) : ℝ :=
+def squareSwapDenom (r : unitInterval) : ℝ :=
   (1 - (r : ℝ)) ^ 2 + (r : ℝ) ^ 2
 
 private theorem squareSwapDenom_pos (r : unitInterval) : 0 < squareSwapDenom r := by
   dsimp [squareSwapDenom]
   nlinarith [sq_nonneg ((r : ℝ) - 1 / 2)]
 
-private def squareSwapRaw (r : unitInterval) (v : Fin 2 → unitInterval) : Fin 2 → ℝ :=
+def squareSwapRaw (r : unitInterval) (v : Fin 2 → unitInterval) : Fin 2 → ℝ :=
   ![((1 - (r : ℝ)) * (2 * (v 1 : ℝ) - 1) - (r : ℝ) * (2 * (v 0 : ℝ) - 1)) /
       squareSwapDenom r,
     ((1 - (r : ℝ)) * (2 * (v 0 : ℝ) - 1) + (r : ℝ) * (2 * (v 1 : ℝ) - 1)) /
@@ -38,7 +44,7 @@ private theorem squareSwapRaw_inverse_one (r : unitInterval) (v : Fin 2 → unit
   dsimp [squareSwapDenom]
   ring
 
-private def squareSwapParam :
+def squareSwapParam :
     C(unitInterval × (Fin 2 → unitInterval), Fin 2 → unitInterval) where
   toFun p i := projIcc 0 1 zero_le_one ((squareSwapRaw p.1 p.2 i + 1) / 2)
   continuous_toFun := by
@@ -119,7 +125,7 @@ private theorem squareSwapParam_one (v : Fin 2 → unitInterval) :
     convert projIcc_of_mem zero_le_one (v 1).property using 1
     simp [squareSwapRaw, squareSwapDenom]
 
-private def cubeSwapParam {N : Type*} [DecidableEq N] (i j : N) :
+def cubeSwapParam {N : Type*} [DecidableEq N] (i j : N) :
     C(unitInterval × (N → unitInterval), N → unitInterval) where
   toFun p k := if k = i then squareSwapParam (p.1, ![p.2 i, p.2 j]) 0
     else if k = j then squareSwapParam (p.1, ![p.2 i, p.2 j]) 1 else p.2 k

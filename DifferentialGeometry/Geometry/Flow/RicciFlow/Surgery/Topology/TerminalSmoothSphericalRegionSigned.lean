@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegionConnectedSigned
-import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegionConnectedSigned
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

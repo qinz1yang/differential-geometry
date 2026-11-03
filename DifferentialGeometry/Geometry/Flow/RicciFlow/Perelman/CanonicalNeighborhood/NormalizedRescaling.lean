@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.ParabolicRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.ParabolicRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
+
+@[expose] public section
 
 noncomputable section
 open Filter Set
@@ -18,7 +21,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private abbrev normalizedTerminalCurvatureRescale
+abbrev normalizedTerminalCurvatureRescale
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : FlowSequence.{u})
     (depth scale : ℕ → ℝ) (hdepth : ∀ i, 0 < depth i) (hscale : ∀ i, 0 < scale i)
     (hcarrier : ∀ i, (X.interval i).carrier = Icc (-(2 * depth i)) 0)

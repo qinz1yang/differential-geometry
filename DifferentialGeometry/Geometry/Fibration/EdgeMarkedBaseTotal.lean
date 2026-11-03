@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
-import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+
+@[expose] public section
 
 noncomputable section
 
@@ -45,9 +47,34 @@ theorem exists_dihedralTiny_edgeMarkedBase_and_edgeTotal_properties (Kj : ℕ) :
         (dihedralRowZ β₂ γc Lmax σs ζ h).slim.centres = ∅ ∧
         type_of% (C.toStageChainWithPlanes.row (by norm_num : (2 : ℝ) ≤ 1200)) := by
   exact (exists_dihedralTiny_chain Kj).imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun C _ => ⟨rfl, rfl, rfl,
+    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
+    h.imp fun β₂ h => h.imp fun γc h => h.imp fun Lmax h => h.imp fun σs h =>
+    h.imp fun ζ h => h.imp fun hβ h => h.imp fun C _ => ⟨by
+      ext p
+      constructor
+      · intro hp
+        exact dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le hβ)
+          (by decide : (2 : Fin 4) ≠ 0) p
+          ((dihedralRowZ β₂ γc Lmax σs ζ hβ).circle.centres_subset hp)
+      · intro hp
+        exact hp.elim,
+    by
+      ext p
+      constructor
+      · intro hp
+        exact dihedralTiny_not_isEdgePoint (by norm_num : (0 : ℝ) ≤ 1 / 4) p
+          ((dihedralRowZ β₂ γc Lmax σs ζ hβ).edge.strong p hp)
+      · intro hp
+        exact hp.elim,
+    by
+      ext p
+      constructor
+      · intro hp
+        exact dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le hβ)
+          (by decide : (1 : Fin 4) ≠ 0) p
+          (((dihedralRowZ β₂ γc Lmax σs ζ hβ).slim.centres_subset hp).1)
+      · intro hp
+        exact hp.elim,
       C.toStageChainWithPlanes.row (by norm_num : (2 : ℝ) ≤ 1200)⟩
 
 end Dihedral

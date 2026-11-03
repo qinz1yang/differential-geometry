@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

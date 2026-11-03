@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Metric.Cylinder
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.Product
+public import DifferentialGeometry.Geometry.Metric.Cylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

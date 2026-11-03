@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

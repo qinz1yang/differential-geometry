@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
-import Mathlib.Tactic.GCongr
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 set_option autoImplicit false
 

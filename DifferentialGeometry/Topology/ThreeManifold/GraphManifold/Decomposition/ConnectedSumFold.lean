@@ -1,5 +1,22 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +38,7 @@ variable (M N Q : ConnectedClosedOrientedManifold.{u} 3)
     c.toBallChart.boundaryMap z = x ∧ d.toBallChart.boundaryMap (a.1 z) = y)
 
 include hcross in
-private theorem connectedSumFold_relation :
+theorem connectedSumFold_relation :
     ∀ x y, adjunctionRel c.toBallChart.boundaryMap
       (d.toBallChart.boundaryMap ∘ a.1) x y → Sum.elim fL fR x = Sum.elim fL fR y := by
   rintro x y ⟨z, h | h⟩
@@ -128,10 +145,16 @@ def connectedSumFoldDiffeomorph :
 
 theorem connectedSumFoldDiffeomorph_left (x : c.toBallChart.Punctured) :
     connectedSumFoldDiffeomorph M N Q c d a fL fR hcross hiL hiR hcover hsL hsR hsC
-      (ConnectedSumQuotient.inl c.toBallChart d.toBallChart a.1.toHomeomorph x) = fL x := rfl
+      (ConnectedSumQuotient.inl c.toBallChart d.toBallChart a.1.toHomeomorph x) = fL x := by
+  change connectedSumFold M N Q c d a fL fR hcross
+    (ConnectedSumQuotient.inl c.toBallChart d.toBallChart a.1.toHomeomorph x) = fL x
+  exact connectedSumFold_left M N Q c d a fL fR hcross x
 
 theorem connectedSumFoldDiffeomorph_right (x : d.toBallChart.Punctured) :
     connectedSumFoldDiffeomorph M N Q c d a fL fR hcross hiL hiR hcover hsL hsR hsC
-      (ConnectedSumQuotient.inr c.toBallChart d.toBallChart a.1.toHomeomorph x) = fR x := rfl
+      (ConnectedSumQuotient.inr c.toBallChart d.toBallChart a.1.toHomeomorph x) = fR x := by
+  change connectedSumFold M N Q c d a fL fR hcross
+    (ConnectedSumQuotient.inr c.toBallChart d.toBallChart a.1.toHomeomorph x) = fR x
+  exact connectedSumFold_right M N Q c d a fL fR hcross x
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

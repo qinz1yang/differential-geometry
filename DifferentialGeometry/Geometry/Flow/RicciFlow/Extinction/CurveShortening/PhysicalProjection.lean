@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.CurveProjection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalCoordinates
+module
+
+public import DifferentialGeometry.Analysis.Calculus.CurveProjection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalCoordinates
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory

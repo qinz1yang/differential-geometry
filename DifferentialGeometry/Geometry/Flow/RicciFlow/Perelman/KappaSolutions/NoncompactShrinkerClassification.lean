@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactPointedLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerCover
-import DifferentialGeometry.Topology.Covering.CylinderQuotientModels
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactPointedLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerCover
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +25,7 @@ local notation "Cylinder" => S × ℝ
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance noncompactShrinkerClassificationSphereDimension :
+local instance noncompactShrinkerClassificationSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 universe u uE uH

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionManifoldFrontier
-import DifferentialGeometry.Analysis.Calculus.LoopExtension
-import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionManifoldFrontier
+public import DifferentialGeometry.Analysis.Calculus.LoopExtension
+public import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopy
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

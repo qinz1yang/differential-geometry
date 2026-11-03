@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
-import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
-import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

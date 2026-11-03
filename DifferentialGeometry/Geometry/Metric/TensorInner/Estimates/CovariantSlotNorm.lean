@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+
+@[expose] public section
 
 noncomputable section
 

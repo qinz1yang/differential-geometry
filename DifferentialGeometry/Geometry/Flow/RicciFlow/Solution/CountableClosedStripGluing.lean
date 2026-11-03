@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

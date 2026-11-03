@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
-import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
+
+@[expose] public section
 
 noncomputable section
 

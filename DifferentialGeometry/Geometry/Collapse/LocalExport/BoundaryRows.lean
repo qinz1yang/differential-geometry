@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThreshold
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPieces
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderFacePartition
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
+
+@[expose] public section
 
 set_option autoImplicit false
 

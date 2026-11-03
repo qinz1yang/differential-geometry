@@ -1,6 +1,20 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.Orientation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +30,7 @@ section ChartedSpace
 variable {ι : Type v} {H : Type*} [TopologicalSpace H] [Nonempty H]
 variable (M : ι → Type u) [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
 
-private def sigmaAtlas : Set (OpenPartialHomeomorph (Σ i, M i) H) :=
+def sigmaAtlas : Set (OpenPartialHomeomorph (Σ i, M i) H) :=
   ⋃ i, (fun e : OpenPartialHomeomorph (M i) H =>
     e.lift_openEmbedding (IsOpenEmbedding.sigmaMk (i := i))) '' atlas H (M i)
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

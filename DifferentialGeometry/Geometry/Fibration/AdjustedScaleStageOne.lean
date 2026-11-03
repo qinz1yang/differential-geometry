@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
-import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
-import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
+public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
+public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

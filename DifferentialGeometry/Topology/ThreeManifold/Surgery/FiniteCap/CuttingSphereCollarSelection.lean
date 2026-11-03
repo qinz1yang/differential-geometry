@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereTwoSidedCollar
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereTwoSidedCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev CuttingSphereCollarSelection.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
   [LocallyPathConnectedSpace M] {precision : ι → ℝ}
 
@@ -16,7 +20,7 @@ theorem cuttingSphereTwoSidedCollar_component_eq (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M)
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    (b : ι × Bool) (y : S2) (t : ℝ) (ht : t ≤ 0) :
+    (b : ι × Bool) (y : CuttingSphereCollarSelection.S2) (t : ℝ) (ht : t ≤ 0) :
     ConnectedComponents.mk (⟨(cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t),
       (cuttingSphereTwoSidedCollar_mem_cutCore_iff hδ f hf hdisj b y t).mpr ht⟩ : cutCore f) =
       cuttingSphereComponent hδ f hf hdisj b := by
@@ -44,7 +48,7 @@ theorem cuttingSphereTwoSidedCollar_mem_selected_iff (hδ : ∀ i, 0 < precision
     (f : ∀ i : ι, bufferedCylinder (precision i) → M)
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    (R : Set (ConnectedComponents (cutCore f))) (b : ι × Bool) (y : S2) (t : ℝ) :
+    (R : Set (ConnectedComponents (cutCore f))) (b : ι × Bool) (y : CuttingSphereCollarSelection.S2) (t : ℝ) :
     (cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t) ∈
       (Subtype.val : cutCore f → M) '' retainedCore f R ↔
         t ≤ 0 ∧ cuttingSphereComponent hδ f hf hdisj b ∈ R := by

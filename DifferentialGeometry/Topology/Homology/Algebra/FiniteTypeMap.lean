@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Homology.QuasiIso
-import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
+module
+
+public import Mathlib.Algebra.Homology.QuasiIso
+public import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

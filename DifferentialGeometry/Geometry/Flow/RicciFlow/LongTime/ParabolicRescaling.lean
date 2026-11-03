@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaleTrace
-import DifferentialGeometry.Topology.Metric.Homothety
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaleTrace
+public import DifferentialGeometry.Topology.Metric.Homothety
+
+@[expose] public section
 
 set_option autoImplicit false
 

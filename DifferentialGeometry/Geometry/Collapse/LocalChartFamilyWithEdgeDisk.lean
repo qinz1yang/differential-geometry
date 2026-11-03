@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
-import DifferentialGeometry.Geometry.Metric.NormalizedCenter
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Metric.NormalizedCenter
+
+@[expose] public section
 
 set_option autoImplicit false
 

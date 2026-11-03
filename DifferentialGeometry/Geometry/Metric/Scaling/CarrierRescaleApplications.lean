@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

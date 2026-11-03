@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeAlgebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciActionExpression
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.CanonicalCurvatureEvolution
-import DifferentialGeometry.Geometry.Neck.CurvatureExpression
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciActionExpression
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

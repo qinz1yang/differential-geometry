@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Splitting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.AlongGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Splitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.AlongGeodesic
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,12 +21,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private absolutelyContinuous_truncate from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (absolutelyContinuous_truncate)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stage_time_membership_of_action_eq_cost)
-open private mem_regularizedStage_Ioo from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private mem_Ioo_of_mem_stageDomain from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Ioo_of_mem_stageDomain)
 
 universe u
 

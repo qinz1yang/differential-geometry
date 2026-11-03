@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+@[expose] public section
 
 noncomputable section
 open Set

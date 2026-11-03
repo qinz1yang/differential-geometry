@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
+
+@[expose] public section
 
 set_option autoImplicit false
 

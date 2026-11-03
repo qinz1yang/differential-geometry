@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
-import DifferentialGeometry.Geometry.Comparison.EndpointEnlargement
-import DifferentialGeometry.Topology.MetricSpace.AlmostMinimum
-import DifferentialGeometry.Topology.MetricSpace.IsometricBufferSegment
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
+public import DifferentialGeometry.Geometry.Comparison.EndpointEnlargement
+public import DifferentialGeometry.Topology.MetricSpace.AlmostMinimum
+public import DifferentialGeometry.Topology.MetricSpace.IsometricBufferSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

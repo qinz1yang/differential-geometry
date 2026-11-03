@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTargetEmbedding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
-import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
-import DifferentialGeometry.Geometry.Fibration.ProductChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTargetEmbedding
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
+public import DifferentialGeometry.Geometry.Fibration.ProductChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySectionalPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureNormFromScalarBound
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySectionalPrefix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureNormFromScalarBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

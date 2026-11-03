@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

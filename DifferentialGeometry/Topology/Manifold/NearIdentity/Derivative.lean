@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+module
+
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
+
+@[expose] public section
 
 set_option autoImplicit false
 

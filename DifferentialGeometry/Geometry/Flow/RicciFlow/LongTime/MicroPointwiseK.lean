@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventuallyLinkedCanonicalWindows
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventuallyLinkedCanonicalWindows
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
-import DifferentialGeometry.Analysis.Calculus.SeedWindowConstants
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
+public import DifferentialGeometry.Analysis.Calculus.SeedWindowConstants
+
+@[expose] public section
 
 set_option autoImplicit false
 

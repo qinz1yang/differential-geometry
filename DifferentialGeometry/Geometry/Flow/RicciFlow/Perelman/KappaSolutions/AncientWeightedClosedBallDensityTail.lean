@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientUniformWeightedDensityTail
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientUniformWeightedDensityTail
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,19 +21,19 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance closedBallTailTopology
+local instance AncientWeightedClosedBallDensityTail.closedBallTailTopology
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     TopologicalSpace F.M := F.topology
-private local instance closedBallTailCharted
+local instance AncientWeightedClosedBallDensityTail.closedBallTailCharted
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     ChartedSpace H F.M := F.charted
-private local instance closedBallTailSmooth
+local instance AncientWeightedClosedBallDensityTail.closedBallTailSmooth
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     IsManifold I ∞ F.M := F.smooth
-private local instance closedBallTailT2
+local instance AncientWeightedClosedBallDensityTail.closedBallTailT2
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     T2Space F.M := F.t2
-private local instance closedBallTailSigma
+local instance AncientWeightedClosedBallDensityTail.closedBallTailSigma
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 private local instance closedBallTailMeasurable

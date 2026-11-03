@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcFamilyPseudoIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryPseudoIsotopy
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcFamilyPseudoIsotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryPseudoIsotopy
+
+@[expose] public section
 
 open Set
 

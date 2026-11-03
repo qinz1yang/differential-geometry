@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceCompactness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceMorse
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCover
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCover
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceCompactness
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceMorse
+
+@[expose] public section
 
 set_option autoImplicit false
 

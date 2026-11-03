@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
-import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,9 +3,33 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Finset.Lattice.Basic
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Prod.Lex
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -358,7 +382,7 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
     _ = Bool.xor sideV (ε.parity a w) := rfl
 
 open Classical in
-private noncomputable def coveringOrientationVertexKey
+noncomputable def coveringOrientationVertexKey
     (z : EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :
     E ×ₗ EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))) := by
   let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
@@ -368,7 +392,7 @@ private noncomputable def coveringOrientationVertexKey
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] [TopologicalSpace X'] in
-private theorem coveringOrientationVertexKey_injective :
+theorem coveringOrientationVertexKey_injective :
     Function.Injective (coveringOrientationVertexKey (K := K) (p := p)) := by
   intro x y hxy
   have h := congrArg (fun z => (ofLex z).2) hxy
@@ -376,7 +400,7 @@ private theorem coveringOrientationVertexKey_injective :
 
 open Classical in
 @[instance_reducible]
-private noncomputable def coveringOrientationVertexOrder :
+noncomputable def coveringOrientationVertexOrder :
     LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) := by
   let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
   let _ : LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
@@ -407,7 +431,7 @@ private theorem coveringOrientationVertexOrder_lt_iff
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
-private theorem coveringBaseVertex_injective_on_geometricFace
+theorem coveringBaseVertex_injective_on_geometricFace
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) :
     Set.InjOn (coveringBaseVertex K p) (q : Set _) := by
@@ -417,7 +441,7 @@ private theorem coveringBaseVertex_injective_on_geometricFace
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
-private theorem coveringBaseFace_mem
+theorem coveringBaseFace_mem
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) :
     q.image (coveringBaseVertex K p) ∈ K.faces := by
@@ -488,7 +512,7 @@ private theorem coveringIncidenceIndex
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
-private theorem coveringSimplexBoundaryCoefficient
+theorem coveringSimplexBoundaryCoefficient
     {q f : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) (hfq : f ⊆ q)
     (hcard : f.card + 1 = q.card) :
@@ -544,7 +568,7 @@ private theorem coveringSimplexBoundaryCoefficient
         (f.image (coveringBaseVertex K p)) := by rw [hfBase]
 
 open Classical in
-private noncomputable def SimplicialBoolCocycle.coveringFaceAnchor
+noncomputable def SimplicialBoolCocycle.coveringFaceAnchor
     (ε : SimplicialBoolCocycle K)
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card
       (coveringVertex K ε.toBoolCocycle.toFiberBundleCore.proj))))}
@@ -606,12 +630,12 @@ private theorem SimplicialBoolCocycle.mem_chosenCoveringFaceSource_of_point_mem
     ε.toBoolCocycle.toFiberBundleCore.proj hwv
   exact hwv' ▸ hw
 
-private def orientationSheetSign : Bool → ℤ
+def orientationSheetSign : Bool → ℤ
   | false => 1
   | true => -1
 
 open Classical in
-private noncomputable def orientationCocycleCoveringSign
+noncomputable def orientationCocycleCoveringSign
     {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary n K)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s))
@@ -629,7 +653,7 @@ private noncomputable def orientationCocycleCoveringSign
   else 0
 
 open Classical in
-private theorem orientationCocycleCoveringSign_eq_of_point_mem
+theorem orientationCocycleCoveringSign_eq_of_point_mem
     {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary n K)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s))
@@ -695,7 +719,7 @@ private theorem orientationCocycleCoveringSign_eq_of_point_mem
   simpa only [a, B, p, ε] using hflip'
 
 open Classical in
-private theorem orientationCocycleCoveringSign_eq_one_or_neg_one
+theorem orientationCocycleCoveringSign_eq_one_or_neg_one
     {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary n K)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s))
@@ -728,7 +752,7 @@ private theorem orientationCocycleCoveringSign_eq_one_or_neg_one
 
 open Classical in
 omit [Finite K.faces] in
-private theorem coveringBaseFace_injective_of_inter_nonempty
+theorem coveringBaseFace_injective_of_inter_nonempty
     (hp : IsCoveringMap p)
     {q r : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) (hr : r ∈ (coveringComplex K p).faces)

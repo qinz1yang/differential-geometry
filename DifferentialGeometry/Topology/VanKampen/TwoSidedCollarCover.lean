@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

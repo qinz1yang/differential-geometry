@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorSpec
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorSpec
+
+@[expose] public section
 
 set_option autoImplicit false
 

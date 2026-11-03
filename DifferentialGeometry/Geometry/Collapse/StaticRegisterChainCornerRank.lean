@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimCornerDescent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRankPrim
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimCornerDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRankPrim
+
+@[expose] public section
 
 set_option autoImplicit false
 

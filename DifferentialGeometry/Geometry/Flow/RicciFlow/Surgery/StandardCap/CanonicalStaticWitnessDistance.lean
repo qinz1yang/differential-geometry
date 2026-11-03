@@ -1,5 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMapDistanceNormalized
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMapDistanceNormalized
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,16 +25,9 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) :=
-  radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
-    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
-  radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
+abbrev CanonicalStaticWitnessDistance.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : Fact (Module.finrank ℝ CanonicalStaticWitnessDistance.E3 = 2 + 1) := ⟨by simp⟩
+attribute [local instance] quotientChartedSpace quotientIsManifold quotientT2Space
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

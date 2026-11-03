@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
+public import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

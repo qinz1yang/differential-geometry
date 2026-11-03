@@ -1,6 +1,10 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,13 +21,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardParabolicSequence.E3 := EuclideanSpace ℝ (Fin 3)
 
-open private standard_late_slab_spatial_noncollapse nonempty_standard_tangent_orientation
-  PartialStandardSolution.phiAlmostNonnegative from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
+open DifferentialGeometry.RicciFlow (standard_late_slab_spatial_noncollapse nonempty_standard_tangent_orientation)
+open DifferentialGeometry.RicciFlow.PartialStandardSolution (phiAlmostNonnegative)
 
-private theorem standard_parabolic_window (S : PartialStandardSolution) {t B : ℝ}
+theorem standard_parabolic_window (S : PartialStandardSolution) {t B : ℝ}
     (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) :
     Icc (-(B / 2)) 0 ⊆ (parabolicInterval (lifetimeInterval S.lifetime S.lifetime_pos) t B ht).carrier ∧
     Ioo (-(B / 2)) 0 ⊆ (parabolicInterval (lifetimeInterval S.lifetime S.lifetime_pos) t B ht).regular := by
@@ -38,10 +41,10 @@ private theorem standard_parabolic_window (S : PartialStandardSolution) {t B : �
     fun s hs => (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos _).mpr
       (hdom s ⟨hs.1.le, hs.2.le⟩)⟩
 
-private def standardNormalizedSource (S : PartialStandardSolution) (t B : ℝ)
-    (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : E3) :
+def standardNormalizedSource (S : PartialStandardSolution) (t B : ℝ)
+    (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : StandardParabolicSequence.E3) :
     PointedFlowData (𝓡 3) (RealTimeInterval.closed (-(B / 2)) 0 (by linarith)) := {
-  M := E3
+  M := StandardParabolicSequence.E3
   basepoint := p
   S := (parabolicSolution S.toSolutionOn t B hB ht).timeRestrict
     (RealTimeInterval.closed (-(B / 2)) 0 (by linarith))
@@ -50,37 +53,37 @@ private def standardNormalizedSource (S : PartialStandardSolution) (t B : ℝ)
     (standard_parabolic_window S ht hB htlate).1 (standard_parabolic_window S ht hB htlate).2 }
 
 def standardParabolicSequence (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) : FlowSequence := {
   interval i := RealTimeInterval.closed (-(B / 2)) 0 (by linarith)
   term i := standardNormalizedSource (S i) (time i) B (htime i).1 hB (htime i).2.1 (point i) }
 
 @[simp] theorem standardParabolicSequence_basepoint (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) :
     ((standardParabolicSequence B hB S time point htime).term i).basepoint = point i := rfl
 
 @[simp] theorem standardParabolicSequence_metric (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) (s : ℝ) :
     ((standardParabolicSequence B hB S time point htime).term i).S.base.metric s =
       scaleMetric B hB ((S i).metric (time i + s / B)) := rfl
 
 @[simp] theorem standardParabolicSequence_carrier (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) :
     ((standardParabolicSequence B hB S time point htime).interval i).carrier =
       Icc (-(B / 2)) 0 := rfl
 
 @[simp] theorem standardParabolicSequence_regular (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) :
     ((standardParabolicSequence B hB S time point htime).interval i).regular =
       Ioo (-(B / 2)) 0 := rfl
 
 @[simp] theorem standardParabolicSequence_scalar (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
-    (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) (s : ℝ) (x : E3) :
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
+    (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) (s : ℝ) (x : StandardParabolicSequence.E3) :
     ((standardParabolicSequence B hB S time point htime).term i).S.scalar s x =
       B⁻¹ * metricScalarAt ((S i).metric (time i + s / B)) x := by
   change (parabolicSolution (S i).toSolutionOn (time i) B hB (htime i).1).scalar s x = _
@@ -88,7 +91,7 @@ def standardParabolicSequence (B : ℝ) (hB : 0 < B)
   rfl
 
 private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1)
     (hpoint : ∀ i, metricScalarAt ((S i).metric (time i)) (point i) = B) :
     let X := standardParabolicSequence B hB S time point htime
@@ -106,7 +109,7 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     (standard_parabolic_window (S i) (htime i).1 hB (htime i).2.1).1 hs
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
-    change ConnectedSpace E3
+    change ConnectedSpace StandardParabolicSequence.E3
     infer_instance
   · intro i s hs
     exact ((S i).complete _ (hdom i s hs)).scaleMetric B hB |>.complete
@@ -162,9 +165,9 @@ private theorem standard_parabolic_inverse_bound {eps B Q : ℝ}
   nlinarith only [hfour]
 
 private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSolution)
-    (t B : ℝ) (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : E3)
-    (o : Surgery.Topology.TangentOrientationSection E3) {eps s : ℝ}
-    (heps : 0 < eps) (heB : 2 / eps ≤ B) (hs : s ∈ Icc (-(B / 4)) 0) (x : E3)
+    (t B : ℝ) (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : StandardParabolicSequence.E3)
+    (o : Surgery.Topology.TangentOrientationSection StandardParabolicSequence.E3) {eps s : ℝ}
+    (heps : 0 < eps) (heB : 2 / eps ≤ B) (hs : s ∈ Icc (-(B / 4)) 0) (x : StandardParabolicSequence.E3)
     (hx : 2 ≤ (standardNormalizedSource S t B ht hB htlate p).S.scalar s x)
     (hw : OrientedWitness S.toSolutionOn o eps standardModelKappa x (t + s / B)) :
     OrientedWitness (standardNormalizedSource S t B ht hB htlate p).S
@@ -186,7 +189,7 @@ private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSol
 theorem exists_standard_parabolic_sequence_model_threshold
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
     ∃ B₀ : ℝ, 0 < B₀ ∧ ∀ B : ℝ, B₀ ≤ B →
-      ∀ (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3),
+      ∀ (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3),
         ∀ htime : (∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1),
         (∀ i, metricScalarAt ((S i).metric (time i)) (point i) = B) →
         ∃ hB : 0 < B,

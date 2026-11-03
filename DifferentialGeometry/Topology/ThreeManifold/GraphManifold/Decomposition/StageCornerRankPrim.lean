@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerComponent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerLocal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerComponent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerLocal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCurvatureDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderFixedModels
-import DifferentialGeometry.Geometry.Curvature.Cylinder.CylinderNullPlane
-import DifferentialGeometry.Topology.Covering.TwoPointDeckHomeomorphs
-import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCurvatureDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderFixedModels
+public import DifferentialGeometry.Geometry.Curvature.Cylinder.CylinderNullPlane
+public import DifferentialGeometry.Topology.Covering.TwoPointDeckHomeomorphs
+public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +29,7 @@ local notation "Cylinder" => S × ℝ
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance cylinderBranchSphereDimension :
+local instance cylinderBranchSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 universe u uE uH

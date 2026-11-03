@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
@@ -28,7 +32,7 @@ variable [IsManifold I 1 M]
 variable [T3Space M] [ConnectedSpace M] [CompactSpace M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance EarlyTime.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

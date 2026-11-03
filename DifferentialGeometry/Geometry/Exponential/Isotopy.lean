@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.GlobalDiffeomorphism
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
-import DifferentialGeometry.Geometry.Exponential.TransferFieldIsotopyWithoutSpeed
+module
+
+public import DifferentialGeometry.Geometry.Exponential.TransferFieldIsotopyWithoutSpeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

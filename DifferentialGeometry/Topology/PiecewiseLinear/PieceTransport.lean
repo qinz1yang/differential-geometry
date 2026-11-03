@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
+
+@[expose] public section
 
 open Set
 

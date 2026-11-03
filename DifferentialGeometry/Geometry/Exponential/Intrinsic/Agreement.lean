@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
+module
+
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
+
+@[expose] public section
 
 noncomputable section
 

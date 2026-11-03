@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.TwoEndedCylinder.ClosedCover
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinderCover
+module
+
+public import DifferentialGeometry.Topology.Attachment.TwoEndedCylinder.ClosedCover
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinderCover
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,8 +12,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev ConnectingCylinderQuotient.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ConnectingCylinderQuotient.S2 := Metric.sphere (0 : ConnectingCylinderQuotient.E3) 1
 
 universe u v
 
@@ -19,9 +23,9 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (d : OrientedBallChart N.toClosedOrientedManifold) (a : BoundaryAttachment)
 
 theorem exists_outer_caps_cylinder_homeomorph :
-    let endMap : S2 ⊕ S2 → S2 × unitInterval :=
+    let endMap : ConnectingCylinderQuotient.S2 ⊕ ConnectingCylinderQuotient.S2 → ConnectingCylinderQuotient.S2 × unitInterval :=
       Sum.elim (fun z => (z, 0)) (fun z => (z, 1))
-    let attaching : S2 ⊕ S2 → outerPunctured c ⊕ outerPunctured d :=
+    let attaching : ConnectingCylinderQuotient.S2 ⊕ ConnectingCylinderQuotient.S2 → outerPunctured c ⊕ outerPunctured d :=
       Sum.map (outerLeftBoundary c) (outerRightBoundary d a)
     ∃ H : AdjunctionSpace endMap attaching ≃ₜ
         (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier,
@@ -39,7 +43,7 @@ theorem exists_outer_caps_cylinder_homeomorph :
   let f₁ : C(outerPunctured d,
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier) :=
     ⟨outerRight c d a, (isClosedEmbedding_outerRight c d a).continuous⟩
-  let T : C(S2 × unitInterval,
+  let T : C(ConnectingCylinderQuotient.S2 × unitInterval,
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier) :=
     ⟨connectingCylinder c d a, continuous_connectingCylinder c d a⟩
   have hcov : range T ∪ (range f₀ ∪ range f₁) = univ :=
@@ -63,11 +67,11 @@ theorem contMDiff_connectingCylinder_interior :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩
     letI : ChartedSpace ℝ (Ioo (0 : ℝ) 1) := U.instChartedSpace
     ContMDiff ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) ∞
-      (fun q : S2 × Ioo (0 : ℝ) 1 =>
+      (fun q : ConnectingCylinderQuotient.S2 × Ioo (0 : ℝ) 1 =>
         connectingCylinder c d a (q.1, ⟨q.2.val, q.2.property.1.le, q.2.property.2.le⟩)) := by
   let U : TopologicalSpace.Opens ℝ := ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩
   let : ChartedSpace ℝ (Ioo (0 : ℝ) 1) := U.instChartedSpace
-  let phi : S2 × Ioo (0 : ℝ) 1 → connectingCylinderDomain := fun q =>
+  let phi : ConnectingCylinderQuotient.S2 × Ioo (0 : ℝ) 1 → connectingCylinderDomain := fun q =>
     ⟨(q.1, q.2.val), mem_univ _, by constructor <;> linarith [q.2.property.1, q.2.property.2]⟩
   have hphi : ContMDiff ((𝓡 2).prod 𝓘(ℝ)) ((𝓡 2).prod 𝓘(ℝ)) ∞ phi := by
     apply (ContMDiff.subtypeVal_comp_iff connectingCylinderDomain _).mp
@@ -79,7 +83,7 @@ variable {P : Type*} [TopologicalSpace P]
 
 theorem exists_homeomorph_of_outer_caps_cylinder_cover
     (f₀ : C(outerPunctured c, P)) (f₁ : C(outerPunctured d, P))
-    (T : C(S2 × unitInterval, P))
+    (T : C(ConnectingCylinderQuotient.S2 × unitInterval, P))
     (hf₀ : _root_.Topology.IsClosedEmbedding f₀)
     (hf₁ : _root_.Topology.IsClosedEmbedding f₁)
     (hT : _root_.Topology.IsClosedEmbedding T)

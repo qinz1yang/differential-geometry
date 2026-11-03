@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+
+@[expose] public section
 
 noncomputable section
 

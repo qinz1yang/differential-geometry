@@ -1,14 +1,23 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalLocalArcs
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalHeight
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalTransversality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalLocalArcs
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalHeight
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalTransversality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.Algebra.Module.Torsion.Prod
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

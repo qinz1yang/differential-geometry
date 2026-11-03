@@ -1,16 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Contraction
-import DifferentialGeometry.Geometry.TensorField.Alternating.ContractionSubbundle
-import DifferentialGeometry.Analysis.LinearAlgebra.Intertwining
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
+public import DifferentialGeometry.Geometry.TensorField.Alternating.ContractionSubbundle
+public import DifferentialGeometry.Analysis.LinearAlgebra.Intertwining
+
+@[expose] public section
 
 set_option autoImplicit false
 

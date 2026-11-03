@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

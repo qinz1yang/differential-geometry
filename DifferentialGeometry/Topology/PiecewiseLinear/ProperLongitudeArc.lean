@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CutCircleArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CutCircleArc
+
+@[expose] public section
 
 open Set
 

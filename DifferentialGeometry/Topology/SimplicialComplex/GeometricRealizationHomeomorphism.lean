@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Category.TopCat.PushoutInjectivity
-import DifferentialGeometry.Topology.SimplicialComplex.EmptyRealization
-import DifferentialGeometry.Topology.SimplicialComplex.FiniteFaceInduction
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricInclusion
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedGeometricCell
-import DifferentialGeometry.Topology.SimplicialSet.Compactness
+module
+
+public import DifferentialGeometry.Topology.Category.TopCat.PushoutInjectivity
+public import DifferentialGeometry.Topology.SimplicialComplex.EmptyRealization
+public import DifferentialGeometry.Topology.SimplicialComplex.FiniteFaceInduction
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricInclusion
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedGeometricCell
+public import DifferentialGeometry.Topology.SimplicialSet.Compactness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

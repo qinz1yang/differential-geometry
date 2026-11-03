@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientationReduction
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleOrientationClosure
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientationReduction
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleOrientationClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

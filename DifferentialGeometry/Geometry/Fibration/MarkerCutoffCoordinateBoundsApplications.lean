@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
-import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
-import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+module
+
+public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+
+@[expose] public section
 
 set_option autoImplicit false
 

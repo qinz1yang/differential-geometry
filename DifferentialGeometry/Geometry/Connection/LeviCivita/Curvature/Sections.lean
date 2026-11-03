@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
+public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AxisSeparation
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.AxisSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

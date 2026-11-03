@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiring
-import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

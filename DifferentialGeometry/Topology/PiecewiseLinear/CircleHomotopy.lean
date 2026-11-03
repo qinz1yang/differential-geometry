@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

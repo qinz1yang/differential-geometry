@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.RegularBaseTime
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.RegularBaseTime
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
-import DifferentialGeometry.Geometry.Collapse.MetricRank.SplittingOfThinProduct
+module
+
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.SplittingOfThinProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory InnerProductSpace DifferentialGeometry.Analysis

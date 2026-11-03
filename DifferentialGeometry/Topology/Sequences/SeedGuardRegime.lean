@@ -1,5 +1,9 @@
-import Mathlib.Tactic
-import DifferentialGeometry.Topology.Sequences.GuardRegime
+module
+
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.Sequences.GuardRegime
+
+@[expose] public section
 
 set_option autoImplicit false
 

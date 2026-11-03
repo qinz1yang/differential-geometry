@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseCovariantDerivativeComponents.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.LocalDiffeomorphism
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseCovariantDerivativeComponents.BoundedGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.LocalDiffeomorphism
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

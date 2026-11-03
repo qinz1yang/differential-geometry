@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Tactic.Module
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Convex.Convolution
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
-import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
-import DifferentialGeometry.Analysis.Integration.Fatou
-import DifferentialGeometry.Analysis.Integration.Integral.Convergence
+module
+
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Tactic.Module
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Convex.Convolution
+public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
+public import DifferentialGeometry.Analysis.Integration.Fatou
+public import DifferentialGeometry.Analysis.Integration.Integral.Convergence
+
+@[expose] public section
 
 section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistortion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionTower
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionTower
+
+@[expose] public section
 
 set_option autoImplicit false
 

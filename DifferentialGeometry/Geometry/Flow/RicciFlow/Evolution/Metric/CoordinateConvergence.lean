@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.RemainderConvexBounds
-import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.FirstOrderPathBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
+public import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -35,7 +37,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance FirstOrderFifthOrderBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private lemma shifted_three_sq_le (a : ℕ → ℝ) :
     ∑ j ∈ Finset.range 3, a (1 + j) ^ 2 ≤

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormal
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

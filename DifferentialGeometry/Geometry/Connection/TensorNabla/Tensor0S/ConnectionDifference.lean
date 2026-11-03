@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
-import DifferentialGeometry.Geometry.TensorField.OutputLowering
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+
+@[expose] public section
 
 set_option autoImplicit false
 

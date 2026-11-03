@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Algebraic.RicciBounds
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.RicciBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

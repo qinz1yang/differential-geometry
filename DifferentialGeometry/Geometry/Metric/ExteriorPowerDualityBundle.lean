@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerDuality
+module
+
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerDuality
+public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+
+@[expose] public section
 
 noncomputable section
 

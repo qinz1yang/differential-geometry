@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Homotopy
-import DifferentialGeometry.Geometry.Metric.Isometry.Descent
-import DifferentialGeometry.Topology.Homotopy.OrbitQuotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Homotopy
+public import DifferentialGeometry.Geometry.Metric.Isometry.Descent
+public import DifferentialGeometry.Topology.Homotopy.OrbitQuotient
+
+@[expose] public section
 
 noncomputable section
 

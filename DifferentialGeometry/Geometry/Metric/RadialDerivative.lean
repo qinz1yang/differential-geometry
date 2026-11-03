@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Add
-import DifferentialGeometry.Geometry.Metric.RadialField
-import DifferentialGeometry.Analysis.Calculus.NormDerivative
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Geometry.Metric.RadialField
+public import DifferentialGeometry.Analysis.Calculus.NormDerivative
+
+@[expose] public section
 
 noncomputable section
 

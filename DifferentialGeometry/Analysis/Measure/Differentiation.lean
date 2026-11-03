@@ -1,4 +1,8 @@
-import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+module
+
+public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+
+@[expose] public section
 
 noncomputable section
 

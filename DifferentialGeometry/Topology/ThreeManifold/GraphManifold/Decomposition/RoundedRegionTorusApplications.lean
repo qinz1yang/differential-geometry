@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormMeasure
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorus
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormMeasure
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorus
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,44 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,8 +52,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev PM := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
+abbrev CanonicalRetainedMetric.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev PM := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 def neckRetainedCollarHomeomorph (δ : ℝ) :
@@ -44,8 +82,8 @@ theorem neckRetainedCollar_isManifold {δ : ℝ} (hδ : 0 < δ) :
   let := halfClosedInterval_isManifold (inv_pos.mpr hδ)
   let : ChartedSpace PM (neckRetainedCollar δ) :=
     chartedSpaceOfHomeomorph (neckRetainedCollarHomeomorph δ)
-  let : IsManifold IR ∞ (neckRetainedCollar δ) :=
-    isManifoldOfHomeomorph IR (neckRetainedCollarHomeomorph δ)
+  let : IsManifold CanonicalRetainedMetric.IR ∞ (neckRetainedCollar δ) :=
+    isManifoldOfHomeomorph CanonicalRetainedMetric.IR (neckRetainedCollarHomeomorph δ)
   exact euclideanHalfSpaceProd_isManifold (neckRetainedCollar δ)
 
 def neckRetainedCollarDiffeomorph {δ : ℝ} (hδ : 0 < δ) :
@@ -56,23 +94,23 @@ def neckRetainedCollarDiffeomorph {δ : ℝ} (hδ : 0 < δ) :
   letI := halfClosedInterval_isManifold (inv_pos.mpr hδ)
   letI : ChartedSpace PM (neckRetainedCollar δ) :=
     chartedSpaceOfHomeomorph (neckRetainedCollarHomeomorph δ)
-  letI : IsManifold IR ∞ (neckRetainedCollar δ) :=
-    isManifoldOfHomeomorph IR (neckRetainedCollarHomeomorph δ)
+  letI : IsManifold CanonicalRetainedMetric.IR ∞ (neckRetainedCollar δ) :=
+    isManifoldOfHomeomorph CanonicalRetainedMetric.IR (neckRetainedCollarHomeomorph δ)
   letI := euclideanHalfSpaceProdChartedSpace (neckRetainedCollar δ)
   exact
     { toEquiv := (neckRetainedCollarHomeomorph δ).toEquiv
       contMDiff_toFun :=
-        (contMDiff_chartedSpaceTransHomeomorph_source_iff IR (𝓡∂ 3)
+        (contMDiff_chartedSpaceTransHomeomorph_source_iff CanonicalRetainedMetric.IR (𝓡∂ 3)
           euclideanHalfSpaceProdHomeomorph euclideanHalfSpaceProdCoordinates
-          euclideanHalfSpaceProdHomeomorph_model IR).mpr
+          euclideanHalfSpaceProdHomeomorph_model CanonicalRetainedMetric.IR).mpr
           (contMDiff_homeomorph_of_chartedSpaceOfHomeomorph
-            (neckRetainedCollarHomeomorph δ) IR ∞)
+            (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.IR ∞)
       contMDiff_invFun :=
-        (contMDiff_chartedSpaceTransHomeomorph_iff IR (𝓡∂ 3)
+        (contMDiff_chartedSpaceTransHomeomorph_iff CanonicalRetainedMetric.IR (𝓡∂ 3)
           euclideanHalfSpaceProdHomeomorph euclideanHalfSpaceProdCoordinates
-          euclideanHalfSpaceProdHomeomorph_model IR).mpr
+          euclideanHalfSpaceProdHomeomorph_model CanonicalRetainedMetric.IR).mpr
           (contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph
-            (neckRetainedCollarHomeomorph δ) IR ∞) }
+            (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.IR ∞) }
 
 theorem neckRetainedCollar_inclusion_isSmoothEmbedding {δ : ℝ} (hδ : 0 < δ) :
     letI := neckRetainedCollarChartedSpace hδ
@@ -82,20 +120,20 @@ theorem neckRetainedCollar_inclusion_isSmoothEmbedding {δ : ℝ} (hδ : 0 < δ)
   let := halfClosedInterval_isManifold (inv_pos.mpr hδ)
   let : ChartedSpace PM (neckRetainedCollar δ) :=
     chartedSpaceOfHomeomorph (neckRetainedCollarHomeomorph δ)
-  let : IsManifold IR ∞ (neckRetainedCollar δ) :=
-    isManifoldOfHomeomorph IR (neckRetainedCollarHomeomorph δ)
-  let Hd : neckRetainedCollar δ ≃ₘ⟮IR, IR⟯ Sphere 2 × Ico (0 : ℝ) δ⁻¹ :=
+  let : IsManifold CanonicalRetainedMetric.IR ∞ (neckRetainedCollar δ) :=
+    isManifoldOfHomeomorph CanonicalRetainedMetric.IR (neckRetainedCollarHomeomorph δ)
+  let Hd : neckRetainedCollar δ ≃ₘ⟮CanonicalRetainedMetric.IR, CanonicalRetainedMetric.IR⟯ Sphere 2 × Ico (0 : ℝ) δ⁻¹ :=
     { toEquiv := (neckRetainedCollarHomeomorph δ).toEquiv
       contMDiff_toFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph
-        (neckRetainedCollarHomeomorph δ) IR ∞
+        (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.IR ∞
       contMDiff_invFun := contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph
-        (neckRetainedCollarHomeomorph δ) IR ∞ }
-  have hp : IsSmoothEmbedding IR NeckCylinderModel ∞
+        (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.IR ∞ }
+  have hp : IsSmoothEmbedding CanonicalRetainedMetric.IR NeckCylinderModel ∞
       (Prod.map (id : Sphere 2 → Sphere 2) (Subtype.val : Ico (0 : ℝ) δ⁻¹ → ℝ)) :=
     (IsSmoothEmbedding.id (I := 𝓡 2) (M := Sphere 2)).prodMap
       (isSmoothEmbedding_halfClosedInterval_inclusion (inv_pos.mpr hδ))
   have hh := isSmoothEmbedding_diffeomorph_precomp _ hp Hd
-  exact (isSmoothEmbedding_chartedSpaceTransHomeomorph_source_iff IR (𝓡∂ 3)
+  exact (isSmoothEmbedding_chartedSpaceTransHomeomorph_source_iff CanonicalRetainedMetric.IR (𝓡∂ 3)
     euclideanHalfSpaceProdHomeomorph euclideanHalfSpaceProdCoordinates
     euclideanHalfSpaceProdHomeomorph_model NeckCylinderModel).mpr hh
 
@@ -105,12 +143,12 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CanonicalRetainedMetric.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+private local instance : Fact (Module.finrank ℝ CanonicalRetainedMetric.E3 = 2 + 1) := ⟨by simp⟩
+local instance CanonicalRetainedMetric.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace CanonicalRetainedMetric.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance CanonicalRetainedMetric.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

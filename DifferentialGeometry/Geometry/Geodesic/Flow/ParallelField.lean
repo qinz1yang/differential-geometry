@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+public import Mathlib.Geometry.Manifold.Instances.Icc
+
+@[expose] public section
 
 noncomputable section
 

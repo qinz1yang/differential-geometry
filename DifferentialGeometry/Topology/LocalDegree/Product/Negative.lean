@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.Product
-import DifferentialGeometry.Topology.LocalDegree.ReflectionDegree
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Product
+public import DifferentialGeometry.Topology.LocalDegree.ReflectionDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

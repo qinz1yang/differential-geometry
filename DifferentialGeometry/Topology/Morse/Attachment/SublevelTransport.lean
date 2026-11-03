@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
-import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
+module
+
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -252,7 +256,7 @@ theorem exists_morseRoundedSublevel_diffeomorph_upperSublevel_of_morseChart
     dsimp [d, e, invFun]
     exact (hDfix x hx_global).2
 
-private theorem no_criticalPointAt_above_c_of_uniqueCritical {m : ℕ} {H : Type}
+theorem no_criticalPointAt_above_c_of_uniqueCritical {m : ℕ} {H : Type}
     [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} (f : M → ℝ)
     (p : M) (c : ℝ) (hfp : f p = c) (a hlevel : ℝ)

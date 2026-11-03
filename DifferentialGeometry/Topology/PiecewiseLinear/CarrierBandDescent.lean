@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCarrierBandStep
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentMotionComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.RetainedTraceNonempty
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCarrierBandStep
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentMotionComposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.RetainedTraceNonempty
+
+@[expose] public section
 
 open Set Topology
 

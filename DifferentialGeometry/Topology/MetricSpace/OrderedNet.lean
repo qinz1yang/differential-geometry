@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Topology.MetricSpace.BoundedSeparated
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Topology.MetricSpace.BoundedSeparated
+
+@[expose] public section
 
 set_option autoImplicit false
 

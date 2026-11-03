@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.Nesting
-import DifferentialGeometry.Topology.SphereSeparation.OpenThreeSpace
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.Nesting
+public import DifferentialGeometry.Topology.SphereSeparation.OpenThreeSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

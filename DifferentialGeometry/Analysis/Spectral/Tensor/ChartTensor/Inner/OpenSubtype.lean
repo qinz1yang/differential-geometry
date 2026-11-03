@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.WithDensity
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold

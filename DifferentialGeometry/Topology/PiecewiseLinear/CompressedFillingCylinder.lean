@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsBallPairOfInteriorEssentialDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsBallPairOfInteriorEssentialDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+
+@[expose] public section
 
 open Set
 

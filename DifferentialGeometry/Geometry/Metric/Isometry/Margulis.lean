@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.Topology.Algebra.Group.Units
-import Mathlib.Topology.DiscreteSubset
-import DifferentialGeometry.Analysis.NormedRing.Zassenhaus
-import DifferentialGeometry.Geometry.Metric.Isometry.SmallDisplacement
+module
+
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Topology.Algebra.Group.Units
+public import Mathlib.Topology.DiscreteSubset
+public import DifferentialGeometry.Analysis.NormedRing.Zassenhaus
+public import DifferentialGeometry.Geometry.Metric.Isometry.SmallDisplacement
+
+@[expose] public section
 
 namespace MulAction
 

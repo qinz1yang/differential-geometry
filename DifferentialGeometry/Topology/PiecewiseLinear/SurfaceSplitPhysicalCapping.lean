@@ -3,12 +3,16 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Connected.Separation
-import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskAnnulus
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitRealization
+module
+
+public import DifferentialGeometry.Topology.Connected.Separation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskAnnulus
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitRealization
+
+@[expose] public section
 
 open Set Topology
 

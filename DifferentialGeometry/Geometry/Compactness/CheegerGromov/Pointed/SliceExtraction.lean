@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Topology.Manifold.Background
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

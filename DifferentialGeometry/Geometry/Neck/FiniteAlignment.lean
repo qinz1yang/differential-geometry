@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Affine.FiniteLineAlignment
-import DifferentialGeometry.Geometry.Curvature.LeastRicciOverlap
-import DifferentialGeometry.Geometry.Gradient.AffineCoordinate
-import DifferentialGeometry.Geometry.Gradient.SignedDifference
-import DifferentialGeometry.Geometry.Neck.Chart
+module
+
+public import DifferentialGeometry.Geometry.Affine.FiniteLineAlignment
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciOverlap
+public import DifferentialGeometry.Geometry.Gradient.AffineCoordinate
+public import DifferentialGeometry.Geometry.Gradient.SignedDifference
+public import DifferentialGeometry.Geometry.Neck.Chart
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

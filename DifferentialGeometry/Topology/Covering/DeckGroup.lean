@@ -1,6 +1,10 @@
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Metric.CoveringPullback
+module
+
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 

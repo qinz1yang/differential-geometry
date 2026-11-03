@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+module
+
+public import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold

@@ -1,56 +1,17 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BoundaryIsotopyFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionChartReading
-import DifferentialGeometry.Analysis.Calculus.CalculusBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.LoopSpace.FamilySphere
-import DifferentialGeometry.Topology.LoopSpace.RegularBounds
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.ODE.DiniComparison
-import DifferentialGeometry.Analysis.Calculus.DiniComparison
-import DifferentialGeometry.Analysis.ODE.Gronwall.ExponentialComparison
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BoundaryIsotopyFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionChartReading
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
+public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ExponentialComparison
+
+@[expose] public section
 
 noncomputable section
 

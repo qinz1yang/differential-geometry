@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
-import DifferentialGeometry.Topology.PiecewiseLinear.ImageSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
+public import DifferentialGeometry.Topology.PiecewiseLinear.ImageSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

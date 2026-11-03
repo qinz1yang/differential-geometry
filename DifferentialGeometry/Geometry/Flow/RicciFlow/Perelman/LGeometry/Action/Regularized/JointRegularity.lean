@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+
+@[expose] public section
 
 set_option autoImplicit false
 

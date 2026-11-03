@@ -1,11 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedAngles
-import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
-import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
-import DifferentialGeometry.Geometry.Comparison.PairedAngleDirections
-import DifferentialGeometry.Geometry.Metric.CompactAngularFrame
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedAngles
+public import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
+public import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleDirections
+public import DifferentialGeometry.Geometry.Metric.CompactAngularFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
-import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripLipschitz
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import DifferentialGeometry.Topology.EMetricSpace.Retraction
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
+public import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripLipschitz
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+
+@[expose] public section
 
 noncomputable section
 

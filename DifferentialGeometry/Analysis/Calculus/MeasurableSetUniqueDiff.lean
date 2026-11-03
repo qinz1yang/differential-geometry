@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+@[expose] public section
 
 noncomputable section
 

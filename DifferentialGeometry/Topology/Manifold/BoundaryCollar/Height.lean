@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
+
+@[expose] public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

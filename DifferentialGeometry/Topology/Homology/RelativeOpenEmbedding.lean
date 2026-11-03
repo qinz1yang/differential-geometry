@@ -1,5 +1,9 @@
-import Mathlib.Topology.Sets.Compacts
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+module
+
+public import Mathlib.Topology.Sets.Compacts
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+
+@[expose] public section
 
 noncomputable section
 

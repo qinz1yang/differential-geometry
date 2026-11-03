@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Set
 

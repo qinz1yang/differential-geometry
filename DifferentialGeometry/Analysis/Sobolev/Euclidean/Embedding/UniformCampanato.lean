@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
-import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
-import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
+public import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
+public import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.OpenPos
+
+@[expose] public section
 
 section
 

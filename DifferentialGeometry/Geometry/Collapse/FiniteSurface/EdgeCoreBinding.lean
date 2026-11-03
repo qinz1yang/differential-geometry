@@ -1,6 +1,16 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreLevelKernels
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RadialLength
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

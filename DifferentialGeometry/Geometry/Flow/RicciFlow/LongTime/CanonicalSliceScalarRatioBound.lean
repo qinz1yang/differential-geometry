@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HighCurvatureVolumeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HtraceU
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanTree
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HighCurvatureVolumeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HtraceU
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanTree
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance CanonicalSliceScalarRatioBound.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

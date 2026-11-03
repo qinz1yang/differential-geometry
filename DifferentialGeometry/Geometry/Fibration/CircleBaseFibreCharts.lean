@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.BaseImages
+module
+
+public import DifferentialGeometry.Geometry.Fibration.BaseImages
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

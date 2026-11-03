@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

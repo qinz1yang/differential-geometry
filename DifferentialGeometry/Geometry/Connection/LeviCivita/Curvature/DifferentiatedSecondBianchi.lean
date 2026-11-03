@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

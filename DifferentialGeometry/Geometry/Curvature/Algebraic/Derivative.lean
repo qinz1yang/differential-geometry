@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Analysis.Multilinear.SlotAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

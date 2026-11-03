@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.CurvatureReactionConjugate
-import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorPowerSelfAdjointPullback
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.CurvatureReactionConjugate
+public import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorPowerSelfAdjointPullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

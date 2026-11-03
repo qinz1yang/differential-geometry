@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

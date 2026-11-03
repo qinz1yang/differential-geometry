@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+
+@[expose] public section
 
 open Set Topology
 

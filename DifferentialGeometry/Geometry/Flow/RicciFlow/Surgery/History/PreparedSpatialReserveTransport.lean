@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryShiftTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,13 +18,11 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private castPoint castPoint_heq ball_mem_iff_of_metric_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular crossing_iff_of_translated_event from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
+open DifferentialGeometry.RicciFlow.Surgery (castPoint castPoint_heq ball_mem_iff_of_metric_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular crossing_iff_of_translated_event)
 open DifferentialGeometry.RicciFlow.Surgery (normSq_eq_of_metric_heq)
 open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
-open private own_threshold_native_tail_stageMetric from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
-open private regularCrossing_iff_of_samePresentation_heq controlled_ball_iff_of_prefix from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
+open DifferentialGeometry.RicciFlow.Surgery (own_threshold_native_tail_stageMetric)
+open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq controlled_ball_iff_of_prefix)
 
 structure ReserveShiftedTracePresentation
     (K J : ObservedHistory.{u}) (c : ℝ) (offset : ℕ) where
@@ -78,7 +81,7 @@ theorem stageIndex_stage (j : Fin (K.eventCount + 1)) :
     J.stage (A.stageIndex j) = K.stage j := A.stage_eq j
 
 include A in
-private theorem shift_nonneg : 0 ≤ c := by
+theorem shift_nonneg : 0 ≤ c := by
   have h := J.time_nonneg (A.stageIndex 0)
   rw [A.stageIndex_time, K.time_zero, zero_add] at h
   exact h
@@ -135,11 +138,11 @@ theorem sliceMetric_shift_heq (hhor : J.horizon = K.horizon + c)
   rw [A.activeStage_shift_eq]
   exact A.metric_heq (K.activeStage t) t (K.activeStage_mem t)
 
-private def sourceStage (j : Fin (J.eventCount + 1)) :
+def sourceStage (j : Fin (J.eventCount + 1)) :
     Fin (K.eventCount + 1) :=
   ⟨j.val - offset, by have := j.isLt; have := A.count_eq; omega⟩
 
-private theorem stageIndex_sourceStage (j : Fin (J.eventCount + 1)) (hj : offset ≤ j.val) :
+theorem stageIndex_sourceStage (j : Fin (J.eventCount + 1)) (hj : offset ≤ j.val) :
     A.stageIndex (A.sourceStage j) = j := by
   apply Fin.ext
   change offset + (j.val - offset) = j.val
@@ -151,7 +154,7 @@ private theorem sourceStage_stageIndex (j : Fin (K.eventCount + 1)) :
   change offset + j.val - offset = j.val
   omega
 
-private def pushTracePoint {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
+def pushTracePoint {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K first last hle p)
     (j : Fin (J.eventCount + 1)) (hf : A.stageIndex first ≤ j) (hl : j ≤ A.stageIndex last) :
     (J.stage j).Carrier := by
@@ -178,7 +181,7 @@ theorem pushTracePoint_heq {first last : Fin (K.eventCount + 1)} {hle : first �
   exact (castPoint_heq _ _).trans
     (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq B (A.sourceStage_stageIndex j) _ _ hf hl)
 
-private def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
+def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K first last hle p) :
     BackwardPointTrace J (A.stageIndex first) (A.stageIndex last)
       ((A.stageIndex_le_iff first last).mpr hle) (castPoint (A.stageIndex_stage last).symm p) where
@@ -206,7 +209,7 @@ private def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ las
     · exact A.pushTracePoint_heq B k.castSucc hkf (k.castSucc_lt_succ.le.trans hkl) _ _
     · exact A.pushTracePoint_heq B k.succ (hkf.trans k.castSucc_lt_succ.le) hkl _ _
 
-private def pullTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
+def pullTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
     {p : (K.stage last).Carrier}
     (B : BackwardPointTrace J (A.stageIndex first) (A.stageIndex last)
       ((A.stageIndex_le_iff first last).mpr hle) (castPoint (A.stageIndex_stage last).symm p)) :
@@ -245,7 +248,8 @@ private theorem traceEquiv_symm_point_heq {first last : Fin (K.eventCount + 1)} 
     (j : Fin (K.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last) :
     HEq (((A.traceEquiv first last hle p).symm B).point j hf hl)
       (B.point (A.stageIndex j) ((A.stageIndex_le_iff _ _).mpr hf)
-        ((A.stageIndex_le_iff _ _).mpr hl)) := castPoint_heq _ _
+        ((A.stageIndex_le_iff _ _).mpr hl)) := by
+  exact castPoint_heq _ _
 
 def timeTraceEquiv (hhor : J.horizon = K.horizon + c)
     (a t : Icc (0 : ℝ) K.horizon) (hat : a ≤ t) (p : (K.stageAt t).Carrier) :
@@ -257,8 +261,9 @@ def timeTraceEquiv (hhor : J.horizon = K.horizon + c)
       ((A.stageAt_shift_eq hhor t).symm ▸ p : (J.stageAt (A.shiftTime hhor t)).Carrier) :=
   (A.traceEquiv _ _ (K.activeStage_mono hat) p).trans
     (traceIndexEquiv (A.activeStage_shift_eq hhor a) (A.activeStage_shift_eq hhor t) _ _ _ _
-      ((castPoint_heq (A.stageAt_shift_eq hhor t).symm p).trans
-        (castPoint_heq (A.stageIndex_stage (K.activeStage t)).symm p).symm))
+      (by
+        exact (castPoint_heq (A.stageAt_shift_eq hhor t).symm p).trans
+          (castPoint_heq (A.stageIndex_stage (K.activeStage t)).symm p).symm))
 
 end ReserveShiftedTracePresentation
 

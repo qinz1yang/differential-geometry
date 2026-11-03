@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-import DifferentialGeometry.Geometry.Fibration.FirstGraphData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphData
+
+@[expose] public section
 
 set_option autoImplicit false
 

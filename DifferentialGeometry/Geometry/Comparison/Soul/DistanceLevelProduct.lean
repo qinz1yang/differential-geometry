@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

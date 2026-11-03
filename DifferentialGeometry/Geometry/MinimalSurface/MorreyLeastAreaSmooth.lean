@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastArea
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastArea
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

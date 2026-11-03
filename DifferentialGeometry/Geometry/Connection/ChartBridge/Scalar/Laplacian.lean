@@ -1,9 +1,12 @@
-import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Operator.Hessian.Realization
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

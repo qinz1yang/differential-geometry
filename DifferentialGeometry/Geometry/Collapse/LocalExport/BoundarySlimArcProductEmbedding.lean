@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimStandardFibre
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimStandardFibre
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

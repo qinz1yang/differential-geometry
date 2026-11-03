@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.DerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.DerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+
+@[expose] public section
 
 noncomputable section
 

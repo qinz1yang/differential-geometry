@@ -3,11 +3,15 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
-import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
+public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

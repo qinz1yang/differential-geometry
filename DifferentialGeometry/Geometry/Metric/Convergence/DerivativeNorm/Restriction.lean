@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

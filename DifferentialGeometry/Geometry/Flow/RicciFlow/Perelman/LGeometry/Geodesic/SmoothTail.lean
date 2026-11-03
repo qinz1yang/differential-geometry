@@ -1,7 +1,15 @@
-import Mathlib.Analysis.Calculus.Taylor
-import DifferentialGeometry.Analysis.ODE.Uniqueness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import Mathlib.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Analysis.TimeInterval
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 noncomputable section
 

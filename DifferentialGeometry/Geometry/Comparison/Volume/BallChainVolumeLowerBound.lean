@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+
+@[expose] public section
 
 set_option autoImplicit false
 

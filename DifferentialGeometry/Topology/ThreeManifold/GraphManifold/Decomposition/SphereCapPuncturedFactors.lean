@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCapping
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCappingCore
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCapping
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapComponents
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCappingCore
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,13 +23,13 @@ variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C) (D : C.Compon
 def sphereCapPuncturedFactor (j : Fin D.count) : Set B.sphereCapCarrier.Carrier :=
   (B.sphereCapComponents D).piece j ∩ B.sphereCapRelativeCapping.capInteriorImageᶜ
 
-private def puncturedFactorForward (j : Fin D.count) (x : D.piece j) :
+def puncturedFactorForward (j : Fin D.count) (x : D.piece j) :
     B.sphereCapPuncturedFactor D j :=
   ⟨B.sphereCapCore x.val,
     (B.sphereCapComponents_core_mem D j x.val).mpr x.property,
     B.sphereCapRelativeCapping.core_range_eq_capInteriorImage_compl.subset ⟨x.val, rfl⟩⟩
 
-private def puncturedFactorInverse (j : Fin D.count)
+def puncturedFactorInverse (j : Fin D.count)
     (x : B.sphereCapPuncturedFactor D j) : D.piece j := by
   let e := B.sphereCapRelativeCapping.corePunctureHomeomorph
   let y := e.symm ⟨x.val, x.property.2⟩

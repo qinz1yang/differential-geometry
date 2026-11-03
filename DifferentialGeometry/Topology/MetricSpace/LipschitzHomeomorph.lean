@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.Antilipschitz
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter

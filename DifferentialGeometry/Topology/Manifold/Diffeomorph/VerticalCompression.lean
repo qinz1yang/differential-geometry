@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContraction
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

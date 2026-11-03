@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
-import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusionApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

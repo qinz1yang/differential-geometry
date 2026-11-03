@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelCorrectionL2Bound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Integration.L2.SquareRootBound
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelCorrectionL2Bound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+public import DifferentialGeometry.Analysis.Integration.L2.SquareRootBound
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise
   tensorInnerPointwise_nonneg)
@@ -29,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance ChristoffelL2BoundFromH1.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
-import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
+
+@[expose] public section
 
 set_option autoImplicit false
 

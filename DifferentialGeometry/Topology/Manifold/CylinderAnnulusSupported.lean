@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.AnnulusAmbientIsotopy
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
+module
+
+public import DifferentialGeometry.Topology.Manifold.AnnulusAmbientIsotopy
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
+import all DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,23 +13,22 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open private cylindricalConjugate cylindricalConjugate_apply from
-  DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
+open DifferentialGeometry.Topology.Manifold (cylindricalConjugate cylindricalConjugate_apply)
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev CylinderAnnulusSupported.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CylinderAnnulusSupported.S2 := Metric.sphere (0 : CylinderAnnulusSupported.E3) 1
+private local instance : Fact (Module.finrank ℝ CylinderAnnulusSupported.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_supported_diffeomorph_matching_cylinder_annulus_ends
-    (e : PartialEquiv (S2 × unitInterval) SphereCylinder) (hes : e.source = univ)
+    (e : PartialEquiv (CylinderAnnulusSupported.S2 × unitInterval) SphereCylinder) (hes : e.source = univ)
     (he : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) SphereCylinderModel ∞ e)
     (hei : ContMDiffOn SphereCylinderModel ((𝓡 2).prod (𝓡∂ 1)) ∞ e.symm e.target)
     (ρ : ℝ) (hetρ : ∀ q ∈ e.target, ρ < q.2) :
     ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel,SphereCylinderModel⟯ SphereCylinder,
-      (∀ p : S2, F (e (p,0)) = e (p,1)) ∧
+      (∀ p : CylinderAnnulusSupported.S2, F (e (p,0)) = e (p,1)) ∧
       ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioi ρ ∧
         EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
-  let v : S2 := ⟨EuclideanSpace.single 0 1,by simp⟩
+  let v : CylinderAnnulusSupported.S2 := ⟨EuclideanSpace.single 0 1,by simp⟩
   let C := cylinderExponentialChart v
   have hCs : C.source = univ := cylinderExponentialChart_source v
   let ec := e.trans C.toPartialEquiv
@@ -47,7 +51,7 @@ theorem exists_supported_diffeomorph_matching_cylinder_annulus_ends
     exact C.contMDiffOn_toFun.comp he.contMDiffOn (fun p _ => hCs ▸ mem_univ (e p))
   have heci : ContMDiffOn (𝓡 3) ((𝓡 2).prod (𝓡∂ 1)) ∞ ec.symm ec.target :=
     hei.comp (C.contMDiffOn_invFun.mono (fun _ hx => hx.1)) (fun _ hx => hx.2)
-  let U := {x : E3 | Real.exp ρ < ‖x‖}
+  let U := {x : CylinderAnnulusSupported.E3 | Real.exp ρ < ‖x‖}
   have hU : IsOpen U := isOpen_lt continuous_const continuous_norm
   have hetU : ec.target ⊆ U := by
     rw [hect]
@@ -60,10 +64,10 @@ theorem exists_supported_diffeomorph_matching_cylinder_annulus_ends
   have hG0 : G 0 = 0 := hfix (by
     intro h
     have hx := hKU h
-    change Real.exp ρ < ‖(0 : E3)‖ at hx
+    change Real.exp ρ < ‖(0 : CylinderAnnulusSupported.E3)‖ at hx
     simpa using (lt_trans (Real.exp_pos ρ) hx))
   let F := cylindricalConjugate v G hG0
-  have hmatch (p : S2) : F (e (p,0)) = e (p,1) := by
+  have hmatch (p : CylinderAnnulusSupported.S2) : F (e (p,0)) = e (p,1) := by
     apply C.toPartialEquiv.injective_of_source_eq_univ hCs
     rw [cylindricalConjugate_apply]
     exact hG p

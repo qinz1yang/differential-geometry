@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.RayDensity
-import DifferentialGeometry.Geometry.Metric.RadialConeQuotient
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Topology.MetricSpace.ProperRadialImage
-import DifferentialGeometry.Topology.MetricSpace.PseudometricLimit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RayDensity
+public import DifferentialGeometry.Geometry.Metric.RadialConeQuotient
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Topology.MetricSpace.ProperRadialImage
+public import DifferentialGeometry.Topology.MetricSpace.PseudometricLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

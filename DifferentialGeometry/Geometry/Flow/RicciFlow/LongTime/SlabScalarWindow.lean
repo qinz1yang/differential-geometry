@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedLocalFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.LocalPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

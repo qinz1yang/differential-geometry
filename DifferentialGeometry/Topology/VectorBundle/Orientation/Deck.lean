@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Cover
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Cover
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

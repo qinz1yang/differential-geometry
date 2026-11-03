@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-import DifferentialGeometry.Analysis.Calculus.Derivative.UniformLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UniformLimit
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

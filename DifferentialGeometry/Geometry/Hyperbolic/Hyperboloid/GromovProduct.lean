@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.GromovProduct
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
+module
+
+public import Mathlib.Topology.MetricSpace.GromovProduct
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
+
+@[expose] public section
 
 noncomputable section
 

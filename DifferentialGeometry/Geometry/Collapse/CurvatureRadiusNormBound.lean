@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

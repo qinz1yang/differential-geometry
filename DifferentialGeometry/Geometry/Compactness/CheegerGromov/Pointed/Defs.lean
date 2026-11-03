@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

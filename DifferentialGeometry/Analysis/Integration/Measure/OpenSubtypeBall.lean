@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.Restriction.Ball
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.Restriction.Ball
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

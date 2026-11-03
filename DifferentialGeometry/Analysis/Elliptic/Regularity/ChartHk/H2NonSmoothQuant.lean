@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.WeakPartialDerivativeBound
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.WeakPartialDerivativeBound
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
+
+@[expose] public section
 
 noncomputable section
 

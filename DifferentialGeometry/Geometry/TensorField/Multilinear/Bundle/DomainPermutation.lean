@@ -1,7 +1,11 @@
 /-
 Authors: Jack McCarthy (pattern), extended for slot permutation of smooth sections
 -/
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

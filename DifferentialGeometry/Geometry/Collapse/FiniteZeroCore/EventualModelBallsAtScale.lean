@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
+
+@[expose] public section
 
 set_option autoImplicit false
 

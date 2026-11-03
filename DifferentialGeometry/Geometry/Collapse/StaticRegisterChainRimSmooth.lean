@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimBase
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmoothGen
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimBase
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmoothGen
+
+@[expose] public section
 
 set_option autoImplicit false
 

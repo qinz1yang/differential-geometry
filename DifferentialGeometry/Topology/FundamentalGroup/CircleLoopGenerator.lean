@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Instances.ZMultiples
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ZMultiples
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

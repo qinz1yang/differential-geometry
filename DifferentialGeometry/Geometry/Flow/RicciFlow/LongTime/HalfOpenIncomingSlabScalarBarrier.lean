@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarBarrier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsingBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsingBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

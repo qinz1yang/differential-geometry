@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Choose
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Choose
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
+
+@[expose] public section
 
 set_option autoImplicit false
 

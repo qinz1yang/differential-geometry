@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
-import DifferentialGeometry.Geometry.Neck.RetainedVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
+public import DifferentialGeometry.Geometry.Neck.RetainedVolume
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Manifold MeasureTheory TopologicalSpace
@@ -12,12 +15,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+local instance instFactTerminalRetainedVolume : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance : LocallyPathConnectedSpace P.Carrier :=
   DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners ThreeModel
 private local instance : MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-private local instance : SigmaCompactSpace G.terminalRegularOpen :=
+local instance TerminalRetainedVolume.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralPreimage
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralPreimage
+
+@[expose] public section
 
 open Set Topology
 

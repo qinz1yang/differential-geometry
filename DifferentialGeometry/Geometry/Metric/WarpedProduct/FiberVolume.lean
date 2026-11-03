@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
+module
+
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

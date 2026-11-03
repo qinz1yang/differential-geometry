@@ -1,9 +1,13 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Tactic.Linarith
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

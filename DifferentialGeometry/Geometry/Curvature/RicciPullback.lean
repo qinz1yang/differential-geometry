@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

@@ -3,10 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.Connected.FrontierLevel
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.Connected.FrontierLevel
+
+@[expose] public section
 
 open Set Topology
 

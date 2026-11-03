@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.GraphBand
+module
+
+public import DifferentialGeometry.Topology.Manifold.GraphBand
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

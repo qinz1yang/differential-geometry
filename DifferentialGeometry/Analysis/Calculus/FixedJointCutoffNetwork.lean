@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

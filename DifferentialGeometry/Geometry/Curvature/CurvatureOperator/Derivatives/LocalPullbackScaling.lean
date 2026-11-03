@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+
+@[expose] public section
 
 noncomputable section
 

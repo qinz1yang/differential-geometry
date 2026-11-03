@@ -3,10 +3,14 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open Set Topology
 

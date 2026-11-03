@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseTube
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseTube
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
+
+@[expose] public section
 
 set_option autoImplicit false
 

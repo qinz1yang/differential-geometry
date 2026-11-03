@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
+
+@[expose] public section
 
 set_option autoImplicit false
 

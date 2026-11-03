@@ -1,6 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
-import DifferentialGeometry.Analysis.SpecialFunctions.CircleCovering
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
+public import DifferentialGeometry.Analysis.SpecialFunctions.CircleCovering
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

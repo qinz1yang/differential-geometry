@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
+
+@[expose] public section
 
 open Set
 

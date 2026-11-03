@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.BoundedChartPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.ChartFlowDerivative
-import DifferentialGeometry.Topology.Compactness.FiniteSubcover
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.BoundedChartPicard
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.ChartFlowDerivative
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

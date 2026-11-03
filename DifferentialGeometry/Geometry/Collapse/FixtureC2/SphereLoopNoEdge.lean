@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
-import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 

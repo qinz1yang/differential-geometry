@@ -1,5 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
-import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
+public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,15 +32,15 @@ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attach
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FixedRegions.E3 := EuclideanSpace ℝ (Fin 3)
 
 def deepRadius (A : ℝ) : ℝ := min 1 (min transitionEnd (conformalRadius (-7 * A / 4))) / 2
 
 def positiveRadius (A : ℝ) : ℝ := deepRadius A / 2
 
-def positiveRegion (A : ℝ) : Set E3 := {x | ‖x‖ ≤ positiveRadius A}
+def positiveRegion (A : ℝ) : Set FixedRegions.E3 := {x | ‖x‖ ≤ positiveRadius A}
 
-def deepRegion (A : ℝ) : Set E3 := {x | ‖x‖ ≤ deepRadius A}
+def deepRegion (A : ℝ) : Set FixedRegions.E3 := {x | ‖x‖ ≤ deepRadius A}
 
 theorem fixed_radii_bounds (A : ℝ) :
     0 < positiveRadius A ∧ positiveRadius A < deepRadius A ∧
@@ -40,19 +63,19 @@ theorem fixed_regions_properties (A : ℝ) :
   obtain ⟨_hp, hpd, hd, _hc⟩ := fixed_radii_bounds A
   have hpcompact : IsCompact (positiveRegion A) := by
     simpa only [positiveRegion, Metric.closedBall, dist_zero_right] using
-      isCompact_closedBall (0 : E3) (positiveRadius A)
+      isCompact_closedBall (0 : FixedRegions.E3) (positiveRadius A)
   have hdcompact : IsCompact (deepRegion A) := by
     simpa only [deepRegion, Metric.closedBall, dist_zero_right] using
-      isCompact_closedBall (0 : E3) (deepRadius A)
+      isCompact_closedBall (0 : FixedRegions.E3) (deepRadius A)
   refine ⟨hpcompact, hdcompact, fun x hx => hx.trans hpd.le, ?_⟩
   intro x hx u v hplane
   have hxL : ‖x‖ < transitionEnd := (hx.trans_lt hpd).trans (hd.trans_le (min_le_right _ _))
   exact sectionalCurvature_pos hxL u v hplane
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+private local instance : Fact (Module.finrank ℝ FixedRegions.E3 = 2 + 1) := ⟨by simp⟩
+local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace FixedRegions.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
 theorem normalizedDatum_positiveSideInsertionMetric_fixed_deep
@@ -65,15 +88,15 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_deep
     let hB := inv_pos.mpr d.precision_pos
     letI := radialCapAttachmentChartedSpace transitionEnd_pos hB
     letI := closedBallChartedSpace transitionEnd_pos
-    ∀ (x : {x : E3 // ‖x‖ ≤ transitionEnd}), x.val ∈ deepRegion A →
+    ∀ (x : {x : FixedRegions.E3 // ‖x‖ ≤ transitionEnd}), x.val ∈ deepRegion A →
       ∀ (v w : TangentSpace (𝓡∂ 3) x),
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos (d.positiveSideInsertionMetric hA hAB)).inner
         (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x)
         (mfderiv (𝓡∂ 3) (𝓡 3) (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3) (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x w) =
       (1 - Real.sqrt δ) * metric.inner x.val
-        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : E3 // ‖x‖ ≤ transitionEnd} → E3) x v)
-        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : E3 // ‖x‖ ≤ transitionEnd} → E3) x w) := by
+        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : FixedRegions.E3 // ‖x‖ ≤ transitionEnd} → FixedRegions.E3) x v)
+        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : FixedRegions.E3 // ‖x‖ ≤ transitionEnd} → FixedRegions.E3) x w) := by
   let := closedBallChartedSpace transitionEnd_pos
   dsimp only
   intro x hx v w

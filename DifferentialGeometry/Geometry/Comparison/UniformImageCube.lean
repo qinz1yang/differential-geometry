@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

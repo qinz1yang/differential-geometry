@@ -3,10 +3,14 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Algebra.Category.Grp.Basic
-import Mathlib.CategoryTheory.Category.ULift
-import DifferentialGeometry.Topology.VanKampen.SelectedObjects
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Algebra.Category.Grp.Basic
+public import Mathlib.CategoryTheory.Category.ULift
+public import DifferentialGeometry.Topology.VanKampen.SelectedObjects
+
+@[expose] public section
 
 set_option autoImplicit false
 

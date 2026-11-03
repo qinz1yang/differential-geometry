@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 

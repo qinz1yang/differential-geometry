@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Convex.Basic
+module
+
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Convex.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

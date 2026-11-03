@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSolid
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSolid
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -111,7 +116,8 @@ def boundedPlugCapProfileDiffeomorph : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ 
     ⟨boundedPlugCapProfile_strictMono.injective, boundedPlugCapProfile_surjective⟩
 
 theorem boundedPlugCapProfileDiffeomorph_apply (r : ℝ) :
-    boundedPlugCapProfileDiffeomorph r = boundedPlugCapProfile r := rfl
+    boundedPlugCapProfileDiffeomorph r = boundedPlugCapProfile r := by
+  rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 

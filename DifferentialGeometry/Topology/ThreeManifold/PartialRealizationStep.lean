@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+
+@[expose] public section
 
 noncomputable section
 

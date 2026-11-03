@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierCancellationDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentBoundaryCrossings
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentEmptyBands
-import DifferentialGeometry.Topology.PiecewiseLinear.OuterFaceAlignedFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierCancellationDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentBoundaryCrossings
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentEmptyBands
+public import DifferentialGeometry.Topology.PiecewiseLinear.OuterFaceAlignedFilling
+
+@[expose] public section
 
 open Set Topology
 

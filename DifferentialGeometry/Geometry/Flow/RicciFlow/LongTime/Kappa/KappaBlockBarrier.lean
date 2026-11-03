@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFinePack
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFinePack
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineScale
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 

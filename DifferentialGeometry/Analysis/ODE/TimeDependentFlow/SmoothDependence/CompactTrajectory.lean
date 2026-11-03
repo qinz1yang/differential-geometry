@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
-import DifferentialGeometry.Topology.Compactness.FiniteSubcover
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
+
+@[expose] public section
 
 noncomputable section
 

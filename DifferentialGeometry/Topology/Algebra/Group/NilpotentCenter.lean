@@ -2,7 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.GroupTheory.Nilpotent
+module
+
+public import Mathlib.GroupTheory.Nilpotent
+
+@[expose] public section
 
 noncomputable section
 

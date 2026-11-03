@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
-import DifferentialGeometry.Topology.Attachment.CappingComponents
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,11 +54,11 @@ namespace SphericalCapping
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 
-private def ballHomeomorph :
+def ballHomeomorph :
     DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeBall ≃ₜ ClosedCell 3 :=
   (Handle.closedCellBallHomeo 3).symm
 
-private theorem ballHomeomorph_sphereToThreeBall
+theorem ballHomeomorph_sphereToThreeBall
     (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :
     ballHomeomorph (DifferentialGeometry.RicciFlow.Surgery.Topology.sphereToThreeBall y) =
       sphereToClosedCell y :=
@@ -62,18 +66,18 @@ private theorem ballHomeomorph_sphereToThreeBall
 
 variable (K : SphericalCapping M N T)
 
-private def capMap (b : T.Boundary) :
+def capMap (b : T.Boundary) :
     C(DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeBall, N.Carrier) :=
   (K.cap b).comp ⟨ballHomeomorph, ballHomeomorph.continuous_toFun⟩
 
 private theorem capMap_coe (b : T.Boundary) :
     ⇑(K.capMap b) = ⇑(K.cap b) ∘ ⇑ballHomeomorph := rfl
 
-private theorem range_capMap (b : T.Boundary) :
+theorem range_capMap (b : T.Boundary) :
     Set.range ⇑(K.capMap b) = Set.range ⇑(K.cap b) := by
   rw [capMap_coe, Set.range_comp, ballHomeomorph.surjective.range_eq, Set.image_univ]
 
-private theorem iUnion_range_capMap :
+theorem iUnion_range_capMap :
     (⋃ b, Set.range ⇑(K.capMap b)) = ⋃ b, Set.range ⇑(K.cap b) :=
   iUnion_congr fun b => range_capMap K b
 

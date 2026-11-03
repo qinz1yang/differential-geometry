@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

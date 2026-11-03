@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology.PiecewiseLinear

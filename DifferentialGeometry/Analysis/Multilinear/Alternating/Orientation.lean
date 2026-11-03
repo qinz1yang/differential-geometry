@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Instances.Matrix
+
+@[expose] public section
 
 noncomputable section
 

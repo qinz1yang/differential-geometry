@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Comparison
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientationTransfer
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedLimitChartData
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Comparison
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientationTransfer
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedLimitChartData
+
+@[expose] public section
 
 set_option autoImplicit false
 

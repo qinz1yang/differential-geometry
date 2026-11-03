@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.LinearChartMaps
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
-import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+
+@[expose] public section
 
 set_option autoImplicit false
 

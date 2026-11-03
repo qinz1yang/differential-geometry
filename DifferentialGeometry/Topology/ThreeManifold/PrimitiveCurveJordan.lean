@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PlanarJordan.PrimitiveCurveJordanCore
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanLink
-import DifferentialGeometry.Topology.FundamentalGroup.PrimitiveCurveReduction
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.PrimitiveCurveJordanCore
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanLink
+public import DifferentialGeometry.Topology.FundamentalGroup.PrimitiveCurveReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

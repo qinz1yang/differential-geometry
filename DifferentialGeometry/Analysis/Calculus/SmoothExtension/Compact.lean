@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology ContDiff Manifold

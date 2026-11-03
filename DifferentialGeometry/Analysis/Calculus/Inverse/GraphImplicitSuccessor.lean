@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

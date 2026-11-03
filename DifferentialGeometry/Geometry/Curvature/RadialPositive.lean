@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RadialCurvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

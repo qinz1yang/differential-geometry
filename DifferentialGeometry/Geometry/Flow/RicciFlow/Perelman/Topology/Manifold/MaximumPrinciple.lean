@@ -1,11 +1,15 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Real
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Real
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.FourSimplexTerminalFaces
-import DifferentialGeometry.Topology.Homology.TetrahedronSpherePairing
-import DifferentialGeometry.Topology.Simplex.FourSimplexHomotopyRelation
+module
+
+public import DifferentialGeometry.Topology.Homology.FourSimplexTerminalFaces
+public import DifferentialGeometry.Topology.Homology.TetrahedronSpherePairing
+public import DifferentialGeometry.Topology.Simplex.FourSimplexHomotopyRelation
+
+@[expose] public section
 
 noncomputable section
 

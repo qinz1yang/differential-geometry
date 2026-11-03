@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

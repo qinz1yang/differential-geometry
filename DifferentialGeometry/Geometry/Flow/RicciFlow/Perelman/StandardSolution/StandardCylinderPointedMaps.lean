@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialCylinderCharts
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialCylinderCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,37 +15,37 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev StandardCylinderPointedMaps.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCylinderPointedMaps.Q := cylinderReferenceCopy.Q
+private local instance : Fact (Module.finrank ℝ StandardCylinderPointedMaps.E3 = 2 + 1) := ⟨by simp⟩
 private theorem copied_chart_subtype_deriv
-    (Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) Q E3 ∞)
-    (U : TopologicalSpace.Opens Q) (q : U) (hq : q.val ∈ Ψ.source) (u : E3) :
+    (Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) StandardCylinderPointedMaps.Q StandardCylinderPointedMaps.E3 ∞)
+    (U : TopologicalSpace.Opens StandardCylinderPointedMaps.Q) (q : U) (hq : q.val ∈ Ψ.source) (u : StandardCylinderPointedMaps.E3) :
     mfderiv (𝓡 3) (𝓡 3) (fun y : U => Ψ y.val) q u =
       mfderiv (𝓡 3) (𝓡 3) Ψ q.val u := by
   have hh := mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3)
-    (f := (Subtype.val : U → Q)) (g := Ψ) q
+    (f := (Subtype.val : U → StandardCylinderPointedMaps.Q)) (g := Ψ) q
     (Ψ.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0) hq)
     ((hasMFDerivAt_subtype_val (I := 𝓡 3) U q).mdifferentiableAt) u
   exact hh.trans (congrArg (mfderiv (𝓡 3) (𝓡 3) Ψ q.val)
     (mfderiv_subtype_val_apply (I := 𝓡 3) U q u))
 
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
-private local instance : ChartedSpace E3 cylinderPointedReference.M := cylinderPointedReference.charted
+private local instance : ChartedSpace StandardCylinderPointedMaps.E3 cylinderPointedReference.M := cylinderPointedReference.charted
 private local instance : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
 private local instance : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
 
 def standardCylinderPointedMaps (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → E3) (φ : ℕ → ℕ)
+    (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderPointedMaps.E3) (φ : ℕ → ℕ)
     (hfit : ∀ k : ℕ, transitionEnd + ((k : ℝ) + 1) ≤ ‖x (φ k)‖) :
     PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x)
       cylinderPointedReference φ where
   partialDiffeomorph k := cylinderReferenceInitialMap
     (pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)
   source_exhausts := by
-    change @ExhaustsByOpen Q cylinderReferenceCopy.topos
+    change @ExhaustsByOpen StandardCylinderPointedMaps.Q cylinderReferenceCopy.topos
       (fun k : ℕ => (cylinderReferenceInitialMap
         (pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)).source)
     simpa only [cylinderReferenceInitialMap_source] using
@@ -64,17 +68,17 @@ section Maps
 
 variable (τ : ℝ) (hτ : 0 < τ)
   (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-  (S : ℕ → StandardSolution) (x : ℕ → E3) (φ : ℕ → ℕ)
+  (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderPointedMaps.E3) (φ : ℕ → ℕ)
   (hfit : ∀ k : ℕ, transitionEnd + ((k : ℝ) + 1) ≤ ‖x (φ k)‖)
 
 theorem standardCylinderPointedMaps_source (k : ℕ) :
     (standardCylinderPointedMaps τ hτ hlt S x φ hfit).source k =
-      (cylinderReferenceOpenCylinder ((k : ℝ) + 1) : Set Q) :=
+      (cylinderReferenceOpenCylinder ((k : ℝ) + 1) : Set StandardCylinderPointedMaps.Q) :=
   cylinderReferenceInitialMap_source _ _ _ _
 
 theorem standardCylinderPointedMaps_target (k : ℕ) :
     (standardCylinderPointedMaps τ hτ hlt S x φ hfit).target k =
-      {y : E3 | ‖x (φ k)‖ - ((k : ℝ) + 1) < ‖y‖ ∧
+      {y : StandardCylinderPointedMaps.E3 | ‖x (φ k)‖ - ((k : ℝ) + 1) < ‖y‖ ∧
         ‖y‖ < ‖x (φ k)‖ + ((k : ℝ) + 1)} :=
   cylinderReferenceInitialMap_target_shell _ _ _ _
 
@@ -82,7 +86,7 @@ private local instance (k : ℕ) :
     TopologicalSpace (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
   sourceDomTop (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k
 private local instance (k : ℕ) :
-    ChartedSpace E3 (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
+    ChartedSpace StandardCylinderPointedMaps.E3 (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
   sourceDomCharted (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k
 private local instance (k : ℕ) :
     T2Space (SourceDomain (standardCylinderPointedMaps τ hτ hlt S x φ hfit) k) :=
@@ -114,7 +118,7 @@ theorem standardCylinderPointedMaps_initial (k : ℕ) :
     (fun _ => cylinderReferenceMetric.restrictOpen (sourceOpen Φ k))
     (fun _ => cylinderReferenceMetric)
   let : TopologicalSpace (SourceDomain Φ k) := data.topology
-  let : ChartedSpace E3 (SourceDomain Φ k) := data.charted
+  let : ChartedSpace StandardCylinderPointedMaps.E3 (SourceDomain Φ k) := data.charted
   let : T2Space (SourceDomain Φ k) := data.t2
   let : IsManifold (𝓡 3) ∞ (SourceDomain Φ k) := data.smooth
   let : SigmaCompactSpace (SourceDomain Φ k) := data.sigmaCompact
@@ -122,7 +126,7 @@ theorem standardCylinderPointedMaps_initial (k : ℕ) :
   dsimp only [TangentSpace] at v w ⊢
   erw [data.pullback_inner]
   have hqsrc : q.val ∈ Ψ.source := q.property
-  have hd (u : E3) :
+  have hd (u : StandardCylinderPointedMaps.E3) :
       mfderiv (𝓡 3) (𝓡 3) (fun y : SourceDomain Φ k => Φ.map k y.val) q u =
         mfderiv (𝓡 3) (𝓡 3) Ψ q.val u :=
     copied_chart_subtype_deriv Ψ (sourceOpen Φ k) q hqsrc u
@@ -140,7 +144,7 @@ end Maps
 
 theorem exists_standard_cylinder_pointed_maps (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → E3)
+    (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderPointedMaps.E3)
     (hescape : Tendsto
       (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal) atTop atTop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧

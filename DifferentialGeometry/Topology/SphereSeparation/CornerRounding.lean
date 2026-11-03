@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
-import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
-import DifferentialGeometry.Topology.SphereSeparation.ReconstructionRegions
+module
+
+public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
+public import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
+public import DifferentialGeometry.Topology.SphereSeparation.ReconstructionRegions
+
+@[expose] public section
 
 open Set Metric
 

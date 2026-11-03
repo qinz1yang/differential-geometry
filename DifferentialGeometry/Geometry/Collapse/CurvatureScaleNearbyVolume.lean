@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
-import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

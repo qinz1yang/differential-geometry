@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.LiftedChartLocalDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+module
+
+public import DifferentialGeometry.Topology.Manifold.LiftedChartLocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,11 +14,11 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev LocalCollarE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev LocalCollarE2 := EuclideanSpace ℝ (Fin 2)
+abbrev LocalCollarE2 := EuclideanSpace ℝ (Fin 2)
 private abbrev LocalCollarS2 := Metric.sphere (0 : LocalCollarE3) 1
-private abbrev LocalCollarIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev LocalCollarIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev LocalCollarIH := ModelProd LocalCollarE2 (EuclideanHalfSpace 1)
+abbrev LocalCollarIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev LocalCollarIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev LocalCollarIH := ModelProd LocalCollarE2 (EuclideanHalfSpace 1)
 private local instance : Fact (Module.finrank ℝ LocalCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]

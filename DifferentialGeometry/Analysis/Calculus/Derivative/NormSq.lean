@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Filter
 open scoped Topology InnerProductSpace

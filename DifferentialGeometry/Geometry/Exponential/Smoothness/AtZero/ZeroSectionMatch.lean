@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionConstancy
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionConstancy
+
+@[expose] public section
 
 noncomputable section
 

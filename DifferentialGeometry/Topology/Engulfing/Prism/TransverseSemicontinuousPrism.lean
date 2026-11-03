@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Prism.SemicontinuousPrism
-import DifferentialGeometry.Topology.Engulfing.Prism.TransversePrism
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Prism.SemicontinuousPrism
+public import DifferentialGeometry.Topology.Engulfing.Prism.TransversePrism
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,8 +1,55 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
-import DifferentialGeometry.Geometry.Measure.PullbackOpen
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
+public import DifferentialGeometry.Geometry.Measure.PullbackOpen
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
+
 noncomputable section
 open Set Bundle Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
@@ -12,25 +59,25 @@ open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : MeasurableSpace E3 := borel E3
-private local instance : BorelSpace E3 := ⟨rfl⟩
-private local instance (U : Opens E3) : MeasurableSpace U := borel U
-private local instance (U : Opens E3) : BorelSpace U := ⟨rfl⟩
-private local instance (U : Opens E3) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+abbrev NormalizedInsertionVolume.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev Cap := {x : NormalizedInsertionVolume.E3 // ‖x‖ ≤ transitionEnd}
+private local instance : Fact (Module.finrank ℝ NormalizedInsertionVolume.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : MeasurableSpace NormalizedInsertionVolume.E3 := borel NormalizedInsertionVolume.E3
+private local instance : BorelSpace NormalizedInsertionVolume.E3 := ⟨rfl⟩
+private local instance (U : Opens NormalizedInsertionVolume.E3) : MeasurableSpace U := borel U
+private local instance (U : Opens NormalizedInsertionVolume.E3) : BorelSpace U := ⟨rfl⟩
+private local instance (U : Opens NormalizedInsertionVolume.E3) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
+local instance NormalizedInsertionVolume.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace NormalizedInsertionVolume.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance NormalizedInsertionVolume.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance NormalizedInsertionVolume.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
-private local instance quotientSecondCountable {B : ℝ} {hB : 0 < B} :
+local instance NormalizedInsertionVolume.quotientSecondCountable {B : ℝ} {hB : 0 < B} :
     SecondCountableTopology (InsertionQuotient hB) := radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-private local instance quotientLocallyCompact {B : ℝ} {hB : 0 < B} :
+local instance NormalizedInsertionVolume.quotientLocallyCompact {B : ℝ} {hB : 0 < B} :
     LocallyCompactSpace (InsertionQuotient hB) := by
-  let : LocallyCompactSpace {x : E3 // ‖x‖ < transitionEnd + B} :=
+  let : LocallyCompactSpace {x : NormalizedInsertionVolume.E3 // ‖x‖ < transitionEnd + B} :=
     (isOpen_lt continuous_norm continuous_const).locallyCompactSpace
   exact (radialCapAttachmentHomeomorph transitionEnd_pos hB : InsertionQuotient hB ≃ₜ insertionBall B).isClosedEmbedding.locallyCompactSpace
 private local instance quotientMeasurable {B : ℝ} {hB : 0 < B} :
@@ -41,14 +88,14 @@ private local instance quotientBorel {B : ℝ} {hB : 0 < B} :
 private theorem original_cap_range {B : ℝ} (hB : 0 < B) :
     range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) =
       (radialCapAttachmentDiffeomorph transitionEnd_pos hB) ⁻¹'
-        {x : insertionBall B | ‖(x : E3)‖ ≤ transitionEnd} := by
+        {x : insertionBall B | ‖(x : NormalizedInsertionVolume.E3)‖ ≤ transitionEnd} := by
   let D : InsertionQuotient hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall B :=
     radialCapAttachmentDiffeomorph transitionEnd_pos hB
   ext p
   constructor
   · rintro ⟨x, rfl⟩
-    change ‖(D (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : E3)‖ ≤ transitionEnd
-    rw [show (D (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : E3) = x.val from
+    change ‖(D (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : NormalizedInsertionVolume.E3)‖ ≤ transitionEnd
+    rw [show (D (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x) : NormalizedInsertionVolume.E3) = x.val from
       radialCapAttachmentHomeomorph_cap transitionEnd_pos hB x]
     exact x.property
   · intro hp
@@ -99,7 +146,7 @@ private theorem quotient_cap_volume_eq (d : normalizedDatum g x₀ δ k) {A : �
       (d.positiveSideInsertionMetric hA hAB)
       (range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary (inv_pos.mpr d.precision_pos)))) =
     riemannianVolumeMeasure (𝓡 3) (insertionBall δ⁻¹) (d.positiveSideCollapseMetric hA hAB)
-      {x | ‖(x : E3)‖ ≤ transitionEnd} := by
+      {x | ‖(x : NormalizedInsertionVolume.E3)‖ ≤ transitionEnd} := by
   rw [original_cap_range, d.positiveSideInsertionMetric_eq_pullback_collapseMetric hA hAB]
   exact riemannianVolumeMeasure_pullbackOpen_preimage (d.positiveSideCollapseMetric hA hAB)
     (radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos))
@@ -119,7 +166,7 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_volume_bound (A :
           riemannianVolumeMeasure (𝓡 3) (InsertionQuotient hB) (d.positiveSideInsertionMetric hA hAB)
             (range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB))) ≤
             ENNReal.ofReal (Real.sqrt ((metricScalarAt g x₀)⁻¹)) ^ 3 *
-              (2 * riemannianVolumeMeasure (𝓡 3) E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
+              (2 * riemannianVolumeMeasure (𝓡 3) NormalizedInsertionVolume.E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨ε, hε, hvolume⟩ := exists_insertedMetric_scaled_cap_volume_bound A hA
   obtain ⟨δ₀, hδ₀, hhalf, hprecision⟩ := precision_for_input_error A hA ε hε
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -130,8 +177,8 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_volume_bound (A :
   dsimp only
   have hin : metricDerivENormSupOn
       {q : openCylinder δ⁻¹ | q.val.2 ∈ Icc (-2 * A) 0} 0 d.controlledMetric
-      ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
-      ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) < ENNReal.ofReal δ :=
+      ((roundCylinderMetric (E := NormalizedInsertionVolume.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
+      ((roundCylinderMetric (E := NormalizedInsertionVolume.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) < ENNReal.ofReal δ :=
     (metricDerivENormSupOn_mono (subset_univ _) (Nat.zero_le k) _ _ _).trans_lt d.controlledMetric_error_lt
   have hsum := ENNReal.add_lt_add_right (a := ENNReal.ofReal (Real.sqrt δ)) ENNReal.ofReal_ne_top hin
   rw [← ENNReal.ofReal_add hδ.le (Real.sqrt_nonneg _)] at hsum

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.ChartAtlas
-import DifferentialGeometry.Analysis.Calculus.ContDiff.TransferIsotopyJets
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyLog
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.TransferIsotopyJets
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyLog
+
+@[expose] public section
 
 set_option autoImplicit false
 

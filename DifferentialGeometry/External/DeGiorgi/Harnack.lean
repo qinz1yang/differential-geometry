@@ -1,17 +1,20 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-23: migrated elaboration-sensitive rescaling proofs to Mathlib 4.33
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration
-import DifferentialGeometry.External.DeGiorgi.Localization
-import DifferentialGeometry.External.DeGiorgi.WeakHarnack
-import DifferentialGeometry.External.DeGiorgi.FiniteCover
-import DifferentialGeometry.External.DeGiorgi.ScaledBallEstimates
-import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
-import DifferentialGeometry.External.DeGiorgi.Support.IterationConstants
-import Mathlib.MeasureTheory.Function.EssSup
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.Compactness.Compact
+module
 
+public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration
+public import DifferentialGeometry.External.DeGiorgi.Localization
+public import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+public import DifferentialGeometry.External.DeGiorgi.FiniteCover
+public import DifferentialGeometry.External.DeGiorgi.ScaledBallEstimates
+public import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+public import DifferentialGeometry.External.DeGiorgi.Support.IterationConstants
+public import Mathlib.MeasureTheory.Function.EssSup
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 /-!
 # Chapter 07: Harnack Consequences

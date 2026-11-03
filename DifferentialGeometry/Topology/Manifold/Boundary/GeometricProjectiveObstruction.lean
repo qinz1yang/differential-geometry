@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.EulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryFormula
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.EulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryFormula
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

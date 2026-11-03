@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.BranchTransport
-import DifferentialGeometry.Geometry.Exponential.BranchEnergy
-import DifferentialGeometry.Geometry.Operator.LaplacianExponential
-import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchTransport
+public import DifferentialGeometry.Geometry.Exponential.BranchEnergy
+public import DifferentialGeometry.Geometry.Operator.LaplacianExponential
+public import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
+
+@[expose] public section
 
 noncomputable section
 

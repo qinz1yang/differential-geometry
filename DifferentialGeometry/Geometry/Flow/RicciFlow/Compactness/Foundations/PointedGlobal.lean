@@ -1,13 +1,17 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
-import DifferentialGeometry.Topology.LocalHomeomorph.Global
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+public import DifferentialGeometry.Topology.LocalHomeomorph.Global
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

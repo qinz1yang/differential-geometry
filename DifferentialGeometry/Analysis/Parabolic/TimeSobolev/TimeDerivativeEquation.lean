@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
+
+@[expose] public section
 
 noncomputable section
 

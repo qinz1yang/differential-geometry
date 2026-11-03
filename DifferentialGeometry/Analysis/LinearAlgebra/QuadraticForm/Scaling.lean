@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+
+@[expose] public section
 
 namespace QuadraticForm
 

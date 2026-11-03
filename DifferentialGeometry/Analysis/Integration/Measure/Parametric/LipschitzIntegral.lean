@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 

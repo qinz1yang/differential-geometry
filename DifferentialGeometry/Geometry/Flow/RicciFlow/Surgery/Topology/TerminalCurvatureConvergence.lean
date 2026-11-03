@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Convergence
-import DifferentialGeometry.Geometry.Curvature.MetricDifference
-import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Convergence
+public import DifferentialGeometry.Geometry.Curvature.MetricDifference
+public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+
+@[expose] public section
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.CheegerGromovCompactness

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowTube
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowTube
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,10 +19,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-open private exists_event_prefix_terminal_anchor exists_incoming_prefix_terminal_anchor
-  incomingWindowControl scalar_le_of_normalized_terminal_scalar_bound
-  incoming_window_control_of_restricted_flow from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_event_prefix_terminal_anchor exists_incoming_prefix_terminal_anchor incomingWindowControl scalar_le_of_normalized_terminal_scalar_bound incoming_window_control_of_restricted_flow)
 
 universe u uE uH uM
 

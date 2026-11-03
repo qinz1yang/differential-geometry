@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundle
+import all Mathlib.Geometry.Manifold.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeCurv
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Measure.VolumeComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeCurv
+public import DifferentialGeometry.Geometry.Measure.VolumeComparison
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +40,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-private def chartSourcePreimage (α : M) (θ : EuclN → ℝ) : Set M :=
+def chartSourcePreimage (α : M) (θ : EuclN → ℝ) : Set M :=
   (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y)) ''
     (tsupport θ)
 

@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonExterior
-import DifferentialGeometry.Topology.PiecewiseLinear.TraceTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonExterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.TraceTransport
+
+@[expose] public section
 
 open Set Topology
 

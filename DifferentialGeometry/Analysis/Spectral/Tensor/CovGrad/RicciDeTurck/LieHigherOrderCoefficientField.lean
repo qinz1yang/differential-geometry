@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ChristoffelCoefficients
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.FirstOrderCoefficient
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieMetricPerturbationPathSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.DeTurckLieBicontraction
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.FirstOrderCoefficient
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieMetricPerturbationPathSmoothness
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (embedRS embedRS_unitZeroSec_apply)
 open DifferentialGeometry.Geometry.Connection.Realization

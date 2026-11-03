@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Seam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorLocalFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Seam
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorLocalFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
 
-private local instance : SigmaCompactSpace E.incoming.terminalRegularOpen :=
+local instance instSigmaCompactSpaceSurvivorMetricSeam : SigmaCompactSpace E.incoming.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       E.incoming.terminalRegularOpen.isOpen)
@@ -25,7 +27,7 @@ private local instance : SigmaCompactSpace E.incoming.terminalRegularOpen :=
 private local instance : IsManifold ThreeModel 1 E.incoming.terminalRegularOpen :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance (W : TopologicalSpace.Opens E.incoming.terminalRegularOpen) :
+local instance instIsManifoldSurvivorMetricSeam (W : TopologicalSpace.Opens E.incoming.terminalRegularOpen) :
     IsManifold ThreeModel 1 W := IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_survivor_solution_across_event

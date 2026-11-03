@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionWithBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingTopology
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionWithBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 

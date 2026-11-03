@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
-import DifferentialGeometry.Geometry.Curvature.MetricPairing
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+public import DifferentialGeometry.Geometry.Curvature.MetricPairing
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homeomorph.AffinePeriodicCompression
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.Plane
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodicCompression
+public import DifferentialGeometry.Topology.LoopSpace.AffineLift
+public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
+public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.Plane
+
+@[expose] public section
 
 section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.GraphManifold
-import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.GraphManifold
+public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

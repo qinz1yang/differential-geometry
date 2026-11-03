@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold

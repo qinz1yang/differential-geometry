@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

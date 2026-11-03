@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorLocalized
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorLocalized
+
+@[expose] public section
 
 noncomputable section
 open Bundle CovariantDerivative Filter Set

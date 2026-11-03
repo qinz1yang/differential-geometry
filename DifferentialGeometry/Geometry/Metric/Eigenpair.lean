@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Bundle.RightInverse
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Manifold.SmoothBilinearEigenpair
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Bundle.RightInverse
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Topology.Manifold.SmoothBilinearEigenpair
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

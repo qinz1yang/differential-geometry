@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
-import DifferentialGeometry.Geometry.Collapse.MetricRank.LineThreePoints
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+module
+
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineThreePoints
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

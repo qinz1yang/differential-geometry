@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

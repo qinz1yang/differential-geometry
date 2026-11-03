@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Algebra.GroupWithZero
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Algebra.GroupWithZero
+
+@[expose] public section
 
 open Set Topology
 
@@ -96,7 +100,7 @@ noncomputable def puncturedUnitBallHomeomorph (E : Type*) [NormedAddCommGroup E]
           rw [hsub, norm_zero] at hnorm
           exact hne hnorm.symm)
 
-private theorem puncturedClosedBall_invFun_mem {E : Type*} [NormedAddCommGroup E]
+theorem puncturedClosedBall_invFun_mem {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (c : E) {r : ℝ} (_hr : 0 < r)
     (z : Metric.sphere (0 : E) 1 × Set.Ico (0 : ℝ) r) :
     c + (r - (z.2 : ℝ)) • (z.1 : E) ∈ Metric.closedBall c r ∧

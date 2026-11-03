@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Sets.Opens
+module
+
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Sets.Opens
+
+@[expose] public section
 
 open Filter Set TopologicalSpace
 

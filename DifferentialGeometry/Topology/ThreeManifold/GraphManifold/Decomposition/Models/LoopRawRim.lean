@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
-import DifferentialGeometry.Geometry.Boundary.Corner
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+public import DifferentialGeometry.Geometry.Boundary.Corner
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

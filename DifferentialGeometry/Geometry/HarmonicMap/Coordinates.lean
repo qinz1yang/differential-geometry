@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

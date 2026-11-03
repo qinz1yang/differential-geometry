@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Logic.Equiv.Basic
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

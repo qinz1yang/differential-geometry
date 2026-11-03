@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

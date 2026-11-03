@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+
+@[expose] public section
 
 noncomputable section
 

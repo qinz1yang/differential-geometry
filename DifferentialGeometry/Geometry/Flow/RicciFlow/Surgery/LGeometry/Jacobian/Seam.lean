@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Splitting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.AlongGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Splitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.AlongGeodesic
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,8 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private LWindowChain.exists_contMDiff_eqOn from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.LWindowChain (exists_contMDiff_eqOn)
 
 universe u
 

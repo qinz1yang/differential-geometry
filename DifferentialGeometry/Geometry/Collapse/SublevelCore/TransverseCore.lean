@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodal
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthLateness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Estimates.ProfileBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthLateness
+
+@[expose] public section
 
 set_option autoImplicit false
 

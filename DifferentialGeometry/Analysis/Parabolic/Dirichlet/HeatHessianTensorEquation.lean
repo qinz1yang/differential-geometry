@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianEquation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianEquation
+
+@[expose] public section
 
 noncomputable section
 

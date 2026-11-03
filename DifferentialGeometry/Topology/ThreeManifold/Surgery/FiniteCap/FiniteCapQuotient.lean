@@ -1,17 +1,21 @@
-import Mathlib.Topology.Compactness.SigmaCompact
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
+public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Cap (L : ℝ) := {x : E3 // ‖x‖ ≤ L}
+abbrev FiniteCapQuotient.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCapQuotient.Cap (L : ℝ) := {x : FiniteCapQuotient.E3 // ‖x‖ ≤ L}
 
-abbrev IndexedCaps (ι : Type*) (L : ℝ) := Σ _b : ι × Bool, Cap L
+abbrev IndexedCaps (ι : Type*) (L : ℝ) := Σ _b : ι × Bool, FiniteCapQuotient.Cap L
 
 def indexedCapBoundary {ι : Type*} {L : ℝ} (hL : 0 < L) : CuttingSpheres ι → IndexedCaps ι L :=
   fun p => ⟨p.1, radialCapBoundary hL p.2⟩
@@ -22,7 +26,7 @@ theorem injective_indexedCapBoundary {ι : Type*} {L : ℝ} (hL : 0 < L) :
   have hij : i = j := congrArg Sigma.fst he
   subst j
   have hs : radialCapBoundary hL y = radialCapBoundary hL z := eq_of_heq (Sigma.mk.inj he).2
-  have hv := congrArg (fun x : Cap L => L⁻¹ • x.val) hs
+  have hv := congrArg (fun x : FiniteCapQuotient.Cap L => L⁻¹ • x.val) hs
   change L⁻¹ • (L • y.val) = L⁻¹ • (L • z.val) at hv
   simp only [smul_smul, inv_mul_cancel₀ hL.ne', one_smul] at hv
   exact congrArg (Sigma.mk i) (Subtype.ext hv)
@@ -90,7 +94,7 @@ theorem finiteCapQuotient_inter (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
 theorem finiteCapQuotient_different_indices (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M) (hf : ∀ i, Injective (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    (b c : ι × Bool) (hbc : b ≠ c) (x y : Cap L) :
+    (b c : ι × Bool) (hbc : b ≠ c) (x y : FiniteCapQuotient.Cap L) :
     finiteCapInclusion hL hδ f hf hdisj ⟨b, x⟩ ≠ finiteCapInclusion hL hδ f hf hdisj ⟨c, y⟩ := by
   intro he
   exact hbc (congrArg Sigma.fst (injective_finiteCapInclusion hL hδ f hf hdisj he))
@@ -98,7 +102,7 @@ theorem finiteCapQuotient_different_indices (hL : 0 < L) (hδ : ∀ i, 0 < preci
 theorem finiteCapInclusion_not_mem_core_of_norm_lt (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M) (hf : ∀ i, Injective (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    (b : ι × Bool) (x : Cap L) (hx : ‖x.val‖ < L) :
+    (b : ι × Bool) (x : FiniteCapQuotient.Cap L) (hx : ‖x.val‖ < L) :
     finiteCapInclusion hL hδ f hf hdisj ⟨b, x⟩ ∉ range (finiteCoreInclusion hL hδ f hf hdisj) := by
   rintro ⟨y, hy⟩
   obtain ⟨a, ha, _⟩ := (adjunctionCell_eq_lower_iff _ _
@@ -116,9 +120,9 @@ theorem finiteCapQuotient_compactSpace [CompactSpace M] [Finite ι]
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))) :
     CompactSpace (FiniteCapQuotient hL hδ f (fun i => (hf i).injective) hdisj) := by
   let : CompactSpace (cutCore f) := isCompact_iff_compactSpace.mp (isCompact_cutCore f hf)
-  have hcap : IsCompact {x : E3 | ‖x‖ ≤ L} := by
-    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : E3) L
-  let : CompactSpace (Cap L) := isCompact_iff_compactSpace.mp hcap
+  have hcap : IsCompact {x : FiniteCapQuotient.E3 | ‖x‖ ≤ L} := by
+    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : FiniteCapQuotient.E3) L
+  let : CompactSpace (FiniteCapQuotient.Cap L) := isCompact_iff_compactSpace.mp hcap
   infer_instance
 
 theorem finiteCapQuotient_sigmaCompactSpace [SigmaCompactSpace M] [Countable ι]

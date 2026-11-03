@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
+
+@[expose] public section
 
 set_option autoImplicit false
 

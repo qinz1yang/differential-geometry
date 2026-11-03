@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Basis.Prod
-import DifferentialGeometry.Analysis.Calculus.Matrix.Factorization
-import DifferentialGeometry.Analysis.Viscosity.Distribution
+module
+
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Factorization
+public import DifferentialGeometry.Analysis.Viscosity.Distribution
+
+@[expose] public section
 
 noncomputable section
 

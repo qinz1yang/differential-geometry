@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Relowering
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Relowering
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
+
+@[expose] public section
 
 noncomputable section
 

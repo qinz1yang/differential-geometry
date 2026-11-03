@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
-import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
+public import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
+
+@[expose] public section
 
 noncomputable section
 

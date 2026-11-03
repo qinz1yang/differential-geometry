@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidthDeformation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.WidthDeformation
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.WidthDeformation
+
+@[expose] public section
 
 noncomputable section
 

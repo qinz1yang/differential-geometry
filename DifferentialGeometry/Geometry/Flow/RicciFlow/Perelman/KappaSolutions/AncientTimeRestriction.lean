@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+
+@[expose] public section
 
 noncomputable section
 

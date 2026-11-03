@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.GroupTheory.SpecificGroups.Dihedral
-import Mathlib.GroupTheory.Coprod.Basic
-import Mathlib.GroupTheory.CoprodI
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+public import Mathlib.GroupTheory.Coprod.Basic
+public import Mathlib.GroupTheory.CoprodI
+
+@[expose] public section
 
 set_option autoImplicit false
 

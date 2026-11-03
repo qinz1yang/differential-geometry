@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.WholeProduct
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.WholeProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

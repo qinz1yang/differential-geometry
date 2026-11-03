@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 

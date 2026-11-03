@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

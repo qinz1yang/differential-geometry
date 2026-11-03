@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Matrix
 

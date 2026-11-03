@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
-import DifferentialGeometry.Topology.MetricSpace.IntervalRecognition
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
+public import DifferentialGeometry.Topology.MetricSpace.IntervalRecognition
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

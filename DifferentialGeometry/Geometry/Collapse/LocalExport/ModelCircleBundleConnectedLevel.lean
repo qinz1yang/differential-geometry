@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

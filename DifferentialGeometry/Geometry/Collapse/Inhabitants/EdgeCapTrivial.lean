@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSlab
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSlab
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

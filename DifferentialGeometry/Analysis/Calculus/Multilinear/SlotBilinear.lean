@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+
+@[expose] public section
 
 noncomputable section
 

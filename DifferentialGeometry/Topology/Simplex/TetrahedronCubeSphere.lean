@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homotopy.CubeSphereLocalHomeomorph
-import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoop
-import DifferentialGeometry.Topology.Simplex.TetrahedronJoinBoundary
-import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubeSphereLocalHomeomorph
+public import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoop
+public import DifferentialGeometry.Topology.Simplex.TetrahedronJoinBoundary
+public import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ open Convexity.StdSimplex
 
 namespace DifferentialGeometry.Simplex
 
-private def cubeSphereProjectionTriple :
+def cubeSphereProjectionTriple :
     C(I × I × I, Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) where
   toFun p := Topology.cubeSphereProjection 2 ![p.2.2, p.2.1, p.1]
   continuous_toFun := by
@@ -20,14 +24,14 @@ private def cubeSphereProjectionTriple :
     intro i
     fin_cases i <;> fun_prop
 
-private theorem cubeSphereProjectionTriple_zero (t u v : I) :
+theorem cubeSphereProjectionTriple_zero (t u v : I) :
     cubeSphereProjectionTriple (0, t, u) = cubeSphereProjectionTriple (0, t, v) := by
   change Topology.cubeSphereProjection 2 ![u, t, 0] =
     Topology.cubeSphereProjection 2 ![v, t, 0]
   rw [Topology.cubeSphereProjection_boundary 2 _ ⟨2, Or.inl rfl⟩,
     Topology.cubeSphereProjection_boundary 2 _ ⟨2, Or.inl rfl⟩]
 
-private theorem cubeSphereProjectionTriple_one (t u v : I) :
+theorem cubeSphereProjectionTriple_one (t u v : I) :
     cubeSphereProjectionTriple (1, t, u) = cubeSphereProjectionTriple (1, v, u) := by
   change Topology.cubeSphereProjection 2 ![u, t, 1] =
     Topology.cubeSphereProjection 2 ![u, v, 1]

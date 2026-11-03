@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.UniformRadialDefect
-import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.UniformRadialDefect
+public import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

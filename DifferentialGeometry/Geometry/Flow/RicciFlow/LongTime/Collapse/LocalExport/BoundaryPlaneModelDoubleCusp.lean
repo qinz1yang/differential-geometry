@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
-import DifferentialGeometry.Geometry.Collapse.DoubleCuspBoundaryChainThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

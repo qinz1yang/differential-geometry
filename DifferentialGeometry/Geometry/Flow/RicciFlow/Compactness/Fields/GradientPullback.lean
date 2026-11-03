@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {X : PointedFlowSeq.{u, uE, uH} (I := I)}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance GradientPullback.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact

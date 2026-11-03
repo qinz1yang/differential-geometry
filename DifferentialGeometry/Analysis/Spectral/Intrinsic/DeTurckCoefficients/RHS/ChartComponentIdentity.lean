@@ -1,4 +1,18 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Symmetry
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Symmetry
+import all DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

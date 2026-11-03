@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+@[expose] public section
 
 section
 

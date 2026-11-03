@@ -1,10 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
-import DifferentialGeometry.Topology.FiberBundle.BallTrivialization
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.FiberBundle.BallTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

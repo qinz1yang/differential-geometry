@@ -1,5 +1,34 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellAffineDensity
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.AffineLpTransport
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellAffineDensity
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.AffineLpTransport
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,11 +43,11 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 
-private local instance (m : ℕ) :
+local instance WeakEquation.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
-private local instance (m : ℕ) :
+local instance instIsManifoldWeakEquation (m : ℕ) :
     IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   closedCellIsManifold m
 
@@ -29,7 +58,7 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-private local instance : T2Space V := inferInstance
+local instance WeakEquation.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry : T2Space V := inferInstance
 
 theorem exists_closedCell_lp_weighted_weak_equation
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)

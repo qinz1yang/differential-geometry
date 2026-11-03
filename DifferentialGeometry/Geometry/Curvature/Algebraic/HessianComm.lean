@@ -1,5 +1,9 @@
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Curvature
 

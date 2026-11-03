@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.DiniComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
+
+@[expose] public section
 
 set_option autoImplicit false
 

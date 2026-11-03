@@ -1,11 +1,15 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
-import Mathlib.AlgebraicTopology.SimplexCategory.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Module.ULift
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Augmentation
-import Mathlib.Algebra.Ring.Parity
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Module.ULift
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Augmentation
+public import Mathlib.Algebra.Ring.Parity
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private def integralSingularSimplexSubinterval {n : ℕ} (j k : ℕ) (hjk : j + k ≤ n)
+def integralSingularSimplexSubinterval {n : ℕ} (j k : ℕ) (hjk : j + k ≤ n)
     (σ : integralSingularSimplex n X) : integralSingularSimplex k X :=
   (TopCat.toSSet.obj (TopCat.of X)).map (SimplexCategory.subinterval j k hjk).op σ
 
@@ -346,7 +350,7 @@ private theorem integralSingularSimplexSubinterval_cast {p q : ℕ} (hpq : p = q
   subst q
   rfl
 
-private theorem integralSingularCapProduct_XIsoOfEq_simplex (k m : ℕ)
+theorem integralSingularCapProduct_XIsoOfEq_simplex (k m : ℕ)
     (φ : integralSingularCochain (k + 1) X)
     (σ : integralSingularSimplex (k + m + 1) X) :
     integralSingularCapProduct (k + 1) m φ

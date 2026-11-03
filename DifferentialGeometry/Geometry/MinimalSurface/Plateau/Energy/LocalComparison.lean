@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
+
+@[expose] public section
 
 noncomputable section
 

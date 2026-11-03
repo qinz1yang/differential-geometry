@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

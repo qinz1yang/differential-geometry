@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_add_right tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left
@@ -23,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Algebra.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem tensorL2Inner_symm

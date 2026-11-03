@@ -1,10 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparisonRecord
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparisonRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 

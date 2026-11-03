@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

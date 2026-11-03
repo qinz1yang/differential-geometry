@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Complex.CoveringMap
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+module
+
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Circle
 

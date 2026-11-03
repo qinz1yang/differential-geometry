@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +35,7 @@ noncomputable local instance smoothMetricModelBilinearNormedSpace :
     NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private def mdlBasis (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+def mdlBasis (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E :=
   Module.finBasis ℝ E
 

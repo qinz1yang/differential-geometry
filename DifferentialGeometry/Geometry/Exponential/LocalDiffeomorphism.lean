@@ -1,8 +1,18 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

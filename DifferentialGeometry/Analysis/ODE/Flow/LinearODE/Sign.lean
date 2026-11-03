@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismCircleBundleRaw
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismSpaceFormFaithful
+module
+
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismCircleBundleRaw
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismSpaceFormFaithful
+
+@[expose] public section
 
 set_option autoImplicit false
 

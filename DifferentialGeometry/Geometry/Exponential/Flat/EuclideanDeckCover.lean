@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FlatMetricCover
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.FlatMetricCover
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+
+@[expose] public section
 
 set_option autoImplicit false
 

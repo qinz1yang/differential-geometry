@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

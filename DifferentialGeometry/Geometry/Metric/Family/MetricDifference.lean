@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+
+@[expose] public section
 
 noncomputable section
 

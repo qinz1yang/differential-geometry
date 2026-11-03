@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

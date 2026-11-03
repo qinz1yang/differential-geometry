@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 open Set
 

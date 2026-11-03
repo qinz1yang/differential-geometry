@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.SmoothFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LCurveFamilyAgreement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.SmoothFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LCurveFamilyAgreement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,9 +22,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private exists_mem_Ioo_not_mem_range exists_stage_nhds from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_mem_Ioo_not_mem_range exists_stage_nhds)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
-open private exists_stage_of_le LWindowChain.exists_contMDiff_eqOn LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_stage_of_le LWindowChain.exists_contMDiff_eqOn LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain)
 
 universe u
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
+public import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

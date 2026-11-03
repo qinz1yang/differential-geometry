@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Reduced.MayerVietoris
-import DifferentialGeometry.Topology.LocalDegree.SphereCover
+module
+
+public import DifferentialGeometry.Topology.Homology.Reduced.MayerVietoris
+public import DifferentialGeometry.Topology.LocalDegree.SphereCover
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

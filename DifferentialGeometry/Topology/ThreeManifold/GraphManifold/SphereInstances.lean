@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureConsequences
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
+
+@[expose] public section
 
 set_option autoImplicit false
 

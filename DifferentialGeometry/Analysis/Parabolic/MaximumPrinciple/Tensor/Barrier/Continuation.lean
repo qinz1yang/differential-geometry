@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor

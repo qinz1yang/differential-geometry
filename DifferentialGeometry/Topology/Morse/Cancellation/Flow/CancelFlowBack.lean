@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowExit
-import DifferentialGeometry.Analysis.ODE.Flow.LimitSet
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowExit
+public import DifferentialGeometry.Analysis.ODE.Flow.LimitSet
+
+@[expose] public section
 
 open Set Filter
 

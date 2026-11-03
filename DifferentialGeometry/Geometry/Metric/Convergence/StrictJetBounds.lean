@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Pointwise
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Pointwise
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -25,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-private local instance strictNormC1 : IsManifold I 1 M :=
+local instance strictNormC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space M]
@@ -283,7 +286,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-private local instance strictNormC1 : IsManifold I 1 M :=
+local instance strictNormC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem eventually_strict_weighted_error_norm_on_scaled_ball

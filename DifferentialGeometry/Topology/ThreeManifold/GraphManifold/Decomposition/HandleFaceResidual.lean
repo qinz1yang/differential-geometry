@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixOwner
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixOwner
+
+@[expose] public section
 
 set_option autoImplicit false
 

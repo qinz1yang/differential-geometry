@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationManifoldThree
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationManifoldThree
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold

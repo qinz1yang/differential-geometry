@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartDistance
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartDistance
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

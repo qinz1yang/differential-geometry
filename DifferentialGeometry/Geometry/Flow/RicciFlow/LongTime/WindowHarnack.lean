@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.FixedEndpoints
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingMaximalWindow
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.WindowDrift
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingMaximalWindow
+public import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.WindowDrift
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

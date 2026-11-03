@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+
+@[expose] public section
 
 open Set Topology
 

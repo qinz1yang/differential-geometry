@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanSolid
+module
+
+public import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanSolid
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

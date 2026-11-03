@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

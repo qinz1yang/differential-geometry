@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
-import DifferentialGeometry.Geometry.Coordinates.Fields.LocalScalarRegularity
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Geometry.Coordinates.Fields.LocalScalarRegularity
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+
+@[expose] public section
 
 noncomputable section
 

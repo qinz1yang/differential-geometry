@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.ScalarGradientTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ClosedWindow
-import DifferentialGeometry.Topology.Manifold.OpenTarget
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ScalarGradientTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ClosedWindow
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

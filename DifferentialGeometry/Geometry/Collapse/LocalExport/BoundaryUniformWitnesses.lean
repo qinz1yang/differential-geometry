@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteJointZeroCompactness
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteJointZeroCompactness
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

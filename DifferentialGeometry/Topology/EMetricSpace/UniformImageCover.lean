@@ -1,6 +1,10 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic
+
+@[expose] public section
 
 section
 

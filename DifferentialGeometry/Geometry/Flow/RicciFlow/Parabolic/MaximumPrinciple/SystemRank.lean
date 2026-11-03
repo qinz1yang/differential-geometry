@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
-import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
-import DifferentialGeometry.Topology.VectorBundle.HomNorm
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

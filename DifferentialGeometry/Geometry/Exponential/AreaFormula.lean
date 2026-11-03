@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance AreaFormula.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance AreaFormula.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
 theorem lintegral_encard_fiber_framedExpMap_eq_lintegral_paramDensity
     (g : SmoothRiemannianMetric I M) (p : M)

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularityFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampProductLengthEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampWindowData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularityFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampProductLengthEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampWindowData
+
+@[expose] public section
 
 noncomputable section
 

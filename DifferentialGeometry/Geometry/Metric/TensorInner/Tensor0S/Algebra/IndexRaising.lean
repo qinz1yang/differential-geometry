@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+
+@[expose] public section
 
 noncomputable section
 

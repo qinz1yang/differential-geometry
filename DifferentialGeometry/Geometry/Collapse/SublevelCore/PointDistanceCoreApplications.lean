@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

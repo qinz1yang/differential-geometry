@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.MetricDerivative
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Hessian
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Hessian
+
+@[expose] public section
 
 set_option autoImplicit false
 

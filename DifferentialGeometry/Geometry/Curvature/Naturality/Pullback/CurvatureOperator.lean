@@ -1,5 +1,19 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

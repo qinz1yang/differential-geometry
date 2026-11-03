@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Viscosity.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Distribution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+module
+
+public import DifferentialGeometry.Analysis.Viscosity.Parabolic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Distribution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedRadiusDisj
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.ParameterSelection.SlowRadius
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedRadiusDisj
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
+public import DifferentialGeometry.Analysis.ParameterSelection.SlowRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

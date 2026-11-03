@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+public import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

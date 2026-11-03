@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.TerminalSlope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarScaleComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Topology.Manifold.WorldBridges
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TerminalSlope
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarScaleComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -30,7 +31,7 @@ theorem threeSpace_finrank_cast_eq_three : ((Module.finrank ℝ ThreeSpace : ℕ
 private local instance threeSpace_finrank_neZero : NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
-private local instance scalarDifferentialC1 {D : RealTimeInterval}
+local instance scalarDifferentialC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 

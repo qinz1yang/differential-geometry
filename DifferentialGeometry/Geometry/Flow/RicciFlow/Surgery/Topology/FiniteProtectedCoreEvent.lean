@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedCutCapPresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
-import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
-import DifferentialGeometry.Topology.Manifold.WorldBridges
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedCutCapPresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
+public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+instance FiniteProtectedCoreEvent.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 private theorem core_eq_and_retained_image_eq_of_trace_heq
     {P Q D D' N N' : OrientedThreeStage.{u}}
@@ -71,7 +73,7 @@ variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace 
   (R : Set (ConnectedComponents (cutCore f)))
   (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
 
-private local instance : LocallyPathConnectedSpace M :=
+local instance FiniteProtectedCoreEvent.instLocallyPathConnectedSpace_differentialGeometry : LocallyPathConnectedSpace M :=
   originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
 
 private theorem retained_image_of_buffered_finite_caps :

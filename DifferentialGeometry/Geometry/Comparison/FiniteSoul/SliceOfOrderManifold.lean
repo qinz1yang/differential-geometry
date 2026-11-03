@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,14 +19,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {k : WithTop ℕ∞} {S : Set M} {d : ℕ}
 
-private structure SliceChartDataOfOrder (k : WithTop ℕ∞) (d : ℕ) (p : S) where
+structure SliceChartDataOfOrder (k : WithTop ℕ∞) (d : ℕ) (p : S) where
   chart : PartialDiffeomorph I 𝓘(ℝ, E) M E k
   plane : AffineSubspace ℝ E
   mem_source : p.1 ∈ chart.source
   finrank_direction : Module.finrank ℝ plane.direction = d
   isImage : chart.toPartialEquiv.IsImage S (plane : Set E)
 
-private def sliceChartDataOfOrder (hS : IsEmbeddedSliceOfOrder I k d S) (p : S) :
+def sliceChartDataOfOrder (hS : IsEmbeddedSliceOfOrder I k d S) (p : S) :
     SliceChartDataOfOrder (I := I) k d p := by
   have h : Nonempty (SliceChartDataOfOrder (I := I) k d p) := by
     obtain ⟨c, A, -, hp, hdim, himage⟩ := hS p.1 p.2
@@ -33,7 +37,7 @@ namespace SliceChartDataOfOrder
 
 variable {p : S} (D : SliceChartDataOfOrder (I := I) k d p)
 
-private def proj : E →L[ℝ] D.plane.direction := by
+def proj : E →L[ℝ] D.plane.direction := by
   let K := D.plane.direction
   let K' := Classical.choose K.exists_isCompl
   have hK' : IsCompl K K' := Classical.choose_spec K.exists_isCompl
@@ -43,15 +47,15 @@ private theorem proj_apply (v : E) (hv : v ∈ D.plane.direction) : D.proj v = �
   Submodule.projectionOnto_apply_of_mem_left
     (Classical.choose_spec D.plane.direction.exists_isCompl) hv
 
-private def equiv : D.plane.direction ≃L[ℝ] (Fin d → ℝ) :=
+def equiv : D.plane.direction ≃L[ℝ] (Fin d → ℝ) :=
   ContinuousLinearEquiv.ofFinrankEq (by simpa using D.finrank_direction)
 
-private def forward (x : M) : Fin d → ℝ :=
+def forward (x : M) : Fin d → ℝ :=
   D.equiv (D.proj (D.chart x - D.chart p.1))
 
-private def lift (z : Fin d → ℝ) : E := (D.equiv.symm z : E) + D.chart p.1
+def lift (z : Fin d → ℝ) : E := (D.equiv.symm z : E) + D.chart p.1
 
-private def inverse (z : Fin d → ℝ) : M := D.chart.symm (D.lift z)
+def inverse (z : Fin d → ℝ) : M := D.chart.symm (D.lift z)
 
 private theorem lift_forward (q : S) (hq : q.1 ∈ D.chart.source) :
     D.lift (D.forward q.1) = D.chart q.1 := by
@@ -63,7 +67,7 @@ private theorem lift_forward (q : S) (hq : q.1 ∈ D.chart.source) :
   rw [D.equiv.symm_apply_apply, D.proj_apply _ hmem]
   exact sub_add_cancel _ _
 
-private theorem inverse_mem (z : Fin d → ℝ) (hz : D.lift z ∈ D.chart.target) :
+theorem inverse_mem (z : Fin d → ℝ) (hz : D.lift z ∈ D.chart.target) :
     D.inverse z ∈ S := by
   apply (D.isImage.apply_mem_iff (D.chart.map_target hz)).1
   change D.chart (D.chart.symm (D.lift z)) ∈ D.plane
@@ -72,7 +76,7 @@ private theorem inverse_mem (z : Fin d → ℝ) (hz : D.lift z ∈ D.chart.targe
   exact D.plane.vadd_mem_of_mem_direction (D.equiv.symm z).2
     ((D.isImage.apply_mem_iff D.mem_source).2 p.2)
 
-private def subtypeInverse (z : Fin d → ℝ) : S := by
+def subtypeInverse (z : Fin d → ℝ) : S := by
   classical
   exact if hz : D.lift z ∈ D.chart.target then ⟨D.inverse z, D.inverse_mem z hz⟩ else p
 
@@ -80,11 +84,11 @@ private theorem subtypeInverse_val (z : Fin d → ℝ) (hz : D.lift z ∈ D.char
     (D.subtypeInverse z).1 = D.inverse z := by
   simp only [subtypeInverse, dite_eq_left hz]
 
-private theorem lift_contMDiff : ContMDiff 𝓘(ℝ, Fin d → ℝ) 𝓘(ℝ, E) k D.lift :=
+theorem lift_contMDiff : ContMDiff 𝓘(ℝ, Fin d → ℝ) 𝓘(ℝ, E) k D.lift :=
   (D.plane.direction.subtypeL.contMDiff.comp D.equiv.symm.toContinuousLinearMap.contMDiff).add
     contMDiff_const
 
-private theorem forward_contMDiffOn :
+theorem forward_contMDiffOn :
     ContMDiffOn I 𝓘(ℝ, Fin d → ℝ) k D.forward D.chart.source :=
   (D.equiv.toContinuousLinearMap.contMDiff.comp D.proj.contMDiff).comp_contMDiffOn
     (D.chart.contMDiffOn_toFun.sub contMDiffOn_const)
@@ -93,7 +97,7 @@ private theorem inverse_contMDiffOn :
     ContMDiffOn 𝓘(ℝ, Fin d → ℝ) I k D.inverse (D.lift ⁻¹' D.chart.target) :=
   D.chart.contMDiffOn_invFun.comp D.lift_contMDiff.contMDiffOn (fun _ hz => hz)
 
-private def toChart : OpenPartialHomeomorph S (Fin d → ℝ) where
+def toChart : OpenPartialHomeomorph S (Fin d → ℝ) where
   toFun q := D.forward q.1
   invFun := D.subtypeInverse
   source := {q | q.1 ∈ D.chart.source}

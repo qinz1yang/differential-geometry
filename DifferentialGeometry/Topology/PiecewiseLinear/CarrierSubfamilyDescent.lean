@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierCancellationDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentMotionComposition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierCancellationDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentMotionComposition
+
+@[expose] public section
 
 open Set Topology
 

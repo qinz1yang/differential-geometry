@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

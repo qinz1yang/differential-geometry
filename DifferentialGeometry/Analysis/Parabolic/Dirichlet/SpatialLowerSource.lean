@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientDerivativeBounds
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.PotentialCoefficientBounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientDerivativeBounds
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.PotentialCoefficientBounds
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

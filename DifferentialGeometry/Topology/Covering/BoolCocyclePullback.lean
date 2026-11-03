@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.BoolCocycle
+module
+
+public import DifferentialGeometry.Topology.Covering.BoolCocycle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Basic
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

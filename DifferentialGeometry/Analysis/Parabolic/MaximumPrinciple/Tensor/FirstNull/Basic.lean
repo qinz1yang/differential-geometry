@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
-import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
-import DifferentialGeometry.Geometry.Connection.TensorNabla.QuadraticForm
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.QuadraticForm
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.RicciFlow

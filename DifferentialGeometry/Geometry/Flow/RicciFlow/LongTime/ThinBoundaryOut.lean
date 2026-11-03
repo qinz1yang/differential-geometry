@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
+
+@[expose] public section
 
 set_option autoImplicit false
 

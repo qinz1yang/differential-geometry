@@ -1,5 +1,9 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 set_option autoImplicit false
 

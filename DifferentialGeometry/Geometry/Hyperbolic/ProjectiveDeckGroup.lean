@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
+import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+
+@[expose] public section
 
 noncomputable section
 

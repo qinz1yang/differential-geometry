@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PolarizedAdjointBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PolarizedAdjointBounds
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -28,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-private abbrev JointRS
+private abbrev pathIntegralBoundsJointRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : Set Real)
     (Φ : Real → SmoothCcTensor g r s) : Prop :=
   ContMDiffOn (I.prod 𝓘(Real, Real))
@@ -43,7 +47,7 @@ private theorem fiber_path_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : Real → SmoothCcTensor g r s) (S : Set Real)
     (hS : IsOpen S) (hSI : Set.uIcc (0 : Real) 1 ⊆ S)
-    (hjoint : JointRS (I := I) g r s S Φ)
+    (hjoint : pathIntegralBoundsJointRS (I := I) g r s S Φ)
     (x : M) (A : Real) (hA : 0 ≤ A)
     (hsup : ∀ t ∈ Set.Icc (0 : Real) 1,
       fiberLpFun g r s (Φ t) x ≤ A) :

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter

@@ -1,5 +1,20 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
-import DifferentialGeometry.Topology.VectorField.CollarPullback
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
+public import DifferentialGeometry.Topology.VectorField.CollarPullback
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace Topology

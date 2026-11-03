@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Handle.Duality
-import DifferentialGeometry.Topology.Homotopy.ClosedCell
+module
+
+public import DifferentialGeometry.Topology.Handle.Duality
+public import DifferentialGeometry.Topology.Homotopy.ClosedCell
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 

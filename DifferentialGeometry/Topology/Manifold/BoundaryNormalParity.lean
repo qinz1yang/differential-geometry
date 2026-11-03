@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
+
+@[expose] public section
 
 open Module
 namespace DifferentialGeometry.Topology.Manifold

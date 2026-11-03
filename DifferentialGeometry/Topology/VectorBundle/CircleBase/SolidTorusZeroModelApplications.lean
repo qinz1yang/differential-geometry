@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

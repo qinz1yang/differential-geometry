@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.BoundaryAtlas
-import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Topology.Connected.ComponentCollar
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SphereFrontierRegion
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
+public import DifferentialGeometry.Topology.Connected.ComponentCollar
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SphereFrontierRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

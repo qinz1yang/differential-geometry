@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

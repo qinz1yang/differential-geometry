@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
-import DifferentialGeometry.Geometry.Geodesic.Local
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,13 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Defs
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import Mathlib.Topology.Constructions.SumProd
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Topology.Constructions.SumProd
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageCloudsApplications
-import DifferentialGeometry.Geometry.Fibration.StageSlimTest
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageCloudsApplications
+public import DifferentialGeometry.Geometry.Fibration.StageSlimTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

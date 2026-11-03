@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+
+@[expose] public section
 
 section
 

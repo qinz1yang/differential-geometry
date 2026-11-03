@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
-import DifferentialGeometry.Topology.Manifold.HalfLine
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 

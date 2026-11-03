@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
-import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensio
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance ChartIntegral.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem integral_riemannianVolumeMeasure_eq_chartLocalMeasure_of_tsupport_subset

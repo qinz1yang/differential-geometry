@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarHalf
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarHalf
+
+@[expose] public section
 
 set_option autoImplicit false
 

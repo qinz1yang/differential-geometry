@@ -1,7 +1,10 @@
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -36,7 +39,7 @@ theorem MetricSmoothUpTo.timeTranslate {g : ℝ → P.Metric} {J J' : Set ℝ}
   · intro s hs x hx i j
     exact hEq (s - a) ⟨hs.1, hJ hs.2⟩ x hx i j
 
-private def translatedFlow {D : RealTimeInterval}
+def translatedFlow {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (a : ℝ) (D' : RealTimeInterval) :
     SolutionOn (I := ThreeModel) (M := P.Carrier) D' :=
@@ -47,7 +50,7 @@ private theorem translatedFlow_metric_eq {D : RealTimeInterval}
     (a : ℝ) (D' : RealTimeInterval) :
     (translatedFlow S a D').base.metric = fun t => S.base.metric (t - a) := rfl
 
-private theorem translatedFlow_equation {D D' : RealTimeInterval}
+theorem translatedFlow_equation {D D' : RealTimeInterval}
     {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
     (hS : IsSolutionOn S) (a : ℝ)
     (hcarrier : D'.carrier = {t | t - a ∈ D.carrier})
@@ -61,19 +64,19 @@ private theorem translatedFlow_equation {D D' : RealTimeInterval}
     ext t
     simp only [RealTimeInterval.timeShift_regular, mem_ofPred_eq, sub_eq_add_neg]
 
-private theorem preimage_Ico_translate (s e a : ℝ) :
+theorem preimage_Ico_translate (s e a : ℝ) :
     Ico (s + a) (e + a) = {t | t - a ∈ Ico s e} := by
   ext t
   simp only [mem_Ico, mem_ofPred_eq]
   constructor <;> intro ht <;> constructor <;> linarith [ht.1, ht.2]
 
-private theorem preimage_Ioo_translate (s e a : ℝ) :
+theorem preimage_Ioo_translate (s e a : ℝ) :
     Ioo (s + a) (e + a) = {t | t - a ∈ Ioo s e} := by
   ext t
   simp only [mem_Ioo, mem_ofPred_eq]
   constructor <;> intro ht <;> constructor <;> linarith [ht.1, ht.2]
 
-private theorem preimage_Icc_translate (s e a : ℝ) :
+theorem preimage_Icc_translate (s e a : ℝ) :
     Icc (s + a) (e + a) = {t | t - a ∈ Icc s e} := by
   ext t
   simp only [mem_Icc, mem_ofPred_eq]

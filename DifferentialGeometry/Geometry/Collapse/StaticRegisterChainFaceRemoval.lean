@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
-import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

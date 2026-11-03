@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalDistanceBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthSpatialDifference
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeModulus
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthBounds
+module
+
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalDistanceBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthSpatialDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeModulus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,6 +29,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted

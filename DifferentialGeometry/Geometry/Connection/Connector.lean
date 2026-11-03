@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
-import DifferentialGeometry.Geometry.Connection.AlongCurve
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
+public import DifferentialGeometry.Geometry.Connection.AlongCurve
+
+@[expose] public section
 
 noncomputable section
 

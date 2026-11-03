@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometryDifference
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.DerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
+module
+
+public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometryDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.DerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
+
+@[expose] public section
 
 noncomputable section
 

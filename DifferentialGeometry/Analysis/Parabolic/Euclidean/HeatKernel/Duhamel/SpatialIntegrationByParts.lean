@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Topology.MetricSpace.HolderNorm
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
-import DifferentialGeometry.Topology.Compactness.Product
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
+public import DifferentialGeometry.Topology.Compactness.Product
+
+@[expose] public section
 
 noncomputable section
 

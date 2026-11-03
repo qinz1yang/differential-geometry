@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTailEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthBounds
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTailEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -130,8 +132,8 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
   rintro z ⟨s, hs, rfl⟩
   have hsHalf : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau) :=
     ⟨(le_max_right _ _).trans hs.1, hs.2⟩
-  have htail := hG.riemannianEDist_endpoint_le_exp_redLength_on_half_tail
-    alpha halpha
+  have htail := riemannianEDist_endpoint_le_exp_redLength_on_half_tail_of_ancient
+    G hG alpha halpha
     (alpha 0) htaupos hsHalf
     (fun r hr ↦ hgeo r ⟨hr.1, hr.2.le⟩) haction' hcost'
   have htail0 : riemannianEDistOf (((Y).term i).S.base.metric 0)

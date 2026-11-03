@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
-import DifferentialGeometry.Geometry.Fibration.StageChainERow
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
+public import DifferentialGeometry.Geometry.Fibration.StageChainERow
+
+@[expose] public section
 
 set_option autoImplicit false
 

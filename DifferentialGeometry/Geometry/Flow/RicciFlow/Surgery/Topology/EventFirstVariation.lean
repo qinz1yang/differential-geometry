@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open Filter

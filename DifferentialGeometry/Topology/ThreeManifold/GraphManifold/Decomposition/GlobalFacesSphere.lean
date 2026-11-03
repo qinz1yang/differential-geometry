@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesExist
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereGlobalFaces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesExist
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereGlobalFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

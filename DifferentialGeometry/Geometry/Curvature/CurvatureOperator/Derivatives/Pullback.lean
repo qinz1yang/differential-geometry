@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureDerivative
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

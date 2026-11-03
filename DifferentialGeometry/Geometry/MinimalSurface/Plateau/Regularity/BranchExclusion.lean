@@ -1,18 +1,22 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Topology.Covering.FiberContact
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+public import DifferentialGeometry.Topology.Covering.FiberContact
+
+@[expose] public section
 
 set_option autoImplicit false
 

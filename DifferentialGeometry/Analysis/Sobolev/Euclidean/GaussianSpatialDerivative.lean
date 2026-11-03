@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+
+@[expose] public section
 
 noncomputable section
 

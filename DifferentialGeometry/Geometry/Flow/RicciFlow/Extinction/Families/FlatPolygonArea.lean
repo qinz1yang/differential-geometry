@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonApproximation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonLength
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonApproximation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonLength
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
+
+@[expose] public section
 
 noncomputable section
 

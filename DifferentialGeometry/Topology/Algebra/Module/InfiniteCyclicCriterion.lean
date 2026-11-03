@@ -1,6 +1,10 @@
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
+module
+
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.GroupTheory.PushoutI
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
+module
+
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.GroupTheory.PushoutI
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
+
+@[expose] public section
 
 open Set
 

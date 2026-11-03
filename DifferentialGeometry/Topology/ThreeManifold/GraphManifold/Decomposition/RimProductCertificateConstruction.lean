@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRimLayers
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeNeighbourhoods
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificateLayers
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRimLayers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeNeighbourhoods
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificateLayers
+
+@[expose] public section
 
 set_option autoImplicit false
 

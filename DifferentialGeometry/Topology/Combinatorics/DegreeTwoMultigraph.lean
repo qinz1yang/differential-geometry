@@ -1,8 +1,25 @@
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.Dynamics.PeriodicPts.Defs
+public import Mathlib.Data.Sym.Sym2
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Algebra.BigOperators.Fin
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,11 +35,11 @@ namespace DegreeTwoMultigraph
 
 variable {V : Type v} {Ed : Type u}
 
-private def dartHead (src tgt : Ed → V) (d : Ed × Bool) : V := bif d.2 then tgt d.1 else src d.1
+def dartHead (src tgt : Ed → V) (d : Ed × Bool) : V := bif d.2 then tgt d.1 else src d.1
 
-private def dartFlip (d : Ed × Bool) : Ed × Bool := (d.1, !d.2)
+def dartFlip (d : Ed × Bool) : Ed × Bool := (d.1, !d.2)
 
-private theorem dartFlip_dartFlip (d : Ed × Bool) : dartFlip (dartFlip d) = d := by
+theorem dartFlip_dartFlip (d : Ed × Bool) : dartFlip (dartFlip d) = d := by
   simp [dartFlip]
 
 private theorem dartFlip_ne (d : Ed × Bool) : dartFlip d ≠ d := by
@@ -43,7 +60,7 @@ variable [Fintype Ed] [DecidableEq V] (src tgt : Ed → V)
   (hdeg : ∀ w, (univ.filter (fun d : Ed × Bool => dartHead src tgt d = w)).card = 2)
 
 include hdeg in
-private theorem exists_dartOther (d : Ed × Bool) :
+theorem exists_dartOther (d : Ed × Bool) :
     ∃ d', d' ≠ d ∧ dartHead src tgt d' = dartHead src tgt d := by
   classical
   obtain ⟨x, y, hxy, hs⟩ := Finset.card_eq_two.mp (hdeg (dartHead src tgt d))
@@ -78,7 +95,7 @@ private theorem eq_of_ne_of_dartHead_eq {d a b : Ed × Bool} (ha : a ≠ d) (hb 
   rw [hcard, hdeg] at hle
   omega
 
-private def dartOther (d : Ed × Bool) : Ed × Bool := Classical.choose (exists_dartOther src tgt hdeg d)
+def dartOther (d : Ed × Bool) : Ed × Bool := Classical.choose (exists_dartOther src tgt hdeg d)
 
 private theorem dartOther_ne (d : Ed × Bool) : dartOther src tgt hdeg d ≠ d :=
   (Classical.choose_spec (exists_dartOther src tgt hdeg d)).1
@@ -87,20 +104,20 @@ private theorem dartHead_dartOther (d : Ed × Bool) :
     dartHead src tgt (dartOther src tgt hdeg d) = dartHead src tgt d :=
   (Classical.choose_spec (exists_dartOther src tgt hdeg d)).2
 
-private theorem dartOther_dartOther (d : Ed × Bool) :
+theorem dartOther_dartOther (d : Ed × Bool) :
     dartOther src tgt hdeg (dartOther src tgt hdeg d) = d :=
   eq_of_ne_of_dartHead_eq src tgt hdeg (dartOther_ne src tgt hdeg _)
     (Ne.symm (dartOther_ne src tgt hdeg d)) (dartHead_dartOther src tgt hdeg _)
     (dartHead_dartOther src tgt hdeg d).symm
 
-private def dartStep : Equiv.Perm (Ed × Bool) :=
+def dartStep : Equiv.Perm (Ed × Bool) :=
   (Function.Involutive.toPerm dartFlip dartFlip_dartFlip).trans
     (Function.Involutive.toPerm (dartOther src tgt hdeg) (dartOther_dartOther src tgt hdeg))
 
-private theorem dartStep_apply (d : Ed × Bool) :
+theorem dartStep_apply (d : Ed × Bool) :
     dartStep src tgt hdeg d = dartOther src tgt hdeg (dartFlip d) := rfl
 
-private theorem dartStep_dartFlip (z : Ed × Bool) :
+theorem dartStep_dartFlip (z : Ed × Bool) :
     dartStep src tgt hdeg (dartFlip z) = dartOther src tgt hdeg z := by
   rw [dartStep_apply, dartFlip_dartFlip]
 

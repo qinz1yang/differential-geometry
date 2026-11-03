@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
+
+@[expose] public section
 
 noncomputable section
 

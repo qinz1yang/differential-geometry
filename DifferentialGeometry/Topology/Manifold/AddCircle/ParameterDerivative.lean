@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.AddCircle
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+
+@[expose] public section
 
 section
 

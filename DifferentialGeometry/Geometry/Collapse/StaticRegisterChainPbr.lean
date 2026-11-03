@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
-import DifferentialGeometry.Geometry.Fibration.StageFirstScale
-import DifferentialGeometry.Geometry.Fibration.StageNearApplications
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainInstance
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

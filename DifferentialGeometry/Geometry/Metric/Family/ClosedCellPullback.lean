@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.Manifold.ClosedCellChart
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.ClosedCellChart
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,11 +18,11 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Connection
 
-private local instance (m : ℕ) :
+local instance instChartedSpaceClosedCellPullback (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   Handle.closedCellChartedSpaceSucc m
 
-private local instance (m : ℕ) :
+local instance instIsManifoldClosedCellPullback (m : ℕ) :
     IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
 

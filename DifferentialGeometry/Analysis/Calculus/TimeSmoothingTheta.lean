@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Calculus.SmoothMonotoneInterpolation
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Calculus.SmoothMonotoneInterpolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

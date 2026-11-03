@@ -1,10 +1,12 @@
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryFilling
-import DifferentialGeometry.Topology.Homology.SimplexFaceLocalHomology
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.TetrahedronLocalGenerator
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
-import DifferentialGeometry.Topology.Homology.CubeLocalClass
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
+public import DifferentialGeometry.Topology.Homology.SimplexFaceLocalHomology
+public import DifferentialGeometry.Topology.Homology.TetrahedronLocalGenerator
+public import DifferentialGeometry.Topology.Homology.CubeLocalClass
+public import DifferentialGeometry.Topology.VanKampen.Representative
+
+@[expose] public section
 
 noncomputable section
 
@@ -120,7 +122,7 @@ private theorem simplexBoundaryFace_coordinates (n : ℕ) (i : Fin (n + 3)) :
   rw [Homeomorph.apply_symm_apply]
   rfl
 
-private theorem simplexBoundaryFace_zero_faces_ne_barycenter
+theorem simplexBoundaryFace_zero_faces_ne_barycenter
     (i : Fin 4) (q : coordinateSet ℝ (Fin 3)) :
     simplexBoundaryFace.{u} 2 0
       ((coordinateHomeomorph ℝ _).symm (SimplexDegree.orientedSimplexFace i q)) ≠

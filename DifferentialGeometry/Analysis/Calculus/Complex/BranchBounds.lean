@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Basic.Complex.Basic
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Basic.Complex.Basic
+public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

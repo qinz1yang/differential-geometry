@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.BoundaryMorse
-import DifferentialGeometry.Topology.Morse.Excellent
+module
+
+public import DifferentialGeometry.Topology.Morse.BoundaryMorse
+public import DifferentialGeometry.Topology.Morse.Excellent
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

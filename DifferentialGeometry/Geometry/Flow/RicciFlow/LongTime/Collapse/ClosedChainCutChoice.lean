@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoiceFacts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoiceFacts
+
+@[expose] public section
 
 set_option autoImplicit false
 

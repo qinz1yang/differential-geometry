@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLaplacian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLaplacian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-private local instance scalarTimeControlC1 : IsManifold I 1 M :=
+local instance scalarTimeControlC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance scalarTimeControlC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)

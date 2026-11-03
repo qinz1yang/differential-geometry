@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Topology.Algebra.Constructions
-import DifferentialGeometry.Analysis.NormedRing.Units
-import DifferentialGeometry.Topology.Algebra.Group.Nilpotent
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Topology.Algebra.Constructions
+public import DifferentialGeometry.Analysis.NormedRing.Units
+public import DifferentialGeometry.Topology.Algebra.Group.Nilpotent
+
+@[expose] public section
 
 namespace Units
 

@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

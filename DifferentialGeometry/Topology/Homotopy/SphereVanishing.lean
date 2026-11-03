@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
-import DifferentialGeometry.Topology.LoopSpace.Family
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
+public import DifferentialGeometry.Topology.LoopSpace.Family
+
+@[expose] public section
 
 noncomputable section
 

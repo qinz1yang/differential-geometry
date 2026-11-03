@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryExitsKernel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryExitsKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

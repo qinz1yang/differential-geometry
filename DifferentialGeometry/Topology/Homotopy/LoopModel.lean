@@ -1,6 +1,11 @@
-import Mathlib.Topology.Instances.AddCircle.Real
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.Homotopy.Basic
+module
+
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 noncomputable section
 

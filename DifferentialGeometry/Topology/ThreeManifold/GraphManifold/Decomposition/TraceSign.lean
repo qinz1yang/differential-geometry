@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Analysis.Calculus.FDeriv.Prod
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 

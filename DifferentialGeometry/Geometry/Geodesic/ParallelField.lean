@@ -1,7 +1,13 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Algebra.Order.Field.Pi
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Algebra.Order.Field.Pi
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LocalODE
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.UniformChartRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Decomposition
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Decomposition
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_zero_eq_unitZeroSec fiberNormSqComponent tensorInnerPointwise

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.ChartLocalFlux
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
-import DifferentialGeometry.Topology.PartitionOfUnity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.ChartLocalFlux
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
+public import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.PartitionOfUnity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

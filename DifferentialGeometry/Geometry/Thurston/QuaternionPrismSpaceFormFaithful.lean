@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismFaithful
+module
+
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismFaithful
+
+@[expose] public section
 
 set_option autoImplicit false
 

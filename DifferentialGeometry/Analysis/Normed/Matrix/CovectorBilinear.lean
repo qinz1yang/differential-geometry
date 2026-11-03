@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+
+@[expose] public section
 
 open scoped BigOperators Matrix.Norms.Elementwise
 
@@ -14,7 +18,7 @@ variable {𝕜 ι E : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[𝕜] 𝕜) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance covectorNormedSpace : NormedSpace 𝕜 (E →L[𝕜] 𝕜) :=
+local instance CovectorBilinear.covectorNormedSpace : NormedSpace 𝕜 (E →L[𝕜] 𝕜) :=
   ContinuousLinearMap.toNormedSpace
 
 private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
@@ -23,13 +27,13 @@ private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E �
 private local instance covectorDualNormedSpace : NormedSpace 𝕜 ((E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance covectorBilinearNormedAddCommGroup : NormedAddCommGroup ((E →L[𝕜] 𝕜) →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
+local instance covectorBilinearNormedAddCommGroup : NormedAddCommGroup ((E →L[𝕜] 𝕜) →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance covectorBilinearNormedSpace : NormedSpace 𝕜 ((E →L[𝕜] 𝕜) →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
+local instance covectorBilinearNormedSpace : NormedSpace 𝕜 ((E →L[𝕜] 𝕜) →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
   ContinuousLinearMap.toNormedSpace
 
-private def covectorBilinEntry (b : ι → E) (i j : ι) :
+def covectorBilinEntry (b : ι → E) (i j : ι) :
     Matrix ι ι 𝕜 →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] 𝕜 :=
   ((ContinuousLinearMap.proj j : (ι → 𝕜) →L[𝕜] 𝕜).comp
     (ContinuousLinearMap.proj i : Matrix ι ι 𝕜 →L[𝕜] (ι → 𝕜))).smulRight

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleComparisonConstruction
-import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
-import DifferentialGeometry.Geometry.Collapse.SmallResidualRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
+public import DifferentialGeometry.Geometry.Collapse.SmallResidualRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

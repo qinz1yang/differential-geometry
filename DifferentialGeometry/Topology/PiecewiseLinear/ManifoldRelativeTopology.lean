@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Connected.TwoSided
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+module
+
+public import DifferentialGeometry.Topology.Connected.TwoSided
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+
+@[expose] public section
 
 open Set Topology
 

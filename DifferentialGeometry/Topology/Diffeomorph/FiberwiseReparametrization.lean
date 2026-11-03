@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

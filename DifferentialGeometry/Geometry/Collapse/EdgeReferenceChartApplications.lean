@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
-import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
-import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
+public import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
+public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

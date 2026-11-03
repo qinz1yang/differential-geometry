@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Algebra.Module.Basic
-import DifferentialGeometry.Topology.Manifold.Curve
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Algebra.Module.Basic
+public import DifferentialGeometry.Topology.Manifold.Curve
+
+@[expose] public section
 
 set_option autoImplicit false
 

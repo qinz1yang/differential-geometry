@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
-import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

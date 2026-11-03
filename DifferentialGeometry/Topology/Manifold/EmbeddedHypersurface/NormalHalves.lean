@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.CodimensionOneImmersion
+module
+
+public import DifferentialGeometry.Topology.Manifold.CodimensionOneImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

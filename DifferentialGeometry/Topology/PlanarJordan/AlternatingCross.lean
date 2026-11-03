@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+
+@[expose] public section
 
 section
 

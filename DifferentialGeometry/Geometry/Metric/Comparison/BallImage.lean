@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff ENNReal

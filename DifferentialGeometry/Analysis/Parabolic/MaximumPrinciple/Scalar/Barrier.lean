@@ -1,10 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.CompactSet
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Hopf.Point
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Hopf.Point
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
 
 noncomputable section
 open scoped RealInnerProductSpace

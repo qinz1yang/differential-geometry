@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.NormalizedDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineWeakHeatPotential
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartGlobalResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityAncientSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointLimitCompleteness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.NormalizedDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineWeakHeatPotential
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartGlobalResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityAncientSmoothness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointLimitCompleteness
+
+@[expose] public section
 
 noncomputable section
 
@@ -30,12 +34,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance PoleEndpointDensityHeat.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointDensityHeat.instTopologicalSpaceSource : TopologicalSpace F.M := F.topology
+local instance PoleEndpointDensityHeat.instChartedSpaceSource : ChartedSpace H F.M := F.charted
+local instance PoleEndpointDensityHeat.instIsManifoldSource : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 private local instance : MeasurableSpace F.M := borel F.M

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

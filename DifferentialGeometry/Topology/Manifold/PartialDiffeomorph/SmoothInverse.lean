@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff

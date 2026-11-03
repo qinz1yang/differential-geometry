@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
-import DifferentialGeometry.Topology.ThreeManifold.CoreBoundaryCollar
-import DifferentialGeometry.Topology.ThreeManifold.RadialTube
+module
+
+public import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.CoreBoundaryCollar
+public import DifferentialGeometry.Topology.ThreeManifold.RadialTube
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,8 +18,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Half" => Ico (0 : ℝ) (1 / 2)
 
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactCapBoundaryExtension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance instFactCapBoundaryExtension2 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T) (b : T.Boundary)

@@ -1,5 +1,9 @@
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Order.LiminfLimsup
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Order.LiminfLimsup
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology ENNReal NNReal

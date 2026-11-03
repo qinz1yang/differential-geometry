@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Double.SmoothAtlas
-import DifferentialGeometry.Topology.Double.SmoothCopies
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveCoordinates
+module
+
+public import DifferentialGeometry.Topology.Double.SmoothAtlas
+public import DifferentialGeometry.Topology.Double.SmoothCopies
+public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

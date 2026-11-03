@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
-import Mathlib.Analysis.Complex.Trigonometric
-import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
+public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
+
+@[expose] public section
 
 set_option autoImplicit false
 

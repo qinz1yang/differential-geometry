@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarAndEnhancedSurgeryProfile
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromSpineAndCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCapWindowAvoidance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarAndEnhancedSurgeryProfile
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromSpineAndCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCapWindowAvoidance
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarAndEnhancedSurgeryProfile
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +31,7 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 
 namespace ObservedHistory
 
-private abbrev GapJ (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.GapJ (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -247,7 +249,7 @@ private abbrev GapJ (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-private abbrev GapJ8 (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.GapJ8 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -468,7 +470,7 @@ private abbrev GapJ8 (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-private abbrev GapJF (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.GapJF (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -741,7 +743,7 @@ private abbrev GapJF (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-private abbrev GapJF8 (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.GapJF8 (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -1017,7 +1019,7 @@ private abbrev GapJF8 (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-private abbrev Margin (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.Margin (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1082,7 +1084,7 @@ private abbrev Margin (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
             ENNReal.ofReal δ
 
-private abbrev Pinch (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.Pinch (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1139,7 +1141,7 @@ private abbrev Pinch (P : OrientedThreeStage.{u}) (g : P.Metric)
         Perelman.PhiAlmostNonnegative ((Kh k).event i').incoming.flow
           (Ico ((Kh k).time i'.castSucc) ((Kh k).time i'.succ)) phi)
 
-private abbrev DerivL (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.DerivL (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
@@ -1220,7 +1222,7 @@ private abbrev DerivL (P : OrientedThreeStage.{u}) (g : P.Metric)
                   (Iic v') v'| ≤
                 Cder * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2
 
-private abbrev GradL (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.GradL (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
@@ -1291,7 +1293,7 @@ private abbrev GradL (P : OrientedThreeStage.{u}) (g : P.Metric)
                     Real.sqrt
                       ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ)
 
-private abbrev DistLA (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.DistLA (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1372,7 +1374,7 @@ private abbrev DistLA (P : OrientedThreeStage.{u}) (g : P.Metric)
               riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
                 ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1
 
-private abbrev ScaleSep (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev TwoLevelTimeFromSlotsRecords.ScaleSep (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) : Prop :=
   ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
   Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -1429,7 +1431,7 @@ private abbrev ScaleSep (P : OrientedThreeStage.{u}) (g : P.Metric)
       (∀ j, Rc.delta j ≤ 1 / 2) ∧
       ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale
 
-private abbrev GapJSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev GapJSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -1646,7 +1648,7 @@ private abbrev GapJSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-private abbrev GapJ8Second (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev GapJ8Second (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -1866,7 +1868,7 @@ private abbrev GapJ8Second (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-private abbrev GapJFSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev GapJFSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -2138,7 +2140,7 @@ private abbrev GapJFSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-private abbrev GapJF8Second (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev GapJF8Second (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -2441,16 +2443,16 @@ theorem two_level_time_of_slots_records (P : OrientedThreeStage.{u}) (g : P.Metr
       2 ≤ pB.modelOrder →
       Monotone (T₀sel Γ T F q) ∧ Monotone (Qtsel Γ T F q))
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ)
-    (hgapJ : GapJ P g εP6 Csel T₀sel Qtsel)
-    (hgapJ8 : GapJ8 P g εP6 Csel T₀sel Qtsel)
-    (hgapJF : GapJF P g εP6 Csel T₀sel Qtsel)
-    (hgapJF8 : GapJF8 P g εP6 Csel T₀sel Qtsel)
-    (hmargin : Margin P g εP6)
-    (hpinch : Pinch P g εP6)
-    (hderivL : DerivL P g εP6 Cgsel)
-    (hgradL : GradL P g εP6 Cgsel)
-    (hdistLA : DistLA P g εP6)
-    (hscaleSep : ScaleSep P g εP6)
+    (hgapJ : TwoLevelTimeFromSlotsRecords.GapJ P g εP6 Csel T₀sel Qtsel)
+    (hgapJ8 : TwoLevelTimeFromSlotsRecords.GapJ8 P g εP6 Csel T₀sel Qtsel)
+    (hgapJF : TwoLevelTimeFromSlotsRecords.GapJF P g εP6 Csel T₀sel Qtsel)
+    (hgapJF8 : TwoLevelTimeFromSlotsRecords.GapJF8 P g εP6 Csel T₀sel Qtsel)
+    (hmargin : TwoLevelTimeFromSlotsRecords.Margin P g εP6)
+    (hpinch : TwoLevelTimeFromSlotsRecords.Pinch P g εP6)
+    (hderivL : TwoLevelTimeFromSlotsRecords.DerivL P g εP6 Cgsel)
+    (hgradL : TwoLevelTimeFromSlotsRecords.GradL P g εP6 Cgsel)
+    (hdistLA : TwoLevelTimeFromSlotsRecords.DistLA P g εP6)
+    (hscaleSep : TwoLevelTimeFromSlotsRecords.ScaleSep P g εP6)
     (hcollar :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -2535,12 +2537,12 @@ theorem a12EnhancedFull_of_slots_records (P : OrientedThreeStage.{u}) (g : P.Met
     (hgapJ8 : GapJ8Second P g εP6 Csel T₀sel Qtsel)
     (hgapJF : GapJFSecond P g εP6 Csel T₀sel Qtsel)
     (hgapJF8 : GapJF8Second P g εP6 Csel T₀sel Qtsel)
-    (hmargin : Margin P g εP6)
-    (hpinch : Pinch P g εP6)
-    (hderivL : DerivL P g εP6 Cgsel)
-    (hgradL : GradL P g εP6 Cgsel)
-    (hdistLA : DistLA P g εP6)
-    (hscaleSep : ScaleSep P g εP6) :
+    (hmargin : TwoLevelTimeFromSlotsRecords.Margin P g εP6)
+    (hpinch : TwoLevelTimeFromSlotsRecords.Pinch P g εP6)
+    (hderivL : TwoLevelTimeFromSlotsRecords.DerivL P g εP6 Cgsel)
+    (hgradL : TwoLevelTimeFromSlotsRecords.GradL P g εP6 Cgsel)
+    (hdistLA : TwoLevelTimeFromSlotsRecords.DistLA P g εP6)
+    (hscaleSep : TwoLevelTimeFromSlotsRecords.ScaleSep P g εP6) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let ctx ← Lean.getLCtx

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimSeam
-import DifferentialGeometry.Analysis.Real.StereographicHeight
-import DifferentialGeometry.Topology.LevelSet.Regular
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimSeam
+public import DifferentialGeometry.Topology.LevelSet.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

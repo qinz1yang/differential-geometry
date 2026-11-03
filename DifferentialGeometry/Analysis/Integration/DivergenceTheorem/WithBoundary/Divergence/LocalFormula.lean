@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Analysis.Calculus.Trace
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Analysis.Calculus.Trace
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
+
+@[expose] public section
 
 noncomputable section
 

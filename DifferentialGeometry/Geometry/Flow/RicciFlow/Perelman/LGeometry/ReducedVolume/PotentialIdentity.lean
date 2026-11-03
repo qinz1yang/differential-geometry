@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
+
+@[expose] public section
 
 noncomputable section
 

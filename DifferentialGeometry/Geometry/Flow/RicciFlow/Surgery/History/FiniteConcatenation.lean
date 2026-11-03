@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TowerFinitePrefixes
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TowerFinitePrefixes
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set

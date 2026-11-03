@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCoarseBorder
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCoarseBorder
+
+@[expose] public section
 
 set_option autoImplicit false
 

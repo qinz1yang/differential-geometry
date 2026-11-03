@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratumCover
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratumCover
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

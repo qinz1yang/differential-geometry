@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseLinearTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceAtlas
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

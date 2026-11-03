@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

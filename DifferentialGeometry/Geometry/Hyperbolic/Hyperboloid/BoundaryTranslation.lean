@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,10 +11,10 @@ namespace DifferentialGeometry.Hyperboloid
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private def translationShift (b : ℂ) (v : ℝ × E3) : ℝ :=
+def translationShift (b : ℂ) (v : ℝ × E3) : ℝ :=
   b.re / 2 * v.2 1 + b.im / 2 * v.2 2 + (b.re ^ 2 + b.im ^ 2) / 8 * (v.1 - v.2 0)
 
-private def translationLinear (b : ℂ) : (ℝ × E3) →ₗ[ℝ] ℝ × E3 where
+def translationLinear (b : ℂ) : (ℝ × E3) →ₗ[ℝ] ℝ × E3 where
   toFun v := (v.1 + translationShift b v, WithLp.toLp 2
     ![v.2 0 + translationShift b v,
       v.2 1 + b.re / 2 * (v.1 - v.2 0), v.2 2 + b.im / 2 * (v.1 - v.2 0)])
@@ -29,7 +33,7 @@ private def translationLinear (b : ℂ) : (ℝ × E3) →ₗ[ℝ] ℝ × E3 wher
       intro i
       fin_cases i <;> simp [translationShift, PiLp.smul_apply, smul_eq_mul] <;> ring
 
-private theorem translationLinear_neg_leftInverse (b : ℂ) (v : ℝ × E3) :
+theorem translationLinear_neg_leftInverse (b : ℂ) (v : ℝ × E3) :
     translationLinear (-b) (translationLinear b v) = v := by
   apply Prod.ext
   · simp [translationLinear, translationShift]
@@ -38,14 +42,14 @@ private theorem translationLinear_neg_leftInverse (b : ℂ) (v : ℝ × E3) :
     intro i
     fin_cases i <;> simp [translationLinear, translationShift] <;> ring
 
-private theorem translationLinear_preserves (b : ℂ) (v w : ℝ × E3) :
+theorem translationLinear_preserves (b : ℂ) (v w : ℝ × E3) :
     lorentzForm E3 (translationLinear b v) (translationLinear b w) = lorentzForm E3 v w := by
   simp only [lorentzForm_apply, PiLp.inner_apply, Fin.sum_univ_succ, Fin.sum_univ_zero,
     add_zero, Real.inner_apply]
   simp [translationLinear, translationShift]
   ring
 
-private def translationLorentz (b : ℂ) :
+def translationLorentz (b : ℂ) :
     (lorentzForm E3).IsometryEquiv (lorentzForm E3) where
   toLinearEquiv :=
     { translationLinear b with
@@ -57,7 +61,7 @@ private def translationLorentz (b : ℂ) :
         simpa only [neg_neg] using translationLinear_neg_leftInverse (-b) v }
   map_app' := translationLinear_preserves b
 
-private theorem translationLorentz_origin_time_pos (b : ℂ) :
+theorem translationLorentz_origin_time_pos (b : ℂ) :
     0 < (translationLorentz b (1, 0)).1 := by
   change 0 < 1 + translationShift b (1, 0)
   simp only [translationShift, PiLp.zero_apply, mul_zero, add_zero, sub_zero, mul_one]

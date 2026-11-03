@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
-import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+
+@[expose] public section
 
 set_option autoImplicit false
 

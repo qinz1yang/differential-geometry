@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.HoroballHadamard
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HoroballHadamard
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.OrientedReconstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.OrientedReconstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

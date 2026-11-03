@@ -1,28 +1,39 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
-import DifferentialGeometry.Topology.Collar.Attachment
-import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.Manifold.AffineBallTransport
-import DifferentialGeometry.Topology.Manifold.BallChartModelIsotopy
-import DifferentialGeometry.Topology.Manifold.BallChartStraightening
-import DifferentialGeometry.Topology.Manifold.CollarFamily
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Cover
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Pullback
-import DifferentialGeometry.Topology.Manifold.RelativeCollar
-import DifferentialGeometry.Topology.Manifold.Sigma
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallPairTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LeftUnitLaw
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallPuncturedAtlas
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DirectSmooth
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Cover
+public import DifferentialGeometry.Topology.Manifold.Sigma
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DirectSmooth
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
+
 noncomputable section
 open Set Function Metric
 open scoped Manifold ContDiff Topology
@@ -30,15 +41,15 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PairedBallSeam.E3 := EuclideanSpace ℝ (Fin 3)
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
   (endpoint : E → Bool → V)
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallSeam.E3) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : PairedBallSeam.E3) 2))
   (s : E) (a : BoundaryAttachment)
 
 def seamCore : TopologicalSpace.Opens (Σ v, PuncturedFactor N endpoint chart v) :=
@@ -53,13 +64,13 @@ def seamCoreInclusion : seamCore N endpoint chart hdisj s → Quot (seamRel N en
   fun x => Quot.mk _ x.val
 
 include hdisj in
-private theorem radial_not_mem_holes (e : E) (b : Bool)
-    (z : sphere (0 : E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
+theorem radial_not_mem_holes (e : E) (b : Bool)
+    (z : sphere (0 : PairedBallSeam.E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
     flagMap N endpoint chart (e, b) (r • z.val) ∉
-      ⋃ p, flagMap N endpoint chart p '' ball (0 : E3) 1 := by
+      ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallSeam.E3) 1 := by
   intro hx
   obtain ⟨p, v, hv, heq⟩ := mem_iUnion.mp hx
-  have hrad : r • z.val ∈ closedBall (0 : E3) 2 := by
+  have hrad : r • z.val ∈ closedBall (0 : PairedBallSeam.E3) 2 := by
     rw [mem_closedBall, dist_zero_right, BallChart.norm_radial z (by linarith [hr.1])]
     exact hr.2
   by_cases hp : p = (e, b)
@@ -73,11 +84,11 @@ private theorem radial_not_mem_holes (e : E) (b : Bool)
       ⟨v, ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) hv, heq⟩
       ⟨r • z.val, hrad, rfl⟩
 
-def radialPoint (e : E) (b : Bool) (z : sphere (0 : E3) 1)
+def radialPoint (e : E) (b : Bool) (z : sphere (0 : PairedBallSeam.E3) 1)
     (r : ℝ) (hr : r ∈ Icc 1 2) : PuncturedFactor N endpoint chart (endpoint e b) :=
   ⟨(chart e b).chart (r • z.val), radial_not_mem_holes N endpoint chart hdisj e b z r hr⟩
 
-theorem radialPoint_one (e : E) (b : Bool) (z : sphere (0 : E3) 1) :
+theorem radialPoint_one (e : E) (b : Bool) (z : sphere (0 : PairedBallSeam.E3) 1) :
     radialPoint N endpoint chart hdisj e b z 1 (by norm_num) =
       boundaryPoint N endpoint chart hdisj e b z := by
   apply Subtype.ext
@@ -173,15 +184,15 @@ end DifferentialGeometry.Topology.PairedBallGluing
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PairedBallSeam.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
   (endpoint : E → Bool → V)
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallSeam.E3) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : PairedBallSeam.E3) 2))
   (s : E) (a : BoundaryAttachment)
 
 theorem range_seamCoreInclusion_union_range_seamChart :
@@ -202,11 +213,11 @@ variable [ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hd
 theorem isLocalDiffeomorph_seamQuotient_of_comp_local_maps
     (hcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (seamCoreInclusion N endpoint chart hdisj s a))
-    (hseam : IsLocalDiffeomorph IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
+    (hseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
     (f : Quot (seamRel N endpoint chart hdisj s a) → Y)
     (hfcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (f ∘ seamCoreInclusion N endpoint chart hdisj s a))
-    (hfseam : IsLocalDiffeomorph IC (𝓡∂ 3) ∞ (f ∘ seamChart N endpoint chart hdisj s a)) :
+    (hfseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (f ∘ seamChart N endpoint chart hdisj s a)) :
     IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ f :=
   DifferentialGeometry.isLocalDiffeomorph_of_comp_cover _ _
     (range_seamCoreInclusion_union_range_seamChart N endpoint chart hdisj s a)
@@ -216,10 +227,10 @@ def seamDiffeomorphOfLocalMaps
     (h : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ Y)
     (hcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (seamCoreInclusion N endpoint chart hdisj s a))
-    (hseam : IsLocalDiffeomorph IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
+    (hseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
     (hhcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (h ∘ seamCoreInclusion N endpoint chart hdisj s a))
-    (hhseam : IsLocalDiffeomorph IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a)) :
+    (hhseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a)) :
     Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a)) Y ∞ :=
   (isLocalDiffeomorph_seamQuotient_of_comp_local_maps N endpoint chart hdisj s a
     hcore hseam h hhcore hhseam).diffeomorphOfBijective h.bijective
@@ -228,24 +239,27 @@ theorem seamDiffeomorphOfLocalMaps_apply
     (h : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ Y)
     (hcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (seamCoreInclusion N endpoint chart hdisj s a))
-    (hseam : IsLocalDiffeomorph IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
+    (hseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
     (hhcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (h ∘ seamCoreInclusion N endpoint chart hdisj s a))
-    (hhseam : IsLocalDiffeomorph IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a))
+    (hhseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a))
     (x : Quot (seamRel N endpoint chart hdisj s a)) :
-    seamDiffeomorphOfLocalMaps N endpoint chart hdisj s a h hcore hseam hhcore hhseam x = h x := rfl
+    seamDiffeomorphOfLocalMaps N endpoint chart hdisj s a h hcore hseam hhcore hhseam x = h x := by
+  rw [seamDiffeomorphOfLocalMaps]
+  rw [IsLocalDiffeomorph.diffeomorphOfBijective.eq_1]
+  rfl
 
 omit [ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hdisj s a))] in
 theorem exists_smooth_seam_atlas_of_comp_local_maps [IsManifold (𝓡∂ 3) ∞ Y]
     (h : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ Y)
     (hhcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (h ∘ seamCoreInclusion N endpoint chart hdisj s a))
-    (hhseam : IsLocalDiffeomorph IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a)) :
+    (hhseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a)) :
     ∃ C : ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hdisj s a)),
       let _ := C
       IsManifold (𝓡∂ 3) ∞ (Quot (seamRel N endpoint chart hdisj s a)) ∧
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
-        IsLocalDiffeomorph IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
+        IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ D : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a)) Y ∞,
           ∀ x, D x = h x := by
   let C := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := EuclideanHalfSpace 3) h

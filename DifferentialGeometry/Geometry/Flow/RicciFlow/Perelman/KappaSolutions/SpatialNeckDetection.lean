@@ -1,7 +1,42 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
-import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
-import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
-import DifferentialGeometry.Geometry.Neck.SpatialNeckMetric
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckMetric
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,22 +61,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
-private local instance neckDetectionLimitTopology : TopologicalSpace L.M := L.topology
-private local instance neckDetectionLimitCharted : ChartedSpace H L.M := L.charted
-private local instance neckDetectionLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance neckDetectionLimitTopology : TopologicalSpace L.M := L.topology
+local instance neckDetectionLimitCharted : ChartedSpace H L.M := L.charted
+local instance neckDetectionLimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance neckDetectionLimitT2 : T2Space L.M := L.t2
 private local instance neckDetectionLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-private local instance neckDetectionApproxTopology (k : ℕ) :
+local instance neckDetectionApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-private local instance neckDetectionApproxCharted (k : ℕ) :
+local instance neckDetectionApproxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-private local instance neckDetectionApproxSmooth (k : ℕ) :
+local instance neckDetectionApproxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-private local instance neckDetectionApproxC1 (k : ℕ) :
+local instance neckDetectionApproxC1 (k : ℕ) :
     IsManifold I 1 (X.obj k).M := IsManifold.of_le (n := ∞) (by decide)
-private local instance neckDetectionApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
-private local instance neckDetectionApproxSigma (k : ℕ) :
+local instance neckDetectionApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
+local instance neckDetectionApproxSigma (k : ℕ) :
     SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in

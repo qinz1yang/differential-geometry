@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.WhiteheadBigon
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.WhiteheadBigon
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -162,7 +166,7 @@ theorem intrinsicCore_minimizingVec_regular_unique
         (x := (pt : E)) (y := (q : E)) (u := u) (v := v)
         hpt hq huL hvL huEnd hvEnd').symm
 
-private def intrinsicCoreDistGermProp
+def intrinsicCoreDistGermProp
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))

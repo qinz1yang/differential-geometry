@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+public import DifferentialGeometry.Topology.Order.LiminfSum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

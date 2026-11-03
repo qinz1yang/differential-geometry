@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereOuterCore
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereOuterCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

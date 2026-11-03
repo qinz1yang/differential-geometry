@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+module
+
+public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
-import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+public import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +17,7 @@ open scoped BigOperators RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private theorem orthonormal_bivector_family (b : OrthonormalBasis (Fin 3) ℝ E) :
+theorem orthonormal_bivector_family (b : OrthonormalBasis (Fin 3) ℝ E) :
     Orthonormal ℝ (fun i : Fin 3 => exteriorPower.ιMulti ℝ 2
       ![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2]) := by
   rw [orthonormal_iff_ite]
@@ -34,7 +38,7 @@ def curvatureBivectorBasis (b : OrthonormalBasis (Fin 3) ℝ E) :
       ![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2] := by
   exact congrFun (OrthonormalBasis.coe_mk _ _) i
 
-private def bivectorOrderEmbedding (i : Fin 3) : Fin 2 ↪o Fin 3 :=
+def bivectorOrderEmbedding (i : Fin 3) : Fin 2 ↪o Fin 3 :=
   OrderEmbedding.ofStrictMono ![(bivectorIndex3 i).1, (bivectorIndex3 i).2]
     (by
       intro a c h

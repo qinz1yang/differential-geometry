@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

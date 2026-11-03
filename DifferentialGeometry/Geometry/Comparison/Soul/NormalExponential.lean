@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
-import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

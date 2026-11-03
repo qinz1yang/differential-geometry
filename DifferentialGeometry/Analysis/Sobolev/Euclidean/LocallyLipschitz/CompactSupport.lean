@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 

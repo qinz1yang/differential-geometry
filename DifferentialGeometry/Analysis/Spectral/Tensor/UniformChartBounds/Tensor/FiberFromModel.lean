@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Separation.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
-import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.TensorRSBundleTransition
-import DifferentialGeometry.Topology.VectorBundle.Trivialization.OpNorm
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Separation.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.TensorRSBundleTransition
+public import DifferentialGeometry.Topology.VectorBundle.Trivialization.OpNorm
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +29,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-private local instance tensorRSChartFiberFromModelRiemannianNormedAddCommGroup
+local instance tensorRSChartFiberFromModelRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
 
 set_option autoImplicit false
 

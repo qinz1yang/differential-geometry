@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.DiskAttachment
-import DifferentialGeometry.Topology.Simplex.AttachmentRelativeHomology
-import DifferentialGeometry.Topology.Simplex.BallHomeomorphism
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.DiskAttachment
+public import DifferentialGeometry.Topology.Simplex.AttachmentRelativeHomology
+public import DifferentialGeometry.Topology.Simplex.BallHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

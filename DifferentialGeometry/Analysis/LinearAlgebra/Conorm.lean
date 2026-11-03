@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

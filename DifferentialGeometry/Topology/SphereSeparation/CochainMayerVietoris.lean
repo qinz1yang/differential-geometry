@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-import Mathlib.Algebra.Homology.HomologySequence
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-import Mathlib.LinearAlgebra.Basis.Basic
-import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
-import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
+public import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

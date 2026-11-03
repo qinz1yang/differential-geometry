@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCostSemicontinuity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCostSemicontinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,27 +22,27 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardInitialVolumeUpperBounds.E3 := EuclideanSpace ℝ (Fin 3)
 
-private local instance : MeasurableSpace E3 := borel E3
-private local instance : BorelSpace E3 := ⟨rfl⟩
+private local instance : MeasurableSpace StandardInitialVolumeUpperBounds.E3 := borel StandardInitialVolumeUpperBounds.E3
+private local instance : BorelSpace StandardInitialVolumeUpperBounds.E3 := ⟨rfl⟩
 
-private def standardVolumeIdentity : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 E3 1 where
-  toPartialEquiv := PartialEquiv.refl E3
+private def standardVolumeIdentity : PartialDiffeomorph (𝓡 3) (𝓡 3) StandardInitialVolumeUpperBounds.E3 StandardInitialVolumeUpperBounds.E3 1 where
+  toPartialEquiv := PartialEquiv.refl StandardInitialVolumeUpperBounds.E3
   open_source := isOpen_univ
   open_target := isOpen_univ
   contMDiffOn_toFun := contMDiff_id.contMDiffOn
   contMDiffOn_invFun := contMDiff_id.contMDiffOn
 
 private theorem standardVolume_modelHaar
-    (S : PartialStandardSolution) (T : ℝ) (x : E3) (tau : ℝ) :
+    (S : PartialStandardSolution) (T : ℝ) (x : StandardInitialVolumeUpperBounds.E3) (tau : ℝ) :
     DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x tau =
-      ∫⁻ y : E3,
+      ∫⁻ y : StandardInitialVolumeUpperBounds.E3,
         ENNReal.ofReal (paramDensity (S.metric (T - tau)) standardVolumeIdentity y) *
           ENNReal.ofReal (redDensity S.toSolutionOn T x y tau)
-        ∂modelHaar (E := E3) := by
+        ∂modelHaar (E := StandardInitialVolumeUpperBounds.E3) := by
   have h := riemVol_param_lint (S.metric (T - tau)) standardVolumeIdentity
-    (fun y : E3 ↦ ENNReal.ofReal (redDensity S.toSolutionOn T x y tau))
+    (fun y : StandardInitialVolumeUpperBounds.E3 ↦ ENNReal.ofReal (redDensity S.toSolutionOn T x y tau))
     (B := univ) MeasurableSet.univ (subset_refl _)
   unfold DifferentialGeometry.RicciFlow.redVolume
   rw [show S.toSolutionOn.base.metric (T - tau) = S.metric (T - tau) from rfl]
@@ -47,7 +50,7 @@ private theorem standardVolume_modelHaar
     Measure.restrict_univ] using h
 
 private theorem standardVolume_metricDensity_continuousOn
-    (S : PartialStandardSolution) (y : E3) :
+    (S : PartialStandardSolution) (y : StandardInitialVolumeUpperBounds.E3) :
     ContinuousOn
       (fun t : ℝ ↦ paramDensity (S.metric t) standardVolumeIdentity y) S.domain := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -61,18 +64,18 @@ private theorem standardVolume_metricDensity_continuousOn
     intro i
     apply continuous_pi
     intro j
-    have hpair := (hmetric.clm_apply (continuous_const (y := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3 i))).clm_apply
-      (continuous_const (y := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3 j))
+    have hpair := (hmetric.clm_apply (continuous_const (y := DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardInitialVolumeUpperBounds.E3 i))).clm_apply
+      (continuous_const (y := DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardInitialVolumeUpperBounds.E3 j))
     change Continuous (fun t : S.domain ↦
-      (S.metric t).inner y (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3 i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3 j)) at hpair
+      (S.metric t).inner y (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardInitialVolumeUpperBounds.E3 i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardInitialVolumeUpperBounds.E3 j)) at hpair
     have heq : (fun t : S.domain ↦
         paramGramMatrix (S.metric t) standardVolumeIdentity y i j) =
         (fun t : S.domain ↦ (S.metric t).inner y
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3 i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3 j)) := by
+          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardInitialVolumeUpperBounds.E3 i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardInitialVolumeUpperBounds.E3 j)) := by
       funext t
       change (S.metric t).inner y
-        (mfderiv (𝓡 3) (𝓡 3) id y (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3 i))
-        (mfderiv (𝓡 3) (𝓡 3) id y (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3 j)) = _
+        (mfderiv (𝓡 3) (𝓡 3) id y (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardInitialVolumeUpperBounds.E3 i))
+        (mfderiv (𝓡 3) (𝓡 3) id y (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardInitialVolumeUpperBounds.E3 j)) = _
       rw [mfderiv_id]
       rfl
     rw [heq]
@@ -91,34 +94,34 @@ private theorem standardVolume_regular_slab
 
 private theorem standardVolume_integrand_measurable
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (K : ℝ) (x : E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau < T)
-    (hRm : ∀ t ∈ Icc (T - tau) T, ∀ y : E3,
+    (K : ℝ) (x : StandardInitialVolumeUpperBounds.E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau < T)
+    (hRm : ∀ t ∈ Icc (T - tau) T, ∀ y : StandardInitialVolumeUpperBounds.E3,
       normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) y 4
         (S.toSolutionOn.base.rm04 t y) ≤ K) :
-    Measurable (fun y : E3 ↦
+    Measurable (fun y : StandardInitialVolumeUpperBounds.E3 ↦
       ENNReal.ofReal (paramDensity (S.metric (T - tau)) standardVolumeIdentity y) *
         ENNReal.ofReal (redDensity S.toSolutionOn T x y tau)) := by
-  let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+  let : NeZero (Module.finrank ℝ StandardInitialVolumeUpperBounds.E3) := ⟨by simp⟩
   have hcostChart := lCost_chart_lip_of_rm (I := 𝓡 3)
     S.toSolutionOn S.isSolutionOn K T (S.complete T hT) x tau htau
     (standardVolume_regular_slab S T hT tau htauT) hRm x
-  have hcost : Continuous (fun y : E3 ↦ lCost S.toSolutionOn T x y tau) := by
+  have hcost : Continuous (fun y : StandardInitialVolumeUpperBounds.E3 ↦ lCost S.toSolutionOn T x y tau) := by
     simpa only [extChartAt_model_space_eq_id,
       PartialEquiv.refl_target, PartialEquiv.refl_symm,
       PartialEquiv.refl_coe, Function.comp_id, continuousOn_univ] using hcostChart.continuousOn
-  have hred : Continuous (fun y : E3 ↦ redDensity S.toSolutionOn T x y tau) := by
+  have hred : Continuous (fun y : StandardInitialVolumeUpperBounds.E3 ↦ redDensity S.toSolutionOn T x y tau) := by
     unfold redDensity redLength
     exact Real.continuous_exp.comp
       (((hcost.div_const (2 * Real.sqrt tau)).neg.sub continuous_const).sub continuous_const)
   have hmetric : Continuous
-      (fun y : E3 ↦ paramDensity (S.metric (T - tau)) standardVolumeIdentity y) :=
+      (fun y : StandardInitialVolumeUpperBounds.E3 ↦ paramDensity (S.metric (T - tau)) standardVolumeIdentity y) :=
     continuousOn_univ.mp (paramDensity_contOn (S.metric (T - tau)) standardVolumeIdentity)
   exact (ENNReal.measurable_ofReal.comp hmetric.measurable).mul
     (ENNReal.measurable_ofReal.comp hred.measurable)
 
 theorem PartialStandardSolution.redVolume_initial_le_liminf
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (hTpos : 0 < T) (x : E3) (tau : ℕ → ℝ)
+    (hTpos : 0 < T) (x : StandardInitialVolumeUpperBounds.E3) (tau : ℕ → ℝ)
     (htau : ∀ n, 0 < tau n ∧ tau n < T)
     (hlim : Tendsto tau atTop (𝓝 T)) :
     DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x T ≤
@@ -129,13 +132,13 @@ theorem PartialStandardSolution.redVolume_initial_le_liminf
     (Icc_subset_lifetimeInterval_iff S.lifetime S.lifetime_pos T hTpos.le).mpr hTlife
   have hzero : (0 : ℝ) ∈ S.domain := hcarrier ⟨le_rfl, hTpos.le⟩
   obtain ⟨K, _hK, hbound⟩ := S.curvature_bound T hTpos.le hTlife
-  have hRmClosed : ∀ t ∈ Icc (0 : ℝ) T, ∀ y : E3,
+  have hRmClosed : ∀ t ∈ Icc (0 : ℝ) T, ∀ y : StandardInitialVolumeUpperBounds.E3,
       normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) y 4
         (S.toSolutionOn.base.rm04 t y) ≤ K ^ 2 := by
     intro t ht y
     change normSq0S (S.metric t) y 4 (metricRm04 (S.metric t) y) ≤ K ^ 2
     exact (Real.sqrt_le_iff.mp (hbound t ht y)).2
-  let F : ℝ → E3 → ℝ≥0∞ := fun r y ↦
+  let F : ℝ → StandardInitialVolumeUpperBounds.E3 → ℝ≥0∞ := fun r y ↦
     ENNReal.ofReal (paramDensity (S.metric (T - r)) standardVolumeIdentity y) *
       ENNReal.ofReal (redDensity S.toSolutionOn T x y r)
   have hmeas (n : ℕ) : Measurable (F (tau n)) := by
@@ -151,7 +154,7 @@ theorem PartialStandardSolution.redVolume_initial_le_liminf
     refine ⟨by simpa only [sub_self] using (tendsto_const_nhds (x := T)).sub hlim, ?_⟩
     exact Eventually.of_forall (fun n ↦ hcarrier
       ⟨(sub_pos.mpr (htau n).2).le, sub_le_self T (htau n).1.le⟩)
-  have hpoint (y : E3) : F T y ≤ liminf (fun n ↦ F (tau n) y) atTop := by
+  have hpoint (y : StandardInitialVolumeUpperBounds.E3) : F T y ≤ liminf (fun n ↦ F (tau n) y) atTop := by
     have hmetric : Tendsto
         (fun n ↦ ENNReal.ofReal
           (paramDensity (S.metric (T - tau n)) standardVolumeIdentity y))
@@ -174,10 +177,10 @@ theorem PartialStandardSolution.redVolume_initial_le_liminf
         hweight (by positivity) (by positivity)).trans hmul
   calc
     DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x T =
-        ∫⁻ y : E3, F T y ∂modelHaar (E := E3) := standardVolume_modelHaar S T x T
-    _ ≤ ∫⁻ y : E3, liminf (fun n ↦ F (tau n) y) atTop ∂modelHaar (E := E3) :=
+        ∫⁻ y : StandardInitialVolumeUpperBounds.E3, F T y ∂modelHaar (E := StandardInitialVolumeUpperBounds.E3) := standardVolume_modelHaar S T x T
+    _ ≤ ∫⁻ y : StandardInitialVolumeUpperBounds.E3, liminf (fun n ↦ F (tau n) y) atTop ∂modelHaar (E := StandardInitialVolumeUpperBounds.E3) :=
       lintegral_mono hpoint
-    _ ≤ liminf (fun n ↦ ∫⁻ y : E3, F (tau n) y ∂modelHaar (E := E3)) atTop :=
+    _ ≤ liminf (fun n ↦ ∫⁻ y : StandardInitialVolumeUpperBounds.E3, F (tau n) y ∂modelHaar (E := StandardInitialVolumeUpperBounds.E3)) atTop :=
       lintegral_liminf_le hmeas
     _ = liminf (fun n ↦ DifferentialGeometry.RicciFlow.redVolume
         S.toSolutionOn T x (tau n)) atTop := by
@@ -187,16 +190,16 @@ theorem PartialStandardSolution.redVolume_initial_le_liminf
 
 theorem PartialStandardSolution.redVolume_initial_le
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (x : E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau < T) :
+    (x : StandardInitialVolumeUpperBounds.E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau < T) :
     DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x T ≤
       DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x tau := by
-  let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+  let : NeZero (Module.finrank ℝ StandardInitialVolumeUpperBounds.E3) := ⟨by simp⟩
   have hTpos : 0 < T := htau.trans htauT
   have hTlife := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos T).mp hT).2
   obtain ⟨K, _hK, hbound⟩ := S.curvature_bound T hTpos.le hTlife
   have hRm : ∀ sigma : ℝ, 0 < sigma →
       Icc (T - sigma) T ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular →
-      ∃ K' : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : E3,
+      ∃ K' : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : StandardInitialVolumeUpperBounds.E3,
         normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) y 4
           (S.toSolutionOn.base.rm04 t y) ≤ K' := by
     intro sigma _hsigma hslab
@@ -232,14 +235,14 @@ theorem PartialStandardSolution.redVolume_initial_le
 
 theorem PartialStandardSolution.redVolume_initial_le_one
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (hTpos : 0 < T) (x : E3) :
+    (hTpos : 0 < T) (x : StandardInitialVolumeUpperBounds.E3) :
     DifferentialGeometry.RicciFlow.redVolume S.toSolutionOn T x T ≤ 1 := by
-  let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+  let : NeZero (Module.finrank ℝ StandardInitialVolumeUpperBounds.E3) := ⟨by simp⟩
   have hTlife := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos T).mp hT).2
   obtain ⟨K, _hK, hbound⟩ := S.curvature_bound T hTpos.le hTlife
   have hRm : ∀ sigma : ℝ, 0 < sigma →
       Icc (T - sigma) T ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular →
-      ∃ K' : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : E3,
+      ∃ K' : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : StandardInitialVolumeUpperBounds.E3,
         normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) y 4
           (S.toSolutionOn.base.rm04 t y) ≤ K' := by
     intro sigma _hsigma hslab

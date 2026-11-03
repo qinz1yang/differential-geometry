@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteHomeomorphTower
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTowerExistence
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldPointMove
-import DifferentialGeometry.Topology.Exhaustion.HomeomorphLimit
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldPointMove
+public import DifferentialGeometry.Topology.Exhaustion.HomeomorphLimit
+
+@[expose] public section
 
 open Set Topology Filter Metric
 

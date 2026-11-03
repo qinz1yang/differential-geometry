@@ -1,7 +1,14 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
-import DifferentialGeometry.Analysis.Elliptic.Planar.RegularZeros
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
+public import DifferentialGeometry.Analysis.Elliptic.Planar.RegularZeros
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 

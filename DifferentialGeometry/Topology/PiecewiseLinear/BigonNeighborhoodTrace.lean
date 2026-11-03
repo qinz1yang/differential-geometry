@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
+
+@[expose] public section
 
 open Set Topology
 

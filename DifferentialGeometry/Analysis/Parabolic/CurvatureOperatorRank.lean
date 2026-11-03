@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
-import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
-import DifferentialGeometry.Topology.VectorBundle.HomNorm
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
+public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
+public import DifferentialGeometry.Topology.VectorBundle.HomNorm
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
+public import DifferentialGeometry.Geometry.Metric.BundleContinuity
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

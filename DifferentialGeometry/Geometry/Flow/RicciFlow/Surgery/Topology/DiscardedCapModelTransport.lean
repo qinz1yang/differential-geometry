@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

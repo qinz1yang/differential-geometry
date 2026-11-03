@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Local.LocalGood
-import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.LocalGood
+
+@[expose] public section
 
 open CategoryTheory Limits
 

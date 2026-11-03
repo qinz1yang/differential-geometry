@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
-import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
-import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+public import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcComplementAccess
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcFirstBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
+module
+
+public import DifferentialGeometry.External.Schoenflies.MatchedArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcComplementAccess
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcFirstBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
+
+@[expose] public section
 
 open Set Topology
 

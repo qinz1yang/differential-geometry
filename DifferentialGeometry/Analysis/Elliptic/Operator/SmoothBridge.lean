@@ -1,25 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Elliptic.Operator.DirichletForm
-import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.Field
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
-import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVertical
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.Inhabitants.CircleChart
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVertical
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+
+@[expose] public section
 
 set_option autoImplicit false
 

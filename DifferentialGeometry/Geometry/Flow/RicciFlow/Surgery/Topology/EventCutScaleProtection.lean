@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBufferedChartTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
-import DifferentialGeometry.Geometry.Neck.CapSeparation
-import DifferentialGeometry.Topology.RelativeOpenInterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBufferedChartTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
+public import DifferentialGeometry.Topology.RelativeOpenInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold Filter

@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Module.LinearMap.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Module.LinearMap.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

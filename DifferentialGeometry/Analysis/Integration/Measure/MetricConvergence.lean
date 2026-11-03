@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Topology.Order.OrderClosed
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

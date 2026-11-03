@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelection
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

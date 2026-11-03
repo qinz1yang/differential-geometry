@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Analysis.Calculus.ContDiff.Basic
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

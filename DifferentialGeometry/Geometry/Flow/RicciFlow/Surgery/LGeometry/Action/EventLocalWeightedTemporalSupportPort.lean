@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RecentNodePhysicalSupport
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RecentNodePhysicalSupport
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,11 +18,7 @@ open scoped Manifold ContDiff Topology BigOperators NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-open private exists_nonpositive_clock_upper_support from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
-
-open private exists_physical_cost_support_with_event_local_cap_exclusion_requests from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RecentNodePhysicalSupport
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_nonpositive_clock_upper_support)
 
 open DifferentialGeometry.Tensor0SBundle in
 theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound

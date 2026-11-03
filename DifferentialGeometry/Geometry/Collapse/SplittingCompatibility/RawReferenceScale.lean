@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RawScaleThreshold
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RawScaleThreshold
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

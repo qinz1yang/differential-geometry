@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollarApplications
-import DifferentialGeometry.Geometry.Fibration.EdgeDiskCoverage
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollarApplications
+public import DifferentialGeometry.Geometry.Fibration.EdgeDiskCoverage
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Terms
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Terms
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

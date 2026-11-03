@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+@[expose] public section
 
 noncomputable section
 

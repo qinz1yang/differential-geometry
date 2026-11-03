@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BicollarComponents
-import DifferentialGeometry.Topology.VanKampen.SmoothSideDefiningFunction
+module
+
+public import DifferentialGeometry.Topology.Manifold.BicollarComponents
+public import DifferentialGeometry.Topology.VanKampen.SmoothSideDefiningFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Topology Manifold

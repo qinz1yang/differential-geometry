@@ -1,6 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

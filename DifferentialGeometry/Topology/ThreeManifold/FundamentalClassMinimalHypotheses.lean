@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassGeneratorFrontier
-import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
-import DifferentialGeometry.Topology.Homology.Relative.Basic
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassGeneratorFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
+
+@[expose] public section
 
 noncomputable section
 

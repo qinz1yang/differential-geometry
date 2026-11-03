@@ -1,10 +1,13 @@
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,7 +30,7 @@ open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceH1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] in

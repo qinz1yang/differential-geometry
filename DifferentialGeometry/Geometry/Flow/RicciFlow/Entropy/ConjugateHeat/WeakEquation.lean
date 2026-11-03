@@ -1,9 +1,43 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeClassical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeClassical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Entropy
@@ -15,7 +49,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval}
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpaceWeakEquation : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem hasDerivAt_of_conjugate_heat_weak_equation

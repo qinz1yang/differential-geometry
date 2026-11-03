@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixSeamRemoval
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixSeamRemoval
+
+@[expose] public section
 
 set_option autoImplicit false
 

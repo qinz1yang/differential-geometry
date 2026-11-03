@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
-import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
-import DifferentialGeometry.Geometry.Measure.Area.Regularization
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
+public import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
+public import DifferentialGeometry.Geometry.Measure.Area.Regularization
+
+@[expose] public section
 
 section
 

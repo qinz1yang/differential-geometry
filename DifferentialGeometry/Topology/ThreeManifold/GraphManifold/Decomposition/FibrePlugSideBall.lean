@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapRadial
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapShell
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapRadial
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapShell
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapTrim
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -103,7 +107,8 @@ def boundedPlugSidePolar :
       (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).toPartialDiffeomorph
 
 theorem boundedPlugSidePolar_apply (x : EuclideanSpace ℝ (Fin 3)) :
-    boundedPlugSidePolar x = (ULift.up (sphereDirection SplitTube.poleS2 x), ‖x‖) := rfl
+    boundedPlugSidePolar x = (ULift.up (sphereDirection SplitTube.poleS2 x), ‖x‖) := by
+  rfl
 
 theorem boundedPlugSidePolar_source :
     boundedPlugSidePolar.source = ({0}ᶜ : Set (EuclideanSpace ℝ (Fin 3))) := by

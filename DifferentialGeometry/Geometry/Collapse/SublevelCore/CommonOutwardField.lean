@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirection
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirection
+
+@[expose] public section
 
 set_option autoImplicit false
 

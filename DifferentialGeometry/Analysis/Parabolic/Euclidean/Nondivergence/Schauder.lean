@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.BallInterior.LocalSource
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Localization
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.BallInterior.LocalSource
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Localization
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,14 +14,14 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev NondivergenceSchauder.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
 
 def parabolicNondivergenceRescaledInteriorSchauderConst
-    (principal : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (principal : n → n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (p0 : ParabolicPoint (NondivergenceSchauder.Euc n))
     (hA : (Matrix.of fun i j ↦ principal i j p0).PosDef)
     (alpha rho : NNReal) (Ka : n → n → NNReal)
     (Kb Bb : n → NNReal) (Kc Bc Ksource Ku Kdu Bsource Mu Mdu : NNReal) :
@@ -62,26 +66,26 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimate
     {alpha Ksource Kc Ku KdtimeU Kdu Kd2u Bsource Bc
       Mu MdtimeU Mdu Md2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (principal : n → n → ParabolicPoint (Euc n) → Real)
-    (drift : n → ParabolicPoint (Euc n) → Real)
-    (potential : ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (principal : n → n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (drift : n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (potential : ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (p0 : ParabolicPoint (NondivergenceSchauder.Euc n))
     (hA : (Matrix.of fun i j ↦ principal i j p0).PosDef)
     (Ka : n → n → NNReal) (Kb Bb : n → NNReal)
     (maxRadius : Real) (rho : NNReal)
     (hscale : IsParabolicNondivergenceSchauderScale
       principal drift potential p0 hA alpha Ka Kb Bb Kc Bc
         maxRadius (5 / 8) rho)
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+    (u dtimeU : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) F)
+    (du : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) (NondivergenceSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n)
+      (NondivergenceSchauder.Euc n →L[Real] NondivergenceSchauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ parabolicRescaleTimeInterval rho p0 (3 / 8),
       HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ parabolicRescaleTimeInterval rho p0 (3 / 8), ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : NondivergenceSchauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ parabolicRescaleTimeInterval rho p0 (3 / 8), ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : NondivergenceSchauder.Euc n → NondivergenceSchauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((Metric.ball p0 rho).domRestrict
@@ -126,11 +130,11 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimate
   let normalizedEnd : Real := 3 / 4
   let normalizedEstimateEnd : Real := 5 / 8
   let Q := parabolicCylinder (Set.Icc (0 : Real) normalizedEnd)
-    (Set.univ : Set (Euc n))
+    (Set.univ : Set (NondivergenceSchauder.Euc n))
   let Qsource := parabolicCylinder (Set.Icc (0 : Real) normalizedEnd)
-    (Metric.ball (0 : Euc n) outerRadius)
+    (Metric.ball (0 : NondivergenceSchauder.Euc n) outerRadius)
   let P := parabolicCylinder (parabolicRescaleTimeInterval rho p0 tau)
-    (Set.univ : Set (Euc n))
+    (Set.univ : Set (NondivergenceSchauder.Euc n))
   let principalExtension := parabolicMatrixCoefficientRescaleExtension
     tau outerRadius rho p0 principal
   let driftExtension := parabolicDriftCoefficientRescaleExtension
@@ -160,9 +164,9 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimate
     simpa only [Q, P, tau, normalizedEnd,
       show (2 : Real) * (3 / 8) = 3 / 4 by norm_num] using
       parabolicTimeCenteredDilationAt_mapsTo_rescaleTimeCylinder
-        (V := Euc n) (3 / 8) rho p0
+        (V := NondivergenceSchauder.Euc n) (3 / 8) rho p0
   have hQsourceBall : Qsource ⊆
-      Metric.ball (parabolicPoint tau (0 : Euc n)) 1 := by
+      Metric.ball (parabolicPoint tau (0 : NondivergenceSchauder.Euc n)) 1 := by
     intro p hp
     rw [Metric.mem_ball, ← parabolicPoint_time_space p,
       dist_parabolicPoint]
@@ -180,11 +184,11 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimate
       p0.time + (rho : Real) ^ 2 * (s - tau) ∈
         parabolicRescaleTimeInterval rho p0 tau := by
     intro s hs
-    exact (hmap (x := parabolicPoint s (0 : Euc n))
+    exact (hmap (x := parabolicPoint s (0 : NondivergenceSchauder.Euc n))
       ⟨hs, Set.mem_univ _⟩).1
   have hspace : ∀ p, p ∈ Qsource → ContDiff Real 2
       (u (p0.time + (rho : Real) ^ 2 * (p.time - tau)) :
-        Euc n → F) := by
+        NondivergenceSchauder.Euc n → F) := by
     intro p hp
     exact contDiff_two_of_hasFDerivAt _ _ _
       (hu _ (htimeMem p.time hp.1)) (hdu _ (htimeMem p.time hp.1))
@@ -221,13 +225,13 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimate
     exact BoundedContinuousFunction.hasDerivAt_parabolicTimeCenteredRescaleAt
       tau rho p0 u dtimeU s (huTime _ (htimeMem s hs))
   have huV : ∀ s ∈ Set.Icc (0 : Real) normalizedEnd, ∀ x,
-      HasFDerivAt (v s : Euc n → F) (dv s x) x := by
+      HasFDerivAt (v s : NondivergenceSchauder.Euc n → F) (dv s x) x := by
     intro s hs x
     exact BoundedContinuousFunction.hasFDerivAt_parabolicTimeCenteredRescaleAt
       tau rho p0 u du s x
         (hu _ (htimeMem s hs) (p0.space + (rho : Real) • x))
   have hduV : ∀ s ∈ Set.Icc (0 : Real) normalizedEnd, ∀ x,
-      HasFDerivAt (dv s : Euc n → Euc n →L[Real] F) (d2v s x) x := by
+      HasFDerivAt (dv s : NondivergenceSchauder.Euc n → NondivergenceSchauder.Euc n →L[Real] F) (d2v s x) x := by
     intro s hs x
     exact
       BoundedContinuousFunction.hasFDerivAt_parabolicTimeCenteredSpatialDerivativeRescaleAt
@@ -309,7 +313,7 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimate
       (t₁ := (7 / 16 : Real)) (bTime := (1 / 2 : Real))
       (S := normalizedEnd) (T := normalizedEstimateEnd)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) (by norm_num) (0 : Euc n)
+      (by norm_num) (by norm_num) (0 : NondivergenceSchauder.Euc n)
       (r := (1 / 4 : Real)) (R := outerRadius)
       (by norm_num) (by norm_num) (by norm_num)
       principalExtension (parabolicPoint tau 0) hAExtension
@@ -344,28 +348,28 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimate_of_subset
     {alpha Ksource Kc Ku KdtimeU Kdu Kd2u Bsource Bc
       Mu MdtimeU Mdu Md2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (principal : n → n → ParabolicPoint (Euc n) → Real)
-    (drift : n → ParabolicPoint (Euc n) → Real)
-    (potential : ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (principal : n → n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (drift : n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (potential : ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (p0 : ParabolicPoint (NondivergenceSchauder.Euc n))
     (hA : (Matrix.of fun i j ↦ principal i j p0).PosDef)
     (Ka : n → n → NNReal) (Kb Bb : n → NNReal)
     (maxRadius : Real) (rho : NNReal)
     (hscale : IsParabolicNondivergenceSchauderScale
       principal drift potential p0 hA alpha Ka Kb Bb Kc Bc
         maxRadius (5 / 8) rho)
-    (J : Set Real) (Qsource : Set (ParabolicPoint (Euc n)))
+    (J : Set Real) (Qsource : Set (ParabolicPoint (NondivergenceSchauder.Euc n)))
     (hball : Metric.ball p0 rho ⊆ Qsource)
     (htime : parabolicRescaleTimeInterval rho p0 (3 / 8) ⊆ J)
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+    (u dtimeU : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) F)
+    (du : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) (NondivergenceSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n)
+      (NondivergenceSchauder.Euc n →L[Real] NondivergenceSchauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : NondivergenceSchauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : NondivergenceSchauder.Euc n → NondivergenceSchauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       (Qsource.domRestrict (parabolicNondivergenceOperator
@@ -402,7 +406,7 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimate_of_subset
         Ksource Ku Kdu Bsource Mu Mdu := by
   let Qlocal := parabolicCylinder
     (parabolicRescaleTimeInterval rho p0 (3 / 8))
-      (Set.univ : Set (Euc n))
+      (Set.univ : Set (NondivergenceSchauder.Euc n))
   have hcylinder : Qlocal ⊆ parabolicCylinder J Set.univ := by
     intro p hp
     exact ⟨htime hp.1, Set.mem_univ _⟩
@@ -444,25 +448,25 @@ theorem parabolic_nondivergence_rescaled_interior_schauder_estimates_on_paraboli
     {alpha Ksource Kc Ku KdtimeU Kdu Kd2u Bsource Bc
       Mu MdtimeU Mdu Md2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (principal : n → n → ParabolicPoint (Euc n) → Real)
-    (drift : n → ParabolicPoint (Euc n) → Real)
-    (potential : ParabolicPoint (Euc n) → Real)
+    (principal : n → n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (drift : n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (potential : ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
     {a t₀ t₁ b r R : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R)
-    (center : Euc n)
+    (center : NondivergenceSchauder.Euc n)
     (hpos : ∀ p,
       p ∈ parabolicCylinder (Set.Icc t₀ t₁) (Metric.closedBall center r) →
         (Matrix.of fun i j ↦ principal i j p).PosDef)
     (Ka : n → n → NNReal) (Kb Bb : n → NNReal)
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+    (u dtimeU : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) F)
+    (du : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) (NondivergenceSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n)
+      (NondivergenceSchauder.Euc n →L[Real] NondivergenceSchauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Set.Icc a b, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : NondivergenceSchauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : NondivergenceSchauder.Euc n → NondivergenceSchauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Set.Icc a b) (Metric.closedBall center R)).domRestrict
@@ -551,12 +555,12 @@ theorem exists_parabolic_nondivergence_schauder_estimate
     {alpha Ksource Kc Ku KdtimeU Kdu Kd2u Bsource Bc
       Mu MdtimeU Mdu Md2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (principal : n → n → ParabolicPoint (Euc n) → Real)
-    (drift : n → ParabolicPoint (Euc n) → Real)
-    (potential : ParabolicPoint (Euc n) → Real)
+    (principal : n → n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (drift : n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (potential : ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
     {a t₀ t₁ b r R : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R)
-    (center : Euc n)
+    (center : NondivergenceSchauder.Euc n)
     (hpos : ∀ p,
       p ∈ parabolicCylinder (Set.Icc t₀ t₁) (Metric.closedBall center r) →
         (Matrix.of fun i j ↦ principal i j p).PosDef)
@@ -576,15 +580,15 @@ theorem exists_parabolic_nondivergence_schauder_estimate
     (hcNorm : ∀ p,
       p ∈ parabolicCylinder (Set.Icc a b) (Metric.closedBall center R) →
         ‖potential p‖ ≤ Bc)
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+    (u dtimeU : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) F)
+    (du : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) (NondivergenceSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n)
+      (NondivergenceSchauder.Euc n →L[Real] NondivergenceSchauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Set.Icc a b, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : NondivergenceSchauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : NondivergenceSchauder.Euc n → NondivergenceSchauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Set.Icc a b) (Metric.closedBall center R)).domRestrict
@@ -665,12 +669,12 @@ theorem exists_parabolic_nondivergence_schauder_estimate_of_interpolation
     {alpha Ksource Kc Bsource Bc C M : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     (epsilon : NNReal) (hepsilon : 0 < epsilon)
-    (principal : n → n → ParabolicPoint (Euc n) → Real)
-    (drift : n → ParabolicPoint (Euc n) → Real)
-    (potential : ParabolicPoint (Euc n) → Real)
+    (principal : n → n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (drift : n → ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
+    (potential : ParabolicPoint (NondivergenceSchauder.Euc n) → Real)
     {a t₀ t₁ b r R : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R)
-    (center : Euc n)
+    (center : NondivergenceSchauder.Euc n)
     (hpos : ∀ p,
       p ∈ parabolicCylinder (Set.Icc t₀ t₁) (Metric.closedBall center r) →
         (Matrix.of fun i j ↦ principal i j p).PosDef)
@@ -690,15 +694,15 @@ theorem exists_parabolic_nondivergence_schauder_estimate_of_interpolation
     (hcNorm : ∀ p,
       p ∈ parabolicCylinder (Set.Icc a b) (Metric.closedBall center R) →
         ‖potential p‖ ≤ Bc)
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+    (u dtimeU : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) F)
+    (du : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n) (NondivergenceSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (NondivergenceSchauder.Euc n)
+      (NondivergenceSchauder.Euc n →L[Real] NondivergenceSchauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Set.Icc a b, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : NondivergenceSchauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : NondivergenceSchauder.Euc n → NondivergenceSchauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (huC2 : IsParabolicC2On
       (parabolicCylinder (Set.Icc a b) Set.univ) (fun t x ↦ u t x))
@@ -743,9 +747,9 @@ theorem exists_parabolic_nondivergence_schauder_estimate_of_interpolation
                     epsilon alpha C M)
                   Bsource M (2 * M / epsilon + C * epsilon)))
               delta := by
-  let Q := parabolicCylinder (Set.Icc a b) (Set.univ : Set (Euc n))
-  let e1 := continuousMultilinearCurryFin1 Real (Euc n) F
-  let e2 := hessianCurryEquiv (Euc n) F
+  let Q := parabolicCylinder (Set.Icc a b) (Set.univ : Set (NondivergenceSchauder.Euc n))
+  let e1 := continuousMultilinearCurryFin1 Real (NondivergenceSchauder.Euc n) F
+  let e2 := hessianCurryEquiv (NondivergenceSchauder.Euc n) F
   have hduEq : ∀ p ∈ Q,
       e1 (parabolicSpatialJet 1 (fun t x ↦ u t x) p) =
         du p.time p.space := by

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

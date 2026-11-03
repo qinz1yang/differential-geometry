@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Kernel
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Time
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Kernel
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Time
+
+@[expose] public section
 
 noncomputable section
 

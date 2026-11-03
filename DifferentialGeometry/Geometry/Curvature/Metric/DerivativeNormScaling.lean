@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
-import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
+public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance DerivativeNormScaling.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem curvatureDerivativeNorm_scaleMetric (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (k : ℕ) (x : M) :

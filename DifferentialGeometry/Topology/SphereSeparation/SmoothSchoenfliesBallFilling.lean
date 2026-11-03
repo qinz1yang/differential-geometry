@@ -1,6 +1,27 @@
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
-import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
+module
+
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
+public import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +35,7 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 local notation "E³" => EuclideanThree
 local notation "S²" => sphere (0 : E³) 1
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
+instance instFactSmoothSchoenfliesBallFilling : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by norm_num [Module.finrank_fin_fun]⟩
 
 theorem isSmoothEmbedding_coe_sphereThree :

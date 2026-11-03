@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

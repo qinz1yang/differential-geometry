@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
-import DifferentialGeometry.Geometry.Neck.Orientation
-import DifferentialGeometry.Geometry.Neck.Recentering
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
+public import DifferentialGeometry.Geometry.Neck.Orientation
+public import DifferentialGeometry.Geometry.Neck.Recentering
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
+
+@[expose] public section
 
 noncomputable section
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
@@ -14,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+local instance PresentedStaticCapRecentering.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 namespace MetricCutCapEvent.PresentedStaticCap
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

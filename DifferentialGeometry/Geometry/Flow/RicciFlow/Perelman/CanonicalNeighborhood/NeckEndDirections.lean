@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
-import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckPacking
-import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
-import DifferentialGeometry.Topology.DenseEmbedding
-import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckPacking
+public import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
+public import DifferentialGeometry.Topology.DenseEmbedding
+public import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

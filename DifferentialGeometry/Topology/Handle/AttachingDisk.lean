@@ -1,8 +1,41 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
-import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
-import DifferentialGeometry.Topology.Handle.SphereNormalization
-import DifferentialGeometry.Topology.Manifold.SphereRadialChart
-import DifferentialGeometry.Topology.Manifold.StereographicHemisphere
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+public import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
+public import DifferentialGeometry.Topology.Handle.SphereNormalization
+public import DifferentialGeometry.Topology.Manifold.SphereRadialChart
+public import DifferentialGeometry.Topology.Manifold.StereographicHemisphere
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 
@@ -12,7 +45,7 @@ open Set Metric
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-private local instance (k : ℕ) :
+local instance AttachingDisk.instFactEqNatFinrankRealEuclideanSpaceFinHAddOfNat_differentialGeometry (k : ℕ) :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (k + 1))) = k + 1) := ⟨by simp⟩
 
 theorem exists_isotopy_image_closedCell_sphere_product_collar (m : ℕ)

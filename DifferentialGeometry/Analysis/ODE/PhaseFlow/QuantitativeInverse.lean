@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import DifferentialGeometry.Analysis.Calculus.ApproximatesLinearOn
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import DifferentialGeometry.Analysis.Calculus.ApproximatesLinearOn
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
+
+@[expose] public section
 
 noncomputable section
 

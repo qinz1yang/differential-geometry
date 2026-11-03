@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.DifferenceQuotient
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.DifferenceQuotient
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
+
+@[expose] public section
 
 noncomputable section
 

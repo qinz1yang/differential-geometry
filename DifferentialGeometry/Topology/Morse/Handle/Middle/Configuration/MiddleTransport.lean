@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDynamics
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleSard
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDynamics
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleSard
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

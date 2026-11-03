@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathIntegral
-import DifferentialGeometry.Geometry.Connection.ConnectionInsertionFirstOrderBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathIntegral
+public import DifferentialGeometry.Geometry.Connection.ConnectionInsertionFirstOrderBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
     DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients

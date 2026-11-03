@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegree
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegree
+
+@[expose] public section
 
 noncomputable section
 

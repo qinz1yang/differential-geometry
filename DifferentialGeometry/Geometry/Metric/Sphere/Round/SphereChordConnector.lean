@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereShortConnector
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChord
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChord
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private local instance chordSphereDimension :
+local instance chordSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

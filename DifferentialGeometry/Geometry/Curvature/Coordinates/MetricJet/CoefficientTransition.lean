@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureNaturality
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 

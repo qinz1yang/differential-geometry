@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Tactic.FinCases
-import DifferentialGeometry.Topology.PiecewiseLinear.CellEquivalence
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexHeightInterpolation
+module
+
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellEquivalence
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexHeightInterpolation
+
+@[expose] public section
 
 open Set
 

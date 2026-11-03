@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

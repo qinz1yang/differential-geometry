@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierSum
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugCutFactorGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapMarking
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFactorMaps
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugCutFactorGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapMarking
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

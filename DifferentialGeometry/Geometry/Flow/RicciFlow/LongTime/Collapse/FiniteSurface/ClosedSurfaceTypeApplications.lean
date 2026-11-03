@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
-import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+
+@[expose] public section
 
 set_option autoImplicit false
 

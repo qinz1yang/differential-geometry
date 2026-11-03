@@ -1,10 +1,42 @@
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.Module
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

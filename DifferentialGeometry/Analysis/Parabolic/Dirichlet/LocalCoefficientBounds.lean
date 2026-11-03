@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
+
+@[expose] public section
 
 noncomputable section
 

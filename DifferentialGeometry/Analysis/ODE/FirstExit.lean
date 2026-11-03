@@ -1,7 +1,11 @@
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Order.Interval.Set.WithBotTop
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Interval.Set.WithBotTop
+
+@[expose] public section
 
 set_option autoImplicit false
 

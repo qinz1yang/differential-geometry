@@ -1,9 +1,13 @@
-import Mathlib.Order.Bounds.Lattice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.ScalarLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Regularity
-import DifferentialGeometry.Analysis.Calculus.Variation.Gap
-import DifferentialGeometry.Analysis.Calculus.Variation.DynamicProgramming
-import Mathlib.Order.WithBot
+module
+
+public import Mathlib.Order.Bounds.Lattice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.ScalarLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Regularity
+public import DifferentialGeometry.Analysis.Calculus.Variation.Gap
+public import DifferentialGeometry.Analysis.Calculus.Variation.DynamicProgramming
+public import Mathlib.Order.WithBot
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
-private def lSegmentCosts
+def lSegmentCosts
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (x y : M) : Set ℝ :=
   {r | ∃ gamma : ℝ → M,

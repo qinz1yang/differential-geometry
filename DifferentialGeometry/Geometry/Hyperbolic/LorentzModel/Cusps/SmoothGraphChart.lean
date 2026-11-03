@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
-import DifferentialGeometry.Topology.Compactness.ProductChartBand
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,10 +18,10 @@ open CuspCrossSections (endStabilizer)
 
 variable {m : ℕ}
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance SmoothGraphChart.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
+local instance SmoothGraphChart.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance (Δ : Subgroup (PO (m + 1) 1)) :
@@ -43,16 +44,16 @@ local notation "J" => ModelWithCorners.prod K 𝓘(ℝ, ℝ)
 local notation "E" => D.horosphereHeightHomeomorph hΓ ξ
 local notation "A" => D.horosphereGraphChart hΓ ξ
 
-private local instance : IsCancelSMul P (HUpper (m + 1)) :=
+local instance SmoothGraphChart.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (m + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
-private local instance : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
+local instance instProperlyDiscontinuousSMulSmoothGraphChart : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P ((hΓ).mono inf_le_left)
 
-private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+local instance SmoothGraphChart.instProperlyDiscontinuousSMulSubtypePOHAddNatOfNatMemSubgroupHUpper : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
-private local instance : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
+local instance SmoothGraphChart.instChartedSpaceForallFinRealElemQuotientHUpperHAddNatOfNatOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
 private local instance : IsManifold K ∞ S := D.isManifold_quotient_horosphere hΓ ξ
 

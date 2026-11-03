@@ -1,5 +1,9 @@
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Order.Filter.AtTopBot.Tendsto
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Order.Filter.AtTopBot.Tendsto
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

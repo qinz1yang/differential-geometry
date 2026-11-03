@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
+
+@[expose] public section
 
 noncomputable section
 

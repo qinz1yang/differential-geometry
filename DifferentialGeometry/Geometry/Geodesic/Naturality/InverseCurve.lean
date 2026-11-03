@@ -1,9 +1,25 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 

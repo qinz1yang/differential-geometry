@@ -1,5 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 

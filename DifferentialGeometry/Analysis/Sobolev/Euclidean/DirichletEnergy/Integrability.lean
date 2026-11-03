@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

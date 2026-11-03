@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.SmallTimeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.SmallTimeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
+
+@[expose] public section
 
 noncomputable section
 

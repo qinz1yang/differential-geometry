@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.Basic
+module
+
+public import DifferentialGeometry.Topology.Attachment.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

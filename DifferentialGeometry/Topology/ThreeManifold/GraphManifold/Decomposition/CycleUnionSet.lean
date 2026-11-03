@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionGraph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleUnionRounding
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionGraph
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleUnionRounding
+
+@[expose] public section
 
 set_option autoImplicit false
 

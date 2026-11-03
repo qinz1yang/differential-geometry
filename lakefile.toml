@@ -8,8 +8,8 @@ pp.unicode.fun = true
 autoImplicit = false
 maxSynthPendingDepth = 3
 weak.linter.mathlibStandardSet = true
-linter.style.header = false
-linter.style.longLine = false
+weak.linter.style.header = false
+weak.linter.style.longLine = false
 
 [[require]]
 name = "mathlib"

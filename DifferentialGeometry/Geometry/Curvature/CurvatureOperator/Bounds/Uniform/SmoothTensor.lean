@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

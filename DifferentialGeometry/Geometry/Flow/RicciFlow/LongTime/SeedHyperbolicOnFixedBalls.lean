@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

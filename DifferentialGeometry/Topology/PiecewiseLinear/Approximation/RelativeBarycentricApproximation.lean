@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeApproximation
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

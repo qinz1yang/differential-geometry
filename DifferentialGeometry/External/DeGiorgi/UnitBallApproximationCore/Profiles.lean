@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+@[expose] public section
 
 /-!
 # Chapter 02: Unit-Ball Approximation Profiles
@@ -48,7 +52,7 @@ private lemma st_deriv_zero_gt {x : ℝ} (hx : 1 < x) :
   exact h.deriv_eq.trans (deriv_const x (1 : ℝ))
 
 open Real in
-private lemma smoothTransition_nnnorm_deriv_bounded :
+lemma smoothTransition_nnnorm_deriv_bounded :
     ∃ C : ℝ≥0, ∀ x : ℝ, ‖deriv smoothTransition x‖₊ ≤ C := by
   have h1 : ContDiff ℝ 1 smoothTransition := smoothTransition.contDiff
   have h_cont : Continuous (deriv smoothTransition) := h1.continuous_deriv_one

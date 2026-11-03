@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.EmbeddedLoop
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normalization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakCompactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ClosedDiskExtension
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.EmbeddedLoop
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normalization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakCompactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ClosedDiskExtension
+
+@[expose] public section
 
 noncomputable section
 

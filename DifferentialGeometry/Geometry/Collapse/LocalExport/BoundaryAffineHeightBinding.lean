@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

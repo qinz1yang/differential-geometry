@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
-import DifferentialGeometry.Analysis.Sobolev.Mollification.Lp
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Mollification.Lp
+
+@[expose] public section
 
 noncomputable section
 

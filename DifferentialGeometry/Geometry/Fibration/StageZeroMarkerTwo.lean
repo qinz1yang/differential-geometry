@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStep
-import DifferentialGeometry.Geometry.Fibration.StageZeroMarkerApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStep
+public import DifferentialGeometry.Geometry.Fibration.StageZeroMarkerApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

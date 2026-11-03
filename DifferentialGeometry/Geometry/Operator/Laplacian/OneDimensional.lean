@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.DimensionOne
-import DifferentialGeometry.Geometry.Metric.Duality
-import DifferentialGeometry.Geometry.Metric.Evaluation
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.DimensionOne
+public import DifferentialGeometry.Geometry.Metric.Evaluation
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +18,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator
 
-private abbrev toR {t : ℝ} (v : TangentSpace 𝓘(ℝ) t) : ℝ :=
+abbrev toR {t : ℝ} (v : TangentSpace 𝓘(ℝ) t) : ℝ :=
   NormedSpace.fromTangentSpace (𝕜 := ℝ) (v := t) v
 
 private def lineField : ContMDiffSection 𝓘(ℝ) ℝ ∞ (TangentSpace 𝓘(ℝ) : ℝ → Type _) where

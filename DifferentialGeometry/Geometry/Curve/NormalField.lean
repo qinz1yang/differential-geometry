@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Algebra.Ring.Int.Units
-import DifferentialGeometry.Geometry.Metric.TangentScaling
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.Ring.Int.Units
+public import DifferentialGeometry.Geometry.Metric.TangentScaling
+
+@[expose] public section
 
 noncomputable section
 

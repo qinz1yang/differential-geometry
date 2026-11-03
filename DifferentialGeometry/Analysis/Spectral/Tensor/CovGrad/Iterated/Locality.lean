@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Locality
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Locality
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricModel
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
+public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

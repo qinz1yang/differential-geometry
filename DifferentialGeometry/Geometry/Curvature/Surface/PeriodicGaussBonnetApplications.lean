@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

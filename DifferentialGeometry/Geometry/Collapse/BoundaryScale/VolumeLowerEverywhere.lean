@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
+
+@[expose] public section
 
 set_option autoImplicit false
 

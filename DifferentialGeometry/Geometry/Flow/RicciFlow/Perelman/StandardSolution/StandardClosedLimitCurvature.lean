@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
@@ -11,14 +15,14 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardClosedLimitCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem standard_closed_source_ricci_bound (s : StandardSolution)
-    (t : ℝ) (y : E3) (K : ℝ)
+    (t : ℝ) (y : StandardClosedLimitCurvature.E3) (K : ℝ)
     (hcurv : normSq0S (s.val.metric t) y 4 (metricRm04 (s.val.metric t) y) ≤ K ^ 2) :
     ricciNorm s.val.toSolutionOn t y ≤ (9 * K) ^ 2 := by
   have h := ricTower_normSq_le s.val.toSolutionOn t 0 y
-  change ricciNorm s.val.toSolutionOn t y ≤ (Module.finrank ℝ E3 : ℝ) ^ 4 *
+  change ricciNorm s.val.toSolutionOn t y ≤ (Module.finrank ℝ StandardClosedLimitCurvature.E3 : ℝ) ^ 4 *
     normSq0S (s.val.metric t) y 4 (metricRm04 (s.val.metric t) y) at h
   norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at h
   have hscaled := mul_le_mul_of_nonneg_left hcurv (by norm_num : (0 : ℝ) ≤ 81)
@@ -29,20 +33,20 @@ private theorem standard_closed_source_ricci_bound (s : StandardSolution)
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → E3}
+  {S : ℕ → StandardSolution} {x : ℕ → StandardClosedLimitCurvature.E3}
   {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
-private local instance : TopologicalSpace P.M := P.topology
-private local instance : ChartedSpace E3 P.M := P.charted
-private local instance : T2Space P.M := P.t2
-private local instance : IsManifold (𝓡 3) ∞ P.M := P.smooth
+local instance StandardClosedLimitCurvature.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
+local instance StandardClosedLimitCurvature.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace StandardClosedLimitCurvature.E3 P.M := P.charted
+local instance StandardClosedLimitCurvature.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
+local instance instIsManifoldStandardClosedLimitCurvature : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
 
 variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
 
 private local instance (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace StandardClosedLimitCurvature.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
 private local instance (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
@@ -85,7 +89,7 @@ theorem standard_closed_limit_curvature_bound
   have hRicRoot : Real.sqrt (normSq0S (co.gInf t) q 2 (metricRicci (co.gInf t) q)) ≤ 9 * K :=
     Real.sqrt_le_iff.mpr ⟨by positivity, hRic⟩
   have hR := sqrt_normSq_metricRm04_le_ricci_three (co.gInf t) q (by
-    change Module.finrank ℝ E3 = 3
+    change Module.finrank ℝ StandardClosedLimitCurvature.E3 = 3
     simp)
   have hRRoot : Real.sqrt (normSq0S (co.gInf t) q 4 (metricRm04 (co.gInf t) q)) ≤ 567 * K := by
     calc

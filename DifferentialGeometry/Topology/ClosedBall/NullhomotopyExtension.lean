@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.Sphere.SphereHigherConnectivity
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import DifferentialGeometry.Topology.Sphere.SphereHigherConnectivity
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

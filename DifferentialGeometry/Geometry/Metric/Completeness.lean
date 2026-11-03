@@ -1,10 +1,11 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Family.Comparison
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+public import DifferentialGeometry.Geometry.Metric.Family.Comparison
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

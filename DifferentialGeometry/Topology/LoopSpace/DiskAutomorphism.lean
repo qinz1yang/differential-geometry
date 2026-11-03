@@ -1,9 +1,13 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 noncomputable section
 

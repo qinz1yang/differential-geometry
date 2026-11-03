@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Asymptotics.ReciprocalShortening
-import DifferentialGeometry.Geometry.Comparison.BufferedAngleShortening
-import DifferentialGeometry.Geometry.Comparison.OppositeCrossAngles
-import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCrossComparison
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.ReciprocalShortening
+public import DifferentialGeometry.Geometry.Comparison.BufferedAngleShortening
+public import DifferentialGeometry.Geometry.Comparison.OppositeCrossAngles
+public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCrossComparison
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Group.AddCircle
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+module
+
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 

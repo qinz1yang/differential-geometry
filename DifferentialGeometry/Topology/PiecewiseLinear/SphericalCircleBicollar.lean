@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleExtension
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleExtension
+
+@[expose] public section
 
 open Set Topology
 

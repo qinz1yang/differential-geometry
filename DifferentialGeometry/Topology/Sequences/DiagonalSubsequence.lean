@@ -1,6 +1,10 @@
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Data.Set.Function
-import Mathlib.Tactic
+module
+
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Data.Set.Function
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

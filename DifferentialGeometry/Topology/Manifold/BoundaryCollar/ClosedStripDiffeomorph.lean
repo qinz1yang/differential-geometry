@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Diffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Diffeomorph
+
+@[expose] public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

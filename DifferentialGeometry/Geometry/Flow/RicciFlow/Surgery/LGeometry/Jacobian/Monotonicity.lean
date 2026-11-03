@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ClosedStart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.StageMonotonicity
-import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ClosedStart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.StageMonotonicity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,8 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
 
-open private mem_Ioo_of_mem_stageDomain from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Ioo_of_mem_stageDomain)
 
 universe u
 

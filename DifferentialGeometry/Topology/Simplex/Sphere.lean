@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.BoundaryGluing
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryGluing
+
+@[expose] public section
 
 noncomputable section
 

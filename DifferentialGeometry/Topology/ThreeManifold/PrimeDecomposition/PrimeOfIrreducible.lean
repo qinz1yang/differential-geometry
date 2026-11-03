@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ClosedBallComplement
-import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
+module
+
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

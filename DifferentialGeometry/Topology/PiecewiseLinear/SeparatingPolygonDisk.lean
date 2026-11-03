@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleComponentClosure
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleComponentClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
+
+@[expose] public section
 
 open Set Topology
 

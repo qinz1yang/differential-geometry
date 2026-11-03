@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.FreezeScale
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
-import DifferentialGeometry.Analysis.Estimates.DivisionPerturbation
-import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.FreezeScale
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
+public import DifferentialGeometry.Analysis.Estimates.DivisionPerturbation
+
+@[expose] public section
 
 noncomputable section
 
@@ -218,7 +219,7 @@ local instance instMetricC_EDPE'
 
 theorem accuracy_order (C : StageChain P Kj Ξ Γ S eg c cw) :
     0 < c 0 ∧ c 0 < c 1 ∧ c 1 < c 2 := by
-  obtain ⟨hnum, hv₁, -, -, -, -, hv₂, -, -, -, -, hv₃, -, -⟩ := C.numbers
+  obtain ⟨hnum, hv₁, -, -, -, -, hv₂, -, -, -, -, hv₃, -, -⟩ := C.2
   obtain ⟨hΞ₀, hS₀, -, -⟩ := hnum 0
   obtain ⟨hΞ₁, hS₁, -, -⟩ := hnum 1
   obtain ⟨hΞ₂, hS₂, -, -⟩ := hnum 2
@@ -286,7 +287,7 @@ theorem edgeAxis_value (C : StageChain P Kj Ξ Γ S eg c cw)
             ρ j.1 - P.edge.coord j.1 p| < c 2 * (ρ p / ρ j.1) ∧
         |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector P.toLocalChartFamily P.zero j (C.E p)) /
             ρ j.1 - P.edge.coord j.1 p| < 5 / 4 * c 2) := by
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.1
   have hΔ0 : 0 < Δ := by linarith
   have hb := abs_proj_blockVector_le (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)
     (C.E p - cgpGlobalMap P.toLocalChartFamily P.zero p)
@@ -323,7 +324,7 @@ theorem edgeAxis_value (C : StageChain P Kj Ξ Γ S eg c cw)
 theorem globalMap_smooth (C : StageChain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (cgpGlobalMap P.toLocalChartFamily P.zero) := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, -⟩ := C.1
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Δ) hΛ]
   exact rowE P.toLocalChartFamilyE P.zero hΛ (by linarith) hμ hτ hΔΛ (by linarith)
 
@@ -352,7 +353,7 @@ theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
             (gafEdgeVector P.toLocalChartFamily P.zero j (C.E y)) / ρ j.1) p W -
           mvfderiv 𝓘(ℝ, E3) (P.edge.coord j.1) p W| ≤
           Hd * Real.sqrt ((ρ j.1)⁻¹ ^ 2 * g.inner p W W) := by
-  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one C.std.2.1
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one C.1.2.1
   obtain ⟨Hd, hHd, hder⟩ := C.stage_derivative_lt.2.2
   have hE := C.stage_smooth.2.2
   have hF := C.globalMap_smooth
@@ -434,7 +435,7 @@ theorem low_branch (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000)
         C.scale p ≤ 4 * Δ} =
       {p | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ} := by
-  obtain ⟨-, hΔ, -⟩ := C.std
+  obtain ⟨-, hΔ, -⟩ := C.1
   obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order
   have hc2 : 0 < c 2 := by linarith
   have hc1 : c 2 < 1 := by linarith

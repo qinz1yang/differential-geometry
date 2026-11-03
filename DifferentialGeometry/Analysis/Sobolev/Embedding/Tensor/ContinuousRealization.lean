@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Analysis.Normed.Module.Completion
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.Analysis.Normed.Module.Completion
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
@@ -78,7 +82,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
+local instance ContinuousRealization.tensorRSRiemannianNormedAddCommGroup_local
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology

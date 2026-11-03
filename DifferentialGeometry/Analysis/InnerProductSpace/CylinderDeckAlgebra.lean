@@ -1,10 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.RCLike.Basic
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Analysis.LinearAlgebra.ComplexStructure
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexStructure
+
+@[expose] public section
 
 set_option autoImplicit false
 

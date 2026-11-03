@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
+module
+
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
+public import DifferentialGeometry.Geometry.Curvature.Components.Basic
+public import DifferentialGeometry.Geometry.Curvature.Components.Lowering
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

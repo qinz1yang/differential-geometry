@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSlimCharts
-import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSlimCharts
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+
+@[expose] public section
 
 noncomputable section
 
@@ -45,10 +46,23 @@ theorem exists_dihedralTiny_marker_chart_properties (Kj : ℕ) :
         (dihedralRowZ β₂ γc Lmax σs ζ h).edge.centres = ∅ ∧
         (dihedralRowZ β₂ γc Lmax σs ζ h).slim.centres = ∅ ∧
         type_of% (StageChainWithPlanes.stageChain_marker_chart_row C.toStageChainWithPlanes) := by
-  exact (exists_dihedralTiny_chain Kj).imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun C _ => ⟨rfl, rfl, rfl, by exact C.toStageChainWithPlanes.stageChain_marker_chart_row⟩
+  refine (exists_dihedralTiny_chain Kj).imp fun Ξ h => h.imp fun Γ h =>
+    h.imp fun S h => h.imp fun eg h => h.imp fun c h => h.imp fun cw h =>
+    h.imp fun β₂ h => h.imp fun γc h => h.imp fun Lmax h => h.imp fun σs h =>
+    h.imp fun ζ h => h.imp fun hβ h => h.imp fun C _ =>
+      ⟨?_, ?_, ?_, by exact C.toStageChainWithPlanes.stageChain_marker_chart_row⟩
+  · apply Set.eq_empty_iff_forall_notMem.mpr
+    intro p hp
+    exact dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le hβ) (by decide) p
+      ((dihedralRowZ β₂ γc Lmax σs ζ hβ).circle.centres_subset hp)
+  · apply Set.eq_empty_iff_forall_notMem.mpr
+    intro p hp
+    exact dihedralTiny_not_isEdgePoint (by norm_num) p
+      ((dihedralRowZ β₂ γc Lmax σs ζ hβ).edge.strong p hp)
+  · apply Set.eq_empty_iff_forall_notMem.mpr
+    intro p hp
+    exact dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le hβ) (by decide) p
+      ((dihedralRowZ β₂ γc Lmax σs ζ hβ).slim.centres_subset hp).1
 
 end Dihedral
 

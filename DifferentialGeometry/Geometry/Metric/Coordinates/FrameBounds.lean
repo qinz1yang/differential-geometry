@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+
+@[expose] public section
 
 noncomputable section
 

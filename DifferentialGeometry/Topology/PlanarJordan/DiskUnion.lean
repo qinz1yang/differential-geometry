@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.GaugeRescale
-import DifferentialGeometry.Topology.ClosedBallImage
-import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
+
+@[expose] public section
 
 open Set Topology Metric Schoenflies
 

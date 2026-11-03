@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

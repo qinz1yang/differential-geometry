@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import DifferentialGeometry.Topology.UniformConvergence
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

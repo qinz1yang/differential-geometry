@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Analysis.Integration.Integral.ParametricIntervalContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Topology.Manifold.CurveEndpointPerturbation
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Analysis.Integration.Integral.ParametricIntervalContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+public import DifferentialGeometry.Topology.Manifold.CurveEndpointPerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

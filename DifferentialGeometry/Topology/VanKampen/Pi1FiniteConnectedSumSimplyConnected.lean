@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+module
+
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 

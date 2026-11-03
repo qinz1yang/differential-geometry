@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+
+@[expose] public section
 
 noncomputable section
 

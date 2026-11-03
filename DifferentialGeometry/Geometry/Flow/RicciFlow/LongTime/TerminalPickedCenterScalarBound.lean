@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterSliceDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyFromSliceData
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterSliceDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

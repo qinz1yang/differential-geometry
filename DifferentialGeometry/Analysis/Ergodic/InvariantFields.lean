@@ -2,15 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.MeasureTheory.Measure.ContinuousPreimage
-import Mathlib.Tactic.Positivity
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.Topology.Separation.CompletelyRegular
-import DifferentialGeometry.Analysis.Ergodic.HomogeneousSpace
-import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.MeasureTheory.Measure.ContinuousPreimage
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Analysis.Ergodic.HomogeneousSpace
+public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonReflexive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
-import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonReflexive
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
+public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +20,7 @@ open CanonicalNeighborhood
 
 universe u
 
-private instance gQuotSphere4 :
+instance gQuotSphere4 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 

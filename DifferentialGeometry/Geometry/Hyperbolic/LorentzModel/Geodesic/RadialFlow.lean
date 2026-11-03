@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocusDistance
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocusDistance
+
+@[expose] public section
 
 noncomputable section
 
@@ -108,7 +112,7 @@ theorem contMDiffOn_dist_axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η) (r : �
   exact ((Real.contDiffAt_arcosh hR).contMDiffAt.comp y
     (contMDiff_axisRadius ξ η hne r y)).contMDiffWithinAt
 
-private def radialScale (ξ η : BoundaryH n) (t : ℝ) (y : HUpper n) : ℝ :=
+def radialScale (ξ η : BoundaryH n) (t : ℝ) (y : HUpper n) : ℝ :=
   Real.sqrt (1 + Real.exp t ^ 2 * (axisRadius ξ η y ^ 2 - 1))
 
 private theorem radialScale_pos (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y : HUpper n) :
@@ -126,11 +130,11 @@ private theorem normalPart_norm (ξ η : BoundaryH n) (hne : ξ ≠ η) (y : HUp
       axisRadius ξ η y ^ 2 - 1 := by
   rw [normal_norm_eq ξ η hne y, axisRadius_sq ξ η hne y]
 
-private def radialFlowVec (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y : HUpper n) : LorVec n :=
+def radialFlowVec (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y : HUpper n) : LorVec n :=
   radialScale ξ η t y • (axisFoot ξ η hne y).val +
     Real.exp t • (y.val - planeProject ξ η y.val)
 
-private theorem radialFlowVec_unit (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y : HUpper n) :
+theorem radialFlowVec_unit (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y : HUpper n) :
     lorB (radialFlowVec ξ η hne t y) (radialFlowVec ξ η hne t y) = -1 := by
   have ho := normal_orthogonal ξ η hne y.val _ (axisFoot_mem ξ η hne y)
   have ho' : lorB (axisFoot ξ η hne y).val (y.val - planeProject ξ η y.val) = 0 := by
@@ -141,7 +145,7 @@ private theorem radialFlowVec_unit (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : 
     normalPart_norm ξ η hne y]
   nlinarith only [radialScale_sq ξ η hne t y]
 
-private theorem radialFlowVec_future (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y : HUpper n) :
+theorem radialFlowVec_future (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y : HUpper n) :
     0 < tc (radialFlowVec ξ η hne t y) := by
   have ho := normal_orthogonal ξ η hne y.val _ (axisFoot_mem ξ η hne y)
   have hp : lorB (axisFoot ξ η hne y).val (radialFlowVec ξ η hne t y) < 0 := by

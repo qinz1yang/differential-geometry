@@ -1,5 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarRatio
-import DifferentialGeometry.Geometry.Metric.PointPicking
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarRatio
+public import DifferentialGeometry.Geometry.Metric.PointPicking
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+
+@[expose] public section
 
 set_option autoImplicit false
 

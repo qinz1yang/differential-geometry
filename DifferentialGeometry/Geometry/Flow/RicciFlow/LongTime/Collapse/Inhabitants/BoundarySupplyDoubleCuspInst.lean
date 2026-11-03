@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceSupply
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceSupply
+
+@[expose] public section
 
 set_option autoImplicit false
 

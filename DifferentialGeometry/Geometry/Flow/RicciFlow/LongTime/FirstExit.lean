@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedSpatialFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedSpatialWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedSpatialFirstExit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedSpatialWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

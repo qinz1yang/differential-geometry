@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

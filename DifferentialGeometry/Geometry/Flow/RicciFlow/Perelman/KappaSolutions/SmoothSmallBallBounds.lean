@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

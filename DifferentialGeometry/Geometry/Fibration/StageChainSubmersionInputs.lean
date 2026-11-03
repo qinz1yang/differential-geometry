@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
-import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
+public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+
+@[expose] public section
 
 set_option autoImplicit false
 

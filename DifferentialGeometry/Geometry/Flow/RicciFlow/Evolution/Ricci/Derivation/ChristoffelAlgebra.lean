@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Covariant
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Covariant
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

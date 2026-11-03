@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
-import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingDiffeomorph
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FirstExit
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingDiffeomorph
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

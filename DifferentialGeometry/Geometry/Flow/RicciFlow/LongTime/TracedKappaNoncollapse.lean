@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,17 +19,13 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.isParabolicallyRmControlledBall_of_isScaledSurvivorData from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isParabolicallyRmControlledBall_of_isScaledSurvivorData)
 
-open private ObservedHistory.mem_Icc_of_mem_window
-  ObservedHistory.riemannianBallOf_scaleMetric_eq
-  ObservedHistory.riemannianClosedBallOf_scaleMetric_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window riemannianBallOf_scaleMetric_eq riemannianClosedBallOf_scaleMetric_eq)
 
 universe u
 
-private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+local instance TracedKappaNoncollapse.instSigmaCompactSpaceSubtypeMemOpensOfChartedSpaceThreeSpace {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskCoordinates
-import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
+module
+
+public import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskCoordinates
+public import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
+
+@[expose] public section
 
 section
 

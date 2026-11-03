@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+@[expose] public section
 
 noncomputable section
 

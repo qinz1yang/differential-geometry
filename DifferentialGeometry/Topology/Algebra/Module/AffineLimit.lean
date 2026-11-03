@@ -1,10 +1,14 @@
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Topology.CompactOpen
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 open scoped Topology
 

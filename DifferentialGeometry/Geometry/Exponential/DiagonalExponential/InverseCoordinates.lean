@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

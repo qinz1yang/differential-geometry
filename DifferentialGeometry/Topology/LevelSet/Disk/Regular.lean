@@ -1,13 +1,17 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import DifferentialGeometry.Topology.LevelSet.Connected
-import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
-import DifferentialGeometry.Topology.LevelSet.Regular
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import DifferentialGeometry.Topology.LevelSet.Connected
+public import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
+public import DifferentialGeometry.Topology.LevelSet.Regular
+
+@[expose] public section
 
 section
 

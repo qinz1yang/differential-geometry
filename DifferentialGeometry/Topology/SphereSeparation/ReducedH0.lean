@@ -1,15 +1,19 @@
-import Mathlib.Algebra.Category.ModuleCat.Kernels
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.DirectSum.Finsupp
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.LinearAlgebra.Finsupp.LSum
-import Mathlib.Topology.Connected.LocallyPathConnected
-import DifferentialGeometry.Topology.Homology.ReducedH0
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Kernels
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.DirectSum.Finsupp
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.LinearAlgebra.Finsupp.LSum
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import DifferentialGeometry.Topology.Homology.ReducedH0
+
+@[expose] public section
 
 set_option autoImplicit false
 

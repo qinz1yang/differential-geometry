@@ -1,130 +1,181 @@
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
-import DifferentialGeometry.Topology.Manifold.ModelLinearHomeomorphDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
-import Mathlib.Algebra.Order.PUnit
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Geometry.Manifold.Sheaf.Basic
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.Algebra.AddConstMap.Basic
-import Mathlib.Algebra.Category.ModuleCat.Biproducts
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.FiveLemma
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Algebra.Homology.ConcreteCategory
-import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.SingleHomology
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Complex.BorelCaratheodory
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Complex.Harmonic.MeanValue
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.Complex.RiemannMapping
-import Mathlib.Analysis.Complex.SqrtDeriv
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Measure
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Convex.Strong
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.LocallyConvex.WeakSpace
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.Analysis.Normed.Module.DoubleDual
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.CategoryTheory.Abelian.CommSq
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import Mathlib.CategoryTheory.Limits.Types.Pushouts
-import Mathlib.CategoryTheory.Linear.Yoneda
-import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Data.Finset.Interval
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Geometry.Euclidean.Sphere.Basic
-import Mathlib.Geometry.Manifold.Submersion
-import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import Mathlib.GroupTheory.Perm.Subgroup
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.LinearAlgebra.Matrix.Nonsingular
-import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Integral.CompactlySupported
-import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
-import Mathlib.MeasureTheory.Integral.PeakFunction
-import Mathlib.MeasureTheory.Measure.FiniteMeasure
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Order.Bounds.Lattice
-import Mathlib.RingTheory.Complex
-import Mathlib.Topology.Algebra.Module.LinearPMap
-import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Gluing
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Topology.Instances.ENat
-import Mathlib.Topology.MetricSpace.CoveringNumbers
-import Mathlib.Topology.MetricSpace.HolderNorm
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Topology.MetricSpace.Snowflaking
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.NatEmbedding
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.Sheaves.EtaleSpace
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.UniformSpace.Dini
-import Mathlib.Topology.UniformSpace.OfCompactT2
-import DifferentialGeometry.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.Manifold.BallComplement
+module
 
-set_option autoImplicit false
+public import Mathlib.Algebra.Order.PUnit
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.Manifold.BallComplement
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.PUnit
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
@@ -141,28 +192,6 @@ variable (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model B.kind)
   PlaneLift.{u} B.Carrier ∞)
 variable (hβ : {z : PlaneLift.{u} | ‖z.down‖ ≤ 3} ⊆ β.source)
 
-private def punctureSet : Set B.Carrier := (β '' {z : PlaneLift.{u} | ‖z.down‖ < 1})ᶜ
-
-private def retainedSet : Set B.Carrier := (β '' {z : PlaneLift.{u} | ‖z.down‖ ≤ 1})ᶜ
-
-include hβ in
-private theorem retained_open : IsOpen (retainedSet B β) := by
-  have hc : IsCompact {z : PlaneLift.{u} | ‖z.down‖ ≤ 1} := by
-    have he : {z : PlaneLift.{u} | ‖z.down‖ ≤ 1} =
-        ULift.up '' closedBall (0 : ℂ) 1 := by
-      ext z
-      simp only [mem_ofPred_eq, mem_image, mem_closedBall_zero_iff]
-      exact ⟨fun hz => ⟨z.down, hz, ULift.up_down z⟩,
-        fun ⟨w, hw, he⟩ => he ▸ hw⟩
-    rw [he]
-    exact (isCompact_closedBall (0 : ℂ) 1).image contMDiff_planeLift_up.continuous
-  have hs : {z : PlaneLift.{u} | ‖z.down‖ ≤ 1} ⊆ β.source := by
-    intro z hz
-    apply hβ
-    change ‖z.down‖ ≤ 3
-    change ‖z.down‖ ≤ 1 at hz
-    linarith
-  exact (hc.image_of_continuousOn (β.contMDiffOn.continuousOn.mono hs)).isClosed.isOpen_compl
 
 private theorem retained_subset : retainedSet B β ⊆ punctureSet B β := by
   intro x hx
@@ -173,10 +202,6 @@ private theorem retained_subset : retainedSet B β ⊆ punctureSet B β := by
   change ‖z.down‖ < 1 at hz
   exact le_of_lt hz
 
-private def puncturePlaneCoordinates :
-    EuclideanSpace ℝ (Fin 2) ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℂ)⟯ PlaneLift.{u} :=
-  Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv.toDiffeomorph.trans
-    (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ)
 
 private theorem puncturePlaneCoordinates_norm (z : EuclideanSpace ℝ (Fin 2)) :
     ‖(puncturePlaneCoordinates.{u} z).down‖ = ‖z‖ :=
@@ -200,62 +225,6 @@ private theorem puncture_image_ball :
     · change β (puncturePlaneCoordinates (puncturePlaneCoordinates.{u}.symm z)) = β z
       rw [Diffeomorph.apply_symm_apply]
 
-include hβ in
-private theorem puncture_connected : IsConnected (punctureSet B β) := by
-  let e := puncturePlaneCoordinates.{u}.toPartialDiffeomorph.trans β
-  have hs : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ⊆ e.source := by
-    intro z hz
-    refine ⟨mem_univ z, hβ ?_⟩
-    change ‖(puncturePlaneCoordinates.{u} z).down‖ ≤ 3
-    rw [puncturePlaneCoordinates_norm]
-    exact le_trans (mem_closedBall_zero_iff.mp hz) (by norm_num)
-  have : LocallyPathConnectedSpace (SurfaceModel.Space B.kind) := by
-    cases B.kind <;> infer_instance
-  have : LocallyPathConnectedSpace B.Carrier :=
-    ChartedSpace.locallyPathConnectedSpace (SurfaceModel.Space B.kind) B.Carrier
-  have hr : (1 : Cardinal) < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) :=
-    Module.one_lt_rank_of_one_lt_finrank (by simp)
-  have h := (isPathConnected_compl_image_ball e.toOpenPartialHomeomorph hr hs).isConnected
-  change IsConnected (e '' ball (0 : EuclideanSpace ℝ (Fin 2)) 1)ᶜ at h
-  change IsConnected (β '' {z : PlaneLift.{u} | ‖z.down‖ < 1})ᶜ
-  rwa [puncture_image_ball] at h
-
-private def puncturePoint : punctureSet B β :=
-  ⟨(puncture_connected B β hβ).nonempty.choose,
-    (puncture_connected B β hβ).nonempty.choose_spec⟩
-
-private def retainedPatch : OpenPartialHomeomorph B.Carrier (punctureSet B β) := by
-  classical
-  exact {
-  toFun x := if hx : x ∈ punctureSet B β then ⟨x, hx⟩ else puncturePoint B β hβ
-  invFun := Subtype.val
-  source := retainedSet B β
-  target := Subtype.val ⁻¹' retainedSet B β
-  map_source' x hx := by
-    change (if hx' : x ∈ punctureSet B β then (⟨x, hx'⟩ : punctureSet B β)
-      else puncturePoint B β hβ).val ∈ retainedSet B β
-    rw [dite_eq_left (retained_subset B β hx)]
-    exact hx
-  map_target' x hx := hx
-  left_inv' x hx := by
-    change (if hx' : x ∈ punctureSet B β then (⟨x, hx'⟩ : punctureSet B β)
-      else puncturePoint B β hβ).val = x
-    rw [dite_eq_left (retained_subset B β hx)]
-  right_inv' x hx := by
-    change (if hx' : x.val ∈ punctureSet B β then (⟨x.val, hx'⟩ : punctureSet B β)
-      else puncturePoint B β hβ) = x
-    rw [dite_eq_left x.property]
-  open_source := retained_open B β hβ
-  open_target := (retained_open B β hβ).preimage continuous_subtype_val
-  continuousOn_toFun := by
-    apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
-    apply (continuous_id.continuousOn : ContinuousOn id (retainedSet B β)).congr
-    intro x hx
-    change (if hx' : x ∈ punctureSet B β then (⟨x, hx'⟩ : punctureSet B β)
-      else puncturePoint B β hβ).val = x
-    rw [dite_eq_left (retained_subset B β hx)]
-  continuousOn_invFun := continuous_subtype_val.continuousOn }
-
 private theorem retainedPatch_apply (x : B.Carrier) (hx : x ∈ retainedSet B β) :
     (retainedPatch B β hβ x).val = x := by
   classical
@@ -263,18 +232,6 @@ private theorem retainedPatch_apply (x : B.Carrier) (hx : x ∈ retainedSet B β
     else puncturePoint B β hβ).val = x
   rw [dite_eq_left (retained_subset B β hx)]
 
-private def twicePlane : PlaneLift.{u} ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ PlaneLift.{u} :=
-  (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).symm.trans
-    (((ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℂ)
-      (Units.mk0 (2 : ℝ) (by norm_num))).toDiffeomorph).trans
-        (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ))
-
-private def annulusAmbient :
-    PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model B.kind)
-      PlaneLift.{u} B.Carrier ∞ :=
-  DifferentialGeometry.Topology.PartialDiffeomorph.restrict
-    (twicePlane.toPartialDiffeomorph.trans β) {z | ‖z.down‖ < 3 / 4}
-    (isOpen_lt (continuous_norm.comp contMDiff_planeLift_down.continuous) continuous_const)
 
 include hβ in
 private theorem annulusAmbient_source :
@@ -291,175 +248,94 @@ private theorem annulusAmbient_source :
     change ‖z.down‖ < 3 / 4 at hz
     linarith
 
-include hβ in
-private theorem annulusAmbient_membership (z : PlaneLift.{u})
-    (hz : z ∈ (annulusAmbient B β).source) :
-    z ∈ planarSet 2 ↔ annulusAmbient B β z ∈ punctureSet B β := by
-  have hzsmall := hz
-  rw [annulusAmbient_source B β hβ] at hzsmall
-  have hw : twicePlane z ∈ β.source := hz.1.2
-  have hn : ‖(twicePlane z).down‖ = 2 * ‖z.down‖ := by
-    change ‖(2 : ℝ) • z.down‖ = _
-    rw [norm_smul, Real.norm_eq_abs]
-    norm_num
-  have hnot : β (twicePlane z) ∈ punctureSet B β ↔ 1 ≤ ‖(twicePlane z).down‖ := by
-    constructor
-    · intro hx
-      by_contra hlt
-      exact hx ⟨twicePlane z, lt_of_not_ge hlt, rfl⟩
-    · intro hx
-      rintro ⟨w, hwsmall, he⟩
-      have hwsrc : w ∈ β.source := by
-        apply hβ
-        change ‖w.down‖ ≤ 3
-        change ‖w.down‖ < 1 at hwsmall
-        linarith
-      have heq := β.injOn hwsrc hw he
-      rw [heq] at hwsmall
-      exact (not_lt_of_ge hx) hwsmall
-  rw [mem_planarSet_iff (Or.inl rfl), mem_planarModel_two]
-  change ‖z.down‖ < 3 / 4 at hzsmall
-  change (‖z.down‖ ≤ 3 ∧ 1 / 2 ≤ ‖z.down‖) ↔ β (twicePlane z) ∈ punctureSet B β
-  rw [hnot, hn]
-  constructor
-  · intro h
-    linarith [h.2]
-  · intro h
-    constructor <;> linarith
-
-private def annulusPatch :
-    OpenPartialHomeomorph (planarSet.{u} 2) (punctureSet B β) :=
-  OpenPartialHomeomorph.restrictSubtypes (annulusAmbient B β).toOpenPartialHomeomorph
-    (planarSet.{u} 2) (punctureSet B β)
-    (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (1, halfZero))
-    (puncturePoint B β hβ) (annulusAmbient_membership B β hβ)
-
-private theorem annulusPatch_apply (z : planarSet.{u} 2)
-    (hz : z ∈ (annulusPatch B β hβ).source) :
-    (annulusPatch B β hβ z).val = annulusAmbient B β z.val :=
-  OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ hz
-
 private theorem annulusPatch_symm_apply (x : punctureSet B β)
     (hx : x ∈ (annulusPatch B β hβ).target) :
     ((annulusPatch B β hβ).symm x).val = (annulusAmbient B β).symm x.val :=
   OpenPartialHomeomorph.restrictSubtypes_symm_apply _ _ _ _ _ _ _ hx
 
-private theorem puncture_cover (x : punctureSet B β) :
-    x ∈ (retainedPatch B β hβ).target ∨ x ∈ (annulusPatch B β hβ).target := by
-  classical
-  by_cases hx : x.val ∈ retainedSet B β
-  · exact Or.inl hx
-  · have hxclosed : x.val ∈ β '' {z : PlaneLift.{u} | ‖z.down‖ ≤ 1} :=
-      Classical.not_not.mp hx
-    obtain ⟨z, hz, he⟩ := hxclosed
-    have hzge : 1 ≤ ‖z.down‖ := by
-      by_contra hlt
-      exact x.property ⟨z, lt_of_not_ge hlt, he⟩
-    have hz1 : ‖z.down‖ = 1 := le_antisymm hz hzge
-    let w := twicePlane.{u}.symm z
-    have hn : ‖w.down‖ = 1 / 2 := by
-      have heq := congrArg (fun v : PlaneLift.{u} => ‖v.down‖)
-        (twicePlane.{u}.apply_symm_apply z)
-      change ‖(2 : ℝ) • w.down‖ = ‖z.down‖ at heq
-      rw [norm_smul, Real.norm_eq_abs, hz1] at heq
-      norm_num at heq
-      change 2 * ‖w.down‖ = 1 at heq
-      linarith
-    have hw : w ∈ (annulusAmbient B β).source := by
-      rw [annulusAmbient_source B β hβ]
-      change ‖w.down‖ < 3 / 4
-      rw [hn]
-      norm_num
-    have hpoint : annulusAmbient B β w = x.val := by
-      change β (twicePlane w) = x.val
-      rw [twicePlane.apply_symm_apply]
-      exact he
-    apply Or.inr
-    change x.val ∈ (annulusAmbient B β).target
-    exact hpoint ▸ (annulusAmbient B β).map_source hw
 
-private abbrev puncturePatchCarrier : Bool → Type u
+private abbrev FibreBaseWithBoundaryExcision.puncturePatchCarrier : Bool → Type u
   | false => B.Carrier
   | true => planarSet.{u} 2
 
-private abbrev puncturePatchSpace : Bool → Type
+private abbrev FibreBaseWithBoundaryExcision.puncturePatchSpace : Bool → Type
   | false => SurfaceModel.Space B.kind
   | true => EuclideanHalfSpace 2
 
 @[instance_reducible]
-private instance puncturePatchTopology (a : Bool) :
-    TopologicalSpace (puncturePatchCarrier B a) := by
-  cases a <;> dsimp [puncturePatchCarrier] <;> infer_instance
+private instance FibreBaseWithBoundaryExcision.puncturePatchTopology (a : Bool) :
+    TopologicalSpace (FibreBaseWithBoundaryExcision.puncturePatchCarrier B a) := by
+  cases a <;> dsimp [FibreBaseWithBoundaryExcision.puncturePatchCarrier] <;> infer_instance
 
 @[instance_reducible]
-private instance puncturePatchSpaceTopology (a : Bool) :
-    TopologicalSpace (puncturePatchSpace B a) := by
-  cases a <;> dsimp [puncturePatchSpace] <;> infer_instance
+private instance FibreBaseWithBoundaryExcision.puncturePatchSpaceTopology (a : Bool) :
+    TopologicalSpace (FibreBaseWithBoundaryExcision.puncturePatchSpace B a) := by
+  cases a <;> dsimp [FibreBaseWithBoundaryExcision.puncturePatchSpace] <;> infer_instance
 
 @[instance_reducible]
-private instance puncturePatchCharts (a : Bool) :
-    ChartedSpace (puncturePatchSpace B a) (puncturePatchCarrier B a) := by
-  cases a <;> dsimp [puncturePatchCarrier, puncturePatchSpace] <;> infer_instance
+private instance FibreBaseWithBoundaryExcision.puncturePatchCharts (a : Bool) :
+    ChartedSpace (FibreBaseWithBoundaryExcision.puncturePatchSpace B a) (FibreBaseWithBoundaryExcision.puncturePatchCarrier B a) := by
+  cases a <;> dsimp [FibreBaseWithBoundaryExcision.puncturePatchCarrier, FibreBaseWithBoundaryExcision.puncturePatchSpace] <;> infer_instance
 
-private abbrev puncturePatchModel (a : Bool) :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 2)) (puncturePatchSpace B a) := by
+private abbrev FibreBaseWithBoundaryExcision.puncturePatchModel (a : Bool) :
+    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 2)) (FibreBaseWithBoundaryExcision.puncturePatchSpace B a) := by
   cases a
   · exact SurfaceModel.model B.kind
   · exact 𝓡∂ 2
 
-private instance puncturePatchSmooth (a : Bool) :
-    IsManifold (puncturePatchModel B a) ∞ (puncturePatchCarrier B a) := by
-  cases a <;> dsimp [puncturePatchModel, puncturePatchCarrier] <;> infer_instance
+private instance FibreBaseWithBoundaryExcision.puncturePatchSmooth (a : Bool) :
+    IsManifold (FibreBaseWithBoundaryExcision.puncturePatchModel B a) ∞ (FibreBaseWithBoundaryExcision.puncturePatchCarrier B a) := by
+  cases a <;> dsimp [FibreBaseWithBoundaryExcision.puncturePatchModel, FibreBaseWithBoundaryExcision.puncturePatchCarrier] <;> infer_instance
 
-private def puncturePatch : (a : Bool) →
-    OpenPartialHomeomorph (puncturePatchCarrier B a) (punctureSet B β)
+private def FibreBaseWithBoundaryExcision.puncturePatch : (a : Bool) →
+    OpenPartialHomeomorph (FibreBaseWithBoundaryExcision.puncturePatchCarrier B a) (punctureSet B β)
   | false => retainedPatch B β hβ
   | true => annulusPatch B β hβ
 
-private def punctureNative (a : Bool) : puncturePatchCarrier B a → B.Carrier := by
+private def punctureNative (a : Bool) : FibreBaseWithBoundaryExcision.puncturePatchCarrier B a → B.Carrier := by
   cases a
   · exact id
   · exact fun z => annulusAmbient B β z.val
 
-private theorem puncturePatch_apply (a : Bool) (p : puncturePatchCarrier B a)
-    (hp : p ∈ (puncturePatch B β hβ a).source) :
-    (puncturePatch B β hβ a p).val = punctureNative B β a p := by
+private theorem FibreBaseWithBoundaryExcision.puncturePatch_apply (a : Bool) (p : FibreBaseWithBoundaryExcision.puncturePatchCarrier B a)
+    (hp : p ∈ (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).source) :
+    (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a p).val = punctureNative B β a p := by
   cases a
   · exact retainedPatch_apply B β hβ p hp
   · exact annulusPatch_apply B β hβ p hp
 
 private theorem punctureNative_smooth (a : Bool) :
-    ContMDiffOn (puncturePatchModel B a) (SurfaceModel.model B.kind) ∞
-      (punctureNative B β a) (puncturePatch B β hβ a).source := by
+    ContMDiffOn (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (SurfaceModel.model B.kind) ∞
+      (punctureNative B β a) (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).source := by
   cases a
   · exact contMDiff_id.contMDiffOn
   · exact (annulusAmbient B β).contMDiffOn.comp
       (planarAtlas 2).contMDiff_subtype_val.contMDiffOn (fun z hz => hz)
 
-private theorem puncturePatch_compatible (a b : Bool) :
-    ContMDiffOn (puncturePatchModel B a) (puncturePatchModel B b) ∞
-      ((puncturePatch B β hβ a).trans (puncturePatch B β hβ b).symm)
-      ((puncturePatch B β hβ a).trans (puncturePatch B β hβ b).symm).source := by
+private theorem FibreBaseWithBoundaryExcision.puncturePatch_compatible (a b : Bool) :
+    ContMDiffOn (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (FibreBaseWithBoundaryExcision.puncturePatchModel B b) ∞
+      ((FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).trans (FibreBaseWithBoundaryExcision.puncturePatch B β hβ b).symm)
+      ((FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).trans (FibreBaseWithBoundaryExcision.puncturePatch B β hβ b).symm).source := by
   cases b
   · apply ((punctureNative_smooth B β hβ a).mono (fun z hz => hz.1)).congr
     intro z hz
-    exact puncturePatch_apply B β hβ a z hz.1
+    exact FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ a z hz.1
   · apply ((planarAtlas 2).contMDiffOn_iff_subtype_val _ _).mpr
-    let S := ((puncturePatch B β hβ a).trans (puncturePatch B β hβ true).symm).source
-    have hN : ContMDiffOn (puncturePatchModel B a) (SurfaceModel.model B.kind) ∞
+    let S := ((FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).trans (FibreBaseWithBoundaryExcision.puncturePatch B β hβ true).symm).source
+    have hN : ContMDiffOn (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (SurfaceModel.model B.kind) ∞
         (punctureNative B β a) S :=
       (punctureNative_smooth B β hβ a).mono (fun z hz => hz.1)
     have hm : MapsTo (punctureNative B β a) S (annulusAmbient B β).target := by
       intro z hz
       have ht := hz.2
-      change (puncturePatch B β hβ a z).val ∈ (annulusAmbient B β).target at ht
-      rwa [puncturePatch_apply B β hβ a z hz.1] at ht
+      change (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a z).val ∈ (annulusAmbient B β).target at ht
+      rwa [FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ a z hz.1] at ht
     have h := (annulusAmbient B β).symm.contMDiffOn.comp hN hm
     apply h.congr
     intro z hz
-    change ((annulusPatch B β hβ).symm (puncturePatch B β hβ a z)).val = _
-    exact (annulusPatch_symm_apply B β hβ (puncturePatch B β hβ a z) hz.2).trans
-      (congrArg (annulusAmbient B β).symm (puncturePatch_apply B β hβ a z hz.1))
+    change ((annulusPatch B β hβ).symm (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a z)).val = _
+    exact (annulusPatch_symm_apply B β hβ (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a z) hz.2).trans
+      (congrArg (annulusAmbient B β).symm (FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ a z hz.1))
 
 private def puncturePlaneSplit :
     EuclideanSpace ℝ (Fin 2) ≃L[ℝ] (ℝ × EuclideanSpace ℝ (Fin 1)) :=
@@ -535,65 +411,65 @@ private theorem punctureModelCoordinates (k : SurfaceModel) {M : Type u}
   | withBoundary =>
     exact ⟨punctureHalfChart x, mem_chart_source (EuclideanHalfSpace 2) x⟩
 
-private theorem exists_punctureAtlas :
+private theorem FibreBaseWithBoundaryExcision.exists_punctureAtlas :
     ∃ A : ChartedSpace (EuclideanHalfSpace 2) (punctureSet B β), letI := A
       IsManifold (𝓡∂ 2) ∞ (punctureSet B β) ∧ ∀ a : Bool,
-        ContMDiffOn (puncturePatchModel B a) (𝓡∂ 2) ∞
-          (puncturePatch B β hβ a) (puncturePatch B β hβ a).source ∧
-        ContMDiffOn (𝓡∂ 2) (puncturePatchModel B a) ∞
-          (puncturePatch B β hβ a).symm (puncturePatch B β hβ a).target := by
-  apply exists_carrierSurgeryAtlas_of_openCover (𝓡∂ 2) (puncturePatch B β hβ)
+        ContMDiffOn (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (𝓡∂ 2) ∞
+          (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a) (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).source ∧
+        ContMDiffOn (𝓡∂ 2) (FibreBaseWithBoundaryExcision.puncturePatchModel B a) ∞
+          (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).symm (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).target := by
+  apply exists_carrierSurgeryAtlas_of_openCover (𝓡∂ 2) (FibreBaseWithBoundaryExcision.puncturePatch B β hβ)
   · intro x
     rcases puncture_cover B β hβ x with hx | hx
     · exact ⟨false, hx⟩
     · exact ⟨true, hx⟩
-  · exact puncturePatch_compatible B β hβ
+  · exact FibreBaseWithBoundaryExcision.puncturePatch_compatible B β hβ
   · intro a x hx
     cases a
     · exact punctureModelCoordinates B.kind x
     · exact ⟨punctureHalfChart x, mem_chart_source (EuclideanHalfSpace 2) x⟩
 
 @[instance_reducible]
-private def punctureCharts : ChartedSpace (EuclideanHalfSpace 2) (punctureSet B β) :=
-  Classical.choose (exists_punctureAtlas B β hβ)
+private def FibreBaseWithBoundaryExcision.punctureCharts : ChartedSpace (EuclideanHalfSpace 2) (punctureSet B β) :=
+  Classical.choose (FibreBaseWithBoundaryExcision.exists_punctureAtlas B β hβ)
 
-private theorem punctureSmooth :
-    letI := punctureCharts B β hβ
+private theorem FibreBaseWithBoundaryExcision.punctureSmooth :
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
     IsManifold (𝓡∂ 2) ∞ (punctureSet B β) :=
-  (Classical.choose_spec (exists_punctureAtlas B β hβ)).1
+  (Classical.choose_spec (FibreBaseWithBoundaryExcision.exists_punctureAtlas B β hβ)).1
 
 private def puncturePD (a : Bool) :
-    letI := punctureCharts B β hβ
-    PartialDiffeomorph (puncturePatchModel B a) (𝓡∂ 2)
-      (puncturePatchCarrier B a) (punctureSet B β) ∞ := by
-  letI := punctureCharts B β hβ
-  exact { puncturePatch B β hβ a with
-    contMDiffOn_toFun := (Classical.choose_spec (exists_punctureAtlas B β hβ)).2 a |>.1
-    contMDiffOn_invFun := (Classical.choose_spec (exists_punctureAtlas B β hβ)).2 a |>.2 }
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
+    PartialDiffeomorph (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (𝓡∂ 2)
+      (FibreBaseWithBoundaryExcision.puncturePatchCarrier B a) (punctureSet B β) ∞ := by
+  letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
+  exact { FibreBaseWithBoundaryExcision.puncturePatch B β hβ a with
+    contMDiffOn_toFun := (Classical.choose_spec (FibreBaseWithBoundaryExcision.exists_punctureAtlas B β hβ)).2 a |>.1
+    contMDiffOn_invFun := (Classical.choose_spec (FibreBaseWithBoundaryExcision.exists_punctureAtlas B β hβ)).2 a |>.2 }
 
 private theorem punctureVal_smooth :
-    letI := punctureCharts B β hβ
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
     ContMDiff (𝓡∂ 2) (SurfaceModel.model B.kind) ∞
       (Subtype.val : punctureSet B β → B.Carrier) := by
-  let := punctureCharts B β hβ
-  have := punctureSmooth B β hβ
+  let := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
+  have := FibreBaseWithBoundaryExcision.punctureSmooth B β hβ
   intro x
-  obtain ⟨a, hx⟩ : ∃ a, x ∈ (puncturePatch B β hβ a).target := by
+  obtain ⟨a, hx⟩ : ∃ a, x ∈ (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).target := by
     rcases puncture_cover B β hβ x with hx | hx
     · exact ⟨false, hx⟩
     · exact ⟨true, hx⟩
   have hs := (punctureNative_smooth B β hβ a).comp (puncturePD B β hβ a).symm.contMDiffOn
-    (fun y hy => (puncturePatch B β hβ a).map_target hy)
-  apply (hs.contMDiffAt ((puncturePatch B β hβ a).open_target.mem_nhds hx)).congr_of_eventuallyEq
-  filter_upwards [(puncturePatch B β hβ a).open_target.mem_nhds hx] with y hy
-  change y.val = punctureNative B β a ((puncturePatch B β hβ a).symm y)
-  have he := puncturePatch_apply B β hβ a _ ((puncturePatch B β hβ a).map_target hy)
-  rw [(puncturePatch B β hβ a).right_inv hy] at he
+    (fun y hy => (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).map_target hy)
+  apply (hs.contMDiffAt ((FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).open_target.mem_nhds hx)).congr_of_eventuallyEq
+  filter_upwards [(FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).open_target.mem_nhds hx] with y hy
+  change y.val = punctureNative B β a ((FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).symm y)
+  have he := FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ a _ ((FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).map_target hy)
+  rw [(FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).right_inv hy] at he
   exact he
 
-private theorem punctureNative_mfderiv (a : Bool) (p : puncturePatchCarrier B a)
-    (hp : p ∈ (puncturePatch B β hβ a).source) :
-    Bijective (mfderiv (puncturePatchModel B a) (SurfaceModel.model B.kind)
+private theorem punctureNative_mfderiv (a : Bool) (p : FibreBaseWithBoundaryExcision.puncturePatchCarrier B a)
+    (hp : p ∈ (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).source) :
+    Bijective (mfderiv (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (SurfaceModel.model B.kind)
       (punctureNative B β a) p) := by
   cases a
   · change Bijective (mfderiv (SurfaceModel.model B.kind) (SurfaceModel.model B.kind) id p)
@@ -616,12 +492,12 @@ private theorem punctureNative_mfderiv (a : Bool) (p : puncturePatchCarrier B a)
     exact he.comp hb
 
 private theorem punctureVal_mfderiv (x : punctureSet B β) :
-    letI := punctureCharts B β hβ
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
     Bijective (mfderiv (𝓡∂ 2) (SurfaceModel.model B.kind)
       (Subtype.val : punctureSet B β → B.Carrier) x) := by
-  let := punctureCharts B β hβ
-  have := punctureSmooth B β hβ
-  obtain ⟨a, hx⟩ : ∃ a, x ∈ (puncturePatch B β hβ a).target := by
+  let := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
+  have := FibreBaseWithBoundaryExcision.punctureSmooth B β hβ
+  obtain ⟨a, hx⟩ : ∃ a, x ∈ (FibreBaseWithBoundaryExcision.puncturePatch B β hβ a).target := by
     rcases puncture_cover B β hβ x with hx | hx
     · exact ⟨false, hx⟩
     · exact ⟨true, hx⟩
@@ -630,13 +506,13 @@ private theorem punctureVal_mfderiv (x : punctureSet B β) :
   have hp : p ∈ d.source := d.map_target hx
   have heq : (Subtype.val ∘ d) =ᶠ[𝓝 p] punctureNative B β a := by
     filter_upwards [d.open_source.mem_nhds hp] with y hy
-    exact puncturePatch_apply B β hβ a y hy
-  have hn : Bijective (mfderiv (puncturePatchModel B a) (SurfaceModel.model B.kind)
+    exact FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ a y hy
+  have hn : Bijective (mfderiv (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (SurfaceModel.model B.kind)
       (Subtype.val ∘ d) p) := by
     rw [heq.mfderiv_eq]
     exact punctureNative_mfderiv B β hβ a p hp
-  have hl := d.isLocalDiffeomorphAt (puncturePatchModel B a) (𝓡∂ 2) ∞ hp
-  have hd : Bijective (mfderiv (puncturePatchModel B a) (𝓡∂ 2) d p) := by
+  have hl := d.isLocalDiffeomorphAt (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (𝓡∂ 2) ∞ hp
+  have hd : Bijective (mfderiv (FibreBaseWithBoundaryExcision.puncturePatchModel B a) (𝓡∂ 2) d p) := by
     rw [← hl.mfderivToContinuousLinearEquiv_coe (by simp)]
     exact (hl.mfderivToContinuousLinearEquiv (by simp)).bijective
   rw [mfderiv_comp p (((punctureVal_smooth B β hβ) (d p)).mdifferentiableAt (by simp))
@@ -648,7 +524,7 @@ private theorem punctureVal_mfderiv (x : punctureSet B β) :
   exact he ▸ h
 
 include hβ in
-private theorem puncture_compact : IsCompact (punctureSet B β) := by
+private theorem FibreBaseWithBoundaryExcision.puncture_compact : IsCompact (punctureSet B β) := by
   have hs : {z : PlaneLift.{u} | ‖z.down‖ < 1} ⊆ β.source := by
     intro z hz
     apply hβ
@@ -660,13 +536,13 @@ private theorem puncture_compact : IsCompact (punctureSet B β) := by
       (isOpen_lt (continuous_norm.comp contMDiff_planeLift_down.continuous) continuous_const) hs
   exact ho.isClosed_compl.isCompact
 
-private abbrev puncturedSurface : CompactSurface.{u} := by
+private abbrev FibreBaseWithBoundaryExcision.puncturedSurface : CompactSurface.{u} := by
   have : CompactSpace (punctureSet B β) :=
-    isCompact_iff_compactSpace.mp (puncture_compact B β hβ)
+    isCompact_iff_compactSpace.mp (FibreBaseWithBoundaryExcision.puncture_compact B β hβ)
   have : ConnectedSpace (punctureSet B β) :=
     isConnected_iff_connectedSpace.mp (puncture_connected B β hβ)
-  letI := punctureCharts B β hβ
-  have := punctureSmooth B β hβ
+  letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
+  have := FibreBaseWithBoundaryExcision.punctureSmooth B β hβ
   exact { kind := .withBoundary, Carrier := punctureSet B β }
 
 private theorem baseChart_interior (x : B.Carrier) (hx : x ∈ β.target) :
@@ -707,12 +583,12 @@ private theorem annulus_boundary (z : planarSet.{u} 2)
     norm_num
 
 private theorem puncture_boundary_iff (x : punctureSet B β) :
-    letI := punctureCharts B β hβ
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
     (𝓡∂ 2).IsBoundaryPoint x ↔
       (SurfaceModel.model B.kind).IsBoundaryPoint x.val ∨
         x.val ∈ β '' {z : PlaneLift.{u} | ‖z.down‖ = 1} := by
-  let := punctureCharts B β hβ
-  have := punctureSmooth B β hβ
+  let := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
+  have := FibreBaseWithBoundaryExcision.punctureSmooth B β hβ
   rcases puncture_cover B β hβ x with hx | hx
   · let d := puncturePD B β hβ false
     have hp : x.val ∈ d.source := hx
@@ -773,10 +649,10 @@ private def punctureCircleCollarInv :
   punctureCircleInv.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
 
 private def puncturedCollar :
-    letI := punctureCharts B β hβ
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
     PartialDiffeomorph circleCollarModel (𝓡∂ 2)
       (Circle × EuclideanHalfSpace 1) (punctureSet B β) ∞ := by
-  letI := punctureCharts B β hβ
+  letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
   exact (punctureCircleCollarInv.toPartialDiffeomorph.trans
     (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2))).trans (puncturePD B β hβ true)
 
@@ -791,9 +667,9 @@ theorem puncturePlanarCollar_apply_val (p : Circle × EuclideanHalfSpace 1)
   simp only [zero_add, one_mul]
 
 private theorem puncturedCollar_source :
-    letI := punctureCharts B β hβ
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
     (puncturedCollar B β hβ).source = circleCollarSource := by
-  let := punctureCharts B β hβ
+  let := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
   ext p
   change ((p ∈ univ ∧ (p.1⁻¹, p.2) ∈ circleCollarSource) ∧
     planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2) ∈
@@ -814,10 +690,10 @@ private theorem puncturedCollar_source :
 
 private theorem puncturedCollar_val (p : Circle × EuclideanHalfSpace 1)
     (hp : p ∈ circleCollarSource) :
-    letI := punctureCharts B β hβ
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
     (puncturedCollar B β hβ p).val =
       β (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ))) := by
-  let := punctureCharts B β hβ
+  let := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
   have hs : p ∈ (puncturedCollar B β hβ).source := puncturedCollar_source B β hβ ▸ hp
   have hz := hs.2
   change (annulusPatch B β hβ
@@ -988,8 +864,12 @@ private theorem punctureAnnulusImmersion_half
     α₀.isOpen_inter_preimage (isOpen_lt continuous_const
       ((EuclideanSpace.proj 1).continuous.comp continuous_subtype_val))
   have hs : IsOpen s := by
-    simpa only [s, inter_right_comm] using
-      hs0.inter (D.open_source.preimage continuous_subtype_val)
+    rw [show s = (α₀.source ∩ α₀ ⁻¹' {y : EuclideanHalfSpace 2 | 0 < y.val 1}) ∩
+        Subtype.val ⁻¹' D.source by
+      ext x
+      simp only [s, mem_inter_iff, mem_preimage]
+      tauto]
+    exact hs0.inter (D.open_source.preimage continuous_subtype_val)
   let α := α₀.restr s
   let c := (((D.symm.trans a).trans
     (punctureEmbeddingTranslation v).toPartialDiffeomorph).trans
@@ -1154,7 +1034,7 @@ private theorem punctureRetainedImmersion_closed
   exact (α.toOpenPartialHomeomorph.extend (𝓡∂ 2)).right_inv hw
 
 private theorem punctureVal_embedding :
-    letI := punctureCharts B β hβ
+    letI := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
     IsSmoothEmbedding (𝓡∂ 2) (SurfaceModel.model B.kind) ∞
       (Subtype.val : punctureSet B β → B.Carrier) := by
   cases B with
@@ -1164,8 +1044,8 @@ private theorem punctureVal_embedding :
       cases k with
       | closed =>
         let B : CompactSurface := ⟨⟨.closed, Y⟩⟩
-        let := punctureCharts B β hβ
-        have := punctureSmooth B β hβ
+        let := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
+        have := FibreBaseWithBoundaryExcision.punctureSmooth B β hβ
         refine ⟨IsImmersionOfComplement.isImmersion (F := PUnit.{1}) ?_,
           _root_.Topology.IsEmbedding.subtypeVal⟩
         intro x
@@ -1177,12 +1057,12 @@ private theorem punctureVal_embedding :
           have hp : p ∈ d.source := d.map_target hx
           have hm := punctureAnnulusImmersion_closed (annulusAmbient B β) p hp
           have h := punctureLiftImmersion (𝓡 2) d Subtype.val
-            (punctureNative B β true) p hp hm (puncturePatch_apply B β hβ true)
+            (punctureNative B β true) p hp hm (FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ true)
           exact (d.right_inv hx) ▸ h
       | withBoundary =>
         let B : CompactSurface := ⟨⟨.withBoundary, Y⟩⟩
-        let := punctureCharts B β hβ
-        have := punctureSmooth B β hβ
+        let := FibreBaseWithBoundaryExcision.punctureCharts B β hβ
+        have := FibreBaseWithBoundaryExcision.punctureSmooth B β hβ
         refine ⟨IsImmersionOfComplement.isImmersion (F := PUnit.{1}) ?_,
           _root_.Topology.IsEmbedding.subtypeVal⟩
         intro x
@@ -1190,7 +1070,7 @@ private theorem punctureVal_embedding :
         · let d := puncturePD B β hβ false
           have hm := punctureLiftImmersion (𝓡∂ 2) d Subtype.val id x.val hx
             (IsImmersionOfComplement.id x.val)
-            (fun y hy => puncturePatch_apply B β hβ false y hy)
+            (fun y hy => FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ false y hy)
           have he : d x.val = x := Subtype.ext (retainedPatch_apply B β hβ x.val hx)
           exact he ▸ hm
         · let d := puncturePD B β hβ true
@@ -1198,7 +1078,7 @@ private theorem punctureVal_embedding :
           have hp : p ∈ d.source := d.map_target hx
           have hm := punctureAnnulusImmersion_half (annulusAmbient B β) p hp
           have h := punctureLiftImmersion (𝓡∂ 2) d Subtype.val
-            (punctureNative B β true) p hp hm (puncturePatch_apply B β hβ true)
+            (punctureNative B β true) p hp hm (FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ true)
           exact (d.right_inv hx) ▸ h
 
 include hβ in

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunction
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionEdge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromEdgeSetEqualityAndJunctionRims
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionEdge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromEdgeSetEqualityAndJunctionRims
+
+@[expose] public section
 
 set_option autoImplicit false
 

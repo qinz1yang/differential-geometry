@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.BoundaryExcellentDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Morse.BoundaryExcellentDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

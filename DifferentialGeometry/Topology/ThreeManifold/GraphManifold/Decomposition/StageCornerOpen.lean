@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ namespace DifferentialGeometry.Hyperboloid
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-private def ofLorentzVector (v : ℝ × E) (ht : 0 < v.1)
+def ofLorentzVector (v : ℝ × E) (ht : 0 < v.1)
     (hn : lorentzForm E v v = -1) : Hyperboloid E where
   time := v.1
   space := v.2
@@ -17,7 +21,7 @@ private def ofLorentzVector (v : ℝ × E) (ht : 0 < v.1)
     rw [lorentzForm_apply] at hn
     nlinarith
 
-private theorem lorentz_norm_image
+theorem lorentz_norm_image
     (A : (lorentzForm E).IsometryEquiv (lorentzForm F)) (x : Hyperboloid E) :
     lorentzForm F (A (x.time, x.space)) (A (x.time, x.space)) = -1 := by
   rw [A.map_app, lorentzForm_apply]
@@ -29,7 +33,7 @@ private theorem lorentz_origin_image_norm
   rw [A.map_app]
   simp [lorentzForm_apply]
 
-private theorem lorentz_image_time_pos
+theorem lorentz_image_time_pos
     (A : (lorentzForm E).IsometryEquiv (lorentzForm F))
     (hA : 0 < (A (1, 0)).1) (x : Hyperboloid E) :
     0 < (A (x.time, x.space)).1 := by
@@ -66,7 +70,7 @@ private theorem lorentz_inverse_origin_time
   simp only [lorentzForm_apply, inner_zero_left, inner_zero_right, one_mul, mul_one] at h
   linarith
 
-private def lorentzMap
+def lorentzMap
     (A : (lorentzForm E).IsometryEquiv (lorentzForm F))
     (hA : 0 < (A (1, 0)).1) (x : Hyperboloid E) : Hyperboloid F :=
   ofLorentzVector (A (x.time, x.space)) (lorentz_image_time_pos A hA x)

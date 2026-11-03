@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
+
+@[expose] public section
 
 noncomputable section
 

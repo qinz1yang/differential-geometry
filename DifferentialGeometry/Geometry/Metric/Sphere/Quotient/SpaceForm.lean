@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Topology.ThreeManifold.Closed
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+public import DifferentialGeometry.Topology.ThreeManifold.Closed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,7 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
+instance SpaceForm.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 structure SphericalSpaceFormQuotientModel

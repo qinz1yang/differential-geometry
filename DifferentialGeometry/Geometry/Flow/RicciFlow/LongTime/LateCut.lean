@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyComponent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyComponent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+
+@[expose] public section
 
 set_option autoImplicit false
 

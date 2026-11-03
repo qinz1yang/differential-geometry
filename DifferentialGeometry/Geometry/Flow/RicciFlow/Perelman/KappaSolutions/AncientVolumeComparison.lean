@@ -1,7 +1,29 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.MeasureTheory.Measure.CompleteLattice
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,13 +46,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance terminalFatouTopology : TopologicalSpace F.M := F.topology
-private local instance terminalFatouCharted : ChartedSpace H F.M := F.charted
-private local instance terminalFatouSmooth : IsManifold I ∞ F.M := F.smooth
+local instance terminalFatouTopology : TopologicalSpace F.M := F.topology
+local instance terminalFatouCharted : ChartedSpace H F.M := F.charted
+local instance terminalFatouSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance terminalFatouC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance terminalFatouT2 : T2Space F.M := F.t2
-private local instance terminalFatouSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance terminalFatouT2 : T2Space F.M := F.t2
+local instance terminalFatouSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance terminalFatouMeasurable : MeasurableSpace F.M := borel F.M
 private local instance terminalFatouBorel : BorelSpace F.M := ⟨rfl⟩
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
-import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
+module
+
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+public import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE.Flow
 

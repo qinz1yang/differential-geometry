@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+module
+
+public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

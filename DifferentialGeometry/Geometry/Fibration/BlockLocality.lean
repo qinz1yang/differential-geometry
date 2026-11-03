@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
-import DifferentialGeometry.Geometry.Fibration.StageChainE
-import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
+public import DifferentialGeometry.Geometry.Fibration.StageChainE
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
+
+@[expose] public section
 
 set_option autoImplicit false
 

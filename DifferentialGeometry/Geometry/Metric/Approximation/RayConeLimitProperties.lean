@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

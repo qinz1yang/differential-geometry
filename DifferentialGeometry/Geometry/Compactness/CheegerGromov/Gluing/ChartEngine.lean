@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.LocalMetricCompactnessSeedDecomposition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.LocalMetricCompactnessSeedDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

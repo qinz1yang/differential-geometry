@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.LocalFlowSmoothness
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.LocalFlowSmoothness
+
+@[expose] public section
 
 noncomputable section
 open Set Function Filter Metric

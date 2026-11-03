@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.BufferedRadialComparison
-import DifferentialGeometry.Geometry.Comparison.RadialAngleShortening
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BufferedRadialComparison
+public import DifferentialGeometry.Geometry.Comparison.RadialAngleShortening
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

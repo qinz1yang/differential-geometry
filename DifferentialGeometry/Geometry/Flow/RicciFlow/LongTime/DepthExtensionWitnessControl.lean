@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
-import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
-import DifferentialGeometry.Analysis.Calculus.Subsequence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

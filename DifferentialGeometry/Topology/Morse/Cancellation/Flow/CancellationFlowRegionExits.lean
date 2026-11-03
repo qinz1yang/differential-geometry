@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowQ
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowQ
+
+@[expose] public section
 
 open Set Filter
 

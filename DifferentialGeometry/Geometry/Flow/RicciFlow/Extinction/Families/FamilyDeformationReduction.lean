@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampFamilySatisfiability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependenceFrontier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampFamilySatisfiability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependenceFrontier
+
+@[expose] public section
 
 noncomputable section
 

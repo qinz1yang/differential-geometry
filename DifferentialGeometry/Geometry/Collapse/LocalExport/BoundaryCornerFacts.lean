@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerConstancy
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidualFaceDefiningFunction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimsOfPrimitives
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerConstancy
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidualFaceDefiningFunction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimsOfPrimitives
+
+@[expose] public section
 
 set_option autoImplicit false
 

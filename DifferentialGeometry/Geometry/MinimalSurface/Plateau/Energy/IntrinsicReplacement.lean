@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Topology.MetricSpace.BallPasting
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+public import DifferentialGeometry.Topology.MetricSpace.BallPasting
+
+@[expose] public section
 
 section
 

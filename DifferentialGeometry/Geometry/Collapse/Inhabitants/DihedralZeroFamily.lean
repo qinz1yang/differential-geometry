@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointedModels
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointedModels
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

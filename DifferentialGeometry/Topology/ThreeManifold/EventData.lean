@@ -1,15 +1,15 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
-import DifferentialGeometry.Geometry.Neck.StandardCapMetric
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 noncomputable section
 

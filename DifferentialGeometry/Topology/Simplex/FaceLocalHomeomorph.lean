@@ -1,6 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.Face
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.Face
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,7 +37,7 @@ theorem faceToBoundary_injective (i : Fin (n + 2)) :
   exact (map_succAbove_apply_image i p j).symm.trans
     (hj.trans (map_succAbove_apply_image i q j))
 
-private def faceInterior (i : Fin (n + 2)) : Set (boundary (Fin (n + 2))) :=
+def faceInterior (i : Fin (n + 2)) : Set (boundary (Fin (n + 2))) :=
   {p | ∀ j : Fin (n + 1), 0 < p.val.val (i.succAbove j)}
 
 private theorem faceInterior_pivot_eq_zero (i : Fin (n + 2))
@@ -44,7 +48,7 @@ private theorem faceInterior_pivot_eq_zero (i : Fin (n + 2))
   · obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq hji
     exact False.elim ((ne_of_gt (hp k)) hj)
 
-private def faceFromBoundary (i : Fin (n + 2))
+def faceFromBoundary (i : Fin (n + 2))
     (p : boundary (Fin (n + 2))) : coordinateSet ℝ (Fin (n + 1)) :=
   if hp : p.val.val i = 0 then faceDelete i ⟨p.val, hp⟩ else coordinateBarycenter
 
@@ -53,7 +57,7 @@ private theorem faceFromBoundary_apply (i : Fin (n + 2))
     faceFromBoundary i p = faceDelete i ⟨p.val, hp⟩ := by
   simp [faceFromBoundary, hp]
 
-private theorem faceFromBoundary_faceToBoundary (i : Fin (n + 2))
+theorem faceFromBoundary_faceToBoundary (i : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 1))) :
     faceFromBoundary i (faceToBoundary i p) = p := by
   rw [faceFromBoundary_apply i (map_succAbove_apply_pivot i p)]

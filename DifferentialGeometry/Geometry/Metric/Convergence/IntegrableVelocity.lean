@@ -1,40 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.ParsevalFrameField
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
-import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocityTower
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Topology.Equicontinuity
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocityTower
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -151,7 +120,7 @@ theorem norm_le_mul_exp_of_norm_deriv_le_affine {F : Type*} [NormedAddCommGroup 
     _ ≤ (‖f s'‖ + c) * Real.exp (3 * K * (β s - β s')) :=
         mul_le_mul hsqrtΨ' hsqrtexp (Real.sqrt_nonneg _) (by positivity)
 
-local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
+local instance instIsManifoldIntegrableVelocity : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
   simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
 
 omit [SigmaCompactSpace M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in

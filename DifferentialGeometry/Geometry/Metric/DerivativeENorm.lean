@@ -1,6 +1,10 @@
-import Mathlib.Basic.ENNReal.Real
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,13 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 

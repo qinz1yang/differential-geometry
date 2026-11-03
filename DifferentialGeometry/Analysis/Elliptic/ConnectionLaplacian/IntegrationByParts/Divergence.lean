@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
-import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise fiberNormSqComponent
   tensor00Scalar tensor00Scalar_apply tensor0SAsRS_apply tensor0SToTensorRS tensorInnerPointwise
@@ -48,11 +51,11 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance tensorCovDivergenceModelNormedAddCommGroup (r s : ℕ) :
+local instance tensorCovDivergenceModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
 
-private local instance tensorCovDivergenceModelNormedSpace (r s : ℕ) :
+local instance tensorCovDivergenceModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace r s
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.EMetricSpace.VariationOnFromTo
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 open Set
 

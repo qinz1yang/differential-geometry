@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCircleDichotomy
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusGeneratorBridge
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCircleDichotomy
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusGeneratorBridge
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialTrace
+
+@[expose] public section
 
 open Set Topology
 

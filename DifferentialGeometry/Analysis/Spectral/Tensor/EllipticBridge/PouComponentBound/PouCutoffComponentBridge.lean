@@ -1,5 +1,38 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
-import DifferentialGeometry.Analysis.Integration.Lp.Operator
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
+public import DifferentialGeometry.Analysis.Integration.Lp.Operator
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Unitization
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.MeasureTheory.Group.Arithmetic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -71,7 +104,7 @@ private lemma chartPushedPouWeight_aestronglyMeasurable (α : M) :
   (chartPushedPouWeight_measurable (I := I) (M := M) α).aestronglyMeasurable
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedPouWeight_mul_memLp
+lemma chartPushedPouWeight_mul_memLp
     (α : M) {f : EuclN → ℝ}
     (hf : MemLp f 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
     MemLp (fun y => chartPushedPouWeight (I := I) (M := M) α y * f y) 2
@@ -119,7 +152,7 @@ private lemma eLpNorm_chartPushedPouWeight_mul_le
   · rw [eLpNorm_of_not_aestronglyMeasurable hf]
     exact le_top
 
-private def boundedPouMulLp
+def boundedPouMulLp
     (α : M) (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   (chartPushedPouWeight_mul_memLp (I := I) (M := M) α (Lp.memLp f)).toLp
@@ -191,7 +224,7 @@ private lemma boundedPouMulLpLin_norm_le
   exact eLpNorm_chartPushedPouWeight_mul_le (I := I) (M := M) α _
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedPouWeight_mul_aestronglyMeasurable (α : M) (v : ℝ) :
+lemma chartPushedPouWeight_mul_aestronglyMeasurable (α : M) (v : ℝ) :
     AEStronglyMeasurable
       (fun y => (ContinuousLinearMap.mul ℝ ℝ
         (chartPushedPouWeight (I := I) (M := M) α y)) v)
@@ -200,7 +233,7 @@ private lemma chartPushedPouWeight_mul_aestronglyMeasurable (α : M) (v : ℝ) :
     ((chartPushedPouWeight_measurable (I := I) (M := M) α).mul_const v).aestronglyMeasurable
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedPouWeight_mul_opNorm_le_one (α : M) :
+lemma chartPushedPouWeight_mul_opNorm_le_one (α : M) :
     ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
       ‖ContinuousLinearMap.mul ℝ ℝ
         (chartPushedPouWeight (I := I) (M := M) α y)‖ ≤ 1 :=

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarComparison
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Estimates.LocalBoundRescale
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarComparison
+public import DifferentialGeometry.Analysis.Estimates.LocalBoundRescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

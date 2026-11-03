@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedWeights
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
-import DifferentialGeometry.Topology.PiecewiseLinear.UpperLink
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedWeights
+public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
+public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLink
+
+@[expose] public section
 
 open Set
 

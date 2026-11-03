@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.ContinuousMap.Compact
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Topology.UniformConvergence
+
+@[expose] public section
 
 open Set Metric
 

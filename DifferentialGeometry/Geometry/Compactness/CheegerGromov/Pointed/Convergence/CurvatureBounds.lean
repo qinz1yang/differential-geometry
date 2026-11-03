@@ -1,9 +1,45 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
+public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +57,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance curvS18ManifoldOne {P : Type*} [TopologicalSpace P]
+local instance curvS18ManifoldOne {P : Type*} [TopologicalSpace P]
     [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
   IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
 
@@ -29,19 +65,19 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance curvS18LimitTopology : TopologicalSpace L.M := L.topology
+local instance curvS18LimitTopology : TopologicalSpace L.M := L.topology
 private local instance curvS18LimitCharted : ChartedSpace H L.M := L.charted
 private local instance curvS18LimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance curvS18LimitT2 : T2Space L.M := L.t2
 private local instance curvS18LimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-private local instance curvS18ApproxTopology (k : ℕ) :
+local instance curvS18ApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-private local instance curvS18ApproxCharted (k : ℕ) :
+local instance curvS18ApproxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-private local instance curvS18ApproxSmooth (k : ℕ) :
+local instance curvS18ApproxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-private local instance curvS18ApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
+local instance curvS18ApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
 private local instance curvS18ApproxSigma (k : ℕ) :
     SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
 

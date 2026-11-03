@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.MappingTorus.Basic
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.MappingTorus.Basic
+
+@[expose] public section
 
 noncomputable section
 

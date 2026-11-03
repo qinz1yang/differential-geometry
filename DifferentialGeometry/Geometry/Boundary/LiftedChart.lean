@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.OpenEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.DiffeomorphRestriction
+module
+
+public import DifferentialGeometry.Geometry.Boundary.OpenEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphRestriction
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

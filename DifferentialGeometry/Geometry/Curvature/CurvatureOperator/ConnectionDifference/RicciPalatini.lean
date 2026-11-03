@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
+public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

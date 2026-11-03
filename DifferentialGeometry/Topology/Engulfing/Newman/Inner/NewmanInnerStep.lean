@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerModel
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedStep
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachmentModel
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerModel
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedStep
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachmentModel
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

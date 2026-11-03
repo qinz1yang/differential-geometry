@@ -1,9 +1,12 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.Homology.Punctures.DiskComplement
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Homology.Punctures.DiskComplement
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

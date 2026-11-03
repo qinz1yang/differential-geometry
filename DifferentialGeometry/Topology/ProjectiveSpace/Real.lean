@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.Ball.Action
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Ball.Action
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

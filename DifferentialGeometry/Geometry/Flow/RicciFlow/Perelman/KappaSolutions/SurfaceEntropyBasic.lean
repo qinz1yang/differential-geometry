@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Analysis.Integration.MulLogMinimum
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.MulLogMinimum
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance SurfaceEntropyBasic.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 def totalScalarCurvature (g : SmoothRiemannianMetric I M) : ℝ :=
   ∫ x, metricScalarAt (I := I) g x ∂(riemannianVolumeMeasure (I := I) (M := M) g)

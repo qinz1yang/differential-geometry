@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
+
+@[expose] public section
 
 open scoped NNReal
 

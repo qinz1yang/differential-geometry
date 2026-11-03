@@ -1,8 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Push
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Push
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

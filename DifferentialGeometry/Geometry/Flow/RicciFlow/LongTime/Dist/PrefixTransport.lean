@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
-import DifferentialGeometry.Analysis.InnerProductSpace.Transport
-import DifferentialGeometry.Analysis.ODE.Flow.Velocity
-import DifferentialGeometry.Analysis.ODE.Linear.Invariant
-import Mathlib.Analysis.InnerProductSpace.Dual
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
+public import DifferentialGeometry.Analysis.InnerProductSpace.Transport
+public import DifferentialGeometry.Analysis.ODE.Linear.Invariant
+public import Mathlib.Analysis.InnerProductSpace.Dual
+
+@[expose] public section
 
 open Set Filter
 

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
-import DifferentialGeometry.Geometry.Collapse.SlimArcExits
-import DifferentialGeometry.Geometry.Collapse.SlimLoopExitCoordinates
-import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

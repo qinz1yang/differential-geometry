@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Analysis.Real.SqrtDifference
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
+public import DifferentialGeometry.Analysis.Real.SqrtDifference
+
+@[expose] public section
 
 noncomputable section
 

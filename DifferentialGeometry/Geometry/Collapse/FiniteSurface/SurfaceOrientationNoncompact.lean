@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

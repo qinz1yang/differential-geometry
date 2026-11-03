@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.ComponentPointPicking
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ComponentPointPicking
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

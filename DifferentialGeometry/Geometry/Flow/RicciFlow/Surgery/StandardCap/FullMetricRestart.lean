@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledRestart
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledRestart
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,18 +15,18 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev CurvGE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CurvGIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace CurvGE3 (InsertionQuotient hB) :=
+abbrev FullMetricRestart.CurvGE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FullMetricRestart.CurvGIC := (𝓡 2).prod 𝓘(ℝ)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricRestart.CurvGE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance : NeZero (Module.finrank ℝ CurvGE3) := ⟨by simp⟩
+private local instance : NeZero (Module.finrank ℝ FullMetricRestart.CurvGE3) := ⟨by simp⟩
 private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : SigmaCompactSpace (InsertionQuotient hB) := by
   let : SecondCountableTopology (InsertionQuotient hB) := radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace CurvGE3 (InsertionQuotient hB)
+  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace FullMetricRestart.CurvGE3 (InsertionQuotient hB)
   infer_instance
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -31,7 +35,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FullMetricRestart.CurvGIC I ∞ (f i))
 local notation "CurvGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -59,7 +63,7 @@ theorem finiteFullPreparedMetric_exists_flow_tip_ball_volume_ge [SigmaCompactSpa
     (b : CurvGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D)
     {P a B : ℝ} (hP : 0 < P) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricRestart.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -77,12 +81,12 @@ theorem finiteFullPreparedMetric_exists_flow_tip_ball_volume_ge [SigmaCompactSpa
       ∃ T : ℝ, τ < T ∧ ∃ G : FlowTo (scaleMetric Q (d b).scalar_pos gRet) T,
         ∀ t ∈ Icc 0 τ,
           ENNReal.ofReal (Real.exp (-(27 * L * τ))) * (ENNReal.ofReal (1 / 4 : ℝ) *
-            riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
-              (Metric.closedBall (0 : CurvGE3) (Real.exp (-(9 * L * τ)) * ρ / 4))) ≤
+            riemannianVolumeMeasure (𝓡 3) FullMetricRestart.CurvGE3 metric
+              (Metric.closedBall (0 : FullMetricRestart.CurvGE3) (Real.exp (-(9 * L * τ)) * ρ / 4))) ≤
           riemannianVolumeMeasure (𝓡 3) CurvGRet (G.S.base.metric t)
             (riemannianBallOf (G.S.base.metric t) (F ((w b).data.tip)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricRestart.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj

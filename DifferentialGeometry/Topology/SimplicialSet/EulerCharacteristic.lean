@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.DirectSum.Finsupp
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.DirectSum.Finsupp
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
+
+@[expose] public section
 
 set_option autoImplicit false
 

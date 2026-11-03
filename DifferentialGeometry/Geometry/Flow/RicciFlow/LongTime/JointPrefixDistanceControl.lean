@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalDistanceBridge
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalDistanceBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

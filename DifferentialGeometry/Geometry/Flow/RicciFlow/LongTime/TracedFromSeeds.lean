@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindowSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindowSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

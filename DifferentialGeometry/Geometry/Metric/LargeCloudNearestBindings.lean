@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestFiniteBudget
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
-import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestFiniteBudget
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

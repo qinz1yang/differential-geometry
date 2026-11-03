@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectionalApplications
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectionalApplications
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 

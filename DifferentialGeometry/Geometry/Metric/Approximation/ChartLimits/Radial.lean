@@ -1,16 +1,20 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Bases
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Topology.MetricSpace.Antilipschitz
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Algebra.Order.Group
-import Mathlib.Topology.Algebra.Group.ContinuousDiv
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Algebra.Order.Group
+public import Mathlib.Topology.Algebra.Group.ContinuousDiv
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,10 +24,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance ancientPositiveTopology : TopologicalSpace F.M := F.topology
-private local instance ancientPositiveCharted : ChartedSpace H F.M := F.charted
-private local instance ancientPositiveSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance ancientPositiveT2 : T2Space F.M := F.t2
+local instance ancientPositiveTopology : TopologicalSpace F.M := F.topology
+local instance ancientPositiveCharted : ChartedSpace H F.M := F.charted
+local instance ancientPositiveSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientPositiveT2 : T2Space F.M := F.t2
 
 def AncientPositiveCurvatureOperator : Prop :=
   ∀ t : ℝ, t ≤ 0 → ∀ x : F.M, CurvatureOperatorPositiveAt (F.S.family.metric t) x

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

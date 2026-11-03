@@ -1,9 +1,13 @@
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.Algebra.AddConstMap.Basic
-import Mathlib.Topology.Instances.AddCircle.Real
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Order.OrderClosed
-import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
+module
+
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
+
+@[expose] public section
 
 noncomputable section
 

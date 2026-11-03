@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,12 +18,12 @@ local instance affineDimensionFact (n : ℕ) :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
   ⟨by simp⟩
 
-private noncomputable def affineSplit (n : ℕ) :
+noncomputable def affineSplit (n : ℕ) :
     EuclideanSpace ℝ (Fin (n + 1)) ≃L[ℝ]
       EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin 1) :=
   EuclideanSpace.finAddEquivProd (n := n) (m := 1)
 
-private def scalarLine (t : ℝ) : EuclideanSpace ℝ (Fin 1) :=
+def scalarLine (t : ℝ) : EuclideanSpace ℝ (Fin 1) :=
   WithLp.toLp 2 (fun _ => t)
 
 private theorem scalarLine_apply (t : ℝ) :
@@ -37,7 +41,7 @@ private theorem scalarLine_smul (a t : ℝ) :
   fin_cases i
   simp [scalarLine]
 
-private def affineVector (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) :
+def affineVector (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin (n + 1)) :=
   (affineSplit n).symm (v, scalarLine 1)
 
@@ -53,7 +57,7 @@ private theorem affineHeight_affineVector (n : ℕ) (v : EuclideanSpace ℝ (Fin
   rw [ContinuousLinearEquiv.apply_symm_apply]
   rfl
 
-private theorem affineVector_ne_zero (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) :
+theorem affineVector_ne_zero (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) :
     affineVector n v ≠ 0 := by
   intro h
   have hh := affineHeight_affineVector n v

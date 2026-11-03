@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

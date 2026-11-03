@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Continuous
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
-import DifferentialGeometry.Geometry.Lorentz.InnerProduct
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Continuous
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
+public import DifferentialGeometry.Geometry.Lorentz.InnerProduct
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private def coshDistance (x y : Hyperboloid E) : ℝ :=
+def coshDistance (x y : Hyperboloid E) : ℝ :=
   x.time * y.time - inner ℝ x.space y.space
 
 private theorem coshDistance_self (x : Hyperboloid E) : coshDistance x x = 1 := by
@@ -81,24 +85,24 @@ private theorem eq_of_coshDistance_eq_one {x y : Hyperboloid E}
     simpa only [tangent, Prod.snd_sub, Prod.snd_smul, ambient, h, one_smul] using hz
   exact (sub_eq_zero.mp hs).symm
 
-private def distance (x y : Hyperboloid E) : ℝ := Real.arcosh (coshDistance x y)
+def distance (x y : Hyperboloid E) : ℝ := Real.arcosh (coshDistance x y)
 
 private theorem distance_nonneg (x y : Hyperboloid E) : 0 ≤ distance x y :=
   Real.arcosh_nonneg (one_le_coshDistance x y)
 
-private theorem distance_self (x : Hyperboloid E) : distance x x = 0 := by
+theorem distance_self (x : Hyperboloid E) : distance x x = 0 := by
   simp only [distance, coshDistance_self, Real.arcosh_zero]
 
-private theorem distance_comm (x y : Hyperboloid E) : distance x y = distance y x := by
+theorem distance_comm (x y : Hyperboloid E) : distance x y = distance y x := by
   rw [distance, distance, coshDistance_comm]
 
-private theorem eq_of_distance_eq_zero {x y : Hyperboloid E} (h : distance x y = 0) : x = y :=
+theorem eq_of_distance_eq_zero {x y : Hyperboloid E} (h : distance x y = 0) : x = y :=
   eq_of_coshDistance_eq_one ((Real.arcosh_eq_zero_iff (one_le_coshDistance x y)).mp h)
 
 private theorem cosh_distance (x y : Hyperboloid E) : Real.cosh (distance x y) = coshDistance x y :=
   Real.cosh_arcosh (one_le_coshDistance x y)
 
-private theorem distance_triangle (x y z : Hyperboloid E) :
+theorem distance_triangle (x y z : Hyperboloid E) :
     distance x z ≤ distance x y + distance y z := by
   have hy0 : ambient y ≠ 0 := by
     intro h
@@ -157,7 +161,7 @@ private theorem continuous_distance (x : Hyperboloid E) : Continuous (distance x
       (continuous_const.inner continuous_space)
   · exact one_le_coshDistance x
 
-private theorem isOpen_iff_distance (s : Set (Hyperboloid E)) :
+theorem isOpen_iff_distance (s : Set (Hyperboloid E)) :
     IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, ∀ y, distance x y < ε → y ∈ s := by
   constructor
   · intro hs x hx

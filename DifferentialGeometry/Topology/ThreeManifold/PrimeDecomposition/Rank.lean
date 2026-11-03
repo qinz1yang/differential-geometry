@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.RankAdditivity
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

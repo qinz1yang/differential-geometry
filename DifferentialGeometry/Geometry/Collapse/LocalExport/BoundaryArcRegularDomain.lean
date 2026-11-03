@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseAtlas
-import DifferentialGeometry.Topology.Manifold.OneManifold.ArcPieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseAtlas
+public import DifferentialGeometry.Topology.Manifold.OneManifold.ArcPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

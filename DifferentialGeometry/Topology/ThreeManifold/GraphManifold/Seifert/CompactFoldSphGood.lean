@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
-import DifferentialGeometry.Analysis.Calculus.PolarJacobian
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
+
+@[expose] public section
 
 set_option autoImplicit false
 

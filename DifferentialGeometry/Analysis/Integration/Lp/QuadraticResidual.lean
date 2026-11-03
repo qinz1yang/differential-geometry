@@ -1,10 +1,14 @@
-import Mathlib.LinearAlgebra.SesquilinearForm.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
+module
+
+public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
+
+@[expose] public section
 
 noncomputable section
 

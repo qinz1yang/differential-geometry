@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Representation
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Representation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

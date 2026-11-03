@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ComponentPatchTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawBoundaryGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ComponentPatchTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawBoundaryGluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

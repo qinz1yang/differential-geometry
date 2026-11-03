@@ -1,8 +1,16 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyLocalComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamily
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
-import DifferentialGeometry.Geometry.Collapse.ScaleComparisonConstruction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyLocalComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

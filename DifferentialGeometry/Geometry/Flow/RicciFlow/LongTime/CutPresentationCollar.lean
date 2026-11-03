@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriGluing
-import DifferentialGeometry.Analysis.Calculus.SmoothTransitionStretch
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriGluing
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransitionStretch
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+
+@[expose] public section
 
 noncomputable section
 

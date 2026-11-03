@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

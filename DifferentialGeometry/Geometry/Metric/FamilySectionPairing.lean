@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
-import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.ThinOverlapGroups
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
-import DifferentialGeometry.Topology.Connected.RealLine
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
+public import DifferentialGeometry.Topology.VanKampen.FreeFactors.ThinOverlapGroups
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+public import DifferentialGeometry.Topology.Connected.RealLine
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

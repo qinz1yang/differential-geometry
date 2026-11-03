@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalClockSupport
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalClockSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
+
+@[expose] public section
 
 noncomputable section
 

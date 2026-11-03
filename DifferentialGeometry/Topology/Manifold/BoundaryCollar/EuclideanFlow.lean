@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+
+@[expose] public section
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff

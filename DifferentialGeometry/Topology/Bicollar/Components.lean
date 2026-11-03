@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Connected.ComplementSides
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Connected.ComplementSides
+
+@[expose] public section
 
 noncomputable section
 

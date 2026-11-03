@@ -1,5 +1,24 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismConjugateRaw
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition
+module
+
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismConjugateRaw
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

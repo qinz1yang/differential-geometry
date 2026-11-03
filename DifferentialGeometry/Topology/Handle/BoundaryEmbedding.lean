@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.ClosedBall
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 
@@ -8,7 +12,7 @@ namespace DifferentialGeometry.Topology.Handle
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-private local instance (k : ℕ) :
+local instance BoundaryEmbedding.instFactEqNatFinrankRealEuclideanSpaceFinHAddOfNat_differentialGeometry (k : ℕ) :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (k + 1))) = k + 1) := ⟨by simp⟩
 
 theorem not_surjective_closedCell_of_isSmoothEmbedding (m : ℕ)

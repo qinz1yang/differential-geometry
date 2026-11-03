@@ -1,4 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolumeApplications
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Measure.BallComparison
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

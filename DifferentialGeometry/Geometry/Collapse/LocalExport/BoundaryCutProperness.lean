@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

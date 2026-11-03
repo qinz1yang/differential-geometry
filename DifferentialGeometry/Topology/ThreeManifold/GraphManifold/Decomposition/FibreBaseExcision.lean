@@ -1,128 +1,172 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.Manifold.PuncturedBoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import Mathlib.Algebra.Order.PUnit
-import Mathlib.Geometry.Manifold.Sheaf.Basic
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.Algebra.AddConstMap.Basic
-import Mathlib.Algebra.Category.ModuleCat.Biproducts
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.FiveLemma
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Algebra.Homology.ConcreteCategory
-import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.SingleHomology
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Complex.BorelCaratheodory
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Complex.Harmonic.MeanValue
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.Complex.RiemannMapping
-import Mathlib.Analysis.Complex.SqrtDeriv
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Measure
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Convex.Strong
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.LocallyConvex.WeakSpace
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.Analysis.Normed.Module.DoubleDual
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.CategoryTheory.Abelian.CommSq
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import Mathlib.CategoryTheory.Limits.Types.Pushouts
-import Mathlib.CategoryTheory.Linear.Yoneda
-import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Data.Finset.Interval
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Geometry.Euclidean.Sphere.Basic
-import Mathlib.Geometry.Manifold.Submersion
-import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import Mathlib.GroupTheory.Perm.Subgroup
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.LinearAlgebra.Matrix.Nonsingular
-import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Integral.CompactlySupported
-import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
-import Mathlib.MeasureTheory.Integral.PeakFunction
-import Mathlib.MeasureTheory.Measure.FiniteMeasure
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Order.Bounds.Lattice
-import Mathlib.RingTheory.Complex
-import Mathlib.Topology.Algebra.Module.LinearPMap
-import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Gluing
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Topology.Instances.ENat
-import Mathlib.Topology.MetricSpace.CoveringNumbers
-import Mathlib.Topology.MetricSpace.HolderNorm
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Topology.MetricSpace.Snowflaking
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.NatEmbedding
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.Sheaves.EtaleSpace
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.UniformSpace.Dini
-import Mathlib.Topology.UniformSpace.OfCompactT2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBaseWithBoundaryExcision
-import DifferentialGeometry.Topology.Manifold.BallComplement
+module
+
+public import Mathlib.Algebra.Order.PUnit
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBaseWithBoundaryExcision
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.PUnit
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -173,14 +217,14 @@ theorem base_boundary_eq_empty (F : CircleFibration C ⊤) (hc : C.kind = .close
   exact ((SurfaceModel.model F.base.kind).isInteriorPoint_iff_not_isBoundaryPoint b).mp
     (basePointInterior F b) hb
 
-private theorem baseBoundaryless (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
+private theorem FibreBaseExcision.baseBoundaryless (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
     BoundarylessManifold (SurfaceModel.model F.base.kind) F.base.Carrier := by
   have := closedCarrierBoundaryless hc
   exact ⟨basePointInterior F⟩
 
-private abbrev closedBase (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
+private abbrev FibreBaseExcision.closedBase (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
     CompactSurface.{u} := by
-  let hb := baseBoundaryless F hc
+  let hb := FibreBaseExcision.baseBoundaryless F hc
   let cs := @DifferentialGeometry.Manifold.interiorChartedSpace ℝ inferInstance
     (EuclideanSpace ℝ (Fin 2)) inferInstance inferInstance
     (SurfaceModel.Space F.base.kind) F.base.Carrier inferInstance inferInstance F.base.charts
@@ -194,40 +238,35 @@ private abbrev closedBase (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
   exact { kind := .closed, Carrier := F.base.Carrier }
 
 private instance closedBaseCharts (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
-    ChartedSpace (EuclideanSpace ℝ (Fin 2)) (closedBase F hc).Carrier :=
-  (closedBase F hc).charts
+    ChartedSpace (EuclideanSpace ℝ (Fin 2)) (FibreBaseExcision.closedBase F hc).Carrier :=
+  (FibreBaseExcision.closedBase F hc).charts
 
-private instance closedBaseSmooth (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
-    IsManifold (𝓡 2) ∞ (closedBase F hc).Carrier := (closedBase F hc).smooth
+private instance FibreBaseExcision.closedBaseSmooth (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
+    IsManifold (𝓡 2) ∞ (FibreBaseExcision.closedBase F hc).Carrier := (FibreBaseExcision.closedBase F hc).smooth
 
-private def closedBaseDiffeomorph (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
-    (closedBase F hc).Carrier ≃ₘ⟮𝓡 2, SurfaceModel.model F.base.kind⟯ F.base.Carrier where
+private def FibreBaseExcision.closedBaseDiffeomorph (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
+    (FibreBaseExcision.closedBase F hc).Carrier ≃ₘ⟮𝓡 2, SurfaceModel.model F.base.kind⟯ F.base.Carrier where
   toEquiv := Equiv.refl F.base.Carrier
   contMDiff_toFun := @DifferentialGeometry.Manifold.contMDiff_interiorAtlas_id
     ℝ inferInstance (EuclideanSpace ℝ (Fin 2)) inferInstance inferInstance
     (SurfaceModel.Space F.base.kind) F.base.Carrier inferInstance inferInstance F.base.charts
-    (SurfaceModel.model F.base.kind) ∞ F.base.smooth (baseBoundaryless F hc)
+    (SurfaceModel.model F.base.kind) ∞ F.base.smooth (FibreBaseExcision.baseBoundaryless F hc)
   contMDiff_invFun := @DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas
     ℝ inferInstance (EuclideanSpace ℝ (Fin 2)) inferInstance inferInstance
     (SurfaceModel.Space F.base.kind) F.base.Carrier inferInstance inferInstance F.base.charts
-    (SurfaceModel.model F.base.kind) ∞ F.base.smooth (baseBoundaryless F hc)
-
-private def planeCoordinates :
-    EuclideanSpace ℝ (Fin 2) ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℂ)⟯ PlaneLift.{u} :=
-  Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv.toDiffeomorph.trans
-    (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ)
+    (SurfaceModel.model F.base.kind) ∞ F.base.smooth (FibreBaseExcision.baseBoundaryless F hc)
 
 private theorem planeCoordinates_norm (z : EuclideanSpace ℝ (Fin 2)) :
     ‖(planeCoordinates.{u} z).down‖ = ‖z‖ :=
   Complex.orthonormalBasisOneI.repr.symm.norm_map z
 
-private def excisionBallChart (F : CircleFibration C ⊤) (hc : C.kind = .closed)
+private def FibreBaseExcision.excisionBallChart (F : CircleFibration C ⊤) (hc : C.kind = .closed)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
       PlaneLift.{u} F.base.Carrier ∞)
     (hβ : {z : PlaneLift.{u} | ‖z.down‖ ≤ 3} ⊆ β.source) :
-    BallChart 2 (𝓡 2) (closedBase F hc).Carrier where
+    BallChart 2 (𝓡 2) (FibreBaseExcision.closedBase F hc).Carrier where
   chart := (planeCoordinates.{u}.toPartialDiffeomorph.trans β).trans
-    (closedBaseDiffeomorph F hc).symm.toPartialDiffeomorph
+    (FibreBaseExcision.closedBaseDiffeomorph F hc).symm.toPartialDiffeomorph
   closedBall_subset_source := by
     intro z hz
     change (z ∈ univ ∧ planeCoordinates.{u} z ∈ β.source) ∧
@@ -238,7 +277,7 @@ private def excisionBallChart (F : CircleFibration C ⊤) (hc : C.kind = .closed
     have h : ‖z‖ ≤ 2 := mem_closedBall_zero_iff.mp hz
     linarith
 
-private theorem existsSinglePunctureAtlas {M : Type u} [TopologicalSpace M]
+private theorem FibreBaseExcision.existsSinglePunctureAtlas {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     (c : BallChart 2 (𝓡 2) M) :
     ∃ A : SmoothBoundaryAtlas (𝓡 2) 2 (c.chart '' ball 0 1)ᶜ,
@@ -259,19 +298,19 @@ private theorem existsSinglePunctureAtlas {M : Type u} [TopologicalSpace M]
   rw [hU] at h
   simpa only [hS] using h
 
-private def punctureAtlas {M : Type u} [TopologicalSpace M]
+private def FibreBaseExcision.punctureAtlas {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     (c : BallChart 2 (𝓡 2) M) :
     SmoothBoundaryAtlas (𝓡 2) 2 (c.chart '' ball 0 1)ᶜ :=
-  Classical.choose (existsSinglePunctureAtlas c)
+  Classical.choose (FibreBaseExcision.existsSinglePunctureAtlas c)
 
 private theorem punctureAtlas_boundary {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     (c : BallChart 2 (𝓡 2) M) (x : ↥(c.chart '' ball 0 1)ᶜ) :
-    (punctureAtlas c).ambientChart x x.val 0 = 0 ↔ x.val ∈ c.chart '' sphere 0 1 :=
-  Classical.choose_spec (existsSinglePunctureAtlas c) x
+    (FibreBaseExcision.punctureAtlas c).ambientChart x x.val 0 = 0 ↔ x.val ∈ c.chart '' sphere 0 1 :=
+  Classical.choose_spec (FibreBaseExcision.existsSinglePunctureAtlas c) x
 
-private abbrev puncturedSurface {M : Type u} [TopologicalSpace M]
+private abbrev FibreBaseExcision.puncturedSurface {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
     (c : BallChart 2 (𝓡 2) M) : CompactSurface.{u} := by
@@ -287,8 +326,8 @@ private abbrev puncturedSurface {M : Type u} [TopologicalSpace M]
   have hcon := isPathConnected_compl_image_ball c.chart.toOpenPartialHomeomorph hr
     c.closedBall_one_subset_source
   letI : ConnectedSpace K := isConnected_iff_connectedSpace.mp hcon.isConnected
-  letI := (punctureAtlas c).toChartedSpace
-  letI := (punctureAtlas c).isManifold
+  letI := (FibreBaseExcision.punctureAtlas c).toChartedSpace
+  letI := (FibreBaseExcision.punctureAtlas c).isManifold
   exact { kind := .withBoundary, Carrier := K }
 
 private theorem planeCoordinates_symm_norm (z : PlaneLift.{u}) :
@@ -386,22 +425,22 @@ private def collarRestriction {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
     (c : BallChart 2 (𝓡 2) M) :
-    let _ := (punctureAtlas c).toChartedSpace
+    let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
     PartialDiffeomorph (𝓡∂ 2) (𝓡∂ 2) (planarSet.{u} 2)
       ↥(c.chart '' ball 0 1)ᶜ ∞ := by
   let K := (c.chart '' ball 0 1)ᶜ
-  let : Nonempty K := (puncturedSurface c).connected.toNonempty
-  exact (planarAtlas 2).partialDiffeomorphOfAmbient (punctureAtlas c)
+  let : Nonempty K := (FibreBaseExcision.puncturedSurface c).connected.toNonempty
+  exact (planarAtlas 2).partialDiffeomorphOfAmbient (FibreBaseExcision.punctureAtlas c)
     (collarAmbient c) annulusPoint (Classical.ofNonempty) (collarAmbient_membership c)
 
 private def punctureCollar {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
     (c : BallChart 2 (𝓡 2) M) :
-    let _ := (punctureAtlas c).toChartedSpace
+    let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
     PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
       ↥(c.chart '' ball 0 1)ᶜ ∞ := by
-  let _ := (punctureAtlas c).toChartedSpace
+  let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
   exact (inverseCircleCollar.toPartialDiffeomorph.trans
     (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2))).trans (collarRestriction c)
 
@@ -409,9 +448,9 @@ private theorem punctureCollar_source {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
     (c : BallChart 2 (𝓡 2) M) :
-    let _ := (punctureAtlas c).toChartedSpace
+    let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
     (punctureCollar c).source = circleCollarSource := by
-  let _ := (punctureAtlas c).toChartedSpace
+  let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
   ext p
   change ((p ∈ univ ∧ (p.1⁻¹, p.2) ∈ circleCollarSource) ∧
     planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2) ∈
@@ -435,10 +474,10 @@ private theorem punctureCollar_val {M : Type u} [TopologicalSpace M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
     (c : BallChart 2 (𝓡 2) M) (p : Circle × EuclideanHalfSpace 1)
     (hp : p ∈ circleCollarSource) :
-    let _ := (punctureAtlas c).toChartedSpace
+    let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
     (punctureCollar c p).val =
       c.chart (planeCoordinates.{u}.symm (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ)))) := by
-  let _ := (punctureAtlas c).toChartedSpace
+  let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
   have hs := punctureCollar_source c
   have hx : planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2) ∈
       (collarRestriction c).source := by
@@ -459,13 +498,13 @@ private theorem punctureCollar_boundary {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
     (c : BallChart 2 (𝓡 2) M) :
-    let _ := (punctureAtlas c).toChartedSpace
+    let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
     (𝓡∂ 2).boundary ↥(c.chart '' ball 0 1)ᶜ =
       range (fun t : Circle => punctureCollar c (t, halfZero)) := by
-  let _ := (punctureAtlas c).toChartedSpace
+  let _ := (FibreBaseExcision.punctureAtlas c).toChartedSpace
   ext x
   change (𝓡∂ 2).IsBoundaryPoint x ↔ _
-  rw [(punctureAtlas c).isBoundaryPoint_iff, punctureAtlas_boundary]
+  rw [(FibreBaseExcision.punctureAtlas c).isBoundaryPoint_iff, punctureAtlas_boundary]
   constructor
   · rintro ⟨v, hv, hcv⟩
     have hvn : ‖v‖ = 1 := mem_sphere_zero_iff_norm.mp hv
@@ -497,28 +536,28 @@ private instance puncturedSurfaceCharts {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
     (c : BallChart 2 (𝓡 2) M) :
-    ChartedSpace (EuclideanHalfSpace 2) (puncturedSurface c).Carrier :=
-  (puncturedSurface c).charts
+    ChartedSpace (EuclideanHalfSpace 2) (FibreBaseExcision.puncturedSurface c).Carrier :=
+  (FibreBaseExcision.puncturedSurface c).charts
 
 private instance puncturedSurfaceSmooth {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
     (c : BallChart 2 (𝓡 2) M) :
-    IsManifold (𝓡∂ 2) ∞ (puncturedSurface c).Carrier := (puncturedSurface c).smooth
+    IsManifold (𝓡∂ 2) ∞ (FibreBaseExcision.puncturedSurface c).Carrier := (FibreBaseExcision.puncturedSurface c).smooth
 
-private def puncturedInclusion (F : CircleFibration C ⊤) (hc : C.kind = .closed)
+private def FibreBaseExcision.puncturedInclusion (F : CircleFibration C ⊤) (hc : C.kind = .closed)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
       PlaneLift.{u} F.base.Carrier ∞)
     (hβ : {z : PlaneLift.{u} | ‖z.down‖ ≤ 3} ⊆ β.source) :
-    C((puncturedSurface (excisionBallChart F hc β hβ)).Carrier, F.base.Carrier) :=
-  ⟨(closedBaseDiffeomorph F hc) ∘ Subtype.val,
-    (closedBaseDiffeomorph F hc).continuous.comp continuous_subtype_val⟩
+    C((FibreBaseExcision.puncturedSurface (FibreBaseExcision.excisionBallChart F hc β hβ)).Carrier, F.base.Carrier) :=
+  ⟨(FibreBaseExcision.closedBaseDiffeomorph F hc) ∘ Subtype.val,
+    (FibreBaseExcision.closedBaseDiffeomorph F hc).continuous.comp continuous_subtype_val⟩
 
 private theorem excisionBallChart_image (F : CircleFibration C ⊤) (hc : C.kind = .closed)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
       PlaneLift.{u} F.base.Carrier ∞)
     (hβ : {z : PlaneLift.{u} | ‖z.down‖ ≤ 3} ⊆ β.source) :
-    (excisionBallChart F hc β hβ).chart '' ball 0 1 =
+    (FibreBaseExcision.excisionBallChart F hc β hβ).chart '' ball 0 1 =
       β '' {z : PlaneLift.{u} | ‖z.down‖ < 1} := by
   ext x
   constructor
@@ -538,9 +577,9 @@ private theorem puncturedInclusion_range (F : CircleFibration C ⊤) (hc : C.kin
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
       PlaneLift.{u} F.base.Carrier ∞)
     (hβ : {z : PlaneLift.{u} | ‖z.down‖ ≤ 3} ⊆ β.source) :
-    range (puncturedInclusion F hc β hβ) =
+    range (FibreBaseExcision.puncturedInclusion F hc β hβ) =
       (β '' {z : PlaneLift.{u} | ‖z.down‖ < 1})ᶜ := by
-  change range (Subtype.val : ↥((excisionBallChart F hc β hβ).chart '' ball 0 1)ᶜ →
+  change range (Subtype.val : ↥((FibreBaseExcision.excisionBallChart F hc β hβ).chart '' ball 0 1)ᶜ →
     F.base.Carrier) = _
   rw [Subtype.range_coe, excisionBallChart_image]
 
@@ -549,12 +588,12 @@ private theorem puncturedInclusion_derivative (F : CircleFibration C ⊤)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
       PlaneLift.{u} F.base.Carrier ∞)
     (hβ : {z : PlaneLift.{u} | ‖z.down‖ ≤ 3} ⊆ β.source)
-    (x : (puncturedSurface (excisionBallChart F hc β hβ)).Carrier) :
+    (x : (FibreBaseExcision.puncturedSurface (FibreBaseExcision.excisionBallChart F hc β hβ)).Carrier) :
     Bijective (mfderiv (𝓡∂ 2) (SurfaceModel.model F.base.kind)
-      (puncturedInclusion F hc β hβ) x) := by
-  let c := excisionBallChart F hc β hβ
-  let e := closedBaseDiffeomorph F hc
-  have hi := (punctureAtlas c).contMDiff_subtype_val.mdifferentiable (by simp) x
+      (FibreBaseExcision.puncturedInclusion F hc β hβ) x) := by
+  let c := FibreBaseExcision.excisionBallChart F hc β hβ
+  let e := FibreBaseExcision.closedBaseDiffeomorph F hc
+  have hi := (FibreBaseExcision.punctureAtlas c).contMDiff_subtype_val.mdifferentiable (by simp) x
   have he := e.contMDiff.mdifferentiable (by simp) x.val
   change Bijective (mfderiv (𝓡∂ 2) (SurfaceModel.model F.base.kind)
     (e ∘ Subtype.val) x)
@@ -562,7 +601,7 @@ private theorem puncturedInclusion_derivative (F : CircleFibration C ⊤)
   have hb : Bijective (mfderiv (𝓡 2) (SurfaceModel.model F.base.kind) e x.val) := by
     rw [← e.mfderivToContinuousLinearEquiv_coe (by simp)]
     exact (e.mfderivToContinuousLinearEquiv (by simp) x.val).bijective
-  exact hb.comp ((punctureAtlas c).mfderiv_subtypeVal_bijective x)
+  exact hb.comp ((FibreBaseExcision.punctureAtlas c).mfderiv_subtypeVal_bijective x)
 
 private abbrev BaseE2 := EuclideanSpace ℝ (Fin 2)
 

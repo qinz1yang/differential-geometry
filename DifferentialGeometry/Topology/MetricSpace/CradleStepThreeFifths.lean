@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

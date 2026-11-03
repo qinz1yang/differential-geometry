@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainBoundednessContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainBoundednessContradiction
+
+@[expose] public section
 
 set_option autoImplicit false
 

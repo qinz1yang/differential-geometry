@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+
+@[expose] public section
 
 noncomputable section
 

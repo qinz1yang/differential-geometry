@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.EightChartCovering
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Geometry.Metric.AmbientSmoothChart
-import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightChartCovering
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+public import DifferentialGeometry.Geometry.Metric.AmbientSmoothChart
+public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric Manifold

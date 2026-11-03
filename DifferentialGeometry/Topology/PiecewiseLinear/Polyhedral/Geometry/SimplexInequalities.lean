@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Tactic
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Tactic
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

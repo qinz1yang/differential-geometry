@@ -1,6 +1,10 @@
-import Mathlib.Analysis.ODE.PicardLindelof
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+module
+
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+@[expose] public section
 
 noncomputable section
 

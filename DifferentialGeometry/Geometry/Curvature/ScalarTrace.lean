@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

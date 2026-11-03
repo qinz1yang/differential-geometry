@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+
+@[expose] public section
 
 set_option autoImplicit false
 

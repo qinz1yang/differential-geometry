@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationChart
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationChart
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +35,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance WeakEquationLocal.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 def dirichletLocalSpacetimeLp

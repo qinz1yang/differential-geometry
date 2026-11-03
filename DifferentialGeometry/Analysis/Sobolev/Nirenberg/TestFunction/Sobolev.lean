@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
+
+@[expose] public section
 
 noncomputable section
 

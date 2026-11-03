@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology Manifold
@@ -17,7 +21,7 @@ variable {d : ℕ} {M : Type*} [TopologicalSpace M]
 
 local notation "E" => EuclideanSpace ℝ (Fin (d + 1))
 
-private theorem mem_chart_transition_source
+theorem mem_chart_transition_source
     (c c' : OpenPartialHomeomorph M E) {x : M}
     (hx : x ∈ c.source) (hx' : x ∈ c'.source) :
     c x ∈ (c.symm ≫ₕ c').source := by

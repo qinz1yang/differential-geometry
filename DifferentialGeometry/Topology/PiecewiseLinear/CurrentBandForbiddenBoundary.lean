@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingFaceIsolation
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostCarrierCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingFaceIsolation
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostCarrierCancellation
+
+@[expose] public section
 
 open Set Topology
 

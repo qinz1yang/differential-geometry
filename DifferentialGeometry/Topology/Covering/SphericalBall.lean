@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
-import DifferentialGeometry.Topology.Covering.RegionDescent
-import DifferentialGeometry.Topology.Covering.SphereLifts
-import DifferentialGeometry.Topology.SphereSeparation.InnermostBall
+module
+
+public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+public import DifferentialGeometry.Topology.Covering.RegionDescent
+public import DifferentialGeometry.Topology.Covering.SphereLifts
+public import DifferentialGeometry.Topology.SphereSeparation.InnermostBall
+
+@[expose] public section
 
 section
 

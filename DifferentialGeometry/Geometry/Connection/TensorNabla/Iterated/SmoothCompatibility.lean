@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance SmoothCompatibility.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem iteratedMetricCovariantDerivative_eq_iterCov
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -48,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance SmoothCompatibility.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem metricDerivNorm_eq_iteratedMetricCovariantDerivative
     (g h G : SmoothRiemannianMetric I M) (k : ℕ) (x : M) :

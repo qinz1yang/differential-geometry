@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Truncation
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Truncation
+
+@[expose] public section
 
 noncomputable section
 

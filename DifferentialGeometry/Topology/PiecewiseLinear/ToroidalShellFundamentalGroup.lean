@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.FundamentalGroup.Torus
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShell
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.FundamentalGroup.Torus
+public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShell
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

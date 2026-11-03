@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeTopology
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeCap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

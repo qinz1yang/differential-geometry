@@ -1,8 +1,12 @@
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Topology.Morse.Affine
-import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
-import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
+module
+
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+public import DifferentialGeometry.Topology.Morse.Affine
+public import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

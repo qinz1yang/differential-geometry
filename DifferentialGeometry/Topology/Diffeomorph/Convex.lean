@@ -1,21 +1,25 @@
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Calculus.Deriv.AffineMap
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import DifferentialGeometry.Topology.Diffeomorph.Radial
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import DifferentialGeometry.Analysis.Convex.SmoothMaxAffine
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import DifferentialGeometry.Topology.Diffeomorph.Radial
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import DifferentialGeometry.Analysis.Convex.SmoothMaxAffine
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+
+@[expose] public section
 
 open Set
 open scoped Topology ContDiff Manifold

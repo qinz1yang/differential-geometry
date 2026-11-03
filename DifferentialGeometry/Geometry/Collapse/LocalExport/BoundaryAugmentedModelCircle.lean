@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

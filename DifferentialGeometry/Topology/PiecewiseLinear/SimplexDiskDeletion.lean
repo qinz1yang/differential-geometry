@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarChartDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCornerChart
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleSubcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarChartDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCornerChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleSubcomplex
+
+@[expose] public section
 
 open Set
 

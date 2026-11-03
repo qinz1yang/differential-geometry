@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Group.Tannery
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
-import DifferentialGeometry.Analysis.Integration.L2.WeightedConvergence
+module
+
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+public import DifferentialGeometry.Analysis.Integration.L2.WeightedConvergence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open Manifold Set Filter

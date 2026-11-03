@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundCuspConstructionInputs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

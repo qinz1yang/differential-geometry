@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Order.Archimedean.Defs
-import Mathlib.Algebra.Order.Group.Unbundled.Basic
-import Mathlib.Algebra.Order.Monoid.Defs
-import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
-import Mathlib.Order.Interval.Set.LinearOrder
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Defs
+public import Mathlib.Algebra.Order.Group.Unbundled.Basic
+public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+public import Mathlib.Order.Interval.Set.LinearOrder
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Set
 

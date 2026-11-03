@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedRetainedCoreSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedSmoothCutCapTransition
-import DifferentialGeometry.Topology.Manifold.WorldBridges
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedRetainedCoreSmooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedSmoothCutCapTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -34,7 +36,7 @@ variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace 
 local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 
-private local instance : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+local instance BufferedMetricCutCapEvent.instLocallyPathConnectedSpace_differentialGeometry : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
 local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded hL hδ f hf hdisj R
 
@@ -287,7 +289,7 @@ variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace 
 
 local notation "Q" => FiniteCapQuotient hL hδ f
   (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-private local instance : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+local instance BufferedMetricCutCapEvent.instLocallyPathConnectedSpace_differentialGeometry_1 : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
 local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded hL hδ f hf hdisj R
 

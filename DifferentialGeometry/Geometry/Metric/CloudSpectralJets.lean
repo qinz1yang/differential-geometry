@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
-import DifferentialGeometry.Analysis.InnerProductSpace.ActiveWeightedSpectralRegularity
-import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
-import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
-import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
+public import DifferentialGeometry.Analysis.InnerProductSpace.ActiveWeightedSpectralRegularity
+public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
+public import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
+public import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

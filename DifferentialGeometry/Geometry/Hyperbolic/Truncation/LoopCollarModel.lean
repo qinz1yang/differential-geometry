@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarModelBasic
-import DifferentialGeometry.Topology.Manifold.LoopCollarOpen
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarModelBasic
+public import DifferentialGeometry.Topology.Manifold.LoopCollarOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

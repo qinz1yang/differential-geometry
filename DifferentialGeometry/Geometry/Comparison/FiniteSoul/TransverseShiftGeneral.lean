@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChartApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobiField
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccatiApplications
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChartApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobiField
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccatiApplications
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 

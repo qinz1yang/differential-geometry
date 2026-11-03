@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.DiscreteSubset
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.DiscreteSubset
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

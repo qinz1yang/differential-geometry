@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -73,7 +79,7 @@ private local instance measurableModelSpaceBQ3 : MeasurableSpace E := borel E
 private local instance borelModelSpaceBQ3 : BorelSpace E := ⟨rfl⟩
 private local instance measurableSourceBQ3 : MeasurableSpace M₀ := borel M₀
 private local instance borelSourceBQ3 : BorelSpace M₀ := ⟨rfl⟩
-private local instance measurableTargetBQ3 : MeasurableSpace M := borel M
+local instance measurableTargetBQ3 : MeasurableSpace M := borel M
 private local instance borelTargetBQ3 : BorelSpace M := ⟨rfl⟩
 
 omit [SigmaCompactSpace M₀] [T2Space M] [SigmaCompactSpace M] in
@@ -209,7 +215,7 @@ section CarrierVolume
 
 private local instance measurableCarrierBQ3 : MeasurableSpace W.Carrier := borel W.Carrier
 private local instance borelCarrierBQ3 : BorelSpace W.Carrier := ⟨rfl⟩
-private local instance measurableSmallCarrierBQ3 : MeasurableSpace W₀.Carrier :=
+local instance measurableSmallCarrierBQ3 : MeasurableSpace W₀.Carrier :=
   borel W₀.Carrier
 private local instance borelSmallCarrierBQ3 : BorelSpace W₀.Carrier := ⟨rfl⟩
 

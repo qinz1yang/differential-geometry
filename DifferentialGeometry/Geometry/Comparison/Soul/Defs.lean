@@ -1,7 +1,11 @@
-import Batteries.Tactic.Alias
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Geometry.Geodesic.Convex
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Geodesic.Convex
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 

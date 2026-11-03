@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 

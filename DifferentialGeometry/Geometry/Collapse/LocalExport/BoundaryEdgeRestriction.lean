@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimFacePartition
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelJoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelJoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,17 +22,17 @@ local notation "V" => EuclideanSpace ℝ (Fin 3)
 local notation "S" => Metric.sphere (0 : V) 1
 local notation "T" => EuclideanSpace ℝ (Fin 2)
 
-private local instance halfTurnDimension : Fact (Module.finrank ℝ V = 2 + 1) := ⟨by simp⟩
+local instance halfTurnDimension : Fact (Module.finrank ℝ V = 2 + 1) := ⟨by simp⟩
 
-private def axis (i : Fin 3) : V := EuclideanSpace.basisFun (Fin 3) ℝ i
+def axis (i : Fin 3) : V := EuclideanSpace.basisFun (Fin 3) ℝ i
 
-private theorem axis_norm (i : Fin 3) : ‖axis i‖ = 1 :=
+theorem axis_norm (i : Fin 3) : ‖axis i‖ = 1 :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).orthonormal.norm_eq_one i
 
-private theorem axis_inner {i j : Fin 3} (h : i ≠ j) : ⟪axis i, axis j⟫ = 0 :=
+theorem axis_inner {i j : Fin 3} (h : i ≠ j) : ⟪axis i, axis j⟫ = 0 :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).orthonormal.inner_eq_zero h
 
-private def equatorStart : S := ⟨axis 0, by
+def equatorStart : S := ⟨axis 0, by
   rw [mem_sphere_zero_iff_norm]
   exact axis_norm 0⟩
 
@@ -42,10 +46,10 @@ theorem sphereEquator_pi : sphereEquator Real.pi = -sphereEquator 0 := by
   apply Subtype.ext
   simp [sphereEquator, greatCircle_val, equatorStart]
 
-private def equatorVelocity (t : ℝ) : TangentSpace (𝓡 2) (sphereEquator t) :=
+def equatorVelocity (t : ℝ) : TangentSpace (𝓡 2) (sphereEquator t) :=
   mfderiv 𝓘(ℝ, ℝ) (𝓡 2) sphereEquator t (constantModelVectorField (𝕜 := ℝ) 1 t)
 
-private def heightGradient (x : S) : TangentSpace (𝓡 2) x :=
+def heightGradient (x : S) : TangentSpace (𝓡 2) x :=
   gradFun (I := 𝓡 2) (roundMetric (E := V) (n := 2))
     (innerCoordFun (E := V) (n := 2) (axis 2)) x
 
@@ -86,7 +90,7 @@ private theorem equatorVelocity_ne_zero (t : ℝ) : equatorVelocity t ≠ 0 := b
     (equatorVelocity t) (equatorVelocity t) = 1 at hs
   simp [h] at hs
 
-private theorem equatorFrame_independent (t : ℝ) :
+theorem equatorFrame_independent (t : ℝ) :
     LinearIndependent ℝ ![equatorVelocity t, heightGradient (sphereEquator t)] := by
   rw [linearIndependent_fin2]
   constructor

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromGapsAndCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromGapsAndCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
+
+@[expose] public section
 
 set_option autoImplicit false
 

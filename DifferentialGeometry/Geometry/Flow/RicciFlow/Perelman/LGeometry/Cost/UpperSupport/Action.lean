@@ -1,11 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ChartLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.MinimizingFamily
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Parametric
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ChartLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.MinimizingFamily
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Parametric
+
+@[expose] public section
 
 set_option autoImplicit false
 

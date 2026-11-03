@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Analysis.Normed.Module.Span
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Analysis.Normed.Module.Span
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Embedding.LinearEquiv
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+
+@[expose] public section
 
 open scoped Manifold ContDiff RealInnerProductSpace
 

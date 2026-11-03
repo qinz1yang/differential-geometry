@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegion
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Topology.Manifold.InteriorImage
-import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegion
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+public import DifferentialGeometry.Topology.Manifold.InteriorImage
+public import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
+
+@[expose] public section
 
 noncomputable section
 

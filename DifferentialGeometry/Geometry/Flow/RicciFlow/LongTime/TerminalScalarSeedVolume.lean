@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarBound
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

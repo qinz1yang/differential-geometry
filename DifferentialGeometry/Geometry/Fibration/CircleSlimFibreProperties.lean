@@ -1,34 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainBaseFibres
-import DifferentialGeometry.Geometry.Fibration.StageChainConnectedFibres
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimLevelFibreTypes
-import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.BaseImages
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
-import DifferentialGeometry.Geometry.Fibration.StageChainEJA
-import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
-import DifferentialGeometry.Geometry.Fibration.CircleSlimDerivativeBounds
-import DifferentialGeometry.Geometry.Fibration.CircleLevelSet
-import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
-import DifferentialGeometry.Geometry.Fibration.StageChainLater
-import DifferentialGeometry.Geometry.Fibration.StageChainPatches
-import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
-import DifferentialGeometry.Geometry.Fibration.StageChainWitness
-import DifferentialGeometry.Geometry.Fibration.StageCutoffs
-import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
-import DifferentialGeometry.Geometry.Fibration.StageTargets
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.WholePreimageLocalization
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainBaseFibres
+public import DifferentialGeometry.Geometry.Fibration.StageChainConnectedFibres
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimLevelFibreTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

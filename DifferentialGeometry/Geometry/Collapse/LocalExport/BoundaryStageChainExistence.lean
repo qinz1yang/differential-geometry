@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainFromPlaneModel
-import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainFromPlaneModel
+public import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

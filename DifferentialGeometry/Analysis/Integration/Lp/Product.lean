@@ -1,8 +1,52 @@
-import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+module
+
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Subgroup
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.MeasureTheory.Function.LpSpace.Complete
+import all Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import all Mathlib.MeasureTheory.Group.Arithmetic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.ProperSpace.Real
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Metrizable.Real
+import all Mathlib.Topology.Order.Real
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Sequences
+
+@[expose] public section
 
 noncomputable section
 
@@ -109,7 +153,7 @@ theorem Lp.ext_curry {f g : Lp E p (μ.prod ν)}
 
 variable [Fact (1 ≤ p)]
 
-private def uncurrySimple (f : SimpleFunc A (Lp E p ν)) : A × B → E :=
+def uncurrySimple (f : SimpleFunc A (Lp E p ν)) : A × B → E :=
   fun z => f z.1 z.2
 
 omit [SFinite ν] [Fact (1 ≤ p)] in
@@ -140,13 +184,13 @@ private theorem eLpNorm_uncurrySimple (f : SimpleFunc A (Lp E p ν))
   simp_rw [← Lp.enorm_def]
   exact eLpNorm_enorm f f.aestronglyMeasurable
 
-private theorem memLp_uncurrySimple {f : SimpleFunc A (Lp E p ν)}
+theorem memLp_uncurrySimple {f : SimpleFunc A (Lp E p ν)}
     (hf : MemLp f p μ) (hp : p ≠ (⊤ : ℝ≥0∞)) :
     MemLp (uncurrySimple f) p (μ.prod ν) := by
   rw [memLp_iff, eLpNorm_uncurrySimple f hp]
   exact hf
 
-private def uncurrySimpleLp (hp : p ≠ (⊤ : ℝ≥0∞))
+def uncurrySimpleLp (hp : p ≠ (⊤ : ℝ≥0∞))
     (f : Lp.simpleFunc (Lp E p ν) p μ) : Lp E p (μ.prod ν) :=
   (memLp_uncurrySimple (Lp.simpleFunc.memLp f) hp).toLp _
 
@@ -160,7 +204,7 @@ private theorem uncurrySimpleLp_coeFn (hp : p ≠ (⊤ : ℝ≥0∞))
   filter_upwards [ha₁] with b hb
   exact hb.trans (congrArg (fun v : Lp E p ν => v b) ha₂)
 
-private theorem norm_uncurrySimpleLp (hp : p ≠ (⊤ : ℝ≥0∞))
+theorem norm_uncurrySimpleLp (hp : p ≠ (⊤ : ℝ≥0∞))
     (f : Lp.simpleFunc (Lp E p ν) p μ) :
     ‖uncurrySimpleLp hp f‖ = ‖f‖ := by
   rw [uncurrySimpleLp, Lp.norm_toLp, eLpNorm_uncurrySimple _ hp]
@@ -192,7 +236,7 @@ variable {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E]
 
 attribute [local instance] Lp.simpleFunc.module Lp.simpleFunc.normedSpace
 
-private def uncurrySimpleLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
+def uncurrySimpleLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
     Lp.simpleFunc (Lp E p ν) p μ →ₗ[𝕜] Lp E p (μ.prod ν) where
   toFun := uncurrySimpleLp hp
   map_add' f g := by
@@ -229,14 +273,14 @@ private def uncurrySimpleLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
       _ = c • uncurrySimpleLp hp f (a, b) := by rw [hf']
       _ = (c • uncurrySimpleLp hp f) (a, b) := hprod'.symm
 
-private def uncurrySimpleIsometry (hp : p ≠ (⊤ : ℝ≥0∞)) :
+def uncurrySimpleIsometry (hp : p ≠ (⊤ : ℝ≥0∞)) :
     Lp.simpleFunc (Lp E p ν) p μ →ₗᵢ[𝕜] Lp E p (μ.prod ν) where
   toLinearMap := uncurrySimpleLinear hp
   norm_map' := norm_uncurrySimpleLp hp
 
 variable [CompleteSpace E]
 
-private def uncurryLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
+def uncurryLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
     Lp (Lp E p ν) p μ →L[𝕜] Lp E p (μ.prod ν) :=
   (uncurrySimpleIsometry (𝕜 := 𝕜) hp).toContinuousLinearMap.extend
     (Lp.simpleFunc.coeToLp A (Lp E p ν) 𝕜)

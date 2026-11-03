@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

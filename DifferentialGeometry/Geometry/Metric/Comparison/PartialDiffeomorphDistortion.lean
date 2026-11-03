@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Pairing
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Pairing
+
+@[expose] public section
 
 set_option autoImplicit false
 

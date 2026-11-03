@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.AffineBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.AffineBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Parabolic (scalar_subsolution_affine_bound)
 

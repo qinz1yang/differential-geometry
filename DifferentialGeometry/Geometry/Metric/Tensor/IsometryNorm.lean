@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

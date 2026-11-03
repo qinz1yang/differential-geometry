@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import DifferentialGeometry.Geometry.Metric.LipschitzCurves
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
+
+@[expose] public section
 
 section
 

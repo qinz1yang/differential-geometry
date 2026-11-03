@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import DifferentialGeometry.Topology.Homotopy.CubeInterior
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import DifferentialGeometry.Topology.Homotopy.CubeInterior
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsEnlarge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestrictionBack
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsEnlarge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestrictionBack
+
+@[expose] public section
 
 set_option autoImplicit false
 

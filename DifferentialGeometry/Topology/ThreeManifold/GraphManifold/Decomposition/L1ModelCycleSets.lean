@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCycle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCycle
+
+@[expose] public section
 
 set_option autoImplicit false
 

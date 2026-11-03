@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+
+@[expose] public section
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature

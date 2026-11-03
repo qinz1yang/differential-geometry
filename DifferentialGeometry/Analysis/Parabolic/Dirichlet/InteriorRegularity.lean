@@ -1,10 +1,15 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalDivergence
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEnergy
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
-import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
-import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimitLocal
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalDivergence
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEnergy
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
+public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimitLocal
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+
+@[expose] public section
 
 noncomputable section
 

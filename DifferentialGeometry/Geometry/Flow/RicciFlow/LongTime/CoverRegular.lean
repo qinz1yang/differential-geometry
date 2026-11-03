@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegularCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickRadiusTransfer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegularCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickRadiusTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

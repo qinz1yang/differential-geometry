@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.RiemannianExhaustion
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ExponentialWeight
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedIntegrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.WeightedEnergy
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.RiemannianExhaustion
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ExponentialWeight
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.WeightedEnergy
+
+@[expose] public section
 
 noncomputable section
 

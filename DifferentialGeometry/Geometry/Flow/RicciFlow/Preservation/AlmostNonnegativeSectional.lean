@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ShiftedRicciUpperBound
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ShiftedRicciUpperBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

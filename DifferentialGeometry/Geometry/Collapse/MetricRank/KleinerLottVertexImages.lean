@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottErrorBounds
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottErrorBounds
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

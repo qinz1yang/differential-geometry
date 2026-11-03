@@ -1,8 +1,13 @@
-import Mathlib.Analysis.ODE.PicardLindelof
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+module
+
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.PicardIntegral
+
+@[expose] public section
 
 noncomputable section
 

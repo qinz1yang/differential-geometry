@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Order.Filter.Cofinite
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.Order.Filter.Cofinite
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+@[expose] public section
 
 open Set Filter
 

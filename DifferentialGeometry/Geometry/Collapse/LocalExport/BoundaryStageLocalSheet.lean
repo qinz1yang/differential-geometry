@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSetLocalInverse
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSetLocalInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

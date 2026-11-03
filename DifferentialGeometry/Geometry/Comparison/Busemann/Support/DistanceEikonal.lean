@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CorayGradient
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Distance.Eikonal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CorayGradient
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
+public import DifferentialGeometry.Geometry.Comparison.Distance.Eikonal
+
+@[expose] public section
 
 set_option autoImplicit false
 

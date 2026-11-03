@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Regularity.CInfinityConvergence
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+module
+
+public import DifferentialGeometry.Analysis.ODE.Regularity.CInfinityConvergence
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
-import DifferentialGeometry.Topology.Compactness.ImageConvergence
-import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
+public import DifferentialGeometry.Topology.Compactness.ImageConvergence
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+
+@[expose] public section
 
 open Set Topology
 open scoped Pointwise

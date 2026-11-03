@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 noncomputable section
 

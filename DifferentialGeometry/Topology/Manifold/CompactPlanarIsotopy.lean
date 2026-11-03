@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Topology.Manifold.RelativeSquareIsotopy
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Topology.Manifold.RelativeSquareIsotopy
+
+@[expose] public section
 
 noncomputable section
 open Set Metric

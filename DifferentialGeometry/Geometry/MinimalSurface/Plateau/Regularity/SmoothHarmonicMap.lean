@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.WithLp
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
-import DifferentialGeometry.Geometry.HarmonicMap.ChartSource
-import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.GradientHolder
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.WeakHarmonicMap
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
+public import DifferentialGeometry.Geometry.HarmonicMap.ChartSource
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.GradientHolder
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.WeakHarmonicMap
+
+@[expose] public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

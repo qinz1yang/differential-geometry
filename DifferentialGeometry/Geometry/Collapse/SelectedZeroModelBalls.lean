@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleModel
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

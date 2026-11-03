@@ -1,7 +1,11 @@
-import Mathlib.Tactic.FinCases
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
-import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrix
-import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
+module
+
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrix
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

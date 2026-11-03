@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Logic.Equiv.Basic
-import DifferentialGeometry.Topology.Diffeomorph.Restriction
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Logic.Equiv.Basic
+public import DifferentialGeometry.Topology.Diffeomorph.Restriction
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 
@@ -11,7 +15,7 @@ section
 variable {M : Type*} [TopologicalSpace M]
   {U : TopologicalSpace.Opens M} {C : Set M}
 
-private noncomputable def extendEquiv (U : TopologicalSpace.Opens M) (e : U ≃ U) : M ≃ M := by
+noncomputable def extendEquiv (U : TopologicalSpace.Opens M) (e : U ≃ U) : M ≃ M := by
   classical
   exact Equiv.Perm.extendDomain e (Equiv.refl U)
 
@@ -49,7 +53,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {P : Type*} [TopologicalSpace P] [ChartedSpace G P]
   {n : ℕ∞ω} {U : TopologicalSpace.Opens M} {C : Set M}
 
-private theorem contMDiff_extendEquiv (e : P → U ≃ U)
+theorem contMDiff_extendEquiv (e : P → U ≃ U)
     (he : ContMDiff (J.prod I) I n (fun z : P × U => e z.1 z.2))
     (hC : IsClosed C) (hCU : C ⊆ U)
     (hfix : ∀ p (x : U), (x : M) ∉ C → e p x = x) :

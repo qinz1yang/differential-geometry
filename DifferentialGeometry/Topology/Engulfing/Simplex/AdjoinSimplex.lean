@@ -1,17 +1,21 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Tactic
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Topology.MetricSpace.PartitionOfUnity
-import Mathlib.Topology.Semicontinuity.Michael
-import Mathlib.Topology.TietzeExtension
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Tactic
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.Semicontinuity.Michael
+public import Mathlib.Topology.TietzeExtension
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

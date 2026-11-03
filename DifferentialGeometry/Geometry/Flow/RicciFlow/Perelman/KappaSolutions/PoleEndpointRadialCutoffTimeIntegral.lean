@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GradientFlux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGramContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointRadialCutoffFluxIntegrable
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GradientFlux
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGramContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointRadialCutoffFluxIntegrable
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,10 +32,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointRadialCutoffTimeIntegral.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance PoleEndpointRadialCutoffTimeIntegral.instTopology : TopologicalSpace F.M := F.topology
+local instance PoleEndpointRadialCutoffTimeIntegral.instCharted : ChartedSpace H F.M := F.charted
+local instance PoleEndpointRadialCutoffTimeIntegral.instSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 private local instance : MeasurableSpace F.M := borel F.M

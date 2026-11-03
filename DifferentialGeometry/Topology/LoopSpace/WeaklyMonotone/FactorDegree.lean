@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+@[expose] public section
 
 set_option autoImplicit false
 

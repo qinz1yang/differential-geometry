@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

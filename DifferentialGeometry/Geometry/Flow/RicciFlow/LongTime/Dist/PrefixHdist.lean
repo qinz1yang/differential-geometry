@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Pointwise
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Pointwise
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

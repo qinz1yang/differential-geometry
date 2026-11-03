@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepOpen
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepShift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepOpen
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
+public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+public import DifferentialGeometry.Topology.Manifold.CollarStretch
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

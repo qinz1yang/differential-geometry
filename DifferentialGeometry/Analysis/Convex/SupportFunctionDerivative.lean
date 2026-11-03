@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Analysis.Convex.SupportFunction
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Analysis.Convex.SupportFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

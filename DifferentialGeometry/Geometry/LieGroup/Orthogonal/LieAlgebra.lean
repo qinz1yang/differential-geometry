@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.GroupLieAlgebra
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.LieGroup.Orthogonal
-import DifferentialGeometry.Geometry.LieGroup.Representation
+module
+
+public import Mathlib.Geometry.Manifold.GroupLieAlgebra
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Geometry.LieGroup.Orthogonal
+public import DifferentialGeometry.Geometry.LieGroup.Representation
+
+@[expose] public section
 
 noncomputable section
 

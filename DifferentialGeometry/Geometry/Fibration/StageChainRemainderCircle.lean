@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleCover
-import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCover
+public import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,7 +38,7 @@ theorem not_mem_zero_stratum_of_mem_remainder
       zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
     q ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0 := by
   intro h0
-  obtain ⟨-, -, -, -, -, -, he, -⟩ := Ĉ.toChain.std
+  obtain ⟨⟨-, -, -, -, -, -, he, -⟩, -, -, -, -, -, -, -, -⟩ := Ĉ.toChain
   have hcov := P.zero.covers_stratum h0
   simp only [mem_iUnion] at hcov
   obtain ⟨z, hz, hqz⟩ := hcov

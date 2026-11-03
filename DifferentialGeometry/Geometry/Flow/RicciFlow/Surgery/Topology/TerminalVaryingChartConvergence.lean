@@ -1,12 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.VaryingPullback
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.VaryingPullback
+
+@[expose] public section
 
 noncomputable section
 
@@ -30,7 +27,7 @@ private local instance terminalOpenSigmaCompact
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
-private local instance pullbackCompleteSpace {E : Type*} [NormedAddCommGroup E]
+local instance TerminalVaryingChartConvergence.pullbackCompleteSpace {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 

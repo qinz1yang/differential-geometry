@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Normed.Group.NullSubmodule
-import Mathlib.Analysis.Normed.Group.Uniform
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Group.NullSubmodule
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -122,7 +126,7 @@ lemma norm_wkpChart_def
     (u : WkpChart (I := I) (M := M) k p hp) :
     ‖u‖ = (wkpNormChart (I := I) (M := M) k p (wkpChartFun u)).toReal := rfl
 
-private lemma wkpChart_seminormedSpace_core
+lemma wkpChart_seminormedSpace_core
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p) :
     SeminormedSpace.Core ℝ (WkpChart (I := I) (M := M) k p hp) where

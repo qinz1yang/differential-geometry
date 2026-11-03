@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.SphereDomainAnnulus
-import DifferentialGeometry.Topology.Covering.EmbeddedBoundaryLift
+module
+
+public import DifferentialGeometry.Geometry.Boundary.SphereDomainAnnulus
+public import DifferentialGeometry.Topology.Covering.EmbeddedBoundaryLift
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Topology Manifold

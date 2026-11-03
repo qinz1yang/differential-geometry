@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

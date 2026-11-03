@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [IsManifold J ∞ N] [T2Space N]
 
-private noncomputable def sliceFstInner
+noncomputable def sliceFstInner
     (g : SmoothRiemannianMetric (I.prod J) (M × N)) (y : N) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   let L : TangentSpace I x →L[ℝ] TangentSpace (I.prod J) (x, y) :=
@@ -37,7 +39,7 @@ private theorem sliceFstInner_apply
   rfl
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space M] [T2Space N] in
-private theorem sliceFstInner_pos
+theorem sliceFstInner_pos
     (g : SmoothRiemannianMetric (I.prod J) (M × N)) (y : N)
     (x : M) (u : TangentSpace I x) (hu : u ≠ 0) :
     0 < sliceFstInner g y x u u := by

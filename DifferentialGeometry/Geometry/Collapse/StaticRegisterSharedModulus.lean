@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
-import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
-import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
-import DifferentialGeometry.Geometry.Fibration.StageMeanShared
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
+public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
+public import DifferentialGeometry.Geometry.Fibration.StageMeanShared
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

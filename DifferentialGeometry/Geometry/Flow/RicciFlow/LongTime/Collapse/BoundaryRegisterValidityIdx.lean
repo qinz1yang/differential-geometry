@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseIndexedEstimates
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidityIdx
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalChartFamilySuccessor
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalChartFamilySuccessor
+
+@[expose] public section
 
 set_option autoImplicit false
 

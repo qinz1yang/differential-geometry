@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeCentreStratum
-import DifferentialGeometry.Geometry.Fibration.ReplacementIndexApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeCentreStratum
+public import DifferentialGeometry.Geometry.Fibration.ReplacementIndexApplications
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

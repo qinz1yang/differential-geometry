@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimSeedCollapseInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.AllScales
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimSeedCollapseInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.AllScales
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,23 +41,23 @@ theorem kappaNoncollapsedBelowScale_of_kappaNoncollapsedOnAllScales
 
 namespace CanonicalNeighborhood
 
-private local instance reductionPointedTopology
+local instance reductionPointedTopology
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance reductionPointedCharted
+local instance reductionPointedCharted
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance reductionPointedSmooth
+local instance reductionPointedSmooth
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance reductionPointedC1
+local instance reductionPointedC1
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance reductionPointedT2
+local instance reductionPointedT2
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance reductionPointedSigma
+local instance reductionPointedSigma
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
 

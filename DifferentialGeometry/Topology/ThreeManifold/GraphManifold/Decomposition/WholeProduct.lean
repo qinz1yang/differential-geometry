@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixProduct
-import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixProduct
+public import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -108,7 +111,9 @@ def wholeProductPiece
   connected := connectedSpace_productSet (Or.inl rfl)
   map := e
   smooth := e.contMDiff
-  mfderiv_bijective q := (e.mfderivToContinuousLinearEquiv (by simp) q).bijective
+  mfderiv_bijective q := by
+    have h := (e.mfderivToContinuousLinearEquiv (by simp) q).bijective
+    rwa [← ContinuousLinearEquiv.coe_coe, Diffeomorph.mfderivToContinuousLinearEquiv_coe] at h
   injective := e.injective
 
 theorem wholeProductPiece_range

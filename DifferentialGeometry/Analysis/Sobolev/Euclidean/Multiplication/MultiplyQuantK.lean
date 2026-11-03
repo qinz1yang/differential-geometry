@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
+
+@[expose] public section
 
 noncomputable section
 

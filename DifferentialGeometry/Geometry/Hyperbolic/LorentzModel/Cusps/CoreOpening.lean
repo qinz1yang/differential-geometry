@@ -1,7 +1,36 @@
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
-import DifferentialGeometry.Topology.Ends.CylindricalOpening
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
+public import DifferentialGeometry.Topology.Ends.CylindricalOpening
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,10 +45,10 @@ open CuspCrossSections (endStabilizer)
 
 variable {m : ℕ}
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance CoreOpening.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
+local instance CoreOpening.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance (Δ : Subgroup (PO (m + 1) 1)) :
@@ -40,13 +69,13 @@ local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "K" => 𝓘(ℝ, Fin m → ℝ)
 local notation "J" => ModelWithCorners.prod K 𝓘(ℝ, ℝ)
 
-private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+local instance CoreOpening.instProperlyDiscontinuousSMulSubtypePOHAddNatOfNatMemSubgroupHUpper : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
-private local instance : IsCancelSMul P (HUpper (m + 1)) :=
+local instance CoreOpening.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (m + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
-private local instance : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
+local instance CoreOpening.instChartedSpaceForallFinRealElemQuotientHUpperHAddNatOfNatOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
 theorem exists_partialDiffeomorph_horoballCylinderMap :
     ∃ A : PartialDiffeomorph J I (S × ℝ) QΓ ∞,

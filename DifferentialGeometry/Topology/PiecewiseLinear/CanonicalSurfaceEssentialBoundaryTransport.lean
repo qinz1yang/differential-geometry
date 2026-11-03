@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalComponentSeamDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingMarkedComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceCircleMembership
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalComponentSeamDisks
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingMarkedComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceCircleMembership
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace
+
+@[expose] public section
 
 open Set
 

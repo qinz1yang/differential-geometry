@@ -1,9 +1,13 @@
-import Mathlib.Dynamics.Flow
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Order.Compact
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

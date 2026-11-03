@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

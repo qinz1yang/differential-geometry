@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff Bundle Topology

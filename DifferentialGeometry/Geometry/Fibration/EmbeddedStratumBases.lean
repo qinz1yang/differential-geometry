@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainBasesKernel
-import DifferentialGeometry.Geometry.Fibration.AdjustedMapApproximation
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainBasesKernel
+public import DifferentialGeometry.Geometry.Fibration.AdjustedMapApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

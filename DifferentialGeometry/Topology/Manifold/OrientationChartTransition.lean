@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.OrientationLinearVariation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientation
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Conjugation
+module
+
+public import DifferentialGeometry.Topology.Manifold.OrientationLinearVariation
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Conjugation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

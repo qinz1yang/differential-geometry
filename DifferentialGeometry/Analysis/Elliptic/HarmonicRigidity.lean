@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Geometry.Metric.Evaluation
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Geometry.Metric.Evaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 

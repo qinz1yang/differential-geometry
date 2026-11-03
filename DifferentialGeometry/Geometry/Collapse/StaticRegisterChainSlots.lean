@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterStageOutput
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterStageOutput
+
+@[expose] public section
 
 set_option autoImplicit false
 

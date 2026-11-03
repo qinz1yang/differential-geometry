@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
+public import DifferentialGeometry.Topology.Order.LiminfSum
+
+@[expose] public section
 
 set_option autoImplicit false
 

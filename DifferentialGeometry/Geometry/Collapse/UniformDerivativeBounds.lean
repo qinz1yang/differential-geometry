@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CompactBounds
-import DifferentialGeometry.Analysis.Calculus.UniformInversePowerBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CompactBounds
+public import DifferentialGeometry.Analysis.Calculus.UniformInversePowerBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

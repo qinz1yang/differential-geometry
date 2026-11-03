@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
+
+@[expose] public section
 
 open Set
 

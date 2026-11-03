@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-private local instance : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
+local instance instIsManifoldPullback : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 
 theorem FlowMetricBall.isSpatiallyKappaNoncollapsed_pullback
     (S : SolutionOn (I := J) (M := N) D) (Phi : M ≃ₘ⟮I, J⟯ N)

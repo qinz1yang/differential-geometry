@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.LocalExtr
-import Mathlib.Topology.Order.OrderClosed
+module
+
+public import Mathlib.Topology.Order.LocalExtr
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 open Set
 

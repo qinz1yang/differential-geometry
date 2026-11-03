@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
+
+@[expose] public section
 
 set_option autoImplicit false
 

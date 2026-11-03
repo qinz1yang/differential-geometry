@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreComponentCount
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
-import DifferentialGeometry.Topology.Connected.Sum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Estimates.Telescoping
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreComponentCount
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
+public import DifferentialGeometry.Topology.Connected.Sum
+public import DifferentialGeometry.Analysis.Estimates.Telescoping
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

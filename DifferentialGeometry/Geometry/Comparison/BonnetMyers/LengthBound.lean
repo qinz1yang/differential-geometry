@@ -1,10 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Analysis.Integration.Interval.SineWeight
-import DifferentialGeometry.Geometry.Comparison.Variation.IndexFormFrame
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+public import DifferentialGeometry.Analysis.Integration.Interval.SineWeight
+public import DifferentialGeometry.Geometry.Comparison.Variation.IndexFormFrame
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

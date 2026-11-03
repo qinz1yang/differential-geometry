@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.HurewiczCube
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczCube
+public import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+
+@[expose] public section
 
 noncomputable section
 

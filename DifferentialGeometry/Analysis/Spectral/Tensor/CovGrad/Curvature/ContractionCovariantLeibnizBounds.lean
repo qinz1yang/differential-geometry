@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.ContractionLeibnizGrid
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.ContractionLeibnizGrid
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral

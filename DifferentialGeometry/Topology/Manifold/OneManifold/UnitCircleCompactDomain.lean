@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

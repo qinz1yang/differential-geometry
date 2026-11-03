@@ -1,12 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MixedCurvatureJet
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Topology.Manifold.WorldBridges
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Tower
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MixedCurvatureJet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimeJetFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
+
+@[expose] public section
+
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -249,11 +248,15 @@ theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt
     (p q : ℕ) {t : ℝ} (ht : t ≤ 0) :
     DifferentiableWithinAt ℝ
       (fun s : ℝ => mixedCurvatureTensor P.S p q s P.basepoint) (Iic 0) t := by
-  obtain ⟨_, _, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := ThreeSpaceModel)
-    finrank_threeSpace_eq_three kappa 0 le_rfl p q
-  exact (hbound ancientTimeInterval P
-    (ancientKappaThree_toKLim P hP finrank_threeSpace_eq_three) hbase t ht P.basepoint
-    (by simp [riemannianEDistOf_self])).1
+  refine Eq.ndrec (motive := fun _ : ℝ =>
+    DifferentiableWithinAt ℝ
+      (fun s : ℝ => mixedCurvatureTensor P.S p q s P.basepoint) (Iic 0) t) ?_ hbase
+  obtain ⟨A, hA⟩ := exists_ancient_mixed_curvature_fields P.S P.isSolution
+    hP.carrier_eq hP.regular_eq p
+  exact ((hA q t ht P.basepoint).2.congr_of_eventuallyEq
+    (Filter.eventuallyEq_of_mem self_mem_nhdsWithin
+      (fun s hs => (hA q s hs P.basepoint).1.symm))
+    (hA q t ht P.basepoint).1.symm).differentiableWithinAt
 
 theorem ancientKappa_universal_derivatives_jet (a b : ℕ) {C : ℝ}
     (hU : UniversalMixedJetBound.{u} a b C) :

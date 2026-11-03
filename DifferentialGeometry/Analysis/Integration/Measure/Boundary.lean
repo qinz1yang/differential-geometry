@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,19 +54,19 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev EuclN := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+abbrev NullSets.EuclN := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 theorem chart_preimage_null
     [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (x₀ : M)
-    {N : Set EuclN} (hN0 : (volume : Measure EuclN)
+    {N : Set NullSets.EuclN} (hN0 : (volume : Measure NullSets.EuclN)
       (N ∩ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) x₀) = 0) :
     riemannianVolumeMeasure (I := I) (M := M) g
       ((chartAt H x₀).source ∩
         {x : M | (toEuclidean (E := E)) ((extChartAt I x₀) x) ∈ N}) = 0 := by
   classical
-  let T : Set EuclN :=
+  let T : Set NullSets.EuclN :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) x₀
   let A : Set M := (chartAt H x₀).source ∩
@@ -70,9 +74,9 @@ theorem chart_preimage_null
   have hT : MeasurableSet T :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) x₀
-  have hNT0 : (volume : Measure EuclN) (N ∩ T) = 0 := hN0
+  have hNT0 : (volume : Measure NullSets.EuclN) (N ∩ T) = 0 := hN0
   obtain ⟨K, hNT_sub, hK, hK0⟩ := exists_measurable_superset_of_null hNT0
-  have hae : ∀ᵐ y ∂(volume : Measure EuclN), y ∉ K :=
+  have hae : ∀ᵐ y ∂(volume : Measure NullSets.EuclN), y ∉ K :=
     measure_eq_zero_iff_ae_notMem.mp hK0
   have hchart : ∀ᵐ x ∂chartLocalMeasure (I := I) g x₀,
       x ∈ (chartAt H x₀).source →
@@ -111,9 +115,9 @@ theorem chart_model_null
       ((chartAt H x₀).source ∩ {x : M | (extChartAt I x₀) x ∈ N}) = 0 := by
   classical
   let e := toEuclidean (E := E)
-  have he : MeasurableEmbedding (e : E → EuclN) :=
+  have he : MeasurableEmbedding (e : E → NullSets.EuclN) :=
     e.toHomeomorph.toMeasurableEquiv.measurableEmbedding
-  have himage0 : (volume : Measure EuclN)
+  have himage0 : (volume : Measure NullSets.EuclN)
       (e '' (N ∩ (extChartAt I x₀).target)) = 0 := by
     rw [← map_toEuclidean_modelHaar_eq_volume (E := E)]
     rw [he.map_apply]
@@ -122,7 +126,7 @@ theorem chart_model_null
   have htarget :
       DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) x₀ = e '' (extChartAt I x₀).target := rfl
-  have hEucl0 : (volume : Measure EuclN)
+  have hEucl0 : (volume : Measure NullSets.EuclN)
       ((e '' N) ∩ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) x₀) = 0 := by
     rw [htarget, ← Set.image_inter he.injective]

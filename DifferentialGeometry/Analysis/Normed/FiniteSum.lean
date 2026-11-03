@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open scoped BigOperators
 

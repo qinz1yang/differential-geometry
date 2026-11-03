@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.First
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
-import DifferentialGeometry.Analysis.Parabolic.Reaction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.First
+public import DifferentialGeometry.Analysis.Parabolic.Reaction
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

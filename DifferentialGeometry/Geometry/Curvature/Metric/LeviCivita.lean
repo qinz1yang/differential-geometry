@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import all DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

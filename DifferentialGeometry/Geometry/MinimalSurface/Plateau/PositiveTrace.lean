@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+
+@[expose] public section
 
 noncomputable section
 

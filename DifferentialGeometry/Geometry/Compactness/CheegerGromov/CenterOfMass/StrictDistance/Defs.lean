@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.CenterOfMass.Basic
+module
+
+public import DifferentialGeometry.Geometry.CenterOfMass.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

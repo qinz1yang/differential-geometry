@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

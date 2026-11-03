@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.Connected.LocallyPathConnected
+module
+
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.Connected.LocallyPathConnected
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.SimplicialComplex
 

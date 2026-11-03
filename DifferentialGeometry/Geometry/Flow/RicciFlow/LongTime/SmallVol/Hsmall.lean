@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.CurvatureContactVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Integration.MetricBall
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.CurvatureContactVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
+public import DifferentialGeometry.Analysis.Integration.MetricBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

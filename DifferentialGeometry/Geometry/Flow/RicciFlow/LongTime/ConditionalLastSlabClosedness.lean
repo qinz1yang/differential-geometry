@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsedLateSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsedLateSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
+
+@[expose] public section
 
 set_option autoImplicit false
 

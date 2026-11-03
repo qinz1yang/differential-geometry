@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeLeaf
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeLeaf
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance KcanLocalCone.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

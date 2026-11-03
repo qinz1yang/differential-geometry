@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideLift
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideLift
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

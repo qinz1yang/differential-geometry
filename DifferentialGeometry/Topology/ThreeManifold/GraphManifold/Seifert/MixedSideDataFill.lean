@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataTube
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
-import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,11 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingPrecomp
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingPrecomp
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossing
+import all DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
+
+@[expose] public section
 
 open Set Topology
 

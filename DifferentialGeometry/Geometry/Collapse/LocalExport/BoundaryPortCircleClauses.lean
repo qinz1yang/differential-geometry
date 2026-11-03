@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstCloudCoverage
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstCloudCoverage
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
+
+@[expose] public section
 
 set_option autoImplicit false
 

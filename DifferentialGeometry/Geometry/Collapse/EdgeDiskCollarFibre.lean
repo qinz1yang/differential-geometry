@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

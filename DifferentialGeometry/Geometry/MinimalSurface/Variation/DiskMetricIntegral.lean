@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import DifferentialGeometry.Analysis.Integration.Integral.ParametricDerivative
-import DifferentialGeometry.Geometry.Measure.Area.MetricDensityError
-import DifferentialGeometry.Geometry.Metric.FamilyTimeBound
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import DifferentialGeometry.Analysis.Integration.Integral.ParametricDerivative
+public import DifferentialGeometry.Geometry.Measure.Area.MetricDensityError
+public import DifferentialGeometry.Geometry.Metric.FamilyTimeBound
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+
+@[expose] public section
 
 noncomputable section
 

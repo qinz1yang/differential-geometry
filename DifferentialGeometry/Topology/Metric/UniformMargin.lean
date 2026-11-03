@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.CompactBall
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.CompactBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

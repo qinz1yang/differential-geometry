@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.HalfClosedJets
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-import DifferentialGeometry.Topology.ClosureSupremum
+module
+
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+public import DifferentialGeometry.Geometry.Metric.HalfClosedJets
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+public import DifferentialGeometry.Topology.ClosureSupremum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapQuotient
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+private abbrev FiniteCapSeparation.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev S2 := Metric.sphere (0 : FiniteCapSeparation.E3) 1
 
 theorem continuous_indexedCapBoundary {ι : Type*} {L : ℝ} (hL : 0 < L) :
     Continuous (indexedCapBoundary (ι := ι) hL) := by

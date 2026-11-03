@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromSegmentSlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarAnchorSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromSegmentSlices
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarAnchorSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

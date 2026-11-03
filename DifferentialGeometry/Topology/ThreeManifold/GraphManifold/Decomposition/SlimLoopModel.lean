@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimIntervalFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopPiece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimIntervalFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopPiece
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Order.Lattice
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Topology.Retraction.FiniteComposition
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Order.Lattice
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.Retraction.FiniteComposition
+
+@[expose] public section
 
 open Set Topology
 

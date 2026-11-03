@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementClosed
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

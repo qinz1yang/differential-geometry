@@ -1,44 +1,54 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.ChartCurvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.ChartCurvature
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Instances.Matrix
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.LeftRight
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -243,11 +253,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance terminalCurvatureFlowComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance terminalCurvatureFlowComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance terminalCurvatureFlowC1 : IsManifold I 1 M :=
+local instance terminalCurvatureFlowC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-private local instance terminalCurvatureFlowC2 : IsManifold I 2 M :=
+local instance terminalCurvatureFlowC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 private theorem solution_chartNablaRm_tendsto_terminal

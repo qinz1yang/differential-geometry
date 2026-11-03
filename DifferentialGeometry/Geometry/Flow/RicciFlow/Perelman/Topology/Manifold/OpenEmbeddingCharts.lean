@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Geometry.Manifold.Diffeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

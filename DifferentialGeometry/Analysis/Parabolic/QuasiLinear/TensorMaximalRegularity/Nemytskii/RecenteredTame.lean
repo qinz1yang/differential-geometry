@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues
-import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues
+public import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
+
+@[expose] public section
 
 set_option autoImplicit false
 

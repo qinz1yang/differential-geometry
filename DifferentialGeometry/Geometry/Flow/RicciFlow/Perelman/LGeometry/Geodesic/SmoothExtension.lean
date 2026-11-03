@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.Uniqueness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
-import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.ODE.Uniqueness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
+public import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
+
+@[expose] public section
 
 noncomputable section
 

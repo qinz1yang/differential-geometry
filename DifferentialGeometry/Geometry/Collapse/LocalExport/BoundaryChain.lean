@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersChain
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

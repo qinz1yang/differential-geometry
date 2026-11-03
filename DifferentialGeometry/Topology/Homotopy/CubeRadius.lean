@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Topology.Order.Lattice
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Order.Lattice
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 

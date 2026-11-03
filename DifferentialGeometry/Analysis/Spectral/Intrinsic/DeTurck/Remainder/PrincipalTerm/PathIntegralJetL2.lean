@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CovariantDerivativePathIntegral
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
-import DifferentialGeometry.Analysis.Integration.L2.Parametric.PathIntegralJet
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
+public import DifferentialGeometry.Analysis.Integration.L2.Parametric.PathIntegralJet
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic

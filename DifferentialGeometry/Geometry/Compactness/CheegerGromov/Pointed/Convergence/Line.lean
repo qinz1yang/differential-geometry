@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
-import DifferentialGeometry.Geometry.Comparison.Splitting.MetricApproximateLineLimit
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
+public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricApproximateLineLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

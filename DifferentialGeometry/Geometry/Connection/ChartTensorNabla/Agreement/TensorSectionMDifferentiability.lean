@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
-import DifferentialGeometry.Geometry.Bundle.SectionMFDeriv
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

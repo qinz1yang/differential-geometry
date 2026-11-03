@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingAnnulusOrientation
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapOverlapCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingAnnulusOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapOverlapCoordinates
+import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,10 +14,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev FiniteCapGlobalOrientation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCapGlobalOrientation.S2 := Metric.sphere (0 : FiniteCapGlobalOrientation.E3) 1
+abbrev FiniteCapGlobalOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
+private local instance : Fact (Module.finrank ℝ FiniteCapGlobalOrientation.E3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -20,22 +26,22 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FiniteCapGlobalOrientation.IC I ∞ (f i))
 local notation "OrientedQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 private theorem cap_old_orientation_eq (b : ι × Bool) (o : SmoothOrientation I M)
-    (oE : Orientation ℝ E3 (Fin (Module.finrank ℝ E3)))
+    (oE : Orientation ℝ FiniteCapGlobalOrientation.E3 (Fin (Module.finrank ℝ FiniteCapGlobalOrientation.E3)))
     (hAnn : ∀ x : cuttingAnnulus L (precision b.1),
       tangentOrientationEquiv (differentialEquivOfBijective (𝓡 3) I
         (f b.1 ∘ cuttingAnnulusCylinderMap hL (hδ b.1) b.2)
         (cuttingAnnulusAmbient_mfderiv_bijective I hδ f hs hL b) x).toLinearEquiv oE =
           o.val (f b.1 (cuttingAnnulusCylinderMap hL (hδ b.1) b.2 x)))
     (p : finiteCapOldOverlapOpens hL hδ f hf hdisj b) :
-    let : ChartedSpace E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapGlobalOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     (finiteCapNeighborhoodSmoothOrientation I hdim hL hδ f hf hdisj hs b oE).val ⟨p.val, p.property.1⟩ =
       (finiteOldSmoothOrientation I hdim hL hδ f hf hdisj hs o).val ⟨p.val, p.property.2⟩ := by
-  let : ChartedSpace E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapGlobalOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let pC : finiteCapNeighborhoodOpens hL hδ f hf hdisj b := ⟨p.val, p.property.1⟩
   let pO : finiteCoreInteriorOpens hL hδ f hf hdisj := ⟨p.val, p.property.2⟩
@@ -43,18 +49,18 @@ private theorem cap_old_orientation_eq (b : ι × Bool) (o : SmoothOrientation I
   let σ := finiteOldAmbientCoordinateMap I hdim hL hδ f hf hdisj hs
   let F := f b.1 ∘ cuttingAnnulusCylinderMap hL (hδ b.1) b.2
   let x := finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b p
-  let eC : E3 ≃L[ℝ] E3 := differentialEquivOfBijective (𝓡 3) (𝓡 3) C
+  let eC : FiniteCapGlobalOrientation.E3 ≃L[ℝ] FiniteCapGlobalOrientation.E3 := differentialEquivOfBijective (𝓡 3) (𝓡 3) C
     (finiteCapRadialCoordinateMap_mfderiv_bijective I hdim hL hδ f hf hdisj hs b) pC
-  let eO : E3 ≃L[ℝ] E := differentialEquivOfBijective (𝓡 3) I σ
+  let eO : FiniteCapGlobalOrientation.E3 ≃L[ℝ] E := differentialEquivOfBijective (𝓡 3) I σ
     (finiteOldAmbientCoordinateMap_mfderiv_bijective I hdim hL hδ f hf hdisj hs) pO
-  let eF : E3 ≃L[ℝ] E := differentialEquivOfBijective (𝓡 3) I F
+  let eF : FiniteCapGlobalOrientation.E3 ≃L[ℝ] E := differentialEquivOfBijective (𝓡 3) I F
     (cuttingAnnulusAmbient_mfderiv_bijective I hδ f hs hL b) x
   have hD : eO = eC.trans eF := by
     apply ContinuousLinearEquiv.ext
     funext v
-    have hO := congrArg (fun D : E3 →L[ℝ] E => D v)
+    have hO := congrArg (fun D : FiniteCapGlobalOrientation.E3 →L[ℝ] E => D v)
       (finiteCapOldOverlap_old_mfderiv I hdim hL hδ f hf hdisj hs b p)
-    have hC := congrArg (fun D : E3 →L[ℝ] E3 => D v)
+    have hC := congrArg (fun D : FiniteCapGlobalOrientation.E3 →L[ℝ] FiniteCapGlobalOrientation.E3 => D v)
       (finiteCapOldOverlap_radial_mfderiv I hdim hL hδ f hf hdisj hs b p)
     exact hO.trans (congrArg (mfderiv (𝓡 3) I F x) hC.symm)
   let OC := (finiteCapNeighborhoodSmoothOrientation I hdim hL hδ f hf hdisj hs b oE).val pC
@@ -77,15 +83,15 @@ private theorem cap_old_orientation_eq (b : ι × Bool) (o : SmoothOrientation I
     _ = tangentOrientationEquiv eO.toLinearEquiv OO := hO.symm
 
 theorem exists_finiteCapSmoothOrientation (o : SmoothOrientation I M) :
-    let : ChartedSpace E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapGlobalOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
-    ∃ oE : (ι × Bool) → Orientation ℝ E3 (Fin (Module.finrank ℝ E3)),
+    ∃ oE : (ι × Bool) → Orientation ℝ FiniteCapGlobalOrientation.E3 (Fin (Module.finrank ℝ FiniteCapGlobalOrientation.E3)),
       ∃ oQ : SmoothOrientation (𝓡 3) OrientedQ,
-        (∀ b, oE b = (Module.finBasis ℝ E3).orientation ∨ oE b = -(Module.finBasis ℝ E3).orientation) ∧
+        (∀ b, oE b = (Module.finBasis ℝ FiniteCapGlobalOrientation.E3).orientation ∨ oE b = -(Module.finBasis ℝ FiniteCapGlobalOrientation.E3).orientation) ∧
         (∀ b : ι × Bool,
           letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
           letI := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
-          ∀ q : S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)),
+          ∀ q : FiniteCapGlobalOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)),
             (radialCollarSmoothOrientation hL (cuttingCollarWidth_pos (hδ b.1)) (oE b)).val q =
               (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q) ∧
         (∀ p : finiteCoreInteriorOpens hL hδ f hf hdisj,
@@ -93,13 +99,13 @@ theorem exists_finiteCapSmoothOrientation (o : SmoothOrientation I M) :
         ∀ (b : ι × Bool) (p : finiteCapNeighborhoodOpens hL hδ f hf hdisj b),
           oQ.val p.val = (finiteCapNeighborhoodSmoothOrientation I hdim hL hδ f hf hdisj hs b (oE b)).val p := by
   classical
-  let : ChartedSpace E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapGlobalOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
-  have hex : ∀ b : ι × Bool, ∃ oE : Orientation ℝ E3 (Fin (Module.finrank ℝ E3)),
-      (oE = (Module.finBasis ℝ E3).orientation ∨ oE = -(Module.finBasis ℝ E3).orientation) ∧
+  have hex : ∀ b : ι × Bool, ∃ oE : Orientation ℝ FiniteCapGlobalOrientation.E3 (Fin (Module.finrank ℝ FiniteCapGlobalOrientation.E3)),
+      (oE = (Module.finBasis ℝ FiniteCapGlobalOrientation.E3).orientation ∨ oE = -(Module.finBasis ℝ FiniteCapGlobalOrientation.E3).orientation) ∧
       (letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
        letI := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
-       ∀ q : S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)),
+       ∀ q : FiniteCapGlobalOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)),
          (radialCollarSmoothOrientation hL (cuttingCollarWidth_pos (hδ b.1)) oE).val q =
            (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q) ∧
       ∀ p : finiteCapOldOverlapOpens hL hδ f hf hdisj b,

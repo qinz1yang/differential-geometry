@@ -1,7 +1,9 @@
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Analysis.Integration.Lp.Operator
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeDerivativeEquation
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeDerivativeEquation
+
+@[expose] public section
 
 noncomputable section
 

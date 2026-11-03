@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypeCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypeCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

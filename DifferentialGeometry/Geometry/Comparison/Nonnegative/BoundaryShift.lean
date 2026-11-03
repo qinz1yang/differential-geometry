@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexStratum
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexStratum
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
+public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

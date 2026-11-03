@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

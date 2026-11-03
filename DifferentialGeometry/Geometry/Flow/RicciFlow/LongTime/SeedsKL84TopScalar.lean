@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+
+@[expose] public section
 
 set_option autoImplicit false
 

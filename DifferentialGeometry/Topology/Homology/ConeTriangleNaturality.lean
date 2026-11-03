@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.ConeTriangleHomotopy
-import DifferentialGeometry.Topology.Simplex.MapInjectivity
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeTriangleHomotopy
+public import DifferentialGeometry.Topology.Simplex.MapInjectivity
+
+@[expose] public section
 
 noncomputable section
 

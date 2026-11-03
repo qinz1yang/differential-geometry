@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Mesh
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Mesh
+
+@[expose] public section
 
 open Set Topology
 

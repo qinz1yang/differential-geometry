@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.JetBounds
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
-import DifferentialGeometry.Analysis.Multilinear.Polarization
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BinomialBounds
-import Mathlib.Analysis.Normed.Group.Basic
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.JetBounds
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
+public import DifferentialGeometry.Analysis.Multilinear.Polarization
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BinomialBounds
+public import Mathlib.Analysis.Normed.Group.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

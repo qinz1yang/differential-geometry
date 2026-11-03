@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
-import DifferentialGeometry.Topology.Order.LocalExtrema
-import DifferentialGeometry.Topology.Ehresmann.ArcEndChart
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

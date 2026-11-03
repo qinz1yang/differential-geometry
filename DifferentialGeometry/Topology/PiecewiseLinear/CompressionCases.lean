@@ -3,23 +3,26 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.Tactic
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Topology.Homeomorph.SubsetImage
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
-import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.Tactic
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Topology.Homeomorph.SubsetImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
+
+@[expose] public section
 
 open Set Topology
 

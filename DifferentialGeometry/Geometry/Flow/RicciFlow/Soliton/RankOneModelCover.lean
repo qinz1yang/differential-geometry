@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneSplitting
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
-import DifferentialGeometry.Geometry.Operator.ModelChange
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneSplitting
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
+public import DifferentialGeometry.Geometry.Operator.ModelChange
+
+@[expose] public section
 
 set_option autoImplicit false
 

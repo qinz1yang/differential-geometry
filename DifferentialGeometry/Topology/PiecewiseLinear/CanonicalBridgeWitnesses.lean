@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeWindowReduction
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalComponentMarkRetention
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceEssentialBoundaryTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeWindowReduction
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalComponentMarkRetention
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceEssentialBoundaryTransport
+
+@[expose] public section
 
 open Set
 

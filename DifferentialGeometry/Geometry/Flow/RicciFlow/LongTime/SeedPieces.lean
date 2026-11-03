@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageContinuity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

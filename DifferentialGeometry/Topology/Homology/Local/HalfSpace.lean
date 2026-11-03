@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Homology.Relative
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Homology.Relative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

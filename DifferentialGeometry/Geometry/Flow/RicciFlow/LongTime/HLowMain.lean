@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ImageVolumeLower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Volume.ImageVolume
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
+public import DifferentialGeometry.Geometry.Metric.Volume.ImageVolume
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

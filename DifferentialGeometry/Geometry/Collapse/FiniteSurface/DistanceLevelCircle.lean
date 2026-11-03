@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelGeometry
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.RegularLevelCircle
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelGeometry
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.RegularLevelCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

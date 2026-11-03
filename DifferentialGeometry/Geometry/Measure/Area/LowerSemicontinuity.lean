@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Topology.Order.LiminfLimsup
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
-import DifferentialGeometry.Analysis.Integration.Measure.LowerSemicontinuity
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Topology.Order.LiminfLimsup
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+public import DifferentialGeometry.Analysis.Integration.Measure.LowerSemicontinuity
+
+@[expose] public section
 
 noncomputable section
 

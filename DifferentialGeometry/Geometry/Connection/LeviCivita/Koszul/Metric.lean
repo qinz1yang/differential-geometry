@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

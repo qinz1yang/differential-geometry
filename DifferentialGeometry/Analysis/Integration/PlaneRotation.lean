@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+
+@[expose] public section
 
 noncomputable section
 

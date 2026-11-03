@@ -1,7 +1,11 @@
-import Mathlib.Tactic
-import Mathlib.Geometry.Euclidean.Projection
-import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
-import Mathlib.MeasureTheory.Covering.Vitali
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Geometry.Euclidean.Projection
+public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+public import Mathlib.MeasureTheory.Covering.Vitali
+
+@[expose] public section
 
 set_option autoImplicit false
 

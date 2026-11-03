@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleAndTracedRegionCollarAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithSpatialWitnessCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleAndTracedRegionCollarAdmissibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithSpatialWitnessCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

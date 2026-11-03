@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksOrientationHandle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksOrientationHandle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksRim
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.WeingartenNorm
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.WeingartenNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

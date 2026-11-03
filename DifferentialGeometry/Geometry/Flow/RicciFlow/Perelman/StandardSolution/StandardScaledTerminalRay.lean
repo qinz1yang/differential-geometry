@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.SegmentScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalRay
-import DifferentialGeometry.Geometry.Metric.CurveScaling
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.SegmentScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalRay
+public import DifferentialGeometry.Geometry.Metric.CurveScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,8 +20,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
   PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth PointedFlowData.t2
   PointedFlowData.sigmaCompact PointedFlowData.t2TangentBundle
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+abbrev StandardScaledTerminalRay.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : NeZero (Module.finrank ℝ StandardScaledTerminalRay.E3) := ⟨by simp⟩
 
 private theorem exists_pointed_convergence_of_seq_eq
     (X Y : PointedRiemannianSeq (𝓡 3)) (h : X = Y)
@@ -34,7 +38,7 @@ private theorem exists_pointed_convergence_of_seq_eq
 
 theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
     (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → StandardScaledTerminalRay.E3)
     {rho : ℝ} (hrho : 0 < rho)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1)
     (hscalar : ∀ r : ℝ, 0 < r → r < rho → ∃ A : ℝ, ∀ᶠ i in atTop,
@@ -142,7 +146,7 @@ theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
     exact mul_nonneg hB.le (hsec x v w)
   obtain ⟨gB, hgBdef, hgB, hgBbase, hblowB, qB, hqB⟩ :=
     L.exists_isometric_segment_scaleMetric hL B hB hrho g hg hgbase hscalarblow
-  let gammaB : ℕ → ℝ → E3 := fun n t => gamma n (t / Real.sqrt B)
+  let gammaB : ℕ → ℝ → StandardScaledTerminalRay.E3 := fun n t => gamma n (t / Real.sqrt B)
   let ell : ℕ → ℝ := fun n => (riemannianEDistOf ((S (f (phi n))).metric (time (f (phi n))))
     (point (f (phi n))) (y (f (phi n)))).toReal
   let ellB : ℕ → ℝ := fun n => Real.sqrt B * ell n

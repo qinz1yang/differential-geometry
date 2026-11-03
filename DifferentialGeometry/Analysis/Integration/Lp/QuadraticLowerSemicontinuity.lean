@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.DoubleDual
-import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
+module
+
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
+
+@[expose] public section
 
 noncomputable section
 

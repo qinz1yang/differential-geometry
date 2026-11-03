@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

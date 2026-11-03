@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

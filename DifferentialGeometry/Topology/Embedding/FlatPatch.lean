@@ -1,5 +1,19 @@
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

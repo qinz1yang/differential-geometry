@@ -1,6 +1,10 @@
-import Mathlib.Topology.VectorBundle.Basic
-import DifferentialGeometry.Topology.FiberBundle.Associated.Topology
-import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+public import DifferentialGeometry.Topology.FiberBundle.Associated.Topology
+public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+
+@[expose] public section
 
 noncomputable section
 

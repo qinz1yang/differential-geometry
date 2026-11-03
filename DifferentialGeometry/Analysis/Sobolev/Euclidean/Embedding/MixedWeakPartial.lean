@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
+
+@[expose] public section
 
 noncomputable section
 

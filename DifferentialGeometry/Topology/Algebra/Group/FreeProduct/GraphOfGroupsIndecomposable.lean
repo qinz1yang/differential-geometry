@@ -1,10 +1,14 @@
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.GroupTheory.HNNExtension
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteCoprodSupport
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
+module
+
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.GroupTheory.HNNExtension
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteCoprodSupport
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 

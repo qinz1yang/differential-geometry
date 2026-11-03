@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 

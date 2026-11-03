@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderScalarConvergence
+module
+
+public import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderScalarConvergence
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
@@ -9,10 +13,10 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardSpatialBlowup.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem scalar_crossing_bound
-    (U : PartialStandardSolution) (y : E3) {a b A C τ : ℝ}
+    (U : PartialStandardSolution) (y : StandardSpatialBlowup.E3) {a b A C τ : ℝ}
     (ha : 0 < a) (hab : a ≤ b) (hτ : τ ≤ a) (hb1 : b < 1) (hA : 0 < A)
     (hdom : Icc a b ⊆ U.domain)
     (hstart : metricScalarAt (U.metric a) y ≤ A)
@@ -37,7 +41,7 @@ private theorem scalar_crossing_bound
 theorem not_standard_scalar_blowup_at_spatial_infinity_of_tendsto
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → E3) (t : ℕ → ℝ)
+    (S : ℕ → StandardSolution) (x : ℕ → StandardSpatialBlowup.E3) (t : ℕ → ℝ)
     (ht : ∀ n, t n ∈ (S n).val.domain ∧ t n < 1) (htend : Tendsto t atTop (𝓝 T))
     (hx : Tendsto (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal)
       atTop atTop) :
@@ -111,7 +115,7 @@ theorem not_standard_scalar_blowup_at_spatial_infinity_of_tendsto
 theorem not_standard_scalar_blowup_at_spatial_infinity
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → E3) (t : ℕ → ℝ)
+    (S : ℕ → StandardSolution) (x : ℕ → StandardSpatialBlowup.E3) (t : ℕ → ℝ)
     (ht : ∀ n, t n ∈ Ico 0 T) (htend : Tendsto t atTop (𝓝 T))
     (hx : Tendsto (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal)
       atTop atTop) :
@@ -127,10 +131,10 @@ theorem standard_uniform_exterior_scalar_bound
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
     ∃ R K : ℝ, 0 < R ∧ 0 < K ∧ ∀ (S : StandardSolution) (t : ℝ),
-      t ∈ Ico 0 T → ∀ x : E3, R ≤ ‖x‖ → metricScalarAt (S.val.metric t) x ≤ K := by
+      t ∈ Ico 0 T → ∀ x : StandardSpatialBlowup.E3, R ≤ ‖x‖ → metricScalarAt (S.val.metric t) x ≤ K := by
   classical
   by_contra hnot
-  have hbad (n : ℕ) : ∃ (S : StandardSolution) (t : ℝ) (x : E3),
+  have hbad (n : ℕ) : ∃ (S : StandardSolution) (t : ℝ) (x : StandardSpatialBlowup.E3),
       t ∈ Ico 0 T ∧ (n : ℝ) + 1 ≤ ‖x‖ ∧ (n : ℝ) + 1 < metricScalarAt (S.val.metric t) x := by
     by_contra h
     apply hnot
@@ -163,7 +167,7 @@ theorem standard_uniform_exterior_scalar_bound
     obtain ⟨n, hn, hnlarge⟩ := (hsmall.and hlarge).exists
     have hs := scalar_abs_le_rm ((S (φ n)).val.metric (t (φ n))) (x (φ n))
     change |metricScalarAt ((S (φ n)).val.metric (t (φ n))) (x (φ n))| ≤
-      (Module.finrank ℝ E3 : ℝ) ^ 2 * Real.sqrt
+      (Module.finrank ℝ StandardSpatialBlowup.E3 : ℝ) ^ 2 * Real.sqrt
         (normSq0S ((S (φ n)).val.metric (t (φ n))) (x (φ n)) 4
           (metricRm04 ((S (φ n)).val.metric (t (φ n))) (x (φ n)))) at hs
     norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at hs

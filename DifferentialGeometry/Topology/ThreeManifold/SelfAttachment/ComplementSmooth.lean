@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Locality
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DirectSmooth
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Locality
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DirectSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -30,7 +34,7 @@ end DifferentialGeometry.Topology.SelfAttachment
 namespace DifferentialGeometry.Topology.SmoothSelfAttachment
 
 universe u v
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ComplementSmooth.E3 := EuclideanSpace ℝ (Fin 3)
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {c d : OrientedBallChart M.toClosedOrientedManifold}
   {hcd : Disjoint (c.chart '' closedBall 0 2) (d.chart '' closedBall 0 2)}
@@ -38,13 +42,13 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {Z : ClosedOrientedManifold.{v} 3}
   (F : ClosedOrientedManifold.OrientedDiffeomorph S.toConnectedClosedOrientedManifold.toClosedOrientedManifold Z)
   {ι : Type*} (b : ι → OrientedBallChart Z)
-  (hb : ∀ i, (b i).chart '' closedBall (0 : E3) 1 ⊆
+  (hb : ∀ i, (b i).chart '' closedBall (0 : ComplementSmooth.E3) 1 ⊆
     range (F.val ∘ SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph))
 
 include hb in
 theorem bandInteriorInclusion_not_mem_closedBall_union (p : SelfAttachment.bandInterior) :
     F.val (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph p) ∉
-      ⋃ i, (b i).chart '' closedBall (0 : E3) 1 := by
+      ⋃ i, (b i).chart '' closedBall (0 : ComplementSmooth.E3) 1 := by
   intro hp
   obtain ⟨i, hi⟩ := mem_iUnion.mp hp
   obtain ⟨x, hx⟩ := hb i hi
@@ -52,51 +56,51 @@ theorem bandInteriorInclusion_not_mem_closedBall_union (p : SelfAttachment.bandI
     c.toBallChart d.toBallChart hcd a.val.toHomeomorph p ⟨x, F.val.injective hx⟩
 
 def bandInteriorComplement (p : SelfAttachment.bandInterior) :
-    {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} :=
+    {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} :=
   ⟨F.val (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph p),
     fun h => S.bandInteriorInclusion_not_mem_closedBall_union F b hb p
       (iUnion_mono (fun _ => image_mono ball_subset_closedBall) h)⟩
 
 variable [Finite ι]
-  (C : SmoothBoundaryAtlas (𝓡 3) 3 {y : Z.Carrier | y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1})
+  (C : SmoothBoundaryAtlas (𝓡 3) 3 {y : Z.Carrier | y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1})
 
 theorem bandInteriorComplement_isLocalDiffeomorph :
-    let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} := C.toChartedSpace
+    let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} := C.toChartedSpace
     IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞ (S.bandInteriorComplement F b hb) := by
   let _ := S.charts
-  let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} := C.toChartedSpace
+  let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} := C.toChartedSpace
   dsimp only
   intro p
-  have hclosed : IsClosed (⋃ i, (b i).chart '' closedBall (0 : E3) 1) :=
+  have hclosed : IsClosed (⋃ i, (b i).chart '' closedBall (0 : ComplementSmooth.E3) 1) :=
     isClosed_iUnion_of_finite fun i => (b i).toBallChart.isCompact_closedBall_image.isClosed
   have hopen := hclosed.isOpen_compl
-  have hsub : (⋃ i, (b i).chart '' closedBall (0 : E3) 1)ᶜ ⊆
-      {y : Z.Carrier | y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} :=
+  have hsub : (⋃ i, (b i).chart '' closedBall (0 : ComplementSmooth.E3) 1)ᶜ ⊆
+      {y : Z.Carrier | y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} :=
     compl_subset_compl.mpr (iUnion_mono fun _ => image_mono ball_subset_closedBall)
   apply C.isLocalDiffeomorphAt_of_subtype_val (f := S.bandInteriorComplement F b hb) (x := p)
     (mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset
       (hopen.mem_nhds (S.bandInteriorInclusion_not_mem_closedBall_union F b hb p)) hsub))
   exact (S.band_localDiffeomorph p).comp (𝓡 3) _ (F.val.isLocalDiffeomorph _)
 
-private def seamBandParameter (p : SelfAttachment.directSeamDomain) : SelfAttachment.bandInterior :=
+def seamBandParameter (p : SelfAttachment.directSeamDomain) : SelfAttachment.bandInterior :=
   ⟨(p.val.1, 1 / 2 - p.val.2), mem_univ _,
     by constructor <;> linarith [p.property.2.1, p.property.2.2]⟩
 
 def directSeamComplement (p : SelfAttachment.directSeamDomain) :
-    {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} :=
+    {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} :=
   S.bandInteriorComplement F b hb (seamBandParameter p)
 
 theorem directSeamComplement_isLocalDiffeomorph :
-    let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} := C.toChartedSpace
+    let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} := C.toChartedSpace
     IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞ (S.directSeamComplement F b hb) := by
   let _ := S.charts
-  let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} := C.toChartedSpace
+  let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} := C.toChartedSpace
   dsimp only
   intro p
-  have hclosed : IsClosed (⋃ i, (b i).chart '' closedBall (0 : E3) 1) :=
+  have hclosed : IsClosed (⋃ i, (b i).chart '' closedBall (0 : ComplementSmooth.E3) 1) :=
     isClosed_iUnion_of_finite fun i => (b i).toBallChart.isCompact_closedBall_image.isClosed
-  have hsub : (⋃ i, (b i).chart '' closedBall (0 : E3) 1)ᶜ ⊆
-      {y : Z.Carrier | y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} :=
+  have hsub : (⋃ i, (b i).chart '' closedBall (0 : ComplementSmooth.E3) 1)ᶜ ⊆
+      {y : Z.Carrier | y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} :=
     compl_subset_compl.mpr (iUnion_mono fun _ => image_mono ball_subset_closedBall)
   apply C.isLocalDiffeomorphAt_of_subtype_val (f := S.directSeamComplement F b hb) (x := p)
     (mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset
@@ -123,9 +127,9 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (F : ClosedOrientedManifold.OrientedDiffeomorph S.toConnectedClosedOrientedManifold.toClosedOrientedManifold Z)
   {ι : Type*} (e : ι → OrientedBallChart M.toClosedOrientedManifold)
   (b : ι → OrientedBallChart Z)
-  (hec : ∀ i x, x ∈ closedBall (0 : E3) 2 → (e i).chart x ∉ c.chart '' closedBall 0 2)
-  (hed : ∀ i x, x ∈ closedBall (0 : E3) 2 → (e i).chart x ∉ d.chart '' closedBall 0 2)
-  (hb : ∀ i x, x ∈ closedBall (0 : E3) 2 →
+  (hec : ∀ i x, x ∈ closedBall (0 : ComplementSmooth.E3) 2 → (e i).chart x ∉ c.chart '' closedBall 0 2)
+  (hed : ∀ i x, x ∈ closedBall (0 : ComplementSmooth.E3) 2 → (e i).chart x ∉ d.chart '' closedBall 0 2)
+  (hb : ∀ i x, x ∈ closedBall (0 : ComplementSmooth.E3) 2 →
     ∃ hx : (e i).chart x ∈ (c.chart '' ball 0 1 ∪ d.chart '' ball 0 1)ᶜ,
       (b i).chart x = F.val (SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph
         ⟨(e i).chart x, hx⟩))
@@ -133,17 +137,17 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
 include hec hed hb in
 theorem coreToBand_mem_ball_union_iff (x : c.toBallChart.DoublePunctured d.toBallChart) :
     F.val (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph x) ∈
-      ⋃ i, (b i).chart '' ball (0 : E3) 1 ↔ x.val ∈ ⋃ i, (e i).chart '' ball (0 : E3) 1 := by
+      ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1 ↔ x.val ∈ ⋃ i, (e i).chart '' ball (0 : ComplementSmooth.E3) 1 := by
   let U : Set (c.toBallChart.DoublePunctured d.toBallChart) :=
-    {y | y.val ∈ ⋃ i, (e i).chart '' ball (0 : E3) 1}
-  have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
+    {y | y.val ∈ ⋃ i, (e i).chart '' ball (0 : ComplementSmooth.E3) 1}
+  have hball : ball (0 : ComplementSmooth.E3) 1 ⊆ closedBall (0 : ComplementSmooth.E3) 2 :=
     ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   have hU (y : c.toBallChart.DoublePunctured d.toBallChart) (hy : y ∈ U) :
       y.val ∉ c.chart '' closedBall 0 2 ∧ y.val ∉ d.chart '' closedBall 0 2 := by
     obtain ⟨i, z, hz, hzy⟩ := mem_iUnion.mp hy
     exact ⟨hzy ▸ hec i z (hball hz), hzy ▸ hed i z (hball hz)⟩
   have heq : F.val (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph x) ∈
-      ⋃ i, (b i).chart '' ball (0 : E3) 1 ↔
+      ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1 ↔
       SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph x ∈
         SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph '' U := by
     constructor
@@ -163,10 +167,10 @@ theorem coreToBand_mem_ball_union_iff (x : c.toBallChart.DoublePunctured d.toBal
 
 variable {K : Set M.Carrier}
   (hK : ∀ x, x ∈ K ↔ x ∉ (c.chart '' ball 0 1 ∪ d.chart '' ball 0 1) ∪
-    ⋃ i, (e i).chart '' ball (0 : E3) 1)
+    ⋃ i, (e i).chart '' ball (0 : ComplementSmooth.E3) 1)
   (C : SmoothBoundaryAtlas (𝓡 3) 3 K)
-  (D : SmoothBoundaryAtlas (𝓡 3) 3 {y : Z.Carrier | y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1})
-  (f : K → {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1})
+  (D : SmoothBoundaryAtlas (𝓡 3) 3 {y : Z.Carrier | y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1})
+  (f : K → {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1})
   (hf : ∀ x : K, ∃ hx,
     (f x).val = F.val (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ⟨x.val, hx⟩))
 
@@ -174,11 +178,11 @@ include hK hec hed hb hf in
 theorem coreToBand_complement_isLocalDiffeomorphAt (x : K)
     (hx : x.val ∈ SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
     let _ : ChartedSpace (EuclideanHalfSpace 3) K := C.toChartedSpace
-    let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} := D.toChartedSpace
+    let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} := D.toChartedSpace
     IsLocalDiffeomorphAt (𝓡∂ 3) (𝓡∂ 3) ∞ f x := by
   let _ := S.charts
   let _ : ChartedSpace (EuclideanHalfSpace 3) K := C.toChartedSpace
-  let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} := D.toChartedSpace
+  let _ : ChartedSpace (EuclideanHalfSpace 3) {y : Z.Carrier // y ∉ ⋃ i, (b i).chart '' ball (0 : ComplementSmooth.E3) 1} := D.toChartedSpace
   dsimp only
   let g : SelfAttachment.coreInterior c.toBallChart d.toBallChart → Z.Carrier :=
     F.val ∘ (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
@@ -193,7 +197,7 @@ theorem coreToBand_complement_isLocalDiffeomorphAt (x : K)
     have hy : y.val ∉ c.chart '' ball 0 1 ∪ d.chart '' ball 0 1 :=
       (SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart y).property
     change ¬(y.val ∈ c.chart '' ball 0 1 ∪ d.chart '' ball 0 1 ∨
-      y.val ∈ ⋃ i, (e i).chart '' ball (0 : E3) 1) ↔ _
+      y.val ∈ ⋃ i, (e i).chart '' ball (0 : ComplementSmooth.E3) 1) ↔ _
     simp only [hy, false_or]
     exact not_congr he.symm
   · intro y hy

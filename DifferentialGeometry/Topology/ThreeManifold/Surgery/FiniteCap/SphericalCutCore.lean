@@ -1,5 +1,9 @@
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Geometry.Neck.RecenteringChart
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Geometry.Neck.RecenteringChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,8 +11,8 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev SphericalCutCore.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev SphericalCutCore.S2 := Metric.sphere (0 : SphericalCutCore.E3) 1
 
 def centralDomain (δ : ℝ) : Set (bufferedCylinder δ) := {q | q.val.2 ∈ Ioo (-1 : ℝ) 1}
 
@@ -19,7 +23,7 @@ theorem isOpen_centralDomain (δ : ℝ) : IsOpen (centralDomain δ) :=
 
 theorem isCompact_closedCentralDomain (δ : ℝ) (hδ : 0 < δ) : IsCompact (closedCentralDomain δ) := by
   rw [Subtype.isCompact_iff]
-  have he : Subtype.val '' closedCentralDomain δ = (univ : Set S2) ×ˢ Icc (-1 : ℝ) 1 := by
+  have he : Subtype.val '' closedCentralDomain δ = (univ : Set SphericalCutCore.S2) ×ˢ Icc (-1 : ℝ) 1 := by
     ext p
     constructor
     · rintro ⟨q, hq, rfl⟩
@@ -45,8 +49,8 @@ def removedSlab (f : bufferedCylinder δ → M) : Set M := f '' centralDomain δ
 def closedSlab (f : bufferedCylinder δ → M) : Set M := f '' closedCentralDomain δ
 
 def cutFaces (hδ : 0 < δ) (f : bufferedCylinder δ → M) : Set M :=
-  range (fun y : S2 => f ⟨(y, -1), offset_mem_bufferedCylinder hδ (by norm_num) y⟩) ∪
-    range (fun y : S2 => f ⟨(y, 1), offset_mem_bufferedCylinder hδ (by norm_num) y⟩)
+  range (fun y : SphericalCutCore.S2 => f ⟨(y, -1), offset_mem_bufferedCylinder hδ (by norm_num) y⟩) ∪
+    range (fun y : SphericalCutCore.S2 => f ⟨(y, 1), offset_mem_bufferedCylinder hδ (by norm_num) y⟩)
 
 theorem isOpen_removedSlab (f : bufferedCylinder δ → M) (hf : _root_.Topology.IsOpenEmbedding f) :
     IsOpen (removedSlab f) := hf.isOpenMap _ (isOpen_centralDomain δ)

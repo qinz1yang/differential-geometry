@@ -1,9 +1,14 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
+public import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+import all DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactComplementaryComponents
-import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactComplementaryComponents
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_smoothSphericalRegion_of_boundary_spheres)
 

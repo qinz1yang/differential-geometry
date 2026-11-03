@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

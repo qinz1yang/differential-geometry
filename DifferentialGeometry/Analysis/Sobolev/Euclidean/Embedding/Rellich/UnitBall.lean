@@ -1,10 +1,12 @@
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
-import DifferentialGeometry.Topology.Order.DiagonalExtraction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
+
+@[expose] public section
 
 noncomputable section
 

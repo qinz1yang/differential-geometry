@@ -1,25 +1,17 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Embedding.FiniteDimension
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Handle.Embedding
-import DifferentialGeometry.Topology.Handle.HalfBallRounding
-import DifferentialGeometry.Topology.Handle.RoundedHalfBall
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
-import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Handle.Embedding
+public import DifferentialGeometry.Topology.Handle.HalfBallRounding
+public import DifferentialGeometry.Topology.Handle.RoundedHalfBall
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+public import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

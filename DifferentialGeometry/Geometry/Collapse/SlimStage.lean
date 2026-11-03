@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
+
+@[expose] public section
 
 set_option autoImplicit false
 

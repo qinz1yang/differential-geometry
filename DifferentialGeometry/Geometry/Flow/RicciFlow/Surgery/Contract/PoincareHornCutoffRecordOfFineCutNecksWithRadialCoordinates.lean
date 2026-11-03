@@ -1,20 +1,20 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordWithRadialCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
 
-open private exists_uniform_selected_neck_retained_append_backward
-  nonempty_incomingBackwardNeck_record_of_selected_restrictions from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordWithRadialCoordinates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
 
-open private incoming_terminal_and_poincareStandardDiscarded_of_retainedEvent_heq
-  RetainedCoreHistory.hasCanonicalCutoffRecords_of_appendEvent_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
+@[expose] public section
 
-open private spatiallyCanonicalBefore_of_incoming_heq derivativeBoundBefore_of_incoming_heq
-  exists_poincareStandardDiscarded_of_retainedEvent_heq_of_spatiallyCanonical from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_uniform_selected_neck_retained_append_backward nonempty_incomingBackwardNeck_record_of_selected_restrictions)
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (incoming_terminal_and_poincareStandardDiscarded_of_retainedEvent_heq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (hasCanonicalCutoffRecords_of_appendEvent_eq)
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (spatiallyCanonicalBefore_of_incoming_heq derivativeBoundBefore_of_incoming_heq exists_poincareStandardDiscarded_of_retainedEvent_heq_of_spatiallyCanonical)
 
 set_option autoImplicit false
 
@@ -494,7 +494,7 @@ open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Me
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance PoincareHornCutoffRecordOfFineCutNecksWithRadialCoordinates.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen_2 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

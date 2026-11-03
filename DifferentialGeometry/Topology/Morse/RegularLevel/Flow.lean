@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
-import DifferentialGeometry.Analysis.ODE.Flow.LevelTransport
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+public import DifferentialGeometry.Analysis.ODE.Flow.LevelTransport
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.ODE
 

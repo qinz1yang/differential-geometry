@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

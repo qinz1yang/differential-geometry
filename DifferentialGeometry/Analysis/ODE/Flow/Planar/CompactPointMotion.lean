@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+@[expose] public section
 
 noncomputable section
 open Set Metric

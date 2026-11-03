@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelZone
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelZone
+public import Mathlib.Data.Int.Star
+
+@[expose] public section
 
 set_option autoImplicit false
 

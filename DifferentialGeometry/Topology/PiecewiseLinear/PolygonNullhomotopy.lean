@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Analysis.Convex.PathConnected
-import DifferentialGeometry.Topology.Homotopy.CyclicLoopMap
-import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Topology.Homotopy.CyclicLoopMap
+public import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
+
+@[expose] public section
 
 open Set
 

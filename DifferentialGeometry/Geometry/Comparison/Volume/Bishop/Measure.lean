@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Exponential
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Exponential
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance : MeasurableSpace E := borel E
+local instance Measure.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem lintegral_paramDensity_expMap_le_of_ricci_nonneg
@@ -54,8 +58,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance Measure.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace E := borel E
+local instance Measure.instBorelSpace_differentialGeometry_1 : BorelSpace E := ⟨rfl⟩
 
 private theorem pole_density_bridge
     (g : SmoothRiemannianMetric I M) (p : M) :

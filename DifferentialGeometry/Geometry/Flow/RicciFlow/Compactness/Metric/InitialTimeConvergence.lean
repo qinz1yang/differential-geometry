@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialMetricTimeBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialMetricTimeBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold

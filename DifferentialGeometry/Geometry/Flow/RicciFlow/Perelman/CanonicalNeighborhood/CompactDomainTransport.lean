@@ -1,7 +1,12 @@
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +22,7 @@ universe u v
 variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
 
-private theorem compactDomain_isImage (U : CompactDomain M)
+theorem compactDomain_isImage (U : CompactDomain M)
     (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
     F.toOpenPartialHomeomorph.IsImage U.carrier (F '' U.carrier) := by
   apply OpenPartialHomeomorph.IsImage.of_image_eq

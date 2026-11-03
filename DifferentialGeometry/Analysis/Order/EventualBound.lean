@@ -1,8 +1,12 @@
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Finset
-import Mathlib.Data.Set.Finite.Range
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+public import Mathlib.Data.Set.Finite.Range
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

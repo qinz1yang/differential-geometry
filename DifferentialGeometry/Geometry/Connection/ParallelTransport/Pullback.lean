@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 

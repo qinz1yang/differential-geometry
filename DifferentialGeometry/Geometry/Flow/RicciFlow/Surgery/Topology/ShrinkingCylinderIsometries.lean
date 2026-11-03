@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinderGauge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Neck.BufferedRotation
-import DifferentialGeometry.Geometry.Neck.Orientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinderGauge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Neck.BufferedRotation
+public import DifferentialGeometry.Geometry.Neck.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +19,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
 
-private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+instance ShrinkingCylinderIsometries.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) = 2 + 1) :=
   ⟨by simp⟩
 

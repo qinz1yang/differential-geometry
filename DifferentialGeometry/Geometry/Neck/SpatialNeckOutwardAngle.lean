@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonTriangleLimit
-import DifferentialGeometry.Geometry.Geodesic.CompleteMetricUnitArm
-import DifferentialGeometry.Geometry.Neck.SpatialNeckBandBounds
-import DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.CompleteMetricUnitArm
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckBandBounds
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -51,7 +54,7 @@ variable [I.Boundaryless] [ConnectedSpace N]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-private local instance outwardAngleC1 : IsManifold I 1 N :=
+local instance outwardAngleC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem outward_comparisonAngle_le (hEnorm : IsMetricNorm (I := I) h)

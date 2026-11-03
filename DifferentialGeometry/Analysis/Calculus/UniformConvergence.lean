@@ -1,9 +1,13 @@
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 noncomputable section
 

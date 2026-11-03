@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Metric.Product
+
+@[expose] public section
 
 noncomputable section
 

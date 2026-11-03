@@ -1,10 +1,14 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+
+@[expose] public section
 
 set_option autoImplicit false
 

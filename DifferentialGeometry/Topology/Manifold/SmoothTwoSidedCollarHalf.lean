@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

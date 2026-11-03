@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 /-!
 # Continuous disks from nullhomotopies

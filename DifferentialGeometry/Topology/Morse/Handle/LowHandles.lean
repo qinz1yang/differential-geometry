@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
-import DifferentialGeometry.Topology.Morse.Handle.IndexOne
-import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
+public import DifferentialGeometry.Topology.Morse.Handle.IndexOne
+public import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

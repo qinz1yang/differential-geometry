@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedDiskRadiusBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWAssembly
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedDiskRadiusBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWAssembly
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

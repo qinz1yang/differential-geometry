@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

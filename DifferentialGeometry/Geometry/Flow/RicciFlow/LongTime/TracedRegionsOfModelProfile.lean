@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HScaleExact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedRegions
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedRegions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+
+@[expose] public section
 
 set_option autoImplicit false
 

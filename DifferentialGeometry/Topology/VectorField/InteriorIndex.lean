@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.Negation
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.VectorField.Index
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Negation
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.VectorField.Index
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set

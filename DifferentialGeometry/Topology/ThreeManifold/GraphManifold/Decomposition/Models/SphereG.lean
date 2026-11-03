@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.FibreG
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereGlobalFaces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.FibreG
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

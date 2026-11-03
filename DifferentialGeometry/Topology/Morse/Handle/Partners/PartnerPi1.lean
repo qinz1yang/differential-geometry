@@ -1,5 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
+public import DifferentialGeometry.Topology.Morse.Level.Retraction
+public import DifferentialGeometry.Topology.Morse.StableManifold.Dimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

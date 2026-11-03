@@ -1,14 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckSourceBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVaryingChartConvergence
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.SpatialNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.NormalizedPullback
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckSourceBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
+public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.NormalizedPullback
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -150,7 +150,7 @@ private local instance terminalOpenSigmaCompact
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
-private local instance pullbackCompleteSpace {E : Type*} [NormedAddCommGroup E]
+local instance TerminalNeckNormalization.pullbackCompleteSpace {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 

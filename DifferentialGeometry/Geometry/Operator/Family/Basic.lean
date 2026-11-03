@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

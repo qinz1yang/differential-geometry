@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.ShortBufferBounds
-import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimCentre
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimChartValueTolerance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimCentre
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimChartValueTolerance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

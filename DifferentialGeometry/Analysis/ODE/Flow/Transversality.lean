@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

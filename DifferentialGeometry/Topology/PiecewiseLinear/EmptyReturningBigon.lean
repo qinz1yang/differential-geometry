@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCurveLevels
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamCrosscuts
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLateralCap
-import DifferentialGeometry.Topology.PiecewiseLinear.ReturningArcComponent
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCurveLevels
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamCrosscuts
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLateralCap
+public import DifferentialGeometry.Topology.PiecewiseLinear.ReturningArcComponent
+
+@[expose] public section
 
 open Set Topology
 

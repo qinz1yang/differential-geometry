@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,9 +20,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance scalingComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance scalingComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance scalingC1 : IsManifold I 1 M :=
+local instance scalingC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem metricCovDerivStep_scaleMetric (g : SmoothRiemannianMetric I M)

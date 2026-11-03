@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+
+@[expose] public section
 
 noncomputable section
 

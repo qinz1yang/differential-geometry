@@ -1,5 +1,8 @@
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

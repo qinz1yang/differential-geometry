@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Differentiability
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Differentiability
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -343,7 +347,7 @@ lemma tensor03Scalar_tensorialAt_W
     simp only [add_apply, ContinuousLinearMap.map_add]
     abel
 
-private noncomputable def tensor03TrilinAt
+noncomputable def tensor03TrilinAt
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     {x : M} (hT : MDiffAtTensor03 T x) (v : TangentSpace I x) :
@@ -371,7 +375,7 @@ private lemma tensor03TrilinAt_apply_extend
   unfold tensor03TrilinAt
   exact mkHom₃_apply _ _ _ hY hZ hW
 
-private noncomputable def tensor03XSlot
+noncomputable def tensor03XSlot
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     {x : M} (hT : MDiffAtTensor03 T x) :

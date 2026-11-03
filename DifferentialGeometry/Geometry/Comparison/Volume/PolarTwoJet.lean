@@ -1,13 +1,20 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-import Mathlib.Data.Finset.Interval
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJet
-import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidual
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJet
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidual
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 

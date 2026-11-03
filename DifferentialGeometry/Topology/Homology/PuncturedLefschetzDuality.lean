@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.PoincareDualityTwoOnePairing
-import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleCohomology
+module
+
+public import DifferentialGeometry.Topology.Homology.PoincareDualityTwoOnePairing
+public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleCohomology
+
+@[expose] public section
 
 noncomputable section
 

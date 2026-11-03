@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

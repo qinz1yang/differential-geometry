@@ -1,7 +1,11 @@
-import Mathlib.Topology.Piecewise
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Instances.AddCircle.Real
-import DifferentialGeometry.Topology.Homotopy.CubePrismImage
+module
+
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import DifferentialGeometry.Topology.Homotopy.CubePrismImage
+
+@[expose] public section
 
 noncomputable section
 

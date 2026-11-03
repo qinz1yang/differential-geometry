@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.SplitIfs
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.SplitIfs
+
+@[expose] public section
 
 section
 

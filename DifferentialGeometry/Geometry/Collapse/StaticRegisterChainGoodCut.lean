@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
-import DifferentialGeometry.Geometry.Fibration.GoodCutChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
+public import DifferentialGeometry.Geometry.Fibration.GoodCutChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues
+
+@[expose] public section
 
 set_option autoImplicit false
 

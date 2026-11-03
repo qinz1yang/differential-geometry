@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+module
+
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+
+@[expose] public section
 
 set_option autoImplicit false
 

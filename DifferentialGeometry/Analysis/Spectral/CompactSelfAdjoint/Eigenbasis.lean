@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import DifferentialGeometry.Analysis.Spectral.CompactSelfAdjoint.Spectrum
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ namespace ContinuousLinearMap
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
 omit [CompleteSpace H] in
-private lemma eigenvalue_ne_zero_of_injective
+lemma eigenvalue_ne_zero_of_injective
     (T : H →L[ℝ] H) (hinj : Function.Injective T)
     (μ : Module.End.Eigenvalues T.toLinearMap) : μ.val ≠ 0 := by
   intro h0
@@ -21,7 +25,7 @@ private lemma eigenvalue_ne_zero_of_injective
     simpa [h0] using hv
   exact hvne (hinj (by simpa using hTv))
 
-private noncomputable def eigenvectorSigmaONB
+noncomputable def eigenvectorSigmaONB
     (T : H →L[ℝ] H) (hT : IsCompactOperator T) (hinj : Function.Injective T)
     (μ : Module.End.Eigenvalues T.toLinearMap) :
     OrthonormalBasis
@@ -32,14 +36,14 @@ private noncomputable def eigenvectorSigmaONB
       (eigenvalue_ne_zero_of_injective T hinj μ)
   stdOrthonormalBasis ℝ (Module.End.eigenspace T.toLinearMap μ.val)
 
-private noncomputable def eigenvectorSigmaVec
+noncomputable def eigenvectorSigmaVec
     (T : H →L[ℝ] H) (hT : IsCompactOperator T) (hinj : Function.Injective T)
     (i : Σ μ : Module.End.Eigenvalues T.toLinearMap,
       Fin (Module.finrank ℝ (Module.End.eigenspace T.toLinearMap μ.val))) : H :=
   ((eigenvectorSigmaONB T hT hinj i.1 i.2 :
     Module.End.eigenspace T.toLinearMap i.1.val) : H)
 
-private theorem eigenvectorSigmaVec_orthonormal
+theorem eigenvectorSigmaVec_orthonormal
     (T : H →L[ℝ] H) (hT : IsCompactOperator T) (hTsym : T.IsSymmetric)
     (hinj : Function.Injective T) :
     Orthonormal ℝ (eigenvectorSigmaVec T hT hinj) := by
@@ -128,7 +132,7 @@ private theorem iSup_eigenvalues_eq_iSup_real
           (fun ν : Module.End.Eigenvalues T.toLinearMap =>
             Module.End.eigenspace T.toLinearMap ν.val) μe
 
-private theorem span_eigenvectorSigmaVec_orthogonal_eq_bot
+theorem span_eigenvectorSigmaVec_orthogonal_eq_bot
     (T : H →L[ℝ] H) (hT : IsCompactOperator T) (hTsym : T.IsSymmetric)
     (hinj : Function.Injective T) :
     (Submodule.span ℝ (Set.range (eigenvectorSigmaVec T hT hinj)))ᗮ = ⊥ := by

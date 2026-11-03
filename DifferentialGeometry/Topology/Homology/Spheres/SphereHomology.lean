@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.MayerVietoris.MayerVietoris
-import DifferentialGeometry.Topology.Homology.Naturality
-import DifferentialGeometry.Topology.Homology.Spheres.SphereTopology
+module
+
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.MayerVietoris
+public import DifferentialGeometry.Topology.Homology.Naturality
+public import DifferentialGeometry.Topology.Homology.Spheres.SphereTopology
+
+@[expose] public section
 
 open CategoryTheory Limits HomologicalComplex AlgebraicTopology
 open scoped ContinuousMap

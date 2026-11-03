@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
-import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
+public import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

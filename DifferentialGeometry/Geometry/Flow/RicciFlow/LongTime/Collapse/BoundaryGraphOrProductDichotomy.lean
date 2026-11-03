@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRestrictedCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
-import DifferentialGeometry.Geometry.Collapse.BoundaryTorusProductGraphPresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollarProductOrSeparation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryTorusProductGraphPresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollarProductOrSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

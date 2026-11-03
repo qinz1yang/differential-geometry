@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeSupportRows
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeSupportRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

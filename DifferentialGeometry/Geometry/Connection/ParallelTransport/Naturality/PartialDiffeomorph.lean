@@ -1,7 +1,23 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Geometry.Connection.OpenTarget
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Connection.OpenTarget
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 

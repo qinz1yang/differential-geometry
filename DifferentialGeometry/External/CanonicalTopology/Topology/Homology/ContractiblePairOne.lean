@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroHomology
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroHomology
+
+@[expose] public section
 
 /-! # The degree-one part of the same contractible-pair computation -/
 

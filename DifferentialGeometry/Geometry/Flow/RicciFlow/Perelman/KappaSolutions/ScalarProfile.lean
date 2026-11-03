@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.ScalarCurvature
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.ScalarCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

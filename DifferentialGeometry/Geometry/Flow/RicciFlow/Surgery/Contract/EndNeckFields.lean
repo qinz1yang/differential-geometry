@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+public import Mathlib.Algebra.Order.Floor.Semifield
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -170,7 +175,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem metricDerivNormSupOn_mono {K : Set M} (hK : IsCompact K) {j k : ℕ} (hjk : j ≤ k)
+theorem metricDerivNormSupOn_mono {K : Set M} (hK : IsCompact K) {j k : ℕ} (hjk : j ≤ k)
     (gk gInf gRef : SmoothRiemannianMetric I M) :
     metricDerivNormSupOn (I := I) K j gk gInf gRef ≤
       metricDerivNormSupOn (I := I) K k gk gInf gRef := by

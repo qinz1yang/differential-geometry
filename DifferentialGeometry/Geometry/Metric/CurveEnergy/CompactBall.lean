@@ -1,13 +1,17 @@
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold Bundle

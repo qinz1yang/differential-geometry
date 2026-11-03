@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
-import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
-import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
+module
+
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
+public import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,11 +16,11 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp [E3]⟩
+abbrev SphereBoundarySimplyConnected.E3 := EuclideanSpace ℝ (Fin 3)
+private instance : Fact (Module.finrank ℝ SphereBoundarySimplyConnected.E3 = 2 + 1) := ⟨by simp [SphereBoundarySimplyConnected.E3]⟩
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
-  [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M] [SimplyConnectedSpace M]
+  [ChartedSpace SphereBoundarySimplyConnected.E3 M] [IsManifold (𝓡 3) ∞ M] [SimplyConnectedSpace M]
 
 theorem simplyConnectedSpace_of_sphere_frontier
     {K : Set M} (hK : closure (interior K) = K)
@@ -49,21 +53,21 @@ theorem simplyConnectedSpace_of_sphere_frontier
   rwa [himage, hK] at hsc
 
 variable {Z : Type*} [TopologicalSpace Z] [T2Space Z]
-  [ChartedSpace E3 Z] [IsManifold (𝓡 3) ∞ Z]
+  [ChartedSpace SphereBoundarySimplyConnected.E3 Z] [IsManifold (𝓡 3) ∞ Z]
 
 theorem simplyConnectedSpace_ball_complement_of_closed_image
-    (b : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 Z ∞)
+    (b : PartialDiffeomorph (𝓡 3) (𝓡 3) SphereBoundarySimplyConnected.E3 Z ∞)
     (F : PartialDiffeomorph (𝓡 3) (𝓡 3) Z M ∞)
-    (hb : closedBall (0 : E3) 1 ⊆ b.source)
-    (hF : (b '' ball (0 : E3) 1)ᶜ ⊆ F.source)
-    (hclosed : IsClosed (F '' (b '' ball (0 : E3) 1)ᶜ)) :
-    SimplyConnectedSpace ((b '' ball (0 : E3) 1)ᶜ : Set Z) := by
-  let K0 := (b '' ball (0 : E3) 1)ᶜ
+    (hb : closedBall (0 : SphereBoundarySimplyConnected.E3) 1 ⊆ b.source)
+    (hF : (b '' ball (0 : SphereBoundarySimplyConnected.E3) 1)ᶜ ⊆ F.source)
+    (hclosed : IsClosed (F '' (b '' ball (0 : SphereBoundarySimplyConnected.E3) 1)ᶜ)) :
+    SimplyConnectedSpace ((b '' ball (0 : SphereBoundarySimplyConnected.E3) 1)ᶜ : Set Z) := by
+  let K0 := (b '' ball (0 : SphereBoundarySimplyConnected.E3) 1)ᶜ
   let K := F '' K0
-  have hopen : IsOpen (b '' ball (0 : E3) 1) :=
+  have hopen : IsOpen (b '' ball (0 : SphereBoundarySimplyConnected.E3) 1) :=
     b.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
       (ball_subset_closedBall.trans hb)
-  have hbint : interior (b '' closedBall (0 : E3) 1) = b '' ball (0 : E3) 1 := by
+  have hbint : interior (b '' closedBall (0 : SphereBoundarySimplyConnected.E3) 1) = b '' ball (0 : SphereBoundarySimplyConnected.E3) 1 := by
     have h := b.toOpenPartialHomeomorph.image_interior_of_subset_source hb
     rw [interior_closedBall _ one_ne_zero] at h
     exact h.symm
@@ -72,13 +76,13 @@ theorem simplyConnectedSpace_ball_complement_of_closed_image
       closure_compl, hbint]
   have hreg : closure (interior K) = K :=
     F.toOpenPartialHomeomorph.closure_interior_image_of_subset_source hF hreg0 hclosed
-  let e0 : sphere (0 : E3) 1 → Z := b ∘ Subtype.val
+  let e0 : sphere (0 : SphereBoundarySimplyConnected.E3) 1 → Z := b ∘ Subtype.val
   have he0 : _root_.Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e0 :=
     DifferentialGeometry.Topology.isSmoothEmbedding_comp_partialDiffeomorph b
-      (isSmoothEmbedding_coe_sphere (E := E3) (n := 2))
+      (isSmoothEmbedding_coe_sphere (E := SphereBoundarySimplyConnected.E3) (n := 2))
       (by rw [Subtype.range_val]; exact sphere_subset_closedBall.trans hb)
   have he0sub : range e0 ⊆ F.source := by
-    change range (b ∘ Subtype.val : sphere (0 : E3) 1 → Z) ⊆ F.source
+    change range (b ∘ Subtype.val : sphere (0 : SphereBoundarySimplyConnected.E3) 1 → Z) ⊆ F.source
     rw [range_comp, Subtype.range_val]
     apply subset_trans ?_ hF
     rw [← frontier_image_ball_of_partialDiffeomorph b hb]
@@ -92,8 +96,8 @@ theorem simplyConnectedSpace_ball_complement_of_closed_image
       hopen.isClosed_compl hclosed
     change F '' frontier K0 = frontier K at hf
     rw [← hf]
-    change F '' frontier (b '' ball (0 : E3) 1)ᶜ =
-      range (F ∘ b ∘ (Subtype.val : sphere (0 : E3) 1 → E3))
+    change F '' frontier (b '' ball (0 : SphereBoundarySimplyConnected.E3) 1)ᶜ =
+      range (F ∘ b ∘ (Subtype.val : sphere (0 : SphereBoundarySimplyConnected.E3) 1 → SphereBoundarySimplyConnected.E3))
     rw [frontier_compl, frontier_image_ball_of_partialDiffeomorph b hb,
       range_comp, range_comp, Subtype.range_val]
   have hsc : SimplyConnectedSpace K := simplyConnectedSpace_of_sphere_frontier hreg e he hfront

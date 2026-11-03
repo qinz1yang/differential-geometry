@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
-import DifferentialGeometry.Topology.Morse.RegularLevel.SublevelIsotopy
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+public import DifferentialGeometry.Topology.Morse.RegularLevel.SublevelIsotopy
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Category.TopCat.Adjunction
-import DifferentialGeometry.Topology.Cell.Coordinates
-import DifferentialGeometry.Topology.Simplex.AttachmentEuler
+module
+
+public import DifferentialGeometry.Topology.Category.TopCat.Adjunction
+public import DifferentialGeometry.Topology.Cell.Coordinates
+public import DifferentialGeometry.Topology.Simplex.AttachmentEuler
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

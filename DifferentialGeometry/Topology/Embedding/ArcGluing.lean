@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

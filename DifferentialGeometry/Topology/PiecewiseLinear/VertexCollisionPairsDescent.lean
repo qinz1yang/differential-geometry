@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexCollisionPairsLift
-import DifferentialGeometry.Topology.Covering.DeckMeet
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCollisionPairsLift
+public import DifferentialGeometry.Topology.Covering.DeckMeet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

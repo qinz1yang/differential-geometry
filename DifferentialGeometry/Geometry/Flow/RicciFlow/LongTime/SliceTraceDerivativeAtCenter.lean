@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopScalarCeiling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

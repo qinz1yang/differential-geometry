@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyTwoSlabLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyScaleSeparation
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyTwoSlabLocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyScaleSeparation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+
+@[expose] public section
 
 noncomputable section
 

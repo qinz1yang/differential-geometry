@@ -1,7 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Analysis.Integration.Measure.HausdorffImage
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffImage
+
+@[expose] public section
 
 set_option autoImplicit false
 

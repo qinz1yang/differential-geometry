@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingInTubeModel
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFillingCylinder
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingInTubeModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFillingCylinder
+
+@[expose] public section
 
 open Set
 

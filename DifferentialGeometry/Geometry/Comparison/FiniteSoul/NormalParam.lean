@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamGlobal
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamGlobal
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
+
+@[expose] public section
 
 set_option autoImplicit false
 

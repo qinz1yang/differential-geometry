@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
-import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
+module
+
+public import DifferentialGeometry.Geometry.Metric.EuclideanCone
+public import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

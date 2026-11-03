@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Topology.Covering.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

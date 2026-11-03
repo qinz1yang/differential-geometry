@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

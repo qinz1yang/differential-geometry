@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.TameBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderJetBounds
-import DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TameLadder
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.TameInterpolation
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.TameBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderJetBounds
+public import DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TameLadder
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

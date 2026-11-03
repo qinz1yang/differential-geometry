@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCurvature
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspDerivativeUniform
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.FiberVolume
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCurvature
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspDerivativeUniform
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.FiberVolume
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
+
+@[expose] public section
 
 set_option autoImplicit false
 

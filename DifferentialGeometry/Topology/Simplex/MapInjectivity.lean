@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Order.WellFounded
-import DifferentialGeometry.Topology.Simplex.Coordinates
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Order.WellFounded
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 namespace Convexity.StdSimplex
 

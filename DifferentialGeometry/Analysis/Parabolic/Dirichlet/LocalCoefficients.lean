@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+
+@[expose] public section
 
 noncomputable section
 

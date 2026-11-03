@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
-import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
+public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

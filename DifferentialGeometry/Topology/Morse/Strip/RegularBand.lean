@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

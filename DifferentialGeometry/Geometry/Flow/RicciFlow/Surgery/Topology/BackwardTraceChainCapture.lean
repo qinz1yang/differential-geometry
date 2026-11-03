@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
-import DifferentialGeometry.Geometry.Metric.ForwardTransfer
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Metric.BallChain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+public import DifferentialGeometry.Geometry.Metric.BallChain
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,12 +20,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp ObservedHistory.initialMetric_inner_le_exp_of_normSq_le BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp ObservedHistory.initialMetric_inner_le_exp_of_normSq_le BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
 
-open private ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
-  RetainedCoreHistory.normSq_stageMetric_le_of_backwardPointTrace_of_final from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (initialMetric_inner_le_exp_of_normSq_le_of_eq_last)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (normSq_stageMetric_le_of_backwardPointTrace_of_final)
 
 section Chain
 

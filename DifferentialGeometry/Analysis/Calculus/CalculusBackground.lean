@@ -1,18 +1,22 @@
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.ConvolutionUniform
-import DifferentialGeometry.Analysis.Calculus.MeasurableSetUniqueDiff
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+module
+
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.ConvolutionUniform
+public import DifferentialGeometry.Analysis.Calculus.MeasurableSetUniqueDiff
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Topology

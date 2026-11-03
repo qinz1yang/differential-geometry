@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpaceApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpaceApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
+
+@[expose] public section
 
 set_option autoImplicit false
 

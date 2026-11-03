@@ -1,6 +1,16 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.ClopenDecomposition
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.ClopenDecomposition
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -58,7 +68,9 @@ def clopenSumSmoothOrientation (o : SmoothOrientation I M) :
     SmoothOrientation I (U ⊕ (⟨(U : Set M)ᶜ, hU.isOpen_compl⟩ : Opens M)) :=
   pullbackSmoothOrientation I I (clopenSumDiffeomorph I U hU)
     (clopenSumDiffeomorph I U hU).contMDiff
-    (fun p => ((clopenSumDiffeomorph I U hU).mfderivToContinuousLinearEquiv (by simp) p).bijective) o
+    (fun p => by
+      rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe (hn := by simp)]
+      exact ((clopenSumDiffeomorph I U hU).mfderivToContinuousLinearEquiv (by simp) p).bijective) o
 
 theorem clopenSumSmoothOrientation_apply (o : SmoothOrientation I M)
     (p : U ⊕ (⟨(U : Set M)ᶜ, hU.isOpen_compl⟩ : Opens M)) :
@@ -77,7 +89,9 @@ theorem clopenSumSmoothOrientation_apply (o : SmoothOrientation I M)
 theorem clopenSumSmoothOrientation_pushforward (o : SmoothOrientation I M)
     (p : U ⊕ (⟨(U : Set M)ᶜ, hU.isOpen_compl⟩ : Opens M)) :
     tangentOrientationEquiv (differentialEquivOfBijective I I (clopenSumDiffeomorph I U hU)
-      (fun x => ((clopenSumDiffeomorph I U hU).mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
+      (fun x => by
+        rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe (hn := by simp)]
+        exact ((clopenSumDiffeomorph I U hU).mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
         ((clopenSumSmoothOrientation I U hU o).val p) = o.val (clopenSumDiffeomorph I U hU p) :=
   pullbackSmoothOrientation_pushforward I I (clopenSumDiffeomorph I U hU)
     (clopenSumDiffeomorph I U hU).contMDiff
@@ -85,7 +99,9 @@ theorem clopenSumSmoothOrientation_pushforward (o : SmoothOrientation I M)
 
 theorem clopenSumSmoothOrientation_symm_preserves (o : SmoothOrientation I M) (p : M) :
     tangentOrientationEquiv (differentialEquivOfBijective I I (clopenSumDiffeomorph I U hU).symm
-      (fun x => ((clopenSumDiffeomorph I U hU).symm.mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
+      (fun x => by
+        rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe (hn := by simp)]
+        exact ((clopenSumDiffeomorph I U hU).symm.mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
         (o.val p) = (clopenSumSmoothOrientation I U hU o).val ((clopenSumDiffeomorph I U hU).symm p) := by
   let D := clopenSumDiffeomorph I U hU
   let e := differentialEquivOfBijective I I D.symm

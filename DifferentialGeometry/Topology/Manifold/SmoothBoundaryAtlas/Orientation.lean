@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,7 @@ private theorem orientation_cast_apply {a b : ℕ} (h : a = b)
   rw [Orientation.reindex_refl]
   rfl
 
-private theorem exists_orientation_pullback
+theorem exists_orientation_pullback
     (O : ManifoldOrientation I M n) :
     let _ := C.toChartedSpace
     let _ := C.isManifold

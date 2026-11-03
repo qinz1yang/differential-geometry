@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

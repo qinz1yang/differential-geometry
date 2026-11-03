@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

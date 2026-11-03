@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MapDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MapDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

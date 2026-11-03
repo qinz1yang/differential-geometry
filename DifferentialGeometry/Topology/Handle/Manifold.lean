@@ -1,11 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import DifferentialGeometry.Topology.Handle.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import DifferentialGeometry.Topology.Handle.Defs
+
+@[expose] public section
 
 open scoped Manifold Topology
 

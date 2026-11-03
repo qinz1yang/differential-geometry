@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import DifferentialGeometry.Geometry.Thurston.OrthogonalCyclicPlane
+module
+
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import DifferentialGeometry.Geometry.Thurston.OrthogonalCyclicPlane
+
+@[expose] public section
 
 set_option autoImplicit false
 

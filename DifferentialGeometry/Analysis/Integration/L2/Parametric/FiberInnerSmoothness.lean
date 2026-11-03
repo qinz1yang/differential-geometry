@@ -1,14 +1,18 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.ContMDiffMap
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.InnerProductSpace.Completion
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerSpeed
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerSpeed
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

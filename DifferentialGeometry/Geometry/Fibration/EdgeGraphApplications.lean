@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.EdgeGraph
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

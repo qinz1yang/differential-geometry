@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.TerminalFaceBalls
-import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSegmentStep
-import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.TerminalFaceBalls
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSegmentStep
+public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
+
+@[expose] public section
 
 open Set Topology
 

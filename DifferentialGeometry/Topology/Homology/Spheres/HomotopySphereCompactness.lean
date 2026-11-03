@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.Noncompact
-import DifferentialGeometry.Topology.Homology.Spheres.CompactZero
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Noncompact
+public import DifferentialGeometry.Topology.Homology.Spheres.CompactZero
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

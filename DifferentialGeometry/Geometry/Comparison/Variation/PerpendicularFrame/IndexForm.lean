@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Field.Pi
-import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalComplement
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalComplement
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrFiniteFlow
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrMaxLevelLimit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFiniteFlow
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMaxLevelLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

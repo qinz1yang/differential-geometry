@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Leibniz
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Leibniz
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

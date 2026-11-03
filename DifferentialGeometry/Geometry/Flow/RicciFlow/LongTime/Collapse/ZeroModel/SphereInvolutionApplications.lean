@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.UnitSphereMetric
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.SphereInvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitSphereMetric
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.SphereInvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitSphereMetric
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

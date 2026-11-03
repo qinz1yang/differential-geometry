@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

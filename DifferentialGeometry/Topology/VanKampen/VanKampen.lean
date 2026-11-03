@@ -4,11 +4,15 @@ Authors: Sebastian Kumar
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Sets.Opens
-import Mathlib.Topology.Subpath
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Sets.Opens
+public import Mathlib.Topology.Subpath
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+
+@[expose] public section
 
 noncomputable section
 

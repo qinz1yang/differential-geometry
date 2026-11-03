@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Implicit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import Mathlib.Analysis.Calculus.ImplicitContDiff
+module
+
+public import Mathlib.Analysis.Calculus.Implicit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

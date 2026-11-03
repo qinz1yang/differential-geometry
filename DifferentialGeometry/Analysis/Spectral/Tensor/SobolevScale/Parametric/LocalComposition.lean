@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
-import DifferentialGeometry.Topology.ContinuousMap.CompactRange
-import DifferentialGeometry.Topology.MetricSpace.DenseExtension
-import DifferentialGeometry.Analysis.Sobolev.Nemytskii.Composition
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
+public import DifferentialGeometry.Analysis.Sobolev.Nemytskii.Composition
+
+@[expose] public section
 
 noncomputable section
 open Manifold Set
@@ -20,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
 
 local notation "I" => 𝓘(ℝ, ℝ)
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
+local instance LocalComposition.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem ccTensorToHs_sub
     (g : SmoothRiemannianMetric I M) (S T : SmoothCcTensor g 0 0) :
@@ -115,11 +117,11 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance LocalComposition.instNeZeroNatFinrankReal_differentialGeometry_1 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private local instance hsNorm (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
+local instance LocalComposition.hsNorm (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
     NormedAddCommGroup (TensorHs g 0 0 1) := TensorHs.instNormedAddCommGroup
-private local instance hsSpace (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
+private local instance LocalComposition.hsSpace (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
     NormedSpace ℝ (TensorHs g 0 0 1) :=
   (TensorHs.instInnerProductSpace (g := g) (r := 0) (s := 0) (σ := 1)).toNormedSpace
 private local instance hsComplete (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :

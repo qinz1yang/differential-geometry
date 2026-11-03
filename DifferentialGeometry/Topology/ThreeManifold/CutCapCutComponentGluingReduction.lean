@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceSpanningTree
-import DifferentialGeometry.Topology.ThreeManifold.CutCapLocalReconstructionReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalSummandCompletionReduction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceSpanningTree
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapLocalReconstructionReduction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalSummandCompletionReduction
+
+@[expose] public section
 
 noncomputable section
 

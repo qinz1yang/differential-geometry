@@ -1,14 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.Collar.Attachment
-import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LeftUnitLaw
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCollaredQuotientGluing
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCoreTubeGluing
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCoreTubeGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +22,7 @@ local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 
-private def bandInclusion (q : Band) : Tube :=
+def bandInclusion (q : Band) : Tube :=
   (q.1, ⟨q.2.val, by constructor <;> linarith [q.2.property.1, q.2.property.2]⟩)
 
 private theorem bandInclusion_injective : Injective bandInclusion := by
@@ -36,10 +30,10 @@ private theorem bandInclusion_injective : Injective bandInclusion := by
   exact Prod.ext (congrArg (fun q : Tube => q.1) h)
     (Subtype.ext (congrArg (fun q : Tube => q.2.val) h))
 
-private theorem continuous_bandInclusion : Continuous bandInclusion :=
+theorem continuous_bandInclusion : Continuous bandInclusion :=
   continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
 
-private def bandEndLevel (side : Bool) : Icc (-1 : ℝ) 1 :=
+def bandEndLevel (side : Bool) : Icc (-1 : ℝ) 1 :=
   if side then ⟨1, by norm_num⟩ else ⟨-1, by norm_num⟩
 
 private theorem bandInclusion_end (side : Bool) (z : S2) :

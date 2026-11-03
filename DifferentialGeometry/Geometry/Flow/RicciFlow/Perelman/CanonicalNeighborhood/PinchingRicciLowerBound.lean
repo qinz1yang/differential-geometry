@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Neck.PinchingDatum
+
+@[expose] public section
 
 set_option autoImplicit false
 

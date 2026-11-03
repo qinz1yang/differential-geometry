@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStep
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStep
+
+@[expose] public section
 
 noncomputable section
 

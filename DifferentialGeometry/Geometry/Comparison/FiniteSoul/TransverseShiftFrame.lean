@@ -1,9 +1,13 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

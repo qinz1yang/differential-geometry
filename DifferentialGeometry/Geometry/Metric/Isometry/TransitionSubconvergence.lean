@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
-import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
-import DifferentialGeometry.Geometry.Metric.Isometry.GeneralEllipticity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Isometry.GeneralEllipticity
+
+@[expose] public section
 
 set_option autoImplicit false
 

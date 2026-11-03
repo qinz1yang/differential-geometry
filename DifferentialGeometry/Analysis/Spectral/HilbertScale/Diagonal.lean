@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
+
+@[expose] public section
 
 noncomputable section
 

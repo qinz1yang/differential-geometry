@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquality
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquality
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Riemannian
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

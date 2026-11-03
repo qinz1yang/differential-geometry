@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import DifferentialGeometry.Topology.LoopSpace.Regular
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import DifferentialGeometry.Topology.LoopSpace.Regular
+
+@[expose] public section
 
 noncomputable section
 

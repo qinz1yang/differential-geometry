@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLocality
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
-import DifferentialGeometry.Geometry.Metric.LocalIsometry
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLocality
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

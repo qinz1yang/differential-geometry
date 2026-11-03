@@ -1,7 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.DuhamelTimeRegularity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

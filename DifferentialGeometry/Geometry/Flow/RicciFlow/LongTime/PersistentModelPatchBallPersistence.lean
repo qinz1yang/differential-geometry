@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenImage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenImage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

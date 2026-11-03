@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
-import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
+public import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

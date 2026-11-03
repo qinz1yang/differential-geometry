@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionSmallness
-import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
-import DifferentialGeometry.Topology.Homology.Excision
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionSmallness
+public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
+public import DifferentialGeometry.Topology.Homology.Excision
+import all DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +17,7 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private noncomputable abbrev AmbientChains (X : TopCat) :
+noncomputable abbrev AmbientChains (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   integerSingularChainComplex X
 
@@ -243,13 +248,13 @@ theorem rightToSmallSingularChainMap_comp_inclusion
       (TopCat.toSSet.map (topologicalSubspaceInclusion W))
   rw [← Functor.map_comp, rightToSmallSingularSubcomplex_comp_inclusion]
 
-private def SmallSimplexFactorsLeftOf
+def SmallSimplexFactorsLeftOf
     (X : TopCat) (V W : Set X) {n : ℕ}
     (s : (smallSingularSubcomplex X V W : SSet) _⦋n⦌) : Prop :=
   ∃ t : (TopCat.toSSet.obj (TopCat.of V)) _⦋n⦌,
     (TopCat.toSSet.map (topologicalSubspaceInclusion V)).app _ t = s.1
 
-private def SmallSimplexFactorsRightOf
+def SmallSimplexFactorsRightOf
     (X : TopCat) (V W : Set X) {n : ℕ}
     (s : (smallSingularSubcomplex X V W : SSet) _⦋n⦌) : Prop :=
   ∃ t : (TopCat.toSSet.obj (TopCat.of W)) _⦋n⦌,
@@ -412,7 +417,7 @@ theorem smallBarycentricSubdivisionPrismComponent_comp_inclusion
     smallBarycentricSubdivisionPrismGenerator_comp_inclusion]
   rw [← Category.assoc, hι]
 
-private noncomputable def smallBarycentricSubdivisionPrismHomOfRel
+noncomputable def smallBarycentricSubdivisionPrismHomOfRel
     (X : TopCat) (V W : Set X) (i j : ℕ)
     (hji : (ComplexShape.down ℕ).Rel j i) :
     (smallSingularChainComplex X V W).X i ⟶
@@ -663,7 +668,7 @@ theorem smallChainsCokernelProjection_comp_subdivisionPrismComponent
               (smallSingularChainInclusion X V W)).f (n + 1)) _) = _
   rw [← Category.assoc, hπ, cokernel.π_desc]
 
-private noncomputable def smallChainsCokernelSubdivisionPrismHomOfRel
+noncomputable def smallChainsCokernelSubdivisionPrismHomOfRel
     (X : TopCat) (V W : Set X) (i j : ℕ)
     (hji : (ComplexShape.down ℕ).Rel j i) :
     (cokernel (smallSingularChainInclusion X V W)).X i ⟶

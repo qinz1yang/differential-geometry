@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.Filter.Basic
-import Mathlib.Topology.Order.LeftRightNhds
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Order.Filter.Basic
+public import Mathlib.Topology.Order.LeftRightNhds
+
+@[expose] public section
 
 set_option autoImplicit false
 

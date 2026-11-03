@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PartialAtlas.Compact
-import DifferentialGeometry.Topology.PiecewiseLinear.ThreeDimensionalChartGluing
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialAtlas.Compact
+public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeDimensionalChartGluing
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold

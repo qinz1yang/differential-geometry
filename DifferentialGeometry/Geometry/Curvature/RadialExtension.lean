@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.TensorExtension
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.TensorExtension
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+
+@[expose] public section
 
 set_option autoImplicit false
 

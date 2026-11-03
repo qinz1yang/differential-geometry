@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceFlux
-import DifferentialGeometry.Geometry.Operator.HessianExtrema
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
-import DifferentialGeometry.Topology.Morse.Riemannian
-import DifferentialGeometry.Analysis.Calculus.Cutoff.FinitePartitionOfUnity
-import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceFlux
+public import DifferentialGeometry.Geometry.Operator.HessianExtrema
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+public import DifferentialGeometry.Topology.Morse.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.FinitePartitionOfUnity
+public import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

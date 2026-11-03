@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.SeedSegment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialNeckExistence
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.SeedSegment
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialNeckExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

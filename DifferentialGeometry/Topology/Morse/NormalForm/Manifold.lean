@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+public import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
+
+@[expose] public section
 
 open scoped Topology Manifold
 

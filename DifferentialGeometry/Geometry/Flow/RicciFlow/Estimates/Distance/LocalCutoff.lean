@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
+
+@[expose] public section
 
 noncomputable section
 

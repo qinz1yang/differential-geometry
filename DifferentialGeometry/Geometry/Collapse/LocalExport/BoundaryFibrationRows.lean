@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
+
+@[expose] public section
 
 set_option autoImplicit false
 

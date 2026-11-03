@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskMorreyAttainment
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskMorreyAttainment
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

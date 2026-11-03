@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.UniformSpace.Ascoli
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSource
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSource
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 

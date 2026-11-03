@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 

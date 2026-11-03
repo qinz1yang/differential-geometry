@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderProduct
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
-import DifferentialGeometry.Geometry.Curvature.UniversalCover
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderProduct
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

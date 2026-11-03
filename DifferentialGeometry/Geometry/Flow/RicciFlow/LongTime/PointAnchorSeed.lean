@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardSlabAnchor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabScalarWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabSeedFirstExit
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Calculus.RealInequalities
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardSlabAnchor
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabScalarWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabSeedFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

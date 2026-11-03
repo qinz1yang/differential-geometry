@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+
+@[expose] public section
 
 set_option autoImplicit false
 

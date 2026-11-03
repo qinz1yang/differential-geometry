@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Cobordism.HCobordism
-import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
-import DifferentialGeometry.Topology.Morse.RoundedSublevel.PuncturedSublevel
+module
+
+public import DifferentialGeometry.Topology.Cobordism.HCobordism
+public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
+public import DifferentialGeometry.Topology.Morse.RoundedSublevel.PuncturedSublevel
+public import DifferentialGeometry.Topology.Cobordism.HomotopySphere
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

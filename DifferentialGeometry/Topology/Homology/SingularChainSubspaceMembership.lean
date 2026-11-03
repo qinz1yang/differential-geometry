@@ -1,9 +1,12 @@
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import DifferentialGeometry.Topology.Homology.IntegralChainMaps
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
+
+@[expose] public section
 
 noncomputable section
 

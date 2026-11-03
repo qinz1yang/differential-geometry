@@ -1,8 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.LinearAlgebra.Basis.Prod
-import Mathlib.LinearAlgebra.Matrix.Block
-import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

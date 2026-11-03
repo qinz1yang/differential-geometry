@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.BackwardBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalarEvolutionRate
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Analysis.ODE.BackwardBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalarEvolutionRate
+
+@[expose] public section
 
 set_option autoImplicit false
 

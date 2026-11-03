@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.Homotopy.EquivUnder
-import DifferentialGeometry.Topology.Morse.Defs
+module
+
+public import DifferentialGeometry.Topology.Attachment.Union
+public import DifferentialGeometry.Topology.Homotopy.EquivUnder
+public import DifferentialGeometry.Topology.Morse.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

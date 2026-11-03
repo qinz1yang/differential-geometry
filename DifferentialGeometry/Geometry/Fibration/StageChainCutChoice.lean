@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBase
-import DifferentialGeometry.Geometry.Fibration.StageChainRemainderCircle
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimClosedComponent
-import DifferentialGeometry.Geometry.Fibration.SlimRemainderExclusion
-import DifferentialGeometry.Geometry.Fibration.DihedralZeroExclusion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBase
+public import DifferentialGeometry.Geometry.Fibration.StageChainRemainderCircle
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimClosedComponent
+public import DifferentialGeometry.Geometry.Fibration.SlimRemainderExclusion
+public import DifferentialGeometry.Geometry.Fibration.DihedralZeroExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

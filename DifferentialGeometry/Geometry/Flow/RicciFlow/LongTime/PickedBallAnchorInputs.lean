@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopSliceScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTerminalSlabDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBall
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopSliceScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTerminalSlabDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.MeasureTheory.Measure.AEMeasurable
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.MeasureTheory.Measure.AEMeasurable
+
+@[expose] public section
 
 noncomputable section
 

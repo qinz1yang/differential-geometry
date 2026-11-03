@@ -1,5 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+
+@[expose] public section
 
 noncomputable section
 

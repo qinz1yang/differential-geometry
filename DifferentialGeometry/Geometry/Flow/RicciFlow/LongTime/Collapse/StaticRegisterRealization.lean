@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
+
+@[expose] public section
 
 set_option autoImplicit false
 

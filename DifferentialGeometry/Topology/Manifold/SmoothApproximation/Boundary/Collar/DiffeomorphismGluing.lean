@@ -1,8 +1,12 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Helpers
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Helpers
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
+
+@[expose] public section
 
 set_option autoImplicit false
 

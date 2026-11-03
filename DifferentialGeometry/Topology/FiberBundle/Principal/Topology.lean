@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Monoid
-import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+module
+
+public import Mathlib.Topology.Algebra.Monoid
+public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+
+@[expose] public section
 
 open Bundle Filter
 open scoped Topology

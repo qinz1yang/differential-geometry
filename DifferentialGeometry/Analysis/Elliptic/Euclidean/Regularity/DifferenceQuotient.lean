@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.WeakSolution
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.IntegralBound
+module
+
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.WeakSolution
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.IntegralBound
+
+@[expose] public section
 
 noncomputable section
 

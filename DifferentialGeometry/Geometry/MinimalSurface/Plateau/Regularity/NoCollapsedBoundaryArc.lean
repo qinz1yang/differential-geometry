@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Algebra.Group.Quotient
-import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundaryUniqueness
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+module
+
+public import Mathlib.Topology.Algebra.Group.Quotient
+public import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundaryUniqueness
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+
+@[expose] public section
 
 noncomputable section
 

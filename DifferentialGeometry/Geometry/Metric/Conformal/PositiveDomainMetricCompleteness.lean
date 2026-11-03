@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
-import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

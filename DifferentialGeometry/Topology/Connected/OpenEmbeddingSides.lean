@@ -1,6 +1,10 @@
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.Connected.ComplementSides
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.Connected.ComplementSides
+public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalCoorientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalCoorientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev BoundaryNormal.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev EC := E2 × ℝ
 
@@ -48,10 +52,10 @@ private theorem deriv_nonpos_of_eventually_ge_on_left
 
 theorem axial_derivative_neg_at_lower_of_slab_avoidance
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (hsource : ∀ p : S2, (p, 0) ∈ A.source)
-    (hzero : ∀ p : S2, (A (p, 0)).2 = 0)
+    (hsource : ∀ p : BoundaryNormal.S2, (p, 0) ∈ A.source)
+    (hzero : ∀ p : BoundaryNormal.S2, (A (p, 0)).2 = 0)
     (havoid : ∀ q ∈ A.source, q.2 ∈ Ioo (0 : ℝ) 1 → (A q).2 ∉ Icc (0 : ℝ) 1)
-    (p : S2) : deriv (fun t => (A (p, t)).2) 0 < 0 := by
+    (p : BoundaryNormal.S2) : deriv (fun t => (A (p, t)).2) 0 < 0 := by
   have hdiff : DifferentiableAt ℝ (fun t => (A (p, t)).2) 0 := by
     apply mdifferentiableAt_iff_differentiableAt.mp
     exact (mdifferentiableAt_snd.comp (p, (0 : ℝ))
@@ -76,10 +80,10 @@ theorem axial_derivative_neg_at_lower_of_slab_avoidance
 
 theorem axial_derivative_neg_at_upper_of_slab_avoidance
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (hsource : ∀ p : S2, (p, 1) ∈ A.source)
-    (hone : ∀ p : S2, (A (p, 1)).2 = 1)
+    (hsource : ∀ p : BoundaryNormal.S2, (p, 1) ∈ A.source)
+    (hone : ∀ p : BoundaryNormal.S2, (A (p, 1)).2 = 1)
     (havoid : ∀ q ∈ A.source, q.2 ∈ Ioo (0 : ℝ) 1 → (A q).2 ∉ Icc (0 : ℝ) 1)
-    (p : S2) : deriv (fun t => (A (p, t)).2) 1 < 0 := by
+    (p : BoundaryNormal.S2) : deriv (fun t => (A (p, t)).2) 1 < 0 := by
   have hdiff : DifferentiableAt ℝ (fun t => (A (p, t)).2) 1 := by
     apply mdifferentiableAt_iff_differentiableAt.mp
     exact (mdifferentiableAt_snd.comp (p, (1 : ℝ))
@@ -113,28 +117,28 @@ theorem axial_derivative_neg_of_closed_slab_overlap
     (hoverlap : (a '' (univ ×ˢ Icc (0 : ℝ) 1)) ∩
       (c '' (univ ×ˢ Icc (0 : ℝ) 1)) ⊆
       (c '' (univ ×ˢ ({0} : Set ℝ))) ∪ (c '' (univ ×ˢ ({1} : Set ℝ))))
-    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞)
-    (hzero : ∀ z : S2, a (z, 0) = c (z, 0))
-    (hone : ∀ z : S2, a (z, 1) = c (f.symm z, 1)) :
-    (∀ z : S2, deriv (fun t => (c.symm (a (z, t))).2) 0 < 0) ∧
-      (∀ z : S2, deriv (fun t => (c.symm (a (z, t))).2) 1 < 0) := by
+    (f : Diffeomorph (𝓡 2) (𝓡 2) BoundaryNormal.S2 BoundaryNormal.S2 ∞)
+    (hzero : ∀ z : BoundaryNormal.S2, a (z, 0) = c (z, 0))
+    (hone : ∀ z : BoundaryNormal.S2, a (z, 1) = c (f.symm z, 1)) :
+    (∀ z : BoundaryNormal.S2, deriv (fun t => (c.symm (a (z, t))).2) 0 < 0) ∧
+      (∀ z : BoundaryNormal.S2, deriv (fun t => (c.symm (a (z, t))).2) 1 < 0) := by
   let A := a.trans c.symm
-  have hA0 (p : S2) : (p, 0) ∈ A.source := by
+  have hA0 (p : BoundaryNormal.S2) : (p, 0) ∈ A.source := by
     refine ⟨ha ⟨mem_univ _, by norm_num⟩, ?_⟩
     change a (p, 0) ∈ c.target
     rw [hzero]
     exact c.map_source' (hc ⟨mem_univ _, by norm_num⟩)
-  have hA1 (p : S2) : (p, 1) ∈ A.source := by
+  have hA1 (p : BoundaryNormal.S2) : (p, 1) ∈ A.source := by
     refine ⟨ha ⟨mem_univ _, by norm_num⟩, ?_⟩
     change a (p, 1) ∈ c.target
     rw [hone]
     exact c.map_source' (hc ⟨mem_univ _, by norm_num⟩)
-  have hzero' (p : S2) : (A (p, 0)).2 = 0 := by
+  have hzero' (p : BoundaryNormal.S2) : (A (p, 0)).2 = 0 := by
     change (c.symm (a (p, 0))).2 = 0
     rw [hzero]
     exact congrArg Prod.snd (c.left_inv' (hc (show (p, 0) ∈ univ ×ˢ Icc (0 : ℝ) 1 from
       ⟨mem_univ _, by norm_num⟩)))
-  have hone' (p : S2) : (A (p, 1)).2 = 1 := by
+  have hone' (p : BoundaryNormal.S2) : (A (p, 1)).2 = 1 := by
     change (c.symm (a (p, 1))).2 = 1
     rw [hone]
     exact congrArg Prod.snd (c.left_inv' (hc (show (f.symm p, 1) ∈ univ ×ˢ Icc (0 : ℝ) 1 from

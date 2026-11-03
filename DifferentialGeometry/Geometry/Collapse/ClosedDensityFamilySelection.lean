@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTailExistence
-import DifferentialGeometry.Geometry.Collapse.ClosedDensityFamilyRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedDensityFamilyRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

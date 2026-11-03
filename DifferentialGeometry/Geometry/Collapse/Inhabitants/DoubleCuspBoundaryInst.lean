@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
-import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
-import Mathlib.Topology.UniformSpace.Uniformizable
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 set_option autoImplicit false
 

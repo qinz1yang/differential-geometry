@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+public import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

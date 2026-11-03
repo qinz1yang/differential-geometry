@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFace
-import DifferentialGeometry.Geometry.Fibration.StageChainZeroBlock
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFace
+public import DifferentialGeometry.Geometry.Fibration.StageChainZeroBlock
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

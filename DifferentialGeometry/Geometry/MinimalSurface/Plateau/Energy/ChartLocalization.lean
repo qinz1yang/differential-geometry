@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+
+@[expose] public section
 
 section
 

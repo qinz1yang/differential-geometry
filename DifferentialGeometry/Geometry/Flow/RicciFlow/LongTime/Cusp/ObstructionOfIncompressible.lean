@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfEnhanced
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutDerivativeBoundsOfEnhanced
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PrescribedCuspMeridianTopExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfEnhanced
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutDerivativeBoundsOfEnhanced
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PrescribedCuspMeridianTopExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

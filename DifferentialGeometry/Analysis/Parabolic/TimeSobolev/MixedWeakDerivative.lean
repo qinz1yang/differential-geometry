@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
+
+@[expose] public section
 
 noncomputable section
 

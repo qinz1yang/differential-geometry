@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratum
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratum
+
+@[expose] public section
 
 set_option autoImplicit false
 

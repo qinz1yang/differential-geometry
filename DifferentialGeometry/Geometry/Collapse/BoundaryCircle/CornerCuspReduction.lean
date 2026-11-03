@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCusp
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZeroReduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCusp
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZeroReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

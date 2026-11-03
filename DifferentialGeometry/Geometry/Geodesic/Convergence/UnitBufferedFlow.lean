@@ -1,4 +1,44 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -98,9 +138,9 @@ theorem bufferedUnitLift_eq_geodesicFlow
   rw [hinit] at hflow
   exact hflow
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+instance UnitBufferedFlow.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private instance realRiemannianContinuous :
+instance UnitBufferedFlow.realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
   isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 

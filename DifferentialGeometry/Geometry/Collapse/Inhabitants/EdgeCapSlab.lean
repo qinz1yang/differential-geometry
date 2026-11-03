@@ -1,6 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Norm
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapFlow
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Norm
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapFlow
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

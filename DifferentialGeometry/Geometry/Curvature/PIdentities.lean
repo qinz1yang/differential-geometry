@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Perm.Subgroup
-import Mathlib.Order.Hom.PowersetCard
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+module
+
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.Order.Hom.PowersetCard
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

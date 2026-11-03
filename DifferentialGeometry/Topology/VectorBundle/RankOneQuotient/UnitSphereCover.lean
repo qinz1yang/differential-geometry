@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
-import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
+module
+
+public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
+public import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

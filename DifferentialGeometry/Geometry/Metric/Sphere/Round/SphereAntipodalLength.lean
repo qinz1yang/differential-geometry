@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereAntipodal
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereAntipodal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ open scoped Manifold ContDiff _root_.Topology ENNReal RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private local instance antipodalSphereDimension :
+local instance antipodalSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

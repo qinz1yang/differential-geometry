@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Metric.Conformal.Operators
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Geometry.Metric.Conformal.Operators
+
+@[expose] public section
 
 set_option autoImplicit false
 

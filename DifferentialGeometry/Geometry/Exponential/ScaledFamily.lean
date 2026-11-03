@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

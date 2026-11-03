@@ -1,6 +1,10 @@
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Components
-import DifferentialGeometry.Analysis.Heat.NormSquared
+module
+
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Components
+public import DifferentialGeometry.Analysis.Heat.NormSquared
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -70,7 +74,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
           raisedRm04CompInFrame (I := I) Rm04 gInv frame t x a b c d := by
   rfl
 
-private def derivProduct5RHS
+def derivProduct5RHS
     (u v w y z du dv dw dy dz : Real) : Real :=
   ((((du * v + u * dv) * w + (u * v) * dw) * y + ((u * v) * w) * dy) * z +
     (((u * v) * w) * y) * dz)

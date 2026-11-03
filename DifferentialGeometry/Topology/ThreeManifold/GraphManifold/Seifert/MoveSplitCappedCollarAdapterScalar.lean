@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +18,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private def collarCompressionBump : ContDiffBump (3 : ℝ) :=
+def collarCompressionBump : ContDiffBump (3 : ℝ) :=
   ⟨3, 4, by norm_num, by norm_num⟩
 
 def collarCompressionVelocity (r : ℝ) : ℝ :=

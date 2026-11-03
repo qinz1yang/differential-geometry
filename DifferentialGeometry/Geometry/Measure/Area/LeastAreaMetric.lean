@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComposition
-import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComposition
+public import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
+
+@[expose] public section
 
 noncomputable section
 

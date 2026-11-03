@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Uniform
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixHdist
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Uniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixHdist
+
+@[expose] public section
 
 set_option autoImplicit false
 

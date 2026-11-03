@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDensityBridge
-import DifferentialGeometry.Analysis.Calculus.Complex.ChordLength
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDensityBridge
+public import DifferentialGeometry.Analysis.Calculus.Complex.ChordLength
+
+@[expose] public section
 
 noncomputable section
 

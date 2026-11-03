@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
+
+@[expose] public section
 
 noncomputable section
 

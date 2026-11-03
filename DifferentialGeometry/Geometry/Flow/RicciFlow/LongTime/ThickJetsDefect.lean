@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Spectral.OperatorTrace
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
+public import DifferentialGeometry.Analysis.Spectral.OperatorTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

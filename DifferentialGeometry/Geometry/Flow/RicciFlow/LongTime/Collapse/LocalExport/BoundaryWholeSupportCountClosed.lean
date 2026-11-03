@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCountClosed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsLocalChartFamilyClosed
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsLocalChartFamilyClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

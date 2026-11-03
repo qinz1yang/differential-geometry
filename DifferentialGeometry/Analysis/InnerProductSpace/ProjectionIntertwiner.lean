@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.InnerProductSpace.NearOneSquareRoot
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.InnerProductSpace.NearOneSquareRoot
+
+@[expose] public section
 
 set_option autoImplicit false
 

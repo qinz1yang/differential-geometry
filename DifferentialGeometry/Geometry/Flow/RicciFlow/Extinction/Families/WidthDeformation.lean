@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidthDeformation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidthDeformation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+
+@[expose] public section
 
 noncomputable section
 

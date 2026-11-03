@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
-import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
-import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
+public import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
+public import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
+
+@[expose] public section
 
 set_option autoImplicit false
 

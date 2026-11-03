@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHessian
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

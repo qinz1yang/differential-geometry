@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
-import DifferentialGeometry.Analysis.Convex.SpacetimeDirectionalDistribution
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+public import DifferentialGeometry.Analysis.Convex.SpacetimeDirectionalDistribution
+
+@[expose] public section
 
 noncomputable section
 

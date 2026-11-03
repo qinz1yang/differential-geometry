@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

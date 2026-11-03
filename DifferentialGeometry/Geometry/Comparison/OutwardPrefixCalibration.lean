@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
-import DifferentialGeometry.Geometry.Comparison.AngleShortening
+module
+
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
+public import DifferentialGeometry.Geometry.Comparison.AngleShortening
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+
+@[expose] public section
 
 noncomputable section
 

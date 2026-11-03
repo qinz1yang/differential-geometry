@@ -1,6 +1,10 @@
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 noncomputable section
 

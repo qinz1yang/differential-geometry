@@ -1,16 +1,10 @@
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkDirections
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelConvexification
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteHomeomorphTower
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
-import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellPush
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+
+@[expose] public section
 
 open Set
 

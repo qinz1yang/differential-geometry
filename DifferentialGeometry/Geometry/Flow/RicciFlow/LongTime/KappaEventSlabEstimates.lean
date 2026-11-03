@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
-import DifferentialGeometry.Analysis.Order.Archimedean
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowMargin
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+public import DifferentialGeometry.Analysis.Order.Archimedean
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowMargin
+
+@[expose] public section
 
 set_option autoImplicit false
 

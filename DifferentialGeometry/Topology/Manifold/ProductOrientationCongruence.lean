@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.ProductOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

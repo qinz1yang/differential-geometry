@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartTest
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryCircleFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryInnermostDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSphereInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexIncidentFacesFinite
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryCircleFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryInnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSphereInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexIncidentFacesFinite
+
+@[expose] public section
 
 open Set Topology
 

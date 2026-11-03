@@ -1,6 +1,9 @@
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFaithfulness
-import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Faithfulness
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Faithfulness
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

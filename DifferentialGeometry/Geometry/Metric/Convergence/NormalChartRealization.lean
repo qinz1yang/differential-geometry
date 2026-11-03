@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.PointedAtlasRealization
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.PointedAtlasRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

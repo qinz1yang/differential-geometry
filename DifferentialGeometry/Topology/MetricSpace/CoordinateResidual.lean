@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Normed.Lp.CoordinateCorrection
-import DifferentialGeometry.Topology.MetricSpace.ResidualCorrection
+module
+
+public import DifferentialGeometry.Analysis.Normed.Lp.CoordinateCorrection
+public import DifferentialGeometry.Topology.MetricSpace.ResidualCorrection
+
+@[expose] public section
 
 set_option autoImplicit false
 

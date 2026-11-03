@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

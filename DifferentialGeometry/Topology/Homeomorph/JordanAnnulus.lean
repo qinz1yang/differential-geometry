@@ -3,11 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.ClosedBall.AnnulusHomeomorph
-import DifferentialGeometry.Topology.Homeomorph.CircleIsotopy
-import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
-import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.AnnulusHomeomorph
+public import DifferentialGeometry.Topology.Homeomorph.CircleIsotopy
+public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
+public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+
+@[expose] public section
 
 open Set Metric Schoenflies
 open DifferentialGeometry.Topology

@@ -1,6 +1,10 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
+module
+
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
+
+@[expose] public section
 
 /-!
 # Moser Regularized Profiles

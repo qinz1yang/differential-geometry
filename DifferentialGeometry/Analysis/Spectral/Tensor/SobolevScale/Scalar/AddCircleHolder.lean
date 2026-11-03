@@ -1,10 +1,31 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
-import DifferentialGeometry.Analysis.Integration.Measure.AddCircle
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
-import DifferentialGeometry.Analysis.Sobolev.AddCircle.Holder
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Sobolev.AddCircle.Holder
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.ProperAction.Basic
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.Instances.ZMultiples
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 

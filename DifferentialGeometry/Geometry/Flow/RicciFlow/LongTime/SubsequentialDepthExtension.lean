@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

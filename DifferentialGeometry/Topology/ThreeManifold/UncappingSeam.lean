@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +18,7 @@ local notation "Sphere" => Metric.sphere (0 : E3) 1
 local notation "Annulus" => Sphere × Icc (1 / 4 : ℝ) 1
 local notation "Collar" => ConnectedSumQuotient.CollarDomain
 
-private def seamRadius (side : Bool) (t : ConnectedSumQuotient.collarInterval) : Icc (1 / 4 : ℝ) 1 :=
+def seamRadius (side : Bool) (t : ConnectedSumQuotient.collarInterval) : Icc (1 / 4 : ℝ) 1 :=
   ⟨max 1 (1 + (if side then -t.val else t.val)) / 4, by
     have hlo : (1 : ℝ) ≤ max 1 (1 + (if side then -t.val else t.val)) := le_max_left _ _
     have hhi : max 1 (1 + (if side then -t.val else t.val)) ≤ (4 : ℝ) := by
@@ -46,7 +50,7 @@ private theorem seamRadius_zero (side : Bool) (t : ConnectedSumQuotient.collarIn
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
-private def seamSidePoint (a : T.Index) (side : Bool) (p : Collar) :
+def seamSidePoint (a : T.Index) (side : Bool) (p : Collar) :
     ((⋃ b, (C.capBallChart b).chart '' ball (0 : E3) 1)ᶜ : Set N.Carrier) :=
   C.puncturedCappingHomeomorph (adjunctionCell (capAnnuliBoundaryInclusion (T := T))
     C.capAnnuliAttachingMap ⟨(a, side), -p.1, seamRadius side p.2⟩)

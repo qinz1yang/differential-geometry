@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +26,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance ScalarPositivity.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 private theorem exists_positive_scalar_time
     {T : Real} (hT : 0 < T) (u : Real → M → Real)

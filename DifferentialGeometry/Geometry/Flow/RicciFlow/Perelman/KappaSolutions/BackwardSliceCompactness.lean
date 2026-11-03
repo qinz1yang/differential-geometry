@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCurvatureDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerBlowdown
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCurvatureDerivatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerBlowdown
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceInjectivity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,9 +24,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance compactnessTopology : TopologicalSpace F.M := F.topology
-private local instance compactnessCharted : ChartedSpace H F.M := F.charted
-private local instance compactnessSmooth : IsManifold I ∞ F.M := F.smooth
+local instance BackwardSliceCompactness.compactnessTopology : TopologicalSpace F.M := F.topology
+local instance BackwardSliceCompactness.compactnessCharted : ChartedSpace H F.M := F.charted
+local instance BackwardSliceCompactness.compactnessSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance compactnessT2 : T2Space F.M := F.t2
 private local instance compactnessSigma : SigmaCompactSpace F.M := F.sigmaCompact
 

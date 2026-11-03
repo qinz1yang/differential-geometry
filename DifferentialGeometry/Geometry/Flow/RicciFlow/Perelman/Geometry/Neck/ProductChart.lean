@@ -1,8 +1,11 @@
-import Mathlib.Topology.MetricSpace.Completion
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Manifold.ProductChartGluing
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.MetricSpace.CompletionTendsto
+module
+
+public import Mathlib.Topology.MetricSpace.Completion
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Topology.Manifold.ProductChartGluing
+public import DifferentialGeometry.Topology.MetricSpace.CompletionTendsto
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

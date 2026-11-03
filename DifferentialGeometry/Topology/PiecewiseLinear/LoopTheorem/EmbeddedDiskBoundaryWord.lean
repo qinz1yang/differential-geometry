@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LoopSpace.CircleDegree
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
+
+@[expose] public section
 
 open Set Topology
 

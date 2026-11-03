@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.EuclideanAngularObstruction
-import DifferentialGeometry.Geometry.Comparison.FiniteAnglePattern
-import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EuclideanAngularObstruction
+public import DifferentialGeometry.Geometry.Comparison.FiniteAnglePattern
+public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
+
+@[expose] public section
 
 set_option autoImplicit false
 

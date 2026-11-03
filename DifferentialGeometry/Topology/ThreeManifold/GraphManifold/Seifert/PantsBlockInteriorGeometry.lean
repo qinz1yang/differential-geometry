@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldQuotientDiffeomorphism
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldQuotientDiffeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
-import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
-import DifferentialGeometry.Geometry.Comparison.FiniteEuclideanComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
+public import DifferentialGeometry.Geometry.Comparison.FiniteEuclideanComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

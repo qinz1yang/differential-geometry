@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
-import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
+
+@[expose] public section
 
 set_option autoImplicit false
 

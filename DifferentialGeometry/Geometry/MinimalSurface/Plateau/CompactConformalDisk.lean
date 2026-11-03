@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactHomogeneousRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence.Compact
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MetricCompleteness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SelectedConformalDisk
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactHomogeneousRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence.Compact
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MetricCompleteness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SelectedConformalDisk
+
+@[expose] public section
 
 noncomputable section
 

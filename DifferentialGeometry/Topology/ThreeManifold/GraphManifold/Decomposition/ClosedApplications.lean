@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCertificate
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCertificate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
+
+@[expose] public section
 
 set_option autoImplicit false
 

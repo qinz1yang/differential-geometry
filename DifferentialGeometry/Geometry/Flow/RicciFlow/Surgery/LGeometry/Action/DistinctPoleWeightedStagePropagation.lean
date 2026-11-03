@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.WithTopPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainmentPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.WithTopPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainmentPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,8 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-open private lowerSemicontinuous_variable_positive_affine_map from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lowerSemicontinuous_variable_positive_affine_map)
 
 private theorem weighted_infimum_antitone_on_fixed_regular_stage
     (a₀ : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)

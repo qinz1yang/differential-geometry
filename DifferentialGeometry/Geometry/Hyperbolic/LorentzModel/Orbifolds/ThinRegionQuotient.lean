@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
-import DifferentialGeometry.Topology.GroupAction.Quotient
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+public import DifferentialGeometry.Topology.GroupAction.Quotient
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,7 +68,7 @@ local notation "P" => endStabilizer hn Γ S
 local notation "QP" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMap.subAction hn P)
 local notation "πP" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMap.subAction hn P))
 
-private def stabilizerQuotientMap : C(QP, Q) := by
+def stabilizerQuotientMap : C(QP, Q) := by
   let := EquivariantMap.subAction hn Γ
   let := EquivariantMap.subAction hn P
   exact (ContinuousMap.id (HUpper n)).orbitQuotientMap

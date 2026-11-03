@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereGenerator
-import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereGenerator
+public import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
+
+@[expose] public section
 
 noncomputable section
 
@@ -69,7 +73,7 @@ theorem integralSingularConeThreeSpherePairing_boundary (b : (integralSingularCh
     exact halg _ _ _ _ _ h
   exact LinearMap.congr_fun heq b
 
-private theorem integralSingularConeThreeSpherePairing_range_le_ker :
+theorem integralSingularConeThreeSpherePairing_range_le_ker :
     LinearMap.range (integralSingularBoundaryToCycles 2 X) ≤
       ((integralSingularConeThreeSpherePairing x).comp
         (Submodule.subtype (integralSingularCycles 2 X))).ker := by

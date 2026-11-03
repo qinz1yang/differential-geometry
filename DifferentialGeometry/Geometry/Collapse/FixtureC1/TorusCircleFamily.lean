@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusRank
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleChart
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCount
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusRank
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleChart
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCount
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

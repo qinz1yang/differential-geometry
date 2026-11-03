@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerApplications
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularContactControl
-import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeRims
-import DifferentialGeometry.Topology.PiecewiseLinear.MatchingAnnularBand
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularContactControl
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeRims
+public import DifferentialGeometry.Topology.PiecewiseLinear.MatchingAnnularBand
+
+@[expose] public section
 
 open Set
 

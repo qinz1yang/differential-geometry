@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

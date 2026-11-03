@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Convex.SegmentGerm
-import DifferentialGeometry.Topology.Planar.CornerNormalization
-import DifferentialGeometry.Topology.Planar.PolygonCorners
+module
+
+public import DifferentialGeometry.Analysis.Convex.SegmentGerm
+public import DifferentialGeometry.Topology.Planar.CornerNormalization
+public import DifferentialGeometry.Topology.Planar.PolygonCorners
+
+@[expose] public section
 
 open Set
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

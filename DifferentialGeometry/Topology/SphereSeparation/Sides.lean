@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.Defs
-import DifferentialGeometry.Topology.Separation.ComplementPair
-import DifferentialGeometry.Topology.Separation.Sides
+module
+
+public import DifferentialGeometry.Topology.Separation.ComplementPair
+public import DifferentialGeometry.Topology.Separation.Sides
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

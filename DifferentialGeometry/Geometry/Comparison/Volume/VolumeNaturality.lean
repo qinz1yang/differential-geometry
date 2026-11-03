@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance VolumeNaturality.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private lemma chartLIntegral_indicator_le

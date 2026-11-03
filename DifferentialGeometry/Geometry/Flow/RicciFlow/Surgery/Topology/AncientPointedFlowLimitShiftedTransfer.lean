@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReferenceChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTransfer
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
-import DifferentialGeometry.Topology.Sequences.ExceptionalSetApproximation
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReferenceChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTransfer
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
+public import DifferentialGeometry.Topology.Sequences.ExceptionalSetApproximation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

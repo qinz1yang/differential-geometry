@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
+
+@[expose] public section
 
 set_option autoImplicit false
 

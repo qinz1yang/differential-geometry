@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewSideEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OldReduce
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathDrift
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewSideEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OldReduce
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathDrift
+
+@[expose] public section
 
 set_option autoImplicit false
 

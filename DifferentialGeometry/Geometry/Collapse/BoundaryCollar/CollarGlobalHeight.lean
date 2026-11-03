@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

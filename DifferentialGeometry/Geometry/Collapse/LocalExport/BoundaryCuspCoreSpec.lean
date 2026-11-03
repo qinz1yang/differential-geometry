@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
+public import DifferentialGeometry.Topology.Ehresmann.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

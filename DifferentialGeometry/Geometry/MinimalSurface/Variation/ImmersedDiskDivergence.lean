@@ -1,25 +1,27 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Topology.Piecewise
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
-import DifferentialGeometry.Analysis.InnerProductSpace.Conormal
-import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
+public import DifferentialGeometry.Analysis.InnerProductSpace.Conormal
+public import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -1364,7 +1366,7 @@ theorem uniqueMDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
     linarith
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
-private theorem injective_restrict_of_closedHalfDisk
+theorem injective_restrict_of_closedHalfDisk
     {U : ℂ → M} {p r : ℝ}
     (hi : ∀ z ∈ closedHalfDisk p r,
       Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (closedHalfDisk p r) z))

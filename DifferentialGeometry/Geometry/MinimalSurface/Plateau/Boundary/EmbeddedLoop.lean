@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
-import DifferentialGeometry.Geometry.Metric.LoopEmbedding
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+public import DifferentialGeometry.Geometry.Metric.LoopEmbedding
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

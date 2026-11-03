@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Connected.TwoComponentPartition
-import DifferentialGeometry.Topology.Manifold.IntervalReflection
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
+public import DifferentialGeometry.Topology.Manifold.IntervalReflection
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import DifferentialGeometry.Analysis.Convex.Hyperbolic
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import DifferentialGeometry.Analysis.Convex.Hyperbolic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+
+@[expose] public section
 
 set_option autoImplicit false
 

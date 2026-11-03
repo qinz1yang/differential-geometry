@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Basic.Finite.Defs
-import DifferentialGeometry.Topology.Covering.CoveringMap
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Basic.Finite.Defs
+public import DifferentialGeometry.Topology.Covering.UniversalCover
+
+@[expose] public section
 
 open Set Function
 open scoped Topology

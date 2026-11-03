@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.Calculus.SmoothMax
+public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
+public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

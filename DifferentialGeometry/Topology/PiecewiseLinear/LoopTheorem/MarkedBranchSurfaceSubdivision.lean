@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneTubeCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchSurfaceCharts
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneTubeCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchSurfaceCharts
+
+@[expose] public section
 
 open Set
 

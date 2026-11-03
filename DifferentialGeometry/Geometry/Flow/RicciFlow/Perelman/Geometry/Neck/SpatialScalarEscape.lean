@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBandEscape
-import DifferentialGeometry.Topology.Compactness.SublevelEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBandEscape
+public import DifferentialGeometry.Topology.Compactness.SublevelEscape
+
+@[expose] public section
 
 open Set Manifold Filter
 open scoped Manifold ContDiff

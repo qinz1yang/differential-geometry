@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Topology.Maps.Proper
+module
+
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.Maps.Proper
+
+@[expose] public section
 
 noncomputable section
 

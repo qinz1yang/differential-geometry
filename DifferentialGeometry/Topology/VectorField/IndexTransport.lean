@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.Index
+module
+
+public import DifferentialGeometry.Topology.VectorField.Index
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set

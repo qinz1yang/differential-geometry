@@ -1,6 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteCapPositiveTensor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteOldMetric
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteRetainedPositiveMap
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteCapPositiveTensor
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteOldMetric
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteRetainedPositiveMap
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +22,9 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev AgreementE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev AgreementIC := (𝓡 2).prod 𝓘(ℝ)
-private def controlledInclusion {A B r : ℝ} (hA : 0 < A) (hAB : 2 * A < B) (hstatic : r ≤ B) :
+abbrev AgreementE3 := EuclideanSpace ℝ (Fin 3)
+abbrev AgreementIC := (𝓡 2).prod 𝓘(ℝ)
+def controlledInclusion {A B r : ℝ} (hA : 0 < A) (hAB : 2 * A < B) (hstatic : r ≤ B) :
     positiveCuttingCylinder r → openCylinder B :=
   Opens.inclusion (le_trans (positiveCuttingCylinder_subset_insertion hA hstatic)
     (insertionCylinder_le_original hAB))
@@ -34,7 +48,7 @@ variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ} (w : CanonicalStaticInsertionWitn
 variable (hstatic : r ≤ δ⁻¹)
 local notation "AgreementPatch" => finiteCapRestrictedNeighborhood transitionEnd_pos hδ f hf hdisj b r
 local notation "AgreementOld" => finiteRetainedInteriorOpens transitionEnd_pos hδ f hf hdisj R
-private def oldOverlapPoint (q : AgreementPatch)
+def oldOverlapPoint (q : AgreementPatch)
     (hq : q.val ∈ finiteCoreInterior transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     AgreementOld := by

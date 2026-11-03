@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

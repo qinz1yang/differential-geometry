@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -18,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
-private instance sphereModel_neZero :
+instance Intrinsic.sphereModel_neZero :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
   rw [finrank_euclideanSpace_fin]
   infer_instance

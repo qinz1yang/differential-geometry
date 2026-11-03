@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.PeripheralGroups
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.PeripheralGroups
+
+@[expose] public section
 
 noncomputable section
 

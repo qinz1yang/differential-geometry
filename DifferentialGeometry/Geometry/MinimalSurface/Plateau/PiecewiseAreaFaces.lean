@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaEstimate
-import DifferentialGeometry.Analysis.Integration.Measure.DisjointUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.NullIntersection
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaEstimate
+public import DifferentialGeometry.Analysis.Integration.Measure.DisjointUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullIntersection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

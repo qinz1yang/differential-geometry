@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,15 +18,15 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Sphere" => Metric.sphere (0 : E3) 1
 local notation "PI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
-private local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 private local instance cellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
-private local instance sphereDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance sphereDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
-private theorem exists_capInteriorChart (b : T.Boundary)
+theorem exists_capInteriorChart (b : T.Boundary)
     (B : ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) :
     ∃ φ : _root_.PartialDiffeomorph (𝓡 3) (𝓡 3) E3 N.Carrier ∞,
       φ.source = ball 0 1 ∧

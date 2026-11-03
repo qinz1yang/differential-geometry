@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
+
+@[expose] public section
 
 set_option autoImplicit false
 

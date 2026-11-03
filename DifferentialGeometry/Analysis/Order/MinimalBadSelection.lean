@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Order.MinimalBad
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Order.MinimalBad
+
+@[expose] public section
 
 set_option autoImplicit false
 

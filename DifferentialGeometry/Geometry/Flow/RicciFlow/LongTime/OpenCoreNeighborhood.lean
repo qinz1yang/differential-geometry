@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

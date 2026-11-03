@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ConeDistanceTriangle
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConeDistanceTriangle
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -51,7 +55,7 @@ theorem exists_positive_of_ne_tip {x : EuclideanCone Y} (hx : x ≠ tip) :
   | none => exact (hx rfl).elim
   | some x => exact ⟨x.1, x.2, rfl⟩
 
-private def coneDist [PseudoMetricSpace Y] : EuclideanCone Y → EuclideanCone Y → ℝ
+def coneDist [PseudoMetricSpace Y] : EuclideanCone Y → EuclideanCone Y → ℝ
   | none, none => 0
   | none, some y => y.1
   | some x, none => x.1

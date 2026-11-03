@@ -1,10 +1,63 @@
-import DifferentialGeometry.Topology.Handle.SphereDisk
-import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
-import DifferentialGeometry.Topology.Surface.Recognition.DiskSide
-import DifferentialGeometry.Topology.Surface.Recognition.RoundedHeight
-import DifferentialGeometry.Topology.Surface.Recognition.SphereModelChange
-import DifferentialGeometry.Topology.Surface.Recognition.SublevelCollarDisk
+module
+
+public import DifferentialGeometry.Topology.Handle.SphereDisk
+public import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskSide
+public import DifferentialGeometry.Topology.Surface.Recognition.RoundedHeight
+public import DifferentialGeometry.Topology.Surface.Recognition.SphereModelChange
+public import DifferentialGeometry.Topology.Surface.Recognition.SublevelCollarDisk
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

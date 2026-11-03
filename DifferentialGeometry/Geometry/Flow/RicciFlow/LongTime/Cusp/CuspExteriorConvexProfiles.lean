@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorConvexity
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorConvexity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

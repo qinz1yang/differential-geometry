@@ -1,9 +1,13 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.Topology.Quotient.Cardinality
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.Quotient.Cardinality
+
+@[expose] public section
 
 noncomputable section
 

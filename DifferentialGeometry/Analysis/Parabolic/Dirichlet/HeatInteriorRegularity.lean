@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSecondDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatNirenbergEnergy
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalDivergence
-import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSecondDerivative
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatNirenbergEnergy
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalDivergence
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+import all Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerPolygons
+module
+
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerPolygons
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarCoordinateBound
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
-import DifferentialGeometry.Geometry.Collapse.BoundaryStagedEdgeCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRequestAssignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarCoordinateBound
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRequestAssignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

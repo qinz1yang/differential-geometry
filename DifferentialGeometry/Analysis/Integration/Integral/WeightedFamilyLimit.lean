@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Integration.intervalIntegral
 

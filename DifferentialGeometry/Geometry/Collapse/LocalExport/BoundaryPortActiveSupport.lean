@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink
+
+@[expose] public section
 
 set_option autoImplicit false
 

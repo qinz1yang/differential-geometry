@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedFillingCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianDiskNormalization
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianGraphClass
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedFillingCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianDiskNormalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianGraphClass
+
+@[expose] public section
 
 open Set
 

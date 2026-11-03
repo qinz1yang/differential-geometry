@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestrictionBack
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestrictionBack
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import DifferentialGeometry.Topology.Homotopy.EquivUnder
+module
+
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Topology.Homotopy.EquivUnder
+
+@[expose] public section
 
 noncomputable section
 

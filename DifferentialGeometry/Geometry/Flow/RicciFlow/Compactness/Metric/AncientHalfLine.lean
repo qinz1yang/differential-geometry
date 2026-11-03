@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+
+@[expose] public section
 
 set_option autoImplicit false
 

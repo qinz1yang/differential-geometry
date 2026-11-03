@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

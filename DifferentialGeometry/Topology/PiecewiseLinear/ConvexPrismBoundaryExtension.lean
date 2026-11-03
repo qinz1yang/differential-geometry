@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexRadialExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexRadialExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.Product
+
+@[expose] public section
 
 open Set Topology
 

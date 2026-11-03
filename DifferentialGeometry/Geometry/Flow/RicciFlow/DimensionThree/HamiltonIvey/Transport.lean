@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Isometry
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Metric.TensorInner.Naturality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

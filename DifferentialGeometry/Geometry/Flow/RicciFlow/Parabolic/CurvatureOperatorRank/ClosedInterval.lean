@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSource
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
-import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank.ClosedInterval
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSource
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
+
+@[expose] public section
 
 noncomputable section
 

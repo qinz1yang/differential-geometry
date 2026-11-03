@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+module
+
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

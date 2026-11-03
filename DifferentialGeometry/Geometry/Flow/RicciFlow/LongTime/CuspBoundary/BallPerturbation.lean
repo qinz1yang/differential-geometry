@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Curvature
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Curvature
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

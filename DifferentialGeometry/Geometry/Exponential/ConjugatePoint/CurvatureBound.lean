@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.BoundaryValue
-import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Frame
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Framed
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.BoundaryValue
+public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Frame
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.Framed
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff

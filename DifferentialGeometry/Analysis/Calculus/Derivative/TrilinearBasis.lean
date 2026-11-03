@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+@[expose] public section
 
 set_option autoImplicit false
 

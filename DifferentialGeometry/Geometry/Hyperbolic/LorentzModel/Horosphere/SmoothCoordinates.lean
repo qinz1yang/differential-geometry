@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Coordinates
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Coordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+
+@[expose] public section
 
 noncomputable section
 
@@ -77,7 +81,7 @@ private theorem contMDiff_horizontal (m : ℕ) (r : ℕ∞ω) :
   have hs := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin m => ℝ)).symm.contDiff.contMDiff.comp hraw
   exact (contMDiff_height m r).smul hs
 
-private theorem contMDiff_coordsEquiv (m : ℕ) (r : ℕ∞ω) :
+theorem contMDiff_coordsEquiv (m : ℕ) (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
       ((𝓘(ℝ, Horizontal m)).prod 𝓘(ℝ, ℝ)) r
       (fun x : HUpper (m + 1) => (horizontal x, (⟨height x, height_pos x⟩ : P))) := by
@@ -87,7 +91,7 @@ private theorem contMDiff_coordsEquiv (m : ℕ) (r : ℕ∞ω) :
     exact contMDiff_height m r
   exact (contMDiff_horizontal m r).prodMk hh
 
-private theorem contMDiff_ofCoords (m : ℕ) (r : ℕ∞ω) :
+theorem contMDiff_ofCoords (m : ℕ) (r : ℕ∞ω) :
     ContMDiff ((𝓘(ℝ, Horizontal m)).prod 𝓘(ℝ, ℝ))
       𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) r
       (fun p : Horizontal m × P => ofCoords p.1 p.2.val p.2.property) := by

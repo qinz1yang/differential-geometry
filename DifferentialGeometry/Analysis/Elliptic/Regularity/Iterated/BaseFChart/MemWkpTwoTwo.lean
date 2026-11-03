@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.IdentificationSecondOrder
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.IdentificationSecondOrder
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

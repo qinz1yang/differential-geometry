@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.ContMDiffMap
-import Mathlib.Topology.FiberBundle.Constructions
-import Mathlib.Topology.VectorBundle.Constructions
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import Mathlib.Topology.FiberBundle.Constructions
+public import Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

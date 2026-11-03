@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartPullback
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartPullback
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +29,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletWeakChartPullback.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 omit [CompactSpace M] in

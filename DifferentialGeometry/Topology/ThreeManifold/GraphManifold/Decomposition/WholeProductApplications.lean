@@ -1,4 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.WholeProduct
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Topology.Flow.Circle
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Flow.Circle
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff

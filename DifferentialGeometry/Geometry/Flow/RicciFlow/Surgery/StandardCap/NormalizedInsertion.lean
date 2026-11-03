@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
-import DifferentialGeometry.Geometry.Neck.InsertionInput
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
+public import DifferentialGeometry.Geometry.Neck.InsertionInput
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,17 +13,17 @@ open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topo
 open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev NormalizedInsertion.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev NormalizedInsertion.S2 := Metric.sphere (0 : NormalizedInsertion.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev Retained (δ : ℝ) := S2 × Ico (0 : ℝ) δ⁻¹
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev NormalizedInsertion.Retained (δ : ℝ) := NormalizedInsertion.S2 × Ico (0 : ℝ) δ⁻¹
+private local instance : Fact (Module.finrank ℝ NormalizedInsertion.E3 = 2 + 1) := ⟨by simp⟩
 
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) :=
+local instance NormalizedInsertion.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace NormalizedInsertion.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+local instance NormalizedInsertion.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
@@ -29,7 +33,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-def positiveRetainedMap (d : normalizedDatum g x₀ δ k) : Retained δ → M :=
+def positiveRetainedMap (d : normalizedDatum g x₀ δ k) : NormalizedInsertion.Retained δ → M :=
   fun q => d.controlledMap ⟨(q.1, q.2.val),
     ⟨by linarith [inv_pos.mpr d.precision_pos, q.2.property.1], q.2.property.2⟩⟩
 
@@ -49,7 +53,7 @@ theorem positiveSideInsertionMetric_normalization (d : normalizedDatum g x₀ δ
   simp only [positiveSideInsertionMetric, scaleMetric_inner]
   rw [← mul_assoc, mul_inv_cancel₀ d.scalar_pos.ne', one_mul]
 
-theorem positiveRetainedMap_apply (d : normalizedDatum g x₀ δ k) (q : Retained δ) :
+theorem positiveRetainedMap_apply (d : normalizedDatum g x₀ δ k) (q : NormalizedInsertion.Retained δ) :
     d.positiveRetainedMap q = d.map ⟨(q.1, q.2.val), ⟨by
       change -δ⁻¹ - 1 < q.2.val
       linarith [inv_pos.mpr d.precision_pos, q.2.property.1], by
@@ -57,7 +61,7 @@ theorem positiveRetainedMap_apply (d : normalizedDatum g x₀ δ k) (q : Retaine
       linarith [q.2.property.2]⟩⟩ := rfl
 
 private def retainedIntoControlled (d : normalizedDatum g x₀ δ k) :
-    Retained δ → openCylinder δ⁻¹ :=
+    NormalizedInsertion.Retained δ → openCylinder δ⁻¹ :=
   fun q => ⟨(q.1, q.2.val),
     ⟨by linarith [inv_pos.mpr d.precision_pos, q.2.property.1], q.2.property.2⟩⟩
 
@@ -84,7 +88,7 @@ theorem positiveSideInsertionMetric_retained (d : normalizedDatum g x₀ δ k)
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
     let hB := inv_pos.mpr d.precision_pos
     letI := halfClosedIntervalChartedSpace hB
-    ∀ (q : Retained δ) (v w : TangentSpace IR q),
+    ∀ (q : NormalizedInsertion.Retained δ) (v w : TangentSpace IR q),
       (d.positiveSideInsertionMetric hA hAB).inner
         (adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB) q)
         (mfderiv IR (𝓡 3)
@@ -103,7 +107,7 @@ theorem positiveSideInsertionMetric_retained (d : normalizedDatum g x₀ δ k)
   have hρ : ContMDiff IR IC ∞ ρ := d.retainedIntoControlled_smooth
   have hcoord (u : TangentSpace IR q) :
       mfderiv IR IC ρ q u =
-        mfderiv IR IC (fun p : Retained δ => (p.1, p.2.val)) q u := by
+        mfderiv IR IC (fun p : NormalizedInsertion.Retained δ => (p.1, p.2.val)) q u := by
     have hh := mfderiv_comp q
       ((contMDiff_subtype_val (I := IC) (U := openCylinder δ⁻¹) (n := ∞)).mdifferentiableAt (by decide))
       (hρ.mdifferentiableAt (by decide))
@@ -112,7 +116,7 @@ theorem positiveSideInsertionMetric_retained (d : normalizedDatum g x₀ δ k)
   have htotal (u : TangentSpace IR q) :
       mfderiv IR I d.positiveRetainedMap q u =
         mfderiv IC I d.controlledMap (ρ q)
-          (mfderiv IR IC (fun p : Retained δ => (p.1, p.2.val)) q u) := by
+          (mfderiv IR IC (fun p : NormalizedInsertion.Retained δ => (p.1, p.2.val)) q u) := by
     have hh := mfderiv_comp q (d.controlledMap_smooth.mdifferentiableAt (by decide))
       (hρ.mdifferentiableAt (by decide))
     have hu := congrArg (fun D => D u) hh
@@ -127,7 +131,7 @@ theorem positiveSideInsertionMetric_cap_of_inner (d : normalizedDatum g x₀ δ 
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
     let hB := inv_pos.mpr d.precision_pos
     letI := closedBallChartedSpace transitionEnd_pos
-    ∀ (x : {x : E3 // ‖x‖ ≤ transitionEnd}), ‖x.val‖ < conformalRadius (-7 * A / 4) →
+    ∀ (x : {x : NormalizedInsertion.E3 // ‖x‖ ≤ transitionEnd}), ‖x.val‖ < conformalRadius (-7 * A / 4) →
       ∀ (v w : TangentSpace (𝓡∂ 3) x),
       (d.positiveSideInsertionMetric hA hAB).inner
         (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x)
@@ -136,8 +140,8 @@ theorem positiveSideInsertionMetric_cap_of_inner (d : normalizedDatum g x₀ δ 
         (mfderiv (𝓡∂ 3) (𝓡 3)
           (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x w) =
       ((1 - Real.sqrt δ) / metricScalarAt g x₀) * metric.inner x.val
-        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : E3 // ‖x‖ ≤ transitionEnd} → E3) x v)
-        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : E3 // ‖x‖ ≤ transitionEnd} → E3) x w) := by
+        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : NormalizedInsertion.E3 // ‖x‖ ≤ transitionEnd} → NormalizedInsertion.E3) x v)
+        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : NormalizedInsertion.E3 // ‖x‖ ≤ transitionEnd} → NormalizedInsertion.E3) x w) := by
   let := closedBallChartedSpace transitionEnd_pos
   dsimp only
   intro x hx v w

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MixedWeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MixedWeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +28,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance WeakGradientTimeRegularity.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv

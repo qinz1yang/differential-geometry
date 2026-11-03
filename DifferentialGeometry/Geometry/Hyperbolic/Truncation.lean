@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import DifferentialGeometry.Topology.Manifold.SphereOrientationIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import DifferentialGeometry.Topology.Manifold.SphereOrientationIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module
@@ -12,7 +16,7 @@ variable (f : Diffeomorph (𝓡 2) (𝓡 2)
   (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
   (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
 
-private abbrev uniqueSphereFiber (y : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
+abbrev uniqueSphereFiber (y : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     Unique {x : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 // f x = y} where
   default := ⟨f.symm y, f.apply_symm_apply y⟩
   uniq := by
@@ -95,24 +99,24 @@ theorem sphereDiffeomorphDegree_eq_one_iff_isotopy :
   exact (sphereDiffeomorphDegree_eq_one_iff f v).trans
     (sphere_isotopy_iff_positive_radial_derivative f v).symm
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := sphere (0 : E3) 1
+private abbrev SphereDiffeomorphDegree.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev S2 := sphere (0 : SphereDiffeomorphDegree.E3) 1
 
-private noncomputable def e3Basis : Basis (Fin 3) ℝ E3 :=
+private noncomputable def e3Basis : Basis (Fin 3) ℝ SphereDiffeomorphDegree.E3 :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
 
-private theorem e3Basis_det_apply (v : Fin 3 → E3) :
+private theorem e3Basis_det_apply (v : Fin 3 → SphereDiffeomorphDegree.E3) :
     e3Basis.det v = Matrix.det (fun i j : Fin 3 => (v j) i) :=
   Module.Basis.det_apply (e := e3Basis) v
 
-private theorem hasFDerivAt_norm_e3 {x : E3} (hx : x ≠ 0) :
-    HasFDerivAt (fun v : E3 => ‖v‖) (innerSL ℝ ((‖x‖)⁻¹ • x)) x := by
-  have hsq : HasFDerivAt (fun v : E3 => ‖v‖ ^ 2) (2 • innerSL ℝ x) x :=
+private theorem hasFDerivAt_norm_e3 {x : SphereDiffeomorphDegree.E3} (hx : x ≠ 0) :
+    HasFDerivAt (fun v : SphereDiffeomorphDegree.E3 => ‖v‖) (innerSL ℝ ((‖x‖)⁻¹ • x)) x := by
+  have hsq : HasFDerivAt (fun v : SphereDiffeomorphDegree.E3 => ‖v‖ ^ 2) (2 • innerSL ℝ x) x :=
     (hasStrictFDerivAt_norm_sq x).hasFDerivAt
   have hsqrt : HasDerivAt Real.sqrt (1 / (2 * Real.sqrt (‖x‖ ^ 2))) (‖x‖ ^ 2) :=
     Real.hasDerivAt_sqrt (pow_ne_zero 2 (norm_ne_zero_iff.mpr hx))
   have hcomp := hsqrt.hasFDerivAt.comp x hsq
-  have hfun : (Real.sqrt ∘ fun v : E3 => ‖v‖ ^ 2) = fun v : E3 => ‖v‖ := by
+  have hfun : (Real.sqrt ∘ fun v : SphereDiffeomorphDegree.E3 => ‖v‖ ^ 2) = fun v : SphereDiffeomorphDegree.E3 => ‖v‖ := by
     funext v
     exact Real.sqrt_sq (norm_nonneg v)
   rw [hfun] at hcomp
@@ -128,33 +132,33 @@ private theorem hasFDerivAt_norm_e3 {x : E3} (hx : x ≠ 0) :
   exact hcomp
 
 private theorem hasFDerivAt_unitVecPush
-    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞) {x : E3} (hx : x ≠ 0) :
-    HasFDerivAt (fun z : E3 => (f (ConnectedSumQuotient.unitVecFun z) : E3))
-      (fderiv ℝ (fun z : E3 => (f (ConnectedSumQuotient.unitVecFun z) : E3)) x) x :=
+    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞) {x : SphereDiffeomorphDegree.E3} (hx : x ≠ 0) :
+    HasFDerivAt (fun z : SphereDiffeomorphDegree.E3 => (f (ConnectedSumQuotient.unitVecFun z) : SphereDiffeomorphDegree.E3))
+      (fderiv ℝ (fun z : SphereDiffeomorphDegree.E3 => (f (ConnectedSumQuotient.unitVecFun z) : SphereDiffeomorphDegree.E3)) x) x :=
   ConnectedSumQuotient.hasFDerivAt_pushCoe f hx
 
 private theorem fderiv_unitVecPush_self
-    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞) {x : E3} (hx : x ≠ 0) :
-    fderiv ℝ (fun z : E3 => (f (ConnectedSumQuotient.unitVecFun z) : E3)) x
+    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞) {x : SphereDiffeomorphDegree.E3} (hx : x ≠ 0) :
+    fderiv ℝ (fun z : SphereDiffeomorphDegree.E3 => (f (ConnectedSumQuotient.unitVecFun z) : SphereDiffeomorphDegree.E3)) x
       ((‖x‖)⁻¹ • x) = 0 :=
   ConnectedSumQuotient.fderiv_pushCoe_self f hx
 
 private theorem fderiv_unitVecPush_dIncl
-    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞) {x : E3} (hx : x ≠ 0)
+    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞) {x : SphereDiffeomorphDegree.E3} (hx : x ≠ 0)
     (b : TangentSpace (𝓡 2) (ConnectedSumQuotient.unitVecFun x)) :
-    fderiv ℝ (fun z : E3 => (f (ConnectedSumQuotient.unitVecFun z) : E3)) x
+    fderiv ℝ (fun z : SphereDiffeomorphDegree.E3 => (f (ConnectedSumQuotient.unitVecFun z) : SphereDiffeomorphDegree.E3)) x
         (Geometry.dIncl (ConnectedSumQuotient.unitVecFun x) b) =
       (‖x‖)⁻¹ • Geometry.dIncl (f (ConnectedSumQuotient.unitVecFun x))
         (mfderiv (𝓡 2) (𝓡 2) f (ConnectedSumQuotient.unitVecFun x) b) :=
   ConnectedSumQuotient.fderiv_pushCoe_dIncl f hx b
 
 private theorem hasFDerivAt_sphereRadialExtension
-    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞) {x : E3} (hx : x ≠ 0) :
+    (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞) {x : SphereDiffeomorphDegree.E3} (hx : x ≠ 0) :
     HasFDerivAt (sphereRadialExtension ⇑f)
-      (‖x‖ • fderiv ℝ (fun z : E3 => (f (ConnectedSumQuotient.unitVecFun z) : E3)) x
+      (‖x‖ • fderiv ℝ (fun z : SphereDiffeomorphDegree.E3 => (f (ConnectedSumQuotient.unitVecFun z) : SphereDiffeomorphDegree.E3)) x
         + (innerSL ℝ ((‖x‖)⁻¹ • x)).smulRight
-            (f (ConnectedSumQuotient.unitVecFun x) : E3)) x := by
-  have h1 : HasFDerivAt (fun v : E3 => ‖v‖) (innerSL ℝ ((‖x‖)⁻¹ • x)) x :=
+            (f (ConnectedSumQuotient.unitVecFun x) : SphereDiffeomorphDegree.E3)) x := by
+  have h1 : HasFDerivAt (fun v : SphereDiffeomorphDegree.E3 => ‖v‖) (innerSL ℝ ((‖x‖)⁻¹ • x)) x :=
     hasFDerivAt_norm_e3 hx
   have h2 := hasFDerivAt_unitVecPush f hx
   have h := h1.smul h2
@@ -171,12 +175,12 @@ private theorem det_fderiv_sphereRadialExtension_pos_of_preservesOrientation
     (f : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞)
     (hf : f.preservesOrientation (DifferentialGeometry.sphereOrientation 2 (by norm_num))
       (DifferentialGeometry.sphereOrientation 2 (by norm_num)))
-    {x : E3} (hx : x ≠ 0) :
+    {x : SphereDiffeomorphDegree.E3} (hx : x ≠ 0) :
     0 < (fderiv ℝ (sphereRadialExtension ⇑f) x).toLinearMap.det := by
-  let L : E3 →L[ℝ] E3 :=
-    ‖x‖ • fderiv ℝ (fun z : E3 => (f (ConnectedSumQuotient.unitVecFun z) : E3)) x
+  let L : SphereDiffeomorphDegree.E3 →L[ℝ] SphereDiffeomorphDegree.E3 :=
+    ‖x‖ • fderiv ℝ (fun z : SphereDiffeomorphDegree.E3 => (f (ConnectedSumQuotient.unitVecFun z) : SphereDiffeomorphDegree.E3)) x
       + (innerSL ℝ ((‖x‖)⁻¹ • x)).smulRight
-          (f (ConnectedSumQuotient.unitVecFun x) : E3)
+          (f (ConnectedSumQuotient.unitVecFun x) : SphereDiffeomorphDegree.E3)
   have hL : HasFDerivAt (sphereRadialExtension ⇑f) L x := hasFDerivAt_sphereRadialExtension f hx
   rw [hL.fderiv]
   let o : ManifoldOrientation (𝓡 2) S2 2 := DifferentialGeometry.sphereOrientation 2 (by norm_num)
@@ -213,16 +217,16 @@ private theorem det_fderiv_sphereRadialExtension_pos_of_preservesOrientation
     (DifferentialGeometry.sphereOrientation_characterization 2 (by norm_num)
       (f (ConnectedSumQuotient.unitVecFun x)) c).mp
       (hmapc.symm.trans (hf (ConnectedSumQuotient.unitVecFun x)))
-  let xframe : Fin 3 → E3 := fun j => Fin.cases (ConnectedSumQuotient.unitVecFun x : E3)
+  let xframe : Fin 3 → SphereDiffeomorphDegree.E3 := fun j => Fin.cases (ConnectedSumQuotient.unitVecFun x : SphereDiffeomorphDegree.E3)
     (fun k => Geometry.dIncl (ConnectedSumQuotient.unitVecFun x) (b k)) j
-  let rframe : Fin 3 → E3 := fun j =>
-    Fin.cases (f (ConnectedSumQuotient.unitVecFun x) : E3)
+  let rframe : Fin 3 → SphereDiffeomorphDegree.E3 := fun j =>
+    Fin.cases (f (ConnectedSumQuotient.unitVecFun x) : SphereDiffeomorphDegree.E3)
       (fun k => Geometry.dIncl (f (ConnectedSumQuotient.unitVecFun x)) (c k)) j
   have hframe : ∀ j : Fin 3, L (xframe j) = rframe j := by
     intro j
     refine Fin.cases ?_ ?_ j
     · dsimp only [xframe, rframe, L, Fin.cases_zero]
-      rw [show ((ConnectedSumQuotient.unitVecFun x : S2) : E3) = (‖x‖)⁻¹ • x from
+      rw [show ((ConnectedSumQuotient.unitVecFun x : S2) : SphereDiffeomorphDegree.E3) = (‖x‖)⁻¹ • x from
         ConnectedSumQuotient.coe_unitVecFun_eq hx]
       simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
         innerSL_apply_apply]

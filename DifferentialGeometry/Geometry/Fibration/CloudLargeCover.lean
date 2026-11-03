@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
-import DifferentialGeometry.Geometry.Fibration.EdgeSupportLink
-import DifferentialGeometry.Geometry.Metric.LargeCloudCoverBindings
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
+public import DifferentialGeometry.Geometry.Fibration.EdgeSupportLink
+public import DifferentialGeometry.Geometry.Metric.LargeCloudCoverBindings
+
+@[expose] public section
 
 set_option autoImplicit false
 

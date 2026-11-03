@@ -1,55 +1,30 @@
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Geometry.Manifold.DerivationBundle
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.RingTheory.Derivation.Lie
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeLinear
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TensorRS
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.RankOneTwo
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -74,7 +49,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
 private local instance sourceC1_O43 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-private local instance targetC1_O43 : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
+local instance targetC1_O43 : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 
 def bilinearTensor02 (B : E →L[ℝ] E →L[ℝ] ℝ) : Tensor0SModel 2 ℝ E :=
   ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap.comp B).uncurryLeft

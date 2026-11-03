@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.Matrix.PosDef
-import DifferentialGeometry.Geometry.Metric.Duality
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import DifferentialGeometry.Geometry.Metric.Scaling
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

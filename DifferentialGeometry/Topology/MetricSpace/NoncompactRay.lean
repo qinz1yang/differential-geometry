@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+@[expose] public section
 
 set_option autoImplicit false
 

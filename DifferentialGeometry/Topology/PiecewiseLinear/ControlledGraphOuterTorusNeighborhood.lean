@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphCore
-import DifferentialGeometry.Topology.PiecewiseLinear.OuterTorusCarriers
-import DifferentialGeometry.Topology.PiecewiseLinear.SourceRimTori
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphCore
+public import DifferentialGeometry.Topology.PiecewiseLinear.OuterTorusCarriers
+public import DifferentialGeometry.Topology.PiecewiseLinear.SourceRimTori
+
+@[expose] public section
 
 open Set Topology
 

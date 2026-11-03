@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCornerSection
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCornerSection
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 

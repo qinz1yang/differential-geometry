@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRicci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRicciFirstExit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRicci
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRicciFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

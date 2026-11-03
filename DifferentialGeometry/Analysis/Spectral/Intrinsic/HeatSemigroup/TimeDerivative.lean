@@ -1,11 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
-import DifferentialGeometry.Analysis.Calculus.ExpBounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
+public import DifferentialGeometry.Analysis.Calculus.ExpBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -141,7 +144,7 @@ theorem abstractSpectralSemigroupDeriv_repr_apply (b : HilbertBasis ι ℝ X)
     · simp [hji, Ne.symm hji]
   rw [heq, tsum_ite_eq]
 
-private theorem abstractSpectralSemigroupDeriv_map_add (b : HilbertBasis ι ℝ X)
+theorem abstractSpectralSemigroupDeriv_map_add (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 < t)
     (v w : X) :
     abstractSpectralSemigroupDeriv b lam t (v + w) =
@@ -169,7 +172,7 @@ private theorem abstractSpectralSemigroupDeriv_map_add (b : HilbertBasis ι ℝ 
         abstractSpectralSemigroupDeriv_repr_apply b hlam ht,
         abstractSpectralSemigroupDeriv_repr_apply b hlam ht]
 
-private theorem abstractSpectralSemigroupDeriv_map_smul (b : HilbertBasis ι ℝ X)
+theorem abstractSpectralSemigroupDeriv_map_smul (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 < t)
     (c : ℝ) (v : X) :
     abstractSpectralSemigroupDeriv b lam t (c • v) =

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
-import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
-import DifferentialGeometry.Topology.LevelSet.HalfSpace
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
+public import DifferentialGeometry.Topology.LevelSet.HalfSpace
+public import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Variational
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.LpIdentity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Variational
+
+@[expose] public section
 
 noncomputable section
 

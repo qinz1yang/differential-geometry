@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraSkeleton
-import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgePath
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraSkeleton
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgePath
+
+@[expose] public section
 
 open Set
 

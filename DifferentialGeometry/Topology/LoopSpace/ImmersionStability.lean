@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.Periodic.Immersion
-import DifferentialGeometry.Analysis.Calculus.ProdWithin
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
-import DifferentialGeometry.Topology.LoopSpace.Regular
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Immersion
+public import DifferentialGeometry.Analysis.Calculus.ProdWithin
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+public import DifferentialGeometry.Topology.LoopSpace.Regular
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.FiniteSpan
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Critical.Span
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Local
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.FiniteSpan
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Critical.Span
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Local
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
@@ -27,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance GalerkinSpan.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 theorem galerkin_span
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

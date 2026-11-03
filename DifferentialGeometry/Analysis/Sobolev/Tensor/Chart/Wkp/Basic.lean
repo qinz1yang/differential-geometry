@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

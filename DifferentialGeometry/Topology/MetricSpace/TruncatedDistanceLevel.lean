@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 

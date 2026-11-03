@@ -1,4 +1,8 @@
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -6,7 +10,7 @@ namespace DifferentialGeometry.Topology
 
 open Set _root_.Topology
 
-private lemma mem_iff_of_preimage_image_eq {X Q : Type*} {q : X → Q} {U : Set X}
+lemma mem_iff_of_preimage_image_eq {X Q : Type*} {q : X → Q} {U : Set X}
     (hsat : q ⁻¹' (q '' U) = U) (x : X) : x ∈ U ↔ q x ∈ q '' U := by
   constructor
   · intro hx

@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
-import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
-import DifferentialGeometry.Analysis.LinearAlgebra.HyperplaneInterpolation
-import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
+public import DifferentialGeometry.Analysis.LinearAlgebra.HyperplaneInterpolation
+public import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

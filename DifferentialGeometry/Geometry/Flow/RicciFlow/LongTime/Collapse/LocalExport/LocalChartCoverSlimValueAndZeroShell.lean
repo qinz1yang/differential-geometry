@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
-import DifferentialGeometry.Geometry.Collapse.ZeroShellAlignmentConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverSlimValue
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverSlimValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

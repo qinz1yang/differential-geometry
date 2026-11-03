@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UniformSpace.UniformConvergence
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+module
+
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 noncomputable section
 

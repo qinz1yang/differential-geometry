@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalPath.Decomposition
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.TameBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.PathLowerBounds
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.FirstOrderBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalPath.Decomposition
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.TameBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.PathLowerBounds
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.SobolevBounds
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

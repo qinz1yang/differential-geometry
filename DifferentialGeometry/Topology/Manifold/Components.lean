@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+
+@[expose] public section
 
 noncomputable section
 

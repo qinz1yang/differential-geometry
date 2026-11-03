@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
-import DifferentialGeometry.Topology.Maps.OpenMap
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
+public import DifferentialGeometry.Topology.Maps.OpenMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

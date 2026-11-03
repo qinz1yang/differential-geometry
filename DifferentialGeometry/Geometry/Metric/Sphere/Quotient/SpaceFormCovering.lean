@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
+
+@[expose] public section
 
 set_option autoImplicit false
 

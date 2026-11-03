@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.OffSupport
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.CutoffGradient
-import DifferentialGeometry.Analysis.Schauder.Holder.Cutoff
+module
+
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.OffSupport
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.CutoffGradient
+public import DifferentialGeometry.Analysis.Schauder.Holder.Cutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

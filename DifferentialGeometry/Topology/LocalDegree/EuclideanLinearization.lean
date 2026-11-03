@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Group.Int.Units
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
-import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
+module
+
+public import Mathlib.Algebra.Group.Int.Units
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+public import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

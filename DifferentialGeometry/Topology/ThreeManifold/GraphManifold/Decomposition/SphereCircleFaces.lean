@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdgeBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleBase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdgeBase
+
+@[expose] public section
 
 set_option autoImplicit false
 

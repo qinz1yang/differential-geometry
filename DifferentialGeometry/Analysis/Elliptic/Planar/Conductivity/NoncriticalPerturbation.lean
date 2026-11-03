@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Analysis.Integration.LocalNonvanishing
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.Integration.LocalNonvanishing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Basic
-import DifferentialGeometry.Analysis.Matrix.UniformEllipticInverse
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Basic
+public import DifferentialGeometry.Analysis.Matrix.UniformEllipticInverse
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

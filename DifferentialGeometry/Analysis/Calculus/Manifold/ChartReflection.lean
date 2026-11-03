@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+
+@[expose] public section
 
 noncomputable section
 

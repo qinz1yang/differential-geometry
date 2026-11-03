@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.GaussStabilityInequality
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.GaussStabilityInequality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +19,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := b
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
-private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
+local instance StabilityConformal.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]

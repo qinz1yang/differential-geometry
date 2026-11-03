@@ -1,9 +1,13 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Order.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Real
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 open Set
 

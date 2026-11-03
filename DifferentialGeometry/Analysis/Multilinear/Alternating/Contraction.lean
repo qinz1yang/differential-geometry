@@ -1,12 +1,16 @@
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.Tactic
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+
+@[expose] public section
 
 noncomputable section
 

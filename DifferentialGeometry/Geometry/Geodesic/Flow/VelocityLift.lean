@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Bundle.VelocityLift
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Bundle.VelocityLift
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
+public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+public import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
+
+@[expose] public section
 
 noncomputable section
 

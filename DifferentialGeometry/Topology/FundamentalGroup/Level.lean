@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+
+@[expose] public section
 
 noncomputable section
 

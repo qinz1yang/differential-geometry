@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Order.CompleteLattice.Finset
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Order.CompleteLattice.Finset
+public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+
+@[expose] public section
 
 noncomputable section
 

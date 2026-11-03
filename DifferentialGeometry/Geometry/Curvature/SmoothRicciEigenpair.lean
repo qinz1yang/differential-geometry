@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
-import DifferentialGeometry.Geometry.Metric.Eigenpair
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
+public import DifferentialGeometry.Geometry.Metric.Eigenpair
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAnnulus
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAnnulus
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
-import DifferentialGeometry.Geometry.Measure.Area.CompactDomainMetricDerivative
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
-import DifferentialGeometry.Analysis.Integration.Measure.ReflectionSymmetry
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.CompactDomainMetricDerivative
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
+public import DifferentialGeometry.Analysis.Integration.Measure.ReflectionSymmetry
+
+@[expose] public section
 
 set_option autoImplicit false
 

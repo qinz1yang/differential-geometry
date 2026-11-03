@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCutoffHorizon
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCutoffHorizon
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

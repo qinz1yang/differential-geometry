@@ -1,18 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCentres
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRank
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimCentre
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCover
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopShift
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Collapse.RankStrata
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCentres
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

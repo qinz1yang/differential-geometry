@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
-import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
-import DifferentialGeometry.Analysis.Calculus.MatrixInverseLipschitz
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
+public import DifferentialGeometry.Analysis.Calculus.MatrixInverseLipschitz
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

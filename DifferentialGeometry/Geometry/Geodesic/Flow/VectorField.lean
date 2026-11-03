@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
+
+@[expose] public section
 
 noncomputable section
 

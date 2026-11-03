@@ -1,8 +1,12 @@
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Attachment.MappingCylinderGluing
-import DifferentialGeometry.Topology.Collar.Rescaling
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Attachment.MappingCylinderGluing
+public import DifferentialGeometry.Topology.Collar.Rescaling
+
+@[expose] public section
 
 open Set Function Topology
 set_option autoImplicit false

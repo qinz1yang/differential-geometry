@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.Semicontinuity.Infimum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,10 +17,8 @@ open scoped Manifold ContDiff Topology BigOperators Interval NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-open private exists_regularizedC1Action_lt_of_regularizedCost_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
-open private lowerSemicontinuous_variable_positive_affine_map from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_regularizedC1Action_lt_of_regularizedCost_le)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lowerSemicontinuous_variable_positive_affine_map)
 
 private theorem eventually_regularizedCost_le_at_closed_larger_clock
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

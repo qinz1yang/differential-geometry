@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+
+@[expose] public section
 
 open Set
 

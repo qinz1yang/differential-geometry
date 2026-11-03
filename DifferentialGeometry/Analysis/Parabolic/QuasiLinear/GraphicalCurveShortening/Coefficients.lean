@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening
-import DifferentialGeometry.Analysis.Calculus.Real.InverseOnePlusSquare
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening
+public import DifferentialGeometry.Analysis.Calculus.Real.InverseOnePlusSquare
+
+@[expose] public section
 
 open scoped ContDiff
 

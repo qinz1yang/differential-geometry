@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCores
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePoint
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNormBounds
-import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
-import DifferentialGeometry.Geometry.Curvature.DifferenceFields
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
+public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+
+@[expose] public section
 
 set_option autoImplicit false
 

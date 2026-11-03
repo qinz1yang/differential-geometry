@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Geometry.Manifold.Submersion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.Submersion
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 

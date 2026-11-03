@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
-import DifferentialGeometry.Topology.MetricSpace.MinimizingCrossing
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+public import DifferentialGeometry.Topology.MetricSpace.MinimizingCrossing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

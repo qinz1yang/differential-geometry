@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+
+@[expose] public section
 
 set_option autoImplicit false
 

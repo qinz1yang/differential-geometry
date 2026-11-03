@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceGerm
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceGerm
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

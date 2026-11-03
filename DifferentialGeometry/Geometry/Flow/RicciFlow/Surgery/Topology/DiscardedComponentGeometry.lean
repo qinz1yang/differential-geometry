@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
-import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology

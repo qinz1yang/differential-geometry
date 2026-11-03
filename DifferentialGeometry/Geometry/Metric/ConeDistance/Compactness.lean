@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ConeDistance.Embedding
-import DifferentialGeometry.Topology.MetricSpace.IsometryLimit
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConeDistance.Embedding
+public import DifferentialGeometry.Topology.MetricSpace.IsometryLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

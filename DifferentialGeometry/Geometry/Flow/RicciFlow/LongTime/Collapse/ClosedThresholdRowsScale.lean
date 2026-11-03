@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
-import DifferentialGeometry.Geometry.Collapse.ClosedRowsScaleStrategy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.PartialClosedFamilyRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedRowsScaleStrategy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.PartialClosedFamilyRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

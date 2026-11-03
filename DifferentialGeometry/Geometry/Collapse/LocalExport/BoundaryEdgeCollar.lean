@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
-import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
+public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

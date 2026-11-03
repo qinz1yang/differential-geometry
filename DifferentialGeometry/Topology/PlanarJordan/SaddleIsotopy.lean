@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
-import DifferentialGeometry.Topology.Compactness.ProductNeighborhood
-import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
-import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+public import DifferentialGeometry.Topology.Compactness.ProductNeighborhood
+public import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
+public import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
+public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+
+@[expose] public section
 
 open Set Manifold Filter
 open scoped ContDiff Manifold Topology

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 section
 

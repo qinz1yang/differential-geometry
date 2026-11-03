@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
+
+@[expose] public section
 
 noncomputable section
 

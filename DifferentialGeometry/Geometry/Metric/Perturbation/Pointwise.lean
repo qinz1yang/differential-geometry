@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 noncomputable section
 

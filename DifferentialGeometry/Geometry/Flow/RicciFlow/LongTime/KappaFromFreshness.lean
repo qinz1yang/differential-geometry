@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricLimitIdentification
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricLimitIdentification
+
+@[expose] public section
 
 set_option autoImplicit false
 

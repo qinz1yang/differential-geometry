@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.LocalProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.LocalProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+
+@[expose] public section
 
 noncomputable section
 

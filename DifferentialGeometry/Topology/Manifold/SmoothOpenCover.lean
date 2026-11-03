@@ -1,6 +1,15 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InteriorCoordinates
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.InteriorCoordinates
+public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology Manifold

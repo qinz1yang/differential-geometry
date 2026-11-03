@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostBaseTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostBaseTime
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,10 +22,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance terminalCostTopology : TopologicalSpace F.M := F.topology
-private local instance terminalCostCharted : ChartedSpace H F.M := F.charted
-private local instance terminalCostSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance terminalCostC1 : IsManifold I 1 F.M :=
+local instance AncientReducedDensityContinuity.terminalCostTopology : TopologicalSpace F.M := F.topology
+local instance AncientReducedDensityContinuity.terminalCostCharted : ChartedSpace H F.M := F.charted
+local instance AncientReducedDensityContinuity.terminalCostSmooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientReducedDensityContinuity.terminalCostC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance terminalCostT2 : T2Space F.M := F.t2
 private local instance terminalCostSigma : SigmaCompactSpace F.M := F.sigmaCompact

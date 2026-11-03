@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.ChartExistence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.ChartConvergence
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.InverseConvergence
-import DifferentialGeometry.Geometry.Metric.Construction.CompleteExtension
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.ChartExistence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.ChartConvergence
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.InverseConvergence
+public import DifferentialGeometry.Geometry.Metric.Construction.CompleteExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

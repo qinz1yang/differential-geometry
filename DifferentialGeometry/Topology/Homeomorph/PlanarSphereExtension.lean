@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Topology.Homeomorph.CircleIsotopy
-import DifferentialGeometry.Topology.Homeomorph.SphereFamilyExtension
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.Homeomorph.CircleIsotopy
+public import DifferentialGeometry.Topology.Homeomorph.SphereFamilyExtension
+
+@[expose] public section
 
 open Set Metric
 

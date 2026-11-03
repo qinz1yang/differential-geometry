@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Measure.Product
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
-import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
+public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,21 +15,21 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Measure
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev RoundCylinderVolume.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev S2 := Metric.sphere (0 : RoundCylinderVolume.E3) 1
+instance instFactRoundCylinderVolume : Fact (Module.finrank ℝ RoundCylinderVolume.E3 = 2 + 1) := ⟨by simp⟩
 private instance : MeasurableSpace S2 := borel S2
 private instance : BorelSpace S2 := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_roundCylinder_interval (a b : ℝ) :
     riemannianVolumeMeasure ((𝓡 2).prod 𝓘(ℝ)) (S2 × ℝ)
-      (Metric.roundCylinderMetric (E := E3) (n := 2)) (univ ×ˢ Icc a b) =
+      (Metric.roundCylinderMetric (E := RoundCylinderVolume.E3) (n := 2)) (univ ×ˢ Icc a b) =
       ENNReal.ofReal (8 * Real.pi) * ENNReal.ofReal (b - a) := by
-  let h := scaleMetric 2 (by norm_num : (0 : ℝ) < 2) (roundMetric (E := E3) (n := 2))
+  let h := scaleMetric 2 (by norm_num : (0 : ℝ) < 2) (roundMetric (E := RoundCylinderVolume.E3) (n := 2))
   have hp (y : S2) (s : ℝ) (v w : TangentSpace (𝓡 2) y) (r t : ℝ) :
-      (Metric.roundCylinderMetric (E := E3) (n := 2)).inner (y, s) (v, r) (w, t) =
+      (Metric.roundCylinderMetric (E := RoundCylinderVolume.E3) (n := 2)).inner (y, s) (v, r) (w, t) =
         h.inner y v w + r * t := by
-    change (Metric.roundCylinderMetric (E := E3) (n := 2)).inner (y, s)
+    change (Metric.roundCylinderMetric (E := RoundCylinderVolume.E3) (n := 2)).inner (y, s)
       ((show EuclideanSpace ℝ (Fin 2) from v), r)
       ((show EuclideanSpace ℝ (Fin 2) from w), t) = _
     exact Metric.cylinderMetric_inner _ (y, s) _ _

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergForm
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergForm
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletNirenbergCoercivity.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem dirichletWeakFormCompl_volumeDensity_nirenberg_lower_bound

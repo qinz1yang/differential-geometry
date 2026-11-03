@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductMap
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductProfile
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductMap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductProfile
+
+@[expose] public section
 
 set_option autoImplicit false
 

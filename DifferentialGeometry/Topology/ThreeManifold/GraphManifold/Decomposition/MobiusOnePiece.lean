@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MobiusTwistedCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.OnePiece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MobiusTwistedCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.OnePiece
+
+@[expose] public section
 
 set_option autoImplicit false
 

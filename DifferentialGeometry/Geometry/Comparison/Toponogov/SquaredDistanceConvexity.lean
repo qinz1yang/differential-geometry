@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

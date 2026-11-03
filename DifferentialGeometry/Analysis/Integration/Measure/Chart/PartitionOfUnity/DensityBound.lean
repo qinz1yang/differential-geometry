@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+
+@[expose] public section
 
 noncomputable section
 

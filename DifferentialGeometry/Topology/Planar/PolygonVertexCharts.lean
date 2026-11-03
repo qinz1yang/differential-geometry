@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FunProp
-import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FunProp
+public import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+
+@[expose] public section
 
 section
 open Set Metric

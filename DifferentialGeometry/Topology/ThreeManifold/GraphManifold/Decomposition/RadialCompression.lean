@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardFacts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NeckCompression
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardFacts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NeckCompression
+
+@[expose] public section
 
 set_option autoImplicit false
 

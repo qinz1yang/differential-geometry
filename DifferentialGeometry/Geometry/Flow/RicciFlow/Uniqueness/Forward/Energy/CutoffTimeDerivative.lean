@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+
+@[expose] public section
 
 noncomputable section
 

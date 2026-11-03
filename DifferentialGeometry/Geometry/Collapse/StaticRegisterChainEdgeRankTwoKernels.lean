@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
-import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
+public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

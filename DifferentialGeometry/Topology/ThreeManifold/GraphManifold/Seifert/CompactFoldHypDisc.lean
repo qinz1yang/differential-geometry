@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 set_option autoImplicit false
 

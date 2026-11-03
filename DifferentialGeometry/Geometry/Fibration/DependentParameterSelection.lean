@@ -1,5 +1,10 @@
-import Mathlib.Order.Interval.Set.Basic
-import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
+module
+
+public import Mathlib.Order.Interval.Set.Basic
+public import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
+public import Mathlib.Tactic.Bound
+
+@[expose] public section
 
 set_option autoImplicit false
 

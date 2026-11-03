@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.CompactChainSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
-import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.MayerVietorisSubcomplexDifference
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactChainSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+public import DifferentialGeometry.Topology.PiecewiseLinear.MayerVietorisSubcomplexDifference
+
+@[expose] public section
 
 open Set Topology CategoryTheory
 

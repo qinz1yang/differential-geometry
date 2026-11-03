@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.HurewiczEquivalences
-import DifferentialGeometry.Topology.Homology.HurewiczHopfHalf
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczEquivalences
+public import DifferentialGeometry.Topology.Homology.HurewiczHopfHalf
+
+@[expose] public section
 
 noncomputable section
 

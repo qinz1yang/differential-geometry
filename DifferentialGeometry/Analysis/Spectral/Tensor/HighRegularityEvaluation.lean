@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.PointwiseFlowDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.Evaluation.HighRegularity
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Evaluation.HighRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

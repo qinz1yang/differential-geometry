@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicExcessCrossings
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCircleModel
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceMeetsMeridians
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceNonseparating
-import DifferentialGeometry.Topology.PiecewiseLinear.Trace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicExcessCrossings
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCircleModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceMeetsMeridians
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceNonseparating
+public import DifferentialGeometry.Topology.PiecewiseLinear.Trace
+
+@[expose] public section
 
 open Set Topology
 

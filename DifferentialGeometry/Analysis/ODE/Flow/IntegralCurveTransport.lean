@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Analysis.ODE.Flow.Uniqueness
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Analysis.ODE.Flow.Uniqueness
+
+@[expose] public section
 
 noncomputable section
 

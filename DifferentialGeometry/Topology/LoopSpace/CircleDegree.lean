@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Geometry.VectorField.VelocityExtension
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
+
+@[expose] public section
 
 noncomputable section
 

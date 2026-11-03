@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
-import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

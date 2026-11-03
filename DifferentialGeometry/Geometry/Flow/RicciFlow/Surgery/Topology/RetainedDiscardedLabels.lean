@@ -1,5 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapComponents
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapComponents
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology

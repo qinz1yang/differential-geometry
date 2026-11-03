@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise)

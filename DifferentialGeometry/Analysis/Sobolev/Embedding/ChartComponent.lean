@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
+
+@[expose] public section
 
 noncomputable section
 

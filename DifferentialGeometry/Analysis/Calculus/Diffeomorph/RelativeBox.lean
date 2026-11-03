@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

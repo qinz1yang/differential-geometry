@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.TimeLaplacian
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Operator.TimeLaplacian
+
+@[expose] public section
 
 noncomputable section
 

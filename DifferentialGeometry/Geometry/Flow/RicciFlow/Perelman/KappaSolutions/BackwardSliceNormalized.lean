@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ModelChange
-import DifferentialGeometry.Geometry.Curvature.ModelChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowNormalized
-import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassNaturality
-import DifferentialGeometry.Geometry.Operator.ModelChange
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ModelChange
+public import DifferentialGeometry.Geometry.Curvature.ModelChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowNormalized
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassNaturality
+public import DifferentialGeometry.Geometry.Operator.ModelChange
+public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

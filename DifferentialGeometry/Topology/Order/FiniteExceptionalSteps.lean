@@ -1,5 +1,9 @@
-import Mathlib.Data.Set.Finite.Lattice
-import DifferentialGeometry.Topology.Order.AntitoneSteps
+module
+
+public import Mathlib.Data.Set.Finite.Lattice
+public import DifferentialGeometry.Topology.Order.AntitoneSteps
+
+@[expose] public section
 
 set_option autoImplicit false
 

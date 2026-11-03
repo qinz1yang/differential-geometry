@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 

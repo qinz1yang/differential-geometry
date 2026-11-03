@@ -1,14 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Geodesic.Seam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularizedCostTailReplacement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialSpatialMinimum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularMinimizerEndpointBarrier
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.SqrtInequalities
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Geodesic.Seam
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularizedCostTailReplacement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialSpatialMinimum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularMinimizerEndpointBarrier
+public import DifferentialGeometry.Analysis.Calculus.SqrtInequalities
+
+@[expose] public section
 
 set_option autoImplicit false
 

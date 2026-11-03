@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
+
+@[expose] public section
 
 noncomputable section
 

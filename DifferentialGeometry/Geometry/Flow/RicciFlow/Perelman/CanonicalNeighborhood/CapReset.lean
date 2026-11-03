@@ -1,10 +1,13 @@
-import Mathlib.Data.Nat.Nth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.QuarterBandPacking
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Data.Nat.Nth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTruncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.QuarterBandPacking
+
+@[expose] public section
 
 noncomputable section
 

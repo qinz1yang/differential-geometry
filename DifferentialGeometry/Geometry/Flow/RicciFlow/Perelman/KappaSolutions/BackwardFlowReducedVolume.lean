@@ -1,13 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CutoffProfile
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityIntegrability
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Volume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAsymptoticReducedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeTightness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowReducedLength
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Analysis.Integration.Integral.CutoffProfile
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityIntegrability
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Volume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAsymptoticReducedVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeTightness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowReducedLength
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
+
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -23,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance BackwardFlowReducedVolume.instCompleteSpace_differentialGeometry_2 : CompleteSpace E := FiniteDimensional.complete ℝ E
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -31,9 +33,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : MeasurableSpace F.M := borel F.M
+local instance instMeasurableSpaceBackwardFlowReducedVolume : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
-private local instance (P : PointedRiemannianManifold.{u, uE, uH} I) :
+local instance instMeasurableSpaceBackwardFlowReducedVolume2 (P : PointedRiemannianManifold.{u, uE, uH} I) :
     MeasurableSpace P.M := borel P.M
 private local instance (P : PointedRiemannianManifold.{u, uE, uH} I) :
     BorelSpace P.M := ⟨rfl⟩
@@ -167,7 +169,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance BackwardFlowReducedVolume.instCompleteSpace_differentialGeometry_3 : CompleteSpace E := FiniteDimensional.complete ℝ E
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
@@ -249,7 +251,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-private local instance (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
+local instance instMeasurableBackwardFlowReducedVolumeLimit (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     MeasurableSpace L.M := borel L.M
 private local instance (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     BorelSpace L.M := ⟨rfl⟩

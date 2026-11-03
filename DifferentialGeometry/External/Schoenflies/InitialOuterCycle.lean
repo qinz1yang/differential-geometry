@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FiniteTransferTarget
-import DifferentialGeometry.External.Schoenflies.InitialPairFixed
+module
+
+public import DifferentialGeometry.External.Schoenflies.FiniteTransferTarget
+public import DifferentialGeometry.External.Schoenflies.InitialPairFixed
+
+@[expose] public section
 
 /-!
 # The initial distinguished outer graph is a simple cycle

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
+
+@[expose] public section
 
 set_option autoImplicit false
 

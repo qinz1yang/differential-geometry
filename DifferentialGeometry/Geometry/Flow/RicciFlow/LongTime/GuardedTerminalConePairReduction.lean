@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTerminalPointedCompactness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTerminalPointedCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
@@ -34,14 +36,14 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
-private local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
+private local instance GuardedTerminalConePairReduction.manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance opensTopology {P : OrientedThreeStage.{u}}
+local instance GuardedTerminalConePairReduction.opensTopology {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
-private local instance opensCharted {P : OrientedThreeStage.{u}}
+local instance GuardedTerminalConePairReduction.opensCharted {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
 
 private local instance opensManifold {P : OrientedThreeStage.{u}}

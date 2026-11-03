@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+public import DifferentialGeometry.External.DeGiorgi.PositivePart
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+
+@[expose] public section
 
 noncomputable section
 

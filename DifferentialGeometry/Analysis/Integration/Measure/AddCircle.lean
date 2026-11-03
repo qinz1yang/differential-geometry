@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Analysis.Integration.Measure.DensityComparison
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
+public import DifferentialGeometry.Topology.Manifold.AddCircle
+public import DifferentialGeometry.Analysis.Integration.Measure.DensityComparison
+
+@[expose] public section
 
 noncomputable section
 

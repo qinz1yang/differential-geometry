@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciJoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
-import DifferentialGeometry.Geometry.Metric.UniformDefect
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciJoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
+public import DifferentialGeometry.Geometry.Metric.UniformDefect
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Mathlib.Topology.MetricSpace.Defs
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Mathlib.Topology.MetricSpace.Defs
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Tactic.Monotonicity.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

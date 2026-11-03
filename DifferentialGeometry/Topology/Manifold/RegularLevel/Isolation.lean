@@ -1,14 +1,17 @@
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
-import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
-import DifferentialGeometry.Topology.Manifold.ModelChangeRoundtrip
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
+public import DifferentialGeometry.Topology.Manifold.ModelChangeRoundtrip
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

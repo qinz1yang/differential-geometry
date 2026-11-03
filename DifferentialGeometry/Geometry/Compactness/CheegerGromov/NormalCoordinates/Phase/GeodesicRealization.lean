@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
+import all DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

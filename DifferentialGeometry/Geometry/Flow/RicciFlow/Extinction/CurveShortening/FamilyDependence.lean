@@ -1,21 +1,32 @@
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import DifferentialGeometry.Analysis.Calculus.TimeJet.FirstJetComposition
-import DifferentialGeometry.Analysis.ODE.Regularity.ScalarJetContinuity
-import DifferentialGeometry.Analysis.ODE.Uniqueness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ForcingFamilies
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.HigherForcingFamilies
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Reconstruction
-import DifferentialGeometry.Analysis.ODE.Continuation
-import DifferentialGeometry.Analysis.ODE.UniformTime
-import DifferentialGeometry.Topology.UniformSpace.CompactConvergence
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+module
 
-open private
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.FirstJetComposition
+public import DifferentialGeometry.Analysis.ODE.Regularity.ScalarJetContinuity
+public import DifferentialGeometry.Analysis.ODE.Uniqueness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ForcingFamilies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.HigherForcingFamilies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Reconstruction
+public import DifferentialGeometry.Analysis.ODE.Continuation
+public import DifferentialGeometry.Analysis.ODE.UniformTime
+public import DifferentialGeometry.Topology.UniformSpace.CompactConvergence
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ForcingFamilies
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.HigherForcingFamilies
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Reconstruction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -651,28 +662,14 @@ end
 
 section
 
-open private
-  CircleHsPi
-  circleHsPiInclusion
-  circleHsPiCongr from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  ambientSobolev
-  firstJetCoordinates from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-open private
-  fixedAmbientSobolev
-  referenceCircleSolutionFacts from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-open private
-  referenceCircleSymmetricCoefficientFacts from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-open private
-  referenceCirclePrincipalNormBounds
-  ambient_reference_translated_solutions_on_smooth_neighborhood from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-open private vectorTensorHsNormedSpace in
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_uniform_time_shifted_vector
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientSobolev)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
+open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCirclePrincipalNormBounds ambient_reference_translated_solutions_on_smooth_neighborhood)
 
 noncomputable section
 
@@ -695,7 +692,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] ShiftedCoefficients.vectorTensorHsNormedSpace
 
 private theorem ambient_reference_solutions_on_initial_time_neighborhood
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -799,48 +796,19 @@ end
 
 section
 
-open private
-  exists_normalized_h2_coefficients from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
-open private
-  reference_exists_continuousOn_sobolev_forcing_family_timeShift from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.HigherForcingFamilies
-open private
-  reference_parameterDerivative_forcing_field_lift_timeShift from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ForcingFamilies
-open private
-  reference_exists_continuousOn_h2_forcing_h3_state_timeShift from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ForcingFamilies
-open private
-  reference_exists_continuousOn_principalCoefficient_timeShift from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
-open private
-  reference_joint_total_sobolev_representatives from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
-open private
-  referenceCirclePrincipalNormBounds from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-open private
-  CircleHsPi
-  circleHsPiInclusion
-  circleHsPiCongr from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  referenceCircleSolutionFacts
-  fixedAmbientSobolev
-  continuous_fixedAmbientSobolev from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-open private
-  referenceCircleSymmetricCoefficientFacts
-  fixedAmbientSobolevExponent
-  continuous_fixedAmbientSobolevExponent
-  fixedAmbientSobolevExponent_inclusion_three from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-open private
-  parameterDerivativeForcingFieldLift from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
-open private vectorTensorHsNormedSpace in
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.tendsto_heatVectorForcingResidualL
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (exists_normalized_h2_coefficients)
+open DifferentialGeometry.Analysis.Parabolic (reference_exists_continuousOn_sobolev_forcing_family_timeShift)
+open DifferentialGeometry.Analysis.Parabolic (reference_parameterDerivative_forcing_field_lift_timeShift)
+open DifferentialGeometry.Analysis.Parabolic (reference_exists_continuousOn_h2_forcing_h3_state_timeShift)
+open DifferentialGeometry.Analysis.Parabolic (reference_exists_continuousOn_principalCoefficient_timeShift)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_joint_total_sobolev_representatives)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCirclePrincipalNormBounds)
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
+open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev continuous_fixedAmbientSobolev)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts fixedAmbientSobolevExponent continuous_fixedAmbientSobolevExponent fixedAmbientSobolevExponent_inclusion_three)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift)
 
 noncomputable section
 
@@ -854,7 +822,7 @@ open DifferentialGeometry.Analysis.Parabolic
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 private theorem reference_exists_normalized_principal_coefficients_timeShift
     {X : Type*} [TopologicalSpace X] {N : ℕ} {D : Set X}
@@ -932,16 +900,22 @@ private theorem reference_exists_normalized_principal_coefficients_timeShift
             (AddCircle.parameterSecondDerivativeHs g 2
               (f₄ x i + maximalRegularityDuhamelVectorField hT 0 (F₂ x) t i)) + b₂ x t i := by
   intro K₀ P₀ J₀ K AH C Cpi M₂ hcoeff hprincipal hgood hW₂pin haRaw hbRaw hPDE₂raw
-  obtain ⟨aTop₁, haTopRaw, haTopCont, hCh, hCl⟩ :=
-    reference_exists_continuousOn_principalCoefficient_timeShift
+  have htop := reference_exists_continuousOn_principalCoefficient_timeShift
       g hT P₀ J₀ σ hσ fref f hf force hforce W₂ hW₂ diffusion drift
       hdiffusion hdrift hS alpha reaction hcoeff hprincipal hgood hW₂pin
-  obtain ⟨a₂, b₂, _, _, ha₂, hb₂, hPDE₂⟩ := exists_normalized_h2_coefficients
+  let aTop₁ := Classical.choose htop
+  have htopFacts := Classical.choose_spec htop
+  have hnormalized := exists_normalized_h2_coefficients
     (X := X) (ι := Fin N) g T f₄
     (fun x => maximalRegularityDuhamelVectorField hT 0 (F₂ x)) F₂ aRaw bRaw
     (fun x t => alpha (f x) (σ x + t) (W₂ x t))
     (fun x t => reaction (f x) (σ x + t) (W₂ x t)) haRaw hbRaw hPDE₂raw
-  exact ⟨a₂, b₂, aTop₁, ha₂, hb₂, haTopRaw, haTopCont, hCh, hCl, hPDE₂⟩
+  let a₂ := Classical.choose hnormalized
+  let b₂ := Classical.choose (Classical.choose_spec hnormalized)
+  have hnormalizedFacts := Classical.choose_spec (Classical.choose_spec hnormalized)
+  exact ⟨a₂, b₂, aTop₁, hnormalizedFacts.2.2.1, hnormalizedFacts.2.2.2.1,
+    htopFacts.1, htopFacts.2.1, htopFacts.2.2.1, htopFacts.2.2.2,
+    hnormalizedFacts.2.2.2.2⟩
 
 private theorem fluctuation_representatives_of_sobolev_tower
     {X : Type*} [TopologicalSpace X] {N : ℕ} {D : Set X}
@@ -980,6 +954,81 @@ private theorem fluctuation_representatives_of_sobolev_tower
   intro i
   apply TensorHs.ext
   rfl
+
+private theorem reference_exists_fluctuation_sobolev_representatives_of_initial_tower_timeShift
+    {X : Type*} [TopologicalSpace X] {N : ℕ} {D : Set X}
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    {T : ℝ} (hT : 0 < T) (σ : X → ℝ) (hσ : ContinuousOn σ D)
+    (fref : CircleHsPi g (Fin N) (((1 : ℕ) : ℝ) + 2))
+    {δ ρ : ℝ} (f : X → Metric.closedBall fref δ)
+    (hf : ContinuousOn (fun x => (f x).val) D)
+    (initialHs : ∀ k : ℕ, X → CircleHsPi g (Fin N) (((k + 2 : ℕ) : ℝ) + 2))
+    (hinitialHs : ∀ k : ℕ, ContinuousOn (initialHs k) D)
+    (hbaseHs : ∀ (k : ℕ) (x : X), circleHsPiInclusion g (Fin N)
+      (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+        ((1 : ℕ) : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ) + 2) (initialHs k x) = (f x).val)
+    (diffusion : (Option (Fin N ⊕ Fin N) → ℝ) → ℝ)
+    (drift : (Option (Fin N ⊕ Fin N) → ℝ) → Fin N → ℝ)
+    {S : Set (Option (Fin N ⊕ Fin N) → ℝ)}
+    (hdiffusion : ContDiffOn ℝ ∞ diffusion S)
+    (hdrift : ContDiffOn ℝ ∞ drift S) (hS : IsOpen S)
+    (alpha : Metric.closedBall fref δ → ℝ →
+      CircleHsPi g (Fin N) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
+    (reaction : Metric.closedBall fref δ → ℝ →
+      CircleHsPi g (Fin N) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin N) 1)
+    (u : X → timeH1 (CircleHsPi g (Fin N) ((1 : ℕ) : ℝ)) T)
+    (force : X → timeL2 (CircleHsPi g (Fin N) ((1 : ℕ) : ℝ)) T)
+    (hforce : ContinuousOn force D) :
+    let K₀ := circleHsPiInclusion g (Fin N)
+      (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
+    let P₀ := (circleFirstJet (ι := Fin N) g).comp K₀
+    let J₀ := (circleFirstJet (ι := Fin N) g).comp (circleHsPiCongr g (Fin N)
+      (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
+    let L := circleHsPiInclusion g (Fin N)
+      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
+    referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
+    referenceCirclePrincipalNormBounds (n := N) g ρ alpha →
+    (∀ x, referenceCircleSolutionFacts g (f x).val
+      (fun t z => alpha (f x) (σ x + t) z)
+      (fun t z => reaction (f x) (σ x + t) z) ρ hT (u x) (force x)) →
+    (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ) →
+    (∀ x, parameterDerivativeForcingFieldLift g hT (force x)) ∧
+    ∃ W : ∀ k : ℕ, X → ℝ → CircleHsPi g (Fin N) ((k : ℝ) + 3),
+      (∀ k x, x ∈ D → ContinuousOn (W k x) (Icc 0 T)) ∧
+      (∀ k x, x ∈ D →
+        TendstoUniformlyOn (W k) (W k x) (𝓝[D] x) (Icc 0 T)) ∧
+      ∀ (k : ℕ) x, x ∈ D → ∀ t ∈ Icc 0 T,
+        circleHsPiInclusion g (Fin N)
+          (by have hk := Nat.cast_nonneg (α := ℝ) k; linarith [hk] :
+            (1 : ℝ) ≤ (k : ℝ) + 3) (W k x t) = L ((u x).toFun t) := by
+  classical
+  intro K₀ P₀ J₀ L hcoeff hprincipal hfacts htime
+  obtain ⟨W₂, hW₂, hW₂low, hW₂pin, hW₂bound, _, _,
+      aRaw, bRaw, haRaw, hbRaw, F₂, _, _, hPDE₂raw, hF₂, _,
+      W₃, hW₃, hW₃pin, hW₃₂, hW₃lim⟩ :=
+    reference_exists_continuousOn_h2_forcing_h3_state_timeShift
+      g hT σ hσ fref f (initialHs 0) (hinitialHs 0) diffusion drift
+      hdiffusion hdrift hS alpha reaction u force hforce hcoeff hprincipal (hbaseHs 0) hfacts htime
+  have hlift (x : X) : parameterDerivativeForcingFieldLift g hT (force x) :=
+    reference_parameterDerivative_forcing_field_lift_timeShift
+      g hT (σ x) fref (f x) (initialHs 0 x) alpha reaction
+      (u x) (force x) (W₂ x) (aRaw x) (bRaw x)
+      hprincipal (hbaseHs 0 x) (hW₂pin x) (hfacts x)
+      ⟨(htime x).1, (htime x).2, hW₂bound x⟩ (haRaw x) (hbRaw x)
+  obtain ⟨a₂, b₂, aTop₁, ha₂, hb₂, haTopRaw, haTopCont, hCh, hCl, hPDE₂⟩ :=
+    reference_exists_normalized_principal_coefficients_timeShift g hT σ hσ fref f hf
+      (initialHs 0) diffusion drift hdiffusion hdrift hS alpha reaction force hforce
+      W₂ hW₂ aRaw bRaw F₂ hcoeff hprincipal
+      (fun x => ⟨(htime x).1, (htime x).2, hW₂bound x⟩) hW₂pin haRaw hbRaw hPDE₂raw
+  have htower := reference_exists_continuousOn_sobolev_forcing_family_timeShift
+    g hT σ hσ fref f initialHs hinitialHs diffusion drift hdiffusion hdrift hS
+    alpha reaction F₂ hF₂ W₂ W₃ hW₃ hW₃lim a₂ b₂ aTop₁ haTopCont
+    hcoeff hbaseHs (fun x => ⟨(htime x).1, (htime x).2, hW₂bound x⟩)
+    hW₃₂ hW₃pin ha₂ hb₂ haTopRaw hCh hCl hPDE₂
+  choose forces Ws _ hWs _ hWs₃ _ hWslim using htower
+  have htransport := fluctuation_representatives_of_sobolev_tower
+    g u W₂ W₃ Ws hW₂low hW₃₂ hWs hWslim hWs₃
+  exact ⟨hlift, _, htransport⟩
 
 private theorem reference_exists_fluctuation_sobolev_representatives_timeShift
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1042,35 +1091,12 @@ private theorem reference_exists_fluctuation_sobolev_representatives_timeShift
     exact (fixedAmbientSobolevExponent_inclusion_three e g
       (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith)
       (initial x)).trans (hbase x).symm
-  obtain ⟨W₂, hW₂, hW₂low, hW₂pin, hW₂bound, _, _,
-      aRaw, bRaw, haRaw, hbRaw, F₂, _, _, hPDE₂raw, hF₂, _,
-      W₃, hW₃, hW₃pin, hW₃₂, hW₃lim⟩ :=
-    reference_exists_continuousOn_h2_forcing_h3_state_timeShift
-      g hT σ hσ fref f (initialHs 0) (hinitialHs 0) diffusion drift
-      hdiffusion hdrift hS alpha reaction u force hforce hcoeff hprincipal (hbaseHs 0) hfacts htime
-  have hlift (x : X) : parameterDerivativeForcingFieldLift g hT (force x) :=
-    reference_parameterDerivative_forcing_field_lift_timeShift
-      g hT (σ x) fref (f x) (initialHs 0 x) alpha reaction
-      (u x) (force x) (W₂ x) (aRaw x) (bRaw x)
-      hprincipal (hbaseHs 0 x) (hW₂pin x) (hfacts x)
-      ⟨(htime x).1, (htime x).2, hW₂bound x⟩ (haRaw x) (hbRaw x)
   have hf : ContinuousOn (fun x => (f x).val) D :=
     ((continuous_fixedAmbientSobolev e g).comp_continuousOn hinitial).congr
       (fun x _ => hbase x)
-  obtain ⟨a₂, b₂, aTop₁, ha₂, hb₂, haTopRaw, haTopCont, hCh, hCl, hPDE₂⟩ :=
-    reference_exists_normalized_principal_coefficients_timeShift g hT σ hσ fref f hf
-      (initialHs 0) diffusion drift hdiffusion hdrift hS alpha reaction force hforce
-      W₂ hW₂ aRaw bRaw F₂ hcoeff hprincipal
-      (fun x => ⟨(htime x).1, (htime x).2, hW₂bound x⟩) hW₂pin haRaw hbRaw hPDE₂raw
-  have htower := reference_exists_continuousOn_sobolev_forcing_family_timeShift
-    g hT σ hσ fref f initialHs hinitialHs diffusion drift hdiffusion hdrift hS
-    alpha reaction F₂ hF₂ W₂ W₃ hW₃ hW₃lim a₂ b₂ aTop₁ haTopCont
-    hcoeff hbaseHs (fun x => ⟨(htime x).1, (htime x).2, hW₂bound x⟩)
-    hW₃₂ hW₃pin ha₂ hb₂ haTopRaw hCh hCl hPDE₂
-  choose forces Ws _ hWs _ hWs₃ _ hWslim using htower
-  have htransport := fluctuation_representatives_of_sobolev_tower
-    g u W₂ W₃ Ws hW₂low hW₃₂ hWs hWslim hWs₃
-  exact ⟨hlift, _, htransport⟩
+  exact reference_exists_fluctuation_sobolev_representatives_of_initial_tower_timeShift
+    g hT σ hσ fref f hf initialHs hinitialHs hbaseHs diffusion drift hdiffusion hdrift hS
+    alpha reaction u force hforce hcoeff hprincipal hfacts htime
 
 private theorem reference_exists_joint_sobolev_representatives_timeShift
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1147,33 +1173,16 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
-open private
-  CircleHsPi
-  circleHsPiInclusion
-  circleHsPiCongr from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  firstJetCoordinates from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-open private
-  fixedAmbientSobolev
-  referenceCircleSolutionFacts from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-open private
-  referenceCircleSymmetricCoefficientFacts from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-open private
-  parameterDerivativeForcingFieldLift from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
-open private
-  reference_selected_retraction from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Reconstruction
-open private
-  reference_selected_ambient_jets from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Reconstruction
-open private
-  reference_chart_equation_of_parameterDerivative_lift from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Reconstruction
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
+open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_selected_retraction)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_selected_ambient_jets)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_chart_equation_of_parameterDerivative_lift)
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
@@ -1799,20 +1808,10 @@ end
 
 section
 
-open private
-  CircleHsPi
-  circleHsPiInclusion from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  ambientSobolev
-  geometric_coefficients_contDiffOn
-  firstJetCoordinates from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-open private
-  fixedAmbientSobolev from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-open private vectorTensorHsNormedSpace in
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.tendsto_heatVectorForcingResidualL
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientSobolev)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (geometric_coefficients_contDiffOn firstJetCoordinates)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
 
 noncomputable section
 
@@ -1828,7 +1827,7 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 theorem curveShorteningLocalUniformDependence_of_compact
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.EndpointRecognition
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EndpointRecognition
+public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

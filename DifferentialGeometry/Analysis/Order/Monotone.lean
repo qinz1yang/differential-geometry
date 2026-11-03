@@ -1,4 +1,9 @@
-import Mathlib.Algebra.Order.Field.Basic
+module
+
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Order
 

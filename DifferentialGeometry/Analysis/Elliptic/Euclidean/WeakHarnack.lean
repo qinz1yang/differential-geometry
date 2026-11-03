@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 

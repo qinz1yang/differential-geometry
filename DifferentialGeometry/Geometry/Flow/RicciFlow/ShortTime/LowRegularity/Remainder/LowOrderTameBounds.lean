@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionInsertionFirstOrderBounds
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Convexity
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GridTameBound
+module
+
+public import DifferentialGeometry.Geometry.Connection.ConnectionInsertionFirstOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Convexity
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GridTameBound
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)

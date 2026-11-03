@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Caratheodory
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
-import DifferentialGeometry.Topology.PiecewiseLinear.Star
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 open Set
 

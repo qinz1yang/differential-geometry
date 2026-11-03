@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

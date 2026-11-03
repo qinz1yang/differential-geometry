@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
-import DifferentialGeometry.Analysis.Recurrence.TwoIndex
-import DifferentialGeometry.Geometry.Connection.Convergence.IteratedTensorComparison
+module
+
+public import DifferentialGeometry.Analysis.Recurrence.TwoIndex
+public import DifferentialGeometry.Geometry.Connection.Convergence.IteratedTensorComparison
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

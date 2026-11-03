@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvariants
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvariants
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+
+@[expose] public section
 
 open Set Topology Metric
 open scoped Manifold

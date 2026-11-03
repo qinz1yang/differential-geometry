@@ -1,9 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.KernelMotion
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
-import DifferentialGeometry.Analysis.Matrix.Rank
-import DifferentialGeometry.Analysis.Matrix.ThreeByThreeReaction
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.KernelMotion
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
+public import DifferentialGeometry.Analysis.Matrix.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+public import DifferentialGeometry.Geometry.Metric.SourceTangent
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+@[expose] public section
 
 noncomputable section
 

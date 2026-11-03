@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Homology.Augment
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
+module
+
+public import Mathlib.Algebra.Homology.Augment
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
+
+@[expose] public section
 
 open Set
 

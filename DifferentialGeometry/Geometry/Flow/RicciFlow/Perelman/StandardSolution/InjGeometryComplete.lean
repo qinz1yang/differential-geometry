@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CutNullComplete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjGeometry
-import DifferentialGeometry.Geometry.Metric.Path.Length
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CutNullComplete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjGeometry
+public import DifferentialGeometry.Geometry.Metric.Path.Length
+
+@[expose] public section
 
 set_option autoImplicit false
 

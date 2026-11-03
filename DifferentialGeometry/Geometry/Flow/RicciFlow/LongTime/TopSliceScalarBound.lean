@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortTimeTerminalWindow
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortTimeTerminalWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

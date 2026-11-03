@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
-import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane
-import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane
+public import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +28,7 @@ theorem exists_lift_of_bijective (u₀ : C(loopCircle, Circle)) (hb : Function.B
       simp only [affineCircleMap_coe, AddCircle.coe_neg]
     rw [← hρ, h1, coe_mk_eq_exp]
 
-private def sphereCircle_CPP2 : sphere (0 : Plane) 1 ≃ₜ Circle :=
+def sphereCircle_CPP2 : sphere (0 : Plane) 1 ≃ₜ Circle :=
   (planeHomeo.subtype (p := fun z : ℂ => z ∈ sphere (0 : ℂ) 1)
     (q := fun z : Plane => z ∈ sphere (0 : Plane) 1) fun z => by
       rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm, planeHomeo_norm]).symm

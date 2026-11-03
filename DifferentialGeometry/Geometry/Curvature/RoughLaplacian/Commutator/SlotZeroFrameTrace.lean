@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

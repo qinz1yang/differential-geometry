@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestorationPatchTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestorationPatchTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

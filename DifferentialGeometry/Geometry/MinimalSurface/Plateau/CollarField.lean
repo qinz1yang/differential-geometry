@@ -1,9 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Gradient
-import DifferentialGeometry.Geometry.Operator.Hessian
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import DifferentialGeometry.Geometry.Operator.Gradient
+public import DifferentialGeometry.Geometry.Operator.Hessian
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

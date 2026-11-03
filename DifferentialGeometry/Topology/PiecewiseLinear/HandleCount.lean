@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryEuler
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryEuler
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,12 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import DifferentialGeometry.External.DeGiorgi.MoserIteration
-import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+module
 
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration
+public import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+
+@[expose] public section
 
 /-!
 # Chapter 06: Supersolution Estimates

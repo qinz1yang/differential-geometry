@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollar
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexContainer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexContainer
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

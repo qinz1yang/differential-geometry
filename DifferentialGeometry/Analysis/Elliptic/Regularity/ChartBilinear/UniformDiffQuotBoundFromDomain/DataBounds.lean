@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
-import DifferentialGeometry.Analysis.Integration.LpNorm
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseLowerCore
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseLowerCore
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.DerivedData
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.InteriorH2
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.DerivedData
+
+@[expose] public section
 
 noncomputable section
 

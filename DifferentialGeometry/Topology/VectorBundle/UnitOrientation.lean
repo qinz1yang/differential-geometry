@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Defs
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +17,7 @@ namespace DifferentialGeometry.Topology.VectorBundle
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
 omit [InnerProductSpace ℝ W] in
-private theorem unit_nonzero (u : {u : W // ‖u‖ = 1}) : u.val ≠ 0 := by
+theorem unit_nonzero (u : {u : W // ‖u‖ = 1}) : u.val ≠ 0 := by
   intro hz
   have hu := u.property
   rw [hz, norm_zero] at hu

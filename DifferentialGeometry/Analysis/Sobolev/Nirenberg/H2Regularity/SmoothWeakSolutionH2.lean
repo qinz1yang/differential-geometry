@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
+
+@[expose] public section
 
 noncomputable section
 

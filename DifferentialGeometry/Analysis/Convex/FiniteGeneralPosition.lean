@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Topology.Baire.CompleteMetrizable
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

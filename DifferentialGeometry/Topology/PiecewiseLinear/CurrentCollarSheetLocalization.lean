@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingFaceIsolation
-import DifferentialGeometry.Topology.Compactness.Tube
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingFaceIsolation
+public import DifferentialGeometry.Topology.Compactness.Tube
+
+@[expose] public section
 
 open Set Topology
 

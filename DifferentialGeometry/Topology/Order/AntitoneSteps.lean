@@ -1,5 +1,9 @@
-import Mathlib.Order.OrderIsoNat
-import Mathlib.Data.Set.Finite.Basic
+module
+
+public import Mathlib.Order.OrderIsoNat
+public import Mathlib.Data.Set.Finite.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

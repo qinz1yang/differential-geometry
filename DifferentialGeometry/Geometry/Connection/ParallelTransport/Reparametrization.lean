@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

@@ -1,7 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+public import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +27,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
+local instance instSigmaCompactSpaceInitialWindowBounds (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 namespace CanonicalStaticInsertionWitness
@@ -139,13 +149,13 @@ theorem exists_uniform_window_coordinate_derivative_bounds
   exact hb.trans (add_le_add hd (href () x hxK i j))
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+local instance InitialWindowBounds.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+local instance InitialWindowBounds.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+private local instance InitialWindowBounds.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
 private theorem exists_metric_inner_lower_bound_on_closedBall (R : ℝ) :
@@ -270,15 +280,15 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
-private local instance {B : ℝ} {hB : 0 < B} :
+local instance instChartedSpaceInitialWindowBounds {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} :
+local instance instIsManifoldInitialWindowBounds {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
+local instance instSigmaCompactSpaceInitialWindowBounds2 (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
@@ -348,7 +358,7 @@ end DifferentialGeometry.RicciFlow.StandardCap
 open Manifold DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 namespace DifferentialGeometry.RicciFlow.StandardCap
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
+local instance instSigmaCompactSpaceInitialWindowBounds3 (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 theorem metricScalarAt_eq_div_of_scaled_inner

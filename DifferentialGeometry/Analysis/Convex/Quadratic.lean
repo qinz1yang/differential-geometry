@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.LinearAlgebra.BilinearForm.Basic
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

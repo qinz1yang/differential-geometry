@@ -1,11 +1,15 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
-import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.CategoryTheory.Abelian.CommSq
-import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
-import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+public import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +20,7 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private noncomputable def integerSimplicialChainsEvalIso (n : ℕ) :
+noncomputable def integerSimplicialChainsEvalIso (n : ℕ) :
     ((SSet.chainComplexFunctor (ModuleCat ℤ)).obj (ModuleCat.of ℤ ℤ) ⋙
         HomologicalComplex.eval (ModuleCat ℤ) (ComplexShape.down ℕ) n) ≅
       ((evaluation SimplexCategoryᵒᵖ Type).obj

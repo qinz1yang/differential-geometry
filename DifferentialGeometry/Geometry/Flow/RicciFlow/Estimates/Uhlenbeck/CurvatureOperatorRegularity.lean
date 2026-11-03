@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JointRegularity
-import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JointRegularity
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V]
     [I.Boundaryless] in
-private theorem riemann_pullback_isAlgCurvForm
+theorem CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
     (ι : V x ≃L[ℝ] TangentSpace I x) :
     IsAlgCurvForm (fun a b c d =>
@@ -54,9 +57,9 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_contMDiffOnSpacetimeEndomo
       (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞)
       (fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
         ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-        (riemann_pullback_isAlgCurvForm S t x (ι t x))) (J ×ˢ (Set.univ : Set M)) := by
+        (CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S t x (ι t x))) (J ×ˢ (Set.univ : Set M)) := by
   apply Bundle.ExteriorPower.contMDiffOnSpacetimeEndomorphism_traceNormalizedCurvatureEndomorphism F V _
-    (fun t x => riemann_pullback_isAlgCurvForm S t x (ι t x))
+    (fun t x => CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S t x (ι t x))
   exact ((contMDiffOn_regular_of_solution S hS).mono
     (Set.prod_mono hJD Set.Subset.rfl)).multilinear_bundle_comp (fun _ => hι)
 
@@ -79,7 +82,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
         (exteriorPower.traceNormalizedCurvatureEndomorphism
           ((S.base.rm04 p.1 p.2).compContinuousLinearMap
             (fun _ => (ι p.1 p.2).toContinuousLinearMap))
-          (riemann_pullback_isAlgCurvForm S p.1 p.2 (ι p.1 p.2))))
+          (CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S p.1 p.2 (ι p.1 p.2))))
       (J ×ˢ (Set.univ : Set M)) := by
   have hTzero : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ)) 0
@@ -104,7 +107,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
     (I := I) F V 0 (by simp)
     (fun q : ℝ × M => (S.base.rm04 q.1 q.2).compContinuousLinearMap
       (fun _ => (ι q.1 q.2).toContinuousLinearMap))
-    (fun q => riemann_pullback_isAlgCurvForm S q.1 q.2 (ι q.1 q.2))
+    (fun q => CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S q.1 q.2 (ι q.1 q.2))
     (hTpull p hp)).continuousWithinAt
 
 omit [I.Boundaryless] [IsContMDiffRiemannianBundle I ∞ F V] in
@@ -158,7 +161,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-      (riemann_pullback_isAlgCurvForm S t x (ι t x))
+      (CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S t x (ι t x))
     ∃ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
         (fun x : M => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x))⟯,
       (∀ t ∈ J, ∀ x, A t x = R t x) ∧
@@ -177,7 +180,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
     ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-    (riemann_pullback_isAlgCurvForm S t x (ι t x))
+    (CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S t x (ι t x))
   have hιslice (t : ℝ) (ht : t ∈ J) : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι t x).toContinuousLinearMap) :=
     hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id) (fun x => ⟨ht, Set.mem_univ x⟩)
@@ -208,7 +211,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-      (riemann_pullback_isAlgCurvForm S t x (ι t x))
+      (CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S t x (ι t x))
     ∃ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
         (fun x : M => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x))⟯,
       (∀ t ∈ J, ∀ x, A t x = R t x) ∧

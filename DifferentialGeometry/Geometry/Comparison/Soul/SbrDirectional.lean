@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.Topology.UniformSpace.Dini
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

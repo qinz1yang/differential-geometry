@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBases
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreRow
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBases
+
+@[expose] public section
 
 set_option autoImplicit false
 

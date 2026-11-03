@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+module
+
+public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Periodic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Geometry.Curvature.ArcLengthEnergy
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Geometry.Curvature.ArcLengthEnergy
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

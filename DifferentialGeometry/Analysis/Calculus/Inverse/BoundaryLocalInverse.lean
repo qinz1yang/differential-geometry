@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
-import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+public import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

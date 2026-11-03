@@ -1,19 +1,52 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
-import DifferentialGeometry.Geometry.Coordinates.RadialPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeErrorJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongNeckTimeJetIdentity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
-import DifferentialGeometry.Geometry.Neck.Recentering
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeErrorJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
+public import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 noncomputable section
 
@@ -79,7 +112,7 @@ theorem TerminalLimitMetric.neckMetric_inner_before (L : G.TerminalLimitMetric)
     (by have := div_neg_of_neg_of_pos hv N.scale_pos; linarith),
     SmoothRiemannianMetric.restrictOpen_inner]
 
-private abbrev cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
+abbrev BackwardNeckMetric.cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
   shrinkingCylinderTimeJet δ q v
 
@@ -121,13 +154,13 @@ theorem TerminalLimitMetric.neckMetric_timeJets
       HasDerivWithinAt (fun u => B q u y) (B (q + 1) t y) (Icc a s) t)
     (q : ℕ) (v : Icc (-1 : ℝ) 0) (z : neckBuffer δ) :
     ((N.scale * N.scale⁻¹ ^ q) •
-        N.tensorPullback (B q (s + v.1 / N.scale)) - cylinderJet δ q v.1) z =
+        N.tensorPullback (B q (s + v.1 / N.scale)) - BackwardNeckMetric.cylinderJet δ q v.1) z =
       iteratedDerivWithin q (fun t => metricTensorField (L.neckMetric N t) z -
         metricTensorField ((shrinkingCylinderMetric
           ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) z)
           (Icc (-1 : ℝ) 0) v.1 := by
   let E := fun q u => ((N.scale * N.scale⁻¹ ^ q) •
-    N.tensorPullback (B q (s + u / N.scale)) - cylinderJet δ q u) z
+    N.tensorPullback (B q (s + u / N.scale)) - BackwardNeckMetric.cylinderJet δ q u) z
   have htime : MapsTo (parabolicTime s N.scale) (Icc (-1 : ℝ) 0) (Icc a s) := by
     intro u hu
     have hlo := div_le_div_of_nonneg_right hu.1 N.scale_pos.le
@@ -155,9 +188,9 @@ theorem TerminalLimitMetric.neckMetric_timeJets
     have hsub := hA.sub hC
     have heq (b : ℕ) (u : ℝ) : E b u w =
         (N.scale * N.scale⁻¹ ^ b) * B b (parabolicTime s N.scale u) (N.chart z) pushed -
-          cylinderJet δ b u z w := by
+          BackwardNeckMetric.cylinderJet δ b u z w := by
       change (N.scale * N.scale⁻¹ ^ b) *
-        N.tensorPullback (B b (s + u / N.scale)) z w - cylinderJet δ b u z w = _
+        N.tensorPullback (B b (s + u / N.scale)) z w - BackwardNeckMetric.cylinderJet δ b u z w = _
       rw [N.tensorPullback_apply]
       rfl
     change HasDerivWithinAt (fun s => E b s w) (E (b + 1) u w) (Icc (-1 : ℝ) 0) u
@@ -176,7 +209,7 @@ theorem TerminalLimitMetric.neckMetric_timeJets
       (mfderiv NeckCylinderModel ThreeModel N.chart z (w 0))
       (mfderiv NeckCylinderModel ThreeModel N.chart z (w 1)) - _ =
       (N.scale * N.scale⁻¹ ^ 0) * N.tensorPullback (B 0 (s + u / N.scale)) z w -
-        cylinderJet δ 0 u z w
+        BackwardNeckMetric.cylinderJet δ 0 u z w
     rw [pow_zero, mul_one, hzero, N.tensorPullback_apply, metricTensorField_apply]
     have hbg := congrArg (fun g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) =>
       g.inner z (w 0) (w 1)) (strongNeckBackgroundMetric_eq_shrinkingCylinderMetric δ u).symm
@@ -184,7 +217,7 @@ theorem TerminalLimitMetric.neckMetric_timeJets
   exact (DifferentialGeometry.Analysis.iteratedDerivWithin_eq_of_hasDerivWithinAt
     (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) _ E hE hstart q v.2).symm
 
-private local instance neckC1 (δ : ℝ) : IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
+local instance neckC1 (δ : ℝ) : IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem TerminalLimitMetric.neckMetric_jointContMDiffOn

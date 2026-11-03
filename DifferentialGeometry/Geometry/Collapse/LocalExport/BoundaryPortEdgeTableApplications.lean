@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTable
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTable
+
+@[expose] public section
 
 set_option autoImplicit false
 

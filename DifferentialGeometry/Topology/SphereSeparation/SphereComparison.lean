@@ -1,7 +1,11 @@
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Topology.Homotopy.Contractible
-import DifferentialGeometry.Topology.SphereSeparation.SphereCohomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Topology.SphereSeparation.SphereCohomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ open ZeroObject
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private noncomputable def dualHomotopyComponent
+noncomputable def dualHomotopyComponent
     {C D : ChainComplex (ModuleCat ℤ) ℕ} {f g : C ⟶ D}
     (h : _root_.Homotopy f g) (i j : ℕ) :
     (dualCochainComplex D).X i ⟶ (dualCochainComplex C).X j :=
@@ -126,7 +130,7 @@ noncomputable def dualCochainHomotopyEquiv
     exact (dualCochainHomotopy e.homotopyHomInvId).trans
       (_root_.Homotopy.ofEq (dualCochainMap_id _))
 
-private noncomputable abbrev comparisonSingularChainComplex (X : TopCat) :
+noncomputable abbrev comparisonSingularChainComplex (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
     (ModuleCat.of ℤ ℤ)).obj X
@@ -273,7 +277,7 @@ noncomputable def sphereTwoCellularChainComplex :
     ((HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 2).obj
       (ModuleCat.of ℤ ℤ))
 
-private noncomputable def dualSingleCellDegreeIso (n i : ℕ) :
+noncomputable def dualSingleCellDegreeIso (n i : ℕ) :
     (dualCochainComplex
         ((HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) n).obj
           (ModuleCat.of ℤ ℤ))).X i ≅

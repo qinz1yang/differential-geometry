@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+
+@[expose] public section
 
 noncomputable section
 

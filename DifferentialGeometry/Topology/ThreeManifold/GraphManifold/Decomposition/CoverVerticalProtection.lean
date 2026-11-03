@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexPortLayers
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexPortLayers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+
+@[expose] public section
 
 set_option autoImplicit false
 

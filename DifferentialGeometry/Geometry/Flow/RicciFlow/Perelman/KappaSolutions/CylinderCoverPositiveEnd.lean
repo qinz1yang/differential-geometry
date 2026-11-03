@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ local notation "Cylinder" => S × ℝ
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance translatedChartSphereDimension :
+local instance translatedChartSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 universe u uE uH
@@ -26,9 +30,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval}
 
-private local instance translatedChartTopology : TopologicalSpace F.M := F.topology
-private local instance translatedChartCharted : ChartedSpace H F.M := F.charted
-private local instance translatedChartSmooth : IsManifold I ∞ F.M := F.smooth
+local instance translatedChartTopology : TopologicalSpace F.M := F.topology
+local instance translatedChartCharted : ChartedSpace H F.M := F.charted
+local instance translatedChartSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance translatedChartInhabited : Inhabited F.M := ⟨F.basepoint⟩
 private local instance translatedChartT2 : T2Space F.M := F.t2
 private local instance translatedChartLocallyPathConnected : LocallyPathConnectedSpace F.M := by

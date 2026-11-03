@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

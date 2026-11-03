@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Connection.SelfAdjointConjugate
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.SelfAdjointConjugate
+
+@[expose] public section
 
 noncomputable section
 

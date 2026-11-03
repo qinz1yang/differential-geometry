@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
-import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

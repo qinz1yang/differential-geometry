@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialCohomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointCapDuality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialCohomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointCapDuality
+
+@[expose] public section
 
 universe u
 

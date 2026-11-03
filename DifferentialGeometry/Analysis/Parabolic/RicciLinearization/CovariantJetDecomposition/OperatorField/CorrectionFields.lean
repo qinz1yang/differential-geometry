@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.JointSmoothness
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CoefficientBounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.JointSmoothness
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CoefficientBounds
+import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CoefficientBounds
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_sub_le)
 open DifferentialGeometry.Analysis.Sobolev
@@ -39,7 +44,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance tensorRSRiemannianNormedAddCommGroup
+local instance CorrectionFields.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ)
     [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=

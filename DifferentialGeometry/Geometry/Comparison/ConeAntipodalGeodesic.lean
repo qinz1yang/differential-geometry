@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConeComparisonAngle
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConeComparisonAngle
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+@[expose] public section
 
 set_option autoImplicit false
 

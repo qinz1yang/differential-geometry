@@ -3,26 +3,30 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.Nat.Nth
-import Mathlib.Geometry.Euclidean.Sphere.Basic
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.CocycleWalkLift
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleWalkLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

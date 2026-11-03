@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledAncientWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCollarWitness
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledAncientWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCollarWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

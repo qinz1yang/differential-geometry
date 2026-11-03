@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.EvaluationLeibniz
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.EvaluationLeibniz
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -28,13 +34,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance tensorRSRiemannianNormedAddCommGroup
+local instance FrameIndependentOperator.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-private noncomputable def pureRSlot0BilinAt
+noncomputable def pureRSlot0BilinAt
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (W : Π b : M, TensorRSSpace 0 (m + 1) I b) (y : M) (v : TangentSpace I y) :
     TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TensorRSSpace 0 m I y :=
@@ -43,7 +49,7 @@ private noncomputable def pureRSlot0BilinAt
   letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 m I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 m
   letI : NormedAddCommGroup (TensorRSSpace 0 m I y) :=
-    tensorRSRiemannianNormedAddCommGroup 0 m y
+    FrameIndependentOperator.tensorRSRiemannianNormedAddCommGroup 0 m y
   LinearMap.toContinuousLinearMap
     { toFun := fun X => (riemannOp (tensorCov (I := I) g 0 m) y X v).comp
         ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W y))
@@ -181,7 +187,7 @@ theorem pureRGenuineEndoFib_contMDiff
     (E := fun z : M => TensorRSSpace 0 (m + 1) I z) y)
     (pureRGenuineEndoFib_eq_frozen_on_neighborhood (I := I) (M := M) g m W x₀ hy)
 
-private noncomputable def pureRGenuineEndoSucc
+noncomputable def pureRGenuineEndoSucc
     (g : SmoothRiemannianMetric I M) (m : ℕ) (W : SmoothCcTensor g 0 (m + 1)) :
     SmoothCcTensor g 0 (m + 1) where
   toSection :=

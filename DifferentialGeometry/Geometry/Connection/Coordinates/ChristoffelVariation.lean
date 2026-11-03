@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+
+@[expose] public section
 
 set_option autoImplicit false
 

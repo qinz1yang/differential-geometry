@@ -1,9 +1,12 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFreshBand
-import DifferentialGeometry.Geometry.Neck.CapRegionStructure
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFreshBand
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,10 +17,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private RecordedNeckSphere RecordedNeckSphere.map RecordedNeckSphere.range_map
-  RecordedNeckSphere.mk NeckFrontierState NeckFrontierState.mk
-  NeckFrontierState.exists_outward_graph_of_neck from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RecordedNeckSphere NeckFrontierState)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.RecordedNeckSphere (map range_map mk)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.NeckFrontierState (mk exists_outward_graph_of_neck)
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

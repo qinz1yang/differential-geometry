@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

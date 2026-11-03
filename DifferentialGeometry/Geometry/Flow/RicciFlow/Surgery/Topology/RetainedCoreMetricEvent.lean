@@ -1,5 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,13 +28,13 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-private def retainedToOld (E : MetricCutCapEvent P Q a s)
+def retainedToOld (E : MetricCutCapEvent P Q a s)
     (hOld : E.old = E.transition.trace.retainedCore) :
     C((E.transition.retainedCoreOpens : Type u), E.old) where
   toFun x := ⟨x.1, hOld ▸ x.2⟩
   continuous_toFun := continuous_subtype_val.subtype_mk _
 
-private theorem contMDiff_retainedToOld (E : MetricCutCapEvent P Q a s)
+theorem contMDiff_retainedToOld (E : MetricCutCapEvent P Q a s)
     (hOld : E.old = E.transition.trace.retainedCore) :
     letI := E.transition.coreOpensCharts E.transition.retainedCoreOpens
     letI := E.oldCharts

@@ -2,8 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.CocompactActions
-import DifferentialGeometry.Topology.MetricSpace.CoarseGeometry.UniformContinuity
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CoarseGeometry.UniformContinuity
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.PseudoIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+
+@[expose] public section
 
 noncomputable section
 

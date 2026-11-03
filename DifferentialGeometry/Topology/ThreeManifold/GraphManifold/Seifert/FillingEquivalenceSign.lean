@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Basis.Fin
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+module
+
+public import Mathlib.LinearAlgebra.Basis.Fin
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.ODE.PicardLindelof
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
+
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+
+@[expose] public section
 
 noncomputable section
 

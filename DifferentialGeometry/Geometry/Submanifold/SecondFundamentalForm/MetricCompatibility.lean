@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

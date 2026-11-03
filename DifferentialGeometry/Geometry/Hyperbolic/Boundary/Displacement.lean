@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.AsymptoticRays
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.AsymptoticRays
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

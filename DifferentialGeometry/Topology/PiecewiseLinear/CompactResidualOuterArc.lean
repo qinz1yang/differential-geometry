@@ -3,33 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Homology.PathCones
-import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairSimplex
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkDirections
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartLocalApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleClosedCover
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactRelativeApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelConvexification
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryPush
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleBoundaryPush
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskVocabulary
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualTiling
-import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.TaperedInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.TransitionSubdivisionOnOverlap
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial.Boundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualTiling
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial.Boundary
+
+@[expose] public section
 
 open Set Topology
 

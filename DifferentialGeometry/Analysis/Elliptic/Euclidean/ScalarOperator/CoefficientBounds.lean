@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+module
+
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+
+@[expose] public section
 
 section
 

@@ -1,11 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Bounds
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Product
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Metric.Product.ChartBounds
-import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
-import DifferentialGeometry.Geometry.Metric.Compactness.BoundedGeometry
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Product
+public import DifferentialGeometry.Geometry.Metric.Product.ChartBounds
+public import DifferentialGeometry.Geometry.Metric.Compactness.BoundedGeometry
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff BigOperators

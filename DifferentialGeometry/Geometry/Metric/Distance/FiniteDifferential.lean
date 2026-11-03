@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

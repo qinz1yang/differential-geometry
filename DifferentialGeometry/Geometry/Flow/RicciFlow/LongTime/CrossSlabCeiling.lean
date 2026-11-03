@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitRicciUpperBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTraceDistance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitRicciUpperBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTraceDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
-import DifferentialGeometry.Analysis.Integration.Bochner.AffineOperator
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+public import DifferentialGeometry.Analysis.Integration.Bochner.AffineOperator
+
+@[expose] public section
 
 noncomputable section
 

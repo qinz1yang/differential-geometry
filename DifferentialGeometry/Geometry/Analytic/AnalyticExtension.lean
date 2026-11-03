@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Geometry.Analytic.ChartIndependence
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Analysis.Calculus.SmoothGluing
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Analytic.ChartIndependence
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Analysis.Calculus.SmoothGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,17 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 

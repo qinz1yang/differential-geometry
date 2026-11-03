@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

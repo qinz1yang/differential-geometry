@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
-import DifferentialGeometry.Topology.Compactness.RelativeFrontier
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
+public import DifferentialGeometry.Topology.Compactness.RelativeFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

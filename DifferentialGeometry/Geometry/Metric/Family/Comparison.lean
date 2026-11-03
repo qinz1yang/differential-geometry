@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+
+@[expose] public section
 
 open Manifold Set
 open DifferentialGeometry.Geometry.Curvature

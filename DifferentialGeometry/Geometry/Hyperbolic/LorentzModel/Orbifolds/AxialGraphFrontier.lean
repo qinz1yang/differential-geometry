@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Inward
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphRegion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionClosure
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Inward
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphRegion
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionClosure
+
+@[expose] public section
 
 noncomputable section
 
@@ -47,7 +51,7 @@ local notation "πP" => Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))
 local notation "R" => quotientAxisDistance m P ξ η hne hP
 local notation "S" => {z : QP // R z = Real.arsinh 1}
 
-private def axialStabilizerMap : C(QP, Q) :=
+def axialStabilizerMap : C(QP, Q) :=
   (ContinuousMap.id (HUpper (m + 1))).orbitQuotientMap
     (Subgroup.inclusion (show P ≤ Γ from inf_le_left)) (by intro γ x; rfl)
 

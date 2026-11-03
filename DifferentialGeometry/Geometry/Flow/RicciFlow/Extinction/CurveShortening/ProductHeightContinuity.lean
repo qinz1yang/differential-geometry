@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCylinderTopology
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedFamilies
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCylinderTopology
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedFamilies
+
+@[expose] public section
 
 noncomputable section
 

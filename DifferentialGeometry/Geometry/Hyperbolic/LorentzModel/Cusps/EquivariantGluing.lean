@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MatchedTruncations
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Extension
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MatchedTruncations
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Extension
+
+@[expose] public section
 
 noncomputable section
 

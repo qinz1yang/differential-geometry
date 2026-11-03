@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-import DifferentialGeometry.Geometry.Fibration.InnerSections
-import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
-import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.InnerSections
+public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
+
+@[expose] public section
 
 set_option autoImplicit false
 

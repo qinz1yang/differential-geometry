@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNegativityEventually
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedBandData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedConfinement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTpwTopRange
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNegativityEventually
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedBandData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedConfinement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTpwTopRange
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

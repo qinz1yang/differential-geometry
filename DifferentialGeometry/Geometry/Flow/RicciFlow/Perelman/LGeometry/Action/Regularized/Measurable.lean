@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Geometry.Metric.Family.Measurable
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+public import DifferentialGeometry.Geometry.Metric.Family.Measurable
+
+@[expose] public section
 
 noncomputable section
 

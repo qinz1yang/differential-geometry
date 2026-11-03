@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaWeakBoundary
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaWeakBoundary
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryCrossingPropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRadialRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryCrossingPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRadialRecords
+
+@[expose] public section
 
 set_option autoImplicit false
 

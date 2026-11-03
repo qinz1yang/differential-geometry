@@ -1,7 +1,10 @@
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+
+@[expose] public section
 
 noncomputable section
 

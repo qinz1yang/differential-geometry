@@ -1,15 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MinimizingLensAngle
-import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
-import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ForwardDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MinimizingLensAngle
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
+public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

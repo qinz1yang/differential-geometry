@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
-import DifferentialGeometry.Topology.Morse.RelativePerturbationGlobal
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationGlobal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

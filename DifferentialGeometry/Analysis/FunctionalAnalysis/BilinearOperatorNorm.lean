@@ -1,13 +1,17 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.InnerProductSpace.Basic
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
+
+@[expose] public section
 
 noncomputable section
 

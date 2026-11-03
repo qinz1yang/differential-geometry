@@ -1,29 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeComparison
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.BallVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.ChartTensor0SCovariantDerivativeAgreement
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SSlotShift
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SIntrinsicChartCurryFactor
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
-import DifferentialGeometry.Geometry.Connection.ParsevalFrameField
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.ExponentialDecay
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -55,9 +37,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-private local instance localCGMeasurableSpaceE : MeasurableSpace E := borel E
+local instance localCGMeasurableSpaceE : MeasurableSpace E := borel E
 
-private local instance localCGBorelSpaceE : BorelSpace E := ⟨rfl⟩
+local instance localCGBorelSpaceE : BorelSpace E := ⟨rfl⟩
 
 omit [CompleteSpace E] in
 theorem riemannianVolumeMeasure_ball_le_hyperbolic_of_ricciBoundedBelowOn

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.Basic
-import DifferentialGeometry.Topology.Simplex.Coordinates
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 noncomputable section
 

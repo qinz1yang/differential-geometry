@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.LieGroup.Representation.SelfAdjoint
-import DifferentialGeometry.Topology.GroupAction.Hom
+module
+
+public import DifferentialGeometry.Geometry.LieGroup.Representation.SelfAdjoint
+public import DifferentialGeometry.Topology.GroupAction.Hom
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ namespace LinearIsometryEquiv
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
 
-private local instance selfAdjointNormedAddCommGroupV :
+local instance selfAdjointNormedAddCommGroupV :
     NormedAddCommGroup (selfAdjoint.submodule ℝ (V →L[ℝ] V)) :=
   (selfAdjoint.submodule ℝ (V →L[ℝ] V)).normedAddCommGroup
 private local instance selfAdjointNormedSpaceV :
@@ -21,7 +25,7 @@ private local instance selfAdjointNormedSpaceW :
     NormedSpace ℝ (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
   (selfAdjoint.submodule ℝ (W →L[ℝ] W)).normedSpace
 
-private def selfAdjointAssociated : (selfAdjoint.submodule ℝ (V →L[ℝ] V)) →L[ℝ]
+def selfAdjointAssociated : (selfAdjoint.submodule ℝ (V →L[ℝ] V)) →L[ℝ]
     ((V ≃ₗᵢ[ℝ] W) →ₑ[(ContRepresentation.selfAdjointConjugation (W := W)).toRepresentation]
       selfAdjoint.submodule ℝ (W →L[ℝ] W)) where
   toFun A :=

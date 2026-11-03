@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+
+@[expose] public section
 
 noncomputable section
 

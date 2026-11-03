@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartPullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartPullback
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

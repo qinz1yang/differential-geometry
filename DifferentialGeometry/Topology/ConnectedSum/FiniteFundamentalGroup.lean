@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
-import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckRealization
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
+public import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckRealization
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 

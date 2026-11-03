@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Locus
-import DifferentialGeometry.Topology.Manifold.SurfaceSegmentSmoothing
-import DifferentialGeometry.Topology.PlanarJordan.PlaneRectTube
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Locus
+public import DifferentialGeometry.Topology.Manifold.SurfaceSegmentSmoothing
+public import DifferentialGeometry.Topology.PlanarJordan.PlaneRectTube
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

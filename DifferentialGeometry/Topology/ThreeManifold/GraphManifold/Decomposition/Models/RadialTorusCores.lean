@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCuspFaces
-import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCuspFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

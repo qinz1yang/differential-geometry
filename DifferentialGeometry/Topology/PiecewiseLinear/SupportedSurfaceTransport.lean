@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+
+@[expose] public section
 
 open Set
 

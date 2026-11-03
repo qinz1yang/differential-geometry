@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
-import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
-import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
-import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
-import DifferentialGeometry.Topology.MetricSpace.TriangleExcess
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
+public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
+public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+public import DifferentialGeometry.Topology.MetricSpace.TriangleExcess
+
+@[expose] public section
 
 set_option autoImplicit false
 

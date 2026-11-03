@@ -1,6 +1,9 @@
-import Mathlib.Order.Filter.AtTopBot.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialUnitBandReturn
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialUnitBandReturn
+
+@[expose] public section
 
 open Set Manifold Filter
 open scoped Manifold ContDiff

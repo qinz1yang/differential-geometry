@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
-import DifferentialGeometry.Geometry.Geodesic.Jacobi.FlowVariation
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Jacobi.FlowVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Topology.VectorField.IndexComparison
-import DifferentialGeometry.Topology.VectorField.IndexSumZeroGerm
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.VectorField.IndexComparison
+public import DifferentialGeometry.Topology.VectorField.IndexSumZeroGerm
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import Mathlib.Combinatorics.Graph.Subgraph
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+module
+
+public import Mathlib.Combinatorics.Graph.Subgraph
+public import Mathlib.Data.Set.Card
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+
+@[expose] public section
 
 /-!
 # Degree and the handshake lemma

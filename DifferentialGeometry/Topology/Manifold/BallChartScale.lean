@@ -1,6 +1,47 @@
-import DifferentialGeometry.Topology.Manifold.BallChartTransport
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.Manifold.BallChartTransport
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
+
 noncomputable section
 open Set Metric Manifold Filter
 open scoped ContDiff Manifold Topology Pointwise
@@ -9,19 +50,19 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev BallChartScale.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace BallChartScale.E3 M] [IsManifold (𝓡 3) ∞ M]
   [T2Space M]
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
 theorem exists_pos_forall_image_smul_closedBall_subset (c : BallChart 3 (𝓡 3) M)
-    {V : Set M} (hV : V ∈ 𝓝 (c.chart (0 : E3))) :
+    {V : Set M} (hV : V ∈ 𝓝 (c.chart (0 : BallChartScale.E3))) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ a : ℝ, 0 < a → a < ε →
-      c.chart '' (a • Metric.closedBall (0 : E3) 2) ⊆ V := by
-  have h0 : (0 : E3) ∈ c.chart.source :=
+      c.chart '' (a • Metric.closedBall (0 : BallChartScale.E3) 2) ⊆ V := by
+  have h0 : (0 : BallChartScale.E3) ∈ c.chart.source :=
     c.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-  have hcont : ContinuousAt (c.chart : E3 → M) 0 :=
+  have hcont : ContinuousAt (c.chart : BallChartScale.E3 → M) 0 :=
     (c.chart.contMDiffOn_toFun.continuousOn.continuousAt
       (c.chart.open_source.mem_nhds h0))
   obtain ⟨ε₀, hε₀, hε₀V⟩ := Metric.mem_nhds_iff.mp (hcont hV)
@@ -44,27 +85,32 @@ def scaleDiffeomorphBy {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem scaleDiffeomorphBy_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (a : ℝ) (ha : a ≠ 0) (x : E) : scaleDiffeomorphBy a ha x = a • x := rfl
 
-def scaleDiffeomorph (a : ℝ) (ha : a ≠ 0) : Diffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ :=
+def scaleDiffeomorph (a : ℝ) (ha : a ≠ 0) : Diffeomorph 𝓘(ℝ, BallChartScale.E3) 𝓘(ℝ, BallChartScale.E3) BallChartScale.E3 BallChartScale.E3 ∞ :=
   scaleDiffeomorphBy a ha
 
 theorem scaleDiffeomorph_eq_scaleDiffeomorphBy (a : ℝ) (ha : a ≠ 0) :
     scaleDiffeomorph a ha = scaleDiffeomorphBy a ha := rfl
 
-theorem scaleDiffeomorph_apply (a : ℝ) (ha : a ≠ 0) (x : E3) :
+theorem scaleDiffeomorph_apply (a : ℝ) (ha : a ≠ 0) (x : BallChartScale.E3) :
     scaleDiffeomorph a ha x = a • x := rfl
 
-theorem scaleDiffeomorph_toPartialDiffeomorph_apply (a : ℝ) (ha : a ≠ 0) (x : E3) :
-    (scaleDiffeomorph a ha).toPartialDiffeomorph x = a • x := rfl
+theorem scaleDiffeomorph_toPartialDiffeomorph_apply (a : ℝ) (ha : a ≠ 0) (x : BallChartScale.E3) :
+    (scaleDiffeomorph a ha).toPartialDiffeomorph x = a • x := by
+  change scaleDiffeomorph a ha x = a • x
+  rw [scaleDiffeomorph_apply]
 
 end ScaleModel
 
 namespace BallChart
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
-theorem scale_apply (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (x : E3) :
-    ((ScaleModel.scaleDiffeomorph a (ne_of_gt ha)).toPartialDiffeomorph.trans c.chart : E3 → M)
-        x = c.chart (a • x) :=
-  rfl
+theorem scale_apply (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (x : BallChartScale.E3) :
+    ((ScaleModel.scaleDiffeomorph a (ne_of_gt ha)).toPartialDiffeomorph.trans c.chart : BallChartScale.E3 → M)
+        x = c.chart (a • x) := by
+  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
+    PartialEquiv.trans_apply]
+  simp only [PartialDiffeomorph.toOpenPartialHomeomorph_toPartialHomeomorph_toPartialEquiv]
+  rw [ScaleModel.scaleDiffeomorph_toPartialDiffeomorph_apply]
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
 theorem scale_target (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) :
@@ -102,7 +148,12 @@ theorem scaleBy_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (c : BallChart n I N) (a : ℝ) (ha : 0 < a) (_ha1 : a ≤ 1)
     (x : EuclideanSpace ℝ (Fin n)) :
     ((ScaleModel.scaleDiffeomorphBy a (ne_of_gt ha)).toPartialDiffeomorph.trans c.chart :
-        EuclideanSpace ℝ (Fin n) → N) x = c.chart (a • x) := rfl
+        EuclideanSpace ℝ (Fin n) → N) x = c.chart (a • x) := by
+  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
+    PartialEquiv.trans_apply]
+  simp only [PartialDiffeomorph.toOpenPartialHomeomorph_toPartialHomeomorph_toPartialEquiv]
+  change c.chart (ScaleModel.scaleDiffeomorphBy a (ne_of_gt ha) x) = c.chart (a • x)
+  rw [ScaleModel.scaleDiffeomorphBy_apply]
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
 def scale (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
@@ -114,8 +165,10 @@ theorem scale_eq_scaleBy (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha
     scale c a ha ha1 = scaleBy c a ha ha1 := rfl
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
-theorem scale_apply' (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (x : E3) :
-    (c.scale a ha ha1).chart x = c.chart (a • x) := rfl
+theorem scale_apply' (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (x : BallChartScale.E3) :
+    (c.scale a ha ha1).chart x = c.chart (a • x) := by
+  rw [scale_eq_scaleBy]
+  exact scaleBy_apply c a ha ha1 x
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
 theorem scale_target' (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
@@ -135,15 +188,15 @@ theorem ballChartTransport_scale (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 
   congr 1
   rw [neg_neg, Real.exp_log ha]
 
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X] [T2Space X]
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace BallChartScale.E3 X] [T2Space X]
 
 omit [T2Space X] in
 theorem exists_pos_image_ball_subset (c : BallChart 3 (𝓡 3) X) {V : Set X}
-    (hV : V ∈ 𝓝 (c.chart (0 : E3))) :
-    ∃ ρ : ℝ, 0 < ρ ∧ c.chart '' Metric.ball (0 : E3) ρ ⊆ V := by
-  have h0 : (0 : E3) ∈ c.chart.source :=
+    (hV : V ∈ 𝓝 (c.chart (0 : BallChartScale.E3))) :
+    ∃ ρ : ℝ, 0 < ρ ∧ c.chart '' Metric.ball (0 : BallChartScale.E3) ρ ⊆ V := by
+  have h0 : (0 : BallChartScale.E3) ∈ c.chart.source :=
     c.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-  have hcont : ContinuousAt (c.chart : E3 → X) 0 :=
+  have hcont : ContinuousAt (c.chart : BallChartScale.E3 → X) 0 :=
     (c.chart.contMDiffOn_toFun.continuousOn.continuousAt
       (c.chart.open_source.mem_nhds h0))
   obtain ⟨ε₀, hε₀, hε₀V⟩ := Metric.mem_nhds_iff.mp (hcont hV)
@@ -155,7 +208,7 @@ theorem exists_pos_image_ball_subset (c : BallChart 3 (𝓡 3) X) {V : Set X}
   linarith
 
 omit [T2Space X] in
-theorem extendChartById_chartSymm_of_target (c : BallChart 3 (𝓡 3) X) (f : E3 → E3)
+theorem extendChartById_chartSymm_of_target (c : BallChart 3 (𝓡 3) X) (f : BallChartScale.E3 → BallChartScale.E3)
     {y : X} (hy : y ∈ c.chart.target) :
     Manifold.extendChartById c.chart.symm.toOpenPartialHomeomorph f y
       = c.chart (f (c.chart.symm y)) := by
@@ -165,7 +218,7 @@ theorem extendChartById_chartSymm_of_target (c : BallChart 3 (𝓡 3) X) (f : E3
   rfl
 
 theorem exists_diffeomorph_eqOn_of_modelDiffeomorph (c c' : BallChart 3 (𝓡 3) X)
-    {D : Diffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞} {K S : Set E3}
+    {D : Diffeomorph 𝓘(ℝ, BallChartScale.E3) 𝓘(ℝ, BallChartScale.E3) BallChartScale.E3 BallChartScale.E3 ∞} {K S : Set BallChartScale.E3}
     (hK : IsCompact K) (hKt : K ⊆ c'.chart.source)
     (hfix : ∀ z, z ∉ K → D z = z ∧ D.symm z = z)
     (hover : ∀ x ∈ S, c.chart x ∈ c'.chart.target)
@@ -182,10 +235,10 @@ theorem exists_diffeomorph_eqOn_of_modelDiffeomorph (c c' : BallChart 3 (𝓡 3)
   rw [(hJe () (c.chart x)).1, extendChartById_chartSymm_of_target c' D (hover x hx),
     hact x hx]
 
-theorem exists_pos_image_ball_subset_of_continuousAt {f : E3 → E3} (hf : ContinuousAt f 0)
+theorem exists_pos_image_ball_subset_of_continuousAt {f : BallChartScale.E3 → BallChartScale.E3} (hf : ContinuousAt f 0)
     (hf0 : f 0 = 0) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ ρ : ℝ, 0 < ρ ∧ f '' Metric.ball (0 : E3) ρ ⊆ Metric.ball (0 : E3) δ := by
-  have hpre : f ⁻¹' Metric.ball (f 0) δ ∈ 𝓝 (0 : E3) :=
+    ∃ ρ : ℝ, 0 < ρ ∧ f '' Metric.ball (0 : BallChartScale.E3) ρ ⊆ Metric.ball (0 : BallChartScale.E3) δ := by
+  have hpre : f ⁻¹' Metric.ball (f 0) δ ∈ 𝓝 (0 : BallChartScale.E3) :=
     hf (Metric.ball_mem_nhds (f 0) hδ)
   rw [hf0] at hpre
   obtain ⟨ρ, hρ, hρsub⟩ := Metric.mem_nhds_iff.mp hpre

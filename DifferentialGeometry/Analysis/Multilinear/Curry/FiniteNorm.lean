@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+
+@[expose] public section
 
 noncomputable section
 

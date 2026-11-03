@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.BoundaryEuler
-import DifferentialGeometry.Topology.Homology.BoundaryPartition
+module
+
+public import DifferentialGeometry.Topology.Homology.BoundaryEuler
+public import DifferentialGeometry.Topology.Homology.BoundaryPartition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

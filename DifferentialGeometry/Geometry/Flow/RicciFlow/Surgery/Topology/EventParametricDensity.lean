@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Order.Fin.Basic
-import DifferentialGeometry.Topology.Simplex.MapInjectivity
-import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeletonGluing
+module
+
+public import Mathlib.Order.Fin.Basic
+public import DifferentialGeometry.Topology.Simplex.MapInjectivity
+public import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeletonGluing
+
+@[expose] public section
 
 noncomputable section
 open Convexity.StdSimplex

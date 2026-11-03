@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +21,7 @@ universe u
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-private local instance comparisonScalarC1 : IsManifold ThreeSpaceModel 1 N :=
+local instance comparisonScalarC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem MetricComparisonOn.scalar_sub_le_of_ricci_bound

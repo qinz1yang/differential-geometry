@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

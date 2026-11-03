@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
-import DifferentialGeometry.Analysis.Integration.AffineEnergy
+module
+
+public import DifferentialGeometry.Analysis.Integration.PlaneScaling
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
+public import DifferentialGeometry.Analysis.Integration.AffineEnergy
+
+@[expose] public section
 
 section
 

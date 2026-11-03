@@ -1,13 +1,15 @@
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+
+@[expose] public section
 
 set_option autoImplicit false
 

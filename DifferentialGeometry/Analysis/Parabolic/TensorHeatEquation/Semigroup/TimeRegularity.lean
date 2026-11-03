@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
+@[expose] public section
 
 noncomputable section
 

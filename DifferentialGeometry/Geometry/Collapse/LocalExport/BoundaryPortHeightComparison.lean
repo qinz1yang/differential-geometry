@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Fibration.HeightComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
-import DifferentialGeometry.Geometry.Comparison.MeanValue
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
+public import DifferentialGeometry.Geometry.Fibration.HeightComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

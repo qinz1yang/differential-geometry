@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowBranch
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowBranch
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

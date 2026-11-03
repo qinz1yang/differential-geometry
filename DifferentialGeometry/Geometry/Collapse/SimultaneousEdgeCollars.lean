@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

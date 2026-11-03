@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
-import DifferentialGeometry.Topology.Morse.RelativePerturbationMorse
+module
+
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationMorse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

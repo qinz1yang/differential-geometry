@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.StrictChartPartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.CarrierC1
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.CarrierC1
+
+@[expose] public section
 
 set_option autoImplicit false
 

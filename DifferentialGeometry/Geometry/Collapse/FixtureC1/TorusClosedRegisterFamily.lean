@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusOrientation
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularWindow
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusClosedModel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularWindow
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusClosedModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

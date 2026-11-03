@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCoreFace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Immersion
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCoreFace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def coreBaseRadius : ℝ := Real.sqrt (1 / 8)
+def coreBaseRadius : ℝ := Real.sqrt (1 / 8)
 
 private theorem coreBaseRadius_pos : 0 < coreBaseRadius := Real.sqrt_pos.mpr (by norm_num)
 

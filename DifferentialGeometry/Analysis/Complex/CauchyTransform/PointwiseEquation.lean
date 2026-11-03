@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.HolderRegularity
+module
+
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.HolderRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

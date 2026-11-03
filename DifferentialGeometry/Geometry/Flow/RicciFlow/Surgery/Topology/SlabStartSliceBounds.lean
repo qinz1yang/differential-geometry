@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartCurvatureRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DerivativeBoundExtension
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.InitialTime
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartCurvatureRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DerivativeBoundExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.InitialTime
+
+@[expose] public section
 
 set_option autoImplicit false
 

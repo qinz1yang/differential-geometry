@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import DifferentialGeometry.Analysis.LinearAlgebra.Finsupp.FiniteFibers
-import DifferentialGeometry.Topology.Homology.CoveringTransfer
+module
+
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import DifferentialGeometry.Analysis.LinearAlgebra.Finsupp.FiniteFibers
+public import DifferentialGeometry.Topology.Homology.CoveringTransfer
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Simplicial
 

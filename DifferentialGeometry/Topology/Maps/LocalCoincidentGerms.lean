@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
-import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
+module
+
+public import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
+
+@[expose] public section
 
 set_option autoImplicit false
 

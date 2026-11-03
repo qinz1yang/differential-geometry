@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThresholdApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThresholdApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

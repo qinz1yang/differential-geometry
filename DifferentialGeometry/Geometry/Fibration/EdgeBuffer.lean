@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

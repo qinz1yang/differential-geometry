@@ -1,26 +1,30 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
-import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import Mathlib.Geometry.Manifold.Sheaf.Basic
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.RingTheory.TotallySplit
-import Mathlib.Topology.Separation.CompletelyRegular
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
+public import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

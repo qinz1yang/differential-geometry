@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+module
+
+public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

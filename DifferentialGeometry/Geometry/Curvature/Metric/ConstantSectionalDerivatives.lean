@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.ConstantSectional
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Metric.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Metric.Evaluation
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +23,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ConstantSectionalDerivatives.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable (g : SmoothRiemannianMetric I M) (κ : ℝ)
   (hsec : ∀ (x : M) (u v : TangentSpace I x),

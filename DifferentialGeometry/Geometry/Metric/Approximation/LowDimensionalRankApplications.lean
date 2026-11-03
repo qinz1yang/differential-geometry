@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.RankStrata
-import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankStrata
+public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

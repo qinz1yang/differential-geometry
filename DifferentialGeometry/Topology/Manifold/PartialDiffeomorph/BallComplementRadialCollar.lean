@@ -1,6 +1,33 @@
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -37,7 +64,11 @@ def ballComplementRadialCollar
     (v : sphere (0 : E) 1) (R : ℝ) (hR : R ≠ 1)
     (q : sphere (0 : E) 1 × ℝ) :
     ballComplementRadialCollar (n := n) b F v R hR q =
-      F (b ((R + (1 - R) * q.2) • (q.1 : E))) := rfl
+      F (b ((R + (1 - R) * q.2) • (q.1 : E))) := by
+  rw [ballComplementRadialCollar]
+  rw [PartialDiffeomorph.trans_apply, PartialDiffeomorph.trans_apply,
+    PartialDiffeomorph.trans_apply]
+  rfl
 
 theorem ballComplementRadialCollar_apply_one
     (b : PartialDiffeomorph 𝓘(ℝ, E) I E Z ∞)

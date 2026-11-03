@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,14 +11,14 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompa
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal BigOperators Topology
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance (U : Opens E3) : SigmaCompactSpace U :=
+abbrev StandardMetricReference.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance (U : Opens StandardMetricReference.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 theorem exists_uniform_standard_metric_deriv_norm_reference_bound
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) (p : ℕ) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ (U : Opens E3)
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ (U : Opens StandardMetricReference.E3)
       (S : StandardSolution) (t : ℝ), t ∈ Icc 0 θ →
       ∀ (A B : SmoothRiemannianMetric (𝓡 3) U) (r : ℕ), r ≤ p → ∀ x : U,
         metricDerivNorm r A B ((S.val.metric t).restrictOpen U) x ≤
@@ -30,11 +34,11 @@ theorem exists_uniform_standard_metric_deriv_norm_reference_bound
   let B₀ := Real.sqrt (Λ ^ (2 + p)) * Csum
   have hB₀ : 0 ≤ B₀ := mul_nonneg (Real.sqrt_nonneg _) hCsum
   obtain ⟨D, hD, hbound⟩ :=
-    exists_uniform_metric_deriv_norm_reference_bound (I := 𝓡 3) (M := E3) p hΛ hB₀
+    exists_uniform_metric_deriv_norm_reference_bound (I := 𝓡 3) (M := StandardMetricReference.E3) p hΛ hB₀
   refine ⟨D, hD, ?_⟩
   intro U S t ht A B r hr x
   obtain ⟨heq, hjets, _⟩ := hstd S.val θ hθ le_rfl (hlife S) (hRm S)
-  have hjet (y : E3) (j : ℕ) (hj : j ≤ p) :
+  have hjet (y : StandardMetricReference.E3) (j : ℕ) (hj : j ≤ p) :
       Real.sqrt (normSq0S (S.val.metric t) y (2 + j)
         (iterCov StandardCap.metric 2 (metricTensorField (S.val.metric t)) j y)) ≤ B₀ := by
     have hh := (heq t ht).sqrt_normSq0S_le (mem_univ y)
@@ -64,7 +68,7 @@ theorem exists_uniform_standard_metric_deriv_norm_reference_bound
     filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
       (Vb.isOpen.mem_nhds (hxb (Set.mem_singleton x.val)))] with y hy
     exact hB' y.val hy
-  have hnorm (j : ℕ) (G : SmoothRiemannianMetric (𝓡 3) E3) :
+  have hnorm (j : ℕ) (G : SmoothRiemannianMetric (𝓡 3) StandardMetricReference.E3) :
       metricDerivNorm j A' B' G x.val = metricDerivNorm j A B (G.restrictOpen U) x := by
     rw [← metricDerivNorm_restrictOpen A' B' G U j x,
       metricDerivNorm_eq_of_metric_eventuallyEq j (A'.restrictOpen U) A

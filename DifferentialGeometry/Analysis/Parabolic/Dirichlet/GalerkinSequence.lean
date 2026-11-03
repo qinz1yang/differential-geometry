@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev GalerkinSequence.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -26,28 +30,28 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_dirichletGalerkin_sequence
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (GalerkinSequence.I_half n) M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
-      (I := I_half n) (M := M) D}
+      (I := GalerkinSequence.I_half n) (M := M) D}
     (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
-      (I := I_half n) (M := M) D G.metric)
+      (I := GalerkinSequence.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮GalerkinSequence.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (GalerkinSequence.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (GalerkinSequence.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := GalerkinSequence.I_half n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t)
-    (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+    (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := GalerkinSequence.I_half n) (M := M) q)) :
     ∃ γ : (m : ℕ) → ℝ →
         EuclideanSpace ℝ (smoothDirichletBasisFinset q m),
       ∀ m,

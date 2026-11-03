@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CorrectionFields
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.JointSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CorrectionFields
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.JointSmoothness
+import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CorrectionFields
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -36,7 +41,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private noncomputable def tangentModel {n : ℕ} (x : M)
+noncomputable def Application.tangentModel {n : ℕ} (x : M)
     (v : Fin n → TangentSpace I x) : Fin n → E :=
   fun i ↦ tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)
 
@@ -68,7 +73,7 @@ theorem exists_linearizedRicciOrder1DivCoeff (g₀ : SmoothRiemannianMetric I M)
                   (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
                 + operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂ s)
                   (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x
-              (tangentModel (I := I) x v) := by
+              (Application.tangentModel (I := I) x v) := by
   classical
   obtain ⟨_, _, _, hident, _, _⟩ :=
     (exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec
@@ -120,7 +125,7 @@ theorem exists_ricciFirstOrderCoeff
                 (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
               + operatorFieldApply (I := I) (M := M) g₀ 4 2 R₂
                 (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x
-            (tangentModel (I := I) x v) := by
+            (Application.tangentModel (I := I) x v) := by
   classical
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid⟩ :=
     exists_linearizedRicciOrder1DivCoeff (I := I) (M := M) g₀ T T'
@@ -150,11 +155,11 @@ theorem exists_ricciFirstOrderCoeff
       linearizedRicciAt (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (v 0) (v 1) s =
         unitModel (I := I) (M := M) g₀ 2
           (operatorFieldApply (I := I) (M := M) g₀ 2 2 (Φ₀ s) W₀) x
-          (tangentModel (I := I) x v)
+          (Application.tangentModel (I := I) x v)
           + unitModel (I := I) (M := M) g₀ 2 (operatorFieldApply (I := I) (M := M) g₀ 3 2 (Φ₁ s) W₁)
-            x (tangentModel (I := I) x v)
+            x (Application.tangentModel (I := I) x v)
           + unitModel (I := I) (M := M) g₀ 2 (operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂ s) W₂)
-            x (tangentModel (I := I) x v) := by
+            x (Application.tangentModel (I := I) x v) := by
     rw [MeasureTheory.ae_iff]
     have hnull : MeasureTheory.volume ({1} : Set ℝ) = 0 := by simp
     refine MeasureTheory.measure_mono_null (fun s hs => ?_) hnull
@@ -170,35 +175,35 @@ theorem exists_ricciFirstOrderCoeff
   have hI0 : IntervalIntegrable
       (fun s : ℝ => unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 2 2 (Φ₀ s) W₀) x
-        (tangentModel (I := I) x v))
+        (Application.tangentModel (I := I) x v))
       MeasureTheory.volume 0 1 :=
     covariantJet_unitModel_operatorFieldApplication_intervalIntegrable (I := I) g₀ 2 Φ₀ W₀ hSI hc0 x
-      (tangentModel (I := I) x v)
+      (Application.tangentModel (I := I) x v)
   have hI1 : IntervalIntegrable
       (fun s : ℝ => unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 3 2 (Φ₁ s) W₁) x
-        (tangentModel (I := I) x v))
+        (Application.tangentModel (I := I) x v))
       MeasureTheory.volume 0 1 :=
     covariantJet_unitModel_operatorFieldApplication_intervalIntegrable (I := I) g₀ 3 Φ₁ W₁ hSI hc1 x
-      (tangentModel (I := I) x v)
+      (Application.tangentModel (I := I) x v)
   have hI2 : IntervalIntegrable
       (fun s : ℝ => unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂ s) W₂) x
-        (tangentModel (I := I) x v))
+        (Application.tangentModel (I := I) x v))
       MeasureTheory.volume 0 1 :=
     covariantJet_unitModel_operatorFieldApplication_intervalIntegrable (I := I) g₀ 4 Φ₂ W₂ hSI hc2 x
-      (tangentModel (I := I) x v)
+      (Application.tangentModel (I := I) x v)
   rw [intervalIntegral.integral_add (hI0.add hI1) hI2,
     intervalIntegral.integral_add hI0 hI1]
   have he0 := pathIntegralCoeffField_operatorFieldApplication_eq (I := I) (M := M) g₀ 2 2 Φ₀ W₀
     (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hSopen hSI hj0 hc0 x
-      (tangentModel (I := I) x v)
+      (Application.tangentModel (I := I) x v)
   have he1 := pathIntegralCoeffField_operatorFieldApplication_eq (I := I) (M := M) g₀ 3 2 Φ₁ W₁
     (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hSopen hSI hj1 hc1 x
-      (tangentModel (I := I) x v)
+      (Application.tangentModel (I := I) x v)
   have he2 := pathIntegralCoeffField_operatorFieldApplication_eq (I := I) (M := M) g₀ 4 2 Φ₂ W₂
     (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hSopen hSI hj2 hc2 x
-      (tangentModel (I := I) x v)
+      (Application.tangentModel (I := I) x v)
   rw [← hR₀] at he0
   rw [← hR₁] at he1
   rw [← hR₂] at he2
@@ -229,7 +234,7 @@ theorem ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply
                 (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
               + operatorFieldApply (I := I) (M := M) g₀ 4 2 R₂
                 (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x
-            (tangentModel (I := I) x v) := by
+            (Application.tangentModel (I := I) x v) := by
   classical
   obtain ⟨R₀, R₁, R₂, hR⟩ :=
     exists_ricciFirstOrderCoeff (I := I) (M := M) g₀ T T'

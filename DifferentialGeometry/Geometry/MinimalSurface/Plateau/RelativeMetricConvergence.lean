@@ -1,9 +1,12 @@
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
-import DifferentialGeometry.Analysis.InnerProductSpace.UniformQuadraticForm
-import DifferentialGeometry.Geometry.Metric.ChartConvergence
+module
+
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
+public import DifferentialGeometry.Geometry.Metric.ChartConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

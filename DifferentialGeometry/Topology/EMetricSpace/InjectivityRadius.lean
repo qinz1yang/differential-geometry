@@ -1,7 +1,11 @@
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Data.Set.Operations
-import Mathlib.Topology.EMetricSpace.Basic
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Topology.EMetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

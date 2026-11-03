@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPiecesApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Step
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorusApplications
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPiecesApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Step
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorusApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

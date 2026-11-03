@@ -1,18 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
-import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
-import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +24,7 @@ universe u
 private abbrev NeckE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev NeckE4 := EuclideanSpace ℝ (Fin 4)
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactStandardNeckRegularity : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private theorem contMDiff_neckHeight :
     ContMDiff ((𝓡 2).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞

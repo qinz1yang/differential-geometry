@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.SmallTimeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.FixedPoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
-import DifferentialGeometry.Analysis.Integration.Lp.Const
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.SmallTimeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.FixedPoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
+public import DifferentialGeometry.Analysis.Integration.Lp.Const
+
+@[expose] public section
 
 noncomputable section
 

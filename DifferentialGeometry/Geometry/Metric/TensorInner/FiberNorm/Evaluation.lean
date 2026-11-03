@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.EvaluationBound
+module
+
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.EvaluationBound
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private noncomputable def metricCovectorCLM
+noncomputable def metricCovectorCLM
     (g : SmoothRiemannianMetric I M) (x : M) (a : TangentSpace I x) :
     E →L[ℝ] ℝ :=
   (g.inner x a).comp

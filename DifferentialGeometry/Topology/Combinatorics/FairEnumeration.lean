@@ -1,5 +1,9 @@
-import Mathlib.Data.Set.Countable
-import Mathlib.Data.Nat.Pairing
+module
+
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Data.Nat.Pairing
+
+@[expose] public section
 
 set_option autoImplicit false
 

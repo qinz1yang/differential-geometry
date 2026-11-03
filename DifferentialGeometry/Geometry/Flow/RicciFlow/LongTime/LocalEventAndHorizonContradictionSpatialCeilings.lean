@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalJointPrefixAlternativesExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedKernelSelection
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalJointPrefixAlternativesExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedKernelSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceTwoFrame
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceTwoFrame
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

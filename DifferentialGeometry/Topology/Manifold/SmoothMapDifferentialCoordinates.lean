@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

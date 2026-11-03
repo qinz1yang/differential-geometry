@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

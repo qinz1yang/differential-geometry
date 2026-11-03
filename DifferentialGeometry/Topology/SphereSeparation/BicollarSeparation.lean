@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarCertificates
-import DifferentialGeometry.Topology.SphereSeparation.Separation
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarCertificates
+public import DifferentialGeometry.Topology.SphereSeparation.Separation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
-import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
-import DifferentialGeometry.Geometry.Metric.AffineScaleCover
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
+public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
+public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

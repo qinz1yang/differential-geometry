@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -12,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance instSigmaCompactSpaceTerminalRegularOpenGeometricHorizons {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

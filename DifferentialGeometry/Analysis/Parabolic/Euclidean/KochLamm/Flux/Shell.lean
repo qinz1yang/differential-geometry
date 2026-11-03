@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Cover
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Shell
-import DifferentialGeometry.Analysis.Integration.FiniteCover
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.AbsoluteBounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.AbsoluteBounds
+
+@[expose] public section
 
 noncomputable section
 

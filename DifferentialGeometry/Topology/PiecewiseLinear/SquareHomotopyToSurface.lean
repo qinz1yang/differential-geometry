@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.Homotopy.Path
-import DifferentialGeometry.Topology.PiecewiseLinear.SquareCrossingChain
-import DifferentialGeometry.Analysis.Convex.PathConnected
-import DifferentialGeometry.Topology.Connected.LocallyPathConnected
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.Homotopy.Path
+public import DifferentialGeometry.Topology.PiecewiseLinear.SquareCrossingChain
+public import DifferentialGeometry.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
+
+@[expose] public section
 
 open Set Topology
 open scoped Uniformity

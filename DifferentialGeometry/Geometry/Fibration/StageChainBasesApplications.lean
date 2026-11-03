@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainBases
-import DifferentialGeometry.Geometry.Fibration.StageChainERowInhabitant
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainBases
+public import DifferentialGeometry.Geometry.Fibration.StageChainERowInhabitant
+
+@[expose] public section
 
 set_option autoImplicit false
 

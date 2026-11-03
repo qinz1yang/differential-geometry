@@ -1,9 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.Manifold.ClosedBall.ChartMap
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.ChartMap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,10 +19,10 @@ local notation "D" =>
     TopologicalSpace.Opens ℂ)
 local notation "C" => DifferentialGeometry.Topology.ClosedCell 2
 
-private local instance : ChartedSpace (EuclideanHalfSpace 2) C :=
+local instance CompactDiskDomain.instChartedSpaceEuclideanHalfSpaceOfNatNatClosedCell : ChartedSpace (EuclideanHalfSpace 2) C :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-private local instance : IsManifold (𝓡∂ 2) ∞ C :=
+local instance CompactDiskDomain.instIsManifoldRealEuclideanSpaceFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceSomeENatTopClosedCell : IsManifold (𝓡∂ 2) ∞ C :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 namespace DifferentialGeometry.Geometry.Metric

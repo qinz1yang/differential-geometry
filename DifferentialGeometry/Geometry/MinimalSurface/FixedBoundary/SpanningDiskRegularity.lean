@@ -1,9 +1,10 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Boundary
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Boundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

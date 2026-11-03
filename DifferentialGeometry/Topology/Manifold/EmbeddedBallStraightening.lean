@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
+public import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold

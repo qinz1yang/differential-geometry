@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.DenselyOrdered
-import DifferentialGeometry.Topology.Ends.CylindricalCore
+module
+
+public import Mathlib.Topology.Order.DenselyOrdered
+public import DifferentialGeometry.Topology.Ends.CylindricalCore
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,12 +1,15 @@
-import Mathlib.Topology.UniformSpace.Completion
-import Mathlib.Topology.Algebra.GroupCompletion
-import Mathlib.Analysis.Normed.Group.Completion
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+module
+
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Topology.Algebra.GroupCompletion
+public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+
+@[expose] public section
 
 noncomputable section
 

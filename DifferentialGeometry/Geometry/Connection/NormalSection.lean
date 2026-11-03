@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

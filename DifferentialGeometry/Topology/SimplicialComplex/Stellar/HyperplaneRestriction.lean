@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneCut
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneCut
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

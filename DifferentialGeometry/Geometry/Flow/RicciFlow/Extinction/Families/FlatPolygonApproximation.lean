@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
+
+@[expose] public section
 
 noncomputable section
 

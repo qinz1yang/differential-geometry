@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 

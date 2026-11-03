@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
-import DifferentialGeometry.Geometry.Metric.Segment
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+public import DifferentialGeometry.Geometry.Metric.Segment
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Set

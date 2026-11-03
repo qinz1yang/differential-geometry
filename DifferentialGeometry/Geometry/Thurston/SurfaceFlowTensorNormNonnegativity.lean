@@ -1,6 +1,14 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowDecayEstimates
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

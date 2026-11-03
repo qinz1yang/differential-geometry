@@ -1,6 +1,45 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HyperbolicTruncation
-import DifferentialGeometry.Topology.Manifold.Embedding.Interior
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HyperbolicTruncation
+public import DifferentialGeometry.Topology.Manifold.Embedding.Interior
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +54,7 @@ open CuspCrossSections (endStabilizer)
 
 variable {m : ℕ}
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance TruncationInterior.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
 private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
@@ -189,7 +228,7 @@ open HorosphereProjection (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
 open DifferentialGeometry.Topology.ThreeManifold
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
+local instance TruncationInterior.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
@@ -213,19 +252,19 @@ local notation "S" ξ =>
     (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton (Subtype.val ξ))) (HUpper (2 + 1)))) ''
       Busemann.horosphere (Subtype.val ξ) (D.level ξ)
 
-private local instance (ξ : D.centers) :
+local instance instIsCancelSMulTruncationInterior (ξ : D.centers) :
     IsCancelSMul (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val)) (HUpper (2 + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2)
     (show endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val) ≤ Γ from inf_le_left)
 
-private local instance (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
+local instance TruncationInterior.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
   D.horosphereQuotientChartedSpace hΓ ξ
 
-private local instance {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
+local instance instBoundarylessManifoldTruncationInterior {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
     BoundarylessManifold Tr.core.model Tr.core.interior :=
   DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior Tr.core.model ∞ (by simp)
 
-private local instance {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
+local instance instSigmaCompactSpaceTruncationInterior {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
     SigmaCompactSpace Tr.core.interior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen Tr.core.model Tr.core.interior.isOpen)

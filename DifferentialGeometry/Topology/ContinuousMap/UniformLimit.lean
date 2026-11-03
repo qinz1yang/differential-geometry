@@ -1,8 +1,12 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Filter Set
 

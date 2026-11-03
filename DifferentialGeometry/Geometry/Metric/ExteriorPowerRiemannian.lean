@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.Radial
-import DifferentialGeometry.Topology.Homeomorph.Ball
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterScalar
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Radial
+public import DifferentialGeometry.Topology.Homeomorph.Ball
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterScalar
+
+@[expose] public section
 
 set_option autoImplicit false
 

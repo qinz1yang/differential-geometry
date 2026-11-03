@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+
+@[expose] public section
 
 set_option autoImplicit false
 

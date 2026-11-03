@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.InnerProductSpace.Dual
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.InnerProductSpace.Dual
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

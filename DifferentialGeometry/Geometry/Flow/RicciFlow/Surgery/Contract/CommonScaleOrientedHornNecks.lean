@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornReparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckRetention
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InwardDatumChart
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornReparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckRetention
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InwardDatumChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -27,7 +31,7 @@ private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCore
   infer_instance
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2+1) := ⟨by simp⟩
+local instance CommonScaleOrientedHornNecks.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2+1) := ⟨by simp⟩
 
 theorem exists_common_scale_oriented_horn_necks_tolerance :
     ∃ eta : ℝ, 0 < eta ∧

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Real.Sqrt
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Real.Sqrt
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

@@ -1,17 +1,19 @@
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
-import DifferentialGeometry.Geometry.Bundle.Frame
-import DifferentialGeometry.Geometry.Bundle.Hom.Trace
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Geometry.Bundle.Hom.Trace
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

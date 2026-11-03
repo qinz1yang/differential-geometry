@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyCoresPost
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyCoresPost
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

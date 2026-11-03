@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

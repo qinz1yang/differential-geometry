@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Homology.AlternatingConst
-import Mathlib.Algebra.Homology.HomologicalComplexBiprod
-import Mathlib.Algebra.Homology.Homotopy
-import Mathlib.Algebra.Homology.SingleHomology
-import Mathlib.Algebra.Homology.ShortComplex.Exact
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
+module
+
+public import Mathlib.Algebra.Homology.AlternatingConst
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import Mathlib.Algebra.Homology.Homotopy
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Homology.ShortComplex.Exact
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,16 +24,16 @@ section ContinuousMapsToSum
 variable (D X Y : Type*) [TopologicalSpace D] [TopologicalSpace X] [TopologicalSpace Y]
   [ConnectedSpace D] [Inhabited D] [Inhabited X] [Inhabited Y]
 
-private def continuousMapSumToLeft : C(D, X ⊕ Y) → C(D, X) := fun f ↦
+def continuousMapSumToLeft : C(D, X ⊕ Y) → C(D, X) := fun f ↦
   ⟨fun d ↦ Sum.elim id (fun _ ↦ default) (f d), by fun_prop⟩
 
-private def continuousMapSumToRight : C(D, X ⊕ Y) → C(D, Y) := fun f ↦
+def continuousMapSumToRight : C(D, X ⊕ Y) → C(D, Y) := fun f ↦
   ⟨fun d ↦ Sum.elim (fun _ ↦ default) id (f d), by fun_prop⟩
 
-private def continuousMapInl : C(D, X) → C(D, X ⊕ Y) := fun f ↦
+def continuousMapInl : C(D, X) → C(D, X ⊕ Y) := fun f ↦
   ⟨fun d ↦ Sum.inl (f d), continuous_inl.comp f.continuous⟩
 
-private def continuousMapInr : C(D, Y) → C(D, X ⊕ Y) := fun f ↦
+def continuousMapInr : C(D, Y) → C(D, X ⊕ Y) := fun f ↦
   ⟨fun d ↦ Sum.inr (f d), continuous_inr.comp f.continuous⟩
 
 omit [Inhabited X] [Inhabited Y] in
@@ -111,10 +115,10 @@ noncomputable def singularSimplexSumEquiv
       (Equiv.sumCongr (TopCat.toSSetObjEquiv X n).symm
         (TopCat.toSSetObjEquiv Y n).symm))
 
-private def topCatSumInl (X Y : TopCat) : X ⟶ TopCat.of (X ⊕ Y) :=
+def topCatSumInl (X Y : TopCat) : X ⟶ TopCat.of (X ⊕ Y) :=
   TopCat.ofHom ⟨Sum.inl, continuous_inl⟩
 
-private def topCatSumInr (X Y : TopCat) : Y ⟶ TopCat.of (X ⊕ Y) :=
+def topCatSumInr (X Y : TopCat) : Y ⟶ TopCat.of (X ⊕ Y) :=
   TopCat.ofHom ⟨Sum.inr, continuous_inr⟩
 
 @[simp]
@@ -139,38 +143,38 @@ private theorem singularSimplexSumEquiv_map_inr
   change Sum.inr _ = Sum.inr _
   congr 1
 
-private noncomputable abbrev integerSingularChainComplex (X : TopCat) :
+noncomputable abbrev SphereCohomology.integerSingularChainComplex (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   (TopCat.toSSet.obj X).chainComplex (ModuleCat.of ℤ ℤ)
 
-private noncomputable def singularChainSumInl
+noncomputable def singularChainSumInl
     (X Y : TopCat) :
-    integerSingularChainComplex X ⟶
-      integerSingularChainComplex (TopCat.of (X ⊕ Y)) :=
+    SphereCohomology.integerSingularChainComplex X ⟶
+      SphereCohomology.integerSingularChainComplex (TopCat.of (X ⊕ Y)) :=
   SSet.chainComplexMap (TopCat.toSSet.map (topCatSumInl X Y))
     (ModuleCat.of ℤ ℤ)
 
-private noncomputable def singularChainSumInr
+noncomputable def singularChainSumInr
     (X Y : TopCat) :
-    integerSingularChainComplex Y ⟶
-      integerSingularChainComplex (TopCat.of (X ⊕ Y)) :=
+    SphereCohomology.integerSingularChainComplex Y ⟶
+      SphereCohomology.integerSingularChainComplex (TopCat.of (X ⊕ Y)) :=
   SSet.chainComplexMap (TopCat.toSSet.map (topCatSumInr X Y))
     (ModuleCat.of ℤ ℤ)
 
-private noncomputable def singularChainSumToBiprodDegree
+noncomputable def singularChainSumToBiprodDegree
     (X Y : TopCat) [Inhabited X] [Inhabited Y] (n : ℕ) :
-    (integerSingularChainComplex (TopCat.of (X ⊕ Y))).X n ⟶
-      (integerSingularChainComplex X ⊞ integerSingularChainComplex Y).X n :=
+    (SphereCohomology.integerSingularChainComplex (TopCat.of (X ⊕ Y))).X n ⟶
+      (SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y).X n :=
   Sigma.desc fun simplex ↦
     match singularSimplexSumEquiv X Y (.op ⦋n⦌) simplex with
     | Sum.inl x =>
         (TopCat.toSSet.obj X).ιChainComplex x ≫
-          (biprod.inl : integerSingularChainComplex X ⟶
-            integerSingularChainComplex X ⊞ integerSingularChainComplex Y).f n
+          (biprod.inl : SphereCohomology.integerSingularChainComplex X ⟶
+            SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y).f n
     | Sum.inr y =>
         (TopCat.toSSet.obj Y).ιChainComplex y ≫
-          (biprod.inr : integerSingularChainComplex Y ⟶
-            integerSingularChainComplex X ⊞ integerSingularChainComplex Y).f n
+          (biprod.inr : SphereCohomology.integerSingularChainComplex Y ⟶
+            SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y).f n
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -183,12 +187,12 @@ private theorem ι_singularChainSumToBiprodDegree
       match singularSimplexSumEquiv X Y (.op ⦋n⦌) simplex with
       | Sum.inl x =>
           (TopCat.toSSet.obj X).ιChainComplex x ≫
-            (biprod.inl : integerSingularChainComplex X ⟶
-              integerSingularChainComplex X ⊞ integerSingularChainComplex Y).f n
+            (biprod.inl : SphereCohomology.integerSingularChainComplex X ⟶
+              SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y).f n
       | Sum.inr y =>
           (TopCat.toSSet.obj Y).ιChainComplex y ≫
-            (biprod.inr : integerSingularChainComplex Y ⟶
-              integerSingularChainComplex X ⊞ integerSingularChainComplex Y).f n := by
+            (biprod.inr : SphereCohomology.integerSingularChainComplex Y ⟶
+              SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y).f n := by
   rw [SSet.ιChainComplex, singularChainSumToBiprodDegree, Sigma.ι_comp_desc]
 
 set_option backward.defeqAttrib.useBackward true in
@@ -197,8 +201,8 @@ private theorem singularChainSumInl_f_comp_toBiprodDegree
     (X Y : TopCat) [Inhabited X] [Inhabited Y] (n : ℕ) :
     (singularChainSumInl X Y).f n ≫
         singularChainSumToBiprodDegree X Y n =
-      (biprod.inl : integerSingularChainComplex X ⟶
-        integerSingularChainComplex X ⊞ integerSingularChainComplex Y).f n := by
+      (biprod.inl : SphereCohomology.integerSingularChainComplex X ⟶
+        SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y).f n := by
   apply SSet.chainComplex_hom_ext
   intro x
   dsimp only [singularChainSumInl]
@@ -212,8 +216,8 @@ private theorem singularChainSumInr_f_comp_toBiprodDegree
     (X Y : TopCat) [Inhabited X] [Inhabited Y] (n : ℕ) :
     (singularChainSumInr X Y).f n ≫
         singularChainSumToBiprodDegree X Y n =
-      (biprod.inr : integerSingularChainComplex Y ⟶
-        integerSingularChainComplex X ⊞ integerSingularChainComplex Y).f n := by
+      (biprod.inr : SphereCohomology.integerSingularChainComplex Y ⟶
+        SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y).f n := by
   apply SSet.chainComplex_hom_ext
   intro y
   dsimp only [singularChainSumInr]
@@ -221,15 +225,15 @@ private theorem singularChainSumInr_f_comp_toBiprodDegree
   rw [ι_singularChainSumToBiprodDegree,
     singularSimplexSumEquiv_map_inr]
 
-private noncomputable def singularChainBiprodToSum
+noncomputable def singularChainBiprodToSum
     (X Y : TopCat) :
-    integerSingularChainComplex X ⊞ integerSingularChainComplex Y ⟶
-      integerSingularChainComplex (TopCat.of (X ⊕ Y)) :=
+    SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y ⟶
+      SphereCohomology.integerSingularChainComplex (TopCat.of (X ⊕ Y)) :=
   biprod.desc (singularChainSumInl X Y) (singularChainSumInr X Y)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-private theorem singularChainBiprodToSum_f_comp_toBiprodDegree
+theorem singularChainBiprodToSum_f_comp_toBiprodDegree
     (X Y : TopCat) [Inhabited X] [Inhabited Y] (n : ℕ) :
     (singularChainBiprodToSum X Y).f n ≫
         singularChainSumToBiprodDegree X Y n = 𝟙 _ := by
@@ -243,7 +247,7 @@ private theorem singularChainBiprodToSum_f_comp_toBiprodDegree
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-private theorem singularChainSumToBiprodDegree_comp_biprodToSum_f
+theorem singularChainSumToBiprodDegree_comp_biprodToSum_f
     (X Y : TopCat) [Inhabited X] [Inhabited Y] (n : ℕ) :
     singularChainSumToBiprodDegree X Y n ≫
         (singularChainBiprodToSum X Y).f n = 𝟙 _ := by
@@ -277,10 +281,10 @@ private theorem singularChainSumToBiprodDegree_comp_biprodToSum_f
       (f := TopCat.toSSet.map (topCatSumInr X Y))
       (R := ModuleCat.of ℤ ℤ) y)
 
-private noncomputable def singularChainSumDegreeIso
+noncomputable def singularChainSumDegreeIso
     (X Y : TopCat) [Inhabited X] [Inhabited Y] (n : ℕ) :
-    (integerSingularChainComplex (TopCat.of (X ⊕ Y))).X n ≅
-      (integerSingularChainComplex X ⊞ integerSingularChainComplex Y).X n where
+    (SphereCohomology.integerSingularChainComplex (TopCat.of (X ⊕ Y))).X n ≅
+      (SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y).X n where
   hom := singularChainSumToBiprodDegree X Y n
   inv := (singularChainBiprodToSum X Y).f n
   hom_inv_id := singularChainSumToBiprodDegree_comp_biprodToSum_f X Y n
@@ -288,8 +292,8 @@ private noncomputable def singularChainSumDegreeIso
 
 noncomputable def singularChainComplexSumIso
     (X Y : TopCat) [Inhabited X] [Inhabited Y] :
-    integerSingularChainComplex (TopCat.of (X ⊕ Y)) ≅
-      integerSingularChainComplex X ⊞ integerSingularChainComplex Y :=
+    SphereCohomology.integerSingularChainComplex (TopCat.of (X ⊕ Y)) ≅
+      SphereCohomology.integerSingularChainComplex X ⊞ SphereCohomology.integerSingularChainComplex Y :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n ↦ singularChainSumDegreeIso X Y n) (by
       intro i j hij
@@ -351,7 +355,7 @@ noncomputable def singularCochainComplexSumIso
       singularCochainComplex X ⊞ singularCochainComplex Y :=
   dualCochainIso (singularChainComplexSumIso X Y).symm ≪≫
     dualCochainComplexBiprodIso
-      (integerSingularChainComplex X) (integerSingularChainComplex Y)
+      (SphereCohomology.integerSingularChainComplex X) (SphereCohomology.integerSingularChainComplex Y)
 
 noncomputable def singularCohomologySumIso
     (X Y : TopCat) [Inhabited X] [Inhabited Y] (n : ℕ) :
@@ -455,14 +459,14 @@ noncomputable def singularCohomologySumPUnitTwoIso
     biprod.mapIso (Iso.refl _) singularCohomologyPUnitTwoIsoZero ≪≫
     (isoBiprodZero (isZero_zero (ModuleCat ℤ))).symm
 
-private noncomputable def sphereTwoBasepoint : SphereTwo :=
+noncomputable def SphereCohomology.sphereTwoBasepoint : SphereTwo :=
   ⟨EuclideanSpace.single 0 1, by
     simp [SphereTwo]⟩
 
 noncomputable def sphereTwoSumPUnitCohomologyIsoSphereTwo :
     singularCohomology (TopCat.of (SphereTwo ⊕ PUnit)) 2 ≅
       singularCohomology (TopCat.of SphereTwo) 2 := by
-  letI : Inhabited SphereTwo := ⟨sphereTwoBasepoint⟩
+  letI : Inhabited SphereTwo := ⟨SphereCohomology.sphereTwoBasepoint⟩
   exact singularCohomologySumPUnitTwoIso (TopCat.of SphereTwo)
 
 noncomputable def sphereTwoCellularCochainComplex :

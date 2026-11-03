@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,11 +22,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance topology : TopologicalSpace F.M := F.topology
-private local instance charted : ChartedSpace H F.M := F.charted
-private local instance smooth : IsManifold I ∞ F.M := F.smooth
-private local instance t2 : T2Space F.M := F.t2
-private local instance sigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance AncientRescaledVolume.topology : TopologicalSpace F.M := F.topology
+local instance AncientRescaledVolume.charted : ChartedSpace H F.M := F.charted
+local instance AncientRescaledVolume.smooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientRescaledVolume.t2 : T2Space F.M := F.t2
+local instance AncientRescaledVolume.sigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem volume_lower_bound_of_rescaled_distance_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

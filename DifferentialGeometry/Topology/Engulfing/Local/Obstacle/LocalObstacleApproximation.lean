@@ -1,6 +1,10 @@
-import Mathlib.Topology.TietzeExtension
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Approximation.ObstacleGeneralPosition
+module
+
+public import Mathlib.Topology.TietzeExtension
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Approximation.ObstacleGeneralPosition
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

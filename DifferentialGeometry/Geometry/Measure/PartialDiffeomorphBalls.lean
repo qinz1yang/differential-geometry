@@ -1,7 +1,11 @@
-import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuity
-import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuity
+public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
+
+@[expose] public section
 
 noncomputable section
 

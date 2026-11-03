@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
-import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
+
+@[expose] public section
 
 set_option autoImplicit false
 

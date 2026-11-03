@@ -1,15 +1,13 @@
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
-import DifferentialGeometry.Topology.PiecewiseLinear.Polytope
-import DifferentialGeometry.Topology.PiecewiseLinear.StdChart
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+module
+
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+
+@[expose] public section
 
 open Set Topology
 

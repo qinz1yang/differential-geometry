@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.ConnectingOrbit
-import DifferentialGeometry.Topology.Morse.SmoothNormalForm
+module
+
+public import DifferentialGeometry.Topology.Morse.ConnectingOrbit
+public import DifferentialGeometry.Topology.Morse.SmoothNormalForm
+
+@[expose] public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
-import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
+public import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -35,7 +39,7 @@ theorem bufferedCutCoreHomeomorph_boundary (b : ι × Bool) (y : Sphere 2) :
   rcases b with ⟨i, side⟩
   cases side <;> rfl
 
-private def scaledThreeBallHomeomorph : ThreeBall ≃ₜ {x : ThreeSpace // ‖x‖ ≤ L} :=
+def scaledThreeBallHomeomorph : ThreeBall ≃ₜ {x : ThreeSpace // ‖x‖ ≤ L} :=
   (DifferentialGeometry.Topology.Handle.closedCellBallHomeo 3).symm.trans (closedBallUnitHomeomorph hL).symm
 
 private theorem scaledThreeBallHomeomorph_boundary (y : Sphere 2) :
@@ -44,13 +48,13 @@ private theorem scaledThreeBallHomeomorph_boundary (y : Sphere 2) :
   apply Subtype.ext
   rfl
 
-private def bufferedFiniteCoreMap : C((T).core, Q) :=
+def bufferedFiniteCoreMap : C((T).core, Q) :=
   ⟨fun x => finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
       (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj x),
     (isClosedEmbedding_finiteCoreInclusion hL hδ f hf hdisj).continuous.comp
       (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj).continuous⟩
 
-private def bufferedFiniteCapMap (b : ι × Bool) : C(ThreeBall, Q) :=
+def bufferedFiniteCapMap (b : ι × Bool) : C(ThreeBall, Q) :=
   ⟨fun x => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj
       ⟨b, scaledThreeBallHomeomorph hL x⟩,
     (isClosedEmbedding_finiteCapInclusion hL hδ f hf hdisj).continuous.comp

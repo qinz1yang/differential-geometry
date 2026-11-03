@@ -1,7 +1,11 @@
-import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+module
+
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Dynamics.Flow
-import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
+module
+
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Dynamics.Flow
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
+
+@[expose] public section
 
 noncomputable section
 open Set Metric

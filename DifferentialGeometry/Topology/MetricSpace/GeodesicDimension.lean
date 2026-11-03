@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

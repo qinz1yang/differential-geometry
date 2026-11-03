@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+module
+
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+
+@[expose] public section
 
 noncomputable section
 

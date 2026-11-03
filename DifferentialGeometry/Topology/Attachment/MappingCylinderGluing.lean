@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.MappingCylinder
+module
+
+public import DifferentialGeometry.Topology.Attachment.MappingCylinder
+
+@[expose] public section
 
 open Set Function Topology
 set_option autoImplicit false

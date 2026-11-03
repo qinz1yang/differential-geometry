@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExports
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
-import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartitionApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExports
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
+public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartitionApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

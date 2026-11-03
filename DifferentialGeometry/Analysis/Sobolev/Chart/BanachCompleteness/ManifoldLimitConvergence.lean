@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.ManifoldLimitRegularity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
+public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.ManifoldLimitRegularity
+
+@[expose] public section
 
 noncomputable section
 

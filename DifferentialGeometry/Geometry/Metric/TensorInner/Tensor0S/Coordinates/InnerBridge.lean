@@ -1,17 +1,21 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+
+@[expose] public section
 
 noncomputable section
 

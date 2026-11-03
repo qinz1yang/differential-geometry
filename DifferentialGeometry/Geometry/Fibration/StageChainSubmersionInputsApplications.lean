@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
-import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

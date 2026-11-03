@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

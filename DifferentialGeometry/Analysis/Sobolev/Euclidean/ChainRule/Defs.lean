@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+
+@[expose] public section
 
 noncomputable section
 

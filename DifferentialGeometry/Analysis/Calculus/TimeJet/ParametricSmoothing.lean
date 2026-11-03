@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialJetEvolution
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialJetEvolution
+
+@[expose] public section
 
 noncomputable section
 

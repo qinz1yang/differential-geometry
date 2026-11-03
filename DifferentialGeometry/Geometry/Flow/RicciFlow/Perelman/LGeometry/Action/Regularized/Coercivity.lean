@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+public import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

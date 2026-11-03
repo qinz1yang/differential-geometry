@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalDecomposition
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+public import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Geometry.Comparison.AngleExcess
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Geometry.Comparison.AngleExcess
+
+@[expose] public section
 
 open Filter
 open scoped Topology

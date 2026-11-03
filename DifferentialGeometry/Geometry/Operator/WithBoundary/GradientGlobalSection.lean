@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
+
+@[expose] public section
 
 noncomputable section
 

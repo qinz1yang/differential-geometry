@@ -1,7 +1,11 @@
-import Mathlib.Topology.Compactness.SigmaCompact
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Approximation
-import DifferentialGeometry.Geometry.Metric.Distance.Cutoff
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Approximation
+public import DifferentialGeometry.Geometry.Metric.Distance.Cutoff
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

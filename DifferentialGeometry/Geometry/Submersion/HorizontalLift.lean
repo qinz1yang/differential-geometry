@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Geometry.Bundle.OrthogonalRightInverse
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Geometry.Bundle.OrthogonalRightInverse
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

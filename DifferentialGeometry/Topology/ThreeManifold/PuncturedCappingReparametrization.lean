@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Quotient
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
+module
+
+public import Mathlib.Topology.Homeomorph.Quotient
+public import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (hsmall : ∀ b (x : ClosedCell 3), ‖x.val‖ ≤ 1 / 4 → B b x = x)
   (hboundary : ∀ b (z : Sphere), B b (sphereToClosedCell z) = sphereToClosedCell z)
 
-private def capAnnuliReparametrization : (Σ _b : T.Boundary, Annulus) ≃ₜ
+def capAnnuliReparametrization : (Σ _b : T.Boundary, Annulus) ≃ₜ
     (Σ _b : T.Boundary, Annulus) where
   toFun q := ⟨q.1, C.capAnnulusHomeomorph q.1 (B q.1) (hsmall q.1) q.2⟩
   invFun q := ⟨q.1, (C.capAnnulusHomeomorph q.1 (B q.1) (hsmall q.1)).symm q.2⟩
@@ -49,7 +53,7 @@ private theorem capAnnuliReparametrization_boundary (q : Σ _b : T.Boundary, Sph
     rw [C.capAnnulusHomeomorph_outer b (B b) (hsmall b) (hboundary b) z]
 
 include hboundary in
-private theorem capAnnuliReparametrization_rel
+theorem capAnnuliReparametrization_rel
     (x y : (Σ _b : T.Boundary, Annulus) ⊕ range C.coreInclusion) :
     adjunctionRel (capAnnuliBoundaryInclusion (T := T)) C.capAnnuliAttachingMap x y ↔
       adjunctionRel (capAnnuliBoundaryInclusion (T := T)) C.capAnnuliAttachingMap

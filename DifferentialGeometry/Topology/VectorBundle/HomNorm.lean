@@ -1,9 +1,13 @@
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

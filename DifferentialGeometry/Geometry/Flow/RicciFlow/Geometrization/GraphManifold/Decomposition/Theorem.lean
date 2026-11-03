@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Applications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Cycle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSphereCutProjective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelNonsepApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelSepApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Decomposition.Applications
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Decomposition.Applications
+
+@[expose] public section
 
 set_option autoImplicit false
 

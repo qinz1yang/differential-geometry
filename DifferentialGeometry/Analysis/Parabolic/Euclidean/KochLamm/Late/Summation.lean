@@ -1,7 +1,11 @@
-import Mathlib.Order.SuccPred.IntervalSucc
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.AbsoluteBounds
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Series
+module
+
+public import Mathlib.Order.SuccPred.IntervalSucc
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.AbsoluteBounds
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Series
+
+@[expose] public section
 
 noncomputable section
 

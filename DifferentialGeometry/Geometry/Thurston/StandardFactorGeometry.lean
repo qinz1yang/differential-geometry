@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.AntipodalQuotient
-import DifferentialGeometry.Geometry.Thurston.SphericalProductPiece
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedPresentation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.AntipodalQuotient
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductPiece
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedPresentation
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology

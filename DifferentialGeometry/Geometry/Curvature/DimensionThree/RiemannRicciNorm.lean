@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

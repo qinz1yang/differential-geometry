@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Compactness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Compactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

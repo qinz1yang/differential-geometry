@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.ODE.IndexForm.NegativeDirection
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
+public import DifferentialGeometry.Analysis.ODE.IndexForm.NegativeDirection
+
+@[expose] public section
 
 set_option autoImplicit false
 

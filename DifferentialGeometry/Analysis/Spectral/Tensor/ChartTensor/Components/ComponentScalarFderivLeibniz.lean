@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChartAtlasPartitionOfUnityDerivativeBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChartAtlasPartitionOfUnityDerivativeBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -27,7 +31,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev EuclN (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+abbrev ComponentScalarFderivLeibniz.EuclN (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -36,7 +40,7 @@ theorem fderiv_chartPushed_tensorChartComponentScalar_eq_leibniz_on_target
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : ComponentScalarFderivLeibniz.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           (tensorChartComponentScalar (I := I) (M := M)
@@ -66,13 +70,13 @@ theorem fderiv_chartPushed_tensorChartComponentScalar_eventuallyEq_leibniz
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    (fun z : EuclN E =>
+    {y : ComponentScalarFderivLeibniz.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    (fun z : ComponentScalarFderivLeibniz.EuclN E =>
         fderiv ℝ
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
             (tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx)) z) =ᶠ[nhds y]
-      (fun z : EuclN E =>
+      (fun z : ComponentScalarFderivLeibniz.EuclN E =>
         chartSmoothExt (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z •
             fderiv ℝ
@@ -98,7 +102,7 @@ theorem fderiv_chartPushed_tensorChartComponentPou_eq_leibniz_on_target
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : ComponentScalarFderivLeibniz.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           (tensorChartComponentPou (I := I) (M := M)

@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Measure.Area.AttachmentInnerArea
-import DifferentialGeometry.Geometry.Measure.Area.AttachmentSectorArea
-import DifferentialGeometry.Topology.LoopSpace.AnnulusDecomposition
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Topology.LoopSpace.Loops
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Convex.Measure
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Geometry.Metric.Comparison.MetricEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.AttachmentInnerArea
+public import DifferentialGeometry.Geometry.Measure.Area.AttachmentSectorArea
+public import DifferentialGeometry.Topology.LoopSpace.AnnulusDecomposition
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Geometry.Metric.Comparison.MetricEquivalence
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+
+@[expose] public section
 
 noncomputable section
 

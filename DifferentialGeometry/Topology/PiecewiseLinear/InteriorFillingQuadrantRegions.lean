@@ -1,5 +1,9 @@
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+
+@[expose] public section
 
 open Set Topology
 

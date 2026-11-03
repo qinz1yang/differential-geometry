@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.OpenTarget
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Topology.Manifold.OpenTarget
+module
+
+public import DifferentialGeometry.Geometry.Connection.OpenTarget
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+
+@[expose] public section
 
 open Bundle Manifold DifferentialGeometry Set
 open DifferentialGeometry.Topology

@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MapRegularity
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MapRegularity
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise gramMatrixAt
   gramMatrixAt_inv_mul_self gramMatrixAt_isUnit tensorInnerPointwise tensorInnerPointwise_0s_succ

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+
+@[expose] public section
 
 noncomputable section
 

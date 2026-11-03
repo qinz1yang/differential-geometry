@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegister
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegister
+
+@[expose] public section
 
 set_option autoImplicit false
 

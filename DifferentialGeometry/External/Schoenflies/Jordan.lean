@@ -6,11 +6,15 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.AccessibleJoin
-import DifferentialGeometry.External.Schoenflies.CrosscutCells
-import DifferentialGeometry.External.Schoenflies.JordanSeparates
-import DifferentialGeometry.External.Schoenflies.TwoArcs
-import DifferentialGeometry.External.Schoenflies.Graph.K33Land
+module
+
+public import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+public import DifferentialGeometry.External.Schoenflies.CrosscutCells
+public import DifferentialGeometry.External.Schoenflies.JordanSeparates
+public import DifferentialGeometry.External.Schoenflies.TwoArcs
+public import DifferentialGeometry.External.Schoenflies.Graph.K33Land
+
+@[expose] public section
 
 /-!
 # The Jordan curve theorem

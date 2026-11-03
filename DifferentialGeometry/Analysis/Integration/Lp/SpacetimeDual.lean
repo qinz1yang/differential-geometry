@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Lp.ProductL2
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.ProductL2
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

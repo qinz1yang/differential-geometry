@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Metric.BilinearTrace
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+
+@[expose] public section
 
 noncomputable section
 

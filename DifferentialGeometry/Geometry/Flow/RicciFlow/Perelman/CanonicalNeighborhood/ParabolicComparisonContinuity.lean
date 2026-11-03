@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessLocalTimeRegularity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Pointwise
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessLocalTimeRegularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance parabolicContinuityC1 : IsManifold ThreeSpaceModel 1 M :=
+local instance parabolicContinuityC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem eventually_rescaledMetric_comparison_on_compact

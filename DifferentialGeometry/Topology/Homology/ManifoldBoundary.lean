@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Topology.Homology.ClosedManifold
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+public import DifferentialGeometry.Topology.Homology.ClosedManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

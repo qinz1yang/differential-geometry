@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Handle.HalfBallRounding
-import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
+module
+
+public import DifferentialGeometry.Topology.Handle.HalfBallRounding
+public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

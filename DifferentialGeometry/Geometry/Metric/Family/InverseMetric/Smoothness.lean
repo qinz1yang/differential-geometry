@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

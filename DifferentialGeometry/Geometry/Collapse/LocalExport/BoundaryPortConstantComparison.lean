@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ConstantComparison
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
+public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
+
+@[expose] public section
 
 set_option autoImplicit false
 

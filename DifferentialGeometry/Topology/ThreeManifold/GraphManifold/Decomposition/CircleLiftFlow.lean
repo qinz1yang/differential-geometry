@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftField
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftField
+
+@[expose] public section
 
 set_option autoImplicit false
 

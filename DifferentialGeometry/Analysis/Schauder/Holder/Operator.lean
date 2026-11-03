@@ -1,7 +1,50 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
-import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+public import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Calculus.MeanValue
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Bornology.BoundedOperation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -67,7 +110,7 @@ theorem eHolderGauge_comp_continuousLinearMap_le
         (eSupNormOn Set.univ f + eHolderNorm alpha f) := by
       rw [mul_add]
 
-private def boundedHolderSpaceMapLinearMap
+def boundedHolderSpaceMapLinearMap
     (alpha : NNReal) (L : F →L[Real] G) :
     BoundedHolderSpace (X := X) (F := F) alpha →ₗ[Real]
       BoundedHolderSpace (X := X) (F := G) alpha where
@@ -84,7 +127,7 @@ private def boundedHolderSpaceMapLinearMap
     intro x
     exact L.map_smul c (f x)
 
-private theorem norm_boundedHolderSpaceMapLinearMap_le
+theorem norm_boundedHolderSpaceMapLinearMap_le
     {alpha : NNReal} (L : F →L[Real] G)
     (f : BoundedHolderSpace (X := X) (F := F) alpha) :
     ‖boundedHolderSpaceMapLinearMap alpha L f‖ ≤ ‖L‖ * ‖f‖ := by
@@ -126,7 +169,7 @@ section BoundedContinuousFunction
 variable {X F : Type*} [MetricSpace X]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
-private def boundedHolderSpaceToBoundedContinuousFunctionLinearMap
+def boundedHolderSpaceToBoundedContinuousFunctionLinearMap
     (alpha : NNReal) (halpha : 0 < alpha) :
     BoundedHolderSpace (X := X) (F := F) alpha →ₗ[Real]
       BoundedContinuousFunction X F where
@@ -187,7 +230,7 @@ section EllipticBoundedContinuousFunction
 variable {V F : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
-private def contDiffHolderSpaceToBoundedContinuousFunctionLinearMap
+def contDiffHolderSpaceToBoundedContinuousFunctionLinearMap
     (k : Nat) (alpha : NNReal) :
     ContDiffHolderSpace (V := V) (F := F) k alpha →ₗ[Real]
       BoundedContinuousFunction V F where
@@ -241,7 +284,7 @@ theorem norm_contDiffHolderSpaceToBoundedContinuousFunction_le
     (fun f ↦ by simpa using
       norm_contDiffHolderSpaceToBoundedContinuousFunctionLinearMap_le f)
 
-private def contDiffHolderSpaceJetLinearMap
+def contDiffHolderSpaceJetLinearMap
     (k : Nat) (alpha : NNReal) (j : Nat) (hj : j ≤ k) :
     ContDiffHolderSpace (V := V) (F := F) k alpha →ₗ[Real]
       BoundedContinuousFunction V (V [×j]→L[Real] F) where
@@ -371,7 +414,7 @@ theorem contDiffHolderSpaceFDeriv_hasFDerivAt
   rw [heq, contDiffHolderSpaceHessian_apply]
   exact (hfd.differentiable (by norm_num) x).hasFDerivAt
 
-private theorem eHolderGauge_contDiffHolderSpaceFun_le
+theorem eHolderGauge_contDiffHolderSpaceFun_le
     {k : Nat} {alpha : NNReal} (hk : 1 ≤ k) (halpha : alpha ≤ 1)
     (f : ContDiffHolderSpace (V := V) (F := F) k alpha) :
     eHolderGauge alpha (contDiffHolderSpaceFun f) ≤
@@ -411,7 +454,7 @@ private theorem eHolderGauge_contDiffHolderSpaceFun_le
       push_cast
       ring
 
-private def contDiffHolderSpaceValueHolderLinearMap
+def contDiffHolderSpaceValueHolderLinearMap
     (k : Nat) (alpha : NNReal) (hk : 1 ≤ k) (halpha : alpha ≤ 1) :
     ContDiffHolderSpace (V := V) (F := F) k alpha →ₗ[Real]
       BoundedHolderSpace (X := V) (F := F) alpha where
@@ -427,7 +470,7 @@ private def contDiffHolderSpaceValueHolderLinearMap
     intro x
     rfl
 
-private theorem norm_contDiffHolderSpaceValueHolderLinearMap_le
+theorem norm_contDiffHolderSpaceValueHolderLinearMap_le
     {k : Nat} {alpha : NNReal} (hk : 1 ≤ k) (halpha : alpha ≤ 1)
     (f : ContDiffHolderSpace (V := V) (F := F) k alpha) :
     ‖contDiffHolderSpaceValueHolderLinearMap k alpha hk halpha f‖ ≤
@@ -464,7 +507,7 @@ theorem norm_contDiffHolderSpaceValueHolder_le
   LinearMap.mkContinuous_norm_le _ (by norm_num)
     (norm_contDiffHolderSpaceValueHolderLinearMap_le hk halpha)
 
-private theorem eHolderGauge_contDiffHolderSpaceFDeriv_le
+theorem eHolderGauge_contDiffHolderSpaceFDeriv_le
     {k : Nat} {alpha : NNReal} (hk : 2 ≤ k) (halpha : alpha ≤ 1)
     (f : ContDiffHolderSpace (V := V) (F := F) k alpha) :
     eHolderGauge alpha
@@ -520,7 +563,7 @@ private theorem eHolderGauge_contDiffHolderSpaceFDeriv_le
       push_cast
       ring
 
-private def contDiffHolderSpaceFDerivHolderLinearMap
+def contDiffHolderSpaceFDerivHolderLinearMap
     (k : Nat) (alpha : NNReal) (hk : 2 ≤ k) (halpha : alpha ≤ 1) :
     ContDiffHolderSpace (V := V) (F := F) k alpha →ₗ[Real]
       BoundedHolderSpace (X := V) (F := V →L[Real] F) alpha where
@@ -544,7 +587,7 @@ private def contDiffHolderSpaceFDerivHolderLinearMap
     rw [map_smul]
     rfl
 
-private theorem norm_contDiffHolderSpaceFDerivHolderLinearMap_le
+theorem norm_contDiffHolderSpaceFDerivHolderLinearMap_le
     {k : Nat} {alpha : NNReal} (hk : 2 ≤ k) (halpha : alpha ≤ 1)
     (f : ContDiffHolderSpace (V := V) (F := F) k alpha) :
     ‖contDiffHolderSpaceFDerivHolderLinearMap k alpha hk halpha f‖ ≤
@@ -632,7 +675,7 @@ theorem eHolderGauge_iteratedFDeriv_le
   unfold eHolderGauge eContDiffHolderGaugeOn
   exact add_le_add hsup hholder
 
-private def contDiffHolderSpaceTopJetLinearMap
+def contDiffHolderSpaceTopJetLinearMap
     (k : Nat) (alpha : NNReal) :
     ContDiffHolderSpace (V := V) (F := F) k alpha →ₗ[Real]
       BoundedHolderSpace (X := V) (F := V [×k]→L[Real] F) alpha where
@@ -821,7 +864,7 @@ theorem eHolderGauge_parabolicTimeDerivative_le
               (parabolicTimeDerivative (parabolicC2HolderSpaceFun u)) := by
           abel
 
-private def parabolicC2HolderSpaceSpatialHessianLinearMap
+def parabolicC2HolderSpaceSpatialHessianLinearMap
     (alpha : NNReal) :
     ParabolicC2HolderSpace (V := V) (F := F) alpha →ₗ[Real]
       ParabolicHolderSpace (V := V) (F := V [×2]→L[Real] F) alpha where
@@ -871,7 +914,7 @@ theorem norm_parabolicC2HolderSpaceSpatialHessian_le (alpha : NNReal) :
     (fun u ↦ by simpa using
       norm_parabolicC2HolderSpaceSpatialHessianLinearMap_le u)
 
-private def parabolicC2HolderSpaceTimeDerivativeLinearMap
+def parabolicC2HolderSpaceTimeDerivativeLinearMap
     (alpha : NNReal) :
     ParabolicC2HolderSpace (V := V) (F := F) alpha →ₗ[Real]
       ParabolicHolderSpace (V := V) (F := F) alpha where
@@ -952,7 +995,7 @@ theorem eHolderGauge_parabolicC2HolderSpaceValue_le
       push_cast
       ring
 
-private def parabolicC2HolderSpaceValueLinearMap
+def parabolicC2HolderSpaceValueLinearMap
     (alpha : NNReal) (halpha : alpha ≤ 1) :
     ParabolicC2HolderSpace (V := V) (F := F) alpha →ₗ[Real]
       ParabolicHolderSpace (V := V) (F := F) alpha where
@@ -968,7 +1011,7 @@ private def parabolicC2HolderSpaceValueLinearMap
     intro p
     rfl
 
-private theorem norm_parabolicC2HolderSpaceValueLinearMap_le
+theorem norm_parabolicC2HolderSpaceValueLinearMap_le
     {alpha : NNReal} (halpha : alpha ≤ 1)
     (u : ParabolicC2HolderSpace (V := V) (F := F) alpha) :
     ‖parabolicC2HolderSpaceValueLinearMap alpha halpha u‖ ≤ 3 * ‖u‖ := by
@@ -1033,7 +1076,7 @@ theorem eHolderGauge_parabolicSpatialJet_one_le
       push_cast
       ring
 
-private def parabolicC2HolderSpaceSpatialJetOneLinearMap
+def parabolicC2HolderSpaceSpatialJetOneLinearMap
     (alpha : NNReal) (halpha : alpha ≤ 1) :
     ParabolicC2HolderSpace (V := V) (F := F) alpha →ₗ[Real]
       ParabolicHolderSpace (V := V) (F := V [×1]→L[Real] F) alpha where
@@ -1052,7 +1095,7 @@ private def parabolicC2HolderSpaceSpatialJetOneLinearMap
     exact parabolicSpatialJet_const_smul 1 _ p c
       (u.2.1.1.1 p (Set.mem_univ p) |>.of_le (by norm_num))
 
-private theorem norm_parabolicC2HolderSpaceSpatialJetOneLinearMap_le
+theorem norm_parabolicC2HolderSpaceSpatialJetOneLinearMap_le
     {alpha : NNReal} (halpha : alpha ≤ 1)
     (u : ParabolicC2HolderSpace (V := V) (F := F) alpha) :
     ‖parabolicC2HolderSpaceSpatialJetOneLinearMap alpha halpha u‖ ≤
@@ -1068,7 +1111,7 @@ private theorem norm_parabolicC2HolderSpaceSpatialJetOneLinearMap_le
   norm_num at hreal
   exact hreal
 
-private def parabolicC2HolderSpaceSpatialJetOne
+def parabolicC2HolderSpaceSpatialJetOne
     (alpha : NNReal) (halpha : alpha ≤ 1) :
     ParabolicC2HolderSpace (V := V) (F := F) alpha →L[Real]
       ParabolicHolderSpace (V := V) (F := V [×1]→L[Real] F) alpha :=

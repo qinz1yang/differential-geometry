@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 noncomputable section
 

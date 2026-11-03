@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
-import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

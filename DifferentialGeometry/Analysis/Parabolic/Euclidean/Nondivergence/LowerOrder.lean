@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Coefficients
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Coefficients
+public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,73 +14,73 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev LowerOrder.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
 def parabolicGradientComponent
-    (u : Real → Euc n → F) (i : n) : ParabolicPoint (Euc n) → F :=
-  fun p ↦ continuousMultilinearCurryFin1 Real (Euc n) F
+    (u : Real → LowerOrder.Euc n → F) (i : n) : ParabolicPoint (LowerOrder.Euc n) → F :=
+  fun p ↦ continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
     (parabolicSpatialJet 1 u p) (EuclideanSpace.basisFun n Real i)
 
 def parabolicDriftTerm
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) : ParabolicPoint (Euc n) → F :=
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) : ParabolicPoint (LowerOrder.Euc n) → F :=
   fun p ↦ ∑ i, b i p • parabolicGradientComponent u i p
 
 def parabolicPotentialTerm
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) : ParabolicPoint (Euc n) → F :=
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) : ParabolicPoint (LowerOrder.Euc n) → F :=
   fun p ↦ c p • u p.time p.space
 
 def parabolicLowerOrderTerm
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) : ParabolicPoint (Euc n) → F :=
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) : ParabolicPoint (LowerOrder.Euc n) → F :=
   parabolicDriftTerm b u + parabolicPotentialTerm c u
 
 def parabolicNondivergenceOperator
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) : ParabolicPoint (Euc n) → F :=
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) : ParabolicPoint (LowerOrder.Euc n) → F :=
   parabolicVariableMatrixOperator a u - parabolicLowerOrderTerm b c u
 
 def parabolicDriftCoefficientRescale
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (b : n → ParabolicPoint (Euc n) → Real) :
-    n → ParabolicPoint (Euc n) → Real :=
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real) :
+    n → ParabolicPoint (LowerOrder.Euc n) → Real :=
   fun i p ↦ (r : Real) * b i (parabolicDilationAt r p0 p)
 
 def parabolicPotentialCoefficientRescale
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (c : ParabolicPoint (Euc n) → Real) :
-    ParabolicPoint (Euc n) → Real :=
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real) :
+    ParabolicPoint (LowerOrder.Euc n) → Real :=
   fun p ↦ (r : Real) ^ 2 * c (parabolicDilationAt r p0 p)
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicDriftCoefficientRescale_apply
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (i : n) (p : ParabolicPoint (Euc n)) :
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (i : n) (p : ParabolicPoint (LowerOrder.Euc n)) :
     parabolicDriftCoefficientRescale r p0 b i p =
       (r : Real) * b i (parabolicDilationAt r p0 p) := rfl
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicPotentialCoefficientRescale_apply
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (c : ParabolicPoint (Euc n) → Real) (p : ParabolicPoint (Euc n)) :
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real) (p : ParabolicPoint (LowerOrder.Euc n)) :
     parabolicPotentialCoefficientRescale r p0 c p =
       (r : Real) ^ 2 * c (parabolicDilationAt r p0 p) := rfl
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicDriftCoefficientRescale_holderWith_unitBall
     {alpha : NNReal} (r : NNReal) (hr : 0 < r)
-    (p0 : ParabolicPoint (Euc n))
-    (b : n → ParabolicPoint (Euc n) → Real) (Kb : n → NNReal)
+    (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real) (Kb : n → NNReal)
     (hb : ∀ i, HolderWith (Kb i) alpha
       ((Metric.ball p0 r).domRestrict (b i))) :
     ∀ i, HolderWith (Kb i * r ^ (alpha : Real) * r) alpha
@@ -97,8 +101,8 @@ theorem parabolicDriftCoefficientRescale_holderWith_unitBall
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicPotentialCoefficientRescale_holderWith_unitBall
     {alpha Kc : NNReal} (r : NNReal) (hr : 0 < r)
-    (p0 : ParabolicPoint (Euc n))
-    (c : ParabolicPoint (Euc n) → Real)
+    (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
     (hc : HolderWith Kc alpha ((Metric.ball p0 r).domRestrict c)) :
     HolderWith (Kc * r ^ (alpha : Real) * r ^ 2) alpha
       ((Metric.ball (parabolicPoint 0 0) 1).domRestrict
@@ -117,10 +121,10 @@ theorem parabolicPotentialCoefficientRescale_holderWith_unitBall
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicDriftCoefficientRescale_le_of_mem_unitBall
-    (r : NNReal) (hr : 0 < r) (p0 : ParabolicPoint (Euc n))
-    (b : n → ParabolicPoint (Euc n) → Real) (Bb : n → NNReal)
+    (r : NNReal) (hr : 0 < r) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real) (Bb : n → NNReal)
     (hb : ∀ i p, p ∈ Metric.ball p0 r → ‖b i p‖ ≤ Bb i)
-    (i : n) (p : ParabolicPoint (Euc n))
+    (i : n) (p : ParabolicPoint (LowerOrder.Euc n))
     (hp : p ∈ Metric.ball (parabolicPoint 0 0) 1) :
     ‖parabolicDriftCoefficientRescale r p0 b i p‖ ≤ r * Bb i := by
   have hmap := parabolicDilationAt_mapsTo_unitBall r hr p0 hp
@@ -130,10 +134,10 @@ theorem norm_parabolicDriftCoefficientRescale_le_of_mem_unitBall
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicPotentialCoefficientRescale_le_of_mem_unitBall
-    (r : NNReal) (hr : 0 < r) (p0 : ParabolicPoint (Euc n))
-    (c : ParabolicPoint (Euc n) → Real) (Bc : NNReal)
+    (r : NNReal) (hr : 0 < r) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real) (Bc : NNReal)
     (hc : ∀ p, p ∈ Metric.ball p0 r → ‖c p‖ ≤ Bc)
-    (p : ParabolicPoint (Euc n))
+    (p : ParabolicPoint (LowerOrder.Euc n))
     (hp : p ∈ Metric.ball (parabolicPoint 0 0) 1) :
     ‖parabolicPotentialCoefficientRescale r p0 c p‖ ≤ r ^ 2 * Bc := by
   have hmap := parabolicDilationAt_mapsTo_unitBall r hr p0 hp
@@ -143,12 +147,12 @@ theorem norm_parabolicPotentialCoefficientRescale_le_of_mem_unitBall
 
 omit [Nonempty n] [NormedSpace Real F] in
 theorem exists_parabolicNondivergenceCoefficientRescale_schauder_bounds_of_holderWith_on_parabolicCylinder
-    (principal : n → n → ParabolicPoint (Euc n) → Real)
-    (drift : n → ParabolicPoint (Euc n) → Real)
-    (potential : ParabolicPoint (Euc n) → Real)
+    (principal : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (drift : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (potential : ParabolicPoint (LowerOrder.Euc n) → Real)
     {a t₀ t₁ b r R : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R)
-    {center : Euc n} {p0 : ParabolicPoint (Euc n)}
+    {center : LowerOrder.Euc n} {p0 : ParabolicPoint (LowerOrder.Euc n)}
     (hp0 : p0 ∈ parabolicCylinder (Set.Icc t₀ t₁)
       (Metric.closedBall center r))
     (hA : (Matrix.of fun i j ↦ principal i j p0).PosDef)
@@ -230,25 +234,25 @@ theorem exists_parabolicNondivergenceCoefficientRescale_schauder_bounds_of_holde
 omit [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicGradientComponent_apply
-    (u : Real → Euc n → F) (i : n) (p : ParabolicPoint (Euc n)) :
+    (u : Real → LowerOrder.Euc n → F) (i : n) (p : ParabolicPoint (LowerOrder.Euc n)) :
     parabolicGradientComponent u i p =
-      continuousMultilinearCurryFin1 Real (Euc n) F
+      continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
         (parabolicSpatialJet 1 u p)
           (EuclideanSpace.basisFun n Real i) := rfl
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicPotentialTerm_apply
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n)) :
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (p : ParabolicPoint (LowerOrder.Euc n)) :
     parabolicPotentialTerm c u p = c p • u p.time p.space := rfl
 
 omit [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicLowerOrderTerm_apply
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n)) :
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (p : ParabolicPoint (LowerOrder.Euc n)) :
     parabolicLowerOrderTerm b c u p =
       (∑ i, b i p • parabolicGradientComponent u i p) +
         c p • u p.time p.space := by
@@ -256,8 +260,8 @@ theorem parabolicLowerOrderTerm_apply
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicGradientComponent_rescaleAt
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (u : Real → Euc n → F) (i : n) (p : ParabolicPoint (Euc n))
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (u : Real → LowerOrder.Euc n → F) (i : n) (p : ParabolicPoint (LowerOrder.Euc n))
     (hspace : ContDiff Real 1
       (u (p0.time + (r : Real) ^ 2 * p.time))) :
     parabolicGradientComponent (parabolicRescaleAt r p0 u) i p =
@@ -269,9 +273,9 @@ theorem parabolicGradientComponent_rescaleAt
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicDriftTerm_rescaleAt
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n))
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (p : ParabolicPoint (LowerOrder.Euc n))
     (hspace : ContDiff Real 1
       (u (p0.time + (r : Real) ^ 2 * p.time))) :
     parabolicDriftTerm (parabolicDriftCoefficientRescale r p0 b)
@@ -288,9 +292,9 @@ theorem parabolicDriftTerm_rescaleAt
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem parabolicPotentialTerm_rescaleAt
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n)) :
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (p : ParabolicPoint (LowerOrder.Euc n)) :
     parabolicPotentialTerm (parabolicPotentialCoefficientRescale r p0 c)
         (parabolicRescaleAt r p0 u) p =
       (r : Real) ^ 2 •
@@ -302,10 +306,10 @@ theorem parabolicPotentialTerm_rescaleAt
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicLowerOrderTerm_rescaleAt
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n))
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (p : ParabolicPoint (LowerOrder.Euc n))
     (hspace : ContDiff Real 1
       (u (p0.time + (r : Real) ^ 2 * p.time))) :
     parabolicLowerOrderTerm
@@ -321,11 +325,11 @@ theorem parabolicLowerOrderTerm_rescaleAt
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicNondivergenceOperator_rescaleAt
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n))
+    (r : NNReal) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (p : ParabolicPoint (LowerOrder.Euc n))
     (hspace : ContDiff Real 2
       (u (p0.time + (r : Real) ^ 2 * p.time))) :
     parabolicNondivergenceOperator
@@ -346,11 +350,11 @@ theorem parabolicNondivergenceOperator_rescaleAt
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicNondivergenceOperator_rescaleAt_holderWith_unitBall
     {alpha K : NNReal} (r : NNReal) (hr : 0 < r)
-    (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (hspace : ∀ t, ContDiff Real 2 (u t))
+    (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (hspace : ∀ t, ContDiff Real 2 (u t))
     (hoperator : HolderWith K alpha
       ((Metric.ball p0 r).domRestrict
         (parabolicNondivergenceOperator a b c u))) :
@@ -379,15 +383,15 @@ theorem parabolicNondivergenceOperator_rescaleAt_holderWith_unitBall
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicNondivergenceOperator_rescaleAt_le_of_mem_unitBall
-    (r : NNReal) (hr : 0 < r) (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (hspace : ∀ t, ContDiff Real 2 (u t))
+    (r : NNReal) (hr : 0 < r) (p0 : ParabolicPoint (LowerOrder.Euc n))
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (hspace : ∀ t, ContDiff Real 2 (u t))
     (B : NNReal)
     (hoperator : ∀ p, p ∈ Metric.ball p0 r →
       ‖parabolicNondivergenceOperator a b c u p‖ ≤ B)
-    (p : ParabolicPoint (Euc n))
+    (p : ParabolicPoint (LowerOrder.Euc n))
     (hp : p ∈ Metric.ball (parabolicPoint 0 0) 1) :
     ‖parabolicNondivergenceOperator
         (parabolicMatrixCoefficientRescale r p0 a)
@@ -401,10 +405,10 @@ theorem norm_parabolicNondivergenceOperator_rescaleAt_le_of_mem_unitBall
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicVariableMatrixOperator_eq_nondivergenceOperator_add_lowerOrderTerm
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) :
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) :
     parabolicVariableMatrixOperator a u =
       parabolicNondivergenceOperator a b c u +
         parabolicLowerOrderTerm b c u := by
@@ -413,11 +417,11 @@ theorem parabolicVariableMatrixOperator_eq_nondivergenceOperator_add_lowerOrderT
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicNondivergenceOperator_congr_of_eqOn_open
-    {U : Set (ParabolicPoint (Euc n))} (hU : IsOpen U)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u v : Real → Euc n → F) {p : ParabolicPoint (Euc n)} (hp : p ∈ U)
+    {U : Set (ParabolicPoint (LowerOrder.Euc n))} (hU : IsOpen U)
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u v : Real → LowerOrder.Euc n → F) {p : ParabolicPoint (LowerOrder.Euc n)} (hp : p ∈ U)
     (huv : Set.EqOn (fun q ↦ u q.time q.space)
       (fun q ↦ v q.time q.space) U) :
     parabolicNondivergenceOperator a b c u p =
@@ -461,25 +465,25 @@ theorem parabolicNondivergenceOperator_congr_of_eqOn_open
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicGradientComponent_norm_le
-    (u : Real → Euc n → F) (i : n) (p : ParabolicPoint (Euc n)) :
+    (u : Real → LowerOrder.Euc n → F) (i : n) (p : ParabolicPoint (LowerOrder.Euc n)) :
     ‖parabolicGradientComponent u i p‖ ≤ ‖parabolicSpatialJet 1 u p‖ := by
   rw [parabolicGradientComponent_apply]
   calc
-    ‖continuousMultilinearCurryFin1 Real (Euc n) F
+    ‖continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
         (parabolicSpatialJet 1 u p) (EuclideanSpace.basisFun n Real i)‖ ≤
-        ‖continuousMultilinearCurryFin1 Real (Euc n) F
+        ‖continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
           (parabolicSpatialJet 1 u p)‖ := by
-      exact (continuousMultilinearCurryFin1 Real (Euc n) F
+      exact (continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
         (parabolicSpatialJet 1 u p)).le_opNorm _ |>.trans (by
           rw [(EuclideanSpace.basisFun n Real).orthonormal.norm_eq_one i,
             mul_one])
     _ = ‖parabolicSpatialJet 1 u p‖ :=
-      (continuousMultilinearCurryFin1 Real (Euc n) F).norm_map _
+      (continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F).norm_map _
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicGradientComponent_holderWith_restrict
-    {alpha Kdu : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    {u : Real → Euc n → F}
+    {alpha Kdu : NNReal} {Q : Set (ParabolicPoint (LowerOrder.Euc n))}
+    {u : Real → LowerOrder.Euc n → F}
     (hdu : HolderWith Kdu alpha
       (Q.domRestrict (parabolicSpatialJet 1 u))) (i : n) :
     HolderWith Kdu alpha
@@ -490,28 +494,28 @@ theorem parabolicGradientComponent_holderWith_restrict
       (parabolicGradientComponent u i q.1) ≤
         (Kdu : Real) * dist p q ^ (alpha : Real) := by
     rw [dist_eq_norm]
-    change ‖continuousMultilinearCurryFin1 Real (Euc n) F
+    change ‖continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
           (parabolicSpatialJet 1 u p.1)
             (EuclideanSpace.basisFun n Real i) -
-        continuousMultilinearCurryFin1 Real (Euc n) F
+        continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
           (parabolicSpatialJet 1 u q.1)
             (EuclideanSpace.basisFun n Real i)‖ ≤ _
     rw [← _root_.sub_apply, ← map_sub]
     calc
-      ‖continuousMultilinearCurryFin1 Real (Euc n) F
+      ‖continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
           (parabolicSpatialJet 1 u p.1 - parabolicSpatialJet 1 u q.1)
             (EuclideanSpace.basisFun n Real i)‖ ≤
-          ‖continuousMultilinearCurryFin1 Real (Euc n) F
+          ‖continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
             (parabolicSpatialJet 1 u p.1 -
               parabolicSpatialJet 1 u q.1)‖ := by
-        exact (continuousMultilinearCurryFin1 Real (Euc n) F
+        exact (continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F
           (parabolicSpatialJet 1 u p.1 -
             parabolicSpatialJet 1 u q.1)).le_opNorm _ |>.trans (by
               rw [(EuclideanSpace.basisFun n Real).orthonormal.norm_eq_one i,
                 mul_one])
       _ = ‖parabolicSpatialJet 1 u p.1 -
           parabolicSpatialJet 1 u q.1‖ :=
-        (continuousMultilinearCurryFin1 Real (Euc n) F).norm_map _
+        (continuousMultilinearCurryFin1 Real (LowerOrder.Euc n) F).norm_map _
       _ = dist (parabolicSpatialJet 1 u p.1)
           (parabolicSpatialJet 1 u q.1) := (dist_eq_norm _ _).symm
       _ ≤ (Kdu : Real) * dist p q ^ (alpha : Real) := hdu.dist_le p q
@@ -669,12 +673,12 @@ theorem bufferedParabolicLowerOrderInterpolationHolderConst_nnreal_mul
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicDriftTerm_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Bb : n → NNReal) (Mdu : NNReal)
+    {Q : Set (ParabolicPoint (LowerOrder.Euc n))}
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Bb : n → NNReal) (Mdu : NNReal)
     (hb : ∀ i p, p ∈ Q → ‖b i p‖ ≤ Bb i)
     (hdu : ∀ p, p ∈ Q → ‖parabolicSpatialJet 1 u p‖ ≤ Mdu)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (LowerOrder.Euc n)) (hp : p ∈ Q) :
     ‖parabolicDriftTerm b u p‖ ≤ ∑ i, Bb i * Mdu := by
   unfold parabolicDriftTerm
   calc
@@ -692,9 +696,9 @@ theorem norm_parabolicDriftTerm_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicDriftTerm_holderWith_restrict
-    {alpha Kdu : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Kb Bb : n → NNReal) (Mdu : NNReal)
+    {alpha Kdu : NNReal} {Q : Set (ParabolicPoint (LowerOrder.Euc n))}
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Kb Bb : n → NNReal) (Mdu : NNReal)
     (hb : ∀ i, HolderWith (Kb i) alpha (Q.domRestrict (b i)))
     (hbNorm : ∀ i p, p ∈ Q → ‖b i p‖ ≤ Bb i)
     (hdu : HolderWith Kdu alpha
@@ -722,12 +726,12 @@ theorem parabolicDriftTerm_holderWith_restrict
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicPotentialTerm_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Bc Mu : NNReal)
+    {Q : Set (ParabolicPoint (LowerOrder.Euc n))}
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Bc Mu : NNReal)
     (hc : ∀ p, p ∈ Q → ‖c p‖ ≤ Bc)
     (hu : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (LowerOrder.Euc n)) (hp : p ∈ Q) :
     ‖parabolicPotentialTerm c u p‖ ≤ Bc * Mu := by
   rw [parabolicPotentialTerm_apply, norm_smul, Real.norm_eq_abs]
   exact mul_le_mul (by simpa only [Real.norm_eq_abs] using hc p hp)
@@ -735,9 +739,9 @@ theorem norm_parabolicPotentialTerm_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicPotentialTerm_holderWith_restrict
-    {alpha Kc Ku Bc Mu : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F)
+    {alpha Kc Ku Bc Mu : NNReal} {Q : Set (ParabolicPoint (LowerOrder.Euc n))}
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F)
     (hc : HolderWith Kc alpha (Q.domRestrict c))
     (hu : HolderWith Ku alpha
       (Q.domRestrict (fun p ↦ u p.time p.space)))
@@ -753,15 +757,15 @@ theorem parabolicPotentialTerm_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicLowerOrderTerm_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Bb : n → NNReal) (Bc Mdu Mu : NNReal)
+    {Q : Set (ParabolicPoint (LowerOrder.Euc n))}
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Bb : n → NNReal) (Bc Mdu Mu : NNReal)
     (hb : ∀ i p, p ∈ Q → ‖b i p‖ ≤ Bb i)
     (hc : ∀ p, p ∈ Q → ‖c p‖ ≤ Bc)
     (hdu : ∀ p, p ∈ Q → ‖parabolicSpatialJet 1 u p‖ ≤ Mdu)
     (hu : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (LowerOrder.Euc n)) (hp : p ∈ Q) :
     ‖parabolicLowerOrderTerm b c u p‖ ≤
       parabolicLowerOrderSupConst Bb Bc Mdu Mu := by
   rw [parabolicLowerOrderTerm_apply, parabolicLowerOrderSupConst,
@@ -772,10 +776,10 @@ theorem norm_parabolicLowerOrderTerm_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicLowerOrderTerm_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Bb : n → NNReal) (Bc Mdu Mu : NNReal)
+    {Q : Set (ParabolicPoint (LowerOrder.Euc n))}
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Bb : n → NNReal) (Bc Mdu Mu : NNReal)
     (hb : ∀ i p, p ∈ Q → ‖b i p‖ ≤ Bb i)
     (hc : ∀ p, p ∈ Q → ‖c p‖ ≤ Bc)
     (hdu : ∀ p, p ∈ Q → ‖parabolicSpatialJet 1 u p‖ ≤ Mdu)
@@ -790,10 +794,10 @@ theorem eSupNormOn_parabolicLowerOrderTerm_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicLowerOrderTerm_holderWith_restrict
-    {alpha Kc Kdu Ku : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Kb Bb : n → NNReal) (Mdu Bc Mu : NNReal)
+    {alpha Kc Kdu Ku : NNReal} {Q : Set (ParabolicPoint (LowerOrder.Euc n))}
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Kb Bb : n → NNReal) (Mdu Bc Mu : NNReal)
     (hb : ∀ i, HolderWith (Kb i) alpha (Q.domRestrict (b i)))
     (hc : HolderWith Kc alpha (Q.domRestrict c))
     (hdu : HolderWith Kdu alpha
@@ -816,9 +820,9 @@ omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicLowerOrderTerm_le_of_interpolation
     {J : Set Real} (epsilon : NNReal) (hepsilon : 0 < epsilon)
     {alpha C M : NNReal}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Bb : n → NNReal) (Bc : NNReal)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Bb : n → NNReal) (Bc : NNReal)
     (hu : IsParabolicC2On
       (parabolicCylinder J Set.univ) u)
     (hgauge : eParabolicC2HolderGaugeOn alpha
@@ -829,7 +833,7 @@ theorem norm_parabolicLowerOrderTerm_le_of_interpolation
       ‖b i p‖ ≤ Bb i)
     (hcNorm : ∀ p, p ∈ parabolicCylinder J Set.univ →
       ‖c p‖ ≤ Bc)
-    (p : ParabolicPoint (Euc n))
+    (p : ParabolicPoint (LowerOrder.Euc n))
     (hp : p ∈ parabolicCylinder J Set.univ) :
     ‖parabolicLowerOrderTerm b c u p‖ ≤
       parabolicLowerOrderInterpolationSupConst Bb Bc epsilon C M := by
@@ -846,9 +850,9 @@ theorem parabolicLowerOrderTerm_holderWith_restrict_of_interpolation
     {J : Set Real} (hJ : Convex Real J)
     (epsilon : NNReal) (hepsilon : 0 < epsilon)
     {alpha C M : NNReal} (halpha : alpha ≤ 1)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Kb Bb : n → NNReal) (Kc Bc : NNReal)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Kb Bb : n → NNReal) (Kc Bc : NNReal)
     (hu : IsParabolicC2On
       (parabolicCylinder J Set.univ) u)
     (hgauge : eParabolicC2HolderGaugeOn alpha
@@ -883,12 +887,12 @@ theorem parabolicLowerOrderTerm_holderWith_restrict_of_interpolation
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicLowerOrderTerm_le_of_buffered_ball_interpolation
-    {J : Set Real} (center : Euc n) {r R : Real} (epsilon : NNReal)
+    {J : Set Real} (center : LowerOrder.Euc n) {r R : Real} (epsilon : NNReal)
     (hepsilon : 0 < epsilon) (hbuffer : r + epsilon < R)
     {alpha C M : NNReal}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Bb : n → NNReal) (Bc : NNReal)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Bb : n → NNReal) (Bc : NNReal)
     (hu : IsParabolicC2On
       (parabolicCylinder J (Metric.ball center R)) u)
     (hgauge : eParabolicC2HolderGaugeOn alpha
@@ -902,7 +906,7 @@ theorem norm_parabolicLowerOrderTerm_le_of_buffered_ball_interpolation
     (hcNorm : ∀ p,
       p ∈ parabolicCylinder J (Metric.closedBall center r) →
         ‖c p‖ ≤ Bc)
-    (p : ParabolicPoint (Euc n))
+    (p : ParabolicPoint (LowerOrder.Euc n))
     (hp : p ∈ parabolicCylinder J (Metric.closedBall center r)) :
     ‖parabolicLowerOrderTerm b c u p‖ ≤
       bufferedParabolicLowerOrderInterpolationSupConst
@@ -924,13 +928,13 @@ theorem norm_parabolicLowerOrderTerm_le_of_buffered_ball_interpolation
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicLowerOrderTerm_holderWith_restrict_of_buffered_ball_interpolation
     {J : Set Real} (hJ : Convex Real J)
-    (center : Euc n) {r R : Real} (epsilon delta : NNReal)
+    (center : LowerOrder.Euc n) {r R : Real} (epsilon delta : NNReal)
     (hepsilon : 0 < epsilon) (hepsilonDelta : epsilon < delta)
     (hbuffer : r + delta ≤ R)
     {alpha C M : NNReal} (halpha : alpha ≤ 1)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (Kb Bb : n → NNReal) (Kc Bc : NNReal)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F) (Kb Bb : n → NNReal) (Kc Bc : NNReal)
     (hu : IsParabolicC2On
       (parabolicCylinder J (Metric.ball center R)) u)
     (hgauge : eParabolicC2HolderGaugeOn alpha
@@ -1002,13 +1006,13 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_lower_order_source
     {alpha KL BL Klo Blo X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (p0 : ParabolicPoint (LowerOrder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F)
-    (g : Real → BoundedContinuousFunction (Euc n) F)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F)
+    (g : Real → BoundedContinuousFunction (LowerOrder.Euc n) F)
     (hrep : u = fun t x ↦
       spdHeatDuhamel (fun i j ↦ a i j p0) hA t g x)
     (hgfrozen : Set.EqOn (fun p ↦ g p.time p.space)
@@ -1039,7 +1043,7 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_lower_order_source
       spdHeatPotentialSchauderConst (fun i j ↦ a i j p0) hA alpha
         ((KL + Klo) + X * parabolicMatrixFreezeHolderConst Ka omega)
         ((BL + Blo) + X * parabolicMatrixFreezeSupConst omega) T := by
-  let Q : Set (ParabolicPoint (Euc n)) :=
+  let Q : Set (ParabolicPoint (LowerOrder.Euc n)) :=
     parabolicCylinder (Icc (0 : Real) S) Set.univ
   have hprincipalBound : eSupNormOn Q
       (parabolicVariableMatrixOperator a u) ≤ BL + Blo := by
@@ -1060,13 +1064,13 @@ theorem parabolic_nondivergence_schauder_estimate_of_frozen_representation
     {alpha KL BL Kc Kdu Ku Bc X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (p0 : ParabolicPoint (LowerOrder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F)
-    (g : Real → BoundedContinuousFunction (Euc n) F)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F)
+    (g : Real → BoundedContinuousFunction (LowerOrder.Euc n) F)
     (hrep : u = fun t x ↦
       spdHeatDuhamel (fun i j ↦ a i j p0) hA t g x)
     (hgfrozen : Set.EqOn (fun p ↦ g p.time p.space)
@@ -1109,7 +1113,7 @@ theorem parabolic_nondivergence_schauder_estimate_of_frozen_representation
             X * parabolicMatrixFreezeHolderConst Ka omega)
         ((BL + parabolicLowerOrderSupConst Bb Bc X X) +
           X * parabolicMatrixFreezeSupConst omega) T := by
-  let Q : Set (ParabolicPoint (Euc n)) :=
+  let Q : Set (ParabolicPoint (LowerOrder.Euc n)) :=
     parabolicCylinder (Icc (0 : Real) S) Set.univ
   have hduNorm : ∀ p, p ∈ Q → ‖parabolicSpatialJet 1 u p‖ ≤ X :=
     fun p hp ↦ parabolicSpatialJet_norm_le hu (by omega) hp
@@ -1133,13 +1137,13 @@ theorem parabolic_nondivergence_schauder_estimate_of_small_freeze_defect
     {alpha KL BL Kc Kdu Ku Bc X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (a : n → n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (p0 : ParabolicPoint (LowerOrder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F)
-    (g : Real → BoundedContinuousFunction (Euc n) F)
+    (b : n → ParabolicPoint (LowerOrder.Euc n) → Real)
+    (c : ParabolicPoint (LowerOrder.Euc n) → Real)
+    (u : Real → LowerOrder.Euc n → F)
+    (g : Real → BoundedContinuousFunction (LowerOrder.Euc n) F)
     (hrep : u = fun t x ↦
       spdHeatDuhamel (fun i j ↦ a i j p0) hA t g x)
     (hgfrozen : Set.EqOn (fun p ↦ g p.time p.space)

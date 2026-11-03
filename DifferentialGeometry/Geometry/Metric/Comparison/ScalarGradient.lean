@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
-import DifferentialGeometry.Analysis.Calculus.InvSqrtBarrier
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
+public import DifferentialGeometry.Analysis.Calculus.InvSqrtBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

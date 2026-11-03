@@ -1,8 +1,11 @@
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
-import Mathlib.GroupTheory.Perm.Subgroup
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.UnitSphereBundle
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.UnitSphereBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

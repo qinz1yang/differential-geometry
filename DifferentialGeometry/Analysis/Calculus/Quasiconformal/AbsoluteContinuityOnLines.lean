@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.DifferenceQuotient
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
-import DifferentialGeometry.Analysis.Measure.Differentiation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.DifferenceQuotient
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
+public import DifferentialGeometry.Analysis.Measure.Differentiation
+
+@[expose] public section
 
 noncomputable section
 

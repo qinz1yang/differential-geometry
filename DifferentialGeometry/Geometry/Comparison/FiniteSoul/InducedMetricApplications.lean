@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

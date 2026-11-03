@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

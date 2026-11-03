@@ -1,24 +1,28 @@
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Euclidean.Sphere.Basic
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Geometry.Affine.PlaneIsometry
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneMetric
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Horosphere
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereAction
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDistance
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphericalCoordinates
-import DifferentialGeometry.Geometry.Metric.Isometry.ProperDiscontinuity
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Geometry.Affine.PlaneIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Horosphere
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereAction
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDistance
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphericalCoordinates
+public import DifferentialGeometry.Geometry.Metric.Isometry.ProperDiscontinuity
+
+@[expose] public section
 
 noncomputable section
 

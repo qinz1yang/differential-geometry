@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontWithSlimBaseCusp
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySublevelSetManifoldBoundary
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontWithManifoldBoundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryChainWithCuspFibers
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySublevelSetManifoldBoundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryChainWithCuspFibers
+
+@[expose] public section
 
 set_option autoImplicit false
 

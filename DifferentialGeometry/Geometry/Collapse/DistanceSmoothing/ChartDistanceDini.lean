@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
-import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,14 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+module
 
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+
+@[expose] public section
 
 section
 

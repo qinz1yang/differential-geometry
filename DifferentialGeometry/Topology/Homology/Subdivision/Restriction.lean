@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Naturality
-import DifferentialGeometry.Topology.Homology.Subdivision.Support
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.Naturality
+public import DifferentialGeometry.Topology.Homology.Subdivision.Support
+
+@[expose] public section
 
 set_option autoImplicit false
 

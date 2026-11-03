@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.L2
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.L2
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt

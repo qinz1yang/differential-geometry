@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgeryPairFromSeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpineInterfaces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgeryPairFromSeparation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpineInterfaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

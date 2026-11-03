@@ -6,16 +6,20 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.RefinementStars
-import DifferentialGeometry.External.Schoenflies.OverlayGraph
-import DifferentialGeometry.External.Schoenflies.SkeletonAccess
-import DifferentialGeometry.External.Schoenflies.Graph.RelativeEar
-import DifferentialGeometry.External.Schoenflies.Graph.Relabel
-import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.External.Schoenflies.BoundaryCyclesGenerated
-import DifferentialGeometry.External.Schoenflies.MatchedSplit
-import DifferentialGeometry.External.Schoenflies.MatchedArc
+module
+
+public import DifferentialGeometry.External.Schoenflies.RefinementStars
+public import DifferentialGeometry.External.Schoenflies.OverlayGraph
+public import DifferentialGeometry.External.Schoenflies.SkeletonAccess
+public import DifferentialGeometry.External.Schoenflies.Graph.RelativeEar
+public import DifferentialGeometry.External.Schoenflies.Graph.Relabel
+public import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.External.Schoenflies.BoundaryCyclesGenerated
+public import DifferentialGeometry.External.Schoenflies.MatchedSplit
+public import DifferentialGeometry.External.Schoenflies.MatchedArc
+
+@[expose] public section
 
 /-!
 # Finite transfer, direction (a): toward the square

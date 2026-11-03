@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

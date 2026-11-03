@@ -1,5 +1,16 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

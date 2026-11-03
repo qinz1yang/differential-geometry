@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicLipschitz
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.ClosedBallImage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.LocalInjectivityRadiusDecay
-import DifferentialGeometry.Topology.EMetricSpace.UniformImageCover
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicLipschitz
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.ClosedBallImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.LocalInjectivityRadiusDecay
+public import DifferentialGeometry.Topology.EMetricSpace.UniformImageCover
+
+@[expose] public section
 
 section
 

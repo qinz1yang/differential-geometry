@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
-import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
-import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
+public import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
+
+@[expose] public section
 
 set_option autoImplicit false
 

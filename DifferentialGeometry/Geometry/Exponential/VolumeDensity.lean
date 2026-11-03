@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Exponential.Variation.Radial
-import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
-import DifferentialGeometry.Analysis.InnerProductSpace.GramDeterminant
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
+public import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramDeterminant
+
+@[expose] public section
 
 noncomputable section
 
@@ -510,8 +514,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance VolumeDensity.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance VolumeDensity.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity
     (g : SmoothRiemannianMetric I M) (p : M) {K : Set E}

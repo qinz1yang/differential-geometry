@@ -1,5 +1,44 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
+public import Mathlib.Algebra.Order.PUnit
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.CollarStretch
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.PUnit
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.PUnit
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.MinMax
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -95,7 +134,9 @@ def interiorLift :
     (Diffeomorph.refl torusModel Topology.Torus ∞).toPartialDiffeomorph halfSpaceOneInteriorDiffeomorph
 
 theorem interiorLift_apply (y : Topology.Torus × ℝ) :
-    interiorLift y = (y.1, halfSpaceOneLift y.2) := rfl
+    interiorLift y = (y.1, halfSpaceOneLift y.2) := by
+  simp [interiorLift, DifferentialGeometry.Topology.PartialDiffeomorph.prod,
+    Diffeomorph.toPartialDiffeomorph, halfSpaceOneInteriorDiffeomorph]
 
 theorem interiorLift_source :
     interiorLift.source = (univ : Set Topology.Torus) ×ˢ Ioi (0 : ℝ) := by

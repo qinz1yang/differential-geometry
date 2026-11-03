@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.LinearAlgebra.AffineSpace.Independent
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.ContinuousMap.Basic
-import DifferentialGeometry.Topology.Simplex.Coordinates
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.LinearAlgebra.AffineSpace.Independent
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.ContinuousMap.Basic
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

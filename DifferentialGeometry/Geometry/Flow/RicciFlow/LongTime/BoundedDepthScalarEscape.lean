@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffers
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscapeWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminalCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminalVolume
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffers
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscapeWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminalCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminalVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance BoundedDepthScalarEscape.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

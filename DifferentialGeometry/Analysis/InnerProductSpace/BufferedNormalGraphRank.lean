@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphDerivative
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphMapRank
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphDerivative
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphMapRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

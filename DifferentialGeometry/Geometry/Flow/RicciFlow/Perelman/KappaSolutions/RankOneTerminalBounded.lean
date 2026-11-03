@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StaticSurfaceLocalCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceJets
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNonnegative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StaticSurfaceLocalCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceJets
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNonnegative
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -43,13 +46,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
-private local instance rankOneTopology {D : RealTimeInterval}
+local instance rankOneTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance rankOneCharted {D : RealTimeInterval}
+local instance rankOneCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance rankOneSmooth {D : RealTimeInterval}
+local instance rankOneSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance rankOneC1 {D : RealTimeInterval}
+local instance rankOneC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance rankOneT2 {D : RealTimeInterval}
@@ -59,14 +62,14 @@ private local instance rankOneSigma {D : RealTimeInterval}
 private local instance rankOneTangentT2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-private local instance rankOneInhabited {D : RealTimeInterval}
+local instance rankOneInhabited {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : Inhabited F.M := ⟨F.basepoint⟩
-private local instance rankOneLocallyPathConnected {D : RealTimeInterval}
+local instance rankOneLocallyPathConnected {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : LocallyPathConnectedSpace F.M := by
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
-private local instance rankOneSemilocallySimplyConnected {D : RealTimeInterval}
+local instance rankOneSemilocallySimplyConnected {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
 private local instance rankOneMeasurable {D : RealTimeInterval}

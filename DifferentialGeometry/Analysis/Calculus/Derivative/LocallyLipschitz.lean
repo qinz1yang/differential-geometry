@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.Rademacher
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+
+@[expose] public section
 
 noncomputable section
 

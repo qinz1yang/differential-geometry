@@ -1,30 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.CovariantDerivative
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeQuadraticBounds
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
-import DifferentialGeometry.Geometry.Connection.ParsevalFrameField
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
-import DifferentialGeometry.Geometry.Coordinates.RadialPairing
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCoreTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Neck.Recentering
-import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Equicontinuity
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCoreTruncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
+public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

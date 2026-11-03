@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
-import DifferentialGeometry.Geometry.Metric.OpenAtlasGluing
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
+public import DifferentialGeometry.Geometry.Metric.OpenAtlasGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,9 +19,9 @@ variable {α ι E F H X : Type*} {l : Filter ι} [l.NeBot]
   {M : ι → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)] [MetricSpace X]
 
-private abbrev realizationBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+abbrev realizationBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
-private abbrev realizationBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+abbrev realizationBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 attribute [local instance] realizationBilinearGroup realizationBilinearSpace
 

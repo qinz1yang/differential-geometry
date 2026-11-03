@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

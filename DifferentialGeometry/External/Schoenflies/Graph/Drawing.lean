@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Curve
-import DifferentialGeometry.External.Schoenflies.Topology
-import DifferentialGeometry.External.Schoenflies.Bounded
-import DifferentialGeometry.External.Schoenflies.Graph.Degree
+module
+
+public import DifferentialGeometry.External.Schoenflies.Curve
+public import DifferentialGeometry.External.Schoenflies.Topology
+public import DifferentialGeometry.External.Schoenflies.Bounded
+public import DifferentialGeometry.External.Schoenflies.Graph.Degree
+
+@[expose] public section
 
 /-!
 # Plane graphs

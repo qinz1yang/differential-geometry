@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Jet.CompactBound
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Metric.IntrinsicThirdJet
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Jet.CompactBound
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Metric.IntrinsicThirdJet
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+
+@[expose] public section
 
 section
 
@@ -35,7 +39,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance MetricDifference.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
@@ -431,7 +435,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance MetricDifference.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 

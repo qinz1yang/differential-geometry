@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+
+@[expose] public section
 
 set_option autoImplicit false
 

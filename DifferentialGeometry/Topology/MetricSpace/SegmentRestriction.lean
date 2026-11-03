@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

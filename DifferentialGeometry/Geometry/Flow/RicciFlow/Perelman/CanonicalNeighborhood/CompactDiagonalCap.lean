@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardDiagonalCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapExteriorBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapGluing
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalProjectiveSlice
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardDiagonalCap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapExteriorBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapGluing
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalProjectiveSlice
+
+@[expose] public section
 
 section
-set_option autoImplicit false
 
 noncomputable section
 
@@ -118,7 +119,6 @@ end
 end
 
 section
-set_option autoImplicit false
 
 noncomputable section
 
@@ -231,7 +231,6 @@ end
 end
 
 section
-set_option autoImplicit false
 
 noncomputable section
 
@@ -359,7 +358,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
     exact (heSlab (z.1, L + z.2) hzSlab).trans (htransport z).symm
   exact ⟨hBi, cap', hcore', htube', hmap', hcount', hchain', hdepth', Ks, hKs, hrad, hcap,
     hextconn, hextcompact, hsmooth, hboundary, hemb, G, hG, hGo, hGc, hGs, e, heSlab, heTube,
-    pr, hpr, D, hD, heG⟩
+    pr, hpr, D, hD, (by simpa only [realProjectiveThreeAffineBall_apply] using heG)⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

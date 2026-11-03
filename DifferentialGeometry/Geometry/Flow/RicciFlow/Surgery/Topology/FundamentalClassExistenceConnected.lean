@@ -1,10 +1,13 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
-import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
-import DifferentialGeometry.Topology.Homology.DisjointUnion
-import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
+public import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
+public import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
+
+@[expose] public section
 
 noncomputable section
 

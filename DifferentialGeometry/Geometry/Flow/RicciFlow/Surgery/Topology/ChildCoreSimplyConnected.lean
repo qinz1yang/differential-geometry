@@ -1,5 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Connected.LocallyConnected
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 noncomputable section
 
@@ -253,20 +273,20 @@ universe u
 namespace SmoothCutCapTransition
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-private def parentPuncturedCoreInclusion (c : ConnectedComponents Q.Carrier) :
+def parentPuncturedCoreInclusion (c : ConnectedComponents Q.Carrier) :
     C((E.trace.tubes.component (E.childParent c)).puncturedCore, E.trace.tubes.puncturedCore) :=
   ⟨fun y => ⟨y.1.1,
     (E.trace.tubes.mem_component_puncturedCore (E.childParent c) y.1).mp y.2⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
 
-private theorem puncturedCoreComponent_connected (c : ConnectedComponents Q.Carrier) :
+theorem puncturedCoreComponent_connected (c : ConnectedComponents Q.Carrier) :
     ConnectedSpace (E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) := by
   let : LocallyConnectedSpace E.trace.tubes.core := E.core_locallyConnected
   obtain ⟨u, hu⟩ := E.trace.tubes.puncturedCoreComponent_eq_connectedComponent
     (fun a => E.tube_smooth a) (E.childCoreComponent c)
   exact isConnected_iff_connectedSpace.mp (hu ▸ isConnected_connectedComponent)
 
-private theorem mem_source_of_mem_target_component (c : ConnectedComponents Q.Carrier)
+theorem mem_source_of_mem_target_component (c : ConnectedComponents Q.Carrier)
     (x : E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
     (y : (E.trace.tubes.component (E.childParent c)).puncturedCore)
     (hy : ConnectedComponents.mk y = ConnectedComponents.mk (E.puncturedCoreComponentIntoParent c x)) :

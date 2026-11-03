@@ -1,11 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.ContinuousOn
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

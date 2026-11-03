@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpen
-import DifferentialGeometry.Topology.Connected.OpenMap
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpen
+public import DifferentialGeometry.Topology.Connected.OpenMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

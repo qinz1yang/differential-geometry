@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySliceScalarBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
-import DifferentialGeometry.Analysis.Calculus.PositiveEnvelope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlicePinching
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
+public import DifferentialGeometry.Analysis.Calculus.PositiveEnvelope
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlicePinching
+
+@[expose] public section
 
 set_option autoImplicit false
 

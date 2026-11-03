@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.DihedralThreeTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
-import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralThreeTorsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

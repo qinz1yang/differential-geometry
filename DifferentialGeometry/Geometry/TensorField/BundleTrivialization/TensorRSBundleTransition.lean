@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Hom
-import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.TensorRSBundleLocalityIdentities
-import DifferentialGeometry.Geometry.TensorField.Norm.Operator
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.TensorRSBundleLocalityIdentities
+public import DifferentialGeometry.Geometry.TensorField.Norm.Operator
+
+@[expose] public section
 
 noncomputable section
 

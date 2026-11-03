@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Reduced.MayerVietorisNaturality
-import DifferentialGeometry.Topology.LocalDegree.SphereDegree
+module
+
+public import DifferentialGeometry.Topology.Homology.Reduced.MayerVietorisNaturality
+public import DifferentialGeometry.Topology.LocalDegree.SphereDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
@@ -24,7 +28,7 @@ theorem unitSphereAntipodal_comp_self :
   ext x
   exact neg_neg x.val
 
-private theorem antipodal_maps_first (v : Metric.sphere (0 : E) 1) :
+theorem antipodal_maps_first (v : Metric.sphere (0 : E) 1) :
     Set.MapsTo (unitSphereAntipodal E)
       (poleComplement v : Set (Metric.sphere (0 : E) 1))
       (poleComplement (-v) : Set (Metric.sphere (0 : E) 1)) := by
@@ -35,7 +39,7 @@ private theorem antipodal_maps_first (v : Metric.sphere (0 : E) 1) :
   apply hx
   simpa using congrArg Neg.neg h
 
-private theorem antipodal_maps_second (v : Metric.sphere (0 : E) 1) :
+theorem antipodal_maps_second (v : Metric.sphere (0 : E) 1) :
     Set.MapsTo (unitSphereAntipodal E)
       (poleComplement (-v) : Set (Metric.sphere (0 : E) 1))
       (poleComplement v : Set (Metric.sphere (0 : E) 1)) := by

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
+@[expose] public section
 
 set_option autoImplicit false
 

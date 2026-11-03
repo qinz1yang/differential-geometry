@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySublevelSetManifold
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySublevelSetManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

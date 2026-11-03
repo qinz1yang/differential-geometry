@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Coercive
-import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Comparison
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+public import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Coercive
+public import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Comparison
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -260,7 +264,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 variable [ContinuousDualEquiv E0] [CoerciveBilinInverse E0]
 
-private noncomputable def gramCLM :
+noncomputable def gramCLM :
     (E0 →L[Real] E0 →L[Real] Real) →L[Real] (E0 →L[Real] E0) :=
   ContinuousLinearMap.compL Real E0 (E0 →L[Real] Real) E0
     (ContinuousDualEquiv.normalizedEquiv E0).symm.toContinuousLinearMap
@@ -315,7 +319,7 @@ private theorem gram_inv_eq [CompleteSpace E0]
     _ = (ContinuousDualEquiv.normalizedEquiv E0) q := he'
     _ = (ContinuousDualEquiv.normalizedEquiv E0).toContinuousLinearMap q := rfl
 
-private noncomputable def gramInvBound : Real :=
+noncomputable def gramInvBound : Real :=
   max 1 (2 * ‖((ContinuousDualEquiv.normalizedEquiv E0) :
     E0 →L[Real] (E0 →L[Real] Real))‖)
 
@@ -609,7 +613,7 @@ private theorem gram_apply_deriv_le
     (fun j hj hji => hD j hj (hji.trans him))
   gcongr
 
-private noncomputable def koszulRieszCLM (u v : E0) :
+noncomputable def koszulRieszCLM (u v : E0) :
     (E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) →L[Real] E0 :=
   (ContinuousDualEquiv.normalizedEquiv E0).symm.toContinuousLinearMap.comp
     ((ContinuousLinearMap.apply Real (E0 →L[Real] Real) v).comp
@@ -624,7 +628,7 @@ omit [CoerciveBilinInverse E0] in
         (MetricKoszul.koszulCov D u v) := by
   simp [koszulRieszCLM]
 
-private noncomputable def raisedKoszul
+noncomputable def raisedKoszul
     (B : E0 →L[Real] E0 →L[Real] Real)
     (D : E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) (u v : E0) : E0 :=
   Ring.inverse (gramCLM B) (koszulRieszCLM u v D)
@@ -642,7 +646,7 @@ private theorem raisedKoszul_eq [CompleteSpace E0]
     hB.sharp (MetricKoszul.koszulCov D u v)
   rw [(ContinuousDualEquiv.normalizedEquiv E0).apply_symm_apply]
 
-private noncomputable def koszulRieszOpCLM :
+noncomputable def koszulRieszOpCLM :
     (E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) →L[Real]
       (E0 →L[Real] E0 →L[Real] E0) :=
   (ContinuousLinearMap.compL Real E0
@@ -657,27 +661,27 @@ omit [CoerciveBilinInverse E0] in
     koszulRieszOpCLM D u v = koszulRieszCLM u v D := by
   simp [koszulRieszOpCLM, koszulRieszCLM]
 
-private noncomputable def postBilinCLM :
+noncomputable def postBilinCLM :
     (E0 →L[Real] E0) →L[Real]
       (E0 →L[Real] E0 →L[Real] E0) →L[Real]
         (E0 →L[Real] E0 →L[Real] E0) :=
   (ContinuousLinearMap.compL Real E0 (E0 →L[Real] E0) (E0 →L[Real] E0)).comp
     (ContinuousLinearMap.compL Real E0 E0 E0)
 
-private noncomputable def preLeftCLM :
+noncomputable def preLeftCLM :
     (E0 →L[Real] E0 →L[Real] E0) →L[Real]
       (E0 →L[Real] E0) →L[Real]
         (E0 →L[Real] E0 →L[Real] E0) :=
   ContinuousLinearMap.compL Real E0 E0 (E0 →L[Real] E0)
 
-private noncomputable def preRightCLM :
+noncomputable def preRightCLM :
     (E0 →L[Real] E0 →L[Real] E0) →L[Real]
       (E0 →L[Real] E0) →L[Real]
         (E0 →L[Real] E0 →L[Real] E0) :=
   ((ContinuousLinearMap.compL Real E0 (E0 →L[Real] E0) (E0 →L[Real] E0)).comp
     (ContinuousLinearMap.compL Real E0 E0 E0).flip).flip
 
-private noncomputable def postBilin
+noncomputable def postBilin
     (A : E0 →L[Real] E0) (K : E0 →L[Real] E0 →L[Real] E0) :
     E0 →L[Real] E0 →L[Real] E0 :=
   postBilinCLM A K
@@ -810,7 +814,7 @@ private theorem raised_deriv_le
     gramInvBound_nonneg (E0 := E0)
   positivity
 
-private noncomputable def raisedBudget
+noncomputable def raisedBudget
     (D : Real) (m : Nat) : Real :=
   ‖postBilinCLM (E0 := E0)‖ *
     ∑ i ∈ Finset.range (m + 1), (m.choose i : Real) *
@@ -819,15 +823,15 @@ private noncomputable def raisedBudget
           gramInvBound (E0 := E0) ^ (i + 1)) * D ^ i) *
       (‖koszulRieszOpCLM (E0 := E0)‖ * D ^ (m - i + 1))
 
-private noncomputable def raisedEnvelope
+noncomputable def raisedEnvelope
     (D : Real) (m : Nat) : Real :=
   ∑ i ∈ Finset.range (m + 1), raisedBudget (E0 := E0) D i
 
-private noncomputable def raisedCompBudget
+noncomputable def raisedCompBudget
     (D P : Real) (m : Nat) : Real :=
   (m.factorial : Real) * raisedEnvelope (E0 := E0) D m * P ^ m
 
-private noncomputable def isomNextBudget
+noncomputable def isomNextBudget
     (D P : Real) (m : Nat) : Real :=
   ‖postBilinCLM (E0 := E0)‖ *
       ∑ i ∈ Finset.range (m + 1), (m.choose i : Real) *
@@ -839,7 +843,7 @@ private noncomputable def isomNextBudget
             raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1)) *
         P ^ (m - i + 1)
 
-private noncomputable def isomBudgetState [CompleteSpace E0]
+noncomputable def isomBudgetState [CompleteSpace E0]
     (D : Real) : Nat → Real × Real
   | 0 => (0, 1)
   | n + 1 =>
@@ -849,7 +853,7 @@ private noncomputable def isomBudgetState [CompleteSpace E0]
         | k + 1 => isomNextBudget (E0 := E0) D prev.2 k
       (next, max prev.2 next)
 
-private noncomputable def isomBudget [CompleteSpace E0]
+noncomputable def isomBudget [CompleteSpace E0]
     (D : Real) (n : Nat) : Real :=
   (isomBudgetState (E0 := E0) D n).1
 

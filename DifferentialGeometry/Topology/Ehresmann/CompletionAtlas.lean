@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.BoundaryLevelCollars
-import DifferentialGeometry.Topology.Ehresmann.SmoothCompletionCharts
-import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
+module
+
+public import DifferentialGeometry.Geometry.Boundary.BoundaryLevelCollars
+public import DifferentialGeometry.Topology.Ehresmann.SmoothCompletionCharts
+public import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology Manifold

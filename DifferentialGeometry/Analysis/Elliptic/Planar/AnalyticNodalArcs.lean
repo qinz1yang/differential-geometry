@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcPoint
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolar
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcPoint
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolar
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

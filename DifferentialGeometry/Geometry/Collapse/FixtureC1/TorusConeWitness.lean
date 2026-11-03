@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusConeAtScale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusConeAtScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

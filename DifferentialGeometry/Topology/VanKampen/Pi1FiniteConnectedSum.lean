@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+module
+
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

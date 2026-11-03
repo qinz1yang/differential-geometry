@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+module
+
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+
+@[expose] public section
 
 set_option autoImplicit false
 

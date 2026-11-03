@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarEscapeRay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLimitPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageRayNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarEscape
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarEscapeRay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLimitPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageRayNecks
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

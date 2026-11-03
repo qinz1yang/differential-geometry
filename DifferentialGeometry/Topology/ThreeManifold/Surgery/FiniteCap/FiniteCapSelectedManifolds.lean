@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentSelection
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,8 +11,8 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev SelectedE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev SelectedIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev SelectedE3 := EuclideanSpace ℝ (Fin 3)
+abbrev SelectedIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : Fact (Module.finrank ℝ SelectedE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]

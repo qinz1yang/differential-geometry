@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
+
+@[expose] public section
 
 set_option autoImplicit false
 

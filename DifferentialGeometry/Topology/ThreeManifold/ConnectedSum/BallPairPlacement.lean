@@ -1,4 +1,39 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallPairTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallPairTransport
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +43,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev BallPairPlacement.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_disjoint_ballCharts_in_chart_ball {M : ClosedOrientedManifold.{u} 3}
     (e : OrientedBallChart M) :
@@ -16,19 +51,19 @@ theorem exists_disjoint_ballCharts_in_chart_ball {M : ClosedOrientedManifold.{u}
       Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2) ∧
       c.chart '' Metric.closedBall 0 2 ⊆ e.chart '' Metric.ball 0 1 ∧
       d.chart '' Metric.closedBall 0 2 ⊆ e.chart '' Metric.ball 0 1 := by
-  let s : E3 := (1 / 2 : ℝ) • EuclideanSpace.single 0 1
+  let s : BallPairPlacement.E3 := (1 / 2 : ℝ) • EuclideanSpace.single 0 1
   have hs : ‖s‖ = 1 / 2 := by simp [s, norm_smul]
-  have hzero : ‖(0 : E3)‖ + 2 * (1 / 16 : ℝ) ≤ 2 := by norm_num
+  have hzero : ‖(0 : BallPairPlacement.E3)‖ + 2 * (1 / 16 : ℝ) ≤ 2 := by norm_num
   have hshift : ‖s‖ + 2 * (1 / 16 : ℝ) ≤ 2 := by rw [hs]; norm_num
   let c := e.affine 0 (1 / 16) (by norm_num) hzero
   let d := e.affine s (1 / 16) (by norm_num) hshift
-  have hnorm (x : E3) : ‖(1 / 16 : ℝ) • x‖ = (1 / 16) * ‖x‖ := by
+  have hnorm (x : BallPairPlacement.E3) : ‖(1 / 16 : ℝ) • x‖ = (1 / 16) * ‖x‖ := by
     rw [norm_smul, Real.norm_of_nonneg (by norm_num)]
-  have hc (x : E3) (hx : x ∈ Metric.closedBall 0 2) : (1 / 16 : ℝ) • x ∈ Metric.ball (0 : E3) 1 := by
+  have hc (x : BallPairPlacement.E3) (hx : x ∈ Metric.closedBall 0 2) : (1 / 16 : ℝ) • x ∈ Metric.ball (0 : BallPairPlacement.E3) 1 := by
     have hx' : ‖x‖ ≤ 2 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hx
     rw [Metric.mem_ball, dist_zero_right, hnorm]
     linarith
-  have hd (x : E3) (hx : x ∈ Metric.closedBall 0 2) : s + (1 / 16 : ℝ) • x ∈ Metric.ball (0 : E3) 1 := by
+  have hd (x : BallPairPlacement.E3) (hx : x ∈ Metric.closedBall 0 2) : s + (1 / 16 : ℝ) • x ∈ Metric.ball (0 : BallPairPlacement.E3) 1 := by
     have hx' : ‖x‖ ≤ 2 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hx
     rw [Metric.mem_ball, dist_zero_right]
     have h := norm_add_le s ((1 / 16 : ℝ) • x)
@@ -64,8 +99,8 @@ theorem exists_oriented_diffeomorph_ballPair_into_chart
     ∃ (F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier)
       (c' d' : OrientedBallChart M.toClosedOrientedManifold),
       F.preservesOrientation M.orientation M.orientation ∧
-      (∀ x ∈ Metric.closedBall (0 : E3) 2, F (c.chart x) = c'.chart x) ∧
-      (∀ x ∈ Metric.closedBall (0 : E3) 2, F (d.chart x) = d'.chart x) ∧
+      (∀ x ∈ Metric.closedBall (0 : BallPairPlacement.E3) 2, F (c.chart x) = c'.chart x) ∧
+      (∀ x ∈ Metric.closedBall (0 : BallPairPlacement.E3) 2, F (d.chart x) = d'.chart x) ∧
       Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2) ∧
       c'.chart '' Metric.closedBall 0 2 ⊆ e.chart '' Metric.ball 0 1 ∧
       d'.chart '' Metric.closedBall 0 2 ⊆ e.chart '' Metric.ball 0 1 := by

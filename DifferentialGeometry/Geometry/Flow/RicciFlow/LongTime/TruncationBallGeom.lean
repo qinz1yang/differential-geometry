@@ -1,21 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarVolume
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
-import DifferentialGeometry.Geometry.Comparison.AmbientBufferComparison
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
-import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusTypeApplications
-import DifferentialGeometry.Geometry.Hyperbolic.ThickPointDistance
-import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
-import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Topology.Ehresmann.RegularFiber
-import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

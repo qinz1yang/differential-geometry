@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldArc
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldArc
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

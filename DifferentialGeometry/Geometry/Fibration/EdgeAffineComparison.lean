@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
-import DifferentialGeometry.Geometry.Fibration.BlockBudgets
-import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
+public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+public import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
+
+@[expose] public section
 
 set_option autoImplicit false
 

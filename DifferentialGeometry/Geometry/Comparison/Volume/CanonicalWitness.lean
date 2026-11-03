@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+public import DifferentialGeometry.Topology.Manifold.Background
+import all DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,8 +21,7 @@ namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
-open private ballVolume_small_of_sectionalBoundedBelow from
-  DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+open DifferentialGeometry.Geometry.Comparison.Volume (ballVolume_small_of_sectionalBoundedBelow)
 
 theorem volume_lower_of_canonicalWitness_seed
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

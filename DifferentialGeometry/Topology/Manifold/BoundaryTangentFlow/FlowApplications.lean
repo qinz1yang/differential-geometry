@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
+
+@[expose] public section
 
 set_option autoImplicit false
 

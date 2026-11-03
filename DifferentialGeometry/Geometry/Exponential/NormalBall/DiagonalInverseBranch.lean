@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
-import DifferentialGeometry.Geometry.Exponential.NormalBall.TangentCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.TangentCoordinates
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

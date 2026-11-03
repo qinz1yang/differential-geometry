@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldFundamentalClass
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationGenerator
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationRealization
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldFundamentalClass
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationGenerator
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationRealization
+
+@[expose] public section
 
 noncomputable section
 

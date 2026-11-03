@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Subdivide
-import DifferentialGeometry.External.Schoenflies.Direction
-import DifferentialGeometry.External.Schoenflies.Square
-import DifferentialGeometry.External.Schoenflies.PolyPath
+module
+
+public import DifferentialGeometry.External.Schoenflies.Subdivide
+public import DifferentialGeometry.External.Schoenflies.Direction
+public import DifferentialGeometry.External.Schoenflies.Square
+public import DifferentialGeometry.External.Schoenflies.PolyPath
+
+@[expose] public section
 
 /-!
 # The crossing count of a polygon, and its parity

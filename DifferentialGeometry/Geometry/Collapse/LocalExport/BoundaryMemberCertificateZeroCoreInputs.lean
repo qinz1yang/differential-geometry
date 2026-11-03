@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
+
+@[expose] public section
 
 set_option autoImplicit false
 

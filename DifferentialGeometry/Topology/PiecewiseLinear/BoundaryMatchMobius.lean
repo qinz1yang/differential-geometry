@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
+
+@[expose] public section
 
 open Set
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Topology.Morse.RelativePerturbationFamily
-import DifferentialGeometry.Analysis.Normed.Operator.Surjective
+module
+
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationFamily
+public import DifferentialGeometry.Analysis.Normed.Operator.Surjective
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

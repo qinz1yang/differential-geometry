@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Covering.BallImage
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Covering.BallImage
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+
+@[expose] public section
 
 open scoped Manifold ContDiff Bundle
 

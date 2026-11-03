@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Spectral.RayleighContinuity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+public import DifferentialGeometry.Analysis.Spectral.RayleighContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+
+@[expose] public section
 
 set_option autoImplicit false
 

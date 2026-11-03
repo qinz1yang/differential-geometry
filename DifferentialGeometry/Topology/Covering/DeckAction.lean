@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Covering.Smooth.Manifold
+
+@[expose] public section
 
 open Set Function
 open scoped Topology ContDiff Manifold

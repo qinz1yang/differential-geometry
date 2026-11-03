@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
+
+@[expose] public section
 
 set_option autoImplicit false
 

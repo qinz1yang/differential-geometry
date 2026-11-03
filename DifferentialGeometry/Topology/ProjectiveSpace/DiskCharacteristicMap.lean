@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereQuotient
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.SphereQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +34,7 @@ theorem isClosedEmbedding_coordinateInclusion [FiniteDimensional ℝ E] :
   continuous_coordinateInclusion.isClosedEmbedding coordinateInclusion_injective
 
 omit [NormedSpace ℝ E] in
-private theorem diskVector_ne_zero (v : E) : (v, 1 - ‖v‖) ≠ (0 : E × ℝ) := by
+theorem diskVector_ne_zero (v : E) : (v, 1 - ‖v‖) ≠ (0 : E × ℝ) := by
   intro h
   have hv : v = 0 := congrArg Prod.fst h
   have ht := congrArg Prod.snd h

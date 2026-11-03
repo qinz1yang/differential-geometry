@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
-import DifferentialGeometry.Analysis.Multilinear.Contraction.ProductRules
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.CurvatureAction
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.CurvatureAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

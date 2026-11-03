@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,8 +22,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance pointedExclusionLimitTopology : TopologicalSpace L.M := L.topology
-private local instance pointedExclusionApproxTopology (k : ℕ) :
+local instance pointedExclusionLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedExclusionApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
 
 include Phi

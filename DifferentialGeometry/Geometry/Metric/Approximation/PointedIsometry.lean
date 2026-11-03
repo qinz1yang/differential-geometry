@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

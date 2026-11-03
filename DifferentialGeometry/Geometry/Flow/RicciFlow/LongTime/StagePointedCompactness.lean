@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageVolumeFromJets
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageVolumeFromJets
+
+@[expose] public section
 
 set_option autoImplicit false
 

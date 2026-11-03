@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
+
+@[expose] public section
 
 noncomputable section
 

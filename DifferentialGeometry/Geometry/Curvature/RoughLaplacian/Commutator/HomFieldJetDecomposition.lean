@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.LocalValues
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.MetricDoubleTrace
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Pointwise
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwapSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.LocalValues
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.MetricDoubleTrace
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Pointwise
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwapSmoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

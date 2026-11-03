@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Engulfing.Prism.Prism
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Engulfing.Prism.Prism
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

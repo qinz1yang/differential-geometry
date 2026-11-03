@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockBandBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdNodes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWinSelect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallFwd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingSeedWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockBandBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdNodes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWinSelect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallFwd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingSeedWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

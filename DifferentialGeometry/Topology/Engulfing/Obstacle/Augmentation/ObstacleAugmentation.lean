@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.DisjointGeometricUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.DisjointGeometricUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

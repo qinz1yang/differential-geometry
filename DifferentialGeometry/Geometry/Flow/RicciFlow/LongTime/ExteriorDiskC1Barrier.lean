@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierC1
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
+public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

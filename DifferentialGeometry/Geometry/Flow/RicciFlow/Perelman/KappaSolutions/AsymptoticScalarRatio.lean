@@ -1,6 +1,13 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance ascrIsManifoldOne : IsManifold I 1 M :=
+local instance ascrIsManifoldOne : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 def scalarCurvatureDistanceTail (g : SmoothRiemannianMetric I M) (p : M)

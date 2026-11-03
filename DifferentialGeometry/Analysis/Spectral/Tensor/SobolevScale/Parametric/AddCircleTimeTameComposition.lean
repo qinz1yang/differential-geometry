@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Lp.PiLp
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleFirstJet
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.PiLp
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeComposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleFirstJet
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff ENNReal BigOperators Topology

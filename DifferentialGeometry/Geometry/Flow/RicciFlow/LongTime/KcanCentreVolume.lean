@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
-import DifferentialGeometry.Geometry.Measure.BallComparison
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
+public import DifferentialGeometry.Geometry.Measure.BallComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

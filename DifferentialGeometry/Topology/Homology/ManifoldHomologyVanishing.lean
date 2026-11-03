@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.ManifoldCapDuality
+module
+
+public import DifferentialGeometry.Topology.Homology.ManifoldCapDuality
+
+@[expose] public section
 
 noncomputable section
 

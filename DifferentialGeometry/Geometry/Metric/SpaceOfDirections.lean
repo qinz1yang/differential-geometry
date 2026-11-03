@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Completion
-import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
+module
+
+public import Mathlib.Topology.MetricSpace.Completion
+public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

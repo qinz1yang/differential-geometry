@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Basic
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Compactness
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Basic
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Compactness
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Analysis.Schauder
 
-private abbrev EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace Real E] :=
+abbrev Compactness.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
 variable {E F H M : Type*}
@@ -19,12 +23,12 @@ variable {E F H M : Type*}
 
 theorem isParabolicC2On_chart_limit_of_bounded_holder_jets
     [FiniteDimensional Real E] [FiniteDimensional Real F]
-    (center : M) {Q : Set (ParabolicPoint (EuclN E))} (hQ : IsOpen Q)
+    (center : M) {Q : Set (ParabolicPoint (Compactness.EuclN E))} (hQ : IsOpen Q)
     (uApprox : Nat → Real → M → F)
-    (dtimeUApprox : Nat → ParabolicPoint (EuclN E) → F)
-    (duApprox : Nat → ParabolicPoint (EuclN E) → EuclN E →L[Real] F)
-    (d2uApprox : Nat → ParabolicPoint (EuclN E) →
-      EuclN E →L[Real] EuclN E →L[Real] F)
+    (dtimeUApprox : Nat → ParabolicPoint (Compactness.EuclN E) → F)
+    (duApprox : Nat → ParabolicPoint (Compactness.EuclN E) → Compactness.EuclN E →L[Real] F)
+    (d2uApprox : Nat → ParabolicPoint (Compactness.EuclN E) →
+      Compactness.EuclN E →L[Real] Compactness.EuclN E →L[Real] F)
     (u : Real → M → F)
     {alpha : NNReal} (halpha : 0 < alpha) (C : NNReal)
     (hgauge : ∀ n,
@@ -40,7 +44,7 @@ theorem isParabolicC2On_chart_limit_of_bounded_holder_jets
       (fun p => parabolicEuclideanChartRepresentation
         I center u p.time p.space) atTop Q) :
     IsParabolicC2On Q (parabolicEuclideanChartRepresentation I center u) := by
-  let uApproxChart : Nat → ParabolicPoint (EuclN E) → F :=
+  let uApproxChart : Nat → ParabolicPoint (Compactness.EuclN E) → F :=
     fun n p => parabolicEuclideanChartRepresentation
       I center (uApprox n) p.time p.space
   rcases exists_parabolic_jet_subseq_of_lower_jets_gauge hQ
@@ -60,13 +64,13 @@ theorem isParabolicC2On_chart_limit_of_bounded_holder_jets
 
 theorem isParabolicC2InEuclideanChartsOn_of_tendsto_locally_uniformly_on_of_chartwise_lower_jets_gauge
     [FiniteDimensional Real E] [FiniteDimensional Real F]
-    {A : Type*} (center : A → M) (Q : A → Set (ParabolicPoint (EuclN E)))
+    {A : Type*} (center : A → M) (Q : A → Set (ParabolicPoint (Compactness.EuclN E)))
     (hQ : ∀ i, IsOpen (Q i))
     (uApprox : Nat → Real → M → F)
-    (dtimeUApprox : A → Nat → ParabolicPoint (EuclN E) → F)
-    (duApprox : A → Nat → ParabolicPoint (EuclN E) → EuclN E →L[Real] F)
-    (d2uApprox : A → Nat → ParabolicPoint (EuclN E) →
-      EuclN E →L[Real] EuclN E →L[Real] F)
+    (dtimeUApprox : A → Nat → ParabolicPoint (Compactness.EuclN E) → F)
+    (duApprox : A → Nat → ParabolicPoint (Compactness.EuclN E) → Compactness.EuclN E →L[Real] F)
+    (d2uApprox : A → Nat → ParabolicPoint (Compactness.EuclN E) →
+      Compactness.EuclN E →L[Real] Compactness.EuclN E →L[Real] F)
     (u : Real → M → F)
     {alpha : NNReal} (halpha : 0 < alpha)
     (hgauge : ∀ i, ∃ C : NNReal, ∀ n,
@@ -91,13 +95,13 @@ theorem isParabolicC2InEuclideanChartsOn_of_tendsto_locally_uniformly_on_of_char
 
 theorem isParabolicC2InEuclideanChartsOn_of_tendsto_locally_uniformly_on_of_lower_jets_gauge
     [FiniteDimensional Real E] [FiniteDimensional Real F]
-    {A : Type*} (center : A → M) (Q : A → Set (ParabolicPoint (EuclN E)))
+    {A : Type*} (center : A → M) (Q : A → Set (ParabolicPoint (Compactness.EuclN E)))
     (hQ : ∀ i, IsOpen (Q i))
     (uApprox : Nat → Real → M → F)
-    (dtimeUApprox : A → Nat → ParabolicPoint (EuclN E) → F)
-    (duApprox : A → Nat → ParabolicPoint (EuclN E) → EuclN E →L[Real] F)
-    (d2uApprox : A → Nat → ParabolicPoint (EuclN E) →
-      EuclN E →L[Real] EuclN E →L[Real] F)
+    (dtimeUApprox : A → Nat → ParabolicPoint (Compactness.EuclN E) → F)
+    (duApprox : A → Nat → ParabolicPoint (Compactness.EuclN E) → Compactness.EuclN E →L[Real] F)
+    (d2uApprox : A → Nat → ParabolicPoint (Compactness.EuclN E) →
+      Compactness.EuclN E →L[Real] Compactness.EuclN E →L[Real] F)
     (u : Real → M → F)
     {alpha : NNReal} (halpha : 0 < alpha) (C : NNReal)
     (hgauge : ∀ n,

@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

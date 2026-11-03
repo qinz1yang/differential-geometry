@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+
+@[expose] public section
 
 noncomputable section
 

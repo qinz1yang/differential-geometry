@@ -1,18 +1,21 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.List.Sort
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Tactic
-import Mathlib.Topology.Order.OrderClosed
-import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
-import DifferentialGeometry.Analysis.Convex.MulLogTangent
-import DifferentialGeometry.Analysis.Convex.SpectralRegion
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Data.List.Sort
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Tactic
+public import Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
+public import DifferentialGeometry.Analysis.Convex.MulLogTangent
+public import DifferentialGeometry.Analysis.Convex.SpectralRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

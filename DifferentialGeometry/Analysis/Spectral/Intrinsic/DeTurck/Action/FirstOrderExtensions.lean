@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecomposition
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecomposition
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
+
+@[expose] public section
 
 noncomputable section
 
@@ -30,7 +33,7 @@ abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
 abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
-private abbrev metricH1 (g : SmoothRiemannianMetric I M) :=
+abbrev metricH1 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
 
 noncomputable def firstOrderActionCore

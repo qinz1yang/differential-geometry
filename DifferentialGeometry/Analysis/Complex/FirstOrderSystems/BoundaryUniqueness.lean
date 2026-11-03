@@ -3,16 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Prod
-import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
+module
+
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Prod
+public import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
+
+@[expose] public section
 
 noncomputable section
 

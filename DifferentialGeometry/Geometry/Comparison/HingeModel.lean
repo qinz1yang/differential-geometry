@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
-import DifferentialGeometry.Geometry.Comparison.ModelSideOrder
-import DifferentialGeometry.Topology.MetricSpace.MinimizingHinge
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
+public import DifferentialGeometry.Geometry.Comparison.ModelSideOrder
+public import DifferentialGeometry.Topology.MetricSpace.MinimizingHinge
+
+@[expose] public section
 
 set_option autoImplicit false
 

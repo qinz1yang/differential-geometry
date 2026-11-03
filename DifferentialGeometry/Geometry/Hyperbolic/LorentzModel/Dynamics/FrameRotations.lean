@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Conformal.Euclidean.BoundaryRealization
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Generation
+module
+
+public import DifferentialGeometry.Geometry.Conformal.Euclidean.BoundaryRealization
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Generation
+
+@[expose] public section
 
 noncomputable section
 

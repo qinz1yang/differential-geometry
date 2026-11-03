@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductCompactness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductAction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductCompactness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

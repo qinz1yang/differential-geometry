@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
+public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
+
+@[expose] public section
 
 noncomputable section
 

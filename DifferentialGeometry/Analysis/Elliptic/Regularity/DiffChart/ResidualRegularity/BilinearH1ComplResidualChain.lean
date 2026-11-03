@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.DensityExtension
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.DensityExtension
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
+
+@[expose] public section
 
 noncomputable section
 

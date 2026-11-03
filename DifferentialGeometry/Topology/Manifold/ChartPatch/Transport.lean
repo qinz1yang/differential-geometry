@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+
+@[expose] public section
 
 set_option autoImplicit false
 

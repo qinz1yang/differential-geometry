@@ -1,7 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 

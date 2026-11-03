@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

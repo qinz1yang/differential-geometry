@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Relative.ReducedMap
+module
+
+public import DifferentialGeometry.Topology.Homology.Relative.ReducedMap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

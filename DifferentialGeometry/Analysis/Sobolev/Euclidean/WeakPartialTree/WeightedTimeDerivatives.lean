@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SecondOrderTimeDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SecondOrderTimeDerivatives
+
+@[expose] public section
 
 noncomputable section
 

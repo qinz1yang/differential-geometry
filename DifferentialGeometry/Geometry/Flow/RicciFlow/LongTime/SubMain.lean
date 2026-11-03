@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84TopScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubConsts
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84TopScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubConsts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

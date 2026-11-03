@@ -1,9 +1,15 @@
-import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
-import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
-import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+module
+
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
+public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import DifferentialGeometry.Geometry.Thurston.Descent
+public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Data.Int.Star
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +18,7 @@ open scoped Manifold ContDiff MatrixGroups UpperHalfPlane
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
+abbrev PantsGeometry.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 def logPoint (p : ModelCoordinates) : ℍ :=
@@ -61,7 +67,7 @@ theorem mobiusLogMap_one (p : ModelCoordinates) : mobiusLogMap 1 0 p = p := by
 
 theorem contDiff_coe_logPoint :
     ContDiff ℝ ∞ (fun p : ModelCoordinates => (logPoint p : ℂ)) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (PantsGeometry.coord j).contDiff
   have hof : ContDiff ℝ ∞ (fun x : ℝ => (x : ℂ)) := Complex.ofRealCLM.contDiff
   exact (hof.comp (hc 0)).add ((hof.comp (hc 1).exp).mul contDiff_const)
 
@@ -70,7 +76,7 @@ theorem continuous_logPoint : Continuous logPoint :=
 
 theorem contDiff_mobiusLogMap {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (t : ℝ) :
     ContDiff ℝ ∞ (mobiusLogMap g t) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (PantsGeometry.coord j).contDiff
   have hw := contDiff_coe_logPoint
   have hfun : (fun p : ModelCoordinates => ((g • logPoint p : ℍ) : ℂ)) =
       fun p => num g (logPoint p) * (denom g (logPoint p))⁻¹ := by
@@ -94,7 +100,7 @@ theorem contDiff_mobiusLogMap {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (t : ℝ
     exact (hc 2).add contDiff_const
 
 def logPointDeriv (q : ModelCoordinates) : ModelCoordinates →L[ℝ] ℂ :=
-  Complex.ofRealCLM ∘L coord 0 + Complex.I • (Complex.ofRealCLM ∘L (Real.exp (q 1) • coord 1))
+  Complex.ofRealCLM ∘L PantsGeometry.coord 0 + Complex.I • (Complex.ofRealCLM ∘L (Real.exp (q 1) • PantsGeometry.coord 1))
 
 theorem logPointDeriv_apply (q v : ModelCoordinates) :
     logPointDeriv q v = (v 0 : ℂ) + ((Real.exp (q 1) * v 1 : ℝ) : ℂ) * Complex.I := by
@@ -106,11 +112,11 @@ theorem logPointDeriv_apply (q v : ModelCoordinates) :
 theorem hasFDerivAt_logPoint (q : ModelCoordinates) :
     HasFDerivAt (fun p : ModelCoordinates => (logPoint p : ℂ)) (logPointDeriv q) q := by
   have h0 : HasFDerivAt (fun p : ModelCoordinates => ((p 0 : ℝ) : ℂ))
-      (Complex.ofRealCLM ∘L coord 0) q :=
-    Complex.ofRealCLM.hasFDerivAt.comp q (coord 0).hasFDerivAt
+      (Complex.ofRealCLM ∘L PantsGeometry.coord 0) q :=
+    Complex.ofRealCLM.hasFDerivAt.comp q (PantsGeometry.coord 0).hasFDerivAt
   have h1 : HasFDerivAt (fun p : ModelCoordinates => ((Real.exp (p 1) : ℝ) : ℂ))
-      (Complex.ofRealCLM ∘L (Real.exp (q 1) • coord 1)) q :=
-    Complex.ofRealCLM.hasFDerivAt.comp q (coord 1).hasFDerivAt.exp
+      (Complex.ofRealCLM ∘L (Real.exp (q 1) • PantsGeometry.coord 1)) q :=
+    Complex.ofRealCLM.hasFDerivAt.comp q (PantsGeometry.coord 1).hasFDerivAt.exp
   have hfun : (fun p : ModelCoordinates => (logPoint p : ℂ)) =
       fun p => ((p 0 : ℝ) : ℂ) + Complex.I * ((Real.exp (p 1) : ℝ) : ℂ) :=
     funext fun p => by rw [coe_logPoint, mul_comm]
@@ -141,12 +147,12 @@ theorem fderiv_mobiusLogMap_two {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (t : �
     (p v : ModelCoordinates) : fderiv ℝ (mobiusLogMap g t) p v 2 = v 2 := by
   have hd : DifferentiableAt ℝ (mobiusLogMap g t) p :=
     (contDiff_mobiusLogMap hg t).differentiable (by decide) p
-  have h := (coord 2).hasFDerivAt.comp p hd.hasFDerivAt
-  have hfun : (coord 2 ∘ mobiusLogMap g t) = fun q : ModelCoordinates => q 2 + t :=
+  have h := (PantsGeometry.coord 2).hasFDerivAt.comp p hd.hasFDerivAt
+  have hfun : (PantsGeometry.coord 2 ∘ mobiusLogMap g t) = fun q : ModelCoordinates => q 2 + t :=
     funext fun q => by simp [mobiusLogMap]
   rw [hfun] at h
-  have h' : HasFDerivAt (fun q : ModelCoordinates => q 2 + t) (coord 2) p :=
-    (coord 2).hasFDerivAt.add_const t
+  have h' : HasFDerivAt (fun q : ModelCoordinates => q 2 + t) (PantsGeometry.coord 2) p :=
+    (PantsGeometry.coord 2).hasFDerivAt.add_const t
   have := congrArg (fun L : ModelCoordinates →L[ℝ] ℝ => L v) (h.unique h')
   simpa using this
 
@@ -351,7 +357,7 @@ instance : ProperlyDiscontinuousSMul (pantsGroup × Multiplicative ℤ) ModelCoo
   refine ⟨fun {K L} hK hL => ?_⟩
   have h1 := ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := pantsGroup)
     (hK.image continuous_logPoint) (hL.image continuous_logPoint)
-  obtain ⟨R, hR⟩ := (hK.union hL).exists_bound_of_continuousOn (coord 2).continuous.continuousOn
+  obtain ⟨R, hR⟩ := (hK.union hL).exists_bound_of_continuousOn (PantsGeometry.coord 2).continuous.continuousOn
   let B : ℤ := ⌈2 * R⌉
   have h2 : (Multiplicative.toAdd ⁻¹' Set.Icc (-B) B).Finite :=
     (Set.finite_Icc (-B) B).preimage Multiplicative.toAdd.injective.injOn

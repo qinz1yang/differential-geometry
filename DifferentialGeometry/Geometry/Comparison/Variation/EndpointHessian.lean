@@ -1,12 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Parametric
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+
+@[expose] public section
 
 set_option autoImplicit false
 

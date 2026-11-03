@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +18,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance metricScaleComplete : CompleteSpace E :=
+local instance metricScaleComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 private theorem metricCPConvergenceOn_scaleMetric_of_tendsto_one

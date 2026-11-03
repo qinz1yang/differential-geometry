@@ -1,6 +1,11 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+
+@[expose] public section
 
 set_option autoImplicit false
 

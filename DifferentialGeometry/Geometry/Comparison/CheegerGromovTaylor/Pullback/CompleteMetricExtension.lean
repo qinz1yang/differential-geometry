@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.Geometry
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.Geometry
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
+public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -155,7 +159,7 @@ theorem intrinsicExt_inner
       (intrinsicClosed_subset (E := E) R hR) z hz v w
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] in
-private theorem enorm_eq_sqrt_inner_self
+theorem enorm_eq_sqrt_inner_self
     (q : SmoothRiemannianMetric 𝓘(Real, E) E)
     (z : E) (v : TangentSpace 𝓘(Real, E) z) :
     letI : RiemannianBundle

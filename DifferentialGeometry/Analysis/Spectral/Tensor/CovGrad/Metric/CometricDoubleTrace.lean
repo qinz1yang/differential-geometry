@@ -1,20 +1,16 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondDerivativeBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
-import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
-import DifferentialGeometry.Geometry.Metric.TensorInner.CometricTraceFrame
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+public import DifferentialGeometry.Geometry.Metric.TensorInner.CometricTraceFrame
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs

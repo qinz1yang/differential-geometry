@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
-import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

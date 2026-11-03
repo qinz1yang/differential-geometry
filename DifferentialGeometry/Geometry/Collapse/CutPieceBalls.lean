@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+
+@[expose] public section
 
 set_option autoImplicit false
 

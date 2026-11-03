@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

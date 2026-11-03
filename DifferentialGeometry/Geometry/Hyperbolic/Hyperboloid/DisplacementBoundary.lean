@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryStabilizer
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
-import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Displacement
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryStabilizer
+public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Displacement
+
+@[expose] public section
 
 open scoped Topology
 

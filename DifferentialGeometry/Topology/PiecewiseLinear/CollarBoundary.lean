@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
-import DifferentialGeometry.Geometry.Collapse.BoundaryPhysicalRequest
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRequestAssignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryPhysicalRequest
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRequestAssignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.HyperbolicInterpolation
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightInterpolation
-import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
+import all DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightRadialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

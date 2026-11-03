@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SmoothRegularLoopFamily
-import DifferentialGeometry.Analysis.ODE.DiniComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SmoothRegularLoopFamily
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

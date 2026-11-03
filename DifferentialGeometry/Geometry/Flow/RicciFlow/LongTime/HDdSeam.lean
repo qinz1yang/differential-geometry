@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDd4
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamDistance
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDd4
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

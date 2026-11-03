@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.IndexTrace
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityInduction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.IndexTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

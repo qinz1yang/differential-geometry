@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopFwd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutoffRecordsOfVanishingRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.ScaleFromVolume
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopFwd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutoffRecordsOfVanishingRadius
+public import DifferentialGeometry.Analysis.Calculus.ScaleFromVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +26,7 @@ private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier 
   borel P.Carrier
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-private def stageVolume_P6EV {P : OrientedThreeStage.{u}} (g : P.Metric) : ℝ≥0∞ :=
+def stageVolume_P6EV {P : OrientedThreeStage.{u}} (g : P.Metric) : ℝ≥0∞ :=
   riemannianVolumeMeasure ThreeModel P.Carrier g univ
 
 private theorem stageVolume_ne_top_P6EV {P : OrientedThreeStage.{u}} (g : P.Metric) :

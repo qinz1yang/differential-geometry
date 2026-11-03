@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

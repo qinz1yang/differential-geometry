@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBase
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBase
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
+
+@[expose] public section
 
 open Set Topology
 

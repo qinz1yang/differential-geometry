@@ -1,6 +1,10 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrict
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrict
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrict
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,9 +17,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.s16d_rawBody ObservedHistory.s16d_full_iff_rawBody
-  ObservedHistory.s16d_rawBody_transfer ObservedHistory.s16d_traceOfRestrict from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrict
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (s16d_rawBody s16d_full_iff_rawBody s16d_rawBody_transfer s16d_traceOfRestrict)
 
 universe u
 

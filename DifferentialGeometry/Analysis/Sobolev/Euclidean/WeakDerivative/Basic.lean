@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+@[expose] public section
 
 noncomputable section
 

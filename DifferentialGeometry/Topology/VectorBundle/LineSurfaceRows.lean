@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Topology.VectorBundle.LineSection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.LineSection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+
+@[expose] public section
 
 set_option autoImplicit false
 

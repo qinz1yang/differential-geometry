@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalWindowCurvatureHorizon
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowConvergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalWindowCurvatureHorizon
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

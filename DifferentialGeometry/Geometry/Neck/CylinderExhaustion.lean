@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Neck.PointwiseChart
+module
+
+public import DifferentialGeometry.Geometry.Neck.PointwiseChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Topology
 namespace DifferentialGeometry.Geometry.Neck
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev CylinderExhaustion.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CylinderExhaustion.S2 := Metric.sphere (0 : CylinderExhaustion.E3) 1
 
-theorem compact_subset_openCylinder {K : Set (S2 × ℝ)} (hK : IsCompact K) :
-    ∃ L : ℝ, 0 < L ∧ K ⊆ (openCylinder L : Set (S2 × ℝ)) := by
+theorem compact_subset_openCylinder {K : Set (CylinderExhaustion.S2 × ℝ)} (hK : IsCompact K) :
+    ∃ L : ℝ, 0 < L ∧ K ⊆ (openCylinder L : Set (CylinderExhaustion.S2 × ℝ)) := by
   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn continuous_snd.continuousOn
   refine ⟨max C 0 + 1, by positivity, ?_⟩
   intro q hq
@@ -19,8 +23,8 @@ theorem compact_subset_openCylinder {K : Set (S2 × ℝ)} (hK : IsCompact K) :
     by linarith [le_abs_self q.2, le_max_left C 0]⟩
 
 theorem openCylinder_nat_exhaustion :
-    Monotone (fun k : ℕ => (openCylinder ((k : ℝ) + 1) : Set (S2 × ℝ))) ∧
-      (⋃ k : ℕ, (openCylinder ((k : ℝ) + 1) : Set (S2 × ℝ))) = univ := by
+    Monotone (fun k : ℕ => (openCylinder ((k : ℝ) + 1) : Set (CylinderExhaustion.S2 × ℝ))) ∧
+      (⋃ k : ℕ, (openCylinder ((k : ℝ) + 1) : Set (CylinderExhaustion.S2 × ℝ))) = univ := by
   constructor
   · intro i j hij q hq
     have hij' : (i : ℝ) ≤ (j : ℝ) := by exact_mod_cast hij

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

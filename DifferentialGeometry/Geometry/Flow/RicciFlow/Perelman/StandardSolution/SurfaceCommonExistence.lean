@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceSectionalLowerBound
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceSectionalLowerBound
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

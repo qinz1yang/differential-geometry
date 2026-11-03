@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedSecondBianchi
-import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
-import DifferentialGeometry.Geometry.Curvature.Algebraic.HessianComm
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedSecondBianchi
+public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.HessianComm
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

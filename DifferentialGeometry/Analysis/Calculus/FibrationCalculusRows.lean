@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
-import DifferentialGeometry.Geometry.Fibration.JointCutoffCalculus
+module
+
+public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Geometry.Fibration.JointCutoffCalculus
+
+@[expose] public section
 
 set_option autoImplicit false
 

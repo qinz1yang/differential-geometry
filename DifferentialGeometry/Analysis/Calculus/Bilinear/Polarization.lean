@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Topology.ContinuousOn
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Topology.ContinuousOn
+
+@[expose] public section
 
 noncomputable section
 

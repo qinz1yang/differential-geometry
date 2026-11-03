@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionFromChartsEmbedded
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionFromChartsEmbedded
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

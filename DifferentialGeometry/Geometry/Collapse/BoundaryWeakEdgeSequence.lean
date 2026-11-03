@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
-import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeEligibility
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelConstruction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

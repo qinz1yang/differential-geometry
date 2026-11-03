@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
-import DifferentialGeometry.Analysis.Calculus.Deriv.LocalSign
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+public import DifferentialGeometry.Analysis.Calculus.Deriv.LocalSign
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

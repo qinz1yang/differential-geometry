@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.GraphBand
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
+
+@[expose] public section
 
 noncomputable section
 

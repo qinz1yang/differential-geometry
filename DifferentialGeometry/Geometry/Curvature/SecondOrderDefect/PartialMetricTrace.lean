@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseApproximation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseMetric
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonStaticScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticRescalingComparison
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseApproximation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseMetric
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonStaticScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticRescalingComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -107,9 +110,9 @@ variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
   {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
-private local instance inverseComparisonLimitTopology : TopologicalSpace L.M := L.topology
-private local instance inverseComparisonLimitCharted : ChartedSpace ThreeSpace L.M := L.charted
-private local instance inverseComparisonLimitSmooth : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
+local instance inverseComparisonLimitTopology : TopologicalSpace L.M := L.topology
+local instance PointedInverseComparison.inverseComparisonLimitCharted : ChartedSpace ThreeSpace L.M := L.charted
+local instance PointedInverseComparison.inverseComparisonLimitSmooth : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
 private local instance inverseComparisonLimitT2 : T2Space L.M := L.t2
 private local instance inverseComparisonLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 

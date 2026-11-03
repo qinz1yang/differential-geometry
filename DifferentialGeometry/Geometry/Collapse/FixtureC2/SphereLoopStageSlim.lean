@@ -1,23 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopFoundations
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
-import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCover
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
-import DifferentialGeometry.Geometry.Fibration.StageClouds
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
+public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

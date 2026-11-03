@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

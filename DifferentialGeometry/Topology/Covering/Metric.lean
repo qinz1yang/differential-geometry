@@ -1,9 +1,15 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.UniformSpace.Cauchy
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Metric.Quotient
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import Mathlib.Algebra.Order.Ring.Star
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Metric.CompactUniformity
+
+@[expose] public section
 
 set_option autoImplicit false
 

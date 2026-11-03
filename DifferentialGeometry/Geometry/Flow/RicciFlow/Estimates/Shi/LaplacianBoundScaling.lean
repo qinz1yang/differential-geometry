@@ -1,6 +1,11 @@
-import Mathlib.Basic.Real.Pointwise
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
-import DifferentialGeometry.Geometry.Operator.HessianAlgebra
+module
+
+public import Mathlib.Basic.Real.Pointwise
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
+public import DifferentialGeometry.Geometry.Operator.HessianAlgebra
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

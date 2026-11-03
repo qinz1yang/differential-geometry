@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Constructions.SumProd
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Constructions.SumProd
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

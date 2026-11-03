@@ -1,9 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import DifferentialGeometry.Geometry.Metric.CompactExistence
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Metric.CompactExistence
+public import DifferentialGeometry.Geometry.Metric.Conformal.Basic
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+
+@[expose] public section
 
 section
 
@@ -14,7 +17,7 @@ open DifferentialGeometry
 
 namespace AddCircle
 
-private def auxiliaryMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) :=
+def auxiliaryMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) :=
   Classical.choice (DifferentialGeometry.Geometry.nonempty_smoothRiemannianMetric_of_compact
     (I := 𝓘(ℝ, ℝ)))
 
@@ -220,7 +223,7 @@ private theorem mfderiv_graph_apply
     mfderiv_id]
   rfl
 
-private theorem mfderiv_graph_injective
+theorem mfderiv_graph_injective
     (f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, F), F⟯)
     (z : AddCircle (1 : ℝ)) :
     Function.Injective (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))

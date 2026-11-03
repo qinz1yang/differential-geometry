@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossQuarterTurn
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalConnectedness
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossQuarterTurn
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalConnectedness
+
+@[expose] public section
 
 open Set Topology
 

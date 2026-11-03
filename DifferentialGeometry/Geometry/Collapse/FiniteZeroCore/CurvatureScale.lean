@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

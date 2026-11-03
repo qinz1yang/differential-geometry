@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+
+@[expose] public section
 
 open Set Bornology
 

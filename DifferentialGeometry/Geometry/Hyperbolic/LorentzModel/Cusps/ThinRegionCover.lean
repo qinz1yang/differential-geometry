@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

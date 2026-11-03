@@ -1,11 +1,12 @@
-import Mathlib.Analysis.Matrix.Order
-import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
-import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.GramMatrix
-import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
+public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -138,7 +139,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceRiemannianHausdorffVolume : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem chartLocalMeasure_apply_eq_setLIntegral (g : SmoothRiemannianMetric I M) (p : M)
@@ -207,8 +208,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance instMeasurableSpaceRiemannianHausdorffVolume2 : MeasurableSpace M := borel M
+local instance instBorelSpaceRiemannianHausdorffVolume : BorelSpace M := ⟨rfl⟩
 
 open DifferentialGeometry.Geometry.Riemannian
 

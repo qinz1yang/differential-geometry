@@ -1,9 +1,12 @@
-import Mathlib.RingTheory.Finiteness.Basic
-import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalExponentReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+module
+
+public import Mathlib.RingTheory.Finiteness.Basic
+public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalExponentReduction
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+
+@[expose] public section
 
 noncomputable section
 

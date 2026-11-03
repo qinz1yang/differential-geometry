@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartResidualTransport
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianIntegrability
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.CompactTestExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSourceResidual
+module
+
+public import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianIntegrability
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.CompactTestExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSourceResidual
+
+@[expose] public section
 
 noncomputable section
 
@@ -30,22 +33,24 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : MeasurableSpace E := borel E
+local instance PoleEndpointChartSourceResidual.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance instMeasurableSpacePoleEndpointChartSourceResidual : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : TopologicalSpace F.M := F.topology
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+
+local instance instTopologicalSpacePoleEndpointChartSourceResidual : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
 private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
-private local instance : MeasurableSpace F.M := borel F.M
+local instance instMeasurableSpacePoleEndpointChartSourceResidual2 : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-private local instance : MeasurableSpace P.M := borel P.M
+local instance instMeasurableSpacePoleEndpointChartSourceResidual3 : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -62,7 +67,7 @@ open DifferentialGeometry.Analysis.Parabolic
 
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : MeasurableSpace EuStd :=
+local instance instMeasurableSpacePoleEndpointChartSourceResidual4 : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
 
 private theorem locallyLipschitzOn_comp_lipschitzWith

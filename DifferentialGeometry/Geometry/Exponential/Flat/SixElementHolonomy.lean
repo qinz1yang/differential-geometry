@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
+
+@[expose] public section
 
 set_option autoImplicit false
 

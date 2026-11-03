@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LeibnizLp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LeibnizLp
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+
+@[expose] public section
 
 noncomputable section
 

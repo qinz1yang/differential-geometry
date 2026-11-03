@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdWeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdWeakDerivative
+
+@[expose] public section
 
 noncomputable section
 

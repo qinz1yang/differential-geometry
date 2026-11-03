@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInteriorImage
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexMarkerInterior
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInteriorImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexMarkerInterior
+
+@[expose] public section
 
 open Set Topology
 

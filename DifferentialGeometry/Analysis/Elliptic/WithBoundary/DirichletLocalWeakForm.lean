@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDivergence
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDivergence
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.Frontier
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.Frontier
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
-import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

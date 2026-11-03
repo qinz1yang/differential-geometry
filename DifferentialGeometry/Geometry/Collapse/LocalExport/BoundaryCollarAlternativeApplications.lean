@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
-import DifferentialGeometry.Geometry.Collapse.RankStrata
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Geometry.Collapse.RankStrata
+
+@[expose] public section
 
 set_option autoImplicit false
 

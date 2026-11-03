@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeed
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

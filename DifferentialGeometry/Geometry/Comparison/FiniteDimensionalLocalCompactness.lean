@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
-import DifferentialGeometry.Geometry.Comparison.RoughLocalCompactness
-import DifferentialGeometry.Topology.MetricSpace.CompactNeighborhoods
+module
+
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+public import DifferentialGeometry.Geometry.Comparison.RoughLocalCompactness
+public import DifferentialGeometry.Topology.MetricSpace.CompactNeighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 

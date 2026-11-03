@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.EightChartCovering
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
-import DifferentialGeometry.Geometry.Comparison.RescaleComparison
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightChartCovering
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+public import DifferentialGeometry.Geometry.Comparison.RescaleComparison
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
+
+@[expose] public section
 
 set_option autoImplicit false
 

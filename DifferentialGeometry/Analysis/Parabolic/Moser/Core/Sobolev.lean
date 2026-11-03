@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Holder.Weighted
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
-import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Intrinsic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Holder.Weighted
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
+public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Intrinsic
+
+@[expose] public section
 
 noncomputable section
 

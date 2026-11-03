@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
-import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
+public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

@@ -1,14 +1,38 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
-import DifferentialGeometry.Topology.Manifold.WorldBridges
+module
 
-open private terminal_data_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCoordinates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Units
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
+
 
 section
 
-set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
@@ -21,7 +45,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private def chooseDependentFamilyWithRetainedProperties
+def chooseDependentFamilyWithRetainedProperties
     {α : Type*} {β : Type*} {γ : β → Type*}
     {p : α → Prop} {q₁ q₂ q₃ q₄ q₅ : (a : α) → (b : β) → γ b → Prop}
     (h : ∃ a, p a ∧ ∀ b, ∃ c,
@@ -50,8 +74,8 @@ local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
   (fun i => _root_.Topology.IsEmbedding.injective
     (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : LocallyPathConnectedSpace M :=
+local instance FinitePresentedStaticCapRadialCoordinates.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+local instance FinitePresentedStaticCapRadialCoordinates.instLocallyPathConnectedSpace_differentialGeometry : LocallyPathConnectedSpace M :=
   originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
 local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R

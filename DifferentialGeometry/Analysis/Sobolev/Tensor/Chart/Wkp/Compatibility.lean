@@ -1,6 +1,31 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Bounds
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Support
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Transport
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Support
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Transport
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

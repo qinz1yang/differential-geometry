@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFun
-import DifferentialGeometry.Geometry.Collapse.BoundaryRemoval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeFiberSign
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFun
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemoval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeFiberSign
+
+@[expose] public section
 
 set_option autoImplicit false
 

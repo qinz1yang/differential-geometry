@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
+
+@[expose] public section
 
 noncomputable section
 

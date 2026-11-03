@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
-import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
+public import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -30,7 +34,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance staticSelectedC1 : IsManifold I 1 M :=
+local instance staticSelectedC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance staticSelectedMeasurable : MeasurableSpace M := borel M
 private local instance staticSelectedBorel : BorelSpace M := ⟨rfl⟩
@@ -39,7 +43,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem staticSelected_edist_comm (g : SmoothRiemannianMetric I M) (y z : M) :
+theorem staticSelected_edist_comm (g : SmoothRiemannianMetric I M) (y z : M) :
     riemannianEDistOf (I := I) g y z = riemannianEDistOf (I := I) g z y := by
   let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
   change Manifold.riemannianEDist I y z = Manifold.riemannianEDist I z y

@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.UniversalSubdivisionFaces
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.UniversalSubdivisionFaces
+
+@[expose] public section
 
 /-! # Subdivision is a chain map on the original full singular complex -/
 

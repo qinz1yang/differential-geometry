@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+
+@[expose] public section
 
 set_option autoImplicit false
 

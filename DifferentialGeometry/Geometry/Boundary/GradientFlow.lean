@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Boundary.Gradient
-import DifferentialGeometry.Geometry.Boundary.InwardVector
-import DifferentialGeometry.Geometry.Boundary.LocalFlow
-import DifferentialGeometry.Topology.Manifold.IntegralCurveHeight
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Gradient
+public import DifferentialGeometry.Geometry.Boundary.InwardVector
+public import DifferentialGeometry.Geometry.Boundary.LocalFlow
+public import DifferentialGeometry.Topology.Manifold.IntegralCurveHeight
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

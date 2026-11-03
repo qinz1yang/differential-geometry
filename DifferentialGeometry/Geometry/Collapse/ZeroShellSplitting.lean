@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
-import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
+public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

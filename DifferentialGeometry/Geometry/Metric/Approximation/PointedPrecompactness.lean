@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Topology.MetricSpace.CountableNetLabels
-import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Topology.MetricSpace.CountableNetLabels
+public import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Set

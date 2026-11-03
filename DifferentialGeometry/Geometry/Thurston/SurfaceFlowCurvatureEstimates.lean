@@ -1,7 +1,15 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureRate
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureTower
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureDecay
-import DifferentialGeometry.Geometry.Thurston.SurfaceUniformization
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

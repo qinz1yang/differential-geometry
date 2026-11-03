@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalRicci
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalRicci
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+import all DifferentialGeometry.Analysis.Calculus.DiniComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,8 +18,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology
 
-open private endpoint_le_of_no_events from
-  DifferentialGeometry.Analysis.Calculus.DiniComparison
+open DifferentialGeometry.RicciFlow.Extinction.Families (endpoint_le_of_no_events)
 
 namespace DifferentialGeometry.RicciFlow
 

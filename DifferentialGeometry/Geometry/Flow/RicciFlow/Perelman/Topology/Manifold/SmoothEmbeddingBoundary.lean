@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

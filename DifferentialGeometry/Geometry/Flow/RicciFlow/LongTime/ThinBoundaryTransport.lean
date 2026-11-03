@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryStage
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryStage
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.LipschitzApproximation
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LipschitzApproximation
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

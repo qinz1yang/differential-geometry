@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeGeneralPosition
-import DifferentialGeometry.Topology.GeneralPosition
-import DifferentialGeometry.Topology.Metric.LocalHalfSpace
-import DifferentialGeometry.Topology.Order.FirstExit
-import DifferentialGeometry.Topology.Order.LastHit
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeGeneralPosition
+public import DifferentialGeometry.Topology.GeneralPosition
+public import DifferentialGeometry.Topology.Order.FirstExit
+public import DifferentialGeometry.Topology.Order.LastHit
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
+
+@[expose] public section
 
 open Set Topology Metric
 

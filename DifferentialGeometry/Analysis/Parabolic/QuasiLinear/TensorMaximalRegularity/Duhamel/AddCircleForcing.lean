@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDifferentiation
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Inclusion
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivativeComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplication
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.MultiplicationInclusion
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.ForcingLift
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDifferentiation
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Inclusion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivativeComposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplication
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.MultiplicationInclusion
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.ForcingLift
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleForcing.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def parameterDerivativeParabolicForcing
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -399,7 +403,7 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleForcing.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem compLpL_add_apply_ae
     {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.FiniteBoxPacking
-import DifferentialGeometry.Topology.MetricSpace.FinitePacking
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteBoxPacking
+public import DifferentialGeometry.Topology.MetricSpace.FinitePacking
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,18 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+import all Mathlib.Basic.Nontrivial.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Connected.LocallyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,7 +20,7 @@ open Function Set
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private theorem finTwo_eq_zero_or_one (i : Fin 2) : i = 0 ∨ i = 1 := by
+theorem finTwo_eq_zero_or_one (i : Fin 2) : i = 0 ∨ i = 1 := by
   refine Fin.cases (Or.inl rfl) (fun j => ?_) i
   exact Fin.cases (Or.inr rfl) (fun k => Fin.elim0 k) j
 

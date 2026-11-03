@@ -1,10 +1,15 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Geometry.TensorField.Mixed.DualMultilinearTransition
-import DifferentialGeometry.Geometry.TensorField.Mixed.Field
-import DifferentialGeometry.Analysis.Multilinear.Mixed.Naturality
-import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Mixed.DualMultilinearTransition
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+public import DifferentialGeometry.Analysis.Multilinear.Mixed.Naturality
+public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+import all DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+
+@[expose] public section
 
 namespace DifferentialGeometry
 open DifferentialGeometry.Tensor.Mixed DifferentialGeometry.Tensor.Multilinear

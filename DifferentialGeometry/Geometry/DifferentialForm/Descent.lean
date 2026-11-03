@@ -1,6 +1,24 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.DifferentialForm.Pullback
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.DifferentialForm.Pullback
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -75,7 +93,7 @@ attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 
 namespace DifferentialGeometry.DifferentialForm
 
-private def localPush
+def localPush
     (β : ∀ x : M, TangentSpace I x [⋀^Fin k]→L[Real] Real)
     (hf : IsLocalDiffeomorph I J ∞ f) (x : M) :
     TangentSpace J (f x) [⋀^Fin k]→L[Real] Real :=
@@ -93,7 +111,7 @@ private theorem localPush_pullback
   simp only [ContinuousLinearEquiv.symm_apply_apply]
 
 set_option backward.isDefEq.respectTransparency false in
-private def descendedForm
+def descendedForm
     (β : DifferentialForm I M k)
     (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f) :
     ∀ y : N, TangentSpace J y [⋀^Fin k]→L[Real] Real := fun y =>
@@ -112,7 +130,7 @@ private theorem descendedForm_eq
 
 set_option backward.isDefEq.respectTransparency false in
 omit [IsManifold J ∞ N] in
-private theorem descendedForm_pullback
+theorem descendedForm_pullback
     (β : DifferentialForm I M k)
     (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (hβ : ∀ x y : M, ∀ h : f x = f y,

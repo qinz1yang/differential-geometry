@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.SmoothDensity
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SmoothDensity
+
+@[expose] public section
 
 noncomputable section
 

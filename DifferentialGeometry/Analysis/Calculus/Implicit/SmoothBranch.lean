@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.ImplicitContDiff
+module
+
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+
+@[expose] public section
 
 set_option autoImplicit false
 

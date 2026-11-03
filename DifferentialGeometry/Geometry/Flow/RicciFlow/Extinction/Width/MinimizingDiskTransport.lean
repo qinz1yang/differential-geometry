@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorDiskTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorDiskTransport
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

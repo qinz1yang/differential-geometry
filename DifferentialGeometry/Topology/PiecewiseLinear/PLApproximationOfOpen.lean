@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Endgame
-import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenSourceReduction
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Endgame
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationInwardPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.OpenSourceReduction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

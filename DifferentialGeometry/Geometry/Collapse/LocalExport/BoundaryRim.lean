@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderSaturated
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCertificate
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderSaturated
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
+public import DifferentialGeometry.Topology.Morse.EuclideanModelReverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

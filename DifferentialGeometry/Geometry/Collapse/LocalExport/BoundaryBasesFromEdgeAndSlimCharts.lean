@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesWithSmallSourceBuffer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBasesCore
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreSourceDistance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

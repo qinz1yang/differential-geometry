@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Sobolev
-import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannianAbsolutelyContinuous
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ChartPartition
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Sobolev
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannianAbsolutelyContinuous
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ChartPartition
+
+@[expose] public section
 
 noncomputable section
 

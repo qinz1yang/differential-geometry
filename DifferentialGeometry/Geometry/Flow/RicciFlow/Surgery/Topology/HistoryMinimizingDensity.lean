@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.MinimizingMass
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Density
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.MinimizingMass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Density
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold MeasureTheory TopologicalSpace DifferentialGeometry

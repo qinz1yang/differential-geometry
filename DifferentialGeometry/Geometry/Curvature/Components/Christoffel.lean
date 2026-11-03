@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Sections.Connection
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Components.Basic
+public import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

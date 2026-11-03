@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.BaseImages
-import DifferentialGeometry.Geometry.Fibration.StageChainStageSubmersion
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionSlim
+module
+
+public import DifferentialGeometry.Geometry.Fibration.BaseImages
+public import DifferentialGeometry.Geometry.Fibration.StageChainStageSubmersion
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionSlim
+
+@[expose] public section
 
 set_option autoImplicit false
 

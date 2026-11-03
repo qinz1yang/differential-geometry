@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleAdapted
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleAdapted
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

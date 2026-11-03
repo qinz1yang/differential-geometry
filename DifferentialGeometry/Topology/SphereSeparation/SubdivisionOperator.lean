@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionBoundary
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionAlternative
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionAlternative
+
+@[expose] public section
 
 set_option autoImplicit false
 

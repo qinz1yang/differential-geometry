@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
+
+@[expose] public section
 
 section
 

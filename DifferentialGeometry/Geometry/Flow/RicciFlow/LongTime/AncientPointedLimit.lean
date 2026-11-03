@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SeedVolumeScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedRegionSeedVolumeLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaNoncollapse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedRegionSeedVolumeLowerBound
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,11 +20,9 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.isScaledSurvivorData
-  ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isScaledSurvivorData exists_isScaledSurvivorData_of_isTracedRegion)
 
-open private ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.riemannianBallOf_scaleMetric_eq)
 
 namespace ObservedHistory
 
@@ -27,7 +32,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+local instance AncientPointedLimit.instSigmaCompactSpaceSubtypeMemOpensOfChartedSpaceThreeSpace {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)

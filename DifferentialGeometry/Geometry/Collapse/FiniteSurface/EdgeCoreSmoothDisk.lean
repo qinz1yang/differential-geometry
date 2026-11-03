@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
-import DifferentialGeometry.Topology.Surface.Recognition.SublevelSmoothDisk
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
+public import DifferentialGeometry.Topology.Surface.Recognition.SublevelSmoothDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

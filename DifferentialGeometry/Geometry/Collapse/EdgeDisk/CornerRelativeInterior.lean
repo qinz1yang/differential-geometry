@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+
+@[expose] public section
 
 set_option autoImplicit false
 

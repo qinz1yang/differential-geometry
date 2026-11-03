@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import Mathlib.Topology.UniformSpace.UniformConvergence
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+@[expose] public section
 
 noncomputable section
 

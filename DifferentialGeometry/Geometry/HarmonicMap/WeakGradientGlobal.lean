@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.Lindelof
-import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
-import DifferentialGeometry.Analysis.Integration.Measure.RestrictLocally
+module
+
+public import Mathlib.Topology.Compactness.Lindelof
+public import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
+public import DifferentialGeometry.Analysis.Integration.Measure.RestrictLocally
+
+@[expose] public section
 
 noncomputable section
 

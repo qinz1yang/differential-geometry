@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMap
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMap
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

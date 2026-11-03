@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateHamiltonIveyPrefixSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateHamiltonIveyPrefixSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

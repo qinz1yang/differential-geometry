@@ -1,12 +1,92 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import DifferentialGeometry.External.DeGiorgi.Crossover.LocalIntegrability
-import DifferentialGeometry.External.DeGiorgi.Oscillation
-import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
-import DifferentialGeometry.External.DeGiorgi.Localization
-import DifferentialGeometry.External.DeGiorgi.Supersolutions
+module
+
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import DifferentialGeometry.External.DeGiorgi.Crossover.LocalIntegrability
+public import DifferentialGeometry.External.DeGiorgi.Oscillation
+public import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
+public import DifferentialGeometry.External.DeGiorgi.Localization
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions
+import all Mathlib.Algebra.Algebra.Rat
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Rat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Rat
+import all Mathlib.Analysis.Calculus.MeanValue
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.MeasureTheory.Function.L2Space
+import all Mathlib.MeasureTheory.Group.Arithmetic
+import all Mathlib.MeasureTheory.MeasurableSpace.Instances
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Interval.Finset.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.Instances.Discrete
+import all Mathlib.Topology.Instances.Nat
+import all Mathlib.Topology.Instances.Rat
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.LiminfLimsup
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 /-!
 # Chapter 06: Crossover Logarithmic Gradient Layer
@@ -132,7 +212,7 @@ private lemma recipApprox_deriv_bounded {ε : ℝ} (hε : 0 < ε) :
 We splice the logarithm to the affine function `-t / ε` on `(-∞, -ε / 2]`
 using the same smooth transition used for `exists_smooth_recipApprox`. This
 gives a globally smooth chain-rule profile with bounded derivative. -/
-private lemma exists_smooth_logApprox {ε : ℝ} (hε : 0 < ε) :
+lemma exists_smooth_logApprox {ε : ℝ} (hε : 0 < ε) :
     ∃ (Ψ : ℝ → ℝ),
       Ψ 0 = 0 ∧
       ContDiff ℝ (⊤ : ℕ∞) Ψ ∧
@@ -288,18 +368,18 @@ private lemma exists_smooth_logApprox {ε : ℝ} (hε : 0 < ε) :
   intro t ht
   simp [Ψ, g, hχ_one t ht]
 
-private noncomputable def smoothLogApprox {ε : ℝ} (hε : 0 < ε) : ℝ → ℝ :=
+noncomputable def smoothLogApprox {ε : ℝ} (hε : 0 < ε) : ℝ → ℝ :=
   Classical.choose (exists_smooth_logApprox hε)
 
-private lemma smoothLogApprox_zero {ε : ℝ} (hε : 0 < ε) :
+lemma smoothLogApprox_zero {ε : ℝ} (hε : 0 < ε) :
     smoothLogApprox hε 0 = 0 :=
   (Classical.choose_spec (exists_smooth_logApprox hε)).1
 
-private lemma smoothLogApprox_smooth {ε : ℝ} (hε : 0 < ε) :
+lemma smoothLogApprox_smooth {ε : ℝ} (hε : 0 < ε) :
     ContDiff ℝ (⊤ : ℕ∞) (smoothLogApprox hε) :=
   (Classical.choose_spec (exists_smooth_logApprox hε)).2.1
 
-private lemma smoothLogApprox_deriv_bdd {ε : ℝ} (hε : 0 < ε) :
+lemma smoothLogApprox_deriv_bdd {ε : ℝ} (hε : 0 < ε) :
     ∃ M, ∀ t, |deriv (smoothLogApprox hε) t| ≤ M :=
   (Classical.choose_spec (exists_smooth_logApprox hε)).2.2.1
 
@@ -474,7 +554,7 @@ private lemma exists_smooth_recipApprox {ε : ℝ} (hε : 0 < ε) :
 If `Φ : ℝ → ℝ` is smooth with `Φ(0) = 0` and bounded derivative, and
 `u ∈ W^{1,2}(Ω)`, then `Φ ∘ u ∈ W^{1,2}(Ω)` with weak gradient
 `Φ'(u) · ∇u`. -/
-private noncomputable def comp_smooth_bounded_witness
+noncomputable def comp_smooth_bounded_witness
     {Ω : Set E} (hΩ : IsOpen Ω)
     {u : E → ℝ} (hu : MemW1pWitness 2 u Ω)
     (Φ : ℝ → ℝ) (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦ0 : Φ 0 = 0)

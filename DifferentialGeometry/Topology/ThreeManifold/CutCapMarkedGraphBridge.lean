@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

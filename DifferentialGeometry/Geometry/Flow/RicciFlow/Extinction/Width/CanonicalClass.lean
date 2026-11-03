@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
-import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
+public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+
+@[expose] public section
 
 noncomputable section
 

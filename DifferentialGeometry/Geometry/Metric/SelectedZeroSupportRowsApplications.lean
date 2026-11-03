@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.SelectedZeroSupportRows
+module
+
+public import DifferentialGeometry.Geometry.Metric.SelectedZeroSupportRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

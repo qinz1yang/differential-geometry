@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

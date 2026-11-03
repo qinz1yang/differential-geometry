@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.RingTheory.Complex
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.RingTheory.Complex
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

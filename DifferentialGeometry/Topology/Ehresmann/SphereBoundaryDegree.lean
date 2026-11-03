@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryMatching
-import DifferentialGeometry.Topology.Manifold.SphereCylinderDegree
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryMatching
+public import DifferentialGeometry.Topology.Manifold.SphereCylinderDegree
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold

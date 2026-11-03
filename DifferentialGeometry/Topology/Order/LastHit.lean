@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.Order.Monotone
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

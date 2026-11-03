@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
-import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev Estimate.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F]
@@ -103,20 +107,20 @@ theorem parabolicMatrixCutoffCommutatorHolderConst_nnreal_mul
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicMatrixCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
     (hduNorm : ∀ p, p ∈ Q → ‖du p‖ ≤ Mdu)
     (hd2chiNorm : ∀ p, p ∈ Q → ‖d2chi p‖ ≤ Md2chi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicMatrixCutoffCommutator a dchi d2chi u du p‖ ≤
       parabolicMatrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu := by
   unfold parabolicMatrixCutoffCommutator
@@ -207,13 +211,13 @@ theorem norm_parabolicMatrixCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicMatrixCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
@@ -230,14 +234,14 @@ theorem eSupNormOn_parabolicMatrixCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicMatrixCutoffCommutator_holderWith_restrict
-    {Q : Set (ParabolicPoint (Euc n))}
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
@@ -297,7 +301,7 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict
     have hd2chii : HolderWith Kd2chi alpha
         (fun p : Q ↦ d2chi p.1 (EuclideanSpace.basisFun n Real i)) :=
       holderWith_comp_continuousLinearMap_of_norm_le_one
-        (ContinuousLinearMap.apply Real (Euc n →L[Real] Real)
+        (ContinuousLinearMap.apply Real (Estimate.Euc n →L[Real] Real)
           (EuclideanSpace.basisFun n Real i))
         (norm_apply_euclideanBasis_le_one i) hd2chi
     have hd2chiij : HolderWith Kd2chi alpha
@@ -465,14 +469,14 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicMatrixCutoffCommutator_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Euc n))}
+    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
@@ -549,7 +553,7 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict_of_eq_zero_outside
           (fun p ↦ d2chi p (EuclideanSpace.basisFun n Real i))) := by
       refine holderWith_congr
         (holderWith_comp_continuousLinearMap_of_norm_le_one
-          (ContinuousLinearMap.apply Real (Euc n →L[Real] Real)
+          (ContinuousLinearMap.apply Real (Estimate.Euc n →L[Real] Real)
             (EuclideanSpace.basisFun n Real i))
           (norm_apply_euclideanBasis_le_one i) hd2chi) ?_
       intro p
@@ -798,14 +802,14 @@ theorem parabolicCutoffOperatorCommutatorHolderConst_nnreal_mul
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicCutoffOperatorCommutator_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdtimeChiNorm : ∀ p, p ∈ Q → ‖dtimeChi p‖ ≤ MdtimeChi)
@@ -813,7 +817,7 @@ theorem norm_parabolicCutoffOperatorCommutator_le
     (hduNorm : ∀ p, p ∈ Q → ‖du p‖ ≤ Mdu)
     (hd2chiNorm : ∀ p, p ∈ Q → ‖d2chi p‖ ≤ Md2chi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicCutoffOperatorCommutator
       a dtimeChi dchi d2chi u du p‖ ≤
         parabolicCutoffOperatorCommutatorSupConst
@@ -831,14 +835,14 @@ theorem norm_parabolicCutoffOperatorCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicCutoffOperatorCommutator_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdtimeChiNorm : ∀ p, p ∈ Q → ‖dtimeChi p‖ ≤ MdtimeChi)
@@ -859,15 +863,15 @@ theorem eSupNormOn_parabolicCutoffOperatorCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffOperatorCommutator_holderWith_restrict
-    {Q : Set (ParabolicPoint (Euc n))}
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha KdtimeChi Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal)
     (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
@@ -919,14 +923,14 @@ theorem parabolicCutoffOperatorCommutator_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicCutoffOperatorCommutator_le_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdtimeChiNorm : ∀ p, p ∈ Q → ‖dtimeChi p‖ ≤ MdtimeChi)
@@ -937,7 +941,7 @@ theorem norm_parabolicCutoffOperatorCommutator_le_of_eq_zero_outside
     (hdtimeChiZero : ∀ p, p ∈ Q → p ∉ U → dtimeChi p = 0)
     (hdchiZero : ∀ p, p ∈ Q → p ∉ U → dchi p = 0)
     (hd2chiZero : ∀ p, p ∈ Q → p ∉ U → d2chi p = 0)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicCutoffOperatorCommutator
       a dtimeChi dchi d2chi u du p‖ ≤
         parabolicCutoffOperatorCommutatorSupConst
@@ -964,15 +968,15 @@ theorem norm_parabolicCutoffOperatorCommutator_le_of_eq_zero_outside
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffOperatorCommutator_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Euc n))}
+    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha KdtimeChi Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal)
     (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
@@ -1033,15 +1037,15 @@ def parabolicDriftCutoffCommutatorHolderConst
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicDriftCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
     (Bb : n → NNReal) (Mdchi Mu : NNReal)
     (hbNorm : ∀ i p, p ∈ Q → ‖b i p‖ ≤ Bb i)
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicDriftCutoffCommutator b dchi u p‖ ≤
       parabolicDriftCutoffCommutatorSupConst Bb Mdchi Mu := by
   unfold parabolicDriftCutoffCommutator
@@ -1068,10 +1072,10 @@ theorem norm_parabolicDriftCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicDriftCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
     (Bb : n → NNReal) (Mdchi Mu : NNReal)
     (hbNorm : ∀ i p, p ∈ Q → ‖b i p‖ ≤ Bb i)
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
@@ -1086,10 +1090,10 @@ theorem eSupNormOn_parabolicDriftCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicDriftCutoffCommutator_holderWith_restrict
-    {Q : Set (ParabolicPoint (Euc n))} {alpha Kdchi Ku : NNReal}
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))} {alpha Kdchi Ku : NNReal}
+    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
     (Kb Bb : n → NNReal) (Mdchi Mu : NNReal)
     (hb : ∀ i, HolderWith (Kb i) alpha (Q.domRestrict (b i)))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
@@ -1178,15 +1182,15 @@ def parabolicNondivergenceCutoffCommutatorHolderConst
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicNondivergenceCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (Bb : n → NNReal)
     (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
@@ -1210,16 +1214,16 @@ theorem eSupNormOn_parabolicNondivergenceCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicNondivergenceCutoffCommutator_holderWith_restrict
-    {Q : Set (ParabolicPoint (Euc n))}
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha KdtimeChi Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
+    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Estimate.Euc n) →
+      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
+    (u : Real → Estimate.Euc n → F)
+    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal) (Kb Bb : n → NNReal)
     (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
@@ -1279,14 +1283,14 @@ def parabolicCutoffSourceHolderConst
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicCutoffSource_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hchiNorm : ∀ p, p ∈ Q → ‖chi p‖ ≤ Mchi)
     (hsourceNorm : ∀ p, p ∈ Q → ‖source p‖ ≤ Bsource)
     (hcommNorm : ∀ p, p ∈ Q → ‖comm p‖ ≤ Bcomm)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
     ‖chi p • source p + comm p‖ ≤
       parabolicCutoffSourceSupConst Mchi Bsource Bcomm := by
   rw [parabolicCutoffSourceSupConst, NNReal.coe_add, NNReal.coe_mul]
@@ -1297,9 +1301,9 @@ theorem norm_parabolicCutoffSource_le
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicCutoffSource_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hchiNorm : ∀ p, p ∈ Q → ‖chi p‖ ≤ Mchi)
     (hsourceNorm : ∀ p, p ∈ Q → ‖source p‖ ≤ Bsource)
@@ -1314,10 +1318,10 @@ theorem eSupNormOn_parabolicCutoffSource_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSource_holderWith_restrict
-    {Q : Set (ParabolicPoint (Euc n))}
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha Kchi Ksource Kcomm : NNReal}
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource : NNReal)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hsource : HolderWith Ksource alpha (Q.domRestrict source))
@@ -1339,10 +1343,10 @@ theorem parabolicCutoffSource_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSource_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Euc n))}
+    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha Kchi Ksource Kcomm : NNReal}
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource : NNReal)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hsource : HolderWith Ksource alpha ((Q ∩ U).domRestrict source))
@@ -1363,9 +1367,9 @@ theorem parabolicCutoffSource_holderWith_restrict_of_eq_zero_outside
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicCutoffSource_le_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Euc n))}
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hchiNorm : ∀ p, p ∈ Q → p ∈ U → ‖chi p‖ ≤ Mchi)
     (hsourceNorm : ∀ p, p ∈ Q → p ∈ U → ‖source p‖ ≤ Bsource)
@@ -1383,10 +1387,10 @@ theorem norm_parabolicCutoffSource_le_of_eq_zero_outside
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicCutoffSource_eqOn_le_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Euc n))}
-    (g : ParabolicPoint (Euc n) → F)
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
+    (g : ParabolicPoint (Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hg : Set.EqOn g (fun p ↦ chi p • source p + comm p) Q)
     (hchiNorm : ∀ p, p ∈ Q → p ∈ U → ‖chi p‖ ≤ Mchi)
@@ -1404,11 +1408,11 @@ theorem eSupNormOn_parabolicCutoffSource_eqOn_le_of_eq_zero_outside
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSource_eqOn_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Euc n))}
+    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha Kchi Ksource Kcomm : NNReal}
-    (g : ParabolicPoint (Euc n) → F)
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    (g : ParabolicPoint (Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource : NNReal)
     (hg : Set.EqOn g (fun p ↦ chi p • source p + comm p) Q)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
@@ -1431,10 +1435,10 @@ theorem parabolicCutoffSource_eqOn_holderWith_restrict_of_eq_zero_outside
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicCutoffSource_eqOn_le
-    {Q : Set (ParabolicPoint (Euc n))}
-    (g : ParabolicPoint (Euc n) → F)
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    (g : ParabolicPoint (Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hg : Set.EqOn g (fun p ↦ chi p • source p + comm p) Q)
     (hchiNorm : ∀ p, p ∈ Q → ‖chi p‖ ≤ Mchi)
@@ -1448,11 +1452,11 @@ theorem eSupNormOn_parabolicCutoffSource_eqOn_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSource_eqOn_holderWith_restrict
-    {Q : Set (ParabolicPoint (Euc n))}
+    {Q : Set (ParabolicPoint (Estimate.Euc n))}
     {alpha Kchi Ksource Kcomm : NNReal}
-    (g : ParabolicPoint (Euc n) → F)
-    (chi : ParabolicPoint (Euc n) → Real)
-    (source comm : ParabolicPoint (Euc n) → F)
+    (g : ParabolicPoint (Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Estimate.Euc n) → F)
     (Mchi Bsource : NNReal)
     (hg : Set.EqOn g (fun p ↦ chi p • source p + comm p) Q)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))

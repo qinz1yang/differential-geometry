@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
-import DifferentialGeometry.Geometry.Thurston.Atlas
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Atlas
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 

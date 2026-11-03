@@ -1,12 +1,40 @@
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCappingSmooth
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Manifold.BallChartAffine
-import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
-import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
-import DifferentialGeometry.Topology.Manifold.WorldBridges
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ClosedBallOrientationNormalForm
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCappingSmooth
+public import DifferentialGeometry.Topology.Manifold.BallChartAffine
+public import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
+public import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ClosedBallOrientationNormalForm
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInclusionDifferential
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Units
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Topology.Algebra.UniformMulAction
+
+@[expose] public section
 
 section
 

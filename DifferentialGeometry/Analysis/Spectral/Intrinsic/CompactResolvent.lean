@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.CompactInclusion
-import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.CompactInclusion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
+
+@[expose] public section
 
 noncomputable section
 

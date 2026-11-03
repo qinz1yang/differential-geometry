@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
+
+@[expose] public section
 
 set_option autoImplicit false
 

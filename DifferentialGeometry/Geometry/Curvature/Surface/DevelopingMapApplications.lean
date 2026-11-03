@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMapFlat
-import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplications
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMapFlat
+public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
-import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrderUniqueness
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
+public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrderUniqueness
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskComplementHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonComplementHomology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskComplementHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonComplementHomology
+
+@[expose] public section
 
 open Set Topology
 

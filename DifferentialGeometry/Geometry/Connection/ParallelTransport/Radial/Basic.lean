@@ -1,16 +1,17 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Geometry.Manifold.BumpFunction
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
-import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
-import DifferentialGeometry.Geometry.Bundle.SectionLocalization
-import DifferentialGeometry.Geometry.Geodesic.RadialGauge
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+public import DifferentialGeometry.Geometry.Bundle.SectionLocalization
+public import DifferentialGeometry.Geometry.Geodesic.RadialGauge
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 noncomputable section
 
@@ -380,7 +381,7 @@ theorem parallelTransport_radial {g : SmoothRiemannianMetric I M} {p : M}
   exact ⟨V, hV0, hVdiff, hVpar⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma rescaleNormLt (g : SmoothRiemannianMetric I M) (p : M) {v : TangentSpace I p}
+lemma rescaleNormLt (g : SmoothRiemannianMetric I M) (p : M) {v : TangentSpace I p}
     (hv : ‖(v : E)‖ < radialRadius (I := I) g p) {c : ℝ} (hc : c ∈ Set.Ioo (-1 : ℝ) 1) :
     ‖(c • v : E)‖ < radialRadius (I := I) g p := by
   have hnorm : ‖(c • v : E)‖ ≤ ‖(v : E)‖ := by
@@ -393,7 +394,7 @@ private lemma rescaleNormLt (g : SmoothRiemannianMetric I M) (p : M) {v : Tangen
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem radialParallelTransportData (g : SmoothRiemannianMetric I M) (p : M)
+theorem radialParallelTransportData (g : SmoothRiemannianMetric I M) (p : M)
     {v : TangentSpace I p} (hv : ‖(v : E)‖ < radialRadius (I := I) g p)
     (η₀ : TangentSpace I p) :
     ∃ V : ∀ t, TangentSpace I (expMap (I := I) g p (t • v)),

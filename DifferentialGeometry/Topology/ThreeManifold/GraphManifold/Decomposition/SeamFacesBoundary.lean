@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelsApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
-import DifferentialGeometry.Topology.Connected.FiniteComponents
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelsApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
+
+@[expose] public section
 
 set_option autoImplicit false
 

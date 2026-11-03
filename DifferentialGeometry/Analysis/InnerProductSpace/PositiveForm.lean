@@ -1,5 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

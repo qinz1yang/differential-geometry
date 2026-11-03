@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
+
+@[expose] public section
 
 open Set
 

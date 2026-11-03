@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalInterpolation
+module
+
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalInterpolation
+
+@[expose] public section
 
 noncomputable section
 open Set

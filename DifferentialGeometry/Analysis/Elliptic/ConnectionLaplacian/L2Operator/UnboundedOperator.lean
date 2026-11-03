@@ -1,9 +1,13 @@
-import Mathlib.Topology.Algebra.Module.LinearPMap
-import Mathlib.LinearAlgebra.LinearPMap
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Algebra.Module.Projective
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
+module
+
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Algebra.Module.Projective
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

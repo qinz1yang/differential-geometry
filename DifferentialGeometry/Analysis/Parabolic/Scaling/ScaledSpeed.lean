@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.Exponential
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Analysis.ODE.Gronwall.ScaledSpeed
+module
+
+public import Mathlib.Analysis.Complex.Exponential
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ScaledSpeed
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

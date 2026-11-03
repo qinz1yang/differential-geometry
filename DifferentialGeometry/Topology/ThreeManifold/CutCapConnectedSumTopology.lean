@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
-import DifferentialGeometry.Topology.FundamentalGroup.Sigma
-import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
+public import DifferentialGeometry.Topology.FundamentalGroup.Sigma
+public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

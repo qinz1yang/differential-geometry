@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import DifferentialGeometry.Geometry.Operator.Family.Gram.KineticEnergy
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.KineticEnergy
+public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

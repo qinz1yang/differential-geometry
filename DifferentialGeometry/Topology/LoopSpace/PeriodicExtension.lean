@@ -1,5 +1,9 @@
-import Mathlib.Algebra.AddConstMap.Basic
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Topology.Instances.AddCircle.Real
+
+@[expose] public section
 
 noncomputable section
 

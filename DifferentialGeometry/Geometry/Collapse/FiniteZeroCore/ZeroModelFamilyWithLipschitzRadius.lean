@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
-import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeletonReordered
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeletonReordered
+
+@[expose] public section
 
 set_option autoImplicit false
 

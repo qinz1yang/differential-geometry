@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+
+@[expose] public section
 
 noncomputable section
 

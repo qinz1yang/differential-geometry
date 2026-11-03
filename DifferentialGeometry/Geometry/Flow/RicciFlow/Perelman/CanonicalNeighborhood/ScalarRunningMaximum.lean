@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
-import DifferentialGeometry.Topology.Compactness.RunningMaximum
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
+public import DifferentialGeometry.Topology.Compactness.RunningMaximum
+
+@[expose] public section
 
 noncomputable section
 open scoped Topology

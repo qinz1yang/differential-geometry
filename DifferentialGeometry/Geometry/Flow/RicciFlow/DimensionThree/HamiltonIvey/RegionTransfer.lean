@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.FiberRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Pinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Transport
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.FrameChange
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.FiberRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Pinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Transport
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.FrameChange
+
+@[expose] public section
 
 set_option autoImplicit false
 

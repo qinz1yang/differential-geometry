@@ -1,8 +1,12 @@
-import Mathlib.Basic.NNReal.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Order.Interval.Set.Defs
-import Mathlib.Tactic
+module
+
+public import Mathlib.Basic.NNReal.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

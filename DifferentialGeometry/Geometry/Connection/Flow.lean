@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Connection.FlowJacobian
+module
+
+public import DifferentialGeometry.Geometry.Connection.FlowJacobian
+
+@[expose] public section
 
 open Bundle Manifold Set
 open scoped ContDiff Manifold

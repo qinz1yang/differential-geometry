@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.Incidence
-import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.Incidence
+public import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
+import all DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

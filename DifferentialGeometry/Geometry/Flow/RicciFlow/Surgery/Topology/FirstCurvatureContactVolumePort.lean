@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
-import DifferentialGeometry.Geometry.Metric.Distance.Boundary
-import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Distance.FirstContact
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.FirstContact
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

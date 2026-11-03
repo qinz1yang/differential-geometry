@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Asymptotics.LogarithmicGrowth
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Asymptotics.LogarithmicGrowth
+
+@[expose] public section
 
 set_option autoImplicit false
 

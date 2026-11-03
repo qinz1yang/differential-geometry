@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
-import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
+module
+
+public import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+public import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

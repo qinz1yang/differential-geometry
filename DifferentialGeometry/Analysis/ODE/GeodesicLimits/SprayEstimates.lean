@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
+module
+
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
+
+@[expose] public section
 
 set_option autoImplicit false
 

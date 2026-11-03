@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ProjectiveBallChartImage
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ProjectiveBallChartImage
+
+@[expose] public section
 
 set_option autoImplicit false
 

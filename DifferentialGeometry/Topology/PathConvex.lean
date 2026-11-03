@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 open Set
 

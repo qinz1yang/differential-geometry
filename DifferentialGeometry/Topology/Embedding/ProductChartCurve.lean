@@ -1,7 +1,11 @@
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Sets.Opens
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Sets.Opens
+public import Mathlib.Topology.Order.ProjIcc
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

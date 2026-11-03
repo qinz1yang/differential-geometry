@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

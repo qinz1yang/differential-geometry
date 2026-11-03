@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusExp
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusExp
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

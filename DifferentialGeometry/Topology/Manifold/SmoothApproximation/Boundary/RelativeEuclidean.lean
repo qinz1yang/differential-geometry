@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InteriorRetraction
+module
+
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InteriorRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

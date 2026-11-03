@@ -1,7 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionBallFace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.DegreeTwoMultigraph
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionBallFace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.DegreeTwoMultigraph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

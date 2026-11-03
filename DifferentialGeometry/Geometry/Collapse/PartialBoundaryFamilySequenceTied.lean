@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.PartialBoundaryFamilySequence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryFamilySequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

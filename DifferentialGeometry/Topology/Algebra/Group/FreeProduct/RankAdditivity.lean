@@ -1,6 +1,8 @@
-import Mathlib.GroupTheory.Rank
-import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFull
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
+module
+
+public import Mathlib.GroupTheory.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

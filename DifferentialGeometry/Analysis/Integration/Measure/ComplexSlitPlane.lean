@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
+module
+
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 

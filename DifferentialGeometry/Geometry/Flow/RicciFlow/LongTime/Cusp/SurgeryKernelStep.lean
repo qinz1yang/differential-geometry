@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelChild
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelChild
+
+@[expose] public section
 
 set_option autoImplicit false
 

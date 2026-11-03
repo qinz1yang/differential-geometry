@@ -1,4 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Bundle.Section
+
+@[expose] public section
 
 noncomputable section
 
@@ -388,7 +395,7 @@ theorem memLp_evenReflect_of_contDiff_hasCompactSupport
       exact signFlipFun_signFlipFun y
   exact h_cont.memLp_of_hasCompactSupport h_support_compact
 
-private noncomputable def fderivVec
+noncomputable def fderivVec
     {n : ℕ} (f : EuclideanSpace ℝ (Fin n) → ℝ)
     (y : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin n) :=
   WithLp.toLp 2 (fun i : Fin n => (fderiv ℝ f y) (EuclideanSpace.single i 1))
@@ -1006,7 +1013,7 @@ noncomputable def evenReflectMemW1pOfSmoothStrictInterior
     exact h_full.restrict (Metric.ball x₀ R)
   · exact hasWeakGrad_evenReflectGrad_evenReflect hf_smooth hf_support_open Metric.isOpen_ball
 
-private noncomputable def basisE0 (n : ℕ) [NeZero n] :
+noncomputable def basisE0 (n : ℕ) [NeZero n] :
     EuclideanSpace ℝ (Fin n) :=
   EuclideanSpace.single (0 : Fin n) (1 : ℝ)
 
@@ -1026,7 +1033,7 @@ lemma norm_basisZero {n : ℕ} [NeZero n] : ‖basisE0 n‖ = 1 := by
   unfold basisE0
   simp
 
-private noncomputable def shiftDownE0 {n : ℕ} [NeZero n] (δ : ℝ) :
+noncomputable def shiftDownE0 {n : ℕ} [NeZero n] (δ : ℝ) :
     EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) :=
   fun y => y - δ • basisE0 n
 
@@ -1055,7 +1062,7 @@ lemma fderiv_shiftDownBasisZero {n : ℕ} [NeZero n] (δ : ℝ)
   unfold shiftDownE0
   rw [fderiv_sub_const, fderiv_fun_id]
 
-private noncomputable def shiftDownFun {n : ℕ} [NeZero n] (δ : ℝ)
+noncomputable def shiftDownFun {n : ℕ} [NeZero n] (δ : ℝ)
     (f : EuclideanSpace ℝ (Fin n) → ℝ) :
     EuclideanSpace ℝ (Fin n) → ℝ :=
   fun y => f (shiftDownE0 δ y)

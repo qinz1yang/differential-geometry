@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

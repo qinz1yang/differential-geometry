@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.LocallyConstant.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

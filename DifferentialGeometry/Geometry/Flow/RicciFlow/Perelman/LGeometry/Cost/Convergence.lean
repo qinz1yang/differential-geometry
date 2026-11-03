@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Convergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.RegularizedComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Convergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.RegularizedComparison
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Value
+
+@[expose] public section
 
 noncomputable section
 

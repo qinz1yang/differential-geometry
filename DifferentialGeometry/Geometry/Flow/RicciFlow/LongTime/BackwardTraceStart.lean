@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTraceDistanceEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBarrier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTraceDistanceEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

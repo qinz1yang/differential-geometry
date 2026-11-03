@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEComplete
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRows
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEComplete
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEComplete
+
+@[expose] public section
 
 set_option autoImplicit false
 

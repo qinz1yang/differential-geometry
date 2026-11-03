@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
-import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+
+@[expose] public section
 
 set_option autoImplicit false
 

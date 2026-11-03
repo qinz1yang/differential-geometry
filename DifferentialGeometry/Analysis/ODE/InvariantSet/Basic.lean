@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Convex.Cone.Basic
-import Mathlib.Analysis.ODE.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Convex.Cone.Basic
+public import Mathlib.Analysis.ODE.Basic
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology NNReal

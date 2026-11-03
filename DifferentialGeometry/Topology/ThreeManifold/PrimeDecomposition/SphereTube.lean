@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-import DifferentialGeometry.Topology.Manifold.SmoothBicollar
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
+public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

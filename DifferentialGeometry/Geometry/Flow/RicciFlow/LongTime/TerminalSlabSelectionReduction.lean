@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCanonicalNeckChartAndDerivativeBound
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchor
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCanonicalNeckChartAndDerivativeBound
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

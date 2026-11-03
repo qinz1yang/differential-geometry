@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SphereCylinderBoundarySign
+module
+
+public import DifferentialGeometry.Topology.Manifold.SphereCylinderBoundarySign
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module

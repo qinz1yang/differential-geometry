@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircleCut
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFibers
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircleCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFibers
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralArc
+
+@[expose] public section
 
 open Set
 

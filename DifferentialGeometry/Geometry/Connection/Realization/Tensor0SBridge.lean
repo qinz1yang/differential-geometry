@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.VectorBundle.Equiv.Smoothness
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.VectorBundle.Equiv.Smoothness
+
+@[expose] public section
 
 noncomputable section
 

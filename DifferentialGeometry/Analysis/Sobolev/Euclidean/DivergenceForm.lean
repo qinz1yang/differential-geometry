@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 noncomputable section
 

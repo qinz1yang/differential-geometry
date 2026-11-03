@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreIntrinsicBoundary
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreIntrinsicBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,10 +13,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev SelectedCoreE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev SelectedCoreIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev SelectedCoreIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev SelectedCoreIH := ModelProd SelectedCoreE2 (EuclideanHalfSpace 1)
+abbrev SelectedCoreE2 := EuclideanSpace ℝ (Fin 2)
+abbrev SelectedCoreIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev SelectedCoreIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev SelectedCoreIH := ModelProd SelectedCoreE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

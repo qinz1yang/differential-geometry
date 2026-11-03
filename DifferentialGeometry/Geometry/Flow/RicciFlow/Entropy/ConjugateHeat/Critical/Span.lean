@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.FiniteSpan
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Potential.Pairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Basic
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.FiniteSpan
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Potential.Pairing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -27,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance Span.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 theorem scalar_crit_span
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

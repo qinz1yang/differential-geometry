@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import DifferentialGeometry.Geometry.Measure.Area.LocalMetricComparison
-import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import DifferentialGeometry.Geometry.Measure.Area.LocalMetricComparison
+public import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+
+@[expose] public section
 
 noncomputable section
 

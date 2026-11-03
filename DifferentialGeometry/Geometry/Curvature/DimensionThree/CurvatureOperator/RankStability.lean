@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Order.Basic
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Order.Basic
+public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

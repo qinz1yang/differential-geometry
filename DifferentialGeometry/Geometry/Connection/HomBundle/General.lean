@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 
@@ -35,7 +39,7 @@ variable
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [ContMDiffVectorBundle ∞ F V I]
 
-private abbrev MDiffAtHom
+abbrev MDiffAtHom
     (τ : Π x : M, (U x →L[ℝ] V x)) (x : M) : Prop :=
   MDifferentiableAt I (I.prod 𝓘(ℝ, E_U →L[ℝ] F))
     (fun y => TotalSpace.mk' (E_U →L[ℝ] F)
@@ -60,7 +64,7 @@ private theorem mdiffAt_apply
     MDiffAtV I M F V (fun y => τ y (Y y)) x := by
   exact MDifferentiableAt.clm_bundle_apply (b := id) hτ hY
 
-private def Psi
+def Psi
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V)
     (τ : Π x : M, (U x →L[ℝ] V x))
@@ -164,7 +168,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
     [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [VectorBundle ℝ E_U U]
     [ContMDiffVectorBundle ∞ E_U U I] [FiniteDimensional ℝ F] [CompleteSpace F] [VectorBundle ℝ F V]
     [ContMDiffVectorBundle ∞ F V I] in
-private theorem Psi_tensorialAt_left
+theorem Psi_tensorialAt_left
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V)
     (τ : Π x : M, (U x →L[ℝ] V x))
@@ -176,7 +180,7 @@ private theorem Psi_tensorialAt_left
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
     [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [ContMDiffVectorBundle ∞ E_U U I]
     [FiniteDimensional ℝ F] [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
-private theorem Psi_tensorialAt_right
+theorem Psi_tensorialAt_right
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V)
     (τ : Π x : M, (U x →L[ℝ] V x))
@@ -263,7 +267,7 @@ private theorem homBundleCovariantDerivativeGenFun_of_not_mdiff
 
 omit [FiniteDimensional ℝ F] [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
 omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace E_U] in
-private theorem homBundleCovariantDerivativeGenFun_isCovOn
+theorem homBundleCovariantDerivativeGenFun_isCovOn
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V) :
     IsCovariantDerivativeOn (E_U →L[ℝ] F)

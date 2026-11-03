@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
+
+@[expose] public section
 
 noncomputable section
 

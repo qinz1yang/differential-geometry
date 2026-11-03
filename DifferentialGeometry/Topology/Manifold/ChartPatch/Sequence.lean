@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ChartPatch.Interpolation
-import DifferentialGeometry.Topology.Manifold.Cutoff.TwoDomain
-import DifferentialGeometry.Topology.Manifold.MapApproximation.Interpolation
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartPatch.Interpolation
+public import DifferentialGeometry.Topology.Manifold.Cutoff.TwoDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

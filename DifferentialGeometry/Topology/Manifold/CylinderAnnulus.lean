@@ -1,9 +1,35 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.SphereAnnulusBoundaryMatching
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
-import DifferentialGeometry.Topology.SphereSeparation.TwoSphereDomain
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+public import DifferentialGeometry.Topology.Manifold.SphereAnnulusBoundaryMatching
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
+public import DifferentialGeometry.Topology.SphereSeparation.TwoSphereDomain
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,26 +38,26 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev CylinderAnnulus.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CylinderAnnulus.S2 := Metric.sphere (0 : CylinderAnnulus.E3) 1
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ CylinderAnnulus.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_smooth_cylinder_annulus_parametrization
     {K : Set SphereCylinder} (hK : IsCompact K)
     (hregular : closure (interior K) = K) (hconn : IsPreconnected (interior K))
-    (e₀ e₁ : S2 → SphereCylinder)
+    (e₀ e₁ : CylinderAnnulus.S2 → SphereCylinder)
     (he₀ : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ e₀)
     (he₁ : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ e₁)
     (hfront : frontier K = range e₀ ∪ range e₁)
     (hdisj : Disjoint (range e₀) (range e₁)) :
-    ∃ (e : PartialEquiv (S2 × unitInterval) SphereCylinder)
-      (η : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞),
+    ∃ (e : PartialEquiv (CylinderAnnulus.S2 × unitInterval) SphereCylinder)
+      (η : Diffeomorph (𝓡 2) (𝓡 2) CylinderAnnulus.S2 CylinderAnnulus.S2 ∞),
       e.source = univ ∧ e.target = K ∧
       ContMDiff ((𝓡 2).prod (𝓡∂ 1)) SphereCylinderModel ∞ e ∧
       ContMDiffOn SphereCylinderModel ((𝓡 2).prod (𝓡∂ 1)) ∞ e.symm K ∧
-      (∀ p : S2, e (p,0) = e₀ p) ∧ ∀ p : S2, e (η p,1) = e₁ p := by
-  let v : S2 := Classical.arbitrary S2
+      (∀ p : CylinderAnnulus.S2, e (p,0) = e₀ p) ∧ ∀ p : CylinderAnnulus.S2, e (η p,1) = e₁ p := by
+  let v : CylinderAnnulus.S2 := Classical.arbitrary CylinderAnnulus.S2
   let C := cylinderExponentialChart v
   have hCs : C.source = univ := cylinderExponentialChart_source v
   have hCinj : Injective C := C.toPartialEquiv.injective_of_source_eq_univ hCs

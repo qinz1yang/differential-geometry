@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [IsManifold J ∞ N]
 
-private theorem infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by decide
+theorem Local.infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by decide
 
 noncomputable def localPullInner
     (g : SmoothRiemannianMetric J N) (f : M → N) (x : M) :
@@ -46,7 +50,7 @@ theorem localPullInner_apply
     ContinuousLinearMap.precomp_apply]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
-private theorem localPullInner_symm
+theorem localPullInner_symm
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (x : M) (v w : TangentSpace I x) :
     localPullInner (I := I) (J := J) g f x v w =
@@ -55,7 +59,7 @@ private theorem localPullInner_symm
   exact g.symm (f x) _ _
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
-private theorem localPullInner_pos
+theorem localPullInner_pos
     (g : SmoothRiemannianMetric J N) {f : M → N}
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
@@ -69,7 +73,7 @@ private theorem localPullInner_pos
   exact g.pos (f x) _ hD
 
 omit [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
-private theorem localPullInner_bdd
+theorem localPullInner_bdd
     (g : SmoothRiemannianMetric J N) {f : M → N}
     (hinj : ∀ x, Function.Injective (mfderiv I J f x)) :
     ∀ x : M, Bornology.IsVonNBounded Real
@@ -190,8 +194,8 @@ noncomputable def localPullMetric
     (hf : IsLocalDiffeomorph I J ∞ f) :
     SmoothRiemannianMetric I M :=
   g.pullbackOfImmersion (I := I) f hf.contMDiff fun x => by
-    rw [← hf.mfderivToContinuousLinearEquiv_coe infty_ne_zero]
-    exact (hf.mfderivToContinuousLinearEquiv infty_ne_zero x).injective
+    rw [← hf.mfderivToContinuousLinearEquiv_coe Local.infty_ne_zero]
+    exact (hf.mfderivToContinuousLinearEquiv Local.infty_ne_zero x).injective
 
 omit [FiniteDimensional ℝ F] in
 theorem localPullMetric_eq_pullback [T2Space M]
@@ -200,8 +204,8 @@ theorem localPullMetric_eq_pullback [T2Space M]
     localPullMetric (I := I) (J := J) g f hf =
       Bundle.ContMDiffRiemannianMetric.pullback g f hf.contMDiff
         (fun x => by
-          rw [← hf.mfderivToContinuousLinearEquiv_coe infty_ne_zero]
-          exact (hf.mfderivToContinuousLinearEquiv infty_ne_zero x).injective)
+          rw [← hf.mfderivToContinuousLinearEquiv_coe Local.infty_ne_zero]
+          exact (hf.mfderivToContinuousLinearEquiv Local.infty_ne_zero x).injective)
         le_rfl (by rw [ENat.coe_top_add_one]) := by
   apply _root_.DifferentialGeometry.SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -239,15 +243,15 @@ theorem SmoothRiemannianMetric.pullbackOfImmersion_comp
     (g.pullbackOfImmersion h hh hhinj).pullbackOfImmersion f hf hfinj =
       g.pullbackOfImmersion (h ∘ f) (hh.comp hf)
         (fun x => by
-          rw [mfderiv_comp x (hh.mdifferentiableAt infty_ne_zero)
-            (hf.mdifferentiableAt infty_ne_zero)]
+          rw [mfderiv_comp x (hh.mdifferentiableAt Local.infty_ne_zero)
+            (hf.mdifferentiableAt Local.infty_ne_zero)]
           exact (hhinj (f x)).comp (hfinj x)) := by
   ext x v w
   rw [SmoothRiemannianMetric.pullbackOfImmersion_inner,
     SmoothRiemannianMetric.pullbackOfImmersion_inner,
     SmoothRiemannianMetric.pullbackOfImmersion_inner,
-    mfderiv_comp x (hh.mdifferentiableAt infty_ne_zero)
-      (hf.mdifferentiableAt infty_ne_zero)]
+    mfderiv_comp x (hh.mdifferentiableAt Local.infty_ne_zero)
+      (hf.mdifferentiableAt Local.infty_ne_zero)]
   rfl
 
 omit [FiniteDimensional ℝ F] in

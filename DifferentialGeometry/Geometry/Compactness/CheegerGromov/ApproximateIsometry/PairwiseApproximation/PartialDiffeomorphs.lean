@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Monotonicity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Inverse
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Monotonicity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Basic
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Inverse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

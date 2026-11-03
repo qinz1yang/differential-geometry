@@ -1,7 +1,40 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreOpening
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.RayCoordinates
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreOpening
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.RayCoordinates
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,7 +54,7 @@ variable {m : ℕ} {Γ : Subgroup (PO (m + 1) 1)} {r : ℝ}
   (D : FiniteCuspTruncation (Nat.le_add_left 1 m) Γ r)
   (hΓ : IsDiscrete (SetLike.coe Γ)) (ξ : D.centers)
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance SignedCylinder.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
 local notation "P" => endStabilizer (Nat.le_add_left 1 m) Γ (Set.singleton ξ.val)
@@ -54,7 +87,7 @@ open ProjectiveOrthogonalGroup (PO)
 open Hyperbolic (HUpper)
 open CuspCrossSections (endStabilizer)
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
+local instance SignedCylinder.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
@@ -84,10 +117,10 @@ local notation "J" => ModelWithCorners.prod T 𝓘(ℝ, ℝ)
 private local instance : ProperlyDiscontinuousSMul Γ (HUpper (2 + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) Γ hΓ
 
-private local instance : IsCancelSMul P (HUpper (2 + 1)) :=
+local instance SignedCylinder.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (2 + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2) (show P ≤ Γ from inf_le_left)
 
-private local instance : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
+local instance SignedCylinder.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
 theorem exists_partialDiffeomorph_horoballCylinderMap_at_depth
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

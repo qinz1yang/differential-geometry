@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.C1Gluing
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Tent
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.C1Gluing
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Tent
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
+
+@[expose] public section
 
 set_option autoImplicit false
 

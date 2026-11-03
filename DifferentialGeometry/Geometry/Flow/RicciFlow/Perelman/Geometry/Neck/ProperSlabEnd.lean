@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialScalarEscape
-import DifferentialGeometry.Topology.Manifold.InfiniteSlabProduct
-import DifferentialGeometry.Topology.ProperMap.HalfCylinder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialScalarEscape
+public import DifferentialGeometry.Topology.Manifold.InfiniteSlabProduct
+public import DifferentialGeometry.Topology.ProperMap.HalfCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

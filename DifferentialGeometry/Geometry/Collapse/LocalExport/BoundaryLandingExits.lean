@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
+
+@[expose] public section
 
 set_option autoImplicit false
 

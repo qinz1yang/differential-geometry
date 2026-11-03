@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.AncientHalfLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.WindowEstimatesTransfer
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.AncientHalfLine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.WindowEstimatesTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,12 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.StarIntersection
-import DifferentialGeometry.Topology.Simplex.BallCoordinates
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarIntersection
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+
+@[expose] public section
 
 open Set Topology
 

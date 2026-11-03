@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold Topology

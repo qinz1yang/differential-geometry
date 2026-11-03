@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.FinitePointBumps
-import DifferentialGeometry.Topology.Morse.ConstantGerm
-import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
+module
+
+public import DifferentialGeometry.Topology.Manifold.FinitePointBumps
+public import DifferentialGeometry.Topology.Morse.ConstantGerm
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

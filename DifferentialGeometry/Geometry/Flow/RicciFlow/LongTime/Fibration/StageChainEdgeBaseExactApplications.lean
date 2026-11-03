@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
-import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
-import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

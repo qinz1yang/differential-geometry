@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Analysis.Calculus.MultilinearBounds
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.Calculus.MultilinearBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

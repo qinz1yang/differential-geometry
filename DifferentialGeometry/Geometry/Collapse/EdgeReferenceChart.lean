@@ -1,8 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LongRankTwoAnchors
-import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
-import DifferentialGeometry.Analysis.InnerProductSpace.RankTwoOperator
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LongRankTwoAnchors
+public import DifferentialGeometry.Analysis.InnerProductSpace.RankTwoOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceAffine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFrame
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceShift
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceAffine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFrame
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceShift
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+
+@[expose] public section
 
 noncomputable section
 

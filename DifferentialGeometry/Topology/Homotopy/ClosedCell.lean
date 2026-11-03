@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.Homotopy.DeformationRetract
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Topology.Homotopy.DeformationRetract
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Homotopy
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
-import DifferentialGeometry.Analysis.ODE.FirstExit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

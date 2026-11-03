@@ -1,22 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowInverse
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ProductLift
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowInverse
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ProductLift
+
+@[expose] public section
 
 open Set Function Filter Manifold Topology TopologicalSpace
 open scoped ContDiff

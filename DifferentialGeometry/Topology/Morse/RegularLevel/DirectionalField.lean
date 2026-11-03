@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Topology.VectorField.Transport
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Topology.VectorField.Transport
+
+@[expose] public section
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology

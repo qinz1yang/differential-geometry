@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximation
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
-import DifferentialGeometry.Topology.LoopSpace.RegularBounds
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximation
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
+public import DifferentialGeometry.Topology.LoopSpace.RegularBounds
+
+@[expose] public section
 
 noncomputable section
 

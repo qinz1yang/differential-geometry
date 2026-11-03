@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoLeftNonCore
-import DifferentialGeometry.Geometry.Collapse.CuspNaturality
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ComponentLift
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoLeftNonCore
+public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ComponentLift
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.PieceLift
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

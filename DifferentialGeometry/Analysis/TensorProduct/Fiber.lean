@@ -1,8 +1,12 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Topology.VectorBundle.Basic
-import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+public import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Product
 
@@ -36,7 +40,7 @@ namespace Bundle.TensorProduct
         (mem_baseSet_trivializationAt F₂ E₂ x)).toLinearMap)
     (instNormedAddCommGroupTensor 𝕜 F₁ F₂).toUniformSpace.toTopologicalSpace
 
-private noncomputable def trivEquiv (x : B) :
+noncomputable def trivEquiv (x : B) :
     (E₁ x ⊗[𝕜] E₂ x) ≃ₗ[𝕜] (F₁ ⊗[𝕜] F₂) :=
   TensorProduct.congr
     ((trivializationAt F₁ E₁ x).continuousLinearEquivAt 𝕜 x

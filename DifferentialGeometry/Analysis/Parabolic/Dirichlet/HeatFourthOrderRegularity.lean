@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatFourthWeakDerivative
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSobolevTimeNorm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatFourthWeakDerivative
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSobolevTimeNorm
+
+@[expose] public section
 
 noncomputable section
 

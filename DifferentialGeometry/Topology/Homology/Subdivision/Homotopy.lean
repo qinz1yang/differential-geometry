@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Homology.Homotopy
-import Mathlib.Tactic.Abel
-import DifferentialGeometry.Topology.Homology.Subdivision.Barycentric
+module
+
+public import Mathlib.Algebra.Homology.Homotopy
+public import Mathlib.Tactic.Abel
+public import DifferentialGeometry.Topology.Homology.Subdivision.Barycentric
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeData
+module
+
+public import DifferentialGeometry.Geometry.Metric.RadialConeData
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Batteries.Tactic.Alias
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Notation
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import DifferentialGeometry.Geometry.Curvature.Nonnegative
+
+@[expose] public section
 
 set_option autoImplicit false
 

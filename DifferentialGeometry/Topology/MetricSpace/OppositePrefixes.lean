@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.ShortCurvePrefix
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.ShortCurvePrefix
+
+@[expose] public section
 
 open Set
 

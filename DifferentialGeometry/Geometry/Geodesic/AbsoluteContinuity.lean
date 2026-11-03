@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+module
+
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+
+@[expose] public section
 
 set_option autoImplicit false
 

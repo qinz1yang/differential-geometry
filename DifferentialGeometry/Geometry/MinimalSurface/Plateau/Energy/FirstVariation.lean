@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
-import DifferentialGeometry.Geometry.HarmonicMap.Variation
-import DifferentialGeometry.Geometry.HarmonicMap.WeakCoordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ContinuousRepresentative
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
+public import DifferentialGeometry.Geometry.HarmonicMap.Variation
+public import DifferentialGeometry.Geometry.HarmonicMap.WeakCoordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ContinuousRepresentative
+
+@[expose] public section
 
 noncomputable section
 

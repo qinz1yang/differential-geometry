@@ -1,6 +1,10 @@
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 open Set Topology unitInterval
 

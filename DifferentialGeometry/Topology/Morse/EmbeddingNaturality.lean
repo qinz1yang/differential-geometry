@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Morse.CriticalPoint
+module
+
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Morse.CriticalPoint
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

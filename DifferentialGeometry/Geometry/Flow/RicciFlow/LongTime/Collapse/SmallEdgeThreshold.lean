@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
-import DifferentialGeometry.Geometry.Collapse.SmallEdgeRows
-import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
-import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
+public import DifferentialGeometry.Geometry.Collapse.SmallEdgeRows
+public import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
+public import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 

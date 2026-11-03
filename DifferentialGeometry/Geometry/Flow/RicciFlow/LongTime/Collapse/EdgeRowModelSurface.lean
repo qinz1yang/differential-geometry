@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
-import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
+import all DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

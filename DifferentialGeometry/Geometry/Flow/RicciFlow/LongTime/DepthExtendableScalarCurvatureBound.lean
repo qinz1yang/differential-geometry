@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

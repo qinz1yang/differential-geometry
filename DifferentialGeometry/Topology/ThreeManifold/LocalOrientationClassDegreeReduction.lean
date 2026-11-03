@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+module
+
+public import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
+public import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+
+@[expose] public section
 
 noncomputable section
 

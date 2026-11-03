@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.MetricLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.MetricLowerBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

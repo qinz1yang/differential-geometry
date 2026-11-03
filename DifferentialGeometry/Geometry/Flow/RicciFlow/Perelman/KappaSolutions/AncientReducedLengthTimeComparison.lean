@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.EnergyComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPrefix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.EnergyComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,9 +20,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance AncientReducedLengthTimeComparison.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientReducedLengthTimeComparison.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance AncientReducedLengthTimeComparison.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -310,9 +312,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance instTopologicalSpaceAncientReducedLengthTimeComparison : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceAncientReducedLengthTimeComparison : ChartedSpace H F.M := F.charted
+local instance instIsManifoldAncientReducedLengthTimeComparison : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -395,9 +397,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance instTopologicalSpaceAncientReducedLengthTimeComparison2 : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceAncientReducedLengthTimeComparison2 : ChartedSpace H F.M := F.charted
+local instance instIsManifoldAncientReducedLengthTimeComparison2 : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 

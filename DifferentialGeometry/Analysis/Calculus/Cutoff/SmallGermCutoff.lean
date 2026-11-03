@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Analysis.Calculus.Cutoff.LipschitzCutoff
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.LipschitzCutoff
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology

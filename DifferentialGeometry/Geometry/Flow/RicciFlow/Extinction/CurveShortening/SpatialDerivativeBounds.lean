@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParameterSpeedBounds
-import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
-import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.DerivativeBounds
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParameterSpeedBounds
+public import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.DerivativeBounds
+
+@[expose] public section
 
 open scoped ContDiff
 

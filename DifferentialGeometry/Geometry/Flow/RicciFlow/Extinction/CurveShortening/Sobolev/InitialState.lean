@@ -1,23 +1,22 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseEquation
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.OpenSubtype
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.SimultaneousComposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PullbackMetric
-import DifferentialGeometry.Geometry.Metric.Retraction
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+module
 
-open private
-  circleDerivativeH1
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleDerivativeH1
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseEquation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.OpenSubtype
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.SimultaneousComposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PullbackMetric
+public import DifferentialGeometry.Geometry.Metric.Retraction
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
-open private coordinateMultiplication CircleHs CircleHsPi circleHsPiInclusion shiftedRemainder extendClosedBall extendClosedBall_apply circle_shifted_solution_with_radius_le_of_lipschitz_coefficients circleHsPiCongr circleHsPiCongr_norm exists_continuousOn_bounded_intermediate_representative from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic (circleDerivativeH1 circleFirstJet)
+
+open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_norm)
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHs CircleHsPi circleHsPiInclusion shiftedRemainder circle_shifted_solution_with_radius_le_of_lipschitz_coefficients exists_continuousOn_bounded_intermediate_representative)
 
 section
 noncomputable section
@@ -54,7 +53,7 @@ open scoped ContDiff NNReal Manifold
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-private def firstJetCoordinates (n : ℕ) :
+def firstJetCoordinates (n : ℕ) :
     (Option (Fin n ⊕ Fin n) → ℝ) → ℝ × EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) :=
   fun z => (z none, WithLp.toLp 2 (fun i => z (some (Sum.inl i : Fin n ⊕ Fin n))),
     WithLp.toLp 2 (fun i => z (some (Sum.inr i : Fin n ⊕ Fin n))))
@@ -188,7 +187,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private def ambientCoordinate (c₀ : SmoothImmersion (I := I) (M := M))
+def ambientCoordinate (c₀ : SmoothImmersion (I := I) (M := M))
     (e : M → EuclideanSpace ℝ (Fin n)) (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
     (i : Fin n) : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯ :=
   ⟨fun z => e (c₀.map z) i, by

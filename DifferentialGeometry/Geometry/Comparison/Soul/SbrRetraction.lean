@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrMaximalFlow
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMaximalFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

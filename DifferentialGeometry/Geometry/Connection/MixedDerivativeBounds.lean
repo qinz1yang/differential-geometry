@@ -1,8 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionComparison
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionComparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 open Bundle Manifold Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -302,7 +308,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance MixedDerivativeBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_mixed_iterCov_bound
     (r j : ℕ) (hr : 0 < r) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -345,7 +351,7 @@ open TopologicalSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance MixedDerivativeBounds.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_mixed_iterCov_bound_on_opens
     (r j : ℕ) (hr : 0 < r) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :

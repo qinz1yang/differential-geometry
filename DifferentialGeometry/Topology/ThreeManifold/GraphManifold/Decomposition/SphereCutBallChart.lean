@@ -1,9 +1,23 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 

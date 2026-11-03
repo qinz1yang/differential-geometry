@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
-import DifferentialGeometry.Geometry.Collapse.BindingThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BindingThresholds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+
+@[expose] public section
 
 set_option autoImplicit false
 

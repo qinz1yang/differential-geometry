@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg

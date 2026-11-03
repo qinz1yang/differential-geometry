@@ -1,7 +1,11 @@
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,10 +1,14 @@
-import Mathlib.Topology.Instances.Matrix
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

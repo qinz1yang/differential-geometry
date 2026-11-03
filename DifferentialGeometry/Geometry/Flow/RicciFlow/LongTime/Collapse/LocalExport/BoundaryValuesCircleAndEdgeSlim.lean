@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueOscillation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueSlimOscillation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryValuesCircleAndEdge
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryValuesCircleAndEdge
+
+@[expose] public section
 
 set_option autoImplicit false
 

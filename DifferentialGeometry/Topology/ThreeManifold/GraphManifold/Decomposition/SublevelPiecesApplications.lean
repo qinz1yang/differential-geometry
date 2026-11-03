@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OpenTarget
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
-import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelPieces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

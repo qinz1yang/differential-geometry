@@ -3,12 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
-import DifferentialGeometry.Analysis.Calculus.Sign
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
+public import DifferentialGeometry.Analysis.Calculus.Sign
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

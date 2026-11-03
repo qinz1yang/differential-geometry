@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Asymptotics.WindowBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
+public import DifferentialGeometry.Analysis.Asymptotics.WindowBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

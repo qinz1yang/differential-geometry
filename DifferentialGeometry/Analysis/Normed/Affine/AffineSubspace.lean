@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Filter Topology
 

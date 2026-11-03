@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FlowBandTopology
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FlowBandTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 

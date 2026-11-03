@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 

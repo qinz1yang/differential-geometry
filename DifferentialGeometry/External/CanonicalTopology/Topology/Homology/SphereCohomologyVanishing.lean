@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CohomologyContractibleCover
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CohomologyContractibleCover
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Topology.UniformSpace.CompactConvergence
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+
+@[expose] public section
 
 open Filter
 open Asymptotics

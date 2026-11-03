@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 noncomputable section
 

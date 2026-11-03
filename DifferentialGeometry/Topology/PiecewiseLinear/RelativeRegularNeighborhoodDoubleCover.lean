@@ -1,8 +1,12 @@
-import Mathlib.Topology.FiberBundle.Constructions
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.HomologyCocycle
-import DifferentialGeometry.Topology.Covering.DoubleCover
+module
+
+public import Mathlib.Topology.FiberBundle.Constructions
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.HomologyCocycle
+public import DifferentialGeometry.Topology.Covering.DoubleCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

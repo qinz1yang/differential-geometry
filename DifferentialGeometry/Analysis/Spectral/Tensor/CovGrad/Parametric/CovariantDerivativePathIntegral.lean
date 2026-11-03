@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ParametricSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ParametricSmoothness
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -28,11 +32,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSModelNormedAddCommGroup_local (r s : ℕ) :
+local instance CovariantDerivativePathIntegral.tensorRSModelNormedAddCommGroup_local (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
 
-private local instance tensorRSModelNormedSpace_local (r s : ℕ) :
+local instance CovariantDerivativePathIntegral.tensorRSModelNormedSpace_local (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace r s
 

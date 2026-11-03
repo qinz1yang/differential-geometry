@@ -1,10 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.ODE.Comparison.GapComparison
-import DifferentialGeometry.Analysis.ODE.AffineComparison
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+public import DifferentialGeometry.Analysis.ODE.AffineComparison
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircle
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircle
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

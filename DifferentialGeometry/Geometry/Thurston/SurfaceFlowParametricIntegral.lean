@@ -1,15 +1,16 @@
-import Mathlib.MeasureTheory.Constructions.UnitInterval
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+module
+
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M]
   {T : ℝ} {hT : 0 < T}
 
-private local instance potentialMeasurable : MeasurableSpace M := borel M
+local instance potentialMeasurable : MeasurableSpace M := borel M
 private local instance potentialBorel : BorelSpace M := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]

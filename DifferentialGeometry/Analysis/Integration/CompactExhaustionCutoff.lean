@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.SigmaCompact
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+
+@[expose] public section
 
 noncomputable section
 

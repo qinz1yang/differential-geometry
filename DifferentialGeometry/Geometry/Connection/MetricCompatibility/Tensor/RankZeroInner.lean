@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

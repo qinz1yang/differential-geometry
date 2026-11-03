@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+module
+
+public import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

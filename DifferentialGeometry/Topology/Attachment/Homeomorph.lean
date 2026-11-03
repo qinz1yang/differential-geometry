@@ -3,14 +3,18 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Attachment.Basic
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Attachment.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
 variable {A A' B B' X X' : Type*}
 
-private def adjunctionMapOfCommute (i : A → B) (φ : A → X) (j : A' → B') (ψ : A' → X')
+def adjunctionMapOfCommute (i : A → B) (φ : A → X) (j : A' → B') (ψ : A' → X')
     (a : A → A') (b : B → B') (f : X → X')
     (hi : ∀ u, b (i u) = j (a u)) (hφ : ∀ u, f (φ u) = ψ (a u)) :
     AdjunctionSpace i φ → AdjunctionSpace j ψ :=
@@ -25,7 +29,7 @@ private def adjunctionMapOfCommute (i : A → B) (φ : A → X) (j : A' → B') 
 variable [TopologicalSpace B] [TopologicalSpace B']
   [TopologicalSpace X] [TopologicalSpace X']
 
-private theorem continuous_adjunctionMapOfCommute
+theorem continuous_adjunctionMapOfCommute
     (i : A → B) (φ : A → X) (j : A' → B') (ψ : A' → X')
     (a : A → A') (b : B → B') (f : X → X')
     (hi : ∀ u, b (i u) = j (a u)) (hφ : ∀ u, f (φ u) = ψ (a u))

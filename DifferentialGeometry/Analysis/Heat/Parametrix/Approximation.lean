@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.Heat.Kernel.GaussianApproximation
-import DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+module
+
+public import DifferentialGeometry.Analysis.Heat.Kernel.GaussianApproximation
+public import DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+import all DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
+import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+
+@[expose] public section
 
 noncomputable section
 

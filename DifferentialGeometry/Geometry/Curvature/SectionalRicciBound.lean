@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

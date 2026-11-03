@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.WindowSolutionMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.MinimizingDomain
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.WindowSolutionMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.MinimizingDomain
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -457,7 +461,7 @@ private theorem lo_le_of_lt_b {lo hi : Fin (H.eventCount + 1)} (W : H.LWindow lo
   linarith
 
 variable (H) in
-private def IsHistoryLGeodesicPrefix (T : ℝ) (p : (H.stage last).Carrier)
+def IsHistoryLGeodesicPrefix (T : ℝ) (p : (H.stage last).Carrier)
     (A : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier) (Z : ThreeSpace)
     (c : ℝ) : Prop :=
   (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),

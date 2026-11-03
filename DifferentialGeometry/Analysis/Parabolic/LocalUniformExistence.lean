@@ -1,8 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.Choose
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.Monotonicity.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

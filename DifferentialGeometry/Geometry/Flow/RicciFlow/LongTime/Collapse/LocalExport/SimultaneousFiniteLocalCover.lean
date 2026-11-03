@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyExhaustion
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFibre
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyFibres
-import DifferentialGeometry.Geometry.Collapse.LocalChartFibreInstances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SimultaneousInteriorChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyExhaustion
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFibre
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFibreInstances
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SimultaneousInteriorChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

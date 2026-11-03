@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientNullPlane
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRankProduct
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientNullPlane
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRankProduct
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,19 +24,19 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance nullProductTopology : TopologicalSpace F.M := F.topology
-private local instance nullProductCharted : ChartedSpace H F.M := F.charted
-private local instance nullProductSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance nullProductC1 : IsManifold I 1 F.M :=
+local instance nullProductTopology : TopologicalSpace F.M := F.topology
+local instance nullProductCharted : ChartedSpace H F.M := F.charted
+local instance nullProductSmooth : IsManifold I ∞ F.M := F.smooth
+local instance nullProductC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-private local instance nullProductT2 : T2Space F.M := F.t2
+local instance nullProductT2 : T2Space F.M := F.t2
 private local instance nullProductSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance nullProductInhabited : Inhabited F.M := ⟨F.basepoint⟩
-private local instance nullProductLocallyPathConnected : LocallyPathConnectedSpace F.M := by
+local instance nullProductInhabited : Inhabited F.M := ⟨F.basepoint⟩
+local instance nullProductLocallyPathConnected : LocallyPathConnectedSpace F.M := by
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
-private local instance nullProductSemilocallySimplyConnected :
+local instance nullProductSemilocallySimplyConnected :
     SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
 

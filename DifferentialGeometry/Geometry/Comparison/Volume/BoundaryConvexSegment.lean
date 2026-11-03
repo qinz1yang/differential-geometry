@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicConcavity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianNeighborhood
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShortSegment
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicConcavity
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianNeighborhood
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShortSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

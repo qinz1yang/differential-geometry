@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardSolutionComparisonAndNonResurgeryPair
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardNeckSeparation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardSolutionComparisonAndNonResurgeryPair
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardNeckSeparation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

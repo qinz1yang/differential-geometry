@@ -1,13 +1,15 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
-import DifferentialGeometry.Geometry.Exponential.Cartan.Local
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Sectional
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Exponential.Cartan.Local
+public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -1195,7 +1197,7 @@ section Thurston
 
 local instance factFinrankEuclideanFourConstantCurvature : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
-private instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
+instance instNeZeroConstantCurvatureAtlas : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
 
 theorem sphericalModelMetric_hasConstantSectionalCurvature :
     HasConstantSectionalCurvature sphericalModelMetric 1 :=

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
-import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
+public import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

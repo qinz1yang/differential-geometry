@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

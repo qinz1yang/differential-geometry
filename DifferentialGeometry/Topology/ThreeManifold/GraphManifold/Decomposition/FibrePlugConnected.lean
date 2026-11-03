@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlug
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlug
+
+@[expose] public section
 
 set_option autoImplicit false
 

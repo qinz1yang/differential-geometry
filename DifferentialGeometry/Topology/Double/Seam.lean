@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Topology.Double.Basic
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Topology.Double.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

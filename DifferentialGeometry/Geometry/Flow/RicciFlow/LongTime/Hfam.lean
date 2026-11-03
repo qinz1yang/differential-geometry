@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamilyWithStableThickness
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamilyWithStableThickness
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PrimitiveCornerRank
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesAtFrontier
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PrimitiveCornerRank
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesAtFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

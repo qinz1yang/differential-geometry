@@ -1,10 +1,12 @@
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
-import DifferentialGeometry.Geometry.Boundary.LocalFlow
-import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import DifferentialGeometry.Geometry.Boundary.LocalFlow
+public import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
+
+@[expose] public section
 
 noncomputable section
 open Set Function Filter Topology Manifold TopologicalSpace

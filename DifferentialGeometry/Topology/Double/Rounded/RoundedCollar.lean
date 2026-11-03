@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
+module
+
+public import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

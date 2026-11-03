@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Nilpotent
-import DifferentialGeometry.Topology.Algebra.Group.FiniteOrbit
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Nilpotent
+public import DifferentialGeometry.Topology.Algebra.Group.FiniteOrbit
+
+@[expose] public section
 
 noncomputable section
 

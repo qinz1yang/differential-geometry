@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedLimitNecks
-import DifferentialGeometry.Geometry.Neck.FiniteEnd
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedLimitNecks
+public import DifferentialGeometry.Geometry.Neck.FiniteEnd
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

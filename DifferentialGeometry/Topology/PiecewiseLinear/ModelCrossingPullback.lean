@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

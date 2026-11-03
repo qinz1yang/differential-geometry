@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Metric

@@ -3,11 +3,15 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.ClosedBallImage
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
-import DifferentialGeometry.Topology.Simplex.NormedBall
+module
+
+public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+
+@[expose] public section
 
 open Set Topology
 

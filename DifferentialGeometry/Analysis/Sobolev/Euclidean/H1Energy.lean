@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
-import DifferentialGeometry.Analysis.Integration.LpNorm
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+
+@[expose] public section
 
 noncomputable section
 

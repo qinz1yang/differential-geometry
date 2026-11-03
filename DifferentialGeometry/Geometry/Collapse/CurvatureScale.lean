@@ -1,17 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
-import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
+public import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

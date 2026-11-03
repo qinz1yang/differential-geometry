@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageCoreKernel
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageCoreKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

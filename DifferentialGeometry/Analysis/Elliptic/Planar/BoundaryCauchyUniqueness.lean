@@ -1,10 +1,10 @@
-import Mathlib.Analysis.Analytic.Uniqueness
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
-import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyTransport
-import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
+module
+
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyTransport
+public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetApplications
-import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInteriorApplications
-import DifferentialGeometry.Geometry.Fibration.StageCloudTestsReordered
-import DifferentialGeometry.Geometry.Metric.CloudCoverBudget
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetApplications
+public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInteriorApplications
+public import DifferentialGeometry.Geometry.Fibration.StageCloudTestsReordered
+
+@[expose] public section
 
 set_option autoImplicit false
 

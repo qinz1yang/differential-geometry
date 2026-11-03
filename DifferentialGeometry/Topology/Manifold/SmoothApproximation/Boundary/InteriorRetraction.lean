@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+module
+
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+
+@[expose] public section
 
 set_option autoImplicit false
 

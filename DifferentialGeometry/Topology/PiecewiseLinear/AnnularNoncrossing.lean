@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularSameSideObstruction
-import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBands
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularSameSideObstruction
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBands
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,13 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Geometry.Connection.Hessian.Map
-import DifferentialGeometry.Geometry.Connection.Laplacian.Map
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorEndomorphism
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
+module
+
+public import DifferentialGeometry.Geometry.Connection.Hessian.Map
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorEndomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

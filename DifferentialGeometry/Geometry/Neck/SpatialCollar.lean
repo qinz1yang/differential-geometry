@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

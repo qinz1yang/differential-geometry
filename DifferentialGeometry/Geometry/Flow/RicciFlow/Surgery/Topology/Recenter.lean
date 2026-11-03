@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+
+@[expose] public section
 
 noncomputable section
 

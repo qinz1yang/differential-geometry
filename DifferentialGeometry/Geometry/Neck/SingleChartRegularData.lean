@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.AxialSubmersion
-import DifferentialGeometry.Geometry.Neck.RegularEndpoints
+module
+
+public import DifferentialGeometry.Geometry.Neck.AxialSubmersion
+public import DifferentialGeometry.Geometry.Neck.RegularEndpoints
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

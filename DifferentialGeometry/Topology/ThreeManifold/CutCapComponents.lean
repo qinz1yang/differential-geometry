@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

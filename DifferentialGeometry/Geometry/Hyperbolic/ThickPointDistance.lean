@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Distance
-import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
-import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
-import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Distance
+public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
+public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

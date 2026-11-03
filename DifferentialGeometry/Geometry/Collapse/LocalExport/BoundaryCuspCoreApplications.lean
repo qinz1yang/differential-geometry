@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryCollars
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryCollars
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
+
+@[expose] public section
 
 set_option autoImplicit false
 

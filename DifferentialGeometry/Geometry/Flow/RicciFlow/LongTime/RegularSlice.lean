@@ -1,7 +1,9 @@
-import Mathlib.Order.Filter.AtTopBot.Finite
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ClassifiedHistory
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Finite
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ClassifiedHistory
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

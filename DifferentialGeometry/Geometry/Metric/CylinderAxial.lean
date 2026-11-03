@@ -1,6 +1,37 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Cylinder
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.Cylinder
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -69,9 +100,25 @@ def cylinderAxialImage (a σ : ℝ) (hσ : σ ^ 2 = 1) (U : Opens (M × ℝ)) :
 
 def cylinderAxialRestrict (a σ : ℝ) (hσ : σ ^ 2 = 1) (U : Opens (M × ℝ)) :
     U ≃ₘ⟮I.prod 𝓘(ℝ), I.prod 𝓘(ℝ)⟯ cylinderAxialImage (I := I) a σ hσ U :=
-  PartialDiffeomorph.toOpensDiffeo
-    (cylinderAxialDiffeomorph (I := I) a σ hσ).toPartialDiffeomorph
-    (fun _ _ => mem_univ _)
+  let Φ : PartialDiffeomorph (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) (M × ℝ) (M × ℝ) ∞ :=
+    { toPartialEquiv :=
+        { toFun := cylinderAxialDiffeomorph (I := I) a σ hσ
+          invFun := (cylinderAxialDiffeomorph (I := I) a σ hσ).symm
+          source := Set.univ
+          target := Set.univ
+          map_source' := by intro x _; exact Set.mem_univ _
+          map_target' := by intro x _; exact Set.mem_univ _
+          left_inv' := by intro x _; exact (cylinderAxialDiffeomorph (I := I) a σ hσ).left_inv x
+          right_inv' := by intro x _; exact (cylinderAxialDiffeomorph (I := I) a σ hσ).right_inv x }
+      open_source := isOpen_univ
+      open_target := isOpen_univ
+      contMDiffOn_toFun := by
+        intro x _
+        exact (cylinderAxialDiffeomorph (I := I) a σ hσ).contMDiff_toFun x
+      contMDiffOn_invFun := by
+        intro x _
+        exact (cylinderAxialDiffeomorph (I := I) a σ hσ).symm.contMDiff_toFun x }
+  PartialDiffeomorph.toOpensDiffeo Φ (fun _ _ => mem_univ _)
 
 @[simp] theorem cylinderAxialRestrict_apply (a σ : ℝ) (hσ : σ ^ 2 = 1)
     (U : Opens (M × ℝ)) (x : U) :

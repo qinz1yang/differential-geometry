@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
-import DifferentialGeometry.Topology.PiecewiseLinear.RimAnchoredTrapping
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+public import DifferentialGeometry.Topology.PiecewiseLinear.RimAnchoredTrapping
+
+@[expose] public section
 
 open Set Topology
 

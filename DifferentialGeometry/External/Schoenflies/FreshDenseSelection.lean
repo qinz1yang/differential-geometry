@@ -6,9 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
-import DifferentialGeometry.External.Schoenflies.TargetOverlay
-import Mathlib.Topology.Separation.Connected
+module
+
+public import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+public import DifferentialGeometry.External.Schoenflies.TargetOverlay
+public import Mathlib.Topology.Separation.Connected
+public import Mathlib.Data.Num.ZNum
+
+@[expose] public section
 
 /-!
 # Selecting a finite dense list of fresh boundary anchors

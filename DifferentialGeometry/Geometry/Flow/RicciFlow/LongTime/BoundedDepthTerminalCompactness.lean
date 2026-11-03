@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureDerivativeBoundsWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureDerivativeBoundsWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -103,7 +106,7 @@ private theorem
   rw [hmetric, curvDerivNorm_scaleMetric] at hbound
   exact (div_le_iff₀ (by positivity : 0 < A * Real.sqrt A ^ m)).mp hbound
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance BoundedDepthTerminalCompactness.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

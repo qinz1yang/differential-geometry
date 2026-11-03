@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
+
+@[expose] public section
 
 set_option autoImplicit false
 

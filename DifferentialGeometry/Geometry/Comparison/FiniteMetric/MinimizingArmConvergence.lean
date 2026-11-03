@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.InteriorMinimizerUniqueness
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricMovingTime
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.InteriorMinimizerUniqueness
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricMovingTime
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

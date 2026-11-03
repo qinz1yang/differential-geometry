@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeCoincidentPush
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskNeighborhoodExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeCoincidentPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskNeighborhoodExtension
+
+@[expose] public section
 
 open Set Topology
 

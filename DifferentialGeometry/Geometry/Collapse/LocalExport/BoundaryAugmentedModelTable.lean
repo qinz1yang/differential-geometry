@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

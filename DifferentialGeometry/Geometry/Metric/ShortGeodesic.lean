@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ExponentialNeighborhood
-import DifferentialGeometry.Geometry.Metric.SmoothLog
-import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.ExponentialNeighborhood
+public import DifferentialGeometry.Geometry.Metric.SmoothLog
+
+@[expose] public section
 
 noncomputable section
 

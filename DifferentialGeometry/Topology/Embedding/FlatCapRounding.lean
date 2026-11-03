@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Embedding.CylinderCapRounding
+module
+
+public import DifferentialGeometry.Topology.Embedding.CylinderCapRounding
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

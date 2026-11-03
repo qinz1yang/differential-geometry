@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Collar
-import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Collar
+public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,20 +12,20 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev Smooth.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Smooth.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Smooth.S2 := Metric.sphere (0 : Smooth.E3) 1
+abbrev Smooth.S3 := Metric.sphere (0 : Smooth.E4) 1
+abbrev Smooth.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+private local instance : Fact (Module.finrank ℝ Smooth.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ Smooth.E4 = 3 + 1) := ⟨by simp⟩
 
-variable (P : S3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
+variable (P : Smooth.S3) (a : Smooth.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Smooth.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
 
-private abbrev monodromyIsotopy : SphereMappingTorusIsotopy where
+abbrev monodromyIsotopy : SphereMappingTorusIsotopy where
   target := sphereSelfAttachmentMonodromy a
   isotopy := J.isotopy
   continuous_apply := J.continuous_apply
@@ -41,9 +45,9 @@ def sphereSelfAttachmentChartedSpace :
     (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
 
 theorem sphereSelfAttachmentLowerCollar_isLocalDiffeomorphAt
-    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : S2) :
+    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : Smooth.S2) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorphAt IC IC ∞ (sphereSelfAttachmentLowerCollar P a)
+    IsLocalDiffeomorphAt Smooth.IC Smooth.IC ∞ (sphereSelfAttachmentLowerCollar P a)
       (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
@@ -52,18 +56,18 @@ theorem sphereSelfAttachmentLowerCollar_isLocalDiffeomorphAt
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
   have hbase := DoubleCylinder.lowerSeam_isLocalDiffeomorph J'
   have hH := (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
+    (I := Smooth.IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq := sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam_eventually P a D hI h0 h1 hlow z
   exact IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
     (hcomp (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain))
 
 theorem sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt
-    (hJ : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
-    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : S2) :
+    (hJ : ContMDiff Smooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff Smooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : Smooth.S2) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorphAt IC IC ∞ (sphereSelfAttachmentUpperCollar P a)
+    IsLocalDiffeomorphAt Smooth.IC Smooth.IC ∞ (sphereSelfAttachmentUpperCollar P a)
       (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
@@ -72,7 +76,7 @@ theorem sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
   have hbase := DoubleCylinder.upperSeam_isLocalDiffeomorph J' hJ hJi
   have hH := (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
+    (I := Smooth.IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq := sphereSelfAttachmentReparametrizedHomeomorph_upperSeam_eventually P a D hI h0 h1 hupp z
   exact IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
@@ -80,41 +84,41 @@ theorem sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt
 
 theorem sphereSelfAttachment_isManifold :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsManifold IC ∞ (SphereSelfAttachment P a) := by
+    IsManifold Smooth.IC ∞ (SphereSelfAttachment P a) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
-  let _ : IsManifold IC ∞ (SphereMappingTorus J'.target) :=
+  let _ : IsManifold Smooth.IC ∞ (SphereMappingTorus J'.target) :=
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := IC) (n := ∞) (sphereMappingTorusHomeomorph J'.flatten)
+      (I := Smooth.IC) (n := ∞) (sphereMappingTorusHomeomorph J'.flatten)
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (DoubleCylinder.mappingTorusHomeomorph J'.target)
-  let _ : IsManifold IC ∞ (DoubleCylinder.Space J'.target) :=
+  let _ : IsManifold Smooth.IC ∞ (DoubleCylinder.Space J'.target) :=
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := IC) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+      (I := Smooth.IC) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
   exact DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-    (I := IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
+    (I := Smooth.IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
 
 def SphereSelfAttachmentDiffeomorph : Type :=
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  Diffeomorph IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞
+  Diffeomorph Smooth.IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞
 
 def sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle :
     SphereSelfAttachmentDiffeomorph P a D hI h0 h1 J hJtarget := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
-  let _ : IsManifold IC ∞ (SphereMappingTorus J'.target) :=
+  let _ : IsManifold Smooth.IC ∞ (SphereMappingTorus J'.target) :=
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := IC) (n := ∞) (sphereMappingTorusHomeomorph J'.flatten)
+      (I := Smooth.IC) (n := ∞) (sphereMappingTorusHomeomorph J'.flatten)
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (DoubleCylinder.mappingTorusHomeomorph J'.target)
-  let _ : IsManifold IC ∞ (DoubleCylinder.Space J'.target) :=
+  let _ : IsManifold Smooth.IC ∞ (DoubleCylinder.Space J'.target) :=
     DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := IC) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+      (I := Smooth.IC) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
   let F := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
+    (I := Smooth.IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm
   let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := IC) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
+    (I := Smooth.IC) (n := ∞) (DoubleCylinder.mappingTorusHomeomorph J'.target)
   exact (F.trans G).trans (sphereMappingTorusDiffeomorphSphereTwoTimesCircle J'.flatten)
 
 end DifferentialGeometry.Topology.Manifold

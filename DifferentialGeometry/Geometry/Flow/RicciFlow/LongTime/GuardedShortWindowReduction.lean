@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalWindowScalarBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -35,7 +36,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
-private local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
+local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 

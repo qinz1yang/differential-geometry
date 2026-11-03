@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.MetricSpace.PuncturedBall
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
+module
+
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import DifferentialGeometry.Topology.MetricSpace.PuncturedBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
+
+@[expose] public section
 
 open Set Topology
 

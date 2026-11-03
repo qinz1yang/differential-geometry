@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FinitePullbackSpray
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FinitePullbackSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
-private local instance curveFlowDual : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance curveFlowDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 theorem finite_curve_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)

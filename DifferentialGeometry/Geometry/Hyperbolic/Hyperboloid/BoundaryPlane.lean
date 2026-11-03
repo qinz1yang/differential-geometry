@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryEquiv
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryEquiv
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ variable (f g : C(Hyperboloid E3, Hyperboloid E3))
   (hnorth : boundaryMap f hf sphereNorthPole = sphereNorthPole)
 
 include hnorth in
-private theorem boundaryHomeomorph_nonpole_iff (ξ : Metric.sphere (0 : E3) 1) :
+theorem boundaryHomeomorph_nonpole_iff (ξ : Metric.sphere (0 : E3) 1) :
     ξ ≠ sphereNorthPole ↔ boundaryHomeomorphOfCoarseInverse f g hf hg hgf hfg ξ ≠ sphereNorthPole := by
   have hp : boundaryHomeomorphOfCoarseInverse f g hf hg hgf hfg sphereNorthPole = sphereNorthPole := hnorth
   constructor

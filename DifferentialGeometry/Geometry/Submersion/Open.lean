@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+
+@[expose] public section
 
 set_option autoImplicit false
 

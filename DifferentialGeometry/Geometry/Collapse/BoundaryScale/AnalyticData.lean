@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
-import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
-import DifferentialGeometry.Topology.MetricSpace.LipschitzEnvelope
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
+public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzEnvelope
+
+@[expose] public section
 
 set_option autoImplicit false
 

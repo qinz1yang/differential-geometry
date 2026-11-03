@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

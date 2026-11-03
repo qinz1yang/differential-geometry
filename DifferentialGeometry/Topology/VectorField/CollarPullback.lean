@@ -1,8 +1,21 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Compactness.Strip
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.FiniteZeros
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Compactness.Strip
+public import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
+public import DifferentialGeometry.Topology.VectorField.FiniteZeros
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace

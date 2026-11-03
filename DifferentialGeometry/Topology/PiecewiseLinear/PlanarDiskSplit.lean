@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
+
+@[expose] public section
 
 open Set
 

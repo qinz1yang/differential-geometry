@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+
+@[expose] public section
 
 noncomputable section
 

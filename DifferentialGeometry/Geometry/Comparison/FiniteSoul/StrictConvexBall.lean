@@ -1,8 +1,14 @@
-import Mathlib.Analysis.Convex.Deriv
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SecondSlotDerivative
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SecondSlotDerivative
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

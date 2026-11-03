@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelope
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.ScalarSmoothing
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelope
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.ScalarSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

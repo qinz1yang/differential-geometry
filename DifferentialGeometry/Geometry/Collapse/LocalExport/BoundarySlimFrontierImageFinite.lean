@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEquality
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEquality
+
+@[expose] public section
 
 set_option autoImplicit false
 

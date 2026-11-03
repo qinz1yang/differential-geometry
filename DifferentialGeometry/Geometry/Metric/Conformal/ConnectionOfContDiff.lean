@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszul
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Geometry.Metric.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszul
+public import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+public import DifferentialGeometry.Geometry.Metric.Evaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

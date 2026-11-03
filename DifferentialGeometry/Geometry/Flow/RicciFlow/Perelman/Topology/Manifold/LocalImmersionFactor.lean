@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

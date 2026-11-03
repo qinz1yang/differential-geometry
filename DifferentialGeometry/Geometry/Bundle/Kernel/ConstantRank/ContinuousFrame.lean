@@ -1,12 +1,16 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
+
+@[expose] public section
 
 open Set
 

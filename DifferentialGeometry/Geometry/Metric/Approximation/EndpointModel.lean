@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

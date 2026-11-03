@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

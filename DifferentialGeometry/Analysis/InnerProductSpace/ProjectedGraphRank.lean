@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjointRankMargin
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjointRankMargin
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped InnerProductSpace

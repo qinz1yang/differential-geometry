@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Geometry.Curvature.IndexFormAlgebraGE
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Geometry.Curvature.IndexFormAlgebraGE
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

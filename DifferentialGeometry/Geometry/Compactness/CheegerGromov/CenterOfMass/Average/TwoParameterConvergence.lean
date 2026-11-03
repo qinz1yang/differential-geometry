@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Convergence
-import DifferentialGeometry.Topology.Filter.FiniteTail
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Convergence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 set_option autoImplicit false

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dual.Basis
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Dual.Basis
+
+@[expose] public section
 
 noncomputable section
 

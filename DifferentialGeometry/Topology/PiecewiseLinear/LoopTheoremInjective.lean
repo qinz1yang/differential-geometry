@@ -3,21 +3,25 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Instances.ENat
-import Mathlib.Topology.MetricSpace.PartitionOfUnity
-import Mathlib.Topology.NatEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremStatement
-import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.NatEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremStatement
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

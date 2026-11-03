@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.Normed.Module.Ball.Action
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.ProjectiveSpace.Topology
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.Normed.Module.Ball.Action
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.ProjectiveSpace.Topology
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +20,7 @@ namespace DifferentialGeometry.ProjectiveSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℝ E] in
-private theorem sphere_ne_zero (x : sphere (0 : E) 1) : (x : E) ≠ 0 := by
+theorem sphere_ne_zero (x : sphere (0 : E) 1) : (x : E) ≠ 0 := by
   intro hx
   have h := mem_sphere_zero_iff_norm.mp x.prop
   simp [hx] at h

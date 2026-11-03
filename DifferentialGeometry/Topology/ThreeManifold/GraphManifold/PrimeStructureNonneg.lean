@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureSideData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinite
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureSideData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

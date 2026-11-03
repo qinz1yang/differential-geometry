@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
+
+@[expose] public section
 
 set_option autoImplicit false
 

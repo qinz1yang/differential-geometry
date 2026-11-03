@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
-import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
+module
+
+public import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

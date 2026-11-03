@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

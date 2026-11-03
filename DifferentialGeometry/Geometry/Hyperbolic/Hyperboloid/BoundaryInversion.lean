@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneAffine
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneAffine
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
+
+@[expose] public section
 
 noncomputable section
 

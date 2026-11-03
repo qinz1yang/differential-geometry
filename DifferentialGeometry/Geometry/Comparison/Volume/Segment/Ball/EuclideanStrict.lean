@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigidity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigidity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -28,8 +32,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance EuclideanStrict.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance EuclideanStrict.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -1,5 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

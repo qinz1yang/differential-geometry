@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeComposition
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeComposition
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal

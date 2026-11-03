@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.Poincare
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Poincare
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

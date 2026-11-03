@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
+
+@[expose] public section
 
 set_option autoImplicit false
 

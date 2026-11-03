@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open scoped Topology ENNReal MeasureTheory
 open Set Filter Metric

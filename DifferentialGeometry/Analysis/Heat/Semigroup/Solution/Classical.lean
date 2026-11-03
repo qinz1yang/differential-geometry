@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Strong
+module
+
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Strong
+
+@[expose] public section
 
 noncomputable section
 

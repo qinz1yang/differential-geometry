@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Pi
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

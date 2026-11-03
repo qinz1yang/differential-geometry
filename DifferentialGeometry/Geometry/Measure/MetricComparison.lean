@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance MetricComparison.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_apply_le_of_inner_le

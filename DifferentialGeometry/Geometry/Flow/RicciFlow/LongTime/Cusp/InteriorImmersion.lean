@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileInteriorRank
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileInteriorRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

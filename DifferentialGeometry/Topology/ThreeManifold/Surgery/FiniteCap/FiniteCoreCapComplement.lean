@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentLabel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentLabel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

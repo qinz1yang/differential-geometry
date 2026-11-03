@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
-import DifferentialGeometry.Geometry.Metric.LoopDistanceContinuity
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
+public import DifferentialGeometry.Geometry.Metric.LoopDistanceContinuity
+
+@[expose] public section
 
 noncomputable section
 

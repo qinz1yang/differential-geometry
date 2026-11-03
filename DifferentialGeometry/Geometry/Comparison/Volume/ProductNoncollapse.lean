@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
-import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
-import DifferentialGeometry.Geometry.Metric.Product.ProductVolume
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
+public import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
+public import DifferentialGeometry.Geometry.Metric.Product.ProductVolume
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -33,9 +35,9 @@ private local instance productNoncollapseMeasurableN : MeasurableSpace N := bore
 private local instance productNoncollapseBorelN : BorelSpace N := ⟨rfl⟩
 private local instance productNoncollapseMeasurableM : MeasurableSpace M := borel M
 private local instance productNoncollapseBorelM : BorelSpace M := ⟨rfl⟩
-private local instance productNoncollapseC1N : IsManifold I 1 N :=
+local instance productNoncollapseC1N : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance productNoncollapseC1M : IsManifold (𝓡 2) 1 M :=
+local instance productNoncollapseC1M : IsManifold (𝓡 2) 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance productNoncollapseC1Cover :
     IsManifold I 1 (UniversalCover N) := IsManifold.of_le (n := ∞) (by decide)

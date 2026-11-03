@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+
+@[expose] public section
 
 noncomputable section
 

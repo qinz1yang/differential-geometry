@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornDistanceLevel
-import DifferentialGeometry.Geometry.Metric.Distance.SeparatingMinimizer
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornDistanceLevel
+public import DifferentialGeometry.Geometry.Metric.Distance.SeparatingMinimizer
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

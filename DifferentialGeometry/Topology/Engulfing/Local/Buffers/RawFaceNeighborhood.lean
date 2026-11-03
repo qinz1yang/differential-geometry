@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeStatic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeStatic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -129,17 +132,17 @@ open OrientedThreeStage.IncomingSlab
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-private theorem nominal_small_P6M {μ r δ ρ δ' ρ' : ℝ} (hμ : 0 < μ) (h : r < δ ^ 2 * ρ)
+theorem nominal_small_P6M {μ r δ ρ δ' ρ' : ℝ} (hμ : 0 < μ) (h : r < δ ^ 2 * ρ)
     (hd : δ' = δ) (hn : ρ' = ρ / Real.sqrt μ) : r / Real.sqrt μ < δ' ^ 2 * ρ' := by
   rw [hd, hn, mul_div_assoc']
   exact div_lt_div_of_pos_right h (Real.sqrt_pos.mpr hμ)
 
-private theorem nominal_time_P6M {μ r T : ℝ} (hμ : 0 < μ) (h : r ^ 2 ≤ T) :
+theorem nominal_time_P6M {μ r T : ℝ} (hμ : 0 < μ) (h : r ^ 2 ≤ T) :
     (r / Real.sqrt μ) ^ 2 ≤ T / μ := by
   rw [div_pow, Real.sq_sqrt hμ.le]
   exact div_le_div_of_nonneg_right h hμ.le
 
-private theorem scale_eq_P6M {μ n r n' : ℝ} (hμ : 0 < μ) (hn' : n' = μ * n)
+theorem scale_eq_P6M {μ n r n' : ℝ} (hμ : 0 < μ) (hn' : n' = μ * n)
     (h : n = (r ^ 2)⁻¹) : n' = ((r / Real.sqrt μ) ^ 2)⁻¹ := by
   rw [hn', h, div_pow, Real.sq_sqrt hμ.le, inv_div, div_eq_mul_inv]
 
@@ -153,7 +156,7 @@ private theorem le_protected_P6M {μ S S' ρ ρ' : ℝ} (hμ : 0 < μ) (h1 : S' 
   rw [h1, hp, div_pow, Real.sq_sqrt hμ.le, inv_div, div_eq_mul_inv]
   exact mul_le_mul_of_nonneg_left h hμ.le
 
-private theorem abs_div_rescale_P6M {μ s n s' n' C : ℝ} (hμ : 0 < μ) (hs : s' = μ * s)
+theorem abs_div_rescale_P6M {μ s n s' n' C : ℝ} (hμ : 0 < μ) (hs : s' = μ * s)
     (hn : n' = μ * n) (h : |s / n - 1| ≤ C) : |s' / n' - 1| ≤ C := by
   rw [hs, hn, mul_div_mul_left _ _ hμ.ne']
   exact h

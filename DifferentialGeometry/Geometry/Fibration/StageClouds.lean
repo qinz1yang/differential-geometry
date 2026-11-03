@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
-import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
-import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
-import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
+public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
+public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

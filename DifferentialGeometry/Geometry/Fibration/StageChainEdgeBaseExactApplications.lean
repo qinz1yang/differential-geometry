@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
-import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
-import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
+public import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+
+@[expose] public section
 
 noncomputable section
 
@@ -148,8 +150,20 @@ theorem exists_edgeBase_exact_row_dihedralTiny (Kj : ℕ) :
         type_of% (C.toStageChainWithPlanes.edgeBase_exact_row (by norm_num : (2 : ℝ) ≤ 1200)) := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, _⟩ :=
     exists_dihedralTiny_chain Kj
-  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, rfl, rfl, rfl,
+  refine ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ?_, ?_, ?_,
     C.toStageChainWithPlanes.edgeBase_exact_row (by norm_num : (2 : ℝ) ≤ 1200)⟩
+  · apply Set.eq_empty_iff_forall_notMem.mpr
+    intro p hp
+    exact dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le h) (by decide) p
+      ((dihedralRowZ β₂ γc Lmax σs ζ h).circle.centres_subset hp)
+  · apply Set.eq_empty_iff_forall_notMem.mpr
+    intro p hp
+    exact dihedralTiny_not_isEdgePoint (by norm_num) p
+      ((dihedralRowZ β₂ γc Lmax σs ζ h).edge.strong p hp)
+  · apply Set.eq_empty_iff_forall_notMem.mpr
+    intro p hp
+    exact dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le h) (by decide) p
+      ((dihedralRowZ β₂ γc Lmax σs ζ h).slim.centres_subset hp).1
 
 end Dihedral
 

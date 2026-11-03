@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.SublevelInvariance
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.TimeLift
+module
+
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.SublevelInvariance
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.TimeLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

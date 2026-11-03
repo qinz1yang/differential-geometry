@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.LinearMap
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

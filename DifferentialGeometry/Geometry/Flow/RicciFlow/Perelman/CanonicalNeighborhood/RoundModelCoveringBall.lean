@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelDistanceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelDistanceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

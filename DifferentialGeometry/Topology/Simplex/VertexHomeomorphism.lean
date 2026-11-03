@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Simplex.VertexMap
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Simplex.VertexMap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

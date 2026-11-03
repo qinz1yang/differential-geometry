@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Exponential.Trivialization
-import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
-import DifferentialGeometry.Geometry.Exponential.ScaledFamily
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Trivialization
+public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
+public import DifferentialGeometry.Geometry.Exponential.ScaledFamily
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal

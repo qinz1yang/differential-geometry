@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactWholeGauge
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactWholeGauge
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

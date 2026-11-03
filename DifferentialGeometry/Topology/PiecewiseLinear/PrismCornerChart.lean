@@ -3,25 +3,29 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.Calculus.ContDiff.WithLp
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.CategoryTheory.Adhesive.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import Mathlib.CategoryTheory.Limits.Types.Pushouts
-import DifferentialGeometry.Topology.Manifold.CornerRounding
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import DifferentialGeometry.Topology.Manifold.CornerRounding
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold ContDiff

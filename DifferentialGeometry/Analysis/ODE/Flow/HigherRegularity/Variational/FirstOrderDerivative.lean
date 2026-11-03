@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Analysis.ODE.Flow.Defs
+
+@[expose] public section
 
 noncomputable section
 

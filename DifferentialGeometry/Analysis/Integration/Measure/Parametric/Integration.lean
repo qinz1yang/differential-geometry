@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Integration.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem map_withDensity_paramDensity

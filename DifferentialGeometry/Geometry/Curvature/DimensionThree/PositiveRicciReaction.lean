@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.Realization
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalBasis
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.PinchingReaction
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.Realization
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalBasis
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PinchingReaction
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow

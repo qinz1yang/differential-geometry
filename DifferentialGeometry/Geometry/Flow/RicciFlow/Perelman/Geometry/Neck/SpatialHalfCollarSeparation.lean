@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.DisjointSphereAnnulus
-import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.DisjointSphereAnnulus
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

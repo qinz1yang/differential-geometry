@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.RegularSublevel
-import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
-import DifferentialGeometry.Geometry.Curvature.ModelChange
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Operator.ModelChange
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.RegularSublevel
+public import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
+public import DifferentialGeometry.Geometry.Curvature.ModelChange
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Geometry.Operator.ModelChange
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
-import DifferentialGeometry.Topology.Manifold.Submersion
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
+public import DifferentialGeometry.Topology.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

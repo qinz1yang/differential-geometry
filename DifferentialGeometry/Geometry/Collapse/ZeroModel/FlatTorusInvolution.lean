@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusDescent
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolutionLattice
-import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusDescent
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolutionLattice
+public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

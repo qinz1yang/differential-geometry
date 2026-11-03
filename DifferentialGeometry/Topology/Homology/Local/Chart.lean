@@ -1,5 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+public import Mathlib.Data.Num.ZNum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

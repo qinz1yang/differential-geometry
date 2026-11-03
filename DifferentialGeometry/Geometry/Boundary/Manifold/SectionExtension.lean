@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceReflection
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceReflection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

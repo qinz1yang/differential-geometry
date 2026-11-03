@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+
+@[expose] public section
 
 set_option autoImplicit false
 

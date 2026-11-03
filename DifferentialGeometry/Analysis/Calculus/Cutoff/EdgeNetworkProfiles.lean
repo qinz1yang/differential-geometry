@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
-import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+public import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

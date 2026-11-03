@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+
+@[expose] public section
 
 noncomputable section
 

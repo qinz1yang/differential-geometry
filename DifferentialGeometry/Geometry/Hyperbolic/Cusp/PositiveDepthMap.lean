@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Topology.Manifold.HalfLine
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

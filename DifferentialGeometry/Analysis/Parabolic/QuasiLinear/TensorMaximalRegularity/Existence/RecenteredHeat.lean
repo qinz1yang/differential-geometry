@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.FiniteProductL2
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.RecenteredTame
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionFinite
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.FiniteProductL2
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.RecenteredTame
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionFinite
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
+
+@[expose] public section
 
 namespace Real
 
@@ -76,7 +80,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-private abbrev VectorHs (g : SmoothRiemannianMetric I M) (ι : Type*) (r s : ℕ) (a : ℝ) :=
+abbrev VectorHs (g : SmoothRiemannianMetric I M) (ι : Type*) (r s : ℕ) (a : ℝ) :=
   PiLp 2 (fun _ : ι => TensorHs g r s a)
 
 theorem exists_heatDuhamelVectorEvolution_of_tame_timeL2

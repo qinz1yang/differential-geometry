@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Analysis.Calculus.NoCrossing
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Analysis.Calculus.NoCrossing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

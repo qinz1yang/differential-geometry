@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Algebra.BigOperators.WithTop
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Algebra.BigOperators.WithTop
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 set_option autoImplicit false
 

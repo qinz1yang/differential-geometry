@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 open scoped ContDiff Manifold NNReal
 
@@ -167,7 +171,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {f : E → E} {C : ℝ≥0}
 
 omit [CompleteSpace E] in
-private theorem lipschitzWith_smoothTransition_smul (hlip : LipschitzWith C f) (t : ℝ) :
+theorem lipschitzWith_smoothTransition_smul (hlip : LipschitzWith C f) (t : ℝ) :
     LipschitzWith C (fun x => Real.smoothTransition t • f x) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y

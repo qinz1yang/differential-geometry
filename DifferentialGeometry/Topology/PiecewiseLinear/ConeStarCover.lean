@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeFanCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleRelBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeFanCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleRelBoundary
+
+@[expose] public section
 
 open Set
 

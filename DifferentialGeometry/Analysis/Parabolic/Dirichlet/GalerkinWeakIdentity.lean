@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,22 +21,22 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev GalerkinWeakIdentity.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 theorem dirichletGalerkin_integrated_weak_identity
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (GalerkinWeakIdentity.I_half n) M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
-      (I := I_half n) (M := M) D}
+      (I := GalerkinWeakIdentity.I_half n) (M := M) D}
     (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
-      (I := I_half n) (M := M) D G.metric)
+      (I := GalerkinWeakIdentity.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     {ι : Type*} [Fintype ι]
     (φ : ι → SmoothScalarDirichlet q)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮GalerkinWeakIdentity.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (GalerkinWeakIdentity.I_half n) : M → Type _)⟯)
     (a : ℝ → ℝ)
     {γ : ℝ → EuclideanSpace ℝ ι}
     (hγcont : ContinuousOn γ (Icc (0 : ℝ) T))

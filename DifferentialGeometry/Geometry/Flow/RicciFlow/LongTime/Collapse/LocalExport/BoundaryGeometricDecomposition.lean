@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryToriRimProduct
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCuspFrontFibreSublevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesWithGeometricExports
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryToriRimProduct
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCuspFrontFibreSublevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
+
+@[expose] public section
 
 set_option autoImplicit false
 

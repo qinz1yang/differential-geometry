@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.BufferedBall
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
-import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.BufferedBall
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
+public import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

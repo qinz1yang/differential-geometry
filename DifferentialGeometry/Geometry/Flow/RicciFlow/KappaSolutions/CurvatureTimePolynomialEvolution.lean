@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Components.Basic
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

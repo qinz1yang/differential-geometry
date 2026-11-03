@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Piece
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Cover
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Piece
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Cover
+
+@[expose] public section
 
 noncomputable section
 

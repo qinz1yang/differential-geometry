@@ -1,19 +1,45 @@
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Basic
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.EndomorphismNaturality
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
-import DifferentialGeometry.Geometry.TensorField.Alternating.Section
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+public import DifferentialGeometry.Geometry.TensorField.Alternating.Section
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -47,7 +73,7 @@ noncomputable local instance twoFormFiniteDimensionalSmoothness (x : M) :
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
     (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
 
-private def curvatureOperatorInterleave : Fin 6 ≃ Fin 6 :=
+def curvatureOperatorInterleave : Fin 6 ≃ Fin 6 :=
   Equiv.ofBijective ![0, 2, 4, 5, 1, 3] (by decide)
 
 private def curvatureOperatorSlotEquiv {Idx : Type*} :
@@ -81,7 +107,7 @@ private theorem sum_curvatureOperatorSlotEquiv
   rw [Fintype.sum_prod_type]
   rfl
 
-private noncomputable def curvatureOperatorContractedTensorAt
+noncomputable def curvatureOperatorContractedTensorAt
     (g : SmoothRiemannianMetric I M) (x : M)
     (A : Tensor0SSpace 4 I x)
     (a : TangentSpace I x [⋀^Fin 2]→L[Real] Real) :
@@ -334,7 +360,7 @@ private theorem curvatureOperatorContractedFormAt_toMultilinear
         (curvatureOperatorContractedTensorAt (I := I) g x A a) :=
   rfl
 
-private noncomputable def twoFormTensorSection
+noncomputable def twoFormTensorSection
     (a : AlternatingSection Real E I (TangentSpace I : M → Type _) ∞ 2) :
     Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 2 := by
   letI := tensor0SBundleTopology (I := I) (M := M) 2

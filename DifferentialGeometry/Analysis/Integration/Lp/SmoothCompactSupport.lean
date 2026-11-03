@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Measure.Regular
+module
+
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Measure.Regular
+
+@[expose] public section
 
 noncomputable section
 

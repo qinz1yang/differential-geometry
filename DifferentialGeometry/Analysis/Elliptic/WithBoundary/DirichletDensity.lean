@@ -1,18 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Measure.Boundary
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+public import DifferentialGeometry.Analysis.Integration.Measure.Boundary
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev DirichletDensity.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -43,31 +36,31 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem denseRange_smoothToLpDirichlet
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletDensity.I_half n) M) :
     DenseRange (smoothToLpDirichlet g) := by
   classical
-  let μ : Measure M := riemannianVolumeMeasure (I := I_half n) (M := M) g
+  let μ : Measure M := riemannianVolumeMeasure (I := DirichletDensity.I_half n) (M := M) g
   have : IsFiniteMeasure μ := by
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I_half n) (M := M) g
+      (I := DirichletDensity.I_half n) (M := M) g
   have : IsFiniteMeasureOnCompacts μ := by
     exact riemannianVolumeMeasure_isFiniteMeasureOnCompacts
-      (I := I_half n) (M := M) g
+      (I := DirichletDensity.I_half n) (M := M) g
   have : IsLocallyFiniteMeasure μ := by
     exact riemannianVolumeMeasure_isLocallyFiniteMeasure
-      (I := I_half n) (M := M) g
+      (I := DirichletDensity.I_half n) (M := M) g
   have : μ.Regular := by
-    exact riemannianVolumeMeasure_regular (I := I_half n) (M := M) g
+    exact riemannianVolumeMeasure_regular (I := DirichletDensity.I_half n) (M := M) g
   change Dense (Set.range (smoothToLpDirichlet g))
   rw [Metric.dense_iff]
   intro u r hr
   have hr2 : 0 < r / 2 := by linarith
   obtain ⟨f, hf_compact, huf⟩ :=
     DifferentialGeometry.Integral.L2.compactlySupportedSmoothFunctions_denseRange_in_Lp
-      (I := I_half n) (M := M) g (p := 2) (by norm_num) (by norm_num) u hr2
+      (I := DirichletDensity.I_half n) (M := M) g (p := 2) (by norm_num) (by norm_num) u hr2
   let fLp : Lp ℝ 2 μ :=
     (DifferentialGeometry.Integral.L2.compactlySupportedSmoothFunctions_memLp
-      (I := I_half n) (M := M) (p := 2) g hf_compact).toLp (f : M → ℝ)
+      (I := DirichletDensity.I_half n) (M := M) (p := 2) g hf_compact).toLp (f : M → ℝ)
   obtain ⟨C, hC⟩ := f.contMDiff.continuous.bounded_above_of_compact_support hf_compact
   let B : ℝ := max C 0 + 1
   have hB_pos : 0 < B := by
@@ -88,14 +81,14 @@ theorem denseRange_smoothToLpDirichlet
     exact (ENNReal.ofReal_pos.mpr hδ_pos).ne'
   have hq_sq_ne : q ^ (2 : ℝ) ≠ 0 := by
     simp [hq_ne]
-  have hinter_meas : MeasurableSet ((I_half n).interior M) :=
-    ((I_half n).isOpen_interior (n := ∞) (by simp)).measurableSet
+  have hinter_meas : MeasurableSet ((DirichletDensity.I_half n).interior M) :=
+    ((DirichletDensity.I_half n).isOpen_interior (n := ∞) (by simp)).measurableSet
   obtain ⟨K, hK_int, hK_compact, hμ_small⟩ :=
     hinter_meas.exists_isCompact_sdiff_lt
-      (measure_ne_top μ ((I_half n).interior M)) hq_sq_ne
+      (measure_ne_top μ ((DirichletDensity.I_half n).interior M)) hq_sq_ne
   obtain ⟨χ, hχ_smooth, -, hχ_one, hχ_support, hχ_range⟩ :=
-    DifferentialGeometry.Analysis.exists_mfd_bump (I := I_half n) (M := M) hK_compact
-      ((I_half n).isOpen_interior (n := ∞) (by simp)) hK_int
+    DifferentialGeometry.Analysis.exists_mfd_bump (I := DirichletDensity.I_half n) (M := M) hK_compact
+      ((DirichletDensity.I_half n).isOpen_interior (n := ∞) (by simp)) hK_int
   let v : SmoothScalarDirichlet g :=
     { toFun := fun x => χ x * (f : M → ℝ) x
       smooth := hχ_smooth.mul f.contMDiff
@@ -105,15 +98,15 @@ theorem denseRange_smoothToLpDirichlet
     exact v.memLp_two
   have hf_memLp : MemLp (f : M → ℝ) 2 μ := by
     exact DifferentialGeometry.Integral.L2.compactlySupportedSmoothFunctions_memLp
-      (I := I_half n) (M := M) (p := 2) g hf_compact
-  let S : Set M := (I_half n).interior M \ K
+      (I := DirichletDensity.I_half n) (M := M) (p := 2) g hf_compact
+  let S : Set M := (DirichletDensity.I_half n).interior M \ K
   have hS_meas : MeasurableSet S :=
     hinter_meas.diff hK_compact.isClosed.measurableSet
-  have hboundary_zero : μ ((I_half n).boundary M) = 0 := by
-    exact riemannianVolumeMeasure_boundary_eq_zero (I := I_half n) g
-  have hae_interior : ∀ᵐ x ∂μ, x ∈ (I_half n).interior M := by
+  have hboundary_zero : μ ((DirichletDensity.I_half n).boundary M) = 0 := by
+    exact riemannianVolumeMeasure_boundary_eq_zero (I := DirichletDensity.I_half n) g
+  have hae_interior : ∀ᵐ x ∂μ, x ∈ (DirichletDensity.I_half n).interior M := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hboundary_zero] with x hx
-    rw [← (I_half n).compl_boundary]
+    rw [← (DirichletDensity.I_half n).compl_boundary]
     exact hx
   have hpoint : ∀ᵐ x ∂μ,
       ‖(f : M → ℝ) x - v.toFun x‖ ≤ ‖S.indicator (fun _ : M => B) x‖ := by
@@ -188,7 +181,7 @@ theorem denseRange_smoothToLpDirichlet
     _ = r := by ring
 
 theorem denseRange
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletDensity.I_half n) M) :
     DenseRange (H1ComplDirichletToLp g) := by
   apply DenseRange.of_comp (g := smoothToH1ComplDirichlet g)
   convert denseRange_smoothToLpDirichlet g using 1
@@ -196,7 +189,7 @@ theorem denseRange
   exact H1ComplDirichletToLp_smoothToH1ComplDirichlet g f
 
 theorem resolventDirichlet_injective
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletDensity.I_half n) M) :
     Function.Injective (resolventDirichlet g) := by
   intro f h hfh
   apply sub_eq_zero.mp

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterSmallParameterBounds
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStd
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainThresholds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

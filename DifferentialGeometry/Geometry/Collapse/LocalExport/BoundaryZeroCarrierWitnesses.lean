@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrierMetric
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrierMetric
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Connected.FiniteClosedCover
+module
+
+public import DifferentialGeometry.Topology.Connected.FiniteClosedCover
+
+@[expose] public section
 
 open Set
 

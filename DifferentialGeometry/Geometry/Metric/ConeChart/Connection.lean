@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Pow
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 

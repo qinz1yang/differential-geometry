@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
-import Mathlib.Analysis.Complex.Trigonometric
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 set_option autoImplicit false
 

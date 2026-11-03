@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
+
+@[expose] public section
 
 noncomputable section
 

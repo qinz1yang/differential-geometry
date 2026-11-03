@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimBundle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

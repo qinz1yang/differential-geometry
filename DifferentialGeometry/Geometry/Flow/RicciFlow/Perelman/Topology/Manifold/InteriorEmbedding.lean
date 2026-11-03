@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

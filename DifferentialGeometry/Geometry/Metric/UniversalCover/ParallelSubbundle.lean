@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
+
+@[expose] public section
 
 open Set Filter Bundle
 open scoped Topology ContDiff Manifold
@@ -77,7 +81,7 @@ private theorem contMDiffAt_lift_tangent_section
     _ = (trivializationAt E (TangentSpace I : M → Type _) (proj a)
           ⟨proj x, s (proj x)⟩).2 := hBase
 
-private theorem contMDiff_lift_tangent_section
+theorem contMDiff_lift_tangent_section
     (s : ∀ x : M, TangentSpace I x)
     (hs : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x (s x))) :

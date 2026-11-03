@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleAdjacency
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleAdjacency
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+
+@[expose] public section
 
 open Set Topology
 

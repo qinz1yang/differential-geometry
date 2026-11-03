@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.TransferField
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Exponential.TransferField
+
+@[expose] public section
 
 set_option autoImplicit false
 

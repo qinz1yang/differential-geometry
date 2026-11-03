@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialSublevelIsotopy
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialSublevelIsotopy
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

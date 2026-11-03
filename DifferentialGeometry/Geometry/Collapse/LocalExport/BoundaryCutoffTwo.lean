@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

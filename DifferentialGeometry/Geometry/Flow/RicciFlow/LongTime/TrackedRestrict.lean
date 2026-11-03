@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSurvivor
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSurvivor
+
+@[expose] public section
 
 set_option autoImplicit false
 

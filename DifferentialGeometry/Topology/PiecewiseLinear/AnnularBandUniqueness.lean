@@ -1,7 +1,11 @@
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.GroupTheory.PushoutI
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+module
+
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.GroupTheory.PushoutI
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+
+@[expose] public section
 
 open Set
 

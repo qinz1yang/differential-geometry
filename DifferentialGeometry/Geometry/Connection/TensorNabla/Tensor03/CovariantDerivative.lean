@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Tensoriality
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Tensoriality
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

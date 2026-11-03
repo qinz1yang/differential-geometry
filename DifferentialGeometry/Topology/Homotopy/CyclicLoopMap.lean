@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
-import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+public import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

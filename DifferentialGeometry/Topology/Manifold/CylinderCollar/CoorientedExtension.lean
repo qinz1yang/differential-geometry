@@ -1,6 +1,34 @@
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalExtension
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalSign
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalExtension
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalSign
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,18 +38,18 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev CoorientedExtension.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 theorem exists_signed_supported_collar_extension
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (η : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (hη : sphereDiffeomorphDegree η = 1)
-    (hsource : ∀ p : S2, (p, 0) ∈ A.source)
-    (hzero : ∀ p : S2, A (p, 0) = (η p, 0))
+    (η : CoorientedExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ CoorientedExtension.S2) (hη : sphereDiffeomorphDegree η = 1)
+    (hsource : ∀ p : CoorientedExtension.S2, (p, 0) ∈ A.source)
+    (hzero : ∀ p : CoorientedExtension.S2, A (p, 0) = (η p, 0))
     (l u : ℝ) (hl : l < 0) (hu : 0 < u) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
       ∃ r : ℝ, 0 < r ∧ ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
         (∀ q : SphereCylinder, |q.2| ≤ r → (q.1, σ * q.2) ∈ A.source ∧ F q = A (q.1, σ * q.2)) ∧
-        (∀ p : S2, F (p, 0) = (η p, 0)) ∧
+        (∀ p : CoorientedExtension.S2, F (p, 0) = (η p, 0)) ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   obtain ⟨σ, hσ, hpos⟩ := exists_constant_axial_sign A hsource (fun p => congrArg Prod.snd (hzero p))
@@ -30,14 +58,14 @@ theorem exists_signed_supported_collar_extension
     Diffeomorph.fiberwiseAffine (fun _ => 0) (fun _ => σ)
       contMDiff_const contMDiff_const (fun _ => hσne)
   let B := D.toPartialDiffeomorph.trans A
-  have hBs (p : S2) : (p, (0 : ℝ)) ∈ B.source := by
+  have hBs (p : CoorientedExtension.S2) : (p, (0 : ℝ)) ∈ B.source := by
     refine ⟨mem_univ _, ?_⟩
     change (p, 0 + σ * 0) ∈ A.source
     simpa only [mul_zero, add_zero] using hsource p
-  have hB0 (p : S2) : B (p, 0) = (η p, 0) := by
+  have hB0 (p : CoorientedExtension.S2) : B (p, 0) = (η p, 0) := by
     change A (p, 0 + σ * 0) = _
     simpa only [mul_zero, add_zero] using hzero p
-  have hBp (p : S2) : 0 < deriv (fun t => (B (p, t)).2) 0 := by
+  have hBp (p : CoorientedExtension.S2) : 0 < deriv (fun t => (B (p, t)).2) 0 := by
     have hf : DifferentiableAt ℝ (fun t => (A (p, t)).2) 0 := by
       have hm := (A.contMDiffOn_toFun.contMDiffAt (A.open_source.mem_nhds (hsource p))).comp 0
         (contMDiffAt_const.prodMk contMDiffAt_id)
@@ -65,19 +93,19 @@ theorem exists_signed_supported_collar_extension
 
 theorem exists_signed_supported_compact_collar_extension
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (η : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (hη : sphereDiffeomorphDegree η = 1)
+    (η : CoorientedExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ CoorientedExtension.S2) (hη : sphereDiffeomorphDegree η = 1)
     {r R l u : ℝ} (hr : 0 < r) (hrR : r < R) (hlR : l < -R) (hRu : R < u)
     (hsource : univ ×ˢ Icc (-R) R ⊆ A.source)
-    (hzero : ∀ p : S2, A (p,0) = (η p,0))
+    (hzero : ∀ p : CoorientedExtension.S2, A (p,0) = (η p,0))
     (himage : A '' (univ ×ˢ Icc (-R) R) ⊆ univ ×ˢ Ioo l u) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
       ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
         (∀ q : SphereCylinder, |q.2| ≤ r → F q = A (q.1,σ * q.2)) ∧
-        (∀ p : S2, F (p,0) = (η p,0)) ∧
+        (∀ p : CoorientedExtension.S2, F (p,0) = (η p,0)) ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   have hR : 0 < R := hr.trans hrR
-  have hz (p : S2) : (p,(0 : ℝ)) ∈ A.source :=
+  have hz (p : CoorientedExtension.S2) : (p,(0 : ℝ)) ∈ A.source :=
     hsource ⟨mem_univ _,by constructor <;> linarith⟩
   obtain ⟨σ,hσ,ε,hε,G,hG,hGzero,K₀,hK₀,hK₀band,hGfix,_⟩ :=
     exists_signed_supported_collar_extension A η hη hz hzero l u (by linarith) (by linarith)

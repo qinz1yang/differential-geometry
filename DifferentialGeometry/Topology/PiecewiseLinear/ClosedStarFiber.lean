@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeFiber
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
+
+@[expose] public section
 
 open Set
 

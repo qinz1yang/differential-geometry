@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
-import DifferentialGeometry.Geometry.Metric.CkCloseness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
+public import DifferentialGeometry.Geometry.Metric.CkCloseness
+
+@[expose] public section
 
 set_option autoImplicit false
 

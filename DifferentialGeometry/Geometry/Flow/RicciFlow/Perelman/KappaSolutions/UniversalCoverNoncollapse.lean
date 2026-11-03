@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CoverBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,9 +35,9 @@ private local instance coverNoncollapseLiftMeasurable :
     MeasurableSpace (UniversalCover M) := borel (UniversalCover M)
 private local instance coverNoncollapseLiftBorel :
     BorelSpace (UniversalCover M) := ⟨rfl⟩
-private local instance coverNoncollapseC1 : IsManifold I 1 M :=
+local instance coverNoncollapseC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance coverNoncollapseLiftC1 :
+local instance coverNoncollapseLiftC1 :
     IsManifold I 1 (UniversalCover M) := IsManifold.of_le (n := ∞) (by decide)
 
 theorem universalCover_tensor_noncollapsed

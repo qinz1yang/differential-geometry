@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensor00Scalar
@@ -34,11 +38,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance FixedFieldThirdOrder.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma secondCovDeriv_section_contMDiff' (g : SmoothRiemannianMetric I M) (k : ℕ)
+lemma secondCovDeriv_section_contMDiff' (g : SmoothRiemannianMetric I M) (k : ℕ)
     {T : Π b : M, TensorRSSpace 0 k I b}
     (hT : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 k ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel 0 k ℝ E)

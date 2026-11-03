@@ -1,6 +1,75 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Topology.MetricSpace.UniformInnerProduct
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Topology.MetricSpace.UniformInnerProduct
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Basic
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Holder
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.MeasureTheory.Function.L2Space
+import all Mathlib.MeasureTheory.Function.LpSpace.Complete
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.Compactness.Paracompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -34,31 +103,31 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance AbstractChartPullCutoff.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private def pouWeightTsupport (α : M) : Set M :=
+def pouWeightTsupport (α : M) : Set M :=
   tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma pouWeightTsupport_isCompact (α : M) :
+lemma pouWeightTsupport_isCompact (α : M) :
     IsCompact (pouWeightTsupport (I := I) (M := M) α) :=
   (isClosed_tsupport _).isCompact
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouWeightTsupport_subset_source (α : M) :
+lemma pouWeightTsupport_subset_source (α : M) :
     pouWeightTsupport (I := I) (M := M) α ⊆ (chartAt H α).source :=
   DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
 
-private def cutoffKernelSet (α : M) : Set M :=
+def cutoffKernelSet (α : M) : Set M :=
   (exists_compact_closed_between (pouWeightTsupport_isCompact (I := I) (M := M) α)
     (chartAt H α).open_source
     (pouWeightTsupport_subset_source (I := I) (M := M) α)).choose
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffKernelSet_isCompact (α : M) :
+lemma cutoffKernelSet_isCompact (α : M) :
     IsCompact (cutoffKernelSet (I := I) (M := M) α) :=
   (exists_compact_closed_between (pouWeightTsupport_isCompact (I := I) (M := M) α)
     (chartAt H α).open_source
@@ -72,7 +141,7 @@ private lemma cutoffKernelSet_isClosed (α : M) :
     (pouWeightTsupport_subset_source (I := I) (M := M) α)).choose_spec.2.1
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma pouWeightTsupport_subset_interior_cutoffKernelSet (α : M) :
+lemma pouWeightTsupport_subset_interior_cutoffKernelSet (α : M) :
     pouWeightTsupport (I := I) (M := M) α ⊆
       interior (cutoffKernelSet (I := I) (M := M) α) :=
   (exists_compact_closed_between (pouWeightTsupport_isCompact (I := I) (M := M) α)
@@ -798,7 +867,7 @@ lemma cutoffComponentEuclid_eLpNorm_le_uniform
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentEuclid_memLp
+lemma cutoffComponentEuclid_memLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -893,7 +962,7 @@ lemma cutoffComponentEuclid_smul
       cutoffComponentEuclid_apply_of_notMem
         (I := I) (M := M) g r s S α Idx Jdx hy, smul_zero]
 
-private def cutoffComponentLp
+def cutoffComponentLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -917,7 +986,7 @@ private lemma cutoffComponentLp_coeFn
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentLp_add
+lemma cutoffComponentLp_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -938,7 +1007,7 @@ private lemma cutoffComponentLp_add
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentLp_smul
+lemma cutoffComponentLp_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (c : ℝ) (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -953,7 +1022,7 @@ private lemma cutoffComponentLp_smul
   refine ((cutoffComponentLp_coeFn (I := I) (M := M)
     g r s S α Idx Jdx).const_smul c).symm.trans (Lp.coeFn_smul c _).symm
 
-private def cutoffComponentLpLin
+def cutoffComponentLpLin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : TensorCompIdx (E := E) r s) :
     SmoothCcTensor g r s →ₗ[ℝ] Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) where
@@ -974,7 +1043,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentLpLin_norm_le
+lemma cutoffComponentLpLin_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -1006,7 +1075,7 @@ private lemma cutoffComponentLpLin_norm_le
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC_nn,
     ENNReal.toReal_ofReal (norm_nonneg _)]
 
-private def cutoffComponentLpCLM
+def cutoffComponentLpCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : TensorCompIdx (E := E) r s) :
     SmoothCcTensor g r s →L[ℝ] Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
@@ -1023,7 +1092,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     cutoffComponentLpCLM (I := I) (M := M) g r s α P₀ S =
       cutoffComponentLp (I := I) (M := M) g r s S α P₀.1 P₀.2 := rfl
 
-private def smoothToTensorL2Cutoff (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+def smoothToTensorL2Cutoff (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     SmoothCcTensor g r s →L[ℝ] TensorL2 r s g :=
   UniformSpace.Completion.toComplL
 

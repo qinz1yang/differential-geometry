@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Order.Field
-import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
+module
+
+public import Mathlib.Topology.Algebra.Order.Field
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

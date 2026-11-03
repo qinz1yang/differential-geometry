@@ -1,6 +1,10 @@
-import Mathlib.Algebra.BigOperators.Module
-import Mathlib.Tactic
-import DifferentialGeometry.Topology.SimplicialComplex.Incidence
+module
+
+public import Mathlib.Algebra.BigOperators.Module
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.SimplicialComplex.Incidence
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Mixed
-import DifferentialGeometry.Geometry.Metric.Isometry.CompactImageFiniteJetBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Mixed
+public import DifferentialGeometry.Geometry.Metric.Isometry.CompactImageFiniteJetBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,9 +14,9 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private noncomputable local instance atlasBilinearNormedGroup :
+noncomputable local instance atlasBilinearNormedGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-private noncomputable local instance atlasBilinearNormedSpace :
+noncomputable local instance atlasBilinearNormedSpace :
     NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
 
 theorem exists_normalized_atlas_finite_subsequence

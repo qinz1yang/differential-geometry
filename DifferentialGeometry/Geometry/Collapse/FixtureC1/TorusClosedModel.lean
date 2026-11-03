@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusOrientation
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusOrientation
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

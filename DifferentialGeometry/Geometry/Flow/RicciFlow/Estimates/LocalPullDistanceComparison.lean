@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Metric.LocalPullDistance
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
+public import DifferentialGeometry.Geometry.Metric.LocalPullDistance
+
+@[expose] public section
 
 noncomputable section
 

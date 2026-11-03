@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+
+@[expose] public section
 
 noncomputable section
 

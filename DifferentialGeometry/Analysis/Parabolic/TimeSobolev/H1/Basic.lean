@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Covering.OneDim
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Covering.OneDim
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+
+@[expose] public section
 
 noncomputable section
 
@@ -204,7 +208,7 @@ theorem continuousWithinAt_toFun (u : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 :
   u.continuousOn_toFun t ht
 
 omit [CompleteSpace X] in
-private theorem deriv_memLp (hT : 0 ≤ T) (f : ℝ → X)
+theorem deriv_memLp (hT : 0 ≤ T) (f : ℝ → X)
     (hf : ContDiffOn ℝ 1 f (Icc (0 : ℝ) T)) :
     MemLp (_root_.deriv f) 2 (timeMeasure T) := by
   rcases hT.eq_or_lt with hT0 | hTpos

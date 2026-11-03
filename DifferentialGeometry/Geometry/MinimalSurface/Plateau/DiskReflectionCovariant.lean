@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
+
+@[expose] public section
 
 noncomputable section
 

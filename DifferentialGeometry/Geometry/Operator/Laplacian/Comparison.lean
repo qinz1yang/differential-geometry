@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatFourthWeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatFourthWeakDerivative
+
+@[expose] public section
 
 noncomputable section
 

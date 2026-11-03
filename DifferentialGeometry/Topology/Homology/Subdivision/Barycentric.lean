@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Cone
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.Cone
+
+@[expose] public section
 
 set_option autoImplicit false
 

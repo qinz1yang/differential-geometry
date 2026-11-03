@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

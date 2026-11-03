@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.CoveringNumbers
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

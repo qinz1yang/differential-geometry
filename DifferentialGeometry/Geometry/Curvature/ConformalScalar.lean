@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Conformal
-import DifferentialGeometry.Geometry.Curvature.ScalarSectional
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
+public import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

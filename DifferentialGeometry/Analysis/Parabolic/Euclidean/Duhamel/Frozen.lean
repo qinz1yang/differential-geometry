@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
-import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
-import DifferentialGeometry.Analysis.Calculus.Convolution.Volterra
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
+public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
+public import DifferentialGeometry.Analysis.Calculus.Convolution.Volterra
+
+@[expose] public section
 
 noncomputable section
 open Asymptotics Filter MeasureTheory Real Set
@@ -314,7 +318,7 @@ theorem heatSup_zero {K : ℝ≥0} (u : BoundedContinuousFunction V F)
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact heatSup_id_norm ht hu x
 
-private def scaledDt (t : ℝ)
+def scaledDt (t : ℝ)
     (du : BoundedContinuousFunction V (V →L[ℝ] F)) (x z : V) : F :=
   baseHeat z •
     du (x - heatScale t • z) ((-(2 * heatScale t)⁻¹) • z)

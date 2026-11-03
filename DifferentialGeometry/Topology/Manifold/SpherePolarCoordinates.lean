@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SphereDirection
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+@[expose] public section
 
 noncomputable section
 

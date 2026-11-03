@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
-import DifferentialGeometry.Topology.LoopSpace.FreeHomotopyInjection
-import DifferentialGeometry.Topology.LoopSpace.FreeHomotopySurjection
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexTriangulation
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+public import DifferentialGeometry.Topology.LoopSpace.FreeHomotopyInjection
+public import DifferentialGeometry.Topology.LoopSpace.FreeHomotopySurjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexTriangulation
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,12 +1,14 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteDisjointBarriers
-import DifferentialGeometry.Topology.Connected.CompactComponentUnion
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
 
-open private SpatialNeck.signedLevelChart SpatialNeck.signedLevelChart_apply
-  SpatialNeck.signedLevelChart_source from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteDisjointBarriers
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteDisjointBarriers
+public import DifferentialGeometry.Topology.Connected.CompactComponentUnion
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteDisjointBarriers
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck (signedLevelChart signedLevelChart_apply signedLevelChart_source)
 
 set_option autoImplicit false
 noncomputable section

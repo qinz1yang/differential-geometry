@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Handle.SimplyConnected
+module
+
+public import DifferentialGeometry.Topology.Handle.SimplyConnected
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 

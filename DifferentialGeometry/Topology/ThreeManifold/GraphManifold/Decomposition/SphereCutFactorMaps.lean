@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapPuncturedFactors
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutComponents
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapPuncturedFactors
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

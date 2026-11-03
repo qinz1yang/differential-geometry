@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidityRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidityRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

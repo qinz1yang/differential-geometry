@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Ray
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Ray
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRecentering
-import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRecentering
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

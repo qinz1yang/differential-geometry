@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
-import DifferentialGeometry.Geometry.Comparison.PointOnSideModel
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
+public import DifferentialGeometry.Geometry.Comparison.PointOnSideModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

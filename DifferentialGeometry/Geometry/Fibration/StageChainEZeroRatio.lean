@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesRegular
-import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesRegular
+public import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
+
+@[expose] public section
 
 set_option autoImplicit false
 

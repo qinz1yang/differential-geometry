@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
+
+@[expose] public section
 
 noncomputable section
 

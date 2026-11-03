@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.HamiltonGramReaction
-import DifferentialGeometry.Analysis.Spectral.BlockEvolution
+module
+
+public import DifferentialGeometry.Analysis.Spectral.HamiltonGramReaction
+public import DifferentialGeometry.Analysis.Spectral.BlockEvolution
+
+@[expose] public section
 
 set_option autoImplicit false
 

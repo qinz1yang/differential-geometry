@@ -1,4 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

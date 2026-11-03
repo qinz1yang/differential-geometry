@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ClopenSubtypeFrontier
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereCollarSelection
-import DifferentialGeometry.Topology.VanKampen.SigmaBoundaryCollars
+module
+
+public import DifferentialGeometry.Topology.ClopenSubtypeFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereCollarSelection
+public import DifferentialGeometry.Topology.VanKampen.SigmaBoundaryCollars
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ open DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev SelectedCoreBoundaryCollar.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
   [LocallyPathConnectedSpace M] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
@@ -17,7 +21,7 @@ variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (preci
   (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 
 abbrev SelectedCuttingSpheres (R : Set (ConnectedComponents (cutCore f))) :=
-  Σ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (b, S2).2
+  Σ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (b, SelectedCoreBoundaryCollar.S2).2
 
 def selectedCuttingSphereMap (R : Set (ConnectedComponents (cutCore f))) :
     SelectedCuttingSpheres hδ f hf hdisj R → M :=
@@ -59,7 +63,7 @@ def selectedCoreBoundaryCollar (R : Set (ConnectedComponents (cutCore f))) :
 omit [Finite ι] [T2Space M] [LocallyPathConnectedSpace M] in
 theorem selectedCoreBoundaryCollar_apply (R : Set (ConnectedComponents (cutCore f)))
     (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R})
-    (y : S2) (t : ℝ) :
+    (y : SelectedCoreBoundaryCollar.S2) (t : ℝ) :
     (selectedCoreBoundaryCollar hδ f hf hdisj R).toFun (⟨b, y⟩, t) =
       (cuttingSphereTwoSidedCollar hδ f hf b.val).toFun (y, t) := rfl
 

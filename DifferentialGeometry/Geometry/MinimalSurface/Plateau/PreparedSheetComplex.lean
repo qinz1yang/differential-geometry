@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

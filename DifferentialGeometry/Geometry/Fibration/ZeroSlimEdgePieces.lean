@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainHorizontalDisks
-import DifferentialGeometry.Geometry.Fibration.StageChainPieces
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAdaptedChart
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
-import DifferentialGeometry.Analysis.Integration.Integral.Recovery
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
+public import DifferentialGeometry.Analysis.Integration.Integral.Recovery
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
+
+@[expose] public section
 
 section
 

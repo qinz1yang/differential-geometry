@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedWeakEquation
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedWeakEquation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

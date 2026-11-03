@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredStraightening
-import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredStraightening
+public import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

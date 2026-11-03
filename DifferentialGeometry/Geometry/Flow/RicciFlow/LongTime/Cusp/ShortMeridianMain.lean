@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCore
-import DifferentialGeometry.Topology.FundamentalGroup.MeridianTopBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
-import DifferentialGeometry.Topology.FundamentalGroup.ShortMeridianDeep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorMain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCore
+public import DifferentialGeometry.Topology.FundamentalGroup.MeridianTopBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
+public import DifferentialGeometry.Topology.FundamentalGroup.ShortMeridianDeep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorMain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

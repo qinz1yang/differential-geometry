@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.Card
-import Mathlib.Order.Zorn
-import Mathlib.MeasureTheory.Covering.Vitali
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.Order.Zorn
+public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 

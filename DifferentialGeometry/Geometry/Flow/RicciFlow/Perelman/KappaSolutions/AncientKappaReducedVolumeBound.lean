@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeLocalCurvatureBound
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeLocalCurvatureBound
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,22 +24,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance reducedVolumeBoundTopology
+local instance reducedVolumeBoundTopology
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     TopologicalSpace F.M := F.topology
-private local instance reducedVolumeBoundCharted
+local instance reducedVolumeBoundCharted
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     ChartedSpace H F.M := F.charted
-private local instance reducedVolumeBoundSmooth
+local instance reducedVolumeBoundSmooth
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     IsManifold I ∞ F.M := F.smooth
-private local instance reducedVolumeBoundC1
+local instance reducedVolumeBoundC1
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-private local instance reducedVolumeBoundT2
+local instance reducedVolumeBoundT2
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     T2Space F.M := F.t2
-private local instance reducedVolumeBoundSigma
+local instance reducedVolumeBoundSigma
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 

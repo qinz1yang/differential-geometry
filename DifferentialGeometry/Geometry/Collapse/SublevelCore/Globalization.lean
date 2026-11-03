@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Topology.Separation.CompletelyRegular
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 set_option autoImplicit false
 

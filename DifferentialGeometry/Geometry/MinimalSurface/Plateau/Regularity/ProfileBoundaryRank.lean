@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryNondegeneracy
-import DifferentialGeometry.Geometry.Operator.Restriction
-import DifferentialGeometry.Topology.Manifold.OpenTarget
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryNondegeneracy
+public import DifferentialGeometry.Geometry.Operator.Restriction
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteCurveFlow
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteCurveFlow
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance minimizingLimitDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-private local instance minimizingLimitBilinNormedGroup :
+local instance minimizingLimitBilinNormedGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 

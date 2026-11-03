@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Analysis.Integration.BallBoundary
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+
+@[expose] public section
 
 noncomputable section
 

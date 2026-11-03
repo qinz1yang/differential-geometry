@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.LocallyFinite
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
-import DifferentialGeometry.Topology.Connected.BallComplement
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupWords
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
+public import DifferentialGeometry.Topology.Connected.BallComplement
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupWords
+
+@[expose] public section
 
 set_option autoImplicit false
 

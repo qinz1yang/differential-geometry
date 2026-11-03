@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
-import DifferentialGeometry.Geometry.Comparison.Toponogov.UniformHyperbolicCosine
-import DifferentialGeometry.Geometry.Metric.Approximation.ShortTestAnchorCosines
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.UniformHyperbolicCosine
+public import DifferentialGeometry.Geometry.Metric.Approximation.ShortTestAnchorCosines
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Tactic.FinCases
-import Mathlib.Data.Fin.VecNotation
-import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
-import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
+module
+
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Fin.VecNotation
+public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
+public import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

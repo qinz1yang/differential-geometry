@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

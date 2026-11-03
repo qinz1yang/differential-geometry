@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
+module
+
+public import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
+
+@[expose] public section
 
 noncomputable section
 

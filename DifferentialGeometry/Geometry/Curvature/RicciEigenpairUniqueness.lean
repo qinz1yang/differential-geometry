@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
-import DifferentialGeometry.Analysis.Spectral.RayleighMinimizer
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+public import DifferentialGeometry.Analysis.Spectral.RayleighMinimizer
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

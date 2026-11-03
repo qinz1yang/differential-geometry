@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthWindowAnchorBoundPort
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthWindowAnchorBoundPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +15,7 @@ open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private RetainedCoreHistory.exists_birth_persistence_inputs_eventually RetainedCoreHistory.eventually_one_div_nat_add_one_le from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
+open DifferentialGeometry.RicciFlow.Surgery.Topology (RetainedCoreHistory.exists_birth_persistence_inputs_eventually RetainedCoreHistory.eventually_one_div_nat_add_one_le)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (eventually_nat_add_one_ge)
 
 universe u

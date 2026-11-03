@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
+
+@[expose] public section
 
 noncomputable section
 

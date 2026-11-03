@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalInitialSpatialCap
-import DifferentialGeometry.Geometry.Neck.RicciRayleigh
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowRestriction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalInitialSpatialCap
+public import DifferentialGeometry.Geometry.Neck.RicciRayleigh
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowRestriction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

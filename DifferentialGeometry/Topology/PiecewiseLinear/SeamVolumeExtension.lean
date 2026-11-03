@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarEnlargement
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingRibbonAnnuli
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarEnlargement
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingRibbonAnnuli
+
+@[expose] public section
 
 open Set
 

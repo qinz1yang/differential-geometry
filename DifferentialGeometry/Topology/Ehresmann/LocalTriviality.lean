@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
-import DifferentialGeometry.Topology.Manifold.VectorField
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+public import DifferentialGeometry.Topology.Manifold.VectorField
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

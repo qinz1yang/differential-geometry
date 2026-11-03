@@ -1,9 +1,13 @@
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.Data.Int.Order.Units
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.Data.Int.Order.Units
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

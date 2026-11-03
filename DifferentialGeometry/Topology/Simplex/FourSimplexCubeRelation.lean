@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.CubeBoundaryAdjunction
-import DifferentialGeometry.Topology.Simplex.FourSimplexJoinSkeleton
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubeBoundaryAdjunction
+public import DifferentialGeometry.Topology.Simplex.FourSimplexJoinSkeleton
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-private def fourSimplexJoinUncurry (F : C(coordinateSet ℝ (Fin 5), X)) :
+def fourSimplexJoinUncurry (F : C(coordinateSet ℝ (Fin 5), X)) :
     C((I × I × I) × (Fin 1 → I), X) :=
   ⟨fun z => F (Simplex.fourSimplexJoin (z.2 0, z.1.1, z.1.2.1, z.1.2.2)), by fun_prop⟩
 

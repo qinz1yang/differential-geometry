@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 noncomputable section
 

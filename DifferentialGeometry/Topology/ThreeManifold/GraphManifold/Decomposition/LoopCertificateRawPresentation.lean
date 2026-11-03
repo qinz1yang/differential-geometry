@@ -1,11 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionGraph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleUnionCycle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Cycle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorusApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfL1Cycle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCertificate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfL1Cycle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

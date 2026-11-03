@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCappingCore
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -88,7 +89,7 @@ private theorem boundaryPort_relation {C D : CompactCarrier.{u}}
     · exact Or.inl he
     · exact Or.inr ⟨⟨0, Nat.one_pos⟩, t, he⟩
 
-private def cappingSumMap : C1.Carrier ⊕ C2.Carrier → C1.Carrier ⊕ Q2.Carrier :=
+def cappingSumMap : C1.Carrier ⊕ C2.Carrier → C1.Carrier ⊕ Q2.Carrier :=
   Sum.map id K.core
 
 private theorem sumMap_boundary_relation {α β γ : Type u} {T : Type*}
@@ -116,7 +117,7 @@ private theorem sumMap_boundary_relation {α β γ : Type u} {T : Type*}
         hinj (he.2.trans (congrArg Sum.inr (hc t)))⟩⟩
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem cappingSumMap_relation (x y : C1.Carrier ⊕ C2.Carrier) :
+theorem cappingSumMap_relation (x y : C1.Carrier ⊕ C2.Carrier) :
     (P0).gluing.rel x y ↔ (P1).gluing.rel (cappingSumMap C1 C2 Q2 B K x)
       (cappingSumMap C1 C2 Q2 B K y) := by
   have h0 := boundaryPort_relation hC1 hC2 E1 (boundaryCappingTori C2 B ht)

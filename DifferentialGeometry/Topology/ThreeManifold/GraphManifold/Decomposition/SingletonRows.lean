@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonLayers
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonLayers
+
+@[expose] public section
 
 set_option autoImplicit false
 

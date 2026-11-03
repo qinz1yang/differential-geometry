@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Cylinder
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
-import DifferentialGeometry.Geometry.Curvature.RoundSphere
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Cylinder
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
+public import DifferentialGeometry.Geometry.Curvature.RoundSphere
+public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

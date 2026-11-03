@@ -1,17 +1,73 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Basic.Real.Sign
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Existence
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Existence
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -349,9 +405,9 @@ private theorem line_initial_of_compact_level
 
 end CompleteGeodesics
 
-private abbrev Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-private abbrev Cyl3 := (Sphere3 × ℝ)
-private abbrev ICyl3 := ((𝓡 2).prod 𝓘(ℝ))
+abbrev CylinderMinimizingLine.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev CylinderMinimizingLine.Cyl3 := (CylinderMinimizingLine.Sphere3 × ℝ)
+abbrev CylinderMinimizingLine.ICyl3 := ((𝓡 2).prod 𝓘(ℝ))
 
 private local instance : NeZero
     (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
@@ -359,10 +415,10 @@ private local instance : NeZero
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_minimizing_line_on_cylinder
-    (g : SmoothRiemannianMetric ICyl3 Cyl3)
+    (g : SmoothRiemannianMetric CylinderMinimizingLine.ICyl3 CylinderMinimizingLine.Cyl3)
     (hcomplete : RiemannianMetricComplete g) :
-    ∃ gamma : ℝ → Cyl3,
-      ContMDiff 𝓘(ℝ, ℝ) ICyl3 ∞ gamma ∧
+    ∃ gamma : ℝ → CylinderMinimizingLine.Cyl3,
+      ContMDiff 𝓘(ℝ, ℝ) CylinderMinimizingLine.ICyl3 ∞ gamma ∧
       IsGeodesic g gamma ∧ (gamma 0).2 = 0 ∧
       ∀ s t : ℝ,
         riemannianEDistOf g (gamma s) (gamma t) = ENNReal.ofReal |s - t| := by
@@ -371,33 +427,33 @@ theorem exists_minimizing_line_on_cylinder
     apply isConnected_sphere _ _ (by norm_num)
     rw [← Module.finrank_eq_rank]
     norm_num
-  let : ConnectedSpace Sphere3 := Subtype.connectedSpace hsphereConnected
-  let : ConnectedSpace Cyl3 := inferInstance
-  let : IsManifold ICyl3 1 Cyl3 :=
-    IsManifold.of_le (I := ICyl3) (M := Cyl3) (n := ∞)
+  let : ConnectedSpace CylinderMinimizingLine.Sphere3 := Subtype.connectedSpace hsphereConnected
+  let : ConnectedSpace CylinderMinimizingLine.Cyl3 := inferInstance
+  let : IsManifold CylinderMinimizingLine.ICyl3 1 CylinderMinimizingLine.Cyl3 :=
+    IsManifold.of_le (I := CylinderMinimizingLine.ICyl3) (M := CylinderMinimizingLine.Cyl3) (n := ∞)
       (by decide : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))
-  let : TopologicalSpace.MetrizableSpace Cyl3 := Manifold.metrizableSpace ICyl3 Cyl3
-  let : T3Space Cyl3 := inferInstance
-  let : RiemannianBundle (fun x : Cyl3 ↦ TangentSpace ICyl3 x) :=
+  let : TopologicalSpace.MetrizableSpace CylinderMinimizingLine.Cyl3 := Manifold.metrizableSpace CylinderMinimizingLine.ICyl3 CylinderMinimizingLine.Cyl3
+  let : T3Space CylinderMinimizingLine.Cyl3 := inferInstance
+  let : RiemannianBundle (fun x : CylinderMinimizingLine.Cyl3 ↦ TangentSpace CylinderMinimizingLine.ICyl3 x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2) × ℝ)
-      (fun x : Cyl3 ↦ TangentSpace ICyl3 x) :=
+      (fun x : CylinderMinimizingLine.Cyl3 ↦ TangentSpace CylinderMinimizingLine.ICyl3 x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace Cyl3 := EMetricSpace.ofRiemannianMetric ICyl3 Cyl3
-  let m : MetricSpace Cyl3 := HopfRinow.riemMetricSpace (I := ICyl3) (M := Cyl3)
-  let : MetricSpace Cyl3 := m
-  let : PseudoMetricSpace Cyl3 := m.toPseudoMetricSpace
-  let : PseudoEMetricSpace Cyl3 := m.toPseudoEMetricSpace
-  let : UniformSpace Cyl3 := m.toUniformSpace
-  let : IsRiemannianManifold ICyl3 Cyl3 := ⟨by intro x y; rfl⟩
-  let : @CompleteSpace Cyl3 m.toUniformSpace := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := ICyl3) g := by
+  let : EMetricSpace CylinderMinimizingLine.Cyl3 := EMetricSpace.ofRiemannianMetric CylinderMinimizingLine.ICyl3 CylinderMinimizingLine.Cyl3
+  let m : MetricSpace CylinderMinimizingLine.Cyl3 := HopfRinow.riemMetricSpace (I := CylinderMinimizingLine.ICyl3) (M := CylinderMinimizingLine.Cyl3)
+  let : MetricSpace CylinderMinimizingLine.Cyl3 := m
+  let : PseudoMetricSpace CylinderMinimizingLine.Cyl3 := m.toPseudoMetricSpace
+  let : PseudoEMetricSpace CylinderMinimizingLine.Cyl3 := m.toPseudoEMetricSpace
+  let : UniformSpace CylinderMinimizingLine.Cyl3 := m.toUniformSpace
+  let : IsRiemannianManifold CylinderMinimizingLine.ICyl3 CylinderMinimizingLine.Cyl3 := ⟨by intro x y; rfl⟩
+  let : @CompleteSpace CylinderMinimizingLine.Cyl3 m.toUniformSpace := hcomplete.complete
+  have hEnorm : IsMetricNorm (I := CylinderMinimizingLine.ICyl3) g := by
     intro x v
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
-  have hzero : IsCompact {x : Cyl3 | x.2 = 0} := by
-    have hc : IsCompact (Set.range (fun y : Sphere3 ↦ (y, (0 : ℝ)))) :=
+  have hzero : IsCompact {x : CylinderMinimizingLine.Cyl3 | x.2 = 0} := by
+    have hc : IsCompact (Set.range (fun y : CylinderMinimizingLine.Sphere3 ↦ (y, (0 : ℝ)))) :=
       isCompact_range (continuous_id.prodMk continuous_const)
-    have heq : Set.range (fun y : Sphere3 ↦ (y, (0 : ℝ))) = {x : Cyl3 | x.2 = 0} := by
+    have heq : Set.range (fun y : CylinderMinimizingLine.Sphere3 ↦ (y, (0 : ℝ))) = {x : CylinderMinimizingLine.Cyl3 | x.2 = 0} := by
       ext x
       constructor
       · rintro ⟨y, rfl⟩
@@ -405,12 +461,12 @@ theorem exists_minimizing_line_on_cylinder
       · intro hx
         exact ⟨x.1, Prod.ext rfl hx.symm⟩
     rwa [heq] at hc
-  have hsurj : Surjective (Prod.snd : Cyl3 → ℝ) := by
+  have hsurj : Surjective (Prod.snd : CylinderMinimizingLine.Cyl3 → ℝ) := by
     intro t
-    exact ⟨(Classical.choice (inferInstance : Nonempty Sphere3), t), rfl⟩
+    exact ⟨(Classical.choice (inferInstance : Nonempty CylinderMinimizingLine.Sphere3), t), rfl⟩
   obtain ⟨gamma, hsmooth, hgeo, hzero0, hline⟩ :=
     DifferentialGeometry.Geometry.Riemannian.exists_minimizing_line_of_compact_level
-      (I := ICyl3) (M := Cyl3) (E := EuclideanSpace ℝ (Fin 2) × ℝ)
+      (I := CylinderMinimizingLine.ICyl3) (M := CylinderMinimizingLine.Cyl3) (E := EuclideanSpace ℝ (Fin 2) × ℝ)
       g hEnorm continuous_snd hsurj hzero
   exact ⟨gamma, hsmooth, hgeo, hzero0, hline⟩
 

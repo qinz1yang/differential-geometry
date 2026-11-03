@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPolygonOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialWalkHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.WalkMonodromyHomotopy
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPolygonOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialWalkHomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.WalkMonodromyHomotopy
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

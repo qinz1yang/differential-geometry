@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 

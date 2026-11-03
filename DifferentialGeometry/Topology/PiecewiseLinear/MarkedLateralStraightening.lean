@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceBoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.LateralFaceCover
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SpanningArcBoundaryMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Rectangle
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBoundaryExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralFaceCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningArcBoundaryMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.Rectangle
+
+@[expose] public section
 
 open Set
 

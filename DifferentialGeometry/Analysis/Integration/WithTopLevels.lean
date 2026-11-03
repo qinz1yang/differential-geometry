@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
-import Mathlib.MeasureTheory.MeasurableSpace.Basic
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 

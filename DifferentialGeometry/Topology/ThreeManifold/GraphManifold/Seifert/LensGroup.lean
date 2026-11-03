@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.LensSpaceAction
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+module
+
+public import DifferentialGeometry.Topology.Manifold.LensSpaceAction
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -127,7 +132,7 @@ theorem lensSpaceFormAction_one (p : ℕ) [NeZero p] :
   rw [lensSpaceFormAction_apply, Int.cast_one, one_mul]
   rfl
 
-private theorem lensSpaceFormAction_range_free {p : ℕ} [NeZero p] {q : ℤ}
+theorem lensSpaceFormAction_range_free {p : ℕ} [NeZero p] {q : ℤ}
     (hpq : IsCoprime (p : ℤ) q) (γ : (lensSpaceFormAction p q).range)
     (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
     (hx : Geometry.sphereDiffeo (n := 3) γ.val x = x) : γ = 1 := by

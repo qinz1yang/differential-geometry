@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Connection.Stability
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
+import all Mathlib.Geometry.Manifold.VectorField.LieBracket
+
+@[expose] public section
 
 set_option autoImplicit false
 

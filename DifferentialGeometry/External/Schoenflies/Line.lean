@@ -6,11 +6,15 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Plane
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.Topology.Order.Bornology
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+module
+
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Topology.Order.Bornology
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # Lines in the plane

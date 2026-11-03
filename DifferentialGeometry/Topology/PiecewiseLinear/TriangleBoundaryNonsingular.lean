@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCornerRegularity
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleSeamNonsingular
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCornerRegularity
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleSeamNonsingular
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,11 +1,42 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PairedRayLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedArmCapture
-import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.PairedRayLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedArmCapture
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 section
 noncomputable section
@@ -23,7 +54,7 @@ universe u v
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
 
-private local instance inverseComparisonC1 : IsManifold ThreeSpaceModel 1 N :=
+local instance inverseComparisonC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted

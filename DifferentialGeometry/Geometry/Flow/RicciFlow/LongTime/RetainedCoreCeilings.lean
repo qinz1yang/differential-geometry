@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessCeilingComponents
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrehorizonCapWindowAbsence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessCeilingComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrehorizonCapWindowAbsence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
+
+@[expose] public section
 
 set_option autoImplicit false
 

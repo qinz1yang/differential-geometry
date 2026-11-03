@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingCornerBicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.PairedSeamCorrection
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCornerBicollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PairedSeamCorrection
+
+@[expose] public section
 
 open Set Topology
 

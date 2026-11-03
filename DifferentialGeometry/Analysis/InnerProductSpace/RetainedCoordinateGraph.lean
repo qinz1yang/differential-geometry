@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
-import DifferentialGeometry.Analysis.Calculus.Inverse.RetainedCoordinate
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
+public import DifferentialGeometry.Analysis.Calculus.Inverse.RetainedCoordinate
+
+@[expose] public section
 
 set_option autoImplicit false
 

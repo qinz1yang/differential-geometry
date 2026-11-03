@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Analysis.Integration.IntervalIntegral.CauchySchwarz
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+public import DifferentialGeometry.Analysis.Integration.IntervalIntegral.CauchySchwarz
+
+@[expose] public section
 
 noncomputable section
 

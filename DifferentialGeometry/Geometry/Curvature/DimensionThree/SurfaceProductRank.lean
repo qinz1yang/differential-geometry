@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureNullityRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureNullityRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 noncomputable section
 

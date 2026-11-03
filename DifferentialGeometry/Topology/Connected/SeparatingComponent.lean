@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Connected.PhragmenBrouwer
+module
+
+public import DifferentialGeometry.Topology.Connected.PhragmenBrouwer
+
+@[expose] public section
 
 open Set
 

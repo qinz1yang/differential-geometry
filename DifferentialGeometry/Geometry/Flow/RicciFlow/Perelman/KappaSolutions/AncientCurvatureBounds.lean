@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,10 +23,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
+local instance AncientCurvatureBounds.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientCurvatureBounds.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance instIsManifoldAncientCurvatureBounds : IsManifold I ∞ F.M := F.smooth
+local instance AncientCurvatureBounds.instT2SpaceM : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem rmNorm_le_scalar {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :

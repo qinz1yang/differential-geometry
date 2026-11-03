@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointPulledUpperSupport
-import DifferentialGeometry.Geometry.Operator.Laplacian.ChartLineSupport
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointPulledUpperSupport
+public import DifferentialGeometry.Geometry.Operator.Laplacian.ChartLineSupport
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,11 +30,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance : T2Space F.M := F.t2
+local instance PoleEndpointChartUpperContact.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointChartUpperContact.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointChartUpperContact.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointChartUpperContact.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
+local instance PoleEndpointChartUpperContact.instT2SpaceM_2 : T2Space F.M := F.t2
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth

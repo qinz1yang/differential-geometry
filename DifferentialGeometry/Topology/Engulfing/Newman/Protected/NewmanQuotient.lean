@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

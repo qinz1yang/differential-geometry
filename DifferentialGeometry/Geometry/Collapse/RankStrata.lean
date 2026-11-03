@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

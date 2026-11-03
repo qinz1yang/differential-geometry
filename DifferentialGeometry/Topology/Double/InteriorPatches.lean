@@ -1,5 +1,9 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Topology.Double.ClosedCover
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Double.ClosedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

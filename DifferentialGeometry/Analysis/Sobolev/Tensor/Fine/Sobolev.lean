@@ -1,11 +1,48 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.UniformSpace.Pi
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -118,20 +155,21 @@ theorem qzero_smul
   refine Quotient.inductionOn u ?_
   intro S
   simp only [qsmul_mk, qzero, zero_smul]
+  rfl
 
-@[reducible] private noncomputable instance tensorQZero
+@[reducible] noncomputable instance tensorQZero
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     Zero (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
   ⟨qzero (I := I) (M := M) r s k p hp⟩
 
-@[reducible] private noncomputable instance tensorQAdd
+@[reducible] noncomputable instance tensorQAdd
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     Add (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
   ⟨qadd (I := I) (M := M) r s k p hp⟩
 
-@[reducible] private noncomputable instance tensorQNeg
+@[reducible] noncomputable instance tensorQNeg
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     Neg (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
@@ -160,13 +198,13 @@ theorem qzero_smul
   nsmul := nsmulRec
   zsmul := zsmulRec
 
-@[reducible] private noncomputable instance tensorQAddGroupInst
+@[reducible] noncomputable instance tensorQAddGroupInst
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     AddCommGroup (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
   tensorQAddGroup (I := I) (M := M) r s k p hp
 
-@[reducible] private noncomputable def tensorQModule
+@[reducible] noncomputable def tensorQModule
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     @Module ℝ
@@ -186,7 +224,7 @@ theorem qzero_smul
     Module ℝ (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
   tensorQModule (I := I) (M := M) r s k p hp
 
-@[reducible] private noncomputable def tensorQNorm
+@[reducible] noncomputable def tensorQNorm
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     Norm (WkpTensorQuot (I := I) (M := M) r s k p hp) where
@@ -200,7 +238,7 @@ theorem qzero_smul
   tensorQNorm (I := I) (M := M) r s k p hp
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorQCore
+theorem tensorQCore
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     @NormedSpace.Core ℝ
@@ -363,7 +401,7 @@ theorem fineWkpComplete
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : Fact (IsOpen (Set.univ : Set EuclN)) :=
+instance instFactIsOpenUnivSobolevFine : Fact (IsOpen (Set.univ : Set EuclN)) :=
   ⟨isOpen_univ⟩
 
 omit [NeZero (Module.finrank ℝ E)] in

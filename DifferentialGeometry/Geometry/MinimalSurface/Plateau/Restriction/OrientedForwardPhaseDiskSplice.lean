@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ForwardTracePhase
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.StrictSignedTraceLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ForwardTracePhase
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.StrictSignedTraceLift
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+
+@[expose] public section
 
 noncomputable section
 

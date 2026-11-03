@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Metric.SourcePartialCoordinates
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+public import DifferentialGeometry.Geometry.Metric.SourcePartialCoordinates
+
+@[expose] public section
 
 noncomputable section
 

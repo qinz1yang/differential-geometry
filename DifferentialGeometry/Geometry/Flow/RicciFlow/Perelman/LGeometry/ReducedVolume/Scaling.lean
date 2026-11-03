@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridges
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridges
+
+@[expose] public section
 
 set_option autoImplicit false
 

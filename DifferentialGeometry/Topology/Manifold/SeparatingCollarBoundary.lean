@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
-import DifferentialGeometry.Topology.Manifold.SeparatingCollar
-import DifferentialGeometry.Topology.Collar.BicollarComponents
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+public import DifferentialGeometry.Topology.Manifold.SeparatingCollar
+
+@[expose] public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
@@ -15,7 +18,7 @@ variable {m : ℕ} {H : Type*} [TopologicalSpace H]
   [I.Boundaryless] [IsManifold I ∞ M]
 
 @[reducible]
-private def setChartedSpace {f : M → ℝ} {a : ℝ}
+def setChartedSpace {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     {t : Set M} (ht : {x | f x ≤ a} = t) : ChartedSpace (MorseHalfSpace m) t :=
@@ -30,7 +33,7 @@ private theorem setIsManifold {f : M → ℝ} {a : ℝ}
   cases ht
   exact sublevelIsManifold I hf hr
 
-private def setDiffeomorph {f : M → ℝ} {a : ℝ}
+def setDiffeomorph {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     {t : Set M} (ht : {x | f x ≤ a} = t) :
@@ -69,7 +72,7 @@ private theorem contMDiff_set_inclusion {f : M → ℝ} {a : ℝ}
   cases ht
   exact contMDiff_sublevel_inclusion I hf hr
 
-private def frontierBoundaryHomeomorph {X : Type*} [TopologicalSpace X]
+def frontierBoundaryHomeomorph {X : Type*} [TopologicalSpace X]
     (A : Set X) (B : Set (closure A))
     (hB : ∀ x : closure A, x ∈ B ↔ (x : X) ∈ frontier (closure A)) :
     frontier (closure A) ≃ₜ B where

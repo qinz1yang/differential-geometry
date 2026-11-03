@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Operator.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+public import DifferentialGeometry.Geometry.Operator.Pullback
+
+@[expose] public section
 
 noncomputable section
 

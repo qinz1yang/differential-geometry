@@ -1,7 +1,11 @@
-import Mathlib.Data.Int.GCD
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Geometry.Affine.Crystallographic.ParallelPeriods
+module
+
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.ParallelPeriods
+
+@[expose] public section
 
 set_option autoImplicit false
 

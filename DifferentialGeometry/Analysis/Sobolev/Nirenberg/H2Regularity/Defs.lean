@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+public import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
+
+@[expose] public section
 
 noncomputable section
 

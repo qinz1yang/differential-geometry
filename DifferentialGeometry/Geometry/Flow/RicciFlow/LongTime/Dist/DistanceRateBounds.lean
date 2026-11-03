@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Distance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.LateRecordsSupply
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Distance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.LateRecordsSupply
+
+@[expose] public section
 
 set_option autoImplicit false
 

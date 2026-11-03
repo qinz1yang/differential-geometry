@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Plane
-import Mathlib.Topology.Connected.LocallyConnected
+module
+
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import Mathlib.Topology.Connected.LocallyConnected
+
+@[expose] public section
 
 /-!
 # Topology of the plane: the gaps Mathlib leaves

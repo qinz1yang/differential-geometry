@@ -1,9 +1,9 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.CompactCoreEmbedding
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ChartConvergence
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSource
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.PartialDiffeomorphApproximation
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.PartialDiffeomorphApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

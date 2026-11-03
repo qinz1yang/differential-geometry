@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionCore
-import DifferentialGeometry.Topology.VanKampen.InclusionInjective
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

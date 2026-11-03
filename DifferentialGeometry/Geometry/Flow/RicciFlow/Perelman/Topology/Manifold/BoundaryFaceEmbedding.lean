@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundarySurfaceEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+module
+
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAnnulusEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

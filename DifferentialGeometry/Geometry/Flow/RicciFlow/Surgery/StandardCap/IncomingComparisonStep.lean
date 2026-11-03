@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorChartFlow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorChartFlow
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +16,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_uniform_incoming_chart_extension_step_of_standard_metric_close
     (theta : ℝ) (htheta : 0 ≤ theta) (htheta1 : theta < 1) (C : ℝ≥0) :

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Trapezoid
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Trapezoid
+
+@[expose] public section
 
 noncomputable section
 

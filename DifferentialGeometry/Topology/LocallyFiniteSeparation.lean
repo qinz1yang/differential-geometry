@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Topology.EMetricSpace.Paracompact
-import Mathlib.Topology.ShrinkingLemma
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.Topology.EMetricSpace.Paracompact
+public import Mathlib.Topology.ShrinkingLemma
+
+@[expose] public section
 
 open Set Function
 

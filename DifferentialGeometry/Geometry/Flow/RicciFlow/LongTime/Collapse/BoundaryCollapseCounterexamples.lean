@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidityIdx
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarIndexApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseRankTwoIndex
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterValidityIdx
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseRankTwoIndex
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterValidityIdx
+
+@[expose] public section
 
 set_option autoImplicit false
 

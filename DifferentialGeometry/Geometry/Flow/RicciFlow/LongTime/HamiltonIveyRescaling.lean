@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeRecord
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Asymptotics.Thresholds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
+
+@[expose] public section
 
 set_option autoImplicit false
 

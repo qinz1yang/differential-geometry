@@ -1,8 +1,39 @@
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.TerminalSemicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.TerminalSemicontinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,11 +53,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance terminalMeasurableTopology : TopologicalSpace F.M := F.topology
-private local instance terminalMeasurableCharted : ChartedSpace H F.M := F.charted
-private local instance terminalMeasurableSmooth : IsManifold I ∞ F.M := F.smooth
+local instance terminalMeasurableTopology : TopologicalSpace F.M := F.topology
+local instance terminalMeasurableCharted : ChartedSpace H F.M := F.charted
+local instance terminalMeasurableSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance terminalMeasurableT2 : T2Space F.M := F.t2
-private local instance terminalMeasurableSpace : MeasurableSpace F.M := borel F.M
+local instance terminalMeasurableSpace : MeasurableSpace F.M := borel F.M
 private local instance terminalMeasurableBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem ancient_measurable_redDensity

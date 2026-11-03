@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Joint
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Joint
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,6 +27,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
+
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
 private local instance : IsManifold I ∞ F.M := F.smooth
@@ -35,7 +41,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpacePoleEndpointJointDifferentiabilityTail : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma

@@ -1,11 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Analysis.Normed.Module.WeakDual
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Analysis.Normed.Module.WeakDual
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

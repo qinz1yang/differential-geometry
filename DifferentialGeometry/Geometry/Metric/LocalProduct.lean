@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+module
+
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

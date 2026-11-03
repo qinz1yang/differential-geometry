@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedMaps
-import DifferentialGeometry.Topology.SimplicialSet.MaximalCell
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedMaps
+public import DifferentialGeometry.Topology.SimplicialSet.MaximalCell
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

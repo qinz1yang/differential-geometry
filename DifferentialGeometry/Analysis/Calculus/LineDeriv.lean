@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 open scoped Topology
 

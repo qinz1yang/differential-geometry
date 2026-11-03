@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+module
+
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Defs
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Defs
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 

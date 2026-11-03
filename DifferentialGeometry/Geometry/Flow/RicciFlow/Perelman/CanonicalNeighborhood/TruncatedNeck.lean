@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -129,7 +132,7 @@ def TruncatedNeck.restrictOpen {U : TopologicalSpace.Opens M}
     exact congrArg (fun w => S.scalar t (x : M) * ((S.base.metric (parabolicTime t
       (S.scalar t (x : M)) τ)).inner w) _ _) (hval y hy).symm
 
-private local instance truncatedNeckC1 : IsManifold ThreeSpaceModel 1 M :=
+local instance truncatedNeckC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}

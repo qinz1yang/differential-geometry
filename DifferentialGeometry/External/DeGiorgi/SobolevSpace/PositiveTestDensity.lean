@@ -1,6 +1,10 @@
 -- Modified 2026-09-07: Mathlib 4.33 elaboration compatibility
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+module
+
+public import DifferentialGeometry.External.DeGiorgi.PositivePart
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+
+@[expose] public section
 
 /-!
 # Nonnegative smooth density in `H₀¹`

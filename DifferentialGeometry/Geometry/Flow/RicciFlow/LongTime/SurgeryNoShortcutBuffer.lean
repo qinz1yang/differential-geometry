@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,8 +16,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private terminal_distance_le_of_interior_curve edist_le_elength from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_distance_le_of_interior_curve edist_le_elength)
 
 universe u
 

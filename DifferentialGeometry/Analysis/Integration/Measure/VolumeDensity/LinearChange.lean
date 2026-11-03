@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
+module
+
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

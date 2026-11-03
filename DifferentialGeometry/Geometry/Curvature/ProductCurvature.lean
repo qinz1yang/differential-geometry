@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Basis.Prod
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
+module
+
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

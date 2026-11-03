@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceTerminalRt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDataTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ControlledBall
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceTerminalRt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDataTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ControlledBall
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

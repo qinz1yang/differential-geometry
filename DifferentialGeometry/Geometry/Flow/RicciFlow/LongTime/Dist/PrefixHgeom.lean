@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Radius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Radius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

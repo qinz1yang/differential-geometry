@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+module
+
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+
+@[expose] public section
 
 noncomputable section
 

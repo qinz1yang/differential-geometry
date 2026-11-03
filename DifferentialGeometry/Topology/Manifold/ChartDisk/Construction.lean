@@ -1,18 +1,18 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
-import DifferentialGeometry.Analysis.Calculus.BumpFunction.TwoCenter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ChartDisk
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ChartDisk
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedStrip
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedStrip
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

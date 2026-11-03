@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.Diffeomorph
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

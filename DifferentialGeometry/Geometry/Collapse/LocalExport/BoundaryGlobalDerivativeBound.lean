@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockDerivativeBoundsApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockDerivativeBoundsApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
+public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

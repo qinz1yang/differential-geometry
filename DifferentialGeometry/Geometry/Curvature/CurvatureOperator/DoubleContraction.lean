@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

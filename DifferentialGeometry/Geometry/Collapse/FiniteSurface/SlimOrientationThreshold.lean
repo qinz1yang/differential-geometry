@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
+import all DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.TwoSubcomplexesStretch
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Weights.TwoSubcomplexesStretch
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

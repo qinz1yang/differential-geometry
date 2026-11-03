@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.Basic
-import DifferentialGeometry.Analysis.Integration.Convolution.Holder
-import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.Basic
+public import DifferentialGeometry.Analysis.Integration.Convolution.Holder
+public import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,10 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
-import DifferentialGeometry.Geometry.DifferentialForm.Model
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+public import DifferentialGeometry.Geometry.DifferentialForm.Model
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVariationRegularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,7 +35,7 @@ namespace DifferentialForm
 
 variable {IM M k}
 
-private lemma contMDiff_add_section {s t : (x : M) →
+lemma contMDiff_add_section {s t : (x : M) →
     Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ) x}
     (hs : ContMDiff IM (IM.prod 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ)) ∞
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (s x)))
@@ -61,7 +67,7 @@ private lemma contMDiff_add_section {s t : (x : M) →
       (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀))
     (fun x hx => (e.linear ℝ hx).map_add (s x) (t x))
 
-private lemma contMDiff_smul_section (c : ℝ) {s : (x : M) →
+lemma contMDiff_smul_section (c : ℝ) {s : (x : M) →
     Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ) x}
     (hs : ContMDiff IM (IM.prod 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ)) ∞
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (s x))) :
@@ -86,7 +92,7 @@ private lemma contMDiff_smul_section (c : ℝ) {s : (x : M) →
       (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀))
     (fun x hx => (e.linear ℝ hx).map_smul c (s x))
 
-private lemma contMDiff_zero_section :
+lemma contMDiff_zero_section :
     ContMDiff IM (IM.prod 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ)) ∞
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (0 : Bundle.continuousAlternatingMap ℝ
         (Fin k) EM

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatCoverProjection
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatCoverProjection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

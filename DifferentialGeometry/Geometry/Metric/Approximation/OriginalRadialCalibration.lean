@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CalibratedCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.CalibratedCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

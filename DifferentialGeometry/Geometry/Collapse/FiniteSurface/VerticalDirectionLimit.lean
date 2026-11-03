@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
+
+@[expose] public section
 
 set_option autoImplicit false
 

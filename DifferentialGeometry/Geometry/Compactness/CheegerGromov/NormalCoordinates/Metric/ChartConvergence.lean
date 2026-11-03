@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.BilinearForm
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.BilinearForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

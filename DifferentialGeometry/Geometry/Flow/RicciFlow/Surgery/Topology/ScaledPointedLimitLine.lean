@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SeparatingSegments
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSidePoint
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.LineFromSeparatingSet
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.LineFromSeparatingSet
+
+@[expose] public section
 
 set_option autoImplicit false
 

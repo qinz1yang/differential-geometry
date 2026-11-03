@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusFibreResiduals
-import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusFibreResiduals
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

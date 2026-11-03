@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,26 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.Connected.TwoComponentPartition
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
-import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusGeneralPosition
+
+@[expose] public section
 
 open Set Topology
 

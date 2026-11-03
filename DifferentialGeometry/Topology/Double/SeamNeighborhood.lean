@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Double.ClosedCover
-import DifferentialGeometry.Topology.Double.Seam
+module
+
+public import DifferentialGeometry.Topology.Double.ClosedCover
+public import DifferentialGeometry.Topology.Double.Seam
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
-import DifferentialGeometry.Geometry.Comparison.RayCoordinate
-import DifferentialGeometry.Topology.MetricSpace.LineOrRayModel
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
+public import DifferentialGeometry.Geometry.Comparison.RayCoordinate
+public import DifferentialGeometry.Topology.MetricSpace.LineOrRayModel
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import DifferentialGeometry.Geometry.Connection.Hessian.ConnectionDifference
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+public import DifferentialGeometry.Geometry.Connection.Hessian.ConnectionDifference
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

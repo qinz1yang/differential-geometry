@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.RegionDistance
-import DifferentialGeometry.Analysis.Convex.LinearImage
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.RegionDistance
+public import DifferentialGeometry.Analysis.Convex.LinearImage
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+
+@[expose] public section
 
 set_option autoImplicit false
 

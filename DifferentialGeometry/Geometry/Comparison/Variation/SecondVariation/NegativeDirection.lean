@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+
+@[expose] public section
 
 set_option autoImplicit false
 

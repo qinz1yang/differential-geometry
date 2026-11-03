@@ -1,4 +1,8 @@
-import Mathlib.Topology.ContinuousOn
+module
+
+public import Mathlib.Topology.ContinuousOn
+
+@[expose] public section
 
 set_option autoImplicit false
 

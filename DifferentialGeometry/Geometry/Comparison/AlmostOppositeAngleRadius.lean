@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

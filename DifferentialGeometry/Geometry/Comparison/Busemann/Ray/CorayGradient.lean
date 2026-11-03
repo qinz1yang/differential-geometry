@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
+
+@[expose] public section
 
 set_option autoImplicit false
 

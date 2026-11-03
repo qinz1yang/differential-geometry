@@ -1,22 +1,26 @@
-import Mathlib.LinearAlgebra.Ray
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.NhdsWithin
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Analysis.Calculus.RegularRegion
-import DifferentialGeometry.Topology.Planar.PolygonIsotopy
-import DifferentialGeometry.Topology.Planar.VertexReplacement
-import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
-import DifferentialGeometry.Topology.Diffeomorph.RegularFrontier
-import DifferentialGeometry.Topology.Homeomorph.Support
-import DifferentialGeometry.Topology.MetricSpace.CompactNeighborhoods
+module
+
+public import Mathlib.LinearAlgebra.Ray
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Analysis.Calculus.RegularRegion
+public import DifferentialGeometry.Topology.Planar.PolygonIsotopy
+public import DifferentialGeometry.Topology.Planar.VertexReplacement
+public import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
+public import DifferentialGeometry.Topology.Diffeomorph.RegularFrontier
+public import DifferentialGeometry.Topology.Homeomorph.Support
+public import DifferentialGeometry.Topology.MetricSpace.CompactNeighborhoods
+
+@[expose] public section
 
 section
 open Set Metric

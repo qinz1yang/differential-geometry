@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
-import DifferentialGeometry.Topology.Morse.RelativePerturbationMorse
+module
+
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationMorse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

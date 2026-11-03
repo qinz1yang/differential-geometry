@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
-import DifferentialGeometry.Analysis.Calculus.Asymptotics
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
+public import DifferentialGeometry.Analysis.Calculus.Asymptotics
+
+@[expose] public section
 
 set_option autoImplicit false
 

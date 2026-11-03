@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapRadial
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapShell
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugOpenSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutComponents
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapRadial
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapShell
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugOpenSides
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapComponents
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
     (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
   (heq : ∀ z s, d (z, s) = E.boundedSplitTubeMap h hlin (z.down, s))
 
-private def fibrePlugCutSides (a : Bool) : Set W.Carrier := E.fibrePlugSide h hlin (!a)
+def fibrePlugCutSides (a : Bool) : Set W.Carrier := E.fibrePlugSide h hlin (!a)
 
 include heq in
 private theorem fibrePlugCut_zero_image : sphereCutAmbientZero (boundedPlugCutCollars d) =
@@ -40,14 +44,14 @@ private theorem fibrePlugCut_zero_image : sphereCutAmbientZero (boundedPlugCutCo
     exact mem_iUnion.mpr ⟨0, ULift.up z, heq (ULift.up z) 0⟩
 
 include hn hc heq in
-private theorem fibrePlugCut_cover : (sphereCutAmbientZero (boundedPlugCutCollars d))ᶜ =
+theorem fibrePlugCut_cover : (sphereCutAmbientZero (boundedPlugCutCollars d))ᶜ =
     fibrePlugCutSides E h hlin false ∪ fibrePlugCutSides E h hlin true := by
   rw [E.fibrePlugCut_zero_image h hlin d heq,
     E.fibrePlug_sphere_complement h hlin hn hc]
   exact union_comm _ _
 
 include heq in
-private theorem fibrePlugCut_germ :
+theorem fibrePlugCut_germ :
     ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 4 ∧ ∀ a z s, 0 < s → s < η →
       boundedPlugCutCollars d 0 (z, sphereCutSign a s) ∈ fibrePlugCutSides E h hlin a := by
   refine ⟨1 / 4, by norm_num, le_rfl, ?_⟩

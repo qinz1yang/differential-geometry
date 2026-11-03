@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RealCutDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.PieceLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RealCutDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

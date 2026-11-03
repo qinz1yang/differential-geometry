@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 open DifferentialGeometry
@@ -27,11 +31,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance tensor0SModelNormedSpace_local {n : ℕ} :
+local instance tensor0SModelNormedSpace_local {n : ℕ} :
     NormedSpace ℝ (Tensor0SModel n ℝ E) :=
   Tensor0SBundle.tensor0SModelNormedSpace n
 
-private local instance tensor0SModelNormedAddCommGroup_local {n : ℕ} :
+local instance tensor0SModelNormedAddCommGroup_local {n : ℕ} :
     NormedAddCommGroup (Tensor0SModel n ℝ E) := inferInstance
 
 omit [IsManifold I ∞ M] in
@@ -153,7 +157,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance tensor0SModelNormedSpace_local {n : ℕ} :
+local instance tensor0SModelNormedSpace_local {n : ℕ} :
     NormedSpace ℝ (Tensor0SModel n ℝ E) :=
   Tensor0SBundle.tensor0SModelNormedSpace n
 

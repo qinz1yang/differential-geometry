@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Analysis.InnerProductSpace.TraceNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.TraceNorm
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

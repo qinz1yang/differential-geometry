@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.OperatorComposition
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
-import DifferentialGeometry.Geometry.Connection.RicciConnectionTopOrderBounds
-import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.OperatorComposition
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
+public import DifferentialGeometry.Geometry.Connection.RicciConnectionTopOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.MixedConnectionExpansion
+
+@[expose] public section
 
 noncomputable section
 

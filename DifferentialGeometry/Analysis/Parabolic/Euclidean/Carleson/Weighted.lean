@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+
+@[expose] public section
 
 set_option autoImplicit false
 

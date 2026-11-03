@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentFrame
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightDirections
-import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
-import DifferentialGeometry.Geometry.Metric.CompactAngularFrame
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightDirections
+public import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
+public import DifferentialGeometry.Geometry.Metric.CompactAngularFrame
+public import DifferentialGeometry.Geometry.Comparison.TangentCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

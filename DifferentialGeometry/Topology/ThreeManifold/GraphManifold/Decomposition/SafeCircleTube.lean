@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.FiberBundle.Proper
-import DifferentialGeometry.Topology.ProperMap.Shrinking
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.FiberBundle.Proper
+public import DifferentialGeometry.Topology.ProperMap.Shrinking
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

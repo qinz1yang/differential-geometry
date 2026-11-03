@@ -2,14 +2,18 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Measure.Regular
-import Mathlib.Topology.Algebra.Group.Pointwise
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.MeasureTheory.Measure.Regular
+public import Mathlib.Topology.Algebra.Group.Pointwise
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 noncomputable section
 

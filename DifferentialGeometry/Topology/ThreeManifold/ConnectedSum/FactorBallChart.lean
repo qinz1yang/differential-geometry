@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BallChartAffine
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartAffine
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

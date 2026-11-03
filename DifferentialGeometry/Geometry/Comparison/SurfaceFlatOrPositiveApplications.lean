@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

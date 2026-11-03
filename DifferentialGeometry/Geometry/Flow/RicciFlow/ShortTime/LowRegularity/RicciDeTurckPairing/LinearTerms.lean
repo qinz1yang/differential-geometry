@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Estimates.QuarticInterpolation
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetDifference
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Lipschitz
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
+module
+
+public import DifferentialGeometry.Analysis.Estimates.QuarticInterpolation
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Lipschitz
+import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
+
+@[expose] public section
 
 section
 
@@ -2081,13 +2084,13 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 namespace LieCorrectionZeroFiberOperators
 
-private abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne :=
+abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne :=
   DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
 
-private abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne :=
+abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne :=
   DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
 
-private abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour :=
+abbrev lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour :=
   DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
 
 end LieCorrectionZeroFiberOperators

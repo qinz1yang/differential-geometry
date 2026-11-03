@@ -1,11 +1,14 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Topology.VectorBundle.Hom
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Analysis.Calculus.Manifold.AtlasUniformBounds
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AtlasUniformBounds
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -34,7 +37,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-@[reducible] private def rsTriv (r s : ℕ) (α : M) :
+@[reducible] def rsTriv (r s : ℕ) (α : M) :
     Trivialization (TensorRSModel r s ℝ E)
       (Bundle.TotalSpace.proj (F := TensorRSModel r s ℝ E)
         (E := fun y : M => TensorRSSpace r s I y)) :=

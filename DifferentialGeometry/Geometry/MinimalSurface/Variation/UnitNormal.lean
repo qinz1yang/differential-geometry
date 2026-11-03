@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
-import DifferentialGeometry.Geometry.Curvature.StabilityConformal
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLinear
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLocal
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
+public import DifferentialGeometry.Geometry.Curvature.StabilityConformal
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLinear
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLocal
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -194,7 +198,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := b
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
-private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
+local instance UnitNormal.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
 
 variable [T3Space M]
 

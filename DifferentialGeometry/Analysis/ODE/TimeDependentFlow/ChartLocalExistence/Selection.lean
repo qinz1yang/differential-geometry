@@ -1,8 +1,11 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
-import DifferentialGeometry.Topology.Compactness.FiniteSubcover
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormPushShell
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjectiveShell
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormPushShell
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjectiveShell
+import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

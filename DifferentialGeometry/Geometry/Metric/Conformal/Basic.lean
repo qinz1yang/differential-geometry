@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Geometry.Metric.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem contMDiff_conformalMetric_inner_section
+theorem contMDiff_conformalMetric_inner_section
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯) :
     ContMDiff I (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
       (fun y : M => TotalSpace.mk' (E →L[Real] E →L[Real] Real)

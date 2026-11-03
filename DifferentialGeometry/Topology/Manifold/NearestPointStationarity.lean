@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
-import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
-import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestPointStationarity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestPointStationarity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

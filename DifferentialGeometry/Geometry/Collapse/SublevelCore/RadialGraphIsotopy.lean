@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

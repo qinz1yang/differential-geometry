@@ -1,4 +1,8 @@
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 section
 

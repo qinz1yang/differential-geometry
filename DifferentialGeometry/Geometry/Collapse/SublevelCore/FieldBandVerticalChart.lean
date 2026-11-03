@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
-import DifferentialGeometry.Topology.Collar.VerticalChartLevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
+public import DifferentialGeometry.Topology.Collar.VerticalChartLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

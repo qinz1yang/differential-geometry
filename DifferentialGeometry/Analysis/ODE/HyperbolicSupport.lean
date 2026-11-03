@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

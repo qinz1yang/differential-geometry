@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
-import DifferentialGeometry.Topology.Homology.CubeLocalClass
-import DifferentialGeometry.Topology.Homology.CubeLocalHomology
-import DifferentialGeometry.Topology.Homology.CubeSphereLocalHomology
-import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
-import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
-import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
-import Mathlib.Analysis.Convolution
+module
+
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+public import DifferentialGeometry.Topology.Homology.CubeLocalClass
+public import DifferentialGeometry.Topology.Homology.CubeLocalHomology
+public import DifferentialGeometry.Topology.Homology.CubeSphereLocalHomology
+public import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
+public import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
+public import Mathlib.Analysis.Convolution
+
+@[expose] public section
 
 noncomputable section
 

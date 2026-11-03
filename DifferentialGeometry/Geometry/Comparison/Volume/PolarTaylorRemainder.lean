@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.Taylor
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+module
+
+public import Mathlib.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Dynamics.Flow
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open Set Metric
 

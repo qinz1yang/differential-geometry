@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.FiniteOrderNorm
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.FiniteOrderNorm
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

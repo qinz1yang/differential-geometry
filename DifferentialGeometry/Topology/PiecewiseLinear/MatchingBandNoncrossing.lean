@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandSide
-import DifferentialGeometry.Topology.PiecewiseLinear.PrescribedAnnularRegion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandSide
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrescribedAnnularRegion
+
+@[expose] public section
 
 open Set Topology
 

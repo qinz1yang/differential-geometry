@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 section
 

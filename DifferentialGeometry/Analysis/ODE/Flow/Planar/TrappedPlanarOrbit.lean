@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarFlowBox
-import DifferentialGeometry.Topology.Flow.TransverseReturns
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarFlowBox
+public import DifferentialGeometry.Topology.Flow.TransverseReturns
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Topology

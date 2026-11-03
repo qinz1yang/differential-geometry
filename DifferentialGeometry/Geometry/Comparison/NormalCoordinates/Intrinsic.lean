@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+
+@[expose] public section
 
 noncomputable section
 

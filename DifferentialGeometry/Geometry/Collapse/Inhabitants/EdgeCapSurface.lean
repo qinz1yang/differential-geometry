@@ -1,13 +1,18 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
-import DifferentialGeometry.Geometry.Neck.StandardCapMetric
-import DifferentialGeometry.Geometry.Metric.Completeness.ProperMap
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.RadialCurvature
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
+public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+public import DifferentialGeometry.Geometry.Metric.Completeness.ProperMap
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
+public import DifferentialGeometry.Topology.Manifold.Orientation
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

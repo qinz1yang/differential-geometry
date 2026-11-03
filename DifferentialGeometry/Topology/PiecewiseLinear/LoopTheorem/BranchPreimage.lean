@@ -3,16 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.TwoComponentPartition
-import DifferentialGeometry.Topology.Covering.SimplyConnectedCover
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartPolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePartition
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
+module
+
+public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
+public import DifferentialGeometry.Topology.Covering.SimplyConnectedCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartPolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePartition
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
+
+@[expose] public section
 
 open Set Topology
 

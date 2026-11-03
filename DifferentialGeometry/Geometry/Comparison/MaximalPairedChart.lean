@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.MaximalPairedRank
-import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
-import DifferentialGeometry.Geometry.Comparison.ScaledPairedChart
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ScaledPairedChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

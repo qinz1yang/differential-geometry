@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Operators
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Application
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Operators
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Application
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)

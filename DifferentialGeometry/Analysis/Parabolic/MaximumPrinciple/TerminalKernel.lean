@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
-import DifferentialGeometry.Analysis.Calculus.OperatorDerivative
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+public import DifferentialGeometry.Analysis.Calculus.OperatorDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

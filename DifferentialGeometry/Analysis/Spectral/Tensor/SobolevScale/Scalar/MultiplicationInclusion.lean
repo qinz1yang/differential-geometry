@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
-import DifferentialGeometry.Geometry.Metric.Tensor.TraceDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+public import DifferentialGeometry.Geometry.Metric.Tensor.TraceDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -114,7 +118,7 @@ end Manifold
 section Euclidean
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance Relowering.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_iterCov_metricRm04_relowering_bound_on_opens (k : ℕ) :
     ∃ C > 0, ∀ (U : Opens E) (G g : SmoothRiemannianMetric 𝓘(ℝ, E) U) (x : U),

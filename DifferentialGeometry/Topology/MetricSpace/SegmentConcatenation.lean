@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.MetricSpace.UniformConvergence
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

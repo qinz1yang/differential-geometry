@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.UniformSpace.UniformApproximation
+module
+
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

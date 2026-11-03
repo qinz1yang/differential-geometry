@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpExtension
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
-import DifferentialGeometry.Geometry.TensorField.Evaluation
-import DifferentialGeometry.Geometry.Bundle.Section.BumpTimeExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
+public import DifferentialGeometry.Geometry.Bundle.Section.BumpTimeExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance bumpTimeC1 : IsManifold I 1 M :=
+local instance bumpTimeC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)

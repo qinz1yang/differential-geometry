@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
-import DifferentialGeometry.Analysis.Calculus.InverseFunctionTheorem.Stability
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
+public import DifferentialGeometry.Analysis.Calculus.InverseFunctionTheorem.Stability
+
+@[expose] public section
 
 set_option autoImplicit false
 

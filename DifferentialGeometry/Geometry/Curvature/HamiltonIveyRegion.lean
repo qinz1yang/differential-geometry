@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
+
+@[expose] public section
 
 noncomputable section
 

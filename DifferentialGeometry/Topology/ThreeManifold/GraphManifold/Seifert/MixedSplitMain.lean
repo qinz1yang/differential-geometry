@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitLedger
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitLedger
+
+@[expose] public section
 
 set_option autoImplicit false
 

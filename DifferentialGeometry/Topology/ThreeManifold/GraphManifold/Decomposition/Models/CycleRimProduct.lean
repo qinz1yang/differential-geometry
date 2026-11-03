@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleInstance
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleInstance
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Multilinear.Basis
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+module
+
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Multilinear.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+@[expose] public section
 
 set_option autoImplicit false
 

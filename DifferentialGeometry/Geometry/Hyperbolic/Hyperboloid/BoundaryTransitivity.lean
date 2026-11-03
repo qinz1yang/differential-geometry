@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

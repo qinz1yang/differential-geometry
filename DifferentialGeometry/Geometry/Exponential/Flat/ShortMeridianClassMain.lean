@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.ShortMeridianClass
-import DifferentialGeometry.Geometry.Exponential.Flat.ShortMeridianCover
-import DifferentialGeometry.Geometry.Exponential.Flat.ShortMeridianLattice
-import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusClosedGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.TorusClosedGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

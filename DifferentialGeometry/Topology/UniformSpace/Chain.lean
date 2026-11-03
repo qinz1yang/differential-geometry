@@ -1,5 +1,9 @@
-import Mathlib.Topology.UniformSpace.Basic
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.UniformSpace.Basic
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 open Filter Set
 open scoped Uniformity Topology

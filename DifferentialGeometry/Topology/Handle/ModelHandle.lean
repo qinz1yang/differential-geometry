@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Attachment.EuclideanSplit
-import DifferentialGeometry.Topology.Handle.Defs
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import DifferentialGeometry.Topology.Attachment.EuclideanSplit
+public import DifferentialGeometry.Topology.Handle.Defs
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle.ModelHandle
 

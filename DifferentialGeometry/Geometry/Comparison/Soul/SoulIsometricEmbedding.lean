@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
-import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceMetric
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
+public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceMetric
+public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

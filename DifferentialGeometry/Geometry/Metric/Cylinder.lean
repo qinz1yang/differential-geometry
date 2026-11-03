@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Product
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold MeasureTheory
@@ -15,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private def lineMetric : SmoothRiemannianMetric 𝓘(ℝ) ℝ where
+def lineMetric : SmoothRiemannianMetric 𝓘(ℝ) ℝ where
   inner := (riemannianMetricVectorSpace ℝ).inner
   symm := (riemannianMetricVectorSpace ℝ).symm
   pos := (riemannianMetricVectorSpace ℝ).pos

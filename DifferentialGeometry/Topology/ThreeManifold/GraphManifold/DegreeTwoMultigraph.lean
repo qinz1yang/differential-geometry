@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Algebra.BigOperators.Fin
-import DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+module
+
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.Dynamics.PeriodicPts.Defs
+public import Mathlib.Data.Sym.Sym2
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+import all DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,8 +30,7 @@ def dartFlip (d : Ed × Bool) : Ed × Bool := (d.1, !d.2)
 
 section
 
-open private dartFlip_dartFlip dartFlip_ne card_dartHead_eq from
-  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartFlip_dartFlip dartFlip_ne card_dartHead_eq)
 
 private theorem dartFlip_dartFlip_gen (d : Ed × Bool) : dartFlip (dartFlip d) = d :=
   dartFlip_dartFlip d
@@ -57,8 +61,7 @@ variable [Fintype Ed] [DecidableEq V] (src tgt : Ed → V)
 
 section
 
-open private exists_dartOther eq_of_ne_of_dartHead_eq from
-  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (exists_dartOther eq_of_ne_of_dartHead_eq)
 
 include hdeg in
 private theorem exists_dartOther_gen (d : Ed × Bool) :
@@ -88,8 +91,7 @@ def dartOther (d : Ed × Bool) : Ed × Bool := Classical.choose (exists_dartOthe
 
 section
 
-open private dartOther_ne dartHead_dartOther dartOther_dartOther from
-  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartOther_ne dartHead_dartOther dartOther_dartOther)
 
 private theorem dartOther_ne_gen (d : Ed × Bool) : dartOther src tgt hdeg d ≠ d :=
   dartOther_ne src tgt hdeg d
@@ -121,8 +123,7 @@ def dartStep : Equiv.Perm (Ed × Bool) :=
 
 section
 
-open private dartStep_apply dartStep_dartFlip dartStep_dartFlip_dartStep dartHead_dartFlip_iterate iterate_dartFlip_iterate dartFlip_iterate_eq dartFlip_ne_iterate mem_periodicPts_dartStep sameCycle_iterate sameCycle_dartFlip from
-  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartStep_apply dartStep_dartFlip dartStep_dartFlip_dartStep dartHead_dartFlip_iterate iterate_dartFlip_iterate dartFlip_iterate_eq dartFlip_ne_iterate mem_periodicPts_dartStep sameCycle_iterate sameCycle_dartFlip)
 
 private theorem dartStep_apply_gen (d : Ed × Bool) :
     dartStep src tgt hdeg d = dartOther src tgt hdeg (dartFlip d) :=
@@ -212,8 +213,7 @@ end DegreeTwoMultigraph
 
 section
 
-open private dartOther from
-  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartOther)
 
 private theorem dartOther_eq {V : Type v} {Ed : Type u} [Fintype Ed] [DecidableEq V]
     (src tgt : Ed → V)
@@ -225,8 +225,7 @@ end
 
 section
 
-open private dartStep from
-  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartStep)
 
 private theorem dartStep_eq {V : Type v} {Ed : Type u} [Fintype Ed] [DecidableEq V]
     (src tgt : Ed → V)

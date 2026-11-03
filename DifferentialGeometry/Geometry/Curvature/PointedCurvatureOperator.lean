@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
-import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

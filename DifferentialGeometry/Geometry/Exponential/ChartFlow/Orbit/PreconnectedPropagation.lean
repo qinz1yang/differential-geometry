@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
-import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

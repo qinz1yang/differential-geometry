@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartAtlas
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

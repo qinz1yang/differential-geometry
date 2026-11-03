@@ -1,15 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Polytope
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.Product
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology.PiecewiseLinear

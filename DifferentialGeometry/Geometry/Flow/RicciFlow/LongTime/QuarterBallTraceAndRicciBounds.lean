@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDistanceBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceVolumeTransfer
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDistanceBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceVolumeTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

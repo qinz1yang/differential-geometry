@@ -1,9 +1,16 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+import all DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
+import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,10 +27,8 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-open private chartConnectionBilin chartConnectionBilin_apply
-  from DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
-open private chartMetricBilin_eq_sum
-  from DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (chartConnectionBilin chartConnectionBilin_apply)
+open DifferentialGeometry.Geometry (chartMetricBilin_eq_sum)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -183,10 +188,8 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open private chartConnectionBilin chartConnectionBilin_apply
-  from DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
-open private gaussDefectModelValue secondFundamentalFormAmbientAt_apply
-  from DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (chartConnectionBilin chartConnectionBilin_apply)
+open DifferentialGeometry.Geometry (gaussDefectModelValue secondFundamentalFormAmbientAt_apply)
 
 variable {EN HN N E H M : Type*}
   [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]

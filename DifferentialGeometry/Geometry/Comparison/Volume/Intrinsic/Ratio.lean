@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
-import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
-import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
+public import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
+public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

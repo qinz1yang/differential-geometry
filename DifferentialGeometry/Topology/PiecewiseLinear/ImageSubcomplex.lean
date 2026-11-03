@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
+
+@[expose] public section
 
 open Set
 

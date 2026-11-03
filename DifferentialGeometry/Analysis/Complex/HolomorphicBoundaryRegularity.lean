@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
-import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+public import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
+
+@[expose] public section
 
 section
 

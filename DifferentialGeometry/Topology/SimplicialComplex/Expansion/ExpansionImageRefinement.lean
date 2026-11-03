@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ExpansionTransport
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.InverseSubdivision
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarCommonRefinement
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ExpansionTransport
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.InverseSubdivision
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarCommonRefinement
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

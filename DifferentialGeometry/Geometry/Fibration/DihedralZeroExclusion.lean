@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
-import DifferentialGeometry.Geometry.Fibration.StageChainRowReorderedInhabitant
-import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowReorderedInhabitant
+public import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
+public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

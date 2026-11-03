@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
-import DifferentialGeometry.Geometry.Metric.TruncatedRange
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
+public import DifferentialGeometry.Geometry.Metric.TruncatedRange
+
+@[expose] public section
 
 set_option autoImplicit false
 

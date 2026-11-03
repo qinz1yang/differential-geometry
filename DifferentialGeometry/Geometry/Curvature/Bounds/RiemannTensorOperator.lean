@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
+
+@[expose] public section
 
 set_option autoImplicit false
 

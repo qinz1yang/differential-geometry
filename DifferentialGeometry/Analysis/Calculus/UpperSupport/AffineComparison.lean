@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.QuadraticDeviation
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.QuadraticPerturbation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.QuadraticDeviation
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.QuadraticPerturbation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportFoundations
-import DifferentialGeometry.Topology.Ehresmann.BandMargin
-import DifferentialGeometry.Topology.Morse.FaceTransport
+module
+
+public import DifferentialGeometry.Topology.Morse.FaceTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

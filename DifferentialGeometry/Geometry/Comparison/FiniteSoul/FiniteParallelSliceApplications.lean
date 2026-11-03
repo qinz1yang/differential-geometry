@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChartApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChartApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+
+@[expose] public section
 
 set_option autoImplicit false
 

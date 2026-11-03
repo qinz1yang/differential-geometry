@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

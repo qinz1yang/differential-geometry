@@ -1,5 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Orientation
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

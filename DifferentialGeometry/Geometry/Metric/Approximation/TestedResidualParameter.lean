@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
-import DifferentialGeometry.Geometry.Metric.Approximation.VanishingProductResidual
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
+public import DifferentialGeometry.Geometry.Metric.Approximation.VanishingProductResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

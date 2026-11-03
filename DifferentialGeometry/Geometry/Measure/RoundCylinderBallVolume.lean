@@ -1,11 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.CylinderRotation
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
-import DifferentialGeometry.Geometry.Measure.BallVolume
-import DifferentialGeometry.Geometry.Measure.Isometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
+public import DifferentialGeometry.Geometry.Metric.CylinderRotation
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+public import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
+public import DifferentialGeometry.Geometry.Measure.Isometry
+
+@[expose] public section
 
 noncomputable section
 
@@ -107,9 +109,26 @@ theorem riemannianVolumeMeasure_roundCylinder_ball_eq
           (mem_sphere_zero_iff_norm.mp y.1.property).symm)
     · change (y.2 - x.2) + x.2 = y.2
       ring
-  exact (letI : MulAction G M := action
-    riemannianVolumeMeasure_ball_eq_of_transitive_isometry (I := I) (M := M)
-      (G := G) g hiso hvol htrans p q r)
+  change μ (riemannianBallOf g p r) = μ (riemannianBallOf g q r)
+  obtain ⟨a, ha⟩ := htrans p q
+  obtain ⟨b, hb⟩ := htrans q p
+  have hpreA : (fun y : M => action.smul a y) ⁻¹' riemannianBallOf g q r =
+      riemannianBallOf g p r := by
+    ext y
+    change riemannianEDistOf g q (action.smul a y) < ENNReal.ofReal r ↔
+      riemannianEDistOf g p y < ENNReal.ofReal r
+    rw [← ha, hiso a p y]
+  have hpreB : (fun y : M => action.smul b y) ⁻¹' riemannianBallOf g p r =
+      riemannianBallOf g q r := by
+    ext y
+    change riemannianEDistOf g p (action.smul b y) < ENNReal.ofReal r ↔
+      riemannianEDistOf g q y < ENNReal.ofReal r
+    rw [← hb, hiso b q y]
+  apply le_antisymm
+  · rw [← hpreA]
+    exact MeasurePreserving.measure_preimage_le (hvol a) _
+  · rw [← hpreB]
+    exact MeasurePreserving.measure_preimage_le (hvol b) _
 
 theorem exists_pos_le_riemannianVolumeMeasure_roundCylinder_ball
     {r : ℝ} (hr : 0 < r) :
@@ -149,7 +168,7 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
-private local instance : FiniteDimensional ℝ E := FiniteDimensional.of_fact_finrank_eq_succ 2
+local instance instFiniteDimensionalRoundCylinderBallVolume : FiniteDimensional ℝ E := FiniteDimensional.of_fact_finrank_eq_succ 2
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

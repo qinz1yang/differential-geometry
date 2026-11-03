@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
-import DifferentialGeometry.Topology.Manifold.Background
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

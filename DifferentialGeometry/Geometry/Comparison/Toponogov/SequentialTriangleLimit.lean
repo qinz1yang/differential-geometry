@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+
+@[expose] public section
 
 open Filter Topology
 

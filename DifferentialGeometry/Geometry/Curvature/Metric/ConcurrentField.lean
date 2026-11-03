@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Connection.Curvature.ConcurrentField
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Connection.Curvature.ConcurrentField
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

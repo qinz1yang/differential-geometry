@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Normed.Matrix.InverseCovector
-import DifferentialGeometry.Analysis.Normed.Matrix.WeightedInverseCovector
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
+module
+
+public import DifferentialGeometry.Analysis.Normed.Matrix.InverseCovector
+public import DifferentialGeometry.Analysis.Normed.Matrix.WeightedInverseCovector
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
+public import Mathlib.Topology.UniformSpace.Matrix
+
+@[expose] public section
 
 noncomputable section
 

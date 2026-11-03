@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

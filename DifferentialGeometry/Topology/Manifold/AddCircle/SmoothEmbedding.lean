@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.Quotient
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.Quotient
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff

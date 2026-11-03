@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
-import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.Analysis.Sobolev.TranslationEstimate
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+public import DifferentialGeometry.Analysis.Sobolev.TranslationEstimate
+
+@[expose] public section
 
 noncomputable section
 

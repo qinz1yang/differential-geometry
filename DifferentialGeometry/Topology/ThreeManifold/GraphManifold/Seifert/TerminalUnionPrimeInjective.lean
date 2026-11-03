@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjectiveClosed
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjectiveClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

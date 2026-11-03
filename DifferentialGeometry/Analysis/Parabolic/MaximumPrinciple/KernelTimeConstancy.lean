@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Spacetime
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Spacetime
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

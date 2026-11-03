@@ -3,16 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleSolidTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSurfaceComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeparation
+
+@[expose] public section
 
 open Set Topology
 

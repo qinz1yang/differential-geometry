@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
+module
+
+public import DifferentialGeometry.Geometry.Operator.Hessian.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Recenter
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Recenter
+
+@[expose] public section
 
 noncomputable section
 

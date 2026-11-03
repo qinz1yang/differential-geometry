@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopConfiguration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutConfiguration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopConfiguration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutConfiguration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+
+@[expose] public section
 
 set_option autoImplicit false
 

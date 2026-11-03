@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckSupported
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.SphereMatching
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckSupported
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.SphereMatching
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

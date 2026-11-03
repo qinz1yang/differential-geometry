@@ -1,6 +1,13 @@
-import Mathlib.Analysis.Matrix.Order
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAngleArea
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAngleArea
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,9 +22,9 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E₂" => EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private local instance instMeasE₂ : MeasurableSpace E₂ := borel E₂
+local instance CuspAngleDensity.instMeasE₂ : MeasurableSpace E₂ := borel E₂
 private local instance instBorelE₂ : BorelSpace E₂ := ⟨rfl⟩
-private local instance instMeasE₃ : MeasurableSpace E₃ := borel E₃
+local instance CuspAngleDensity.instMeasE₃ : MeasurableSpace E₃ := borel E₃
 private local instance instBorelE₃ : BorelSpace E₃ := ⟨rfl⟩
 
 def cuspCoordEquiv : E₃ ≃L[ℝ] E₂ × ℝ :=

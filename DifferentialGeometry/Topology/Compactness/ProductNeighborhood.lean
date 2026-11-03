@@ -1,8 +1,12 @@
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open Set
 

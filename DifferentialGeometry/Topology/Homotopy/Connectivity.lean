@@ -1,5 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Homotopy.LoopTopology
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Homotopy.LoopTopology
+
+@[expose] public section
 
 noncomputable section
 

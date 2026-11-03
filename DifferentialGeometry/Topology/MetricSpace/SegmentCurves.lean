@@ -1,8 +1,12 @@
-import Mathlib.Topology.UnitInterval
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Topology.MetricSpace.CurveVariation
+module
+
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Topology.MetricSpace.CurveVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

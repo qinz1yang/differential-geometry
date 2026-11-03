@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
-import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
+public import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
+public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

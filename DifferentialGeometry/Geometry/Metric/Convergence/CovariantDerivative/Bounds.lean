@@ -1,18 +1,22 @@
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Geometry.Manifold.DerivationBundle
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.RingTheory.Derivation.Lie
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Frame
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Frame
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

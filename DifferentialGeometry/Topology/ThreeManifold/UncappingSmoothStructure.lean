@@ -1,6 +1,23 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
-import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
-import DifferentialGeometry.Topology.ThreeManifold.UncappingCover
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingCover
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 noncomputable section
 
@@ -94,7 +111,7 @@ def uncappingDiffeomorphOfHomeomorph
     C.UncappingQuotient ≃ₘ⟮𝓡 3,𝓡 3⟯ P :=
   (C.isLocalDiffeomorph_of_uncapping_generators hinterior hseam H hi hs).diffeomorphOfBijective H.bijective
 
-@[simp] theorem uncappingDiffeomorphOfHomeomorph_apply
+private theorem uncappingDiffeomorphOfHomeomorph_apply_aux
     (hinterior : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ C.uncappingInteriorProjection)
     (hseam : ∀ (a : T.Index) (z : S2),
       IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (C.uncappingSeam a)
@@ -105,6 +122,19 @@ def uncappingDiffeomorphOfHomeomorph
       IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (H ∘ C.uncappingSeam a)
         (z, (⟨0, by constructor <;> norm_num⟩ : ConnectedSumQuotient.collarInterval))) (q : C.UncappingQuotient) :
     C.uncappingDiffeomorphOfHomeomorph hinterior hseam H hi hs q = H q := rfl
+
+@[simp] theorem uncappingDiffeomorphOfHomeomorph_apply
+    (hinterior : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ C.uncappingInteriorProjection)
+    (hseam : ∀ (a : T.Index) (z : S2),
+      IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (C.uncappingSeam a)
+        (z, (⟨0, by constructor <;> norm_num⟩ : ConnectedSumQuotient.collarInterval)))
+    (H : C.UncappingQuotient ≃ₜ P)
+    (hi : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (H ∘ C.uncappingInteriorProjection))
+    (hs : ∀ (a : T.Index) (z : S2),
+      IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (H ∘ C.uncappingSeam a)
+        (z, (⟨0, by constructor <;> norm_num⟩ : ConnectedSumQuotient.collarInterval))) (q : C.UncappingQuotient) :
+    C.uncappingDiffeomorphOfHomeomorph hinterior hseam H hi hs q = H q :=
+  uncappingDiffeomorphOfHomeomorph_apply_aux (C := C) hinterior hseam H hi hs q
 
 theorem uncappingDiffeomorphOfHomeomorph_symm_apply
     (hinterior : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ C.uncappingInteriorProjection)

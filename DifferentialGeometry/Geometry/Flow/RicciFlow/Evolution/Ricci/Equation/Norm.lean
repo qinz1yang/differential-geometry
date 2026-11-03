@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Calculus
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Calculus
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+import all DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -17,8 +21,7 @@ namespace DifferentialGeometry.RicciFlow
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
 
-open private slot4ikjl fin4ikjl sumFin4Slot from
-  DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+open DifferentialGeometry.Tensor0SBundle (slot4ikjl fin4ikjl sumFin4Slot)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

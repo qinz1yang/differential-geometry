@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

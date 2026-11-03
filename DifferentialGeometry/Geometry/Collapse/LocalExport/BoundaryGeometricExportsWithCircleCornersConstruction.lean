@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExports
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExports
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

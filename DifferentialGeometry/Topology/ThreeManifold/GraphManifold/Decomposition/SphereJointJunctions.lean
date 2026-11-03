@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointRegions
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointRegions
+
+@[expose] public section
 
 set_option autoImplicit false
 

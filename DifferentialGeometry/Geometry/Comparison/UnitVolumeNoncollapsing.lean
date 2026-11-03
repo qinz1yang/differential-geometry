@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.GeometricLimitNoncollapsing
-import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapse
-import DifferentialGeometry.Topology.Manifold.Background
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GeometricLimitNoncollapsing
+public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapse
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

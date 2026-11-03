@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.BallCoordinates
+module
+
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Simplex
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (e : (Fin n → ℝ) ≃L[ℝ] E)
 
-private theorem coordinateBody_interior_nonempty : (interior (e '' coordinateSimplex n)).Nonempty := by
+theorem coordinateBody_interior_nonempty : (interior (e '' coordinateSimplex n)).Nonempty := by
   change (interior (e.toHomeomorph '' coordinateSimplex n)).Nonempty
   rw [← e.toHomeomorph.image_interior]
   exact (interior_coordinateSimplex_nonempty n).image e

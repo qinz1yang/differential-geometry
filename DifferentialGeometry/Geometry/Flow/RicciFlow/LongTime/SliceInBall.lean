@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

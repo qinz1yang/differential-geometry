@@ -1,5 +1,9 @@
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Set
 

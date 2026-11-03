@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Completeness
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.WeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Completeness
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.WeakDerivative
+
+@[expose] public section
 
 noncomputable section
 

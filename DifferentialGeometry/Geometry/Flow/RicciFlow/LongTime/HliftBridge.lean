@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
-import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
+public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

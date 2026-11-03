@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCompactness
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CoefficientChart
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCompactness
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CoefficientChart
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

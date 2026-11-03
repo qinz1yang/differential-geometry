@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.DiskConformal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.DiskConformal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

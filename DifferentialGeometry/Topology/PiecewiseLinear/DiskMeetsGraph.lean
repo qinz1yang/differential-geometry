@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalSides
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellSubdisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSideChaining
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellSubdisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSideChaining
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
+
+@[expose] public section
 
 open Set Topology
 

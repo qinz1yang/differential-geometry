@@ -1,11 +1,12 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.BochnerIdentity
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -45,11 +46,11 @@ def InverseMetricComponentsInFrameTime
       (∑ k : Idx, (G.metric t).inner x (frame i x) (frame k x) * gInv t x k j) =
         (if i = j then 1 else 0)
 
-private noncomputable instance tangentSpace_addCommMonoid (x : M) :
+noncomputable instance tangentSpace_addCommMonoid (x : M) :
     AddCommMonoid (TangentSpace I x) :=
   inferInstanceAs (AddCommMonoid E)
 
-private noncomputable instance tangentSpace_module (x : M) :
+noncomputable instance tangentSpace_module (x : M) :
     Module Real (TangentSpace I x) :=
   inferInstanceAs (Module Real E)
 

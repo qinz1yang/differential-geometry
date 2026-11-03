@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
-import DifferentialGeometry.Geometry.Fibration.StageFirstScale
-import DifferentialGeometry.Geometry.Fibration.StageMeanSharedRowApplications
-import DifferentialGeometry.Geometry.Fibration.StageNearApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
+public import DifferentialGeometry.Geometry.Fibration.StageFirstScale
+public import DifferentialGeometry.Geometry.Fibration.StageMeanSharedRowApplications
+public import DifferentialGeometry.Geometry.Fibration.StageNearApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

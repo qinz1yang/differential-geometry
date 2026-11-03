@@ -1,10 +1,14 @@
-import Mathlib.Topology.Instances.Matrix
-import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
-import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
-import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
+public import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+public import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
+public import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+public import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,11 @@
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.EMetricSpace.Basic
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.EMetricSpace.Basic
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 set_option autoImplicit false
 

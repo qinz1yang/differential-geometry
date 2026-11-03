@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
-import DifferentialGeometry.Geometry.Lorentz.Isometry
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
+public import DifferentialGeometry.Geometry.Lorentz.Isometry
+
+@[expose] public section
 
 noncomputable section
 

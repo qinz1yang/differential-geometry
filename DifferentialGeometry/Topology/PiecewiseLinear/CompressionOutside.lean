@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionChartBall
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionReroute
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionShell
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTraceCarry
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
-import DifferentialGeometry.Topology.Compactness.LocallyFinite
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionChartBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionReroute
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionShell
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTraceCarry
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
+public import DifferentialGeometry.Topology.Compactness.LocallyFinite
+
+@[expose] public section
 
 open Set Topology
 

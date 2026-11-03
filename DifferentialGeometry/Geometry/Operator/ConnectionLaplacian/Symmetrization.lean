@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
+
+@[expose] public section
 
 noncomputable section
 

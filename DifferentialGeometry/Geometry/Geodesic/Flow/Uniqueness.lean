@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Uniqueness
-import DifferentialGeometry.Geometry.Geodesic.Flow.VectorField
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Uniqueness
+public import DifferentialGeometry.Geometry.Geodesic.Flow.VectorField
+
+@[expose] public section
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,25 +27,25 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-private local instance parallelAlgebraicTensor04NormedAddCommGroup (x : M) :
+local instance parallelAlgebraicTensor04NormedAddCommGroup (x : M) :
     NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
   Tensor0SBundle.tensor0SSpaceNormedAddCommGroup 4 x
 
-private local instance parallelAlgebraicTensor04NormedSpace (x : M) :
+local instance parallelAlgebraicTensor04NormedSpace (x : M) :
     NormedSpace Real (Tensor04At (I := I) (M := M) x) :=
   Tensor0SBundle.tensor0SSpaceNormedSpace 4 x
 
-private local instance parallelAlgebraicTensor04AddCommGroup (x : M) :
+local instance parallelAlgebraicTensor04AddCommGroup (x : M) :
     AddCommGroup (Tensor04At (I := I) (M := M) x) :=
   @NormedAddCommGroup.toAddCommGroup _
     (parallelAlgebraicTensor04NormedAddCommGroup (I := I) x)
 
-private local instance parallelAlgebraicTensor04Module (x : M) :
+local instance parallelAlgebraicTensor04Module (x : M) :
     Module Real (Tensor04At (I := I) (M := M) x) :=
   @NormedSpace.toModule _ _ _ _
     (parallelAlgebraicTensor04NormedSpace (I := I) x)
 
-private local instance parallelAlgebraicTensor04TopologicalSpace (x : M) :
+local instance parallelAlgebraicTensor04TopologicalSpace (x : M) :
     TopologicalSpace (Tensor04At (I := I) (M := M) x) :=
   @UniformSpace.toTopologicalSpace _
     (@PseudoMetricSpace.toUniformSpace _

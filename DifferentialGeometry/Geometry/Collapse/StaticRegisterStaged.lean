@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

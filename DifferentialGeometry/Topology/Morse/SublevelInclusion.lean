@@ -1,5 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+import all DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 

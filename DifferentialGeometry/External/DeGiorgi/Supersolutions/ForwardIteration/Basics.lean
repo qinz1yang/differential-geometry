@@ -1,6 +1,10 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.RegularizationSupport
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.RegularizationSupport
+
+@[expose] public section
 
 /-!
 # Supersolutions Forward Iteration Basics

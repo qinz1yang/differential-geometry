@@ -1,8 +1,12 @@
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.Topology.Morse.ConstantGerm
-import DifferentialGeometry.Topology.Morse.CylinderCap
-import DifferentialGeometry.Topology.Morse.ExtremumIndex
-import DifferentialGeometry.Topology.Morse.Naturality
+module
+
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.Morse.ConstantGerm
+public import DifferentialGeometry.Topology.Morse.CylinderCap
+public import DifferentialGeometry.Topology.Morse.ExtremumIndex
+public import DifferentialGeometry.Topology.Morse.Naturality
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

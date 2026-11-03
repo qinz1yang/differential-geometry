@@ -1,6 +1,10 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Fin.Basic
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Data.Fin.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Combinatorics
 

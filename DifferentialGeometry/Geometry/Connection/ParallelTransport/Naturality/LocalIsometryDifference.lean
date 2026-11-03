@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeDifference
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
-import DifferentialGeometry.Topology.Manifold.CurveExtension
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeDifference
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
+public import DifferentialGeometry.Topology.Manifold.CurveExtension
+
+@[expose] public section
 
 noncomputable section
 

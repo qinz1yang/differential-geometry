@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AlignedBandFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceAlignedFillingCylinder
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AlignedBandFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceAlignedFillingCylinder
+
+@[expose] public section
 
 open Set
 

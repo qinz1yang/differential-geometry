@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.GluingSigmaCompactness
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.Concentrated
+module
+
+public import DifferentialGeometry.Topology.Attachment.GluingSigmaCompactness
+public import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.Concentrated
+
+@[expose] public section
 
 section
 

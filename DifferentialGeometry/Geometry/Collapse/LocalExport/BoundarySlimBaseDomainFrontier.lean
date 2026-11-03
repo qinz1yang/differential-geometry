@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontier
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontier
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

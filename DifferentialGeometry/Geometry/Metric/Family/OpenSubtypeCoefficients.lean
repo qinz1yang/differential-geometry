@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,11 +24,9 @@ universe u
 local macro "omega_fin" : tactic =>
   `(tactic| ((try simp only [Fin.val_last, Fin.val_succ, Fin.val_castSucc] at *) <;> omega))
 
-open private castStageMap castStageMap_smooth from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+open DifferentialGeometry.RicciFlow.Surgery.Topology (castStageMap castStageMap_smooth)
 
-open private translated_crossing_transport translated_metric_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+open DifferentialGeometry.RicciFlow.Surgery (translated_crossing_transport translated_metric_transport)
 
 def AffineEventPrefix.translateBackwardNeckDeep
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}

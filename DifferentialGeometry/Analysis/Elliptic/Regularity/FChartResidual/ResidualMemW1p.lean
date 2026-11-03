@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.Cauchy
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.Identification
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.Cauchy
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.Identification
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialCutoff
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialCutoff
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set

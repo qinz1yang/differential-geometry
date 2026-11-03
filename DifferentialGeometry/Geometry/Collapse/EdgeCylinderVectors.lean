@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+
+@[expose] public section
 
 set_option autoImplicit false
 

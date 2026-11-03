@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -26,7 +30,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+abbrev ChartAtlasPartitionOfUnityDerivativeBound.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -60,7 +64,7 @@ theorem hasCompactSupport_chartSmoothExt_chartAtlasPOU (α : M) :
 
 omit [CompactSpace M] [I.Boundaryless] in
 theorem chartPushed_pou_eq_smoothExt_mul_smoothExt_on_target
-    (α : M) (u : M → ℝ) {y : EuclN E}
+    (α : M) (u : M → ℝ) {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u y =
       chartSmoothExt (I := I) (M := M) α
@@ -96,10 +100,10 @@ theorem chartPushed_pou_eq_smoothExt_mul_smoothExt_on_target
 
 omit [CompactSpace M] in
 theorem chartPushed_eventuallyEq_smoothExt_mul (α : M) (u : M → ℝ)
-    {y : EuclN E}
+    {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u =ᶠ[nhds y]
-      (fun z : EuclN E =>
+      (fun z : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E =>
         chartSmoothExt (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
           chartSmoothExt (I := I) (M := M) α u z) := by
@@ -112,7 +116,7 @@ theorem chartPushed_eventuallyEq_smoothExt_mul (α : M) (u : M → ℝ)
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem contDiffAt_chartSmoothExt_of_chartTarget
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     ContDiffAt ℝ ∞ (chartSmoothExt (I := I) (M := M) α u) y := by
   classical
   have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
@@ -128,11 +132,11 @@ theorem contDiffAt_chartSmoothExt_of_chartTarget
     rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hz
     exact hz
   have h_compOn : ContDiffOn ℝ ∞
-      (fun z : EuclN E => u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
+      (fun z : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E => u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
       (chartTargetEuclid (I := I) (M := M) α) :=
     h_scalar.comp (ContinuousLinearEquiv.contDiff _).contDiffOn h_maps
   have h_formula_at : ContDiffAt ℝ ∞
-      (fun z : EuclN E =>
+      (fun z : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E =>
         u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) y :=
     (h_compOn y hy).contDiffAt (h_open.mem_nhds hy)
   refine h_formula_at.congr_of_eventuallyEq ?_
@@ -149,7 +153,7 @@ theorem contDiffAt_chartSmoothExt_of_chartTarget
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem differentiableAt_chartSmoothExt_of_chartTarget
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     DifferentiableAt ℝ (chartSmoothExt (I := I) (M := M) α u) y := by
   have h := contDiffAt_chartSmoothExt_of_chartTarget (I := I) (M := M) α hu hy
   exact h.differentiableAt (by decide)
@@ -162,7 +166,7 @@ theorem differentiable_chartSmoothExt_chartAtlasPOU (α : M) :
   exact h.differentiable (by decide)
 
 theorem fderiv_chartPushed_pou_eq_leibniz_on_target
-    (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {y : EuclN E}
+    (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u) y =
       chartSmoothExt (I := I) (M := M) α
@@ -204,7 +208,7 @@ theorem hasCompactSupport_chartSmoothExt_chartAtlasPOU_sq (α : M) :
 
 omit [CompactSpace M] in
 theorem fderiv_chartPushed_pou_self_eq_fderiv_chartSmoothExt_sq
-    (α : M) {y : EuclN E}
+    (α : M) {y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y =
@@ -229,7 +233,7 @@ theorem exists_fderiv_chartPushed_pou_uniform_bound (α : M) :
             (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ M_pou := by
   classical
-  set F : EuclN E → ℝ := chartSmoothExt (I := I) (M := M) α
+  set F : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E → ℝ := chartSmoothExt (I := I) (M := M) α
     (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hF_def
   have hF_smooth : ContDiff ℝ ∞ F :=
@@ -240,9 +244,9 @@ theorem exists_fderiv_chartPushed_pou_uniform_bound (α : M) :
     hF_smooth.continuous_fderiv (by decide)
   have hF_fderiv_support : HasCompactSupport (fderiv ℝ F) :=
     hF_support.fderiv ℝ
-  set K : Set (EuclN E) := tsupport (fderiv ℝ F) with hK_def
+  set K : Set (ChartAtlasPartitionOfUnityDerivativeBound.EuclN E) := tsupport (fderiv ℝ F) with hK_def
   have hK_compact : IsCompact K := hF_fderiv_support
-  have h_zero_off_K : ∀ y : EuclN E, y ∉ K → fderiv ℝ F y = 0 := by
+  have h_zero_off_K : ∀ y : ChartAtlasPartitionOfUnityDerivativeBound.EuclN E, y ∉ K → fderiv ℝ F y = 0 := by
     intro y hy_K
     by_contra h_ne
     exact hy_K (subset_tsupport _ h_ne)

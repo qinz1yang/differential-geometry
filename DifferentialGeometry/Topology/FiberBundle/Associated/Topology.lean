@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Module.Equiv
-import DifferentialGeometry.Topology.FiberBundle.Associated.Equivariant
-import DifferentialGeometry.Topology.GroupAction.Hom
+module
+
+public import Mathlib.Topology.Algebra.Module.Equiv
+public import DifferentialGeometry.Topology.FiberBundle.Associated.Equivariant
+public import DifferentialGeometry.Topology.GroupAction.Hom
+
+@[expose] public section
 
 open Set
 

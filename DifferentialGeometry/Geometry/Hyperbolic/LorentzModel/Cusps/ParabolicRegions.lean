@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
-import Mathlib.Analysis.Complex.Trigonometric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 noncomputable section
 

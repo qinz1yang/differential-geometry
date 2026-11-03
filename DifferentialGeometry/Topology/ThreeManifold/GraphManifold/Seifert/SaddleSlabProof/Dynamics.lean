@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Model
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Model
+
+@[expose] public section
 
 set_option autoImplicit false
 

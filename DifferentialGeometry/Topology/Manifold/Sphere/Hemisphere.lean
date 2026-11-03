@@ -1,18 +1,83 @@
-import DifferentialGeometry.Topology.Manifold.StereographicCylinder
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Manifold.StereographicChart
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
-import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
-import DifferentialGeometry.Topology.Manifold.Embedding.Interior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Covering.ImmersionLift
-import DifferentialGeometry.Topology.Embedding.FiniteDimension
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.StereographicCylinder
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Manifold.StereographicChart
+public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+public import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
+public import DifferentialGeometry.Topology.Manifold.Embedding.Interior
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Covering.ImmersionLift
+public import DifferentialGeometry.Topology.Embedding.FiniteDimension
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.PUnit
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.PUnit
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.DedekindDomain.Basic
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Noetherian.Basic
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,46 +90,46 @@ namespace DifferentialGeometry.Topology.Manifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
+abbrev Hemisphere.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Hemisphere.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Hemisphere.S3 := Metric.sphere (0 : Hemisphere.E4) 1
 
-private def spherePole : S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
+private def spherePole : Hemisphere.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
-private def sphereScale : E3 ≃L[ℝ] E3 :=
-  (LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv
+private def sphereScale : Hemisphere.E3 ≃L[ℝ] Hemisphere.E3 :=
+  (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv
 
-private def sphereMap (x : ClosedCell 3) : S3 :=
+private def sphereMap (x : ClosedCell 3) : Hemisphere.S3 :=
   (stereographic' 3 spherePole).symm (sphereScale x.val)
 
-private def sphereAntipodal (b : Bool) : S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ S3 :=
-  if b then sphereAntipodalDiffeomorph else Diffeomorph.refl (𝓡 3) S3 ∞
+private def sphereAntipodal (b : Bool) : Hemisphere.S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ Hemisphere.S3 :=
+  if b then sphereAntipodalDiffeomorph else Diffeomorph.refl (𝓡 3) Hemisphere.S3 ∞
 
-private theorem sphereStereo_height (x : E3) :
-    (((stereographic' 3 spherePole).symm x).val : E4) 0 =
+private theorem sphereStereo_height (x : Hemisphere.E3) :
+    (((stereographic' 3 spherePole).symm x).val : Hemisphere.E4) 0 =
       (‖x‖ ^ 2 + 4)⁻¹ * (‖x‖ ^ 2 - 4) := by
   let U := (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) 3
     (ne_zero_of_mem_unit_sphere spherePole)).repr
-  have ho : inner ℝ (spherePole : E4) (U.symm x : E4) = 0 := by
+  have ho : inner ℝ (spherePole : Hemisphere.E4) (U.symm x : Hemisphere.E4) = 0 := by
     rw [real_inner_comm]
     exact Submodule.mem_orthogonal_singleton_iff_inner_left.mp (U.symm x).property
-  have hn : ‖(U.symm x : E4)‖ = ‖x‖ := U.symm.norm_map x
-  have hh (y : E4) : inner ℝ (spherePole : E4) y = y 0 := by
+  have hn : ‖(U.symm x : Hemisphere.E4)‖ = ‖x‖ := U.symm.norm_map x
+  have hh (y : Hemisphere.E4) : inner ℝ (spherePole : Hemisphere.E4) y = y 0 := by
     simp [spherePole, EuclideanSpace.inner_single_left]
   rw [← hh, stereographic'_symm_apply]
-  change inner ℝ (spherePole : E4)
-    ((‖(U.symm x : E4)‖ ^ 2 + 4)⁻¹ • (4 : ℝ) • (U.symm x : E4) +
-      (‖(U.symm x : E4)‖ ^ 2 + 4)⁻¹ •
-        (‖(U.symm x : E4)‖ ^ 2 - 4) • spherePole.val) = _
+  change inner ℝ (spherePole : Hemisphere.E4)
+    ((‖(U.symm x : Hemisphere.E4)‖ ^ 2 + 4)⁻¹ • (4 : ℝ) • (U.symm x : Hemisphere.E4) +
+      (‖(U.symm x : Hemisphere.E4)‖ ^ 2 + 4)⁻¹ •
+        (‖(U.symm x : Hemisphere.E4)‖ ^ 2 - 4) • spherePole.val) = _
   rw [hn]
   simp only [inner_add_right, inner_smul_right, ho, mul_zero, zero_add]
-  have hp : inner ℝ (spherePole : E4) spherePole = 1 := by
+  have hp : inner ℝ (spherePole : Hemisphere.E4) spherePole = 1 := by
     simp [spherePole]
   rw [hp, mul_one]
 
 private theorem sphereMap_range :
     range sphereMap = (stereographic' 3 spherePole).symm ''
-      Metric.closedBall (0 : E3) 2 := by
+      Metric.closedBall (0 : Hemisphere.E3) 2 := by
   ext y
   constructor
   · rintro ⟨x, rfl⟩
@@ -83,12 +148,12 @@ private theorem sphereMap_range :
     rw [smul_inv_smul₀ (by norm_num : (2 : ℝ) ≠ 0)]
 
 private theorem sphereMap_hemisphere :
-    range sphereMap = {x : S3 | (x.val : E4) 0 ≤ 0} := by
+    range sphereMap = {x : Hemisphere.S3 | (x.val : Hemisphere.E4) 0 ≤ 0} := by
   rw [sphereMap_range]
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    change (((stereographic' 3 spherePole).symm x).val : E4) 0 ≤ 0
+    change (((stereographic' 3 spherePole).symm x).val : Hemisphere.E4) 0 ≤ 0
     rw [sphereStereo_height]
     have hn : ‖x‖ ≤ 2 := mem_closedBall_zero_iff.mp hx
     have hnum : ‖x‖ ^ 2 - 4 ≤ 0 := by
@@ -106,7 +171,7 @@ private theorem sphereMap_hemisphere :
       (stereographic' 3 spherePole).left_inv
         (by simpa only [stereographic'_source, mem_compl_iff, mem_singleton_iff] using hne)
     refine ⟨x, ?_, hx⟩
-    change (y.val : E4) 0 ≤ 0 at hy
+    change (y.val : Hemisphere.E4) 0 ≤ 0 at hy
     rw [← hx, sphereStereo_height] at hy
     have hi : 0 < (‖x‖ ^ 2 + 4)⁻¹ := inv_pos.mpr (by positivity)
     have hs : ‖x‖ ^ 2 - 4 ≤ 0 := le_of_not_gt fun hpos => by
@@ -167,7 +232,7 @@ private theorem sphereMap_isSmoothEmbedding :
       hScaleEmb.contMDiff.continuous
   exact ⟨himm.isImmersion, (hcont.isClosedEmbedding sphereMap_injective).isEmbedding⟩
 
-private def hemisphereMap (b : Bool) : ClosedCell 3 → S3 :=
+private def hemisphereMap (b : Bool) : ClosedCell 3 → Hemisphere.S3 :=
   sphereAntipodal b ∘ sphereMap
 
 private theorem hemisphereMap_isSmoothEmbedding (b : Bool) :
@@ -177,19 +242,19 @@ private theorem hemisphereMap_isSmoothEmbedding (b : Bool) :
 
 private theorem hemisphereMap_range (b : Bool) :
     range (hemisphereMap b) =
-      {x : S3 | if b then 0 ≤ (x.val : E4) 0 else (x.val : E4) 0 ≤ 0} := by
+      {x : Hemisphere.S3 | if b then 0 ≤ (x.val : Hemisphere.E4) 0 else (x.val : Hemisphere.E4) 0 ≤ 0} := by
   cases b
-  · change range sphereMap = {x : S3 | (x.val : E4) 0 ≤ 0}
+  · change range sphereMap = {x : Hemisphere.S3 | (x.val : Hemisphere.E4) 0 ≤ 0}
     exact sphereMap_hemisphere
   · ext y
     constructor
     · rintro ⟨x, rfl⟩
-      have hxmem : sphereMap x ∈ {z : S3 | (z.val : E4) 0 ≤ 0} :=
+      have hxmem : sphereMap x ∈ {z : Hemisphere.S3 | (z.val : Hemisphere.E4) 0 ≤ 0} :=
         sphereMap_hemisphere ▸ mem_range_self x
-      change ((sphereMap x).val : E4) 0 ≤ 0 at hxmem
+      change ((sphereMap x).val : Hemisphere.E4) 0 ≤ 0 at hxmem
       exact neg_nonneg.mpr hxmem
     · intro hy
-      have hy0 : 0 ≤ (y.val : E4) 0 := by
+      have hy0 : 0 ≤ (y.val : Hemisphere.E4) 0 := by
         simpa using hy
       have hneg : -y ∈ range sphereMap := by
         rw [sphereMap_hemisphere]
@@ -204,11 +269,11 @@ private theorem hemisphereMap_cover :
   rw [hemisphereMap_range, hemisphereMap_range]
   ext y
   simp only [mem_union, mem_ofPred_eq, mem_univ, iff_true]
-  exact le_total ((y.val : E4) 0) 0
+  exact le_total ((y.val : Hemisphere.E4) 0) 0
 
 private theorem hemisphereMap_inter_eq_equator :
     range (hemisphereMap false) ∩ range (hemisphereMap true) =
-      {x : S3 | (x.val : E4) 0 = 0} := by
+      {x : Hemisphere.S3 | (x.val : Hemisphere.E4) 0 = 0} := by
   rw [hemisphereMap_range, hemisphereMap_range]
   ext y
   simp only [mem_inter_iff, mem_ofPred_eq, Bool.false_eq_true, ite_false, ite_true]
@@ -219,7 +284,7 @@ private theorem hemisphereMap_inter_eq_equator :
     exact ⟨le_of_eq h, le_of_eq h.symm⟩
 
 private theorem sphereMap_height_neg {x : ClosedCell 3} (hx : ‖x.val‖ < 1) :
-    ((sphereMap x).val : E4) 0 < 0 := by
+    ((sphereMap x).val : Hemisphere.E4) 0 < 0 := by
   rw [sphereMap, sphereStereo_height]
   have hnorm : ‖sphereScale x.val‖ = 2 * ‖x.val‖ := by
     change ‖(2 : ℝ) • x.val‖ = 2 * ‖x.val‖
@@ -233,21 +298,21 @@ private theorem sphereMap_height_neg {x : ClosedCell 3} (hx : ‖x.val‖ < 1) :
 
 private theorem hemisphereMap_height_neg {x : ClosedCell 3}
     (hx : x ∈ (𝓡∂ 3).interior (ClosedCell 3)) :
-    ((hemisphereMap false x).val : E4) 0 < 0 := by
-  change ((sphereMap x).val : E4) 0 < 0
+    ((hemisphereMap false x).val : Hemisphere.E4) 0 < 0 := by
+  change ((sphereMap x).val : Hemisphere.E4) 0 < 0
   rw [closedCell_interior_eq_ball] at hx
   exact sphereMap_height_neg hx
 
 private theorem hemisphereMap_height_pos {x : ClosedCell 3}
     (hx : x ∈ (𝓡∂ 3).interior (ClosedCell 3)) :
-    0 < ((hemisphereMap true x).val : E4) 0 := by
+    0 < ((hemisphereMap true x).val : Hemisphere.E4) 0 := by
   change 0 < (-(sphereMap x)).val 0
-  change 0 < -(((sphereMap x).val : E4) 0)
+  change 0 < -(((sphereMap x).val : Hemisphere.E4) 0)
   rw [closedCell_interior_eq_ball] at hx
   exact neg_pos.mpr (sphereMap_height_neg hx)
 
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev Cyl := S2 × ℝ
+abbrev Hemisphere.S2 := Metric.sphere (0 : Hemisphere.E3) 1
+private abbrev Cyl := Hemisphere.S2 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 
 private def cylinderShift : Cyl ≃ₘ⟮IC, IC⟯ Cyl where
@@ -258,7 +323,7 @@ private def cylinderShift : Cyl ≃ₘ⟮IC, IC⟯ Cyl where
   contMDiff_toFun := contMDiff_fst.prodMk (contMDiff_const.add contMDiff_snd)
   contMDiff_invFun := contMDiff_fst.prodMk (contMDiff_snd.sub contMDiff_const)
 
-private def sphereTubeMap (p : Cyl) : S3 :=
+private def sphereTubeMap (p : Cyl) : Hemisphere.S3 :=
   stereographicCylinderMap spherePole (cylinderShift p)
 
 private theorem sphereTube_local : IsLocalDiffeomorph IC (𝓡 3) ∞ sphereTubeMap := by
@@ -281,10 +346,10 @@ private theorem sphereTube_injective : Injective sphereTubeMap :=
   (stereographicCylinderMap_isOpenEmbedding spherePole).injective.comp cylinderShift.injective
 
 private theorem sphereTube_exists :
-    ∃ D : PartialDiffeomorph IC (𝓡 3) Cyl S3 ∞,
+    ∃ D : PartialDiffeomorph IC (𝓡 3) Cyl Hemisphere.S3 ∞,
       D.source = univ ×ˢ Set.Ioo (-1) 1 ∧ ∀ p, D p = sphereTubeMap p := by
   have ho : IsOpen (univ ×ˢ Set.Ioo (-1) 1 : Set Cyl) := isOpen_univ.prod isOpen_Ioo
-  let z : S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
+  let z : Hemisphere.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   have hn : (univ ×ˢ Set.Ioo (-1) 1 : Set Cyl).Nonempty :=
     ⟨(z, 0), ⟨mem_univ _, by constructor <;> norm_num⟩⟩
   obtain ⟨D, hD, ht, he⟩ :=
@@ -293,7 +358,7 @@ private theorem sphereTube_exists :
       sphereTube_injective.injOn
   exact ⟨D, hD, fun p => congrFun he p⟩
 
-private def sphereCollar : PartialDiffeomorph IC (𝓡 3) Cyl S3 ∞ :=
+private def sphereCollar : PartialDiffeomorph IC (𝓡 3) Cyl Hemisphere.S3 ∞ :=
   sphereTube_exists.choose
 
 private theorem sphereCollar_source :
@@ -303,15 +368,15 @@ private theorem sphereCollar_source :
 private theorem sphereCollar_apply (p : Cyl) : sphereCollar p = sphereTubeMap p :=
   sphereTube_exists.choose_spec.2 p
 
-private theorem sphereTubeMap_zero (z : S2) :
+private theorem sphereTubeMap_zero (z : Hemisphere.S2) :
     sphereTubeMap (z, 0) = (stereographic' 3 spherePole).symm ((2 : ℝ) • z.val) := by
   change (stereographic' 3 spherePole).symm
     (Real.exp (Real.log 2 + 0) • z.val) = _
   rw [Real.exp_add, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
   simp
 
-private theorem sphereTubeMap_zero_height (z : S2) :
-    ((sphereTubeMap (z, 0)).val : E4) 0 = 0 := by
+private theorem sphereTubeMap_zero_height (z : Hemisphere.S2) :
+    ((sphereTubeMap (z, 0)).val : Hemisphere.E4) 0 = 0 := by
   rw [sphereTubeMap_zero, sphereStereo_height]
   have hn : ‖(2 : ℝ) • z.val‖ = 2 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2),
@@ -320,7 +385,7 @@ private theorem sphereTubeMap_zero_height (z : S2) :
   norm_num
 
 private theorem sphereTubeMap_zero_surjective :
-    ∀ x : S3, ((x.val : E4) 0 = 0) → ∃ z : S2, sphereTubeMap (z, 0) = x := by
+    ∀ x : Hemisphere.S3, ((x.val : Hemisphere.E4) 0 = 0) → ∃ z : Hemisphere.S2, sphereTubeMap (z, 0) = x := by
   intro x hx
   have hxne : x ≠ spherePole := by
     intro h
@@ -341,7 +406,7 @@ private theorem sphereTubeMap_zero_surjective :
   have hnorm : ‖y‖ = 2 := by
     have hsq : ‖y‖ ^ 2 = 2 ^ 2 := by linarith
     exact (sq_eq_sq₀ (norm_nonneg y) (by norm_num : (0 : ℝ) ≤ 2)).mp hsq
-  let z : S2 := ⟨(2 : ℝ)⁻¹ • y, by
+  let z : Hemisphere.S2 := ⟨(2 : ℝ)⁻¹ • y, by
     rw [mem_sphere_zero_iff_norm]
     rw [norm_smul, Real.norm_eq_abs, hnorm]
     norm_num⟩
@@ -352,7 +417,7 @@ private theorem sphereTubeMap_zero_surjective :
   exact hy
 
 private theorem sphereCollar_zero_image :
-    sphereCollar '' (univ ×ˢ ({0} : Set ℝ)) = {x : S3 | (x.val : E4) 0 = 0} := by
+    sphereCollar '' (univ ×ˢ ({0} : Set ℝ)) = {x : Hemisphere.S3 | (x.val : Hemisphere.E4) 0 = 0} := by
   ext x
   constructor
   · rintro ⟨p, hp, rfl⟩
@@ -382,16 +447,16 @@ private theorem hemisphereMap_interiors_disjoint :
   linarith
 
 theorem sphere_hemisphere_decomposition :
-    ∃ Pminus Pplus : ClosedCell 3 → S3,
+    ∃ Pminus Pplus : ClosedCell 3 → Hemisphere.S3,
       IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ Pminus ∧
       IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ Pplus ∧
       range Pminus ∪ range Pplus = univ ∧
       Disjoint (interior (range Pminus)) (interior (range Pplus)) ∧
-      range Pminus ∩ range Pplus = {x : S3 | (x.val : E4) 0 = 0} ∧
+      range Pminus ∩ range Pplus = {x : Hemisphere.S3 | (x.val : Hemisphere.E4) 0 = 0} ∧
       ∃ Φ : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3)
-        (S2 × ℝ) S3 ∞,
+        (Hemisphere.S2 × ℝ) Hemisphere.S3 ∞,
         Φ.source = univ ×ˢ Set.Ioo (-1) 1 ∧
-        Φ '' (univ ×ˢ ({0} : Set ℝ)) = {x : S3 | (x.val : E4) 0 = 0} :=
+        Φ '' (univ ×ˢ ({0} : Set ℝ)) = {x : Hemisphere.S3 | (x.val : Hemisphere.E4) 0 = 0} :=
   ⟨hemisphereMap false, hemisphereMap true,
     hemisphereMap_isSmoothEmbedding false, hemisphereMap_isSmoothEmbedding true,
     hemisphereMap_cover, hemisphereMap_interiors_disjoint,

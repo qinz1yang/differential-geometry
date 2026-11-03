@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import DifferentialGeometry.Topology.MetricSpace.EuclideanPacking
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import DifferentialGeometry.Topology.MetricSpace.EuclideanPacking
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+
+@[expose] public section
 
 set_option autoImplicit false
 

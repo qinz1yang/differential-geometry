@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
+
+@[expose] public section
 
 set_option autoImplicit false
 

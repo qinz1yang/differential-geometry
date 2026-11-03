@@ -1,9 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Order.Filter.Extr
-import Mathlib.Algebra.Order.Field.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Order.Filter.Extr
+public import Mathlib.Algebra.Order.Field.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

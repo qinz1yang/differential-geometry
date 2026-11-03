@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformLifetime
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformLifetime
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,10 +12,10 @@ open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev UniformMetricComparison.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.ricci_quadratic_bound (S : PartialStandardSolution)
-    {t K : ℝ} (hK : 0 ≤ K) (x : E3)
+    {t K : ℝ} (hK : 0 ≤ K) (x : UniformMetricComparison.E3)
     (hRm : Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
     (v : TangentSpace (𝓡 3) x) :
     |ricciTensor (S.metric t) x v v| ≤ 9 * K * (S.metric t).inner x v v := by
@@ -23,9 +27,9 @@ theorem PartialStandardSolution.ricci_quadratic_bound (S : PartialStandardSoluti
 
 theorem PartialStandardSolution.metric_comparison_closed (S : PartialStandardSolution)
     {θ K : ℝ} (hθT : ENNReal.ofReal θ < S.lifetime) (hK : 0 ≤ K)
-    (hRm : ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    (hRm : ∀ t ∈ Icc 0 θ, ∀ x : UniformMetricComparison.E3,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
-    (t : ℝ) (ht : t ∈ Icc 0 θ) (x : E3) (v : TangentSpace (𝓡 3) x) :
+    (t : ℝ) (ht : t ∈ Icc 0 θ) (x : UniformMetricComparison.E3) (v : TangentSpace (𝓡 3) x) :
     Real.exp (-(18 * K * t)) * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
       (S.metric t).inner x v v ∧
     (S.metric t).inner x v v ≤
@@ -33,11 +37,11 @@ theorem PartialStandardSolution.metric_comparison_closed (S : PartialStandardSol
   have hdomain : Icc 0 θ ⊆ S.domain := fun s hs =>
     (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, (ENNReal.ofReal_le_ofReal hs.2).trans_lt hθT⟩
-  have hpde : ∀ s ∈ Icc 0 θ, ∀ (y : E3) (u w : TangentSpace (𝓡 3) y),
+  have hpde : ∀ s ∈ Icc 0 θ, ∀ (y : UniformMetricComparison.E3) (u w : TangentSpace (𝓡 3) y),
       HasDerivWithinAt (fun r => (S.metric r).inner y u w)
         (-2 * ricciTensor (S.metric s) y u w) (Icc 0 θ) s :=
     fun s hs y u w => (S.equation s (hdomain hs) y u w).mono Icc_subset_Ici_self
-  have hric : ∀ s ∈ Icc 0 θ, ∀ (y : E3) (u : TangentSpace (𝓡 3) y),
+  have hric : ∀ s ∈ Icc 0 θ, ∀ (y : UniformMetricComparison.E3) (u : TangentSpace (𝓡 3) y),
       |ricciTensor (S.metric s) y u u| ≤ (9 * K) * (S.metric s).inner y u u :=
     fun s hs y u => S.ricci_quadratic_bound hK y (hRm s hs y) u
   have h := metricEquiv_Icc S.metric hpde hric t ht x v
@@ -46,7 +50,7 @@ theorem PartialStandardSolution.metric_comparison_closed (S : PartialStandardSol
 theorem uniformStandardLifetime_metricComparison (θ : ℝ) (hθ : 0 ≤ θ)
     (hlt : ENNReal.ofReal θ < uniformStandardLifetime) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ S : StandardSolution, ∀ t ∈ Icc 0 θ,
-      t ∈ S.val.domain ∧ ∀ (x : E3) (v : TangentSpace (𝓡 3) x),
+      t ∈ S.val.domain ∧ ∀ (x : UniformMetricComparison.E3) (v : TangentSpace (𝓡 3) x),
         Λ⁻¹ * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
           (S.val.metric t).inner x v v ∧
         (S.val.metric t).inner x v v ≤

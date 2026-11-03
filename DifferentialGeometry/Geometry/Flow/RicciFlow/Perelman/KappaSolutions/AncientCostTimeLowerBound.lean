@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,10 +21,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance topology : TopologicalSpace F.M := F.topology
-private local instance charted : ChartedSpace H F.M := F.charted
-private local instance smooth : IsManifold I ∞ F.M := F.smooth
-private local instance c1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
+local instance AncientCostTimeLowerBound.topology : TopologicalSpace F.M := F.topology
+local instance AncientCostTimeLowerBound.charted : ChartedSpace H F.M := F.charted
+local instance AncientCostTimeLowerBound.smooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientCostTimeLowerBound.c1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 private local instance t2 : T2Space F.M := F.t2
 private local instance sigma : SigmaCompactSpace F.M := F.sigmaCompact
 

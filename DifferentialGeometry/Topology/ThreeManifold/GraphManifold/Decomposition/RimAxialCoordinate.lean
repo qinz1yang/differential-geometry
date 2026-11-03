@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
-import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

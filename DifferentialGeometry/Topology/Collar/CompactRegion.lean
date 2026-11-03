@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.Connected.Frontier
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+@[expose] public section
 
 noncomputable section
 

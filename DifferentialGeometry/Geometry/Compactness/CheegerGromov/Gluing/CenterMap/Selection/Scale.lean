@@ -1,14 +1,18 @@
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.UniformSpace.Ascoli
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.BallBounds
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.BallBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

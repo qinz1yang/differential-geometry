@@ -1,6 +1,10 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
+
+@[expose] public section
 
 open MeasureTheory Set intervalIntegral
 

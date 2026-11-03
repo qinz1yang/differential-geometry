@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.InnerProductSpace.TensorProduct
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Geometry.Euclidean.Projection
-import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
-import Mathlib.MeasureTheory.Covering.Vitali
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.InnerProductSpace.TensorProduct
+public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import Mathlib.Geometry.Euclidean.Projection
+public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
+
+@[expose] public section
 
 set_option autoImplicit false
 

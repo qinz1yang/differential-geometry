@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

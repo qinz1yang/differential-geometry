@@ -1,5 +1,50 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Continuous
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,12 +74,12 @@ theorem polarDir_finrank (p : sphere (0 : E) 1) :
     ne_zero_of_mem_unit_sphere p
   exact Submodule.finrank_orthogonal_span_singleton hp0
 
-private noncomputable instance polarDirFact
+noncomputable instance polarDirFact
     (p : sphere (0 : E) 1) :
     Fact (finrank ℝ (ℝ ∙ (p : E))ᗮ = n + 1) :=
   ⟨polarDir_finrank (n := n) p⟩
 
-private noncomputable instance polarDirCharted
+noncomputable instance polarDirCharted
     (p : sphere (0 : E) 1) :
     ChartedSpace (EuclideanSpace ℝ (Fin n)) (PolarDir p) := by
   letI : Fact (finrank ℝ (ℝ ∙ (p : E))ᗮ = n + 1) :=
@@ -52,21 +97,21 @@ private noncomputable instance unitSphereMfld :
     IsManifold (𝓡 (n + 1)) ∞ (sphere (0 : E) 1) :=
   EuclideanSpace.instIsManifoldSphere.of_le le_top
 
-private theorem polarSource_open (p : sphere (0 : E) 1) :
+theorem polarSource_open (p : sphere (0 : E) 1) :
     IsOpen (polarSource p) := by
   exact isOpen_Ioo.preimage continuous_fst
 
 omit [InnerProductSpace ℝ E] in
-private theorem polarTarget_open (p : sphere (0 : E) 1) :
+theorem polarTarget_open (p : sphere (0 : E) 1) :
     IsOpen (polarTarget p) := by
   change IsOpen ({p}ᶜ ∩ ({-p}ᶜ : Set (sphere (0 : E) 1)))
   exact isOpen_compl_singleton.inter isOpen_compl_singleton
 
-private def polarSourceO (p : sphere (0 : E) 1) :
+def polarSourceO (p : sphere (0 : E) 1) :
     Opens (ℝ × PolarDir p) :=
   ⟨polarSource p, polarSource_open p⟩
 
-private def polarTargetO (p : sphere (0 : E) 1) :
+def polarTargetO (p : sphere (0 : E) 1) :
     Opens (sphere (0 : E) 1) :=
   ⟨polarTarget p, polarTarget_open p⟩
 
@@ -112,7 +157,7 @@ private theorem polar_norm
   · exact h
   · linarith
 
-private noncomputable def polarMap
+noncomputable def polarMap
     (p : sphere (0 : E) 1) :
     ℝ × PolarDir p → sphere (0 : E) 1 :=
   fun q =>
@@ -121,7 +166,7 @@ private noncomputable def polarMap
       rw [mem_sphere_zero_iff_norm]
       exact polar_norm p q⟩
 
-private theorem polarMap_smooth
+theorem polarMap_smooth
     (p : sphere (0 : E) 1) :
     ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 n)) (𝓡 (n + 1)) ∞
       (polarMap p) := by
@@ -142,7 +187,7 @@ private theorem polarMap_smooth
   exact ContMDiff.codRestrict_sphere hamb
     (fun q => mem_sphere_zero_iff_norm.mpr (polar_norm p q))
 
-private theorem polarMap_target
+theorem polarMap_target
     (p : sphere (0 : E) 1) {q : ℝ × PolarDir p}
     (hq : q ∈ polarSource p) :
     polarMap p q ∈ polarTarget p := by
@@ -163,7 +208,7 @@ private theorem polarMap_target
       change spherePolar (p : E) (q.1, (q.2 : E)) = -(p : E) at hh
       exact hh)
 
-private theorem polarBack_data
+theorem polarBack_data
     (p : sphere (0 : E) 1) (x : polarTargetO p) :
     let r := Real.arccos ⟪(p : E), (x : E)⟫_ℝ
     let w := (Real.sin r)⁻¹ •
@@ -189,7 +234,7 @@ private theorem polarBack_data
     Submodule.mem_orthogonal_singleton_iff_inner_right.mpr hdec.2.1,
     hdec.2.2.1, hdec.2.2.2⟩
 
-private noncomputable def polarBack
+noncomputable def polarBack
     (p : sphere (0 : E) 1) :
     polarTargetO p → polarSourceO p :=
   fun x =>
@@ -215,7 +260,7 @@ private noncomputable def polarBack
       (spherePolarInv (p : E) (x : E)).2 :=
   rfl
 
-private theorem polarBack_smooth
+theorem polarBack_smooth
     (p : sphere (0 : E) 1) :
     ContMDiff (𝓡 (n + 1)) (𝓘(ℝ, ℝ).prod (𝓡 n)) ∞
       (polarBack p) := by
@@ -310,7 +355,7 @@ private theorem polarBack_smooth
     (f := fun y : V => (polarBack p y : ℝ × PolarDir p))
     (fun y => (polarBack p y).2) hpair.contMDiffAt
 
-private noncomputable def polarOpenDiffeo
+noncomputable def polarOpenDiffeo
     (p : sphere (0 : E) 1) :
     Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 n)) (𝓡 (n + 1))
       (polarSourceO p) (polarTargetO p) ∞ where
@@ -365,12 +410,12 @@ private noncomputable def polarOpenDiffeo
           (U := polarSourceO p))).contMDiffAt
   contMDiff_invFun := polarBack_smooth (n := n) p
 
-private noncomputable def polarDefault
+noncomputable def polarDefault
     (p : sphere (0 : E) 1) :
     ℝ × PolarDir p := by
   let K : Submodule ℝ E := (ℝ ∙ (p : E))ᗮ
   letI : Nontrivial K :=
-    Module.nontrivial_of_finrank_pos (by
+    Module.nontrivial_of_finrank_pos (R := ℝ) (by
       rw [polarDir_finrank (n := n) p]
       omega)
   exact
@@ -378,7 +423,7 @@ private noncomputable def polarDefault
       (NormedSpace.sphere_nonempty_rclike ℝ
         (E := K) (r := (1 : ℝ)) zero_le_one))
 
-private noncomputable def polarInv
+noncomputable def polarInv
     (p : sphere (0 : E) 1) :
     sphere (0 : E) 1 → ℝ × PolarDir p := by
   classical

@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
+
+@[expose] public section
 
 noncomputable section
 

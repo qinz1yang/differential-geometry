@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Handle.Duality
-import DifferentialGeometry.Topology.Homotopy.ClosedCell
-import DifferentialGeometry.Topology.Homotopy.Interval
-import DifferentialGeometry.Topology.MetricSpace.RadialCollar
+module
+
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Handle.Duality
+public import DifferentialGeometry.Topology.Homotopy.ClosedCell
+public import DifferentialGeometry.Topology.Homotopy.Interval
+public import DifferentialGeometry.Topology.MetricSpace.RadialCollar
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 
@@ -80,7 +84,7 @@ private theorem radialStep_boundaryNormalize {k : ℕ} (x : EuclideanSpace ℝ (
   rw [mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx)]
   simp
 
-private noncomputable def metricSphereHomeomorphCellBoundary (k : ℕ) :
+noncomputable def metricSphereHomeomorphCellBoundary (k : ℕ) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 ≃ₜ CellBoundary k where
   toFun x := ⟨(x : EuclideanSpace ℝ (Fin k)), by
     simp⟩
@@ -95,7 +99,7 @@ private noncomputable def metricSphereHomeomorphCellBoundary (k : ℕ) :
     apply Continuous.subtype_mk
     exact continuous_subtype_val
 
-private noncomputable def unitBallPuncturedHomeomorph (k : ℕ) :
+noncomputable def unitBallPuncturedHomeomorph (k : ℕ) :
     {p : EuclideanSpace ℝ (Fin k) // p ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧ p ≠ 0} ≃ₜ
       CellBoundary k × Set.Ico (0 : ℝ) 1 :=
   (Metric.puncturedUnitBallHomeomorph (EuclideanSpace ℝ (Fin k))).trans
@@ -117,7 +121,7 @@ private theorem unitBallPuncturedHomeomorph_snd (k : ℕ)
         Set.Ico (0 : ℝ) 1) := by
   rfl
 
-private noncomputable def attachingCollarInvFun (k l : ℕ) :
+noncomputable def attachingCollarInvFun (k l : ℕ) :
     {p : StandardHandle k l // p ∉ cocoreDisk k l} →
       AttachingRegion k l × Set.Ico (0 : ℝ) 1 :=
   fun p =>
@@ -131,7 +135,7 @@ private noncomputable def attachingCollarInvFun (k l : ℕ) :
     let z := (unitBallPuncturedHomeomorph k) q
     ((z.1, (p : StandardHandle k l).2), z.2)
 
-private theorem continuous_attachingCollarInvFun (k l : ℕ) :
+theorem continuous_attachingCollarInvFun (k l : ℕ) :
     Continuous (attachingCollarInvFun k l) := by
   have hq : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
       (⟨(p : StandardHandle k l).1, by
@@ -221,7 +225,7 @@ noncomputable def attachingCollar (k l : ℕ) :
         exact not_mem_cocore_of_ne_zero k l (radialStep_cellBoundary_ne_zero k z.2 z.1.1))
   continuous_invFun := continuous_attachingCollarInvFun k l
 
-private noncomputable def beltCollarInvFun (k l : ℕ) :
+noncomputable def beltCollarInvFun (k l : ℕ) :
     {p : StandardHandle k l // p ∉ coreDisk k l} →
       BeltRegion k l × Set.Ico (0 : ℝ) 1 :=
   fun p =>
@@ -235,7 +239,7 @@ private noncomputable def beltCollarInvFun (k l : ℕ) :
     let z := (unitBallPuncturedHomeomorph l) q
     (((p : StandardHandle k l).1, z.1), z.2)
 
-private theorem continuous_beltCollarInvFun (k l : ℕ) :
+theorem continuous_beltCollarInvFun (k l : ℕ) :
     Continuous (beltCollarInvFun k l) := by
   have hq : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
       (⟨(p : StandardHandle k l).2, by
@@ -326,7 +330,7 @@ noncomputable def beltCollar (k l : ℕ) :
         exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero l z.2 z.1.2))
   continuous_invFun := continuous_beltCollarInvFun k l
 
-private noncomputable def bicollarInvFun (k l : ℕ) :
+noncomputable def bicollarInvFun (k l : ℕ) :
     {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} →
       Corner k l × Set.Ico (0 : ℝ) 1 × Set.Ico (0 : ℝ) 1 :=
   fun p =>
@@ -348,7 +352,7 @@ private noncomputable def bicollarInvFun (k l : ℕ) :
     let z₂ := (unitBallPuncturedHomeomorph l) q₂
     ((z₁.1, z₂.1), z₁.2, z₂.2)
 
-private theorem continuous_bicollarInvFun (k l : ℕ) :
+theorem continuous_bicollarInvFun (k l : ℕ) :
     Continuous (bicollarInvFun k l) := by
   have hq₁ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
       (⟨(p : StandardHandle k l).1, by

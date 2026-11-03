@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 noncomputable section
 

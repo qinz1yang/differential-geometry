@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.UhlenbeckReduction
-import DifferentialGeometry.Geometry.Operator.CovariantTensor
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.UhlenbeckReduction
+public import DifferentialGeometry.Geometry.Operator.CovariantTensor
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -321,7 +324,7 @@ def nab2RmComp
           (coordinateFrameAt (I := I) x₀ d x) (coordinateFrameAt (I := I) x₀ e x)
           (coordinateFrameAt (I := I) x₀ f x)))
 
-private def solutionNabRic
+def solutionNabRic
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -331,7 +334,7 @@ private def solutionNabRic
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t))
 
-private def solutionNab2Ric
+def solutionNab2Ric
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=

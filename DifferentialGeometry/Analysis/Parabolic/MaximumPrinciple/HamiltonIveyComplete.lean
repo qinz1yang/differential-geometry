@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HamiltonIvey
-import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
-import DifferentialGeometry.Geometry.Bundle.Hom.Trace
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HamiltonIvey
+public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
+
+@[expose] public section
 
 noncomputable section
 

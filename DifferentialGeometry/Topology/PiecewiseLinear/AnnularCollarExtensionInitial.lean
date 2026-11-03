@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDensity
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionComplement
+
+@[expose] public section
 
 open Set Topology
 

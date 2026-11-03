@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
-import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
+public import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

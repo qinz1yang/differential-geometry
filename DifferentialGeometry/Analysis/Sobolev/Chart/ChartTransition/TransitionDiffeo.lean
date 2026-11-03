@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
-import DifferentialGeometry.Analysis.Integration.Measure.ChangeOfVariables
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.Composition
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.Composition
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
+@[expose] public section
 
 set_option autoImplicit false
 

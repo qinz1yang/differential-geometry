@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Composition
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Composition
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+
+@[expose] public section
 
 set_option autoImplicit false
 

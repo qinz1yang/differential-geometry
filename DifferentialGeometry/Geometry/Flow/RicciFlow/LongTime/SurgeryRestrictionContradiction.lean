@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelAlternatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelAlternatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
+
+@[expose] public section
 
 set_option autoImplicit false
 

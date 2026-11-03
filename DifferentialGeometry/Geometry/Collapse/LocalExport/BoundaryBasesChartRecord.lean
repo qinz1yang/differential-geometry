@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
+
+@[expose] public section
 
 set_option autoImplicit false
 

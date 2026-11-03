@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalSchoenflies
-import DifferentialGeometry.Topology.Compactness.FiniteSeparation
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalSchoenflies
+public import DifferentialGeometry.Topology.Compactness.FiniteSeparation
+
+@[expose] public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

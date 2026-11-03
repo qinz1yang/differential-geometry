@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

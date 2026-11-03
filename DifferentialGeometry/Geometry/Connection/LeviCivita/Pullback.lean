@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.PullbackMetric
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Hom
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.PullbackMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

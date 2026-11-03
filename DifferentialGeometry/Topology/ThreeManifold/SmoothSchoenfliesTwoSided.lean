@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.CompactSide
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesBallFillingFrontier
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.CompactSide
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesBallFillingFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Defs
-import DifferentialGeometry.Analysis.Calculus.Estimates.Barrier
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.Defs
+public import DifferentialGeometry.Analysis.Calculus.Estimates.Barrier
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

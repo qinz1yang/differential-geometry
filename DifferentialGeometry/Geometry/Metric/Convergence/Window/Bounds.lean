@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -28,7 +32,7 @@ section FixedDomain
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
+local instance instIsManifoldBounds : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
   simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
 
 def CurvDerivBoundOn

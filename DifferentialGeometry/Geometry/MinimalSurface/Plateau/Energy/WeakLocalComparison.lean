@@ -1,6 +1,10 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Analysis.Integration.Lp.MovingBall
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Integration.Lp.MovingBall
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
+
+@[expose] public section
 
 noncomputable section
 

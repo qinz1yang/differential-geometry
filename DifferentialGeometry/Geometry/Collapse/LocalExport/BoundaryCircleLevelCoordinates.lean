@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelDeriv
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelValues
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelDeriv
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelValues
+
+@[expose] public section
 
 set_option autoImplicit false
 

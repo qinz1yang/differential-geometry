@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelection
-import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelection
+public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

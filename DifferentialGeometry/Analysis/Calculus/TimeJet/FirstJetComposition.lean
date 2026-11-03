@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
-import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
+
+@[expose] public section
 
 noncomputable section
 

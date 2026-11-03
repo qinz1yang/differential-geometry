@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
-import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
+module
+
+public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
+
+@[expose] public section
 
 set_option autoImplicit false
 

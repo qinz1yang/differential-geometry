@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.EntropyJensen
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Intrinsic
+module
+
+public import DifferentialGeometry.Analysis.Integration.EntropyJensen
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Intrinsic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
-import DifferentialGeometry.Topology.Ehresmann.OpenFibreTube
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
+public import DifferentialGeometry.Topology.Ehresmann.OpenFibreTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

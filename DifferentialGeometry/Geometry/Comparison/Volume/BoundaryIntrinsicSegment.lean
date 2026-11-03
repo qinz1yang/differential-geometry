@@ -1,8 +1,12 @@
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartDistance
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryConvexSegment
+module
+
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartDistance
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryConvexSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

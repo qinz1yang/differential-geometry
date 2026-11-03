@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
-import DifferentialGeometry.Topology.VanKampen.InclusionInjective
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+public import Mathlib.GroupTheory.SpecificGroups.ZGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 

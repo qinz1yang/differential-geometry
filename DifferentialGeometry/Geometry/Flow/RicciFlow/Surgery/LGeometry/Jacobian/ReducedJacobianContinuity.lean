@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Seam
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Seam
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,9 +19,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc IsHistoryLGeodesicPrefix HasPrefixFamily hasPrefixFamily_end from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private LWindowChain.exists_contMDiff_eqOn from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc IsHistoryLGeodesicPrefix HasPrefixFamily hasPrefixFamily_end)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.LWindowChain (exists_contMDiff_eqOn)
 
 universe u
 

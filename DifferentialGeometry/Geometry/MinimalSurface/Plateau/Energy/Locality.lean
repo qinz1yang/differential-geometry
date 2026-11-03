@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+
+@[expose] public section
 
 section
 

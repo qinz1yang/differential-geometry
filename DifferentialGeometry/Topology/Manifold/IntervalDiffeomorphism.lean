@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

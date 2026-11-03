@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
-import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
+public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+
+@[expose] public section
 
 set_option autoImplicit false
 

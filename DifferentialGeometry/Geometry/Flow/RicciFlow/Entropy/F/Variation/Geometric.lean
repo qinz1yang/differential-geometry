@@ -1,5 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ConnectionTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Formula
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ConnectionTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Formula
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
@@ -29,7 +47,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceGeometric : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
-import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
+public import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

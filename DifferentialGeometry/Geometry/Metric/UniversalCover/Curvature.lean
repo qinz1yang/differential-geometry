@@ -1,17 +1,20 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.UniformSpace.Cauchy
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Basic.Finite.Defs
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Basic.Finite.Defs
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+public import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
+public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

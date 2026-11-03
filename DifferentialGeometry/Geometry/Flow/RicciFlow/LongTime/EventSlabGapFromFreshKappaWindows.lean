@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyFromCutoffRecordsWithWitnessCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabGapWithDerivativeTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeCoarse
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyFromCutoffRecordsWithWitnessCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabGapWithDerivativeTruncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeCoarse
+
+@[expose] public section
 
 set_option autoImplicit false
 

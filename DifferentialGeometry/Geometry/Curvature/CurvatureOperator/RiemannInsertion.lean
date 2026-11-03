@@ -1,6 +1,33 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.CoefficientReindexing
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 set_option autoImplicit false
@@ -27,12 +54,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance RiemannInsertion.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private def curvatureInsertionPerm : Equiv.Perm (Fin 4) :=
+def curvatureInsertionPerm : Equiv.Perm (Fin 4) :=
   ⟨![1, 2, 3, 0], ![3, 0, 1, 2], by decide, by decide⟩
 
-private noncomputable def curvatureInsertionReindexFiber (x : M)
+noncomputable def curvatureInsertionReindexFiber (x : M)
     (A : Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x :=
   A.comp
@@ -55,7 +82,7 @@ private lemma curvatureInsertionReindexFiber_apply (x : M)
   congr 1
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem curvatureInsertionReindexFiber_contMDiff
+theorem curvatureInsertionReindexFiber_contMDiff
     (g : SmoothRiemannianMetric I M) (R : SmoothCcTensor g 2 4) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 4 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 4 ℝ E)
@@ -101,7 +128,7 @@ private theorem curvatureInsertionReindexFiber_contMDiff
     (curvatureInsertionReindexFiber_apply (I := I) x
       (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from R.toSection x) (Y x)).symm
 
-private noncomputable def curvatureInsertionReindex
+noncomputable def curvatureInsertionReindex
     (g : SmoothRiemannianMetric I M) (R : SmoothCcTensor g 2 4) :
     SmoothCcTensor g 2 4 where
   toSection :=

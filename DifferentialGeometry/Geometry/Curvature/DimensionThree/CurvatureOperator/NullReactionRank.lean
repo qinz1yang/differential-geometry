@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+
+@[expose] public section
 
 set_option autoImplicit false
 

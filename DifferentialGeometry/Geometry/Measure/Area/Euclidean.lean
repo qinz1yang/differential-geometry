@@ -1,11 +1,16 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
-import DifferentialGeometry.Geometry.Measure.Area.TwoJacobian
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
+public import DifferentialGeometry.Geometry.Measure.Area.TwoJacobian
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 

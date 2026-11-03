@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+
+@[expose] public section
 
 noncomputable section
 

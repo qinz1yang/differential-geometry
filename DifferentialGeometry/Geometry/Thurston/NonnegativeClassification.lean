@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Thurston.Atlas
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.AffineContraction
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.ThreeManifold.Closed
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

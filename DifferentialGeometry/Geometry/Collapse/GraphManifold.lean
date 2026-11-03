@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Topology.Connected.FinitePartitions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+public import DifferentialGeometry.Topology.Connected.FinitePartitions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

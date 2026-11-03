@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Defs
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import Mathlib.Analysis.Normed.Operator.Extend
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import Mathlib.Analysis.Normed.Operator.Extend
+
+@[expose] public section
 
 noncomputable section
 

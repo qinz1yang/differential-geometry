@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.HurewiczNullhomotopyCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
-import DifferentialGeometry.Topology.Homology.SphereNullity
-import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyInverse
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczNullhomotopyCriterion
+public import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
+public import DifferentialGeometry.Topology.Homology.SphereNullity
+public import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyInverse
+
+@[expose] public section
 
 noncomputable section
 

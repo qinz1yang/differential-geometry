@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

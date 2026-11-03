@@ -1,5 +1,9 @@
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Maps.Basic
+module
+
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Maps.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

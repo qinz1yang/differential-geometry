@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import DifferentialGeometry.Geometry.Boundary.ChartTangent
-import DifferentialGeometry.Geometry.Boundary.ModelFlow
-import DifferentialGeometry.Geometry.Boundary.Normal.Outward
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import DifferentialGeometry.Geometry.Boundary.ChartTangent
+public import DifferentialGeometry.Geometry.Boundary.ModelFlow
+public import DifferentialGeometry.Geometry.Boundary.Normal.Outward
+public import Mathlib.Geometry.Manifold.Instances.Icc
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

@@ -1,12 +1,16 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
-import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
-import DifferentialGeometry.Analysis.Integration.Lp.Injective
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
+public import DifferentialGeometry.Analysis.Integration.Lp.Injective
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.Basis.Submodule
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Int.GCD
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.LinearAlgebra.Basis.Submodule
+public import Mathlib.Algebra.Module.Torsion.Field
+
+@[expose] public section
 
 set_option autoImplicit false
 

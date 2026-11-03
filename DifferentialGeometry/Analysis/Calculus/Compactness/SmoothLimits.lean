@@ -1,6 +1,10 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+
+@[expose] public section
 
 noncomputable section
 

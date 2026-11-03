@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSpectrum
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSpectrum
+
+@[expose] public section
 
 set_option autoImplicit false
 

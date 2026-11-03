@@ -1,14 +1,18 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

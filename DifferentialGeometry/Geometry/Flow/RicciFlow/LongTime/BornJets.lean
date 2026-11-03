@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedBirthJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BornFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BornPatch
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledShiEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedBirthJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BornFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BornPatch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledShiEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

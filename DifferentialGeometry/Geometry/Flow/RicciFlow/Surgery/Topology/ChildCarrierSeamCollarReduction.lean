@@ -1,18 +1,14 @@
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.SmoothBicollar
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
+public import DifferentialGeometry.Topology.Embedding.Factor
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

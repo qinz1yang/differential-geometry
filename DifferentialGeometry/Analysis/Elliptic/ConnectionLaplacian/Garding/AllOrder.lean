@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.CurvatureCrossTerm
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.IntegratedSecondOrder
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Intrinsic.RoughLaplacianSecondDerivative
-import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.OrderDropping
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Section
-import DifferentialGeometry.Analysis.Estimates.QuadraticBootstrap
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.CurvatureCrossTerm
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.IntegratedSecondOrder
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Intrinsic.RoughLaplacianSecondDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.OrderDropping
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Section
+public import DifferentialGeometry.Analysis.Estimates.QuadraticBootstrap
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallFamilyComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphBoundaryDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualCover
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallFamilyComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphBoundaryDisks
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualCover
+
+@[expose] public section
 
 open Set
 

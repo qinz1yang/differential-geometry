@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+
+@[expose] public section
 
 noncomputable section
 

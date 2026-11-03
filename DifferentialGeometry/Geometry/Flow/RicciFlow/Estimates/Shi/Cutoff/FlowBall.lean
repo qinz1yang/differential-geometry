@@ -1,24 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Calabi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.DistanceComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.Finiteness
-import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Analysis.Parabolic.Operator
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Calabi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.DistanceComparison
+public import DifferentialGeometry.Geometry.Metric.Comparison.Finiteness
+public import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -194,7 +182,7 @@ def shiCutoffSupport
     riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≤
       ENNReal.ofReal (B.radius / 2)}
 
-private theorem isCompact_shiCutoffSupport
+theorem isCompact_shiCutoffSupport
     [NeZero (Module.finrank Real E)]
     {S : SolutionOn (I := I) (M := M) D}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
@@ -416,7 +404,7 @@ private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
   · filter_upwards [self_mem_nhdsWithin] with q hq
     exact (hbounds q hq).2
 
-private theorem continuousOn_shiCutoff
+theorem continuousOn_shiCutoff
     [NeZero (Module.finrank Real E)]
     {S : SolutionOn (I := I) (M := M) D}
     (hS : IsSolutionOn (I := I) S)

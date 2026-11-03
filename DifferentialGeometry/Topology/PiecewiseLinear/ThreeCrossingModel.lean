@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 open Set
 

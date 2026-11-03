@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldLift
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.TransverseAscent
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldLift
+public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.TransverseAscent
+
+@[expose] public section
 
 set_option autoImplicit false
 

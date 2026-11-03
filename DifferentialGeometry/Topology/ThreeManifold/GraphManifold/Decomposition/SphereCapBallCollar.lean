@@ -1,6 +1,26 @@
-import DifferentialGeometry.Topology.Manifold.ClosedCellPunctured
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedCellPunctured
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
+public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,17 +41,17 @@ local instance sphereCapBallCharts : ChartedSpace (EuclideanHalfSpace 3) (Closed
 local instance sphereCapBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
-private abbrev sphereCapPuncturedBall : TopologicalSpace.Opens (ClosedCell 3) :=
+abbrev sphereCapPuncturedBall : TopologicalSpace.Opens (ClosedCell 3) :=
   ⟨{x | x.val ≠ 0}, isOpen_ne_fun continuous_subtype_val continuous_const⟩
 
-private def sphereCapBallDiffeomorph :
+def sphereCapBallDiffeomorph :
     (ClosureSphere.{u} × EuclideanHalfSpace 1) ≃ₘ⟮sphereHalfCollarModel, 𝓡∂ 3⟯
       sphereCapPuncturedBall :=
   ((uliftDiffeomorph (𝓡 2) SphereTwo).symm.prodCongr
     (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)).trans
       (closedCellPuncturedDiffeomorph 2)
 
-private theorem sphereCapPuncturedBall_nonempty : Nonempty sphereCapPuncturedBall := by
+theorem sphereCapPuncturedBall_nonempty : Nonempty sphereCapPuncturedBall := by
   let z : SphereTwo := Classical.choice inferInstance
   exact ⟨closedCellPuncturedDiffeomorph 2 (z, halfZero)⟩
 
@@ -50,7 +70,9 @@ theorem sphereCapBallCollar_source :
   simp
 
 theorem sphereCapBallCollar_apply (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
-    (sphereCapBallCollar p).val = (1 + p.2.val 0)⁻¹ • p.1.down.val := rfl
+    (sphereCapBallCollar p).val = (1 + p.2.val 0)⁻¹ • p.1.down.val := by
+  rw [sphereCapBallCollar]
+  rfl
 
 theorem sphereCapBallCollar_norm (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
     ‖(sphereCapBallCollar p).val‖ = (1 + p.2.val 0)⁻¹ :=

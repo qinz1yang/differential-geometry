@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SkeletonSectors
-import DifferentialGeometry.External.Schoenflies.AccessibleJoin
-import DifferentialGeometry.External.Schoenflies.Square
+module
+
+public import DifferentialGeometry.External.Schoenflies.SkeletonSectors
+public import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+public import DifferentialGeometry.External.Schoenflies.Square
+
+@[expose] public section
 
 /-!
 # The sector decomposition at every point, and polygonal-side accessibility

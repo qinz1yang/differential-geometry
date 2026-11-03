@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontier
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFrontierImageFinite
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSlabsCompact
-import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
-import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontier
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFrontierImageFinite
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSlabsCompact
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
+
+@[expose] public section
 
 set_option autoImplicit false
 

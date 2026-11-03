@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Geometry.Metric.GradientCurveLengthBound
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Metric.ChainDistance
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Geometry.Metric.GradientCurveLengthBound
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.Metric.ChainDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

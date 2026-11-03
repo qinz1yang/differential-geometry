@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAtTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornBlowupContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornExtendAtTransports
-import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSideBallClause
-import DifferentialGeometry.Topology.Sequences.RescalingFactor
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAtTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornBlowupContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornExtendAtTransports
+public import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSideBallClause
+public import DifferentialGeometry.Topology.Sequences.RescalingFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 

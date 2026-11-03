@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
-import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,34 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmallBallEuclideanRatio
+module
 
-set_option autoImplicit false
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmallBallEuclideanRatio
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -93,14 +119,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
 
-private local instance halfScaleSourceTopology (i : ℕ) : TopologicalSpace (X.obj i).M :=
+local instance halfScaleSourceTopology (i : ℕ) : TopologicalSpace (X.obj i).M :=
   (X.obj i).topology
-private local instance halfScaleSourceCharted (i : ℕ) : ChartedSpace H (X.obj i).M :=
+local instance halfScaleSourceCharted (i : ℕ) : ChartedSpace H (X.obj i).M :=
   (X.obj i).charted
-private local instance halfScaleSourceSmooth (i : ℕ) : IsManifold I ∞ (X.obj i).M :=
+local instance halfScaleSourceSmooth (i : ℕ) : IsManifold I ∞ (X.obj i).M :=
   (X.obj i).smooth
-private local instance halfScaleSourceT2 (i : ℕ) : T2Space (X.obj i).M := (X.obj i).t2
-private local instance halfScaleSourceSigma (i : ℕ) : SigmaCompactSpace (X.obj i).M :=
+local instance halfScaleSourceT2 (i : ℕ) : T2Space (X.obj i).M := (X.obj i).t2
+local instance halfScaleSourceSigma (i : ℕ) : SigmaCompactSpace (X.obj i).M :=
   (X.obj i).sigmaCompact
 private local instance halfScaleSourceTangentT2 (i : ℕ) : T2Space (TangentBundle I (X.obj i).M) :=
   (X.obj i).t2TangentBundle

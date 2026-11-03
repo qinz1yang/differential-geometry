@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+module
+
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.WeightedIntegrationByParts
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.WeightedIntegrationByParts
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)

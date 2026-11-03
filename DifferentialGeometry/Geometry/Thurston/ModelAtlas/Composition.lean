@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry

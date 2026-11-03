@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ModelChange
+module
+
+public import DifferentialGeometry.Geometry.Metric.ModelChange
+
+@[expose] public section
 
 namespace DifferentialGeometry.SmoothRiemannianMetric
 

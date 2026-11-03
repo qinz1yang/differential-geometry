@@ -1,6 +1,53 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
-import DifferentialGeometry.Geometry.Neck.BufferedRotation
-import DifferentialGeometry.Geometry.Neck.Recentering
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
+public import DifferentialGeometry.Geometry.Neck.BufferedRotation
+public import DifferentialGeometry.Geometry.Neck.Recentering
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Function Manifold
@@ -10,8 +57,8 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨finrank_euclideanSpace_fin⟩
-private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨finrank_euclideanSpace_fin⟩
+instance NormalizedNeckDatum.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨finrank_euclideanSpace_fin⟩
+instance NormalizedNeckDatum.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨finrank_euclideanSpace_fin⟩
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
@@ -40,7 +87,15 @@ def rotatedDatum (N : NormalizedNeck g δ k) (e : ThreeSpace ≃ₗᵢ[ℝ] Thre
       (N.chart_smooth.contMDiff.mdifferentiable (by simp) _) (ρ.contMDiff.mdifferentiable (by simp) _)]
     exact (injective_mfderiv_of_isImmersionAt NeckCylinderModel ThreeModel N.chart _
       (N.chart_smooth.isImmersion.isImmersionAt _)).comp
-      (ρ.mfderivToContinuousLinearEquiv (by simp) q).injective
+      (by
+        let L := ρ.mfderivToContinuousLinearEquiv (by simp) q
+        let Lm : TangentSpace BufferedRotation.IC q →L[ℝ]
+            TangentSpace BufferedRotation.IC (ρ q) := L
+        have h : Injective ⇑Lm := L.injective
+        have hL : Lm = mfderiv BufferedRotation.IC BufferedRotation.IC ρ q :=
+          Diffeomorph.mfderivToContinuousLinearEquiv_coe ρ (by simp)
+        rw [hL] at h
+        exact h)
   have hpos : 0 < metricScalarAt g N.center := N.scale_scalar ▸ N.scale_pos
   have hloc := isLocalDiffeomorph_of_injective_mfderiv φ hφ himm (by simp [ThreeSpace])
   have hmetric : pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric _ hpos g) φ hloc hi =

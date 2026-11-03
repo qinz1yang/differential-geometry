@@ -1,5 +1,9 @@
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import DifferentialGeometry.Geometry.Geodesic.Convergence.IntervalFlowConvergence
+module
+
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.IntervalFlowConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

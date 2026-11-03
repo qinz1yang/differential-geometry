@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.CapProfile
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.LinearAlgebra.AffineSpace.Slope
+module
+
+public import DifferentialGeometry.Geometry.Neck.CapProfile
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.LinearAlgebra.AffineSpace.Slope
+
+@[expose] public section
 
 set_option autoImplicit false
 

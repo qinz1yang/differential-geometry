@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SimplexPrismChain
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexPrismChain
+
+@[expose] public section
 
 noncomputable section
 

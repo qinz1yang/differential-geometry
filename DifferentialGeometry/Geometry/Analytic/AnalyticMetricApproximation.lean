@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Analytic.AnalyticExtension
+module
+
+public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Geometry.Analytic.AnalyticExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

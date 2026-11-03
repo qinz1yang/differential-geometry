@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Representation
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Representation
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

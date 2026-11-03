@@ -1,5 +1,9 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

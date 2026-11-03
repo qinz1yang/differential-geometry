@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
+
+@[expose] public section
 
 section
 

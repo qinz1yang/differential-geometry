@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private structure StageIdentification (P : OrientedThreeStage.{u}) (g : P.Metric)
+structure StageIdentification (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X : OrientedThreeStage.{u}) (m : X.Metric) where
   map : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ X.Carrier
   positive : PreservesTangentOrientation P.orientation X.orientation map
@@ -24,20 +27,20 @@ namespace StageIdentification
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-private def ofInitial {K : ObservedHistory.{u}} (A : InitialIdentification P g K) :
+def ofInitial {K : ObservedHistory.{u}} (A : InitialIdentification P g K) :
     StageIdentification P g (K.stage 0) (K.initialMetric 0) where
   map := A.map
   positive := A.positive
   metric_eq := A.metric_eq
 
-private def toInitial {K : ObservedHistory.{u}}
+def toInitial {K : ObservedHistory.{u}}
     (B : StageIdentification P g (K.stage 0) (K.initialMetric 0)) :
     InitialIdentification P g K where
   map := B.map
   positive := B.positive
   metric_eq := B.metric_eq
 
-private def cast {X X' : OrientedThreeStage.{u}} {m : X.Metric} {m' : X'.Metric}
+def cast {X X' : OrientedThreeStage.{u}} {m : X.Metric} {m' : X'.Metric}
     (A : StageIdentification P g X m) (hX : X' = X) (hm : HEq m' m) :
     StageIdentification P g X' m' :=
   let hp : (⟨X', m'⟩ : Sigma fun Y : OrientedThreeStage.{u} => Y.Metric) = ⟨X, m⟩ := by
@@ -215,7 +218,7 @@ namespace RetainedCoreEventChain
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-private structure AlignedLayer (C : RetainedCoreEventChain P g) (n : ℕ) where
+structure AlignedLayer (C : RetainedCoreEventChain P g) (n : ℕ) where
   history : RetainedCoreHistory.{u}
   eventCount_eq : history.eventCount = n
   horizon_eq : history.horizon = (n : ℝ)
@@ -224,12 +227,12 @@ private structure AlignedLayer (C : RetainedCoreEventChain P g) (n : ℕ) where
   metric_last_heq : HEq (history.initialMetric (Fin.last history.eventCount)) (C.metric n)
   initial : InitialIdentification P g history.toHistory
 
-private theorem nextTimeLt (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+theorem nextTimeLt (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     L.history.time (Fin.last L.history.eventCount) < ((n : ℝ) + 1) := by
   rw [L.time_last_eq]
   exact lt_add_one _
 
-private def nextEvent (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+def nextEvent (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     RetainedCoreEvent (L.history.stage (Fin.last L.history.eventCount)) (C.stage (n + 1))
       (L.history.time (Fin.last L.history.eventCount)) ((n : ℝ) + 1) :=
   RetainedCoreEvent.transport L.stage_last_eq.symm rfl L.time_last_eq.symm rfl (C.event n)
@@ -246,38 +249,38 @@ private theorem nextEvent_incoming_heq (C : RetainedCoreEventChain P g) (n : ℕ
       (fun t : ℝ => (C.event n).toMetricCutCapEvent.incoming.flow.base.metric t)
       L.time_last_eq)).trans (heq_of_eq (C.event_initial n)))
 
-private theorem nextInit (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+theorem nextInit (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextEvent n L).toMetricCutCapEvent.incoming.flow.base.metric
         (L.history.time (Fin.last L.history.eventCount)) =
       L.history.initialMetric (Fin.last L.history.eventCount) :=
   eq_of_heq ((C.nextEvent_incoming_heq n L).trans L.metric_last_heq.symm)
 
-private def nextHistory (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+def nextHistory (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     RetainedCoreHistory.{u} :=
   L.history.appendEvent (C.nextTimeLt n L) (C.nextEvent n L) (C.nextInit n L)
 
-private theorem nextEventCountEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+theorem nextEventCountEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).eventCount = n + 1 := by
   rw [nextHistory, RetainedCoreHistory.appendEvent_eventCount, L.eventCount_eq]
 
-private theorem nextStageZero (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+theorem nextStageZero (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).toHistory.stage 0 = L.history.toHistory.stage 0 :=
   RetainedCoreHistory.appendEvent_toHistory_stage_zero L.history (C.nextTimeLt n L)
     (C.nextEvent n L) (C.nextInit n L)
 
-private theorem nextInitialMetricHeq (C : RetainedCoreEventChain P g) (n : ℕ)
+theorem nextInitialMetricHeq (C : RetainedCoreEventChain P g) (n : ℕ)
     (L : AlignedLayer C n) :
     HEq ((C.nextHistory n L).toHistory.initialMetric 0) (L.history.toHistory.initialMetric 0) :=
   RetainedCoreHistory.appendEvent_toHistory_initialMetric_zero_heq L.history (C.nextTimeLt n L)
     (C.nextEvent n L) (C.nextInit n L)
 
-private theorem nextHorizonEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+theorem nextHorizonEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).horizon = ((n + 1 : ℕ) : ℝ) := by
   rw [nextHistory, RetainedCoreHistory.appendEvent_horizon]
   push_cast
   ring
 
-private theorem nextTimeLastEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+theorem nextTimeLastEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).time (Fin.last (C.nextHistory n L).eventCount) = ((n + 1 : ℕ) : ℝ) := by
   rw [nextHistory]
   change (L.history.appendEvent (C.nextTimeLt n L) (C.nextEvent n L) (C.nextInit n L)).time
@@ -286,12 +289,12 @@ private theorem nextTimeLastEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : A
   push_cast
   ring
 
-private theorem nextStageLastEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+theorem nextStageLastEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).stage (Fin.last (C.nextHistory n L).eventCount) = C.stage (n + 1) :=
   RetainedCoreHistory.appendEvent_stage_last L.history (C.nextTimeLt n L) (C.nextEvent n L)
     (C.nextInit n L)
 
-private theorem nextMetricLastHeq (C : RetainedCoreEventChain P g) (n : ℕ)
+theorem nextMetricLastHeq (C : RetainedCoreEventChain P g) (n : ℕ)
     (L : AlignedLayer C n) :
     HEq ((C.nextHistory n L).initialMetric (Fin.last (C.nextHistory n L).eventCount))
       (C.metric (n + 1)) :=
@@ -300,7 +303,7 @@ private theorem nextMetricLastHeq (C : RetainedCoreEventChain P g) (n : ℕ)
     ((RetainedCoreEvent.transport_outputMetric_heq L.stage_last_eq.symm rfl L.time_last_eq.symm rfl
       (C.event n)).trans (heq_of_eq (C.event_output n)))
 
-private def alignedLayerZero (C : RetainedCoreEventChain P g) : AlignedLayer C 0 where
+def alignedLayerZero (C : RetainedCoreEventChain P g) : AlignedLayer C 0 where
   history := RetainedCoreHistory.atZero P g
   eventCount_eq := rfl
   horizon_eq := by simp
@@ -309,7 +312,7 @@ private def alignedLayerZero (C : RetainedCoreEventChain P g) : AlignedLayer C 0
   metric_last_heq := C.metric_zero.symm
   initial := InitialIdentification.atZero P g
 
-private def alignedLayerStep (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
+def alignedLayerStep (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     AlignedLayer C (n + 1) where
   history := C.nextHistory n L
   eventCount_eq := C.nextEventCountEq n L
@@ -320,7 +323,7 @@ private def alignedLayerStep (C : RetainedCoreEventChain P g) (n : ℕ) (L : Ali
   initial := InitialIdentification.ofStageZero L.initial (C.nextStageZero n L)
     (C.nextInitialMetricHeq n L)
 
-private def alignedLayer (C : RetainedCoreEventChain P g) (n : ℕ) : AlignedLayer C n :=
+def alignedLayer (C : RetainedCoreEventChain P g) (n : ℕ) : AlignedLayer C n :=
   Nat.rec (alignedLayerZero C) (fun n L => alignedLayerStep C n L) n
 
 private theorem alignedLayer_succ (C : RetainedCoreEventChain P g) (n : ℕ) :
@@ -337,7 +340,7 @@ private theorem alignedLayer_prefix (C : RetainedCoreEventChain P g) (n : ℕ) :
   · exact RetainedCoreHistory.appendEventCompatible_of_time_eq_horizon _ _
       ((C.alignedLayer n).time_last_eq.trans (C.alignedLayer n).horizon_eq.symm)
 
-private theorem alignedLayer_initial_map_heq (C : RetainedCoreEventChain P g) (n : ℕ) :
+theorem alignedLayer_initial_map_heq (C : RetainedCoreEventChain P g) (n : ℕ) :
     HEq ((C.alignedLayer (n + 1)).initial.map) ((C.alignedLayer n).initial.map) := by
   exact InitialIdentification.map_of_stageZero_heq (C.alignedLayer n).initial
     (C.nextStageZero n (C.alignedLayer n)) (C.nextInitialMetricHeq n (C.alignedLayer n))

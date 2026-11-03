@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

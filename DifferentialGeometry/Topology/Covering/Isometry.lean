@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.MetricSpace.CoveringLipschitz
-import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.MetricSpace.CoveringLipschitz
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
+public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 open Set Function
 open scoped Topology NNReal ENNReal

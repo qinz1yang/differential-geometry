@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+
+@[expose] public section
 
 noncomputable section
 

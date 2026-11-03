@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 section
 set_option autoImplicit false

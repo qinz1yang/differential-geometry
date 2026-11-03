@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFacesApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleBallVertex
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFacesApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleBallVertex
+
+@[expose] public section
 
 set_option autoImplicit false
 

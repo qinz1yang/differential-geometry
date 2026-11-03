@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
+module
+
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

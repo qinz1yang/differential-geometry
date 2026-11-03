@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
+@[expose] public section
 
 noncomputable section
 

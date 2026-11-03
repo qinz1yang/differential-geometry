@@ -1,6 +1,10 @@
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Topology.IsLocalHomeomorph
-import DifferentialGeometry.Topology.ProjectiveSpace.Projectivization
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.IsLocalHomeomorph
+public import DifferentialGeometry.Topology.ProjectiveSpace.Projectivization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -75,7 +79,7 @@ theorem realProjectiveTautologicalQuotientMap_eq_iff
 abbrev RealProjectiveTautologicalFiber (p : RealProjectiveSpace A) : Type _ :=
   realProjectiveTautologicalLine p
 
-private def tautologicalTotalEmbedding :
+def tautologicalTotalEmbedding :
     TotalSpace Real (RealProjectiveTautologicalFiber (A := A)) → RealProjectiveSpace A × A :=
   fun z => (z.1, z.2.1)
 
@@ -83,14 +87,14 @@ instance realProjectiveTautologicalTotalSpaceTopology :
     TopologicalSpace (TotalSpace Real (RealProjectiveTautologicalFiber (A := A))) :=
   TopologicalSpace.induced tautologicalTotalEmbedding inferInstance
 
-private theorem tautologicalTotalEmbedding_isInducing :
+theorem tautologicalTotalEmbedding_isInducing :
     IsInducing (tautologicalTotalEmbedding (A := A)) := IsInducing.induced _
 
-private theorem tautologicalTotalEmbedding_continuous :
+theorem tautologicalTotalEmbedding_continuous :
     Continuous (tautologicalTotalEmbedding (A := A)) :=
   tautologicalTotalEmbedding_isInducing.continuous
 
-private theorem tautologicalTotal_proj_continuous :
+theorem tautologicalTotal_proj_continuous :
     Continuous (fun z : TotalSpace Real (RealProjectiveTautologicalFiber (A := A)) => z.1) :=
   continuous_fst.comp tautologicalTotalEmbedding_continuous
 
@@ -114,7 +118,7 @@ theorem realProjectiveTautologicalLine_inner_smul
     norm_num
   rw [inner_smul_right, hnorm, mul_one]
 
-private def tautologicalSectionTrivializationInv
+def tautologicalSectionTrivializationInv
     (U : Set (RealProjectiveSpace A)) (s : RealProjectiveSpace A → Metric.sphere (0 : A) 1)
     (hq : ∀ p ∈ U, realProjectiveSpaceQuotientMap (s p) = p)
     (z : RealProjectiveSpace A × Real) : TotalSpace Real (RealProjectiveTautologicalFiber (A := A)) := by
@@ -199,13 +203,13 @@ instance realProjectiveTautologicalTrivialization_isLinear
         change inner Real (s p : A) (a • (x : A)) = a * inner Real (s p : A) (x : A)
         exact inner_smul_right _ _ _ }
 
-private theorem tautologicalTotal_mk_isInducing (p : RealProjectiveSpace A) :
+theorem tautologicalTotal_mk_isInducing (p : RealProjectiveSpace A) :
     IsInducing (TotalSpace.mk p : RealProjectiveTautologicalFiber p →
       TotalSpace Real (RealProjectiveTautologicalFiber (A := A))) := by
   apply tautologicalTotalEmbedding_isInducing.of_comp_iff.mp
   exact (Topology.isInducing_const_prod.mpr IsInducing.subtypeVal)
 
-private theorem projectiveQuotient_isLocalHomeomorph :
+theorem projectiveQuotient_isLocalHomeomorph :
     IsLocalHomeomorph (realProjectiveSpaceQuotientMap (E := A)) := by
   apply isLocalHomeomorph_iff_isOpenEmbedding_restrict.mpr
   intro y
@@ -227,7 +231,7 @@ private theorem projectiveQuotient_isLocalHomeomorph :
     rw [hneg, inner_neg_right] at hx
     linarith
 
-private def tautologicalLocalTrivialization (y : Metric.sphere (0 : A) 1) :
+def tautologicalLocalTrivialization (y : Metric.sphere (0 : A) 1) :
     Trivialization Real (π Real (RealProjectiveTautologicalFiber (A := A))) :=
   realProjectiveTautologicalTrivialization
     (projectiveQuotient_isLocalHomeomorph.localInverseAt y).source
@@ -344,11 +348,11 @@ private theorem antipodalDiagonal_sq (A : Type*) [NormedAddCommGroup A] :
     antipodalDiagonal A ^ 2 = 1 := by
   ext x <;> simp [pow_two, antipodalDiagonal]
 
-private def realProjectiveSpaceSetoid (A : Type*) [NormedAddCommGroup A] :
+def realProjectiveSpaceSetoid (A : Type*) [NormedAddCommGroup A] :
     Setoid (Metric.sphere (0 : A) 1) :=
   MulAction.orbitRel (realProjectiveSpaceAntipodalGroup A) (Metric.sphere (0 : A) 1)
 
-private noncomputable def realProjectiveSpaceOut (A : Type*) [NormedAddCommGroup A]
+noncomputable def realProjectiveSpaceOut (A : Type*) [NormedAddCommGroup A]
     (p : RealProjectiveSpace A) : Metric.sphere (0 : A) 1 :=
   Quotient.out (α := Metric.sphere (0 : A) 1) (s := realProjectiveSpaceSetoid A) p
 
@@ -409,7 +413,7 @@ section
 
 variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace Real A]
 
-private def realProjectiveTautologicalQuotientToIncidence :
+def realProjectiveTautologicalQuotientToIncidence :
     Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
         (Metric.sphere (0 : A) 1 × Real)) →
       RealProjectiveTautologicalSpace A :=
@@ -425,11 +429,11 @@ private def realProjectiveTautologicalQuotientToIncidence :
       rw [← hgamma']
       exact realProjectiveTautologicalQuotientMap_eq_iff.mpr (Or.inr rfl))
 
-private theorem realProjectiveTautologicalQuotientToIncidence_continuous :
+theorem realProjectiveTautologicalQuotientToIncidence_continuous :
     Continuous (realProjectiveTautologicalQuotientToIncidence (A := A)) :=
   continuous_quot_lift _ realProjectiveTautologicalQuotientMap_continuous
 
-private def realProjectiveTautologicalIncidenceToQuotient :
+def realProjectiveTautologicalIncidenceToQuotient :
     RealProjectiveTautologicalSpace A →
       Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
         (Metric.sphere (0 : A) 1 × Real)) :=
@@ -437,7 +441,7 @@ private def realProjectiveTautologicalIncidenceToQuotient :
     Quotient.mk'' (realProjectiveSpaceOut A z.1.1,
       inner Real (realProjectiveSpaceOut A z.1.1 : A) z.1.2)
 
-private theorem realProjectiveTautologicalIncidenceToQuotient_left_inv :
+theorem realProjectiveTautologicalIncidenceToQuotient_left_inv :
     Function.LeftInverse
       (realProjectiveTautologicalIncidenceToQuotient (A := A))
       (realProjectiveTautologicalQuotientToIncidence (A := A)) := by
@@ -473,7 +477,7 @@ private theorem realProjectiveTautologicalIncidenceToQuotient_left_inv :
           (Metric.sphere (0 : A) 1 × Real))) = Quotient.mk'' (x.1, x.2)
       exact antipodalDiagonal_mk A (x.1, x.2)
 
-private theorem realProjectiveTautologicalIncidenceToQuotient_right_inv :
+theorem realProjectiveTautologicalIncidenceToQuotient_right_inv :
     Function.RightInverse
       (realProjectiveTautologicalIncidenceToQuotient (A := A))
       (realProjectiveTautologicalQuotientToIncidence (A := A)) := by
@@ -490,7 +494,7 @@ private theorem realProjectiveTautologicalIncidenceToQuotient_right_inv :
         rw [realProjectiveSpaceOut_eq A z.1.1]
         exact z.2)
 
-private theorem realProjectiveTautologicalIncidenceToQuotient_continuous :
+theorem realProjectiveTautologicalIncidenceToQuotient_continuous :
     Continuous (realProjectiveTautologicalIncidenceToQuotient (A := A)) := by
   apply continuous_iff_continuousAt.mpr
   intro z
@@ -563,7 +567,7 @@ private theorem realProjectiveTautologicalIncidenceToQuotient_continuous :
       rw [hpair, antipodalDiagonal_mk]
   exact hF.congr hEq
 
-private noncomputable def realProjectiveTautologicalQuotientIncidenceHomeomorph :
+noncomputable def realProjectiveTautologicalQuotientIncidenceHomeomorph :
     Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
         (Metric.sphere (0 : A) 1 × Real)) ≃ₜ
       RealProjectiveTautologicalSpace A where

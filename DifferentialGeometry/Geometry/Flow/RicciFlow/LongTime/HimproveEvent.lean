@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
+
+@[expose] public section
 
 set_option autoImplicit false
 

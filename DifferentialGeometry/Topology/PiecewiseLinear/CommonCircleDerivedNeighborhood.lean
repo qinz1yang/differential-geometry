@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+
+@[expose] public section
 
 open Set Topology
 

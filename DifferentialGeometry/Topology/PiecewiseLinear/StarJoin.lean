@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.StarAvoiding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
+public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarAvoiding
+
+@[expose] public section
 
 open Set
 

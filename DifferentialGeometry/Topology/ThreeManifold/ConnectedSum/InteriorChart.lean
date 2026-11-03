@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenEmbeddingCharts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenEmbeddingCharts
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily.ChartLinearization
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
-import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.DeTurck
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily.ChartLinearization
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
+public import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.DeTurck
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
+import all DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

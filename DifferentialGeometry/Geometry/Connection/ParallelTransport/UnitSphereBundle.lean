@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

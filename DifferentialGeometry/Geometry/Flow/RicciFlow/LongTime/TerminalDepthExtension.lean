@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTwinScaleSeparation
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTwinScaleSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

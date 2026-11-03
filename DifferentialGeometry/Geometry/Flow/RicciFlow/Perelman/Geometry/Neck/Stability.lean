@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Neck.ScalarSeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialRecentering
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialRecentering
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

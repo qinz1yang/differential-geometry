@@ -1,5 +1,9 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
+@[expose] public section
 
 set_option autoImplicit false
 

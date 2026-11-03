@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.Complex.Determinant
+module
+
+public import Mathlib.LinearAlgebra.Complex.Determinant
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry
 

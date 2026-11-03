@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

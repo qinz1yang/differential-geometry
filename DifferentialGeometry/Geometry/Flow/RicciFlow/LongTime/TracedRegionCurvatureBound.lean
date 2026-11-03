@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceEstimate
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

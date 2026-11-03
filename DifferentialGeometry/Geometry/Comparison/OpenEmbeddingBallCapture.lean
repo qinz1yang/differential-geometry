@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PartialDiffeomorphExtension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PartialDiffeomorphExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

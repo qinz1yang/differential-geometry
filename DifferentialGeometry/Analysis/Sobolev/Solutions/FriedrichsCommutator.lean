@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+module
+
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+
+@[expose] public section
 
 noncomputable section
 

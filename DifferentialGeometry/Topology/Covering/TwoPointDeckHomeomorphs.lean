@@ -1,6 +1,10 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

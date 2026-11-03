@@ -1,6 +1,14 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 

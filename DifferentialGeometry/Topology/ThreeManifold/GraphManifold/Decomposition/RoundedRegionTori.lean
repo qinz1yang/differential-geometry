@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionFibrationApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorusParam
-import DifferentialGeometry.Topology.Compactness.FiniteSeparation
-import DifferentialGeometry.Topology.Connected.FiniteCover
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionFibrationApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorusParam
+public import DifferentialGeometry.Topology.Connected.FiniteCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

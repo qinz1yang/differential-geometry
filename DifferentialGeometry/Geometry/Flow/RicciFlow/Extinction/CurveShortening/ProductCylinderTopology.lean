@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCoveringMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductLoopEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCoveringMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductLoopEmbedding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
+
+@[expose] public section
 
 section
 

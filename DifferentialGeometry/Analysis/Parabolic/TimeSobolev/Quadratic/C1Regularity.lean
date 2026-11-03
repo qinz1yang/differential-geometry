@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.L1Regularity
-import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.Primitive
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.Primitive
+public import DifferentialGeometry.Analysis.Calculus.Variations.MomentumPrimitive
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.FamilyGluing
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Metric.FamilyGluing
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+
+@[expose] public section
 
 section
 

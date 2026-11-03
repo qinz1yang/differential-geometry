@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+public import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

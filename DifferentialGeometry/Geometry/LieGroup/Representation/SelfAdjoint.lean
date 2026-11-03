@@ -1,5 +1,9 @@
-import Mathlib.RepresentationTheory.Continuous.Basic
-import DifferentialGeometry.Geometry.LieGroup.Orthogonal.LieAlgebra
+module
+
+public import Mathlib.RepresentationTheory.Continuous.Basic
+public import DifferentialGeometry.Geometry.LieGroup.Orthogonal.LieAlgebra
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,15 +13,15 @@ namespace ContRepresentation
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
 
-private local instance selfAdjointNormedAddCommGroup : NormedAddCommGroup (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
+local instance selfAdjointNormedAddCommGroup : NormedAddCommGroup (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
   (selfAdjoint.submodule ℝ (W →L[ℝ] W)).normedAddCommGroup
-private local instance selfAdjointNormedSpace : NormedSpace ℝ (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
+local instance selfAdjointNormedSpace : NormedSpace ℝ (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
   (selfAdjoint.submodule ℝ (W →L[ℝ] W)).normedSpace
 
-private def orthogonalConjugationCLM (e : W ≃ₗᵢ[ℝ] W) : (W →L[ℝ] W) →L[ℝ] (W →L[ℝ] W) :=
+def orthogonalConjugationCLM (e : W ≃ₗᵢ[ℝ] W) : (W →L[ℝ] W) →L[ℝ] (W →L[ℝ] W) :=
   e.toContinuousLinearEquiv.conjContinuousAlgEquiv.toContinuousLinearEquiv.toContinuousLinearMap
 
-private theorem orthogonalConjugation_mem_selfAdjoint (e : W ≃ₗᵢ[ℝ] W)
+theorem orthogonalConjugation_mem_selfAdjoint (e : W ≃ₗᵢ[ℝ] W)
     (A : selfAdjoint.submodule ℝ (W →L[ℝ] W)) :
     orthogonalConjugationCLM e (A : W →L[ℝ] W) ∈ selfAdjoint.submodule ℝ (W →L[ℝ] W) := by
   have hA : IsSelfAdjoint (A : W →L[ℝ] W) := A.property
@@ -26,7 +30,7 @@ private theorem orthogonalConjugation_mem_selfAdjoint (e : W ≃ₗᵢ[ℝ] W)
   change IsSelfAdjoint (orthogonalConjugationCLM e (A : W →L[ℝ] W))
   exact hmap
 
-private def orthogonalConjugation (e : W ≃ₗᵢ[ℝ] W) :
+def orthogonalConjugation (e : W ≃ₗᵢ[ℝ] W) :
     (selfAdjoint.submodule ℝ (W →L[ℝ] W)) →L[ℝ]
       selfAdjoint.submodule ℝ (W →L[ℝ] W) :=
   ((orthogonalConjugationCLM e).comp (selfAdjoint.submodule ℝ (W →L[ℝ] W)).subtypeL).codRestrict

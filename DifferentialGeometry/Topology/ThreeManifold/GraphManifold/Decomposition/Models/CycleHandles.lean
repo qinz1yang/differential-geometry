@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleBalls
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleProfile
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleBalls
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleProfile
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,13 +19,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := sphere (0 : E3) 1
+abbrev CycleHandles.E2 := EuclideanSpace ℝ (Fin 2)
+abbrev CycleHandles.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CycleHandles.S2 := sphere (0 : CycleHandles.E3) 1
 
-local instance cycleHandlesDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance cycleHandlesDimension : Fact (Module.finrank ℝ CycleHandles.E3 = 2 + 1) := ⟨by simp⟩
 
-private def cycleHandleInterval : Set ℝ := Ioo (-1 / 2) (3 / 2)
+def cycleHandleInterval : Set ℝ := Ioo (-1 / 2) (3 / 2)
 
 private theorem cycleHandleRadius_strict : StrictMonoOn cycleHandleRadius cycleHandleInterval := by
   apply strictMonoOn_of_deriv_pos (convex_Ioo (-1 / 2) (3 / 2))
@@ -58,7 +63,7 @@ private theorem cycleHandleRadius_local :
   exact ⟨ContinuousLinearEquiv.ofBijective (fderiv ℝ cycleHandleRadius t)
     (LinearMap.ker_eq_bot.mpr hb.1) (LinearMap.range_eq_top.mpr hb.2), rfl⟩
 
-private theorem cycleHandleRadius_pd_exists :
+theorem cycleHandleRadius_pd_exists :
     ∃ D : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞,
       D.source = cycleHandleInterval ∧ D.target = cycleHandleRadius '' cycleHandleInterval ∧
         (D : ℝ → ℝ) = cycleHandleRadius :=
@@ -66,7 +71,7 @@ private theorem cycleHandleRadius_pd_exists :
     cycleHandleRadius_local isOpen_Ioo ⟨0, by constructor <;> norm_num⟩
       cycleHandleRadius_strict.injOn
 
-private def cycleHandleRadiusPD := Classical.choose cycleHandleRadius_pd_exists
+def cycleHandleRadiusPD := Classical.choose cycleHandleRadius_pd_exists
 
 private theorem cycleHandleRadiusPD_source :
     cycleHandleRadiusPD.source = cycleHandleInterval :=
@@ -76,7 +81,7 @@ private theorem cycleHandleRadiusPD_apply (t : ℝ) :
     cycleHandleRadiusPD t = cycleHandleRadius t :=
   congrFun (Classical.choose_spec cycleHandleRadius_pd_exists).2.2 t
 
-private def cycleHandleReverse : ℝ ≃ₘ[ℝ] ℝ where
+def cycleHandleReverse : ℝ ≃ₘ[ℝ] ℝ where
   toFun t := 1 - t
   invFun t := 1 - t
   left_inv t := by dsimp; ring
@@ -84,16 +89,16 @@ private def cycleHandleReverse : ℝ ≃ₘ[ℝ] ℝ where
   contMDiff_toFun := contMDiff_const.sub contMDiff_id
   contMDiff_invFun := contMDiff_const.sub contMDiff_id
 
-private def cycleHandleTime (b : Bool) : ℝ ≃ₘ[ℝ] ℝ :=
+def cycleHandleTime (b : Bool) : ℝ ≃ₘ[ℝ] ℝ :=
   if b then cycleHandleReverse else Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞
 
-private def cycleHandleAngle (b : Bool) : PartialDiffeomorph (𝓡 2) (𝓡 2) E2 S2 ∞ :=
+def cycleHandleAngle (b : Bool) : PartialDiffeomorph (𝓡 2) (𝓡 2) CycleHandles.E2 CycleHandles.S2 ∞ :=
   (Handle.stereoChart northPole).symm.trans
     (if b then sphereAntipodalDiffeomorph.toPartialDiffeomorph else
-      (Diffeomorph.refl (𝓡 2) S2 ∞).toPartialDiffeomorph)
+      (Diffeomorph.refl (𝓡 2) CycleHandles.S2 ∞).toPartialDiffeomorph)
 
 def cycleHandleChart (b : Bool) : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3)
-    (E2 × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
+    (CycleHandles.E2 × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
   (((DifferentialGeometry.Topology.PartialDiffeomorph.prod (cycleHandleAngle b)
     ((cycleHandleTime b).toPartialDiffeomorph.trans cycleHandleRadiusPD)).trans
       (spherePolarChart (n := 2) southPole)).trans (cycleBallAmbient false))
@@ -138,7 +143,7 @@ theorem cycleHandleChart_source (b : Bool) :
       rwa [cycleHandleRadiusPD_source] at hh
     exact ⟨⟨⟨ha, hmem⟩, cycleHandleRadius_positive ht'⟩, mem_univ _⟩
 
-private def cycleHandleInclusion : ClosedCell 2 × Icc (0 : ℝ) 1 → E2 × ℝ :=
+def cycleHandleInclusion : ClosedCell 2 × Icc (0 : ℝ) 1 → CycleHandles.E2 × ℝ :=
   Prod.map Subtype.val Subtype.val
 
 private theorem cycleHandleInclusion_smooth :
@@ -187,23 +192,23 @@ def cycleS3Handle (b : Bool) : EdgeHandle (NoCuts.carrier standardThreeSphereLif
     exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (Subtype.ext (congrArg Prod.snd h))
   interior := by intro x hx; exact BoundarylessManifold.isInteriorPoint
 
-private theorem cycleHandleAngle_apply (b : Bool) (x : E2) :
+private theorem cycleHandleAngle_apply (b : Bool) (x : CycleHandles.E2) :
     cycleHandleAngle b x =
       if b then -(Handle.stereoChart northPole).symm x else
         (Handle.stereoChart northPole).symm x := by
   cases b <;> rfl
 
-theorem cycleHandleChart_apply (b : Bool) (p : E2 × ℝ) :
+theorem cycleHandleChart_apply (b : Bool) (p : CycleHandles.E2 × ℝ) :
     cycleHandleChart b p = cycleBallAmbient false
       (cycleHandleRadius (if b then 1 - p.2 else p.2) •
-        ((cycleHandleAngle b p.1 : S2) : E3)) := by
+        ((cycleHandleAngle b p.1 : CycleHandles.S2) : CycleHandles.E3)) := by
   change cycleBallAmbient false
-    (cycleHandleRadiusPD (cycleHandleTime b p.2) • (cycleHandleAngle b p.1 : E3)) = _
+    (cycleHandleRadiusPD (cycleHandleTime b p.2) • (cycleHandleAngle b p.1 : CycleHandles.E3)) = _
   rw [cycleHandleRadiusPD_apply]
   cases b <;> rfl
 
 private theorem cycleHandleAngle_negative (x : ClosedCell 2) :
-    ⟪((Handle.stereoChart northPole).symm x.val : E3), (northPole : E3)⟫_ℝ < 0 := by
+    ⟪((Handle.stereoChart northPole).symm x.val : CycleHandles.E3), (northPole : CycleHandles.E3)⟫_ℝ < 0 := by
   rw [Handle.inner_stereoChart_symm]
   apply div_neg_of_neg_of_pos
   · have hn := x.property
@@ -228,16 +233,16 @@ theorem cycleS3Handle_disjoint : Disjoint (range (cycleS3Handle false).map)
     cycleHandleRadius_positive (by constructor <;> linarith [q.2.property.1, q.2.property.2])
   have hdir := congrArg (sphereDirection southPole) he
   change sphereDirection southPole
-    (cycleHandleRadius (1 - q.2.val) • (cycleHandleAngle true q.1.val : E3)) =
+    (cycleHandleRadius (1 - q.2.val) • (cycleHandleAngle true q.1.val : CycleHandles.E3)) =
       sphereDirection southPole
-        (cycleHandleRadius p.2.val • (cycleHandleAngle false p.1.val : E3)) at hdir
+        (cycleHandleRadius p.2.val • (cycleHandleAngle false p.1.val : CycleHandles.E3)) at hdir
   rw [sphereDirection_pos_smul southPole (cycleHandleAngle true q.1.val) hq0,
     sphereDirection_pos_smul southPole (cycleHandleAngle false p.1.val) hp0] at hdir
   rw [cycleHandleAngle_apply, cycleHandleAngle_apply] at hdir
   simp only [Bool.false_eq_true, ↓reduceIte] at hdir
-  have hinner := congrArg (fun θ : S2 => ⟪(θ : E3), (northPole : E3)⟫_ℝ) hdir
-  change ⟪-((Handle.stereoChart northPole).symm q.1.val : E3), (northPole : E3)⟫_ℝ =
-    ⟪((Handle.stereoChart northPole).symm p.1.val : E3), (northPole : E3)⟫_ℝ at hinner
+  have hinner := congrArg (fun θ : CycleHandles.S2 => ⟪(θ : CycleHandles.E3), (northPole : CycleHandles.E3)⟫_ℝ) hdir
+  change ⟪-((Handle.stereoChart northPole).symm q.1.val : CycleHandles.E3), (northPole : CycleHandles.E3)⟫_ℝ =
+    ⟪((Handle.stereoChart northPole).symm p.1.val : CycleHandles.E3), (northPole : CycleHandles.E3)⟫_ℝ at hinner
   rw [inner_neg_left] at hinner
   linarith [cycleHandleAngle_negative p.1, cycleHandleAngle_negative q.1]
 

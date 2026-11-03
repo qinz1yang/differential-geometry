@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
-import DifferentialGeometry.Topology.Manifold.DoubleSeamChart
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import DifferentialGeometry.Topology.Manifold.DoubleSeamChart
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

@@ -1,28 +1,30 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvature
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
-import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
-import DifferentialGeometry.Topology.Manifold.LinearModelChange
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalManifold
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.Topology.Separation.CompletelyRegular
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-import Mathlib.Data.Finset.Interval
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
+public import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

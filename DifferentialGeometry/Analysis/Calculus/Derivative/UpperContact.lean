@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Topology.Instances.EReal.Lemmas
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Calculus.SecondDifference
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+
+@[expose] public section
 
 section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.RicciCoord
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.RicciCoord
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

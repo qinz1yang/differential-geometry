@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.SublevelDivergence
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.WeightedStokes
-import DifferentialGeometry.Analysis.Integration.Measure.SublevelSurface
-import DifferentialGeometry.Analysis.Integration.Measure.SublevelVolume
-import DifferentialGeometry.Geometry.Boundary.SublevelNormal
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.SublevelDivergence
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.WeightedStokes
+public import DifferentialGeometry.Analysis.Integration.Measure.SublevelSurface
+public import DifferentialGeometry.Analysis.Integration.Measure.SublevelVolume
+public import DifferentialGeometry.Geometry.Boundary.SublevelNormal
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 

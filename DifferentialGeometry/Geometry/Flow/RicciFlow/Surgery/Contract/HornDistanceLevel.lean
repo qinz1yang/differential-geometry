@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCylinderEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
-import DifferentialGeometry.Geometry.Metric.Distance.ConnectedLevel
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
-import DifferentialGeometry.Topology.Order.IntermediateValue
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCylinderEscape
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+public import DifferentialGeometry.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

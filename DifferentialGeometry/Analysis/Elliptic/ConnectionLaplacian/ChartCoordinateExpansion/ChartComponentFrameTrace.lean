@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.FrameTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.FrameTrace
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

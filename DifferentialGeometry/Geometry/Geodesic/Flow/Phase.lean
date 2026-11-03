@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
-import DifferentialGeometry.Geometry.Geodesic.Jacobi.FlowVariation
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Jacobi.FlowVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

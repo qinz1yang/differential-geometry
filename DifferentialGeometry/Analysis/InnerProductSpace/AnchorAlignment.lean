@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Analysis.InnerProductSpace.IsometryStability
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Analysis.InnerProductSpace.IsometryStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

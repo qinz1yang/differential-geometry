@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
-import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
-import DifferentialGeometry.Analysis.Normed.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
+public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Analysis.Normed.Euclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 

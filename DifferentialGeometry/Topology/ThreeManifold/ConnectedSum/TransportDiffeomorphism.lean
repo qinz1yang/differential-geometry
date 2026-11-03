@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

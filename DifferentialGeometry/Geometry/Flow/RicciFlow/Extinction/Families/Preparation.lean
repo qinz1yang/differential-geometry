@@ -1,35 +1,22 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Seam
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Smooth
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
-import DifferentialGeometry.Analysis.Calculus.CalculusBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
-import DifferentialGeometry.Topology.LoopSpace.Loops
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
-import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.ShortGeodesic
-import DifferentialGeometry.Topology.Compactness.DiagonalNeighborhood
-import DifferentialGeometry.Topology.LoopSpace.FamilySphere
-import DifferentialGeometry.Topology.LoopSpace.RegularBounds
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition.FlatteningProfile
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Seam
+public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+public import DifferentialGeometry.Geometry.Metric.ShortGeodesic
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition.FlatteningProfile
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
+
+@[expose] public section
 
 noncomputable section
 

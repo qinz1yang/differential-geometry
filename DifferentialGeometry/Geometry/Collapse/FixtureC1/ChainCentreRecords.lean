@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageCloud
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
-import DifferentialGeometry.Geometry.Fibration.StageChainBases
-import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
-import DifferentialGeometry.Geometry.Fibration.StageChainEJA
-import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageCloud
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
+public import DifferentialGeometry.Geometry.Fibration.StageChainBases
+public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
+public import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+public import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
+
+@[expose] public section
 
 set_option autoImplicit false
 

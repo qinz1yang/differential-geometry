@@ -1,6 +1,23 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapToAbsolute
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapHomology
-import Mathlib.LinearAlgebra.Quotient.Bilinear
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapToAbsolute
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapHomology
+public import Mathlib.LinearAlgebra.Quotient.Bilinear
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,34 +29,34 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-private local instance capIntegerComm (M : Type*) [AddCommGroup M] [h : Module ℤ M] :
+local instance RelativeCapToAbsoluteHomology.capIntegerComm (M : Type*) [AddCommGroup M] [h : Module ℤ M] :
     @SMulCommClass ℤ ℤ M h.toSMul h.toSMul :=
   @smulCommClass_self ℤ M inferInstance h.toMulAction
 
-private local instance capIntegerLinearModule (M N : Type*)
+local instance RelativeCapToAbsoluteHomology.capIntegerLinearModule (M N : Type*)
     [AddCommGroup M] [AddCommGroup N] [Module ℤ M] [Module ℤ N] :
     Module ℤ (M →ₗ[ℤ] N) := LinearMap.module
 
-private local instance integralRelativeCycle_module (A : Set X) (n : ℕ) :
+local instance RelativeCapToAbsoluteHomology.integralRelativeCycle_module (A : Set X) (n : ℕ) :
     Module ℤ (LinearMap.ker ((integralRelativeChains A).sc n).g.hom) :=
   (LinearMap.ker ((integralRelativeChains A).sc n).g.hom).module
 
-private local instance capCocycle_module (A : Set X) (n : ℕ) :
+local instance RelativeCapToAbsoluteHomology.capCocycle_module (A : Set X) (n : ℕ) :
     Module ℤ (LinearMap.ker ((integralRelativeCochains A).sc n).g.hom) :=
   (LinearMap.ker ((integralRelativeCochains A).sc n).g.hom).module
 
-private local instance capCycle_module (n : ℕ) :
+local instance capCycle_module (n : ℕ) :
     Module ℤ (LinearMap.ker ((integralSingularChains X).sc n).g.hom) :=
   (LinearMap.ker ((integralSingularChains X).sc n).g.hom).module
 
-private theorem cap_cocycle_closed (A : Set X) (k : ℕ)
+theorem cap_cocycle_closed (A : Set X) (k : ℕ)
     (φ : LinearMap.ker ((integralRelativeCochains A).sc k).g.hom) :
     (integralRelativeCochains A).d k (k + 1) φ.val = 0 := by
   have h := φ.property
   change (integralRelativeCochains A).d k ((ComplexShape.up ℕ).next k) φ.val = 0 at h
   rwa [CochainComplex.next] at h
 
-private theorem relative_cap_cycle (A : Set X) (k m : ℕ)
+theorem RelativeCapToAbsoluteHomology.relative_cap_cycle (A : Set X) (k m : ℕ)
     (φ : LinearMap.ker ((integralRelativeCochains A).sc k).g.hom)
     (c : LinearMap.ker ((integralRelativeChains A).sc (k + m)).g.hom) :
     integralRelativeCapProductToAbsolute A k m φ.val c.val ∈
@@ -79,7 +96,7 @@ def integralRelativeCapToAbsoluteCycleMap (A : Set X) (k m : ℕ) :
     (LinearMap.ker ((integralRelativeCochains A).sc k).g.hom).subtype
     (LinearMap.ker ((integralRelativeChains A).sc (k + m)).g.hom).subtype).codRestrict₂
       (LinearMap.ker ((integralSingularChains X).sc m).g.hom).subtype
-      Subtype.val_injective (fun φ c => ⟨⟨_, relative_cap_cycle A k m φ c⟩, rfl⟩)
+      Subtype.val_injective (fun φ c => ⟨⟨_, RelativeCapToAbsoluteHomology.relative_cap_cycle A k m φ c⟩, rfl⟩)
 
 theorem integralRelativeCapToAbsoluteCycleMap_apply (A : Set X) (k m : ℕ)
     (φ : LinearMap.ker ((integralRelativeCochains A).sc k).g.hom)
@@ -89,13 +106,13 @@ theorem integralRelativeCapToAbsoluteCycleMap_apply (A : Set X) (k m : ℕ)
   exact LinearMap.codRestrict₂_apply (R := ℤ) _
     (LinearMap.ker ((integralSingularChains X).sc m).g.hom).subtype _ _ φ c
 
-private def relativeCapCycleClasses (A : Set X) (k m : ℕ) :
+def RelativeCapToAbsoluteHomology.relativeCapCycleClasses (A : Set X) (k m : ℕ) :
     LinearMap.ker ((integralRelativeCochains A).sc k).g.hom →ₗ[ℤ]
       LinearMap.ker ((integralRelativeChains A).sc (k + m)).g.hom →ₗ[ℤ]
         integralSingularHomology m X :=
   (integralRelativeCapToAbsoluteCycleMap A k m).compr₂ₛₗ (moduleHomologyClass ((integralSingularChains X).sc m))
 
-private theorem chain_homology_class_eq_zero_iff
+theorem chain_homology_class_eq_zero_iff
     (K : ChainComplex (ModuleCat.{u} ℤ) ℕ) (n : ℕ)
     (c : LinearMap.ker (K.sc n).g.hom) :
     moduleHomologyClass (K.sc n) c = 0 ↔ ∃ b : K.X (n + 1), K.d (n + 1) n b = c.val := by
@@ -105,7 +122,7 @@ private theorem chain_homology_class_eq_zero_iff
   exact h.trans (congrArg (fun i => ∃ b : K.X i, K.d i n b = c.val)
     (ChainComplex.prev ℕ n)).to_iff
 
-private theorem relative_cap_boundary_is_boundary (A : Set X) (k m : ℕ)
+theorem relative_cap_boundary_is_boundary (A : Set X) (k m : ℕ)
     (φ : (integralRelativeCochains A).X k) (hφ : (integralRelativeCochains A).d k (k + 1) φ = 0)
     (c : (integralRelativeChains A).X (k + m + 1)) :
     ∃ b : (integralSingularChains X).X (m + 1),
@@ -116,7 +133,7 @@ private theorem relative_cap_boundary_is_boundary (A : Set X) (k m : ℕ)
   rw [map_zsmul, integralRelativeCapProductToAbsolute_boundary, hφ, map_zero,
     LinearMap.zero_apply, zero_add]
 
-private theorem relative_cap_coboundary_is_boundary (A : Set X) (k m : ℕ)
+theorem relative_cap_coboundary_is_boundary (A : Set X) (k m : ℕ)
     (φ : (integralRelativeCochains A).X k) (c : (integralRelativeChains A).X (k + m + 1))
     (hc : (integralRelativeChains A).d (k + m + 1) (k + m) c = 0) :
     ∃ b : (integralSingularChains X).X (m + 1),
@@ -130,9 +147,9 @@ private theorem relative_cap_coboundary_is_boundary (A : Set X) (k m : ℕ)
   rw [map_neg, map_zsmul]
   exact (eq_neg_iff_add_eq_zero.mpr h.symm).symm
 
-private theorem relativeCapCycleClasses_boundary_right (A : Set X) (k m : ℕ)
+theorem RelativeCapToAbsoluteHomology.relativeCapCycleClasses_boundary_right (A : Set X) (k m : ℕ)
     (b : ((integralRelativeChains A).sc (k + m)).X₁) :
-    (relativeCapCycleClasses A k m).flip
+    (RelativeCapToAbsoluteHomology.relativeCapCycleClasses A k m).flip
       (((integralRelativeChains A).sc (k + m)).moduleCatToCycles b) = 0 := by
   apply LinearMap.ext
   intro φ
@@ -151,9 +168,9 @@ private theorem relativeCapCycleClasses_boundary_right (A : Set X) (k m : ℕ)
     (cap_cocycle_closed A k φ) b'
   exact ⟨a, ha.trans (congrArg (integralRelativeCapProductToAbsolute A k m φ.val) hb)⟩
 
-private theorem relativeCapCycleClasses_boundary_left (A : Set X) (k m : ℕ)
+theorem RelativeCapToAbsoluteHomology.relativeCapCycleClasses_boundary_left (A : Set X) (k m : ℕ)
     (ψ : ((integralRelativeCochains A).sc k).X₁) :
-    relativeCapCycleClasses A k m
+    RelativeCapToAbsoluteHomology.relativeCapCycleClasses A k m
       (((integralRelativeCochains A).sc k).moduleCatToCycles ψ) = 0 := by
   cases k with
   | zero =>
@@ -204,11 +221,11 @@ private theorem relativeCapCycleClasses_boundary_left (A : Set X) (k m : ℕ)
       ((integralRelativeCochains A).d k (k + 1) ψ') (ι.hom c') = _
     rw [hback, hψ]
 
-private local instance relativeCapQuotientModule (M : Type*) [AddCommGroup M]
+local instance RelativeCapToAbsoluteHomology.relativeCapQuotientModule (M : Type*) [AddCommGroup M]
     [Module ℤ M] (S : Submodule ℤ M) : Module ℤ (M ⧸ S) :=
   Submodule.Quotient.module S
 
-private def relativeCapQuotientPairing (A : Set X) (k m : ℕ) :
+def RelativeCapToAbsoluteHomology.relativeCapQuotientPairing (A : Set X) (k m : ℕ) :
     (LinearMap.ker ((integralRelativeCochains A).sc k).g.hom ⧸
       LinearMap.range ((integralRelativeCochains A).sc k).moduleCatToCycles) →ₗ[ℤ]
         (LinearMap.ker ((integralRelativeChains A).sc (k + m)).g.hom ⧸
@@ -216,20 +233,20 @@ private def relativeCapQuotientPairing (A : Set X) (k m : ℕ) :
             integralSingularHomology m X := by
   let S := (integralRelativeCochains A).sc k
   let T := (integralRelativeChains A).sc (k + m)
-  let β := relativeCapCycleClasses A k m
+  let β := RelativeCapToAbsoluteHomology.relativeCapCycleClasses A k m
   have hS : LinearMap.range S.moduleCatToCycles ≤ β.ker := by
     rintro φ ⟨ψ, rfl⟩
-    exact relativeCapCycleClasses_boundary_left A k m ψ
+    exact RelativeCapToAbsoluteHomology.relativeCapCycleClasses_boundary_left A k m ψ
   have hT : LinearMap.range T.moduleCatToCycles ≤ β.flip.ker := by
     rintro c ⟨b, rfl⟩
-    exact relativeCapCycleClasses_boundary_right A k m b
+    exact RelativeCapToAbsoluteHomology.relativeCapCycleClasses_boundary_right A k m b
   exact β.liftQ₂ (LinearMap.range S.moduleCatToCycles)
     (LinearMap.range T.moduleCatToCycles) hS hT
 
 def integralRelativeCohomologyCapToAbsolute (A : Set X) (k m : ℕ) :
     integralRelativeCohomology k A →ₗ[ℤ]
       integralRelativeHomology (k + m) A →ₗ[ℤ] integralSingularHomology m X :=
-  ((relativeCapQuotientPairing A k m).compl₂
+  ((RelativeCapToAbsoluteHomology.relativeCapQuotientPairing A k m).compl₂
     ((integralRelativeChains A).sc (k + m)).moduleCatHomologyIso.hom.hom).comp
       ((integralRelativeCochains A).sc k).moduleCatHomologyIso.hom.hom
 
@@ -240,7 +257,7 @@ theorem integralRelativeCohomologyCapToAbsolute_class (A : Set X) (k m : ℕ)
         (moduleHomologyClass ((integralRelativeCochains A).sc k) φ)
         (moduleHomologyClass ((integralRelativeChains A).sc (k + m)) c) =
       moduleHomologyClass ((integralSingularChains X).sc m) (integralRelativeCapToAbsoluteCycleMap A k m φ c) :=
-  congrArg₂ (fun a b => relativeCapQuotientPairing A k m a b)
+  congrArg₂ (fun a b => RelativeCapToAbsoluteHomology.relativeCapQuotientPairing A k m a b)
     (moduleHomologyClass_quotient ((integralRelativeCochains A).sc k) φ)
     (moduleHomologyClass_quotient ((integralRelativeChains A).sc (k + m)) c)
 

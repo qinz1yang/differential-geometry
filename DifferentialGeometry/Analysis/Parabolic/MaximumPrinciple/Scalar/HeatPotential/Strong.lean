@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 

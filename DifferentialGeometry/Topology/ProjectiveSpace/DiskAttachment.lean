@@ -1,6 +1,10 @@
-import Mathlib.Topology.Category.TopCat.Limits.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-import DifferentialGeometry.Topology.ProjectiveSpace.DiskCharacteristicMap
+module
+
+public import Mathlib.Topology.Category.TopCat.Limits.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import DifferentialGeometry.Topology.ProjectiveSpace.DiskCharacteristicMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

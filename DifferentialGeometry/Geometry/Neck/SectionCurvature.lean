@@ -1,26 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
-import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+public import DifferentialGeometry.Geometry.Neck.SpatialChart
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

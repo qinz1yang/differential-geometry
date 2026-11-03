@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstCloudCoverage
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTable
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstTest
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
-import DifferentialGeometry.Geometry.Fibration.FirstCloud
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstCloudCoverage
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTable
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstTest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

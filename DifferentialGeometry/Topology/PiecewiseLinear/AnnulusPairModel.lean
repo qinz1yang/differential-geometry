@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularRegionFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusUnionTorus
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularRegionFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusUnionTorus
+
+@[expose] public section
 
 open Set
 

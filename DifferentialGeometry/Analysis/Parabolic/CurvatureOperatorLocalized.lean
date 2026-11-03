@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LocalizedEigenvalue
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LogarithmicBarrier
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.EndomorphismReaction
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LocalizedEigenvalue
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LogarithmicBarrier
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.EndomorphismReaction
+
+@[expose] public section
 
 noncomputable section
 

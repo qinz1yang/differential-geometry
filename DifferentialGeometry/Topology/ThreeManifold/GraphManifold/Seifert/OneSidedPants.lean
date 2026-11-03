@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+
+@[expose] public section
 
 set_option autoImplicit false
 

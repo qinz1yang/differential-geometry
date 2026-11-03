@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.LocalPullback
-import DifferentialGeometry.Geometry.Metric.OrientationCover
+module
+
+public import DifferentialGeometry.Geometry.Curvature.LocalPullback
+public import DifferentialGeometry.Geometry.Metric.OrientationCover
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold

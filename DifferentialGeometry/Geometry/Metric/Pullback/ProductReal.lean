@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+@[expose] public section
 
 noncomputable section
 

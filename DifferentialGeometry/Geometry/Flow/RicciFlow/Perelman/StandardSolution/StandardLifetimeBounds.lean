@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderIdentification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
-import DifferentialGeometry.Geometry.Metric.PositiveDefiniteFamily
-import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderIdentification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
+public import DifferentialGeometry.Geometry.Metric.PositiveDefiniteFamily
+public import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold
@@ -12,26 +15,26 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Cylinder := Metric.sphere (0 : E3) 1 × ℝ
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev StandardLifetimeBounds.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Cylinder := Metric.sphere (0 : StandardLifetimeBounds.E3) 1 × ℝ
+abbrev StandardLifetimeBounds.IC := (𝓡 2).prod 𝓘(ℝ)
+local instance StandardLifetimeBounds.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardLifetimeBounds.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem not_exists_continuous_metric_extension_shrinkingCylinder :
-    ¬ ∃ g : ℝ → SmoothRiemannianMetric IC Cylinder,
-      (∀ (x : Cylinder) (v w : TangentSpace IC x),
+    ¬ ∃ g : ℝ → SmoothRiemannianMetric StandardLifetimeBounds.IC Cylinder,
+      (∀ (x : Cylinder) (v w : TangentSpace StandardLifetimeBounds.IC x),
         ContinuousOn (fun t => (g t).inner x v w) (Icc 0 1)) ∧
-      ∀ t ∈ Ico (0 : ℝ) 1, g t = shrinkingCylinderMetric (E := E3) t := by
+      ∀ t ∈ Ico (0 : ℝ) 1, g t = shrinkingCylinderMetric (E := StandardLifetimeBounds.E3) t := by
   rintro ⟨g, hcont, heq⟩
   let x : Cylinder := (DifferentialGeometry.Geometry.Neck.spherePoint, 0)
-  let v : TangentSpace IC x := (EuclideanSpace.single 0 1, 0)
+  let v : TangentSpace StandardLifetimeBounds.IC x := (EuclideanSpace.single 0 1, 0)
   have hv : v ≠ 0 := by
     intro h
-    have h' := congrArg (fun w : TangentSpace IC x => w.1 0) h
+    have h' := congrArg (fun w : TangentSpace StandardLifetimeBounds.IC x => w.1 0) h
     change (1 : ℝ) = 0 at h'
     exact one_ne_zero h'
-  let A := (roundMetric (E := E3) (n := 2)).inner x.1 v.1 v.1
-  let g' : ℝ → TangentSpace IC x →L[ℝ] TangentSpace IC x →L[ℝ] ℝ :=
+  let A := (roundMetric (E := StandardLifetimeBounds.E3) (n := 2)).inner x.1 v.1 v.1
+  let g' : ℝ → TangentSpace StandardLifetimeBounds.IC x →L[ℝ] TangentSpace StandardLifetimeBounds.IC x →L[ℝ] ℝ :=
     fun t => (g t).inner x
   apply DifferentialGeometry.Geometry.Metric.not_exists_continuous_posDef_extension_of_tendsto_zero
     g' hv
@@ -83,13 +86,13 @@ private theorem cylinderCopy_extension_impossible
       ContinuousOn (fun t => (g t).inner x v w) (Icc 0 1))
     (heq : ∀ t ∈ Ico (0 : ℝ) 1,
       Diffeomorph.pullbackMetricCross (g t) cylinderReferenceCopy.equiv =
-        shrinkingCylinderMetric (E := E3) t) : False := by
+        shrinkingCylinderMetric (E := StandardLifetimeBounds.E3) t) : False := by
   apply not_exists_continuous_metric_extension_shrinkingCylinder
   refine ⟨fun t => Diffeomorph.pullbackMetricCross (g t) cylinderReferenceCopy.equiv, ?_, heq⟩
   intro x v w
   simpa only [Diffeomorph.pullbackMetricCross_inner] using hcont (cylinderReferenceCopy.equiv x)
-    (mfderiv IC (𝓡 3) cylinderReferenceCopy.equiv x v)
-    (mfderiv IC (𝓡 3) cylinderReferenceCopy.equiv x w)
+    (mfderiv StandardLifetimeBounds.IC (𝓡 3) cylinderReferenceCopy.equiv x v)
+    (mfderiv StandardLifetimeBounds.IC (𝓡 3) cylinderReferenceCopy.equiv x w)
 
 theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
   by_contra hnot
@@ -99,7 +102,7 @@ theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
   have hτ : 0 < τ := zero_lt_one.trans honeτ
   obtain ⟨S₀⟩ := standard_solution_nonempty
   let S : ℕ → StandardSolution := fun _ => S₀
-  let x : ℕ → E3 := fun n => EuclideanSpace.single 0 (n : ℝ)
+  let x : ℕ → StandardLifetimeBounds.E3 := fun n => EuclideanSpace.single 0 (n : ℝ)
   have hescape : Tendsto
       (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal) atTop atTop := by
     apply tendsto_natCast_atTop_atTop.congr
@@ -112,7 +115,7 @@ theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
     _, hgram, hpde, _, _, _⟩ :=
       exists_standard_cylinder_closed_limit τ hτ hτLife S x hescape
   let : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
-  let : ChartedSpace E3 cylinderPointedReference.M := cylinderPointedReference.charted
+  let : ChartedSpace StandardLifetimeBounds.E3 cylinderPointedReference.M := cylinderPointedReference.charted
   let : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
   let : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
   let : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact

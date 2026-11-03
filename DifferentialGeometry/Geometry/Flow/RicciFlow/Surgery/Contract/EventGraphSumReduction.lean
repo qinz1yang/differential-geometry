@@ -1,20 +1,24 @@
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Complex.CoveringMap
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import Mathlib.Data.Nat.Nth
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Order.Interval.Set.IsoIoo
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+module
+
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+
+@[expose] public section
 
 noncomputable section
 

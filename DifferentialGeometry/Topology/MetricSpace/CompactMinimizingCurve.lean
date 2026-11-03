@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Topology.MetricSpace.Geodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

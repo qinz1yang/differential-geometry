@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.DiniComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
+module
+
+public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
+
+@[expose] public section
 
 noncomputable section
 

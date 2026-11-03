@@ -1,5 +1,9 @@
-import Mathlib.Order.Interval.Set.Monotone
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ManifoldC1Gluing
+module
+
+public import Mathlib.Order.Interval.Set.Monotone
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ManifoldC1Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

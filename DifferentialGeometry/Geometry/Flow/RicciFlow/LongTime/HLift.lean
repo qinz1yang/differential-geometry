@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
-import DifferentialGeometry.Geometry.Metric.CkCloseness
-import DifferentialGeometry.Geometry.Metric.Comparison.PullbackSpeed
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
+public import DifferentialGeometry.Geometry.Metric.Comparison.PullbackSpeed
+public import DifferentialGeometry.Geometry.Metric.Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

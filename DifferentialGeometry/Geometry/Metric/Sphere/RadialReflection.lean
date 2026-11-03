@@ -1,12 +1,75 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Analysis.Calculus.InnerProductSpace.Radial
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Calculus.InnerProductSpace.Radial
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+public import DifferentialGeometry.Topology.Manifold.SphereOrientation
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Finsupp.SMulWithZero
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 
@@ -203,11 +266,11 @@ theorem isOpen_shellReflect_image
 
 
 
-private abbrev csModel : Type := EuclideanSpace ℝ (Fin 3)
+abbrev csModel : Type := EuclideanSpace ℝ (Fin 3)
 
-private abbrev csSphere : Type := Metric.sphere (0 : csModel) 1
+abbrev csSphere : Type := Metric.sphere (0 : csModel) 1
 
-private noncomputable def unitVecFun (x : csModel) : csSphere :=
+noncomputable def unitVecFun (x : csModel) : csSphere :=
   if hx : x = 0 then ⟨EuclideanSpace.single 0 (1 : ℝ), by
     rw [Metric.mem_sphere, dist_zero_right]
     simp⟩
@@ -217,7 +280,7 @@ private theorem unitVecFun_of_ne {x : csModel} (hx : x ≠ 0) :
     unitVecFun x = unitVector x hx := by
   simp only [unitVecFun, dite_eq_right hx]
 
-private noncomputable def shellReflectPoint (a : csSphere ≃ₜ csSphere) (x : csModel) : csModel :=
+noncomputable def shellReflectPoint (a : csSphere ≃ₜ csSphere) (x : csModel) : csModel :=
   (2 - ‖x‖) • ((a (unitVecFun x) : csSphere) : csModel)
 
 private theorem radial_norm_inv_self {y : csModel} (hy : y ≠ 0) :
@@ -328,7 +391,7 @@ private theorem mvfderiv_unitVecFun_eq_radial {y : csModel} (hy : y ≠ 0) (v : 
       = fderiv ℝ (fun x : csModel => (‖x‖)⁻¹ • x) y v
   exact hc.symm
 
-private theorem dIncl_unitVecFun_injective (y : csModel) :
+theorem dIncl_unitVecFun_injective (y : csModel) :
     Function.Injective (dIncl (n := 2) (unitVecFun y)) := by
   have h := injective_mvfderiv_subtypeVal_sphere (n := 2) (unitVecFun y)
   have hd : dIncl (n := 2) (unitVecFun y)
@@ -358,10 +421,10 @@ private theorem mfderiv_unitVecFun_eq_smul {y : csModel} (hy : y ≠ 0)
 
 variable (a : csSphere ≃ₘ⟮𝓡 2, 𝓡 2⟯ csSphere)
 
-private noncomputable def pushCoe : csModel → csModel :=
+noncomputable def pushCoe : csModel → csModel :=
   fun x => ((a (unitVecFun x) : csSphere) : csModel)
 
-private theorem mfderiv_pushCoe_apply {y : csModel} (hy : y ≠ 0) (v : csModel) :
+theorem mfderiv_pushCoe_apply {y : csModel} (hy : y ≠ 0) (v : csModel) :
     mfderiv (𝓘(ℝ, csModel)) (𝓡 3) (pushCoe a) y v =
       dIncl (n := 2) (a (unitVecFun y))
         (mfderiv (𝓡 2) (𝓡 2) a (unitVecFun y)
@@ -441,7 +504,7 @@ private theorem fderiv_shellReflectPoint_self {y : csModel} (hy : y ≠ 0) :
     innerSL_apply_apply, neg_apply, fderiv_pushCoe_self a hy, smul_zero, zero_add, hinner,
     neg_one_smul]
 
-private theorem fderiv_shellReflectPoint_dIncl {y : csModel} (hy : y ≠ 0)
+theorem fderiv_shellReflectPoint_dIncl {y : csModel} (hy : y ≠ 0)
     (b : TangentSpace (𝓡 2) (unitVecFun y)) :
     fderiv ℝ (shellReflectPoint a.toHomeomorph) y (dIncl (n := 2) (unitVecFun y) b) =
       ((2 - ‖y‖) * (‖y‖)⁻¹) • dIncl (n := 2) (a (unitVecFun y))

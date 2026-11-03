@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Ends.EscapingComponent
-import DifferentialGeometry.Topology.Ends.FiniteEnds
-import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
+module
+
+public import DifferentialGeometry.Topology.Ends.EscapingComponent
+public import DifferentialGeometry.Topology.Ends.FiniteEnds
+public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

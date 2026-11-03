@@ -1,22 +1,23 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Instances.ENat
-import Mathlib.Topology.MetricSpace.PartitionOfUnity
-import Mathlib.Topology.NatEmbedding
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 open Set
 

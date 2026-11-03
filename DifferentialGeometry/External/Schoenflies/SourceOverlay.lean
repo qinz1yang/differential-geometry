@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.QuantitativeStages
-import DifferentialGeometry.External.Schoenflies.GridAttach
+module
+
+public import DifferentialGeometry.External.Schoenflies.QuantitativeStages
+public import DifferentialGeometry.External.Schoenflies.GridAttach
+
+@[expose] public section
 
 /-!
 # Finite segment overlays on the source side

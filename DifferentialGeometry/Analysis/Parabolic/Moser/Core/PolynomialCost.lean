@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Iteration
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Iteration
+
+@[expose] public section
 
 noncomputable section
 

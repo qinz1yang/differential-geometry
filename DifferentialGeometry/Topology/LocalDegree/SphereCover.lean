@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Convex.Contractible
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set Module ContinuousMap
@@ -43,7 +47,7 @@ theorem contractibleSpace_poleComplement (v : sphere (0 : E) 1) :
     ContractibleSpace (poleComplement v) :=
   (puncturedSphereHomeomorph v).contractibleSpace
 
-private theorem stereographic_eq_zero_iff (v x : sphere (0 : E) 1)
+theorem stereographic_eq_zero_iff (v x : sphere (0 : E) 1)
     (hx : x ≠ v) : stereographic (norm_eq_of_mem_sphere v) x = 0 ↔ x = -v := by
   constructor
   · intro hz
@@ -60,7 +64,7 @@ def poleIntersection (v : sphere (0 : E) 1) : TopologicalSpace.Opens (sphere (0 
 abbrev EquatorialSphere (v : sphere (0 : E) 1) :=
   sphere (0 : (ℝ ∙ (v : E))ᗮ) 1
 
-private def intersectionAsSubtype (v : sphere (0 : E) 1) :
+def intersectionAsSubtype (v : sphere (0 : E) 1) :
     poleIntersection v ≃ₜ {x : poleComplement v // x.val ≠ -v} where
   toFun x := ⟨⟨x.val, x.property.1⟩, x.property.2⟩
   invFun x := ⟨x.val.val, ⟨x.val.property, x.property⟩⟩
@@ -106,7 +110,7 @@ theorem poleIntersectionHomeomorph_symm_apply (v : sphere (0 : E) 1)
   rw [stereoInvFun_apply, hnorm, hw]
   simp only [Submodule.coe_smul_of_tower, smul_smul]
 
-private def productPositiveHomotopyEquiv (X : Type*) [TopologicalSpace X] :
+def productPositiveHomotopyEquiv (X : Type*) [TopologicalSpace X] :
     (X × Ioi (0 : ℝ)) ≃ₕ X where
   toFun := ⟨Prod.fst, continuous_fst⟩
   invFun := (ContinuousMap.id X).prodMk (ContinuousMap.const X ⟨2, by norm_num⟩)

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
-import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
+module
+
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

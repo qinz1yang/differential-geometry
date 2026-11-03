@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.ChristoffelConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.Continuity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.ChristoffelConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

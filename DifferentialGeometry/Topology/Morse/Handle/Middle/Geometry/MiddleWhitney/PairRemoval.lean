@@ -1,17 +1,21 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.TietzeExtension
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Chart
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Collar
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CornerChart
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Embedding
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.WhitneyArcs
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.WhitneyFrame
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.TietzeExtension
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Chart
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Collar
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CornerChart
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Embedding
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.WhitneyArcs
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.WhitneyFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

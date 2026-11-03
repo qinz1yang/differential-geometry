@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.HamiltonJacobi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.PerelmanV
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PerelmanBracket
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.HamiltonJacobi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.PerelmanV
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PerelmanBracket
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

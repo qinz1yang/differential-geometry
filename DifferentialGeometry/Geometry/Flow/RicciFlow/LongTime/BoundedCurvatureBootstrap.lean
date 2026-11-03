@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
-import DifferentialGeometry.Analysis.ODE.GridBootstrap
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
+public import DifferentialGeometry.Analysis.ODE.GridBootstrap
+
+@[expose] public section
 
 set_option autoImplicit false
 

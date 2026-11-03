@@ -1,7 +1,40 @@
-import DifferentialGeometry.Geometry.Metric.CylinderAxial
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+module
+
+public import DifferentialGeometry.Geometry.Metric.CylinderAxial
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,10 +44,10 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev RecenteringChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev RecenteringChart.S2 := Metric.sphere (0 : RecenteringChart.E3) 1
+abbrev RecenteringChart.IC := (𝓡 2).prod 𝓘(ℝ)
+private local instance : Fact (Module.finrank ℝ RecenteringChart.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem cylinderAxialImage_bufferedCylinder_le {ε δ σ : ℝ}
     (hσ : σ ^ 2 = 1) (hfit : ε⁻¹ + 1 ≤ δ⁻¹) :
@@ -31,7 +64,7 @@ def recenteringCylinderMap {ε δ σ : ℝ} (hσ : σ ^ 2 = 1) (hfit : ε⁻¹ +
 
 theorem recenteringCylinderMap_val {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
     (hfit : ε⁻¹ + 1 ≤ δ⁻¹) (q : bufferedCylinder ε) :
-    (recenteringCylinderMap hσ hfit q : S2 × ℝ) = (q.val.1, σ * (1 + q.val.2)) := by
+    (recenteringCylinderMap hσ hfit q : RecenteringChart.S2 × ℝ) = (q.val.1, σ * (1 + q.val.2)) := by
   change (q.val.1, σ + σ * q.val.2) = (q.val.1, σ * (1 + q.val.2))
   apply Prod.ext
   · rfl
@@ -40,28 +73,28 @@ theorem recenteringCylinderMap_val {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
 
 theorem contMDiff_recenteringCylinderMap {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
     (hfit : ε⁻¹ + 1 ≤ δ⁻¹) :
-    ContMDiff IC IC ∞ (recenteringCylinderMap hσ hfit) :=
+    ContMDiff RecenteringChart.IC RecenteringChart.IC ∞ (recenteringCylinderMap hσ hfit) :=
   (contMDiff_inclusion (cylinderAxialImage_bufferedCylinder_le hσ hfit)).comp
     (cylinderAxialRestrict (I := 𝓡 2) σ σ hσ (bufferedCylinder ε)).contMDiff
 
 theorem isSmoothEmbedding_recenteringCylinderMap {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
     (hfit : ε⁻¹ + 1 ≤ δ⁻¹) :
-    IsSmoothEmbedding IC IC ∞ (recenteringCylinderMap hσ hfit) := by
-  have hd : IsSmoothEmbedding IC IC ∞
+    IsSmoothEmbedding RecenteringChart.IC RecenteringChart.IC ∞ (recenteringCylinderMap hσ hfit) := by
+  have hd : IsSmoothEmbedding RecenteringChart.IC RecenteringChart.IC ∞
       ((cylinderAxialDiffeomorph (I := 𝓡 2) σ σ hσ :
-          (S2 × ℝ) ≃ₘ⟮IC, IC⟯ (S2 × ℝ)) ∘
-        (Subtype.val : ↥(bufferedCylinder ε) → S2 × ℝ)) :=
+          (RecenteringChart.S2 × ℝ) ≃ₘ⟮RecenteringChart.IC, RecenteringChart.IC⟯ (RecenteringChart.S2 × ℝ)) ∘
+        (Subtype.val : ↥(bufferedCylinder ε) → RecenteringChart.S2 × ℝ)) :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp
-      (f := (Subtype.val : ↥(bufferedCylinder ε) → S2 × ℝ))
+      (f := (Subtype.val : ↥(bufferedCylinder ε) → RecenteringChart.S2 × ℝ))
       (hf := IsSmoothEmbedding.of_opens (bufferedCylinder ε))
       (D := cylinderAxialDiffeomorph (I := 𝓡 2) σ σ hσ)
   refine DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen
-    (I := IC) (J := IC) (U := bufferedCylinder δ)
+    (I := RecenteringChart.IC) (J := RecenteringChart.IC) (U := bufferedCylinder δ)
     (f := recenteringCylinderMap hσ hfit) ?_
   have hfun : (Subtype.val ∘ recenteringCylinderMap hσ hfit) =
       ((cylinderAxialDiffeomorph (I := 𝓡 2) σ σ hσ :
-          (S2 × ℝ) ≃ₘ⟮IC, IC⟯ (S2 × ℝ)) ∘
-        (Subtype.val : ↥(bufferedCylinder ε) → S2 × ℝ)) := rfl
+          (RecenteringChart.S2 × ℝ) ≃ₘ⟮RecenteringChart.IC, RecenteringChart.IC⟯ (RecenteringChart.S2 × ℝ)) ∘
+        (Subtype.val : ↥(bufferedCylinder ε) → RecenteringChart.S2 × ℝ)) := rfl
   rw [hfun]
   exact hd
 
@@ -89,14 +122,14 @@ theorem range_recenteringCylinderMap {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
     rw [a.apply_symm_apply]
 
 theorem recenteringCylinderMap_mfderiv {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
-    (hfit : ε⁻¹ + 1 ≤ δ⁻¹) (q : bufferedCylinder ε) (v : TangentSpace IC q) :
-    mfderiv IC IC (recenteringCylinderMap hσ hfit) q v = (v.1, σ * v.2) := by
-  have hinc := (contMDiff_inclusion (I := IC) (n := ∞)
+    (hfit : ε⁻¹ + 1 ≤ δ⁻¹) (q : bufferedCylinder ε) (v : TangentSpace RecenteringChart.IC q) :
+    mfderiv RecenteringChart.IC RecenteringChart.IC (recenteringCylinderMap hσ hfit) q v = (v.1, σ * v.2) := by
+  have hinc := (contMDiff_inclusion (I := RecenteringChart.IC) (n := ∞)
     (cylinderAxialImage_bufferedCylinder_le hσ hfit)).mdifferentiable (by simp)
   have hax := (cylinderAxialRestrict (I := 𝓡 2) σ σ hσ (bufferedCylinder ε)).contMDiff
     |>.mdifferentiable (by simp)
   rw [recenteringCylinderMap, mfderiv_comp q (hinc _) (hax _), mfderiv_opens_incl]
-  change mfderiv IC IC (cylinderAxialRestrict (I := 𝓡 2) σ σ hσ (bufferedCylinder ε)) q v = _
+  change mfderiv RecenteringChart.IC RecenteringChart.IC (cylinderAxialRestrict (I := 𝓡 2) σ σ hσ (bufferedCylinder ε)) q v = _
   exact cylinderAxialRestrict_mfderiv σ σ hσ (bufferedCylinder ε) q v
 
 theorem image_recenteringCylinderMap_controlledCylinder_subset {ε δ σ : ℝ}
@@ -119,7 +152,7 @@ theorem recenteringCylinderMap_signed_height {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
     _ = _ := by rw [hσ, one_mul]
 
 theorem offset_mem_bufferedCylinder {δ σ : ℝ} (hδ : 0 < δ) (hσ : σ ^ 2 = 1)
-    (y : S2) : (y, σ) ∈ bufferedCylinder δ := by
+    (y : RecenteringChart.S2) : (y, σ) ∈ bufferedCylinder δ := by
   change -δ⁻¹ - 1 < σ ∧ σ < δ⁻¹ + 1
   have hi := inv_pos.mpr hδ
   rcases sq_eq_one_iff.mp hσ with rfl | rfl <;> constructor <;> linarith
@@ -149,7 +182,7 @@ theorem recenteringMap_apply (d : normalizedDatum g x₀ δ k) {ε σ : ℝ}
 
 theorem contMDiff_recenteringMap (d : normalizedDatum g x₀ δ k) {ε σ : ℝ}
     (hσ : σ ^ 2 = 1) (hfit : ε⁻¹ + 1 ≤ δ⁻¹) :
-    ContMDiff IC I ∞ (d.recenteringMap hσ hfit) :=
+    ContMDiff RecenteringChart.IC I ∞ (d.recenteringMap hσ hfit) :=
   d.smooth.comp (contMDiff_recenteringCylinderMap hσ hfit)
 
 theorem injective_recenteringMap (d : normalizedDatum g x₀ δ k) {ε σ : ℝ}
@@ -158,7 +191,7 @@ theorem injective_recenteringMap (d : normalizedDatum g x₀ δ k) {ε σ : ℝ}
 
 theorem immersion_recenteringMap (d : normalizedDatum g x₀ δ k) {ε σ : ℝ}
     (hσ : σ ^ 2 = 1) (hfit : ε⁻¹ + 1 ≤ δ⁻¹) (q : bufferedCylinder ε) :
-    Injective (mfderiv IC I (d.recenteringMap hσ hfit) q) := by
+    Injective (mfderiv RecenteringChart.IC I (d.recenteringMap hσ hfit) q) := by
   have hd := d.smooth.mdifferentiable (by simp)
   have hc := (contMDiff_recenteringCylinderMap hσ hfit).mdifferentiable (by simp)
   rw [recenteringMap, mfderiv_comp q (hd _) (hc _)]

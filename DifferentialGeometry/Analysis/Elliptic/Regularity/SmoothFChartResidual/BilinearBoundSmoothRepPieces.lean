@@ -1,27 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.Cutoff
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow2
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.LpDecomposition
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Leibniz
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.IntegralForm
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H2
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.Smooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.NonSmooth
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrictMemWkpHigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.StrictCutoff
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.StrictCutoffPushforwardBound
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.StrictCutoff
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

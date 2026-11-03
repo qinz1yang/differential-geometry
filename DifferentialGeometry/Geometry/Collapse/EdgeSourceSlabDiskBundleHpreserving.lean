@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
+
+@[expose] public section
 
 set_option autoImplicit false
 

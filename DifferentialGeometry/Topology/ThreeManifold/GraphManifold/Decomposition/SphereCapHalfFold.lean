@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

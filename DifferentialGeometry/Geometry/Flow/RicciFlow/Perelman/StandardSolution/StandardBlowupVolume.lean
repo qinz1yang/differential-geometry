@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardExteriorVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformCurvatureBlowup
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry
@@ -9,16 +13,16 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardBlowupVolume.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_uniform_high_scalar_ball_volume_lower
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
     ∃ R Q D v : ℝ, 0 < R ∧ 0 < Q ∧ 0 < D ∧ 0 < v ∧
-      ∀ (S : StandardSolution) (t : ℝ) (x : E3), t ∈ Ico 0 T →
+      ∀ (S : StandardSolution) (t : ℝ) (x : StandardBlowupVolume.E3), t ∈ Ico 0 T →
         Q < metricScalarAt (S.val.metric t) x →
         ‖x‖ < R ∧ ENNReal.ofReal v ≤
-          riemannianVolumeMeasure (𝓡 3) E3 (S.val.metric t)
+          riemannianVolumeMeasure (𝓡 3) StandardBlowupVolume.E3 (S.val.metric t)
             (riemannianBallOf (S.val.metric t) x D) := by
   obtain ⟨R, Q, hR, hQ, hexterior⟩ := standard_uniform_exterior_scalar_bound hT hT1 hTLife
   obtain ⟨p, v, hv, hvolume⟩ := exists_standard_uniform_fixed_ball_volume_lower hT hT1 hTLife
@@ -39,12 +43,12 @@ theorem standard_uniform_high_scalar_ball_volume_lower
 theorem exists_standard_family_scalar_blowup_sequence_with_positive_ball_volume
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hLifetime : uniformStandardLifetime = ENNReal.ofReal T) :
-    ∃ (S : ℕ → StandardSolution) (t : ℕ → ℝ) (x : ℕ → E3) (R D v : ℝ),
+    ∃ (S : ℕ → StandardSolution) (t : ℕ → ℝ) (x : ℕ → StandardBlowupVolume.E3) (R D v : ℝ),
       0 < R ∧ 0 < D ∧ 0 < v ∧ (∀ n, t n ∈ Ioo 0 T) ∧
       (∀ n, t n ∈ (S n).val.domain) ∧ Tendsto t atTop (𝓝[<] T) ∧
       Tendsto (fun n => metricScalarAt ((S n).val.metric (t n)) (x n)) atTop atTop ∧
       ∀ᶠ n in atTop, ‖x n‖ < R ∧ ENNReal.ofReal v ≤
-        riemannianVolumeMeasure (𝓡 3) E3 ((S n).val.metric (t n))
+        riemannianVolumeMeasure (𝓡 3) StandardBlowupVolume.E3 ((S n).val.metric (t n))
           (riemannianBallOf ((S n).val.metric (t n)) (x n) D) := by
   obtain ⟨S, t, x, hmem, hdomain, htime, hscalar⟩ :=
     standard_family_scalar_blowup_sequence hT hT1 hLifetime

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
+
+@[expose] public section
 
 set_option autoImplicit false
 

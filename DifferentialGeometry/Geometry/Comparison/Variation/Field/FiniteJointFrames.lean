@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointRealization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

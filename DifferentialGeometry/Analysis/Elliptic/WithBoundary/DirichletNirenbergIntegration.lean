@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,9 +27,9 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace M := borel _
+local instance instMeasurableSpaceDirichletNirenbergIntegration : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletNirenbergIntegration.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction

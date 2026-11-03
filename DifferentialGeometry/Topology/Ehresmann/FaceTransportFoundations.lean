@@ -1,8 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportField
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportInvariance
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportNeighborhoods
-import DifferentialGeometry.Topology.Morse.FaceTransport
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.MFDeriv.Curve
+public import DifferentialGeometry.Topology.Compactness.FiniteSubcover
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
+public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

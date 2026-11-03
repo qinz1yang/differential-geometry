@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.MayerVietoris.Relative
-import DifferentialGeometry.Topology.Homology.Naturality
-import DifferentialGeometry.Topology.Homology.Relative.SingularExcision
+module
+
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.Relative
+public import DifferentialGeometry.Topology.Homology.Naturality
+public import DifferentialGeometry.Topology.Homology.Relative.SingularExcision
+
+@[expose] public section
 
 open CategoryTheory Limits HomologicalComplex
 

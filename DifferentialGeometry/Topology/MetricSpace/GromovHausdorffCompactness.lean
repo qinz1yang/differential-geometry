@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.GromovHausdorff
-import Mathlib.Topology.Sequences
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import Mathlib.Topology.Sequences
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open scoped Topology Cardinal
 open Set Filter

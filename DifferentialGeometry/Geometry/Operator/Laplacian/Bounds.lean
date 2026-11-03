@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
-import DifferentialGeometry.Geometry.Operator.Laplacian.Difference
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Difference
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+@[expose] public section
 
 set_option autoImplicit false
 

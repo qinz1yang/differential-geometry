@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Intrinsic.RoughLaplacianSecondDerivative
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Basic
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero)

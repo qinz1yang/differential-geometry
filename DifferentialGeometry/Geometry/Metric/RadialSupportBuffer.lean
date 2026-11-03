@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

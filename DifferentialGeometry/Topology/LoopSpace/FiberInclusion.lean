@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homotopy.Connectivity
-import DifferentialGeometry.Topology.Homotopy.FundamentalLoop
-import DifferentialGeometry.Topology.LoopSpace.BasedSwap
-import DifferentialGeometry.Topology.LoopSpace.FreeHomotopyInjection
-import DifferentialGeometry.Topology.LoopSpace.FreeHomotopySurjection
+module
+
+public import DifferentialGeometry.Topology.Homotopy.Connectivity
+public import DifferentialGeometry.Topology.Homotopy.FundamentalLoop
+public import DifferentialGeometry.Topology.LoopSpace.BasedSwap
+public import DifferentialGeometry.Topology.LoopSpace.FreeHomotopyInjection
+public import DifferentialGeometry.Topology.LoopSpace.FreeHomotopySurjection
+
+@[expose] public section
 
 noncomputable section
 

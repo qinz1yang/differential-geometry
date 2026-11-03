@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
-private instance alternatingFiniteDimensional (k : ℕ) :
+instance alternatingFiniteDimensional (k : ℕ) :
     FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
     (Module.finBasis ℝ F)).finiteDimensional_of_finite

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.Exponential.Defs
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Exponential.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-private local instance tangentSpaceNormedAddCommGroup
+local instance Defs.tangentSpaceNormedAddCommGroup
     (x : M) : NormedAddCommGroup (TangentSpace I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TangentSpace I y) x

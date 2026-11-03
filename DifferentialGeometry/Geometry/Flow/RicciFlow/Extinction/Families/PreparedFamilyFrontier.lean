@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
+
+@[expose] public section
 
 noncomputable section
 

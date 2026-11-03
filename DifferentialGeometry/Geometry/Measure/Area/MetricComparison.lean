@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,7 +47,7 @@ theorem riemannianArea_metric_bounds
       (riemannianAreaDensity_metric_upper g h (sq_pos_of_pos hb) hhi u)
     simpa only [integral_const_mul, riemannianArea] using hi
 
-local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
+local instance instIsFiniteMeasureMetricComparison : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
   isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
 
 theorem riemannianDiskArea_metric_bounds

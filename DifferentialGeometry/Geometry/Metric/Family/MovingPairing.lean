@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

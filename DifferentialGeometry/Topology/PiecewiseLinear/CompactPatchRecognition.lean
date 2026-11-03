@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellBoundaryRemainder
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellResidualTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellBoundaryRemainder
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellResidualTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
+
+@[expose] public section
 
 open Set
 

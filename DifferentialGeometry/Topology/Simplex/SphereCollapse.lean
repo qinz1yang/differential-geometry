@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Equiv
-import DifferentialGeometry.Topology.Simplex.InactiveFaceContraction
-import DifferentialGeometry.Topology.Simplex.Sphere
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.Simplex.InactiveFaceContraction
+public import DifferentialGeometry.Topology.Simplex.Sphere
+
+@[expose] public section
 
 noncomputable section
 

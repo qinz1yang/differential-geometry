@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
+
+@[expose] public section
 
 open Set
 

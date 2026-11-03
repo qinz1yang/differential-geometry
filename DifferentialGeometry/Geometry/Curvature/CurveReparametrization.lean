@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Curve
-import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Curve
+public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
+
+@[expose] public section
 
 noncomputable section
 

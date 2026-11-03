@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierBandDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialSubfamilyMotion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierBandDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialSubfamilyMotion
+
+@[expose] public section
 
 open Set
 

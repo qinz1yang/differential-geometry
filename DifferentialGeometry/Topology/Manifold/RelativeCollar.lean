@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Diffeomorph.Collar
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Collar
+
+@[expose] public section
 
 set_option autoImplicit false
 

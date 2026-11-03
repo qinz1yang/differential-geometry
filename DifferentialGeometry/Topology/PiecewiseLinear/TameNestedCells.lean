@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.ClosedBallImage
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereNesting
+module
+
+public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereNesting
+
+@[expose] public section
 
 open Set
 

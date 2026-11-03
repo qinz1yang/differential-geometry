@@ -1,8 +1,29 @@
-import Mathlib.MeasureTheory.Measure.Prod
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+module
 
-set_option autoImplicit false
+public import Mathlib.MeasureTheory.Measure.Prod
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -16,8 +37,8 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance instMeasurableSpaceSliceDifferentiability : MeasurableSpace E := borel E
+local instance instBorelSpaceSliceDifferentiability : BorelSpace E := ⟨rfl⟩
 
 theorem ae_differentiableAt_slices_of_locallyLipschitzOn
     {f : ℝ × E → ℝ} {W : Set E} {a c a' c' : ℝ}

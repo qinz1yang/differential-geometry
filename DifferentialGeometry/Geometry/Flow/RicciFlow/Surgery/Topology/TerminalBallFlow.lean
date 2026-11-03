@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryFootprintBallCompactness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryFootprintBallCompactness
+
+@[expose] public section
 
 noncomputable section
 open Set

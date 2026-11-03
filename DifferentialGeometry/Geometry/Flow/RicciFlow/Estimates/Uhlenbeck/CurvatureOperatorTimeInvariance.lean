@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapRank
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
+public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapRank
+
+@[expose] public section
 
 noncomputable section
 

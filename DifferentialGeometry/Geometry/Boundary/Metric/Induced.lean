@@ -1,24 +1,27 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.WithDensity
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,16 +38,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private local instance : NormedAddCommGroup (E →L[ℝ] ℝ) :=
+local instance instNormedAddCommGroupInduced : NormedAddCommGroup (E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace ℝ (E →L[ℝ] ℝ) :=
+local instance instNormedSpaceInduced : NormedSpace ℝ (E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 private local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance instNormedSpaceInduced2 : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 private local instance (x : M) : ContinuousAdd (TangentSpace I x →L[ℝ] ℝ) :=
@@ -150,16 +153,16 @@ theorem boundaryInclusion_contMDiff
 
 variable [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
-private local instance : NormedAddCommGroup (hI.boundaryE →L[ℝ] ℝ) :=
+local instance instNormedAddCommGroupInduced2 : NormedAddCommGroup (hI.boundaryE →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace ℝ (hI.boundaryE →L[ℝ] ℝ) :=
+local instance instNormedSpaceInduced3 : NormedSpace ℝ (hI.boundaryE →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance : NormedAddCommGroup (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) :=
+local instance instNormedAddCommGroupInduced3 : NormedAddCommGroup (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace ℝ (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) :=
+local instance instNormedSpaceInduced4 : NormedSpace ℝ (hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 private local instance (x : BoundaryManifold I M) :
@@ -170,7 +173,7 @@ noncomputable def boundaryInclusionMfderiv (x : BoundaryManifold I M) :
     TangentSpace hI.boundaryI x →L[ℝ] TangentSpace I (x : M) :=
   mfderiv hI.boundaryI I (boundaryInclusion I M) x
 
-private noncomputable def boundaryInclusionModelMfderiv
+noncomputable def boundaryInclusionModelMfderiv
     (x : BoundaryManifold I M) : hI.boundaryE →L[ℝ] E :=
   (tangentSpaceModelContinuousLinearEquiv (I := hI.boundaryI) x).arrowCongr
     (tangentSpaceModelContinuousLinearEquiv (I := I) (x : M))
@@ -297,7 +300,7 @@ lemma dincl_injective (x : BoundaryManifold I M) :
       BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
     exact (IsEmpty.false x).elim
 
-private noncomputable def ambientMetricInnerModel
+noncomputable def ambientMetricInnerModel
     (g : SmoothRiemannianMetric I M) (x : M) : E →L[ℝ] E →L[ℝ] ℝ :=
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   e.arrowCongr (e.arrowCongr (ContinuousLinearEquiv.refl ℝ ℝ)) (g.inner x)
@@ -311,7 +314,7 @@ omit [FiniteDimensional ℝ E] hI in
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm w) := by
   rfl
 
-private noncomputable def inducedMetricInnerModel
+noncomputable def inducedMetricInnerModel
     (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
     hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ :=
   (ambientMetricInnerModel g (x : M)).bilinearComp

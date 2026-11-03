@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Integration.CurveEnergy
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Analysis.Integration.CurveEnergy
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

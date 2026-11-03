@@ -1,8 +1,12 @@
-import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
+module
+
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapNeckCrossing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FrontierBandCapture
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapNeckCrossing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FrontierBandCapture
+
+@[expose] public section
 
 noncomputable section
 

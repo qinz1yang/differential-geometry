@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import Mathlib.Combinatorics.Graph.Maps
-import DifferentialGeometry.External.Schoenflies.Graph.Drawing
-import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+module
+
+public import Mathlib.Combinatorics.Graph.Maps
+public import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+public import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+
+@[expose] public section
 
 /-!
 # Combinatorial invariance

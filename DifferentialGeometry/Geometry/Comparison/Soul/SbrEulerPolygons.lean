@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrNearestStep
-import DifferentialGeometry.Topology.Metric.PiecewiseCurve
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrNearestStep
+public import DifferentialGeometry.Topology.Metric.PiecewiseCurve
+
+@[expose] public section
 
 set_option autoImplicit false
 

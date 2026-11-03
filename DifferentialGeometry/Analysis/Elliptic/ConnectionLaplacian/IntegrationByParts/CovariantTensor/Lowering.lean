@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Basic
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Basic
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Pointwise
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices lowerAllUpperIndices_apply)
 open DifferentialGeometry.Analysis.Elliptic

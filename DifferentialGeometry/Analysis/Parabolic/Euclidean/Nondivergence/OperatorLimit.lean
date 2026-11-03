@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Convergence
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Convergence
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,29 +14,29 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev OperatorLimit.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F P : Type*} [Fintype n]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
 def parabolicNondivergenceJetOperator
     (a : n → n → P → Real) (b : n → P → Real) (c : P → Real)
-    (u dtimeU : P → F) (du : P → Euc n →L[Real] F)
-    (d2u : P → Euc n →L[Real] Euc n →L[Real] F) : P → F := by
+    (u dtimeU : P → F) (du : P → OperatorLimit.Euc n →L[Real] F)
+    (d2u : P → OperatorLimit.Euc n →L[Real] OperatorLimit.Euc n →L[Real] F) : P → F := by
   classical
   exact fun p ↦ dtimeU p - matrixLap (fun i j ↦ a i j p) (d2u p) -
     ((∑ i, b i p • du p (EuclideanSpace.basisFun n Real i)) + c p • u p)
 
 theorem parabolicNondivergenceOperator_eq_jetOperator
-    {Q : Set (ParabolicPoint (Euc n))} (hQ : IsOpen Q)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (u dtimeU : ParabolicPoint (Euc n) → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Euc n) → Euc n →L[Real] Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (OperatorLimit.Euc n))} (hQ : IsOpen Q)
+    (a : n → n → ParabolicPoint (OperatorLimit.Euc n) → Real)
+    (b : n → ParabolicPoint (OperatorLimit.Euc n) → Real)
+    (c : ParabolicPoint (OperatorLimit.Euc n) → Real)
+    (u dtimeU : ParabolicPoint (OperatorLimit.Euc n) → F)
+    (du : ParabolicPoint (OperatorLimit.Euc n) → OperatorLimit.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (OperatorLimit.Euc n) → OperatorLimit.Euc n →L[Real] OperatorLimit.Euc n →L[Real] F)
     (hrealize : ParabolicJetRealizesOn Q u dtimeU du d2u)
-    {p : ParabolicPoint (Euc n)} (hp : p ∈ Q) :
+    {p : ParabolicPoint (OperatorLimit.Euc n)} (hp : p ∈ Q) :
     parabolicNondivergenceOperator a b c
         (fun t x ↦ u (parabolicPoint t x)) p =
       parabolicNondivergenceJetOperator a b c u dtimeU du d2u p := by
@@ -42,20 +46,20 @@ theorem parabolicNondivergenceOperator_eq_jetOperator
     unfold parabolicTimeDerivative
     rw [(hrealize.hasDerivAt_time hp).hasFDerivAt.fderiv]
     simp only [ContinuousLinearMap.toSpanSingleton_apply, one_smul]
-  have hfirst : continuousMultilinearCurryFin1 Real (Euc n) F
+  have hfirst : continuousMultilinearCurryFin1 Real (OperatorLimit.Euc n) F
       (parabolicSpatialJet 1 (fun t x ↦ u (parabolicPoint t x)) p) = du p := by
     ext v
     simp only [parabolicSpatialJet, continuousMultilinearCurryFin1_apply,
       iteratedFDeriv_one_apply]
     rw [(hrealize.hasFDerivAt_space hp).fderiv]
     rfl
-  let spaceSlice : Euc n → ParabolicPoint (Euc n) :=
+  let spaceSlice : OperatorLimit.Euc n → ParabolicPoint (OperatorLimit.Euc n) :=
     fun x ↦ parabolicPoint p.time x
-  let spaceDomain : Set (Euc n) := spaceSlice ⁻¹' Q
+  let spaceDomain : Set (OperatorLimit.Euc n) := spaceSlice ⁻¹' Q
   have hspaceSlice : Continuous spaceSlice := by
     let h : Continuous spaceSlice :=
       (continuous_const : Continuous
-        (fun _ : Euc n ↦ Metric.Snowflaking.toSnowflaking p.time)).prodMk continuous_id
+        (fun _ : OperatorLimit.Euc n ↦ Metric.Snowflaking.toSnowflaking p.time)).prodMk continuous_id
     exact h
   have hspaceDomain : IsOpen spaceDomain := hQ.preimage hspaceSlice
   have hpSpace : p.space ∈ spaceDomain := by
@@ -65,7 +69,7 @@ theorem parabolicNondivergenceOperator_eq_jetOperator
       fun x ↦ du (spaceSlice x) := by
     filter_upwards [hspaceDomain.mem_nhds hpSpace] with x hx
     exact (hrealize.hasFDerivAt_space hx).fderiv
-  have hsecond : hessianCurryEquiv (Euc n) F
+  have hsecond : hessianCurryEquiv (OperatorLimit.Euc n) F
       (parabolicSpatialJet 2 (fun t x ↦ u (parabolicPoint t x)) p) = d2u p := by
     ext v w
     simp only [hessianCurryEquiv, LinearIsometryEquiv.trans_apply,
@@ -87,11 +91,11 @@ theorem tendsto_parabolicNondivergenceJetOperator_apply
     {aApprox : iota → n → n → P → Real}
     {bApprox : iota → n → P → Real} {cApprox : iota → P → Real}
     {uApprox dtimeUApprox : iota → P → F}
-    {duApprox : iota → P → Euc n →L[Real] F}
-    {d2uApprox : iota → P → Euc n →L[Real] Euc n →L[Real] F}
+    {duApprox : iota → P → OperatorLimit.Euc n →L[Real] F}
+    {d2uApprox : iota → P → OperatorLimit.Euc n →L[Real] OperatorLimit.Euc n →L[Real] F}
     {a : n → n → P → Real} {b : n → P → Real} {c : P → Real}
-    {u dtimeU : P → F} {du : P → Euc n →L[Real] F}
-    {d2u : P → Euc n →L[Real] Euc n →L[Real] F} {p : P}
+    {u dtimeU : P → F} {du : P → OperatorLimit.Euc n →L[Real] F}
+    {d2u : P → OperatorLimit.Euc n →L[Real] OperatorLimit.Euc n →L[Real] F} {p : P}
     (ha : ∀ i j, Tendsto (fun k ↦ aApprox k i j p) l (nhds (a i j p)))
     (hb : ∀ i, Tendsto (fun k ↦ bApprox k i p) l (nhds (b i p)))
     (hc : Tendsto (fun k ↦ cApprox k p) l (nhds (c p)))
@@ -111,7 +115,7 @@ theorem tendsto_parabolicNondivergenceJetOperator_apply
     refine tendsto_finsetSum Finset.univ fun i _ ↦
       tendsto_finsetSum Finset.univ fun j _ ↦ ?_
     have hi := Filter.Tendsto.comp
-      ((ContinuousLinearMap.apply Real (Euc n →L[Real] F))
+      ((ContinuousLinearMap.apply Real (OperatorLimit.Euc n →L[Real] F))
         (EuclideanSpace.basisFun n Real i)).continuous.continuousAt hd2u
     have hij := Filter.Tendsto.comp
       ((ContinuousLinearMap.apply Real F)
@@ -135,11 +139,11 @@ theorem parabolicNondivergenceJetOperator_eq_of_tendsto
     {aApprox : iota → n → n → P → Real}
     {bApprox : iota → n → P → Real} {cApprox : iota → P → Real}
     {uApprox dtimeUApprox sourceApprox : iota → P → F}
-    {duApprox : iota → P → Euc n →L[Real] F}
-    {d2uApprox : iota → P → Euc n →L[Real] Euc n →L[Real] F}
+    {duApprox : iota → P → OperatorLimit.Euc n →L[Real] F}
+    {d2uApprox : iota → P → OperatorLimit.Euc n →L[Real] OperatorLimit.Euc n →L[Real] F}
     {a : n → n → P → Real} {b : n → P → Real} {c : P → Real}
-    {u dtimeU source : P → F} {du : P → Euc n →L[Real] F}
-    {d2u : P → Euc n →L[Real] Euc n →L[Real] F} {p : P}
+    {u dtimeU source : P → F} {du : P → OperatorLimit.Euc n →L[Real] F}
+    {d2u : P → OperatorLimit.Euc n →L[Real] OperatorLimit.Euc n →L[Real] F} {p : P}
     (ha : ∀ i j, Tendsto (fun k ↦ aApprox k i j p) l (nhds (a i j p)))
     (hb : ∀ i, Tendsto (fun k ↦ bApprox k i p) l (nhds (b i p)))
     (hc : Tendsto (fun k ↦ cApprox k p) l (nhds (c p)))
@@ -160,20 +164,20 @@ theorem parabolicNondivergenceJetOperator_eq_of_tendsto
 
 theorem parabolic_nondivergence_equation_on_of_tendsto_locally_uniformly_on
     {iota : Type*} {l : Filter iota} [NeBot l]
-    {Q : Set (ParabolicPoint (Euc n))} (hQ : IsOpen Q)
-    {aApprox : iota → n → n → ParabolicPoint (Euc n) → Real}
-    {bApprox : iota → n → ParabolicPoint (Euc n) → Real}
-    {cApprox : iota → ParabolicPoint (Euc n) → Real}
-    {uApprox dtimeUApprox sourceApprox : iota → ParabolicPoint (Euc n) → F}
-    {duApprox : iota → ParabolicPoint (Euc n) → Euc n →L[Real] F}
-    {d2uApprox : iota → ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F}
-    {a : n → n → ParabolicPoint (Euc n) → Real}
-    {b : n → ParabolicPoint (Euc n) → Real}
-    {c : ParabolicPoint (Euc n) → Real}
-    {u dtimeU source : ParabolicPoint (Euc n) → F}
-    {du : ParabolicPoint (Euc n) → Euc n →L[Real] F}
-    {d2u : ParabolicPoint (Euc n) → Euc n →L[Real] Euc n →L[Real] F}
+    {Q : Set (ParabolicPoint (OperatorLimit.Euc n))} (hQ : IsOpen Q)
+    {aApprox : iota → n → n → ParabolicPoint (OperatorLimit.Euc n) → Real}
+    {bApprox : iota → n → ParabolicPoint (OperatorLimit.Euc n) → Real}
+    {cApprox : iota → ParabolicPoint (OperatorLimit.Euc n) → Real}
+    {uApprox dtimeUApprox sourceApprox : iota → ParabolicPoint (OperatorLimit.Euc n) → F}
+    {duApprox : iota → ParabolicPoint (OperatorLimit.Euc n) → OperatorLimit.Euc n →L[Real] F}
+    {d2uApprox : iota → ParabolicPoint (OperatorLimit.Euc n) →
+      OperatorLimit.Euc n →L[Real] OperatorLimit.Euc n →L[Real] F}
+    {a : n → n → ParabolicPoint (OperatorLimit.Euc n) → Real}
+    {b : n → ParabolicPoint (OperatorLimit.Euc n) → Real}
+    {c : ParabolicPoint (OperatorLimit.Euc n) → Real}
+    {u dtimeU source : ParabolicPoint (OperatorLimit.Euc n) → F}
+    {du : ParabolicPoint (OperatorLimit.Euc n) → OperatorLimit.Euc n →L[Real] F}
+    {d2u : ParabolicPoint (OperatorLimit.Euc n) → OperatorLimit.Euc n →L[Real] OperatorLimit.Euc n →L[Real] F}
     (ha : ∀ p ∈ Q, ∀ i j,
       Tendsto (fun k ↦ aApprox k i j p) l (nhds (a i j p)))
     (hb : ∀ p ∈ Q, ∀ i, Tendsto (fun k ↦ bApprox k i p) l (nhds (b i p)))

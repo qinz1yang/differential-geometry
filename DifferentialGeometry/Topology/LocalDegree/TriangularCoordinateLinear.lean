@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
-import DifferentialGeometry.Topology.LocalDegree.SphereDegree
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+public import DifferentialGeometry.Topology.LocalDegree.SphereDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set
@@ -60,13 +64,13 @@ theorem triangularConjugate_apply (C : D ≃L[ℝ] E × ℝ) (ℓ : E →L[ℝ] 
     (c : ℝ) (hc : c ≠ 0) (x : D) :
     triangularConjugate C ℓ c hc x = C.symm ((C x).1, ℓ (C x).1 + c * (C x).2) := rfl
 
-private def triangularLinearInterpolation (C : D ≃L[ℝ] E × ℝ)
+def triangularLinearInterpolation (C : D ≃L[ℝ] E × ℝ)
     (ℓ : E →L[ℝ] ℝ) (c : ℝ) : C(I × sphere (0 : D) 1, D) where
   toFun p := C.symm ((C p.2).1,
     (1 - (p.1 : ℝ)) * ℓ (C p.2).1 + ((1 - (p.1 : ℝ)) * c + (p.1 : ℝ)) * (C p.2).2)
   continuous_toFun := by fun_prop
 
-private theorem triangularLinearInterpolation_ne_zero (C : D ≃L[ℝ] E × ℝ)
+theorem triangularLinearInterpolation_ne_zero (C : D ≃L[ℝ] E × ℝ)
     (ℓ : E →L[ℝ] ℝ) {c : ℝ} (hc : 0 < c) (p : I × sphere (0 : D) 1) :
     triangularLinearInterpolation C ℓ c p ≠ 0 := by
   intro hz

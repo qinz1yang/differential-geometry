@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.TargetModulus
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.TargetModulus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

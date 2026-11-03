@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.ExponentialBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
-import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Asymptotic
-import DifferentialGeometry.Topology.Homotopy.LoopModel
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Asymptotic
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

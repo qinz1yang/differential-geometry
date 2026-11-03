@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
-import DifferentialGeometry.Analysis.Calculus.Homeomorphism.Quantitative
-import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Analysis.Calculus.Homeomorphism.Quantitative
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
+
+@[expose] public section
 
 noncomputable section
 

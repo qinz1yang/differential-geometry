@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

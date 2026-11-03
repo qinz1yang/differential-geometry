@@ -1,7 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Geometry.Bundle.RightInverse
-import DifferentialGeometry.Topology.Ehresmann.HorizontalLift
-import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Ehresmann.HorizontalLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

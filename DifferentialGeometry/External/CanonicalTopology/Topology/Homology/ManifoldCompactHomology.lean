@@ -1,10 +1,13 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMayerVietoris
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactSupport
+module
 
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactVanishing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMayerVietoris
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactSupport
+
+@[expose] public section
 
 section
 

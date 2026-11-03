@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentVolume
-import DifferentialGeometry.Topology.Covering.FiniteFundamentalGroup
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.SphericalCover
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentVolume
+public import DifferentialGeometry.Geometry.Curvature.SphericalCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

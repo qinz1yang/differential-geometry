@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+
+@[expose] public section
 
 open Set Topology
 

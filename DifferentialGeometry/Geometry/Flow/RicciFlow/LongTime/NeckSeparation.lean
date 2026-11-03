@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationTracedDistance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationTracedDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceFixedCover
-import DifferentialGeometry.Topology.Covering.SimplyConnectedCover
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceFixedCover
+public import DifferentialGeometry.Topology.Covering.SimplyConnectedCover
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +18,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance ancientSimplyConnectedSurfaceSphereDimension :
+local instance ancientSimplyConnectedSurfaceSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
@@ -35,12 +38,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance ancientSimplyConnectedSurfaceTopology : TopologicalSpace F.M := F.topology
-private local instance ancientSimplyConnectedSurfaceCharted : ChartedSpace H F.M := F.charted
-private local instance ancientSimplyConnectedSurfaceSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance ancientSimplyConnectedSurfaceC1 : IsManifold I 1 F.M :=
+local instance ancientSimplyConnectedSurfaceTopology : TopologicalSpace F.M := F.topology
+local instance ancientSimplyConnectedSurfaceCharted : ChartedSpace H F.M := F.charted
+local instance AncientSimplyConnectedSurface.ancientSimplyConnectedSurfaceSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientSimplyConnectedSurfaceC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-private local instance ancientSimplyConnectedSurfaceT2 : T2Space F.M := F.t2
+local instance ancientSimplyConnectedSurfaceT2 : T2Space F.M := F.t2
 private local instance ancientSimplyConnectedSurfaceSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 private local instance ancientSimplyConnectedSurfaceLocallyPathConnected :

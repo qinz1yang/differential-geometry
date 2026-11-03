@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+
+@[expose] public section
 
 set_option autoImplicit false
 

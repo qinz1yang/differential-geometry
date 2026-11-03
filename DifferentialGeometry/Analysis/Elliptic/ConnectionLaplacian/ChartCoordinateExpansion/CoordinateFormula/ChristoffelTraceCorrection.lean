@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.Decomposition
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.FrameTraceCorrection
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.FrameTraceCorrection
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

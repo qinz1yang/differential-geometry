@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixSeedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromLateLinkedRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixSeedVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromLateLinkedRecords
+
+@[expose] public section
 
 set_option autoImplicit false
 

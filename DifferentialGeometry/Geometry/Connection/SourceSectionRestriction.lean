@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+
+@[expose] public section
 
 noncomputable section
 

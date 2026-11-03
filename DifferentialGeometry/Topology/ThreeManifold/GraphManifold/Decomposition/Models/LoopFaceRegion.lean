@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcSublevel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallSpherePartition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopProjectionSigns
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcSublevel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallSpherePartition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopProjectionSigns
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

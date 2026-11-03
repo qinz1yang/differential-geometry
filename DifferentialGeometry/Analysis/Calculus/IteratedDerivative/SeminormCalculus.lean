@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
+
+@[expose] public section
 
 noncomputable section
 

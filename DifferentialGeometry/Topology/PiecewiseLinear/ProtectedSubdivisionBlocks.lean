@@ -3,22 +3,26 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Data.Nat.Nth
-import Mathlib.Topology.Instances.ENat
-import Mathlib.Topology.LocalAtTarget
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools
+public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
+
+@[expose] public section
 
 open Set Topology Metric
 

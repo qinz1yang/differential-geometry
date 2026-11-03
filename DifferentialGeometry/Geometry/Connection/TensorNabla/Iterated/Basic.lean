@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.Bundled
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

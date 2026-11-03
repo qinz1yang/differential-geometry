@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionCenterFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialRadiusSeparatedIncomingSlabScalarComparison
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionCenterFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialRadiusSeparatedIncomingSlabScalarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

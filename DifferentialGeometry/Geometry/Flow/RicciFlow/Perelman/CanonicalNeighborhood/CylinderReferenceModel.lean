@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.ScalarSectional
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderReferenceModel
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderReferenceModel
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

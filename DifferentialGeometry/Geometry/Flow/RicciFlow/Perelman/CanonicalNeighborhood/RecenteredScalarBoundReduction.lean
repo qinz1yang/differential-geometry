@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionTerminalInputs
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionTerminalInputs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

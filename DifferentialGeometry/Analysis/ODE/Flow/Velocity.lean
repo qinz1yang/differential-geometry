@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

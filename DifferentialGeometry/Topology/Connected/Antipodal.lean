@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Group.BallSphere
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Group.BallSphere
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

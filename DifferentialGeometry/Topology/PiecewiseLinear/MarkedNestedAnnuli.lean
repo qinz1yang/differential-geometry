@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusFrontierSides
-import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
-import DifferentialGeometry.Topology.PiecewiseLinear.SmallSolidTorus
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusFrontierSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
+public import DifferentialGeometry.Topology.PiecewiseLinear.SmallSolidTorus
+
+@[expose] public section
 
 open Set Topology
 

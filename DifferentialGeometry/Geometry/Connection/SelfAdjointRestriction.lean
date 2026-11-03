@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
-import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+public import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
+public import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

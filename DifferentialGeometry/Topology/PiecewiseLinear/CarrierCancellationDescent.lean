@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostCarrierCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostCarrierCancellation
+
+@[expose] public section
 
 open Set Topology
 

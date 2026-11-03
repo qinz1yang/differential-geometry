@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
-import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
+public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

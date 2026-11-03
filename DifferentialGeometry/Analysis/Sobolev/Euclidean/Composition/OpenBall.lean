@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+
+@[expose] public section
 
 noncomputable section
 

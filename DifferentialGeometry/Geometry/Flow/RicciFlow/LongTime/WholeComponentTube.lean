@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTransition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentDisjoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTransition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentDisjoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
+
+@[expose] public section
 
 set_option autoImplicit false
 

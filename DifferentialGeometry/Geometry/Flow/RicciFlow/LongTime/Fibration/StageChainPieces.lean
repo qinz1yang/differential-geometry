@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
-import DifferentialGeometry.Geometry.Fibration.StageChainPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimLoopCircle
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

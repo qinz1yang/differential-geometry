@@ -1,7 +1,11 @@
-import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-import Mathlib.Data.Finset.Interval
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 noncomputable section
 

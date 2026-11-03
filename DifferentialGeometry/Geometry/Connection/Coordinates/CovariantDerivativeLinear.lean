@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

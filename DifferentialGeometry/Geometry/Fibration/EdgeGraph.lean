@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphPoint
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphPoint
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

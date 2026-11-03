@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

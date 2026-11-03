@@ -1,5 +1,13 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

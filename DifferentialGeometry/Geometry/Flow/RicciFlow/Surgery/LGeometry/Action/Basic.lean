@@ -1,14 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.FiniteChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Joining
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
-import DifferentialGeometry.Topology.Embedding.CompactFrontier
-import DifferentialGeometry.Topology.Order.InfimumAddition
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.WeightedActionLowerBound
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.FiniteChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Joining
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
+public import DifferentialGeometry.Topology.Embedding.CompactFrontier
+public import DifferentialGeometry.Topology.Order.InfimumAddition
+public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.WeightedActionLowerBound
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

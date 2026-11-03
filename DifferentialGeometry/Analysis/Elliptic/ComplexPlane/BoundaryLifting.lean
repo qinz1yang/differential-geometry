@@ -1,26 +1,30 @@
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Tactic.Module
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Tactic.Module
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Metric

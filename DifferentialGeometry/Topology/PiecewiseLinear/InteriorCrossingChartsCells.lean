@@ -1,6 +1,10 @@
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCharts
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCharts
+
+@[expose] public section
 
 open Set Topology
 

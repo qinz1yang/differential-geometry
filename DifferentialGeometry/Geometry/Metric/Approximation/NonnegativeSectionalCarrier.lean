@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Curvature.Surface.GeodesicParallelCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

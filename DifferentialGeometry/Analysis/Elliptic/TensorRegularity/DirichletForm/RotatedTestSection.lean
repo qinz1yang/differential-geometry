@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -25,7 +29,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable abbrev rsTriv (r s : ℕ) (α : M) :
+noncomputable abbrev rsTriv (r s : ℕ) (α : M) :
     Bundle.Trivialization (TensorRSModel r s ℝ E)
       (Bundle.TotalSpace.proj :
         Bundle.TotalSpace (TensorRSModel r s ℝ E)

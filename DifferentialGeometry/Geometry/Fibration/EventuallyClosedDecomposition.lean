@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
-import DifferentialGeometry.Geometry.Fibration.FourPieceDecomposition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

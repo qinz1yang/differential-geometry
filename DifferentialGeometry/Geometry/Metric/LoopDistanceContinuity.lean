@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.LoopDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.LoopDistance
+
+@[expose] public section
 
 noncomputable section
 

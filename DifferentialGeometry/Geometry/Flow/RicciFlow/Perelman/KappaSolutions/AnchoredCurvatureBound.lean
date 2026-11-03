@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AlmostAncientCollapse
-import DifferentialGeometry.Geometry.Metric.Distance.PointSelection
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AlmostAncientCollapse
+public import DifferentialGeometry.Geometry.Metric.Distance.PointSelection
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,18 +24,18 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance anchoredFlowTopology {T : RealTimeInterval}
+local instance anchoredFlowTopology {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : TopologicalSpace F.M := F.topology
-private local instance anchoredFlowCharted {T : RealTimeInterval}
+local instance anchoredFlowCharted {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : ChartedSpace H F.M := F.charted
-private local instance anchoredFlowSmooth {T : RealTimeInterval}
+local instance anchoredFlowSmooth {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : IsManifold I ∞ F.M := F.smooth
-private local instance anchoredFlowC1 {T : RealTimeInterval}
+local instance anchoredFlowC1 {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-private local instance anchoredFlowT2 {T : RealTimeInterval}
+local instance anchoredFlowT2 {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : T2Space F.M := F.t2
-private local instance anchoredFlowSigma {T : RealTimeInterval}
+local instance anchoredFlowSigma {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance anchoredFlowTangentT2 {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : T2Space (TangentBundle I F.M) :=

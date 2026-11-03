@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
-import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+module
+
+public import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 

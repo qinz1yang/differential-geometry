@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
-import DifferentialGeometry.Analysis.Elliptic.Barrier.ExpBarrier
+module
+
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+
+@[expose] public section
 
 noncomputable section
 open Set

@@ -1,6 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 

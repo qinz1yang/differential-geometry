@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

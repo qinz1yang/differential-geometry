@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

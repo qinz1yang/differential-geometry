@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Topology.Collar.AttachmentSeam
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Topology.Collar.AttachmentSeam
+
+@[expose] public section
 
 open Set Function Manifold Topology
 open scoped ContDiff

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.LocalSides
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.LocalSides
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

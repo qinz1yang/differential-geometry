@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrier
+public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Manifold

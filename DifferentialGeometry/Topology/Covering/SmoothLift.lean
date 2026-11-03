@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Topology.Manifold.Quotient
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.Manifold.Quotient
+
+@[expose] public section
 
 noncomputable section
 

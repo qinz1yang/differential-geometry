@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
-import DifferentialGeometry.Geometry.Fibration.GlobalDerivativeApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
+public import DifferentialGeometry.Geometry.Fibration.GlobalDerivativeApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

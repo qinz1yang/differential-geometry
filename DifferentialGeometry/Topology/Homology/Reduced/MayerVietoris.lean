@@ -1,10 +1,12 @@
-import Mathlib.Algebra.Homology.HomologySequence
-import DifferentialGeometry.Topology.Homology.Algebra.Augment
-import DifferentialGeometry.Topology.Homology.Algebra.Biproduct
-import DifferentialGeometry.Topology.Homology.Reduced
-import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
-import DifferentialGeometry.Topology.Homology.SmallChains.Union
-import DifferentialGeometry.Topology.Homology.MayerVietoris
+module
+
+public import Mathlib.Algebra.Homology.HomologySequence
+public import DifferentialGeometry.Topology.Homology.Algebra.Augment
+public import DifferentialGeometry.Topology.Homology.Algebra.Biproduct
+public import DifferentialGeometry.Topology.Homology.Reduced
+public import DifferentialGeometry.Topology.Homology.MayerVietoris
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
@@ -174,7 +176,7 @@ def augmentedSmallConnectingMap (n : ℕ) :
       reducedSingularHomology R (TopCat.of ↥(s ∩ t)) n :=
   (augmentedSubspaceSmallShortExact R X s t).δ (n + 2) (n + 1) rfl
 
-private theorem isZero_middle_homology [ContractibleSpace s] [ContractibleSpace t] (n : ℕ) :
+theorem isZero_middle_homology [ContractibleSpace s] [ContractibleSpace t] (n : ℕ) :
     IsZero ((augmentedSubspaceSmallShortComplex R X s t).X₂.homology (n + 1)) :=
   IsZero.of_iso ((biprod_isZero_iff _ _).mpr
     ⟨isZero_reducedSingularHomology_of_contractible R (TopCat.of s) n,

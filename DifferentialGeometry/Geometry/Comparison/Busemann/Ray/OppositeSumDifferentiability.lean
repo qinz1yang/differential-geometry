@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Barrier.ManifoldTouchingSupports
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUpperSupport
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.ManifoldTouchingSupports
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUpperSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

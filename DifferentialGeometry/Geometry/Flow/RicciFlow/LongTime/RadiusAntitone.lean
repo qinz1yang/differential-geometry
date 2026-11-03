@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

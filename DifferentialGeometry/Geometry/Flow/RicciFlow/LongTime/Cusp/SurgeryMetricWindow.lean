@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
-import DifferentialGeometry.Geometry.Metric.SurgeryMetricAbstractSG
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
-import DifferentialGeometry.Geometry.Metric.QuadraticComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
+public import DifferentialGeometry.Geometry.Metric.QuadraticComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

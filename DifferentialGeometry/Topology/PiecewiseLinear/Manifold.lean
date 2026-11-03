@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.LocalInvariantProperties
-import DifferentialGeometry.Topology.PiecewiseLinear.Groupoid
+module
+
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import DifferentialGeometry.Topology.PiecewiseLinear.Groupoid
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold

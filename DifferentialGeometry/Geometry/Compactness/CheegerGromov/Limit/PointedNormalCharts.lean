@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.PointedNormalChartMetricLaws
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Radial
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.PointedNormalChartMetricLaws
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Radial
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

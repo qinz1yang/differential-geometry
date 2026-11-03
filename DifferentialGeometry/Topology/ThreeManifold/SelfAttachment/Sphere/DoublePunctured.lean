@@ -1,6 +1,45 @@
-import DifferentialGeometry.Topology.Manifold.BallChartScale
-import DifferentialGeometry.Topology.Manifold.StereographicDoubleCap
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartScale
+public import DifferentialGeometry.Topology.Manifold.StereographicDoubleCap
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Module
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,32 +48,38 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev DoublePunctured.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev DoublePunctured.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev DoublePunctured.S2 := Metric.sphere (0 : DoublePunctured.E3) 1
+abbrev DoublePunctured.S3 := Metric.sphere (0 : DoublePunctured.E4) 1
+local instance DoublePunctured.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ DoublePunctured.E3 = 2 + 1) := ⟨by simp⟩
+local instance DoublePunctured.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ DoublePunctured.E4 = 3 + 1) := ⟨by simp⟩
 
-def stereographicSmallBallChart (P : S3) : BallChart 3 (𝓡 3) S3 :=
+def stereographicSmallBallChart (P : DoublePunctured.S3) : BallChart 3 (𝓡 3) DoublePunctured.S3 :=
   (SphereUnitFilling.sphereBallChart P).scale (1 / 4) (by norm_num) (by norm_num)
 
-def oppositeStereographicSmallBallChart (P : S3) : BallChart 3 (𝓡 3) S3 where
+def oppositeStereographicSmallBallChart (P : DoublePunctured.S3) : BallChart 3 (𝓡 3) DoublePunctured.S3 where
   chart := (stereographicSmallBallChart P).chart.trans
-    (sphereAntipodalDiffeomorph (E := E4) (n := 3)).toPartialDiffeomorph
+    (sphereAntipodalDiffeomorph (E := DoublePunctured.E4) (n := 3)).toPartialDiffeomorph
   closedBall_subset_source := fun _ hx =>
-    ⟨(stereographicSmallBallChart P).closedBall_subset_source hx, mem_univ _⟩
+    ⟨(stereographicSmallBallChart P).closedBall_subset_source hx, by
+      rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+      exact mem_univ _⟩
 
-theorem stereographicSmallBallChart_apply (P : S3) (x : E3) :
+theorem stereographicSmallBallChart_apply (P : DoublePunctured.S3) (x : DoublePunctured.E3) :
     (stereographicSmallBallChart P).chart x = (stereographic' 3 P).symm ((-(1 / 2 : ℝ)) • x) := by
   change (stereographic' 3 P).symm (-((2 : ℝ) • ((1 / 4 : ℝ) • x))) = _
   congr 1
   module
 
-theorem oppositeStereographicSmallBallChart_apply (P : S3) (x : E3) :
-    (oppositeStereographicSmallBallChart P).chart x = -(stereographicSmallBallChart P).chart x := rfl
+theorem oppositeStereographicSmallBallChart_apply (P : DoublePunctured.S3) (x : DoublePunctured.E3) :
+    (oppositeStereographicSmallBallChart P).chart x = -(stereographicSmallBallChart P).chart x := by
+  change ((stereographicSmallBallChart P).chart.trans
+    (sphereAntipodalDiffeomorph (E := DoublePunctured.E4) (n := 3)).toPartialDiffeomorph) x = _
+  rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+  rfl
 
-theorem stereographicSmallBallChart_image_ball (P : S3) :
+theorem stereographicSmallBallChart_image_ball (P : DoublePunctured.S3) :
     (stereographicSmallBallChart P).chart '' Metric.ball 0 1 =
       (stereographic' 3 P).symm '' Metric.ball 0 (1 / 2) := by
   ext y
@@ -54,7 +99,7 @@ theorem stereographicSmallBallChart_image_ball (P : S3) :
     · rw [stereographicSmallBallChart_apply, smul_smul]
       norm_num
 
-theorem stereographicSmallBallChart_image_closedBall (P : S3) :
+theorem stereographicSmallBallChart_image_closedBall (P : DoublePunctured.S3) :
     (stereographicSmallBallChart P).chart '' Metric.closedBall 0 2 =
       (stereographic' 3 P).symm '' Metric.closedBall 0 1 := by
   ext y
@@ -74,12 +119,12 @@ theorem stereographicSmallBallChart_image_closedBall (P : S3) :
     · rw [stereographicSmallBallChart_apply, smul_smul]
       norm_num
 
-theorem oppositeStereographicSmallBallChart_image (P : S3) (U : Set E3) :
+theorem oppositeStereographicSmallBallChart_image (P : DoublePunctured.S3) (U : Set DoublePunctured.E3) :
     (oppositeStereographicSmallBallChart P).chart '' U =
       Neg.neg '' ((stereographicSmallBallChart P).chart '' U) :=
   Set.image_comp Neg.neg (stereographicSmallBallChart P).chart U
 
-theorem stereographicSmallBallChart_disjoint (P : S3) :
+theorem stereographicSmallBallChart_disjoint (P : DoublePunctured.S3) :
     Disjoint ((stereographicSmallBallChart P).chart '' Metric.closedBall 0 2)
       ((oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 2) := by
   rw [oppositeStereographicSmallBallChart_image, stereographicSmallBallChart_image_closedBall]
@@ -94,7 +139,7 @@ theorem stereographicSmallBallChart_disjoint (P : S3) :
   have hy' : ‖y‖ ≤ 1 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hy
   linarith
 
-theorem stereographicSmallBallChart_doublePunctured (P : S3) :
+theorem stereographicSmallBallChart_doublePunctured (P : DoublePunctured.S3) :
     (((stereographicSmallBallChart P).chart '' Metric.ball 0 1) ∪
       (oppositeStereographicSmallBallChart P).chart '' Metric.ball 0 1)ᶜ =
       (((stereographic' 3 P).symm '' Metric.ball 0 (1 / 2)) ∪
@@ -102,19 +147,19 @@ theorem stereographicSmallBallChart_doublePunctured (P : S3) :
   rw [oppositeStereographicSmallBallChart_image, stereographicSmallBallChart_image_ball]
   norm_num
 
-def sphereDoublePuncturedHomeomorph (P : S3) :
-    S2 × Icc (0 : ℝ) 1 ≃ₜ
+def sphereDoublePuncturedHomeomorph (P : DoublePunctured.S3) :
+    DoublePunctured.S2 × Icc (0 : ℝ) 1 ≃ₜ
       (stereographicSmallBallChart P).DoublePunctured (oppositeStereographicSmallBallChart P) :=
-  (((sphereAntipodalDiffeomorph (E := E3) (n := 2)).toHomeomorph.prodCongr
+  (((sphereAntipodalDiffeomorph (E := DoublePunctured.E3) (n := 2)).toHomeomorph.prodCongr
     (Homeomorph.refl (Icc (0 : ℝ) 1))).trans
       (closedStereographicCylinderHomeomorph P (a := 1 / 2) (b := 8) (by norm_num) (by norm_num))).trans
     (Homeomorph.setCongr (stereographicSmallBallChart_doublePunctured P).symm)
 
-theorem sphereDoublePuncturedHomeomorph_apply (P : S3) (p : S2 × Icc (0 : ℝ) 1) :
+theorem sphereDoublePuncturedHomeomorph_apply (P : DoublePunctured.S3) (p : DoublePunctured.S2 × Icc (0 : ℝ) 1) :
     (sphereDoublePuncturedHomeomorph P p).val =
       (stereographic' 3 P).symm (((1 / 2 : ℝ) + (8 - 1 / 2) * p.2.val) • (-p.1).val) := rfl
 
-theorem sphereDoublePuncturedHomeomorph_lower (P : S3) (z : S2) :
+theorem sphereDoublePuncturedHomeomorph_lower (P : DoublePunctured.S3) (z : DoublePunctured.S2) :
     (sphereDoublePuncturedHomeomorph P (z, ⟨0, by norm_num⟩)).val =
       (stereographicSmallBallChart P).chart z.val := by
   rw [sphereDoublePuncturedHomeomorph_apply, stereographicSmallBallChart_apply]
@@ -122,7 +167,7 @@ theorem sphereDoublePuncturedHomeomorph_lower (P : S3) (z : S2) :
   change ((1 / 2 : ℝ) + (8 - 1 / 2) * 0) • -z.val = (-(1 / 2 : ℝ)) • z.val
   module
 
-theorem sphereDoublePuncturedHomeomorph_upper (P : S3) (z : S2) :
+theorem sphereDoublePuncturedHomeomorph_upper (P : DoublePunctured.S3) (z : DoublePunctured.S2) :
     (sphereDoublePuncturedHomeomorph P (z, ⟨1, by norm_num⟩)).val =
       (oppositeStereographicSmallBallChart P).chart (-z).val := by
   rw [sphereDoublePuncturedHomeomorph_apply, oppositeStereographicSmallBallChart_apply,

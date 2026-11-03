@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Covering.DeckGroup
+module
+
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 

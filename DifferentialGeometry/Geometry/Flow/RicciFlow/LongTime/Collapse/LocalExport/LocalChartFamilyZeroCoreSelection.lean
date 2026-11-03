@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyJointWitness
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCappedZeroModel
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCappedZeroModelExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyJointWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
+
+@[expose] public section
 
 set_option autoImplicit false
 

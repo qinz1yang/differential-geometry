@@ -1,15 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Connection.Hessian
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.Field
+module
+
+public import DifferentialGeometry.Geometry.Connection.Hessian
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
+
+@[expose] public section
 
 noncomputable section
 

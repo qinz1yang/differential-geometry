@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
-import DifferentialGeometry.Topology.Manifold.ThinBoundaryPreimage
-import DifferentialGeometry.Geometry.Geodesic.ShortGeodesicScale
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
-import Mathlib.Geometry.Manifold.Sheaf.Basic
-import Mathlib.Order.CompletePartialOrder
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
+public import DifferentialGeometry.Topology.Manifold.ThinBoundaryPreimage
+public import DifferentialGeometry.Geometry.Geodesic.ShortGeodesicScale
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
+module
+
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

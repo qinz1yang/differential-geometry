@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicTopology.SingularHomology.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import DifferentialGeometry.Topology.Algebra.Group.FinitelyGeneratedFundamentalGroupRationalHurewicz
-import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import DifferentialGeometry.Topology.Algebra.Group.FinitelyGeneratedFundamentalGroupRationalHurewicz
+public import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 

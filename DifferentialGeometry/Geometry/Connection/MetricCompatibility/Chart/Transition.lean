@@ -1,10 +1,13 @@
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionJacobian
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Analysis.Matrix.InverseCongruence
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionJacobian
+public import DifferentialGeometry.Analysis.Matrix.InverseCongruence
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+
+@[expose] public section
 
 noncomputable section
 

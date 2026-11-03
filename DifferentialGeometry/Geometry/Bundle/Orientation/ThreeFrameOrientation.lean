@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

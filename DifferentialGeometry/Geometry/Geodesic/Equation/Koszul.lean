@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+module
+
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -104,7 +108,7 @@ noncomputable local instance triNormedSpace :
     NormedSpace Real (E →L[Real] E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-private theorem tri_norm_apply
+theorem tri_norm_apply
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (u v w : E) :
     ‖D u v w‖ ≤ ‖D‖ * ‖u‖ * ‖v‖ * ‖w‖ := by
   calc
@@ -113,7 +117,7 @@ private theorem tri_norm_apply
       gcongr
       exact D.le_opNorm u
 
-private noncomputable def koszulCovBilin
+noncomputable def koszulCovBilin
     (D : E →L[Real] E →L[Real] E →L[Real] Real) :
     E →L[Real] E →L[Real] E →L[Real] Real :=
   let f : E →ₗ[Real] E →ₗ[Real] E →L[Real] Real :=
@@ -142,7 +146,7 @@ private noncomputable def koszulCovBilin
     koszulCovBilin D v w = koszulCov D v w := by
   rfl
 
-private theorem koszul_cov_bilin_le
+theorem koszul_cov_bilin_le
     (D : E →L[Real] E →L[Real] E →L[Real] Real) :
     ‖koszulCovBilin D‖ ≤ (3 / 2 : Real) * ‖D‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) ?_

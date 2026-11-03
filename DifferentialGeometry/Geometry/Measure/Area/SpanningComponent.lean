@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.Metric.Restriction
-import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.Metric.Restriction
+public import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
+
+@[expose] public section
 
 noncomputable section
 

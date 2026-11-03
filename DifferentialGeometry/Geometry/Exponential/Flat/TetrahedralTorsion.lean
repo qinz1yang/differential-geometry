@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckVolumeDeficit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundPositive
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckVolumeDeficit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundPositive
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

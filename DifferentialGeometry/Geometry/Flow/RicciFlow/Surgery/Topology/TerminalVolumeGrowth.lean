@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.VolumeGrowth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.VolumeGrowth
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.VolumeGrowth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +23,7 @@ private local instance : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 private local instance : MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-private local instance : SigmaCompactSpace G.terminalRegularOpen :=
+local instance TerminalVolumeGrowth.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)

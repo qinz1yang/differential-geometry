@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Homology.Local.Neighborhood
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.SimplicialComplex.FaceShellEulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialComplex.FaceStarContractible
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceShellEulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceStarContractible
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

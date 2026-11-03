@@ -1,11 +1,14 @@
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
-import DifferentialGeometry.Geometry.Measure.Area.NormalFirstVariation
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTraceContinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalFirstVariation
+module
+
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
+public import DifferentialGeometry.Geometry.Measure.Area.NormalFirstVariation
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTraceContinuity
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +27,7 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-private local instance : SigmaCompactSpace D := by infer_instance
+local instance instSigmaCompactSpaceNormalFirstIntegral : SigmaCompactSpace D := by infer_instance
 
 private theorem exists_disk_orthonormal_basis
     (gD : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (q : D) :

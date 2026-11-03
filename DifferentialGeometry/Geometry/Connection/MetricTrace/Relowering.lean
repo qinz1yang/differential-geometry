@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
+public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparationConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparatedIncomingSlabScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparationConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparatedIncomingSlabScalarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

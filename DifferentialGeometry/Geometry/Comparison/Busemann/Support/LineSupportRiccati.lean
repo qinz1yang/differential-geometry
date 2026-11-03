@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceEikonal
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceEikonal
+
+@[expose] public section
 
 set_option autoImplicit false
 

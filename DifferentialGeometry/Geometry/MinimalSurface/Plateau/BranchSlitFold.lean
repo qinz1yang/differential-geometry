@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitArea
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitRegularBuffer
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Planar.BranchSlitChart
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitArea
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitRegularBuffer
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+public import DifferentialGeometry.Topology.Planar.BranchSlitChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

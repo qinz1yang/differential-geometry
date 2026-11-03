@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalBirthRank
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalBirthRank
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,16 +1,20 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.TietzeExtension
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
-import DifferentialGeometry.Analysis.Matrix.BlockDeterminant
-import DifferentialGeometry.Geometry.Bundle.Kernel.ConstantRank.ContinuousFrame
-import DifferentialGeometry.Geometry.Bundle.TangentMap
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.TietzeExtension
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+public import DifferentialGeometry.Analysis.Matrix.BlockDeterminant
+public import DifferentialGeometry.Geometry.Bundle.Kernel.ConstantRank.ContinuousFrame
+public import DifferentialGeometry.Geometry.Bundle.TangentMap
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

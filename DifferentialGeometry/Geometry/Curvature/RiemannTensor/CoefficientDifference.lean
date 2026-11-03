@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.BackgroundDifference
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.BackgroundDifference
+
+@[expose] public section
 
 noncomputable section
 

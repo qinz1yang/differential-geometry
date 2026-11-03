@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousMap.Units
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
-import DifferentialGeometry.Analysis.Integration.Integral.Circle
+module
+
+public import Mathlib.Topology.ContinuousMap.Units
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
+public import DifferentialGeometry.Analysis.Integration.Integral.Circle
+
+@[expose] public section
 
 set_option autoImplicit false
 

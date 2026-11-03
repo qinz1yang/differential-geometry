@@ -1,10 +1,15 @@
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
-import DifferentialGeometry.Analysis.Calculus.Potential
-import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
-import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
-import DifferentialGeometry.Topology.Uniform.Periodic
+module
+
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
+public import DifferentialGeometry.Analysis.Calculus.Potential
+public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
+public import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
+public import DifferentialGeometry.Topology.Uniform.Periodic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 

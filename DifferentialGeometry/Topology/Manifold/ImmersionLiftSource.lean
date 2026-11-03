@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.Manifold.SmoothLiftedCharts
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.SmoothLiftedCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

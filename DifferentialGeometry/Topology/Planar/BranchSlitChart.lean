@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 set_option autoImplicit false

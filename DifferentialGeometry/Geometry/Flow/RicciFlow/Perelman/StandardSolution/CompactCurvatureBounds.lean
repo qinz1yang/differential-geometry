@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.TowerHeatBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

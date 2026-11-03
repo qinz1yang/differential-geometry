@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdge
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,7 +31,7 @@ def circRim (b e : Bool) : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × �
 
 theorem circRim_apply (b e : Bool) (p : Circle × (ℝ × ℝ)) :
     circRim b e p =
-      sphereCircleChart (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1) :=
+      sphereCircleChart (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1) := by
   rfl
 
 theorem circRim_chart_source (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

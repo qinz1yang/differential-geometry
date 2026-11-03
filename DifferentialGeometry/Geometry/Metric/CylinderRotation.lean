@@ -1,21 +1,49 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Basic.Real.Sign
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Metric.CylinderAxial
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+module
 
-set_option autoImplicit false
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Metric.CylinderAxial
+public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Nontrivial.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
 noncomputable section
 open Set Submodule Module TopologicalSpace Manifold DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.CheegerGromovCompactness
@@ -189,8 +217,12 @@ def roundCylinderImage (e : E ≃ₗᵢ[ℝ] E) (a : ℝ)
 def roundCylinderRestrict (e : E ≃ₗᵢ[ℝ] E) (a : ℝ)
     (U : Opens (Metric.sphere (0 : E) 1 × ℝ)) :
     U ≃ₘ⟮(𝓡 n).prod 𝓘(ℝ), (𝓡 n).prod 𝓘(ℝ)⟯ roundCylinderImage (n := n) e a U :=
-  PartialDiffeomorph.toOpensDiffeo
-    (roundCylinderDiffeomorph (n := n) e a).toPartialDiffeomorph
+  PartialDiffeomorph.toOpensDiffeo (U := U)
+    { toPartialEquiv := (roundCylinderDiffeomorph (n := n) e a).toHomeomorph.toPartialEquiv
+      open_source := isOpen_univ
+      open_target := isOpen_univ
+      contMDiffOn_toFun := fun x _ => (roundCylinderDiffeomorph (n := n) e a).contMDiff_toFun x
+      contMDiffOn_invFun := fun _ _ => (roundCylinderDiffeomorph (n := n) e a).symm.contMDiffWithinAt }
     (fun _ _ => mem_univ _)
 
 @[simp] theorem roundCylinderRestrict_apply (e : E ≃ₗᵢ[ℝ] E) (a : ℝ)

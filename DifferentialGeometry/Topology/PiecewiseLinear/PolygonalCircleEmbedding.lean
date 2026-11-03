@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingChainDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCellChain
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCircleSidePages
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingChainDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCellChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCircleSidePages
+
+@[expose] public section
 
 open Set Topology
 

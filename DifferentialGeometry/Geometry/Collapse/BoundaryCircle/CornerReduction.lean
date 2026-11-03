@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreTube
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreTube
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
+
+@[expose] public section
 
 set_option autoImplicit false
 

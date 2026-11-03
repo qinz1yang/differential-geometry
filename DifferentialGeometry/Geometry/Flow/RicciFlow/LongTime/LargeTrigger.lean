@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiring
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerMain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiring
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

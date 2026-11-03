@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+
+@[expose] public section
 
 section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+public import DifferentialGeometry.Topology.ProjectiveSpace.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 2 + 1)]
 
-private instance euclideanThreeFinrankFact :
+instance TwoDimensionalQuotient.euclideanThreeFinrankFact :
     Fact (Module.finrank ℝ
       (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by norm_num [finrank_euclideanSpace_fin]⟩
@@ -110,7 +114,7 @@ theorem RoundSphereQuotient.sphereHomeomorph_apply
     D.sphereHomeomorph hinj x = D.proj x :=
   rfl
 
-private theorem RoundSphereQuotient.proj_respects_antipodal
+theorem RoundSphereQuotient.proj_respects_antipodal
     (D : RoundSphereQuotient E 2)
     (hanti : ∀ x y : sphere (0 : E) 1,
       D.proj x = D.proj y ↔ x = y ∨ x = -y)
@@ -124,7 +128,7 @@ private theorem RoundSphereQuotient.proj_respects_antipodal
   · exact (hanti (psi • y) y).mpr (Or.inl hself)
   · exact (hanti (psi • y) y).mpr (Or.inr hneg)
 
-private def RoundSphereQuotient.realProjectiveSpaceToQuotient
+def RoundSphereQuotient.realProjectiveSpaceToQuotient
     (D : RoundSphereQuotient E 2)
     (hanti : ∀ x y : sphere (0 : E) 1,
       D.proj x = D.proj y ↔ x = y ∨ x = -y) :
@@ -140,7 +144,7 @@ private theorem RoundSphereQuotient.realProjectiveSpaceToQuotient_apply
         (realProjectiveSpaceQuotientMap x) = D.proj x :=
   rfl
 
-private theorem RoundSphereQuotient.realProjectiveSpaceToQuotient_continuous
+theorem RoundSphereQuotient.realProjectiveSpaceToQuotient_continuous
     (D : RoundSphereQuotient E 2)
     (hanti : ∀ x y : sphere (0 : E) 1,
       D.proj x = D.proj y ↔ x = y ∨ x = -y) :

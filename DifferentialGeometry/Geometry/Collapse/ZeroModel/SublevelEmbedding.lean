@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+module
 
-open private sublevelCoordinates sublevelCoordinates_spec sublevelChart sublevelChart_apply
-  from DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+import all DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+
+@[expose] public section
+
+open DifferentialGeometry.Manifold.RegularLevel (sublevelCoordinates sublevelCoordinates_spec sublevelChart sublevelChart_apply)
 
 set_option autoImplicit false
 

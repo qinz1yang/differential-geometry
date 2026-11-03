@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
+
+@[expose] public section
 
 set_option autoImplicit false
 

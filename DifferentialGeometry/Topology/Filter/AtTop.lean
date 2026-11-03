@@ -1,4 +1,8 @@
-import Mathlib.Order.Filter.AtTopBot.Basic
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

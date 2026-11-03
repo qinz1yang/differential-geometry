@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreviousDerivativeCases
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindowTimeControl
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreviousDerivativeCases
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindowTimeControl
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +31,7 @@ private local instance stageSmoothInf_P6HS (H : ObservedHistory.{u}) (k : Fin (H
 private local instance stageSmoothOne_P6HS (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance stageSmoothOneOfInf_P6HS {M : Type u} [TopologicalSpace M]
+local instance stageSmoothOneOfInf_P6HS {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 

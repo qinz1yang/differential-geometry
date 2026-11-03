@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartFromTrivialization
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartFromTrivialization
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

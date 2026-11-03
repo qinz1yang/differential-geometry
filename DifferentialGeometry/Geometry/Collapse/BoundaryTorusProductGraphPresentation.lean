@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRestrictedCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+
+@[expose] public section
 
 set_option autoImplicit false
 

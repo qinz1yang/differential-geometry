@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathState
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathState
+
+@[expose] public section
 
 set_option autoImplicit false
 

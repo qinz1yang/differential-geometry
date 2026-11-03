@@ -1,8 +1,55 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +59,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private def originRay (u : Metric.sphere (0 : E) 1) (t : ℝ) : Hyperboloid E :=
+def originRay (u : Metric.sphere (0 : E) 1) (t : ℝ) : Hyperboloid E :=
   ofSpace (Real.sinh t • (u : E))
 
 private theorem originRay_eq_geodesicLine (u : Metric.sphere (0 : E) 1) (t : ℝ) :
@@ -197,7 +244,7 @@ theorem norm_kleinHomeomorph_sub_limit_sq_le [FiniteDimensional ℝ E]
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-private theorem exists_endpoint (f : C(Hyperboloid E, Hyperboloid F))
+theorem exists_endpoint (f : C(Hyperboloid E, Hyperboloid F))
     (hf : ∃ L C : ℝ, 1 ≤ L ∧ 0 ≤ C ∧ ∀ x y : Hyperboloid E,
       L⁻¹ * dist x y - C ≤ dist (f x) (f y) ∧ dist (f x) (f y) ≤ L * dist x y + C)
     (u : Metric.sphere (0 : E) 1) :
@@ -211,7 +258,7 @@ private theorem exists_endpoint (f : C(Hyperboloid E, Hyperboloid F))
   intro s hs t ht
   simpa only [(originRay_isometry u).dist_eq] using hdist (originRay u s) (originRay u t)
 
-private def endpoint (f : C(Hyperboloid E, Hyperboloid F))
+def endpoint (f : C(Hyperboloid E, Hyperboloid F))
     (hf : ∃ L C : ℝ, 1 ≤ L ∧ 0 ≤ C ∧ ∀ x y : Hyperboloid E,
       L⁻¹ * dist x y - C ≤ dist (f x) (f y) ∧ dist (f x) (f y) ≤ L * dist x y + C)
     (u : Metric.sphere (0 : E) 1) : Metric.sphere (0 : F) 1 :=
@@ -274,7 +321,7 @@ private theorem continuous_endpoint_of_origin_fixed (f : C(Hyperboloid E, Hyperb
     (Filter.Eventually.frequently (Filter.Eventually.of_forall hA))
   exact hcontinuous.subtype_mk _
 
-private theorem continuous_endpoint (f : C(Hyperboloid E, Hyperboloid F))
+theorem continuous_endpoint (f : C(Hyperboloid E, Hyperboloid F))
     (hf : ∃ L C : ℝ, 1 ≤ L ∧ 0 ≤ C ∧ ∀ x y : Hyperboloid E,
       L⁻¹ * dist x y - C ≤ dist (f x) (f y) ∧ dist (f x) (f y) ≤ L * dist x y + C) :
     Continuous (endpoint f hf) := by
@@ -531,7 +578,7 @@ theorem boundaryMap_comp_constSMul (f : C(Hyperboloid E, Hyperboloid F))
   exact boundaryMap_smul f hdist φ hf γ u
 
 omit [FiniteDimensional ℝ F] in
-private theorem exists_distortion_comp {T : Type*}
+theorem exists_distortion_comp {T : Type*}
     [NormedAddCommGroup T] [InnerProductSpace ℝ T]
     (f : C(Hyperboloid E, Hyperboloid F)) (g : C(Hyperboloid F, Hyperboloid T))
     (hf : ∃ L C : ℝ, 1 ≤ L ∧ 0 ≤ C ∧ ∀ x y : Hyperboloid E,

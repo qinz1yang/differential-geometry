@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+module
+
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

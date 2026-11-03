@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

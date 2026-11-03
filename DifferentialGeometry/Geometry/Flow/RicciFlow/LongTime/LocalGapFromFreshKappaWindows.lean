@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyFromCutoffRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyFromCutoffRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

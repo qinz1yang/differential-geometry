@@ -1,17 +1,15 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
-import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
+
+@[expose] public section
 
 noncomputable section
 

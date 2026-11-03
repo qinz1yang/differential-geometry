@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Estimates.FiniteSumYoung
-import DifferentialGeometry.Analysis.Spectral.HamiltonGram
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
+module
+
+public import DifferentialGeometry.Analysis.Estimates.FiniteSumYoung
+public import DifferentialGeometry.Analysis.Spectral.HamiltonGram
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
+
+@[expose] public section
 
 set_option autoImplicit false
 

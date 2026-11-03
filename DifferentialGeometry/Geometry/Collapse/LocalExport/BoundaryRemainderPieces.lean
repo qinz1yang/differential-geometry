@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Line
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Line
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+public import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

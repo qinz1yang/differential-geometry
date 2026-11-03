@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Data.ZMod.Basic
-import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
-import DifferentialGeometry.Analysis.Calculus.SmoothCorner
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.Calculus.SmoothCornerGraph
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Data.ZMod.Basic
+public import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Calculus.SmoothCornerGraph
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Topology NNReal

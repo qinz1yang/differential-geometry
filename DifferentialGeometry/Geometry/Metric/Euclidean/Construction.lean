@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+import all DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Riemannian
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem exists_metric_of_bilinearField [FiniteDimensional ℝ E]
+theorem exists_metric_of_bilinearField [FiniteDimensional ℝ E]
     (B : E → E →L[ℝ] E →L[ℝ] ℝ)
     (hsymm : ∀ x v w, B x v w = B x w v)
     (hpos : ∀ x v, v ≠ 0 → 0 < B x v v)

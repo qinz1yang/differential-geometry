@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreLevel
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreLevel
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

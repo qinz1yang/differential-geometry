@@ -1,6 +1,10 @@
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.Operations
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
-import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
+public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +20,7 @@ open CuspCrossSections (endStabilizer)
 open Horospherical (Horizontal ofCoords)
 open CrystallographicActions (linearPart translationModule affine_eq_linear_add)
 
-private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
+local instance PeripheralLattice.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
 
 theorem linearIsometryEquiv_eq_one_of_fixed (A : Horizontal 2 ≃ₗᵢ[ℝ] Horizontal 2)

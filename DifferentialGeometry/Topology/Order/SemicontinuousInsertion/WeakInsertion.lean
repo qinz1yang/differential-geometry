@@ -1,6 +1,11 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Analysis.Normed.Group.Continuity
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
+public import Mathlib.Topology.Semicontinuity.Hemicontinuity
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

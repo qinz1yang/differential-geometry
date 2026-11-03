@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,12 +24,9 @@ private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 
-open private ObservedHistory.isScaledSurvivorData
-  ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isScaledSurvivorData exists_isScaledSurvivorData_of_isTracedRegion)
 
-open private ObservedHistory.mem_Icc_of_mem_window
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window)
 
 theorem survivor_realizations_of_traced {P : OrientedThreeStage.{u}} {g₀ : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)

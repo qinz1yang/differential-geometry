@@ -1,8 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+@[expose] public section
 
 set_option autoImplicit false
 

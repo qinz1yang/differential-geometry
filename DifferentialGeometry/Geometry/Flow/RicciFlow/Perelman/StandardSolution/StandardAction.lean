@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Integral.LogarithmicLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalBlowup
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.IntegralComparison
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.LogarithmicLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalBlowup
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.IntegralComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,10 +15,10 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardAction.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_unweighted_action_ge_log :
-    ∃ c : ℝ, 0 < c ∧ ∀ (S : StandardSolution) (gamma : ℝ → E3),
+    ∃ c : ℝ, 0 < c ∧ ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3),
       ∀ theta ∈ Ico (0 : ℝ) 1,
         ENNReal.ofReal (c * Real.log ((1 - theta)⁻¹)) ≤
           ∫⁻ t in Ioc (0 : ℝ) theta, ENNReal.ofReal
@@ -32,7 +35,7 @@ theorem standard_unweighted_action_ge_log :
     (le_add_of_nonneg_right (DifferentialGeometry.metric_inner_self_nonneg _ _ _))
 
 theorem exists_standard_full_duration_action_lower_bound (Lambda : ℝ) (hLambda : 0 < Lambda) :
-    ∃ theta : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ ∀ (S : StandardSolution) (gamma : ℝ → E3),
+    ∃ theta : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3),
       ENNReal.ofReal Lambda <
         ∫⁻ t in Ioc (0 : ℝ) theta, ENNReal.ofReal
           (metricScalarAt (S.val.metric t) (gamma t) +
@@ -48,7 +51,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_standard_action_lower_bound_of_endpoint_separation
     {theta : ℝ} (htheta : theta ∈ Ioo (0 : ℝ) 1) (Lambda : ℝ) (hLambda : 0 < Lambda) :
-    ∃ r : ℝ, 0 < r ∧ ∀ (S : StandardSolution) (gamma : ℝ → E3) (tau : ℝ),
+    ∃ r : ℝ, 0 < r ∧ ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
       0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
       ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric (gamma 0) (gamma tau) →
       ENNReal.ofReal Lambda <
@@ -90,7 +93,7 @@ theorem exists_standard_action_lower_bound_of_endpoint_separation
 theorem exists_standard_unweighted_action_lower_bound
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
     ∃ theta r : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧
-      ∀ (S : StandardSolution) (gamma : ℝ → E3) (tau : ℝ),
+      ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
         (tau = theta ∨
           ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric (gamma 0) (gamma tau)) →
@@ -109,7 +112,7 @@ theorem exists_standard_unweighted_action_lower_bound
 theorem exists_standard_unweighted_action_lower_bound_of_ball_exit
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
     ∃ theta r : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧
-      ∀ (S : StandardSolution) (gamma : ℝ → E3) (tau : ℝ),
+      ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
         riemannianEDistOf StandardCap.metric 0 (gamma 0) ≤ ENNReal.ofReal r →
         (tau = theta ∨

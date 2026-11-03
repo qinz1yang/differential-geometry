@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.BorderWitness
-import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.BorderWitness
+public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+
+@[expose] public section
 
 set_option autoImplicit false
 

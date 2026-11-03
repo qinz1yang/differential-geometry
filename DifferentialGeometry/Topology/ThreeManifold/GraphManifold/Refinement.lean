@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgamePrime
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeGeometricDecomposition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

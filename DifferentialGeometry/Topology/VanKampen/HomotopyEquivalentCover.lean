@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedCover
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

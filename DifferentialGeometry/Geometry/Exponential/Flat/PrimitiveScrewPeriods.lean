@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
-import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTorusDeckQuotient
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTorusDeckQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergIntegration
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SourceBounds
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergIntegration
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SourceBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +27,7 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletNirenbergSource.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem abs_integral_mul_nirenbergTestFunction_chart_le

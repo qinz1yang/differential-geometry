@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
+
+@[expose] public section
 
 noncomputable section
 

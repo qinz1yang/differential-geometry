@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
-import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
-import Mathlib.Topology.MetricSpace.UniformConvergence
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+
+@[expose] public section
 
 noncomputable section
 

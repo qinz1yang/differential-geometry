@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
-import DifferentialGeometry.Topology.MetricSpace.CoveringLipschitz
-import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
-import DifferentialGeometry.Topology.MetricSpace.GeodesicLipschitz
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
+public import DifferentialGeometry.Topology.MetricSpace.CoveringLipschitz
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicLipschitz
+
+@[expose] public section
 
 open scoped Topology NNReal
 

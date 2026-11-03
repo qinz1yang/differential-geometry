@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Complex.BoundaryTrace
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.DerivativeRecovery
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeExtension
-import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
+module
+
+public import DifferentialGeometry.Analysis.Complex.BoundaryTrace
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.DerivativeRecovery
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeExtension
+public import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Metric

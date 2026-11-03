@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldLayout
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldLayout
+
+@[expose] public section
 
 set_option autoImplicit false
 

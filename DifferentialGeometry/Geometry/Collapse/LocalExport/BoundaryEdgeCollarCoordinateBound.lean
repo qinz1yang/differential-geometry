@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundConsequences
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollar
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundConsequences
+
+@[expose] public section
 
 set_option autoImplicit false
 

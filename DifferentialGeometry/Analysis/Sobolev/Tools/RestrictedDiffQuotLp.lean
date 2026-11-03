@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+
+@[expose] public section
 
 noncomputable section
 

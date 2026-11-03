@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.PolyPath
-import DifferentialGeometry.External.Schoenflies.Square
-import DifferentialGeometry.External.Schoenflies.UniformBound
+module
+
+public import DifferentialGeometry.External.Schoenflies.PolyPath
+public import DifferentialGeometry.External.Schoenflies.Square
+public import DifferentialGeometry.External.Schoenflies.UniformBound
+
+@[expose] public section
 
 /-!
 # The plane minus finitely many open squares is locally polygonally connected

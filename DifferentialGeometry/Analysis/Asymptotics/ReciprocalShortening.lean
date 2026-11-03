@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
+
+@[expose] public section
 
 open Filter
 open scoped Topology

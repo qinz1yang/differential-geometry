@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
-import DifferentialGeometry.Topology.Manifold.SmoothOrientation
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.FrameAlong
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrientationSign
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.FrameAlong
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrientationSign
+
+@[expose] public section
 
 set_option autoImplicit false
 

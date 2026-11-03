@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.ChristoffelConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionEvaluation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.ChristoffelConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionEvaluation
+
+@[expose] public section
 
 noncomputable section
 

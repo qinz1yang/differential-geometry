@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelope
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelope
+public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+
+@[expose] public section
 
 set_option autoImplicit false
 

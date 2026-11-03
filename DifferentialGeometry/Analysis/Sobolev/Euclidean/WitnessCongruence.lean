@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

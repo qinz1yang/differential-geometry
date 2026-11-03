@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryFaceEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryFaceEmbedding
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+
+@[expose] public section
 
 set_option autoImplicit false
 

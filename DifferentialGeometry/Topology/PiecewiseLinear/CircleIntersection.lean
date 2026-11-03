@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Perfect
-import DifferentialGeometry.Topology.Connected.Loop
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
+module
+
+public import Mathlib.Topology.Perfect
+public import DifferentialGeometry.Topology.Connected.Loop
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
+
+@[expose] public section
 
 open Set Topology
 

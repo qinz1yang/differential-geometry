@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ends.FiniteEnds
+module
+
+public import DifferentialGeometry.Topology.Ends.FiniteEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

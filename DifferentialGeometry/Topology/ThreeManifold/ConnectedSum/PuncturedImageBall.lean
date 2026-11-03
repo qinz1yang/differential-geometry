@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
-import DifferentialGeometry.Topology.PuncturedConnected
+module
+
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+public import DifferentialGeometry.Topology.PuncturedConnected
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Batteries.Tactic.Alias
-import Mathlib.Data.Set.Subsingleton
-import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
-import DifferentialGeometry.Geometry.Comparison.Soul.Defs
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Data.Set.Subsingleton
+public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
+public import DifferentialGeometry.Geometry.Comparison.Soul.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

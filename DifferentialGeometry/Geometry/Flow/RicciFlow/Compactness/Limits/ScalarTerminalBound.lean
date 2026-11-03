@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrincipleLimit
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrincipleLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

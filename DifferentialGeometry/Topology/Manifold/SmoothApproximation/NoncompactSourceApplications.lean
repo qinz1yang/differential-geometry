@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSource
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSource
+
+@[expose] public section
 
 set_option autoImplicit false
 

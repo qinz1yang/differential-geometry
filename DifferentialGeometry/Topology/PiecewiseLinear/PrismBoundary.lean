@@ -3,15 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Prism
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
-import Mathlib.LinearAlgebra.Basis.Basic
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
+
+@[expose] public section
 
 open Set
 

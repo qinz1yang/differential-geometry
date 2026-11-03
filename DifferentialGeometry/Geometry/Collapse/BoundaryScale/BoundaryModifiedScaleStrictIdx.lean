@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrict
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrict
+
+@[expose] public section
 
 set_option autoImplicit false
 

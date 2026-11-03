@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+
+@[expose] public section
 
 /-! # Actual maps of singular-chain carriers and exact restrictions -/
 

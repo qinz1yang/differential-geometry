@@ -1,11 +1,13 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.Orientation.Euclidean
-import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import DifferentialGeometry.Topology.Manifold.Orientation.Euclidean
+public import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,26 +27,26 @@ theorem tangentOrientationSection_orientation_eq_threeSpace
       locally_constant := o.locally_constant }
   exact DifferentialGeometry.Topology.manifoldOrientation_orientation_eq_euclidean O x y
 
-private def euclideanTranslationFun (v : ThreeSpace) : ThreeSpace → ThreeSpace :=
+def euclideanTranslationFun (v : ThreeSpace) : ThreeSpace → ThreeSpace :=
   fun z => z + v
 
-private def euclideanTranslationInvFun (v : ThreeSpace) : ThreeSpace → ThreeSpace :=
+def euclideanTranslationInvFun (v : ThreeSpace) : ThreeSpace → ThreeSpace :=
   fun z => z - v
 
-private theorem euclideanTranslationFun_leftInverse (v : ThreeSpace) :
+theorem euclideanTranslationFun_leftInverse (v : ThreeSpace) :
     Function.LeftInverse (euclideanTranslationInvFun v) (euclideanTranslationFun v) :=
   fun z => add_sub_cancel_right z v
 
-private theorem euclideanTranslationFun_rightInverse (v : ThreeSpace) :
+theorem euclideanTranslationFun_rightInverse (v : ThreeSpace) :
     Function.RightInverse (euclideanTranslationInvFun v) (euclideanTranslationFun v) :=
   fun z => sub_add_cancel z v
 
-private theorem contMDiff_add_const_fun (v : ThreeSpace) :
+theorem contMDiff_add_const_fun (v : ThreeSpace) :
     ContMDiff ThreeModel ThreeModel ∞ (fun z : ThreeSpace => z + v) := by
   rw [contMDiff_iff_contDiff]
   exact contDiff_id.add contDiff_const
 
-private theorem contMDiff_sub_const_fun (v : ThreeSpace) :
+theorem contMDiff_sub_const_fun (v : ThreeSpace) :
     ContMDiff ThreeModel ThreeModel ∞ (fun z : ThreeSpace => z - v) := by
   rw [contMDiff_iff_contDiff]
   exact contDiff_id.sub contDiff_const

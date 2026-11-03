@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureBound
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureBound
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 open Set

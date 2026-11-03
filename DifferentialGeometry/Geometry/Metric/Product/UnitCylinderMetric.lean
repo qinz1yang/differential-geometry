@@ -1,6 +1,45 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,13 +57,13 @@ abbrev SpatialNeckCylinder := SpatialNeckSphere × ℝ
 
 abbrev SpatialNeckCylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
-private local instance unitCylinderSphereDimension :
+local instance unitCylinderSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private abbrev SphereModelSpace := EuclideanSpace ℝ (Fin 2)
-private abbrev CylinderModelSpace := SphereModelSpace × ℝ
+abbrev SphereModelSpace := EuclideanSpace ℝ (Fin 2)
+abbrev CylinderModelSpace := SphereModelSpace × ℝ
 
-private def unitCylinderInner (p : SpatialNeckCylinder) :
+def unitCylinderInner (p : SpatialNeckCylinder) :
     TangentSpace SpatialNeckCylinderModel p →L[ℝ]
       TangentSpace SpatialNeckCylinderModel p →L[ℝ] ℝ :=
   ((roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner p.1).bilinearComp
@@ -40,7 +79,7 @@ private theorem unitCylinderInner_apply (p : SpatialNeckCylinder)
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner p.1 V.1 W.1 +
         V.2 * W.2 := rfl
 
-private theorem unitCylinderInner_pos (p : SpatialNeckCylinder)
+theorem unitCylinderInner_pos (p : SpatialNeckCylinder)
     (V : TangentSpace SpatialNeckCylinderModel p) (hV : V ≠ 0) :
     0 < unitCylinderInner p V V := by
   rw [unitCylinderInner_apply]

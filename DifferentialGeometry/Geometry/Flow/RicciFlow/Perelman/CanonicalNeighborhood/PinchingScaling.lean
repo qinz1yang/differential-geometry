@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.OperatorScaling
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.OperatorScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCircleDescent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesDatum
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCircleDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesDatum
+
+@[expose] public section
 
 set_option autoImplicit false
 

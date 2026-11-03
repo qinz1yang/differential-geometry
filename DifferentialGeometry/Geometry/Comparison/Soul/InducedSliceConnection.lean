@@ -1,28 +1,11 @@
-import Mathlib.Analysis.LocallyConvex.SeparatingDual
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceMetric
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
+module
+
+public import Mathlib.Analysis.LocallyConvex.SeparatingDual
+public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceMetric
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -225,7 +208,7 @@ private theorem chartRepAt_differentiable_of_contMDiffAt
     DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t :=
   chartRepAt_differentiable_of_mdifferentiableAt γ V t (hV.mdifferentiableAt one_ne_zero)
 
-private def inclusionFieldRep (hS : IsEmbeddedSlice I d S) (p : S) :
+def inclusionFieldRep (hS : IsEmbeddedSlice I d S) (p : S) :
     let _ := embeddedSliceChartedSpace hS
     (∀ q : S, TangentSpace 𝓘(ℝ, Fin d → ℝ) q) → S → E := by
   let _ := embeddedSliceChartedSpace hS

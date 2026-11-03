@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 open scoped Topology NNReal
 

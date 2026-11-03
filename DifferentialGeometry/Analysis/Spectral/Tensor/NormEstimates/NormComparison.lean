@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Topology.Algebra.Module.Multilinear.Topology
-import Mathlib.Topology.FiberBundle.Trivialization
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
+public import Mathlib.Topology.FiberBundle.Trivialization
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (separableFormAt

@@ -1,25 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorLaplacianScaling
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorScaling
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorLaplacianScaling
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
+
+@[expose] public section
 
 noncomputable section
 
@@ -126,15 +112,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-private local instance exteriorGroup : NormedAddCommGroup (⋀[ℝ]^2 F) := inferInstance
+local instance exteriorGroup : NormedAddCommGroup (⋀[ℝ]^2 F) := inferInstance
 
-private local instance exteriorInner : InnerProductSpace ℝ (⋀[ℝ]^2 F) := inferInstance
+local instance exteriorInner : InnerProductSpace ℝ (⋀[ℝ]^2 F) := inferInstance
 
-private local instance exteriorComplete : CompleteSpace (⋀[ℝ]^2 F) := inferInstance
+local instance exteriorComplete : CompleteSpace (⋀[ℝ]^2 F) := inferInstance
 
-private local instance endoGroup : NormedAddCommGroup ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
+local instance endoGroup : NormedAddCommGroup ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
 
-private local instance endoSpace : NormedSpace ℝ ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
+local instance endoSpace : NormedSpace ℝ ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
 
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_parabolic_scaling
     (g : ℝ → SmoothRiemannianMetric I M) (τ c : ℝ) (hc : 0 < c)
@@ -212,9 +198,9 @@ private local instance selfAdjointFiberBundle :
       (fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiberBundle
 
-private local instance exteriorFiberGroup (y : M) : NormedAddCommGroup (⋀[ℝ]^2 (V y)) := inferInstance
+local instance exteriorFiberGroup (y : M) : NormedAddCommGroup (⋀[ℝ]^2 (V y)) := inferInstance
 
-private local instance exteriorFiberInner (y : M) : InnerProductSpace ℝ (⋀[ℝ]^2 (V y)) := inferInstance
+local instance exteriorFiberInner (y : M) : InnerProductSpace ℝ (⋀[ℝ]^2 (V y)) := inferInstance
 
 private local instance selfAdjointFiberGroup (y : M) :
     NormedAddCommGroup ((exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) := inferInstance

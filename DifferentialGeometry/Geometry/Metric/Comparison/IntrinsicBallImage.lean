@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

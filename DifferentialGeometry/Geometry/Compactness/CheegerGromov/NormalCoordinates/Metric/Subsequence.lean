@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

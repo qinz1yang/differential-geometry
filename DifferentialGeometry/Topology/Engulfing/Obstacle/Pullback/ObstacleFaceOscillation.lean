@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstaclePullbackModel
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstaclePullbackModel
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

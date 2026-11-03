@@ -1,8 +1,12 @@
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+module
+
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+
+@[expose] public section
 
 open Set
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
+
+@[expose] public section
 
 set_option autoImplicit false
 

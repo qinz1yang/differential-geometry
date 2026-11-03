@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Curvature.RiemannTensor
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.GramUpperBound
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Curvature.RiemannTensor
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.GramUpperBound
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+public import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

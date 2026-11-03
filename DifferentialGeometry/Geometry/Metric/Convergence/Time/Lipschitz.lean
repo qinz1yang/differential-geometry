@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

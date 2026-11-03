@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BackwardBallCapture
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BackwardBallCapture
+
+@[expose] public section
 
 set_option autoImplicit false
 

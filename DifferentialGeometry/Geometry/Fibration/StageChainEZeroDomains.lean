@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFace
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFace
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -47,8 +51,9 @@ theorem StageChainWithPlanes.inputs
         mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p W‖ ≤
         Hd * Real.sqrt (g.inner p W W)) ∧
     e < 1 / 40 := by
-  obtain ⟨-, hΔ, -, -, -, -, he, hT, -⟩ := Ĉ.toChain.std
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := Ĉ.toChain.numbers
+  rcases Ĉ.toChain with ⟨hstd, hnum, -, -, -, -, -, -, -⟩
+  obtain ⟨-, hΔ, -, -, -, -, he, hT, -⟩ := hstd
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := hnum
   obtain ⟨Hd, hHd, hder⟩ := Ĉ.toChain.stage_derivative_lt.2.2
   have hT0 : 0 < T := by nlinarith
   refine ⟨Ĉ.toChain.stage_smooth.2.2, Ĉ.toChain.globalMap_smooth, ?_,
@@ -115,7 +120,8 @@ theorem StageChainWithPlanes.disjoint
     {k k' : P.zero.finite_centres.toFinset} (hkk : k ≠ k') :
     Disjoint (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
       (zspDomain P.toLocalChartFamily P.zero k' Ĉ.E) := by
-  obtain ⟨-, -, -, -, -, -, he, -⟩ := Ĉ.toChain.std
+  rcases Ĉ.toChain with ⟨hstd, -, -, -, -, -, -, -, -⟩
+  obtain ⟨-, -, -, -, -, -, he, -⟩ := hstd
   have hsub : ∀ j : P.zero.finite_centres.toFinset,
       zspDomain P.toLocalChartFamily P.zero j Ĉ.E ⊆
         ball j.1 (P.zero.zero j.1 ((Set.Finite.mem_toFinset _).mp j.2)).radius := fun j => by

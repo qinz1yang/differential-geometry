@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
+
+@[expose] public section
 
 set_option autoImplicit false
 

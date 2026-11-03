@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepOfAstra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRawCapsPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingData
+
+@[expose] public section
 
 set_option autoImplicit false
 

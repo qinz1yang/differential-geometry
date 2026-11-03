@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.RadialTransport
-import DifferentialGeometry.Topology.MetricSpace.FinitePacking
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialTransport
+public import DifferentialGeometry.Topology.MetricSpace.FinitePacking
+
+@[expose] public section
 
 set_option autoImplicit false
 

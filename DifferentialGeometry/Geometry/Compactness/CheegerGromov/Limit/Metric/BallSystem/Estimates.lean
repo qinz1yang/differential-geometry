@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Pullback
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Pullback
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
-import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
+public import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,28 +17,28 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev RicciRayleighOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem shiftedRayleigh_tangent_eq_upper
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
+    (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3)
     (v : TangentSpace (𝓡 3) x) :
     ((metricScalarAt g x / 2) * g.inner x v v -
         metricRicciAt g x (vec2 (I := 𝓡 3) v v)) / g.inner x v v =
       upperRicciRayleighAt g x
-        (NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : E3) v) := by
+        (NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : RicciRayleighOperator.E3) v) := by
   rw [upperRicciRayleighAt, metricRicciAt_apply_eq_ricciTensor]
-  have h : NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : E3) v = v := rfl
+  have h : NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : RicciRayleighOperator.E3) v = v := rfl
   rw [h]
 
 private theorem sInf_shiftedRicci_eq_leastUpperRicciAt
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
+    (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3) :
     sInf (Set.range fun v : {v : TangentSpace (𝓡 3) x // v ≠ 0} =>
       ((metricScalarAt g x / 2) * g.inner x v.1 v.1 -
         metricRicciAt g x (vec2 (I := 𝓡 3) v.1 v.1)) /
           g.inner x v.1 v.1) = leastUpperRicciAt g x := by
   classical
-  let e : TangentSpace (𝓡 3) x ≃L[ℝ] E3 :=
-    NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : E3)
+  let e : TangentSpace (𝓡 3) x ≃L[ℝ] RicciRayleighOperator.E3 :=
+    NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : RicciRayleighOperator.E3)
   let f : {v : TangentSpace (𝓡 3) x // v ≠ 0} → ℝ := fun v =>
     ((metricScalarAt g x / 2) * g.inner x v.1 v.1 -
       metricRicciAt g x (vec2 (I := 𝓡 3) v.1 v.1)) / g.inner x v.1 v.1
@@ -75,17 +76,17 @@ private theorem sInf_shiftedRicci_eq_leastUpperRicciAt
       exact v.2 (e.injective (by simpa using h)))
 
 theorem leastCurvatureOperatorEigenvalueAt_eq_leastUpperRicciAt
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
+    (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3) :
     leastCurvatureOperatorEigenvalueAt g x
         (metricAlgebraicCurvatureTensorAt g x) =
       leastUpperRicciAt g x := by
   rw [leastCurvatureOperatorEigenvalue_eq_least_shiftedRicci
-    (I := 𝓡 3) (M := E3) g x
+    (I := 𝓡 3) (M := RicciRayleighOperator.E3) g x
       (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3)),
     sInf_shiftedRicci_eq_leastUpperRicciAt]
 
 theorem curvatureOperatorLowerBoundAt_iff_neg_leastUpperRicciAt_le
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) (K : ℝ) :
+    (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3) (K : ℝ) :
     curvatureOperatorLowerBoundAt g x
         (metricAlgebraicCurvatureTensorAt g x) K ↔
       -leastUpperRicciAt g x ≤ K := by
@@ -96,7 +97,7 @@ theorem curvatureOperatorLowerBoundAt_iff_neg_leastUpperRicciAt_le
     leastCurvatureOperatorEigenvalueAt_eq_leastUpperRicciAt g x]
 
 theorem algebraicCurvatureOperatorQuadraticEval_pos_of_leastUpperRicciAt_pos
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
+    (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3)
     (hpos : 0 < leastUpperRicciAt g x)
     (n : ℕ) (c : Fin n → ℝ)
     (v w : Fin n → TangentSpace (𝓡 3) x)
@@ -111,10 +112,10 @@ theorem algebraicCurvatureOperatorQuadraticEval_pos_of_leastUpperRicciAt_pos
   nlinarith only [hh, hp]
 
 theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt_eq_two_mul_leastUpperRicciAt
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
+    (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x))
     (hB : OrthonormalBasisAt g x B) :
-    (⨅ v : {v : E3 // v ≠ 0},
+    (⨅ v : {v : RicciRayleighOperator.E3 // v ≠ 0},
       (traceNormalizedCurvatureOperatorAt g x B).rayleighQuotient v) =
         2 * leastUpperRicciAt g x := by
   rw [iInf_rayleigh_traceNormalizedCurvatureOperatorAt g x B hB,
@@ -122,7 +123,7 @@ theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt_eq_two_mul_leastUpperRi
 
 open DifferentialGeometry.Geometry.Riemannian in
 theorem two_mul_leastUpperRicciAt_mul_inner_le_ricciTensor
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) (v : TangentSpace (𝓡 3) x) :
+    (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3) (v : TangentSpace (𝓡 3) x) :
     2 * leastUpperRicciAt g x * g.inner x v v ≤ ricciTensor g x v v := by
   classical
   have hbound := (curvatureOperatorLowerBoundAt_iff_neg_leastUpperRicciAt_le

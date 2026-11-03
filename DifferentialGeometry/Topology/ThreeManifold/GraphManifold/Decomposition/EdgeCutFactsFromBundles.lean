@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionFromBundles
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionFromBundles
+
+@[expose] public section
 
 set_option autoImplicit false
 

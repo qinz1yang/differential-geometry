@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionZeroCut
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.ZeroCutHyperbolic
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionZeroCut
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
+
+@[expose] public section
 
 set_option autoImplicit false
 

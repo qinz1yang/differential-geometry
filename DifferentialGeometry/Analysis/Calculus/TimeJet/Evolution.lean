@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Matching
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Matching
+
+@[expose] public section
 
 noncomputable section
 

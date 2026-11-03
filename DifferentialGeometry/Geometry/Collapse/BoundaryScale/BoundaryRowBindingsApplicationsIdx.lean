@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
+
+@[expose] public section
 
 set_option autoImplicit false
 

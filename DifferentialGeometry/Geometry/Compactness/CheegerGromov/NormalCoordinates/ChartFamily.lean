@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

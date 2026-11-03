@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,8 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-open private slabMetric_restrict_eq_localPull from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (slabMetric_restrict_eq_localPull)
 
 theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -73,8 +78,7 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
       rfl
     exact hpull.trans (slabMetric_restrict_eq_localPull H first last hle G K j hf hl hτ.2).symm
 
-open private incomingMetric_restrict_eq_localPull from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (incomingMetric_restrict_eq_localPull)
 
 theorem exists_backwardSurvivorIncomingFootprint_final_interior_endpoint
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

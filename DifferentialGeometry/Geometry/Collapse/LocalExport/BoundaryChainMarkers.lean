@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
+public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+
+@[expose] public section
 
 set_option autoImplicit false
 

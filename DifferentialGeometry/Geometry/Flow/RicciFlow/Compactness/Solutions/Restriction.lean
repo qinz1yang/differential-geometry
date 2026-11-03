@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

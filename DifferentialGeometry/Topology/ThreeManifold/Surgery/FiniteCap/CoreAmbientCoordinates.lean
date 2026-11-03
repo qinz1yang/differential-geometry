@@ -1,5 +1,13 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Metric.CylinderAxial
+module
+
+public import DifferentialGeometry.Geometry.Metric.CylinderAxial
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -28,10 +36,10 @@ noncomputable def diffeomorphOfContinuousLinearEquiv {F : Type*} [NormedAddCommG
 end ModelWithCorners
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev NormalE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev NormalC := NormalE2 × ℝ
-private abbrev NormalIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev NormalH := ModelProd NormalE2 ℝ
+abbrev NormalE2 := EuclideanSpace ℝ (Fin 2)
+abbrev NormalC := NormalE2 × ℝ
+abbrev NormalIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev NormalH := ModelProd NormalE2 ℝ
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable (hdim : Module.finrank ℝ E = 3)

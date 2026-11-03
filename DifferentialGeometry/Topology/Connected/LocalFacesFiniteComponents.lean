@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.Implicit
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.LocallyConvex.HahnBanach
-import DifferentialGeometry.Topology.Connected.CompactComponentFiniteness
+module
+
+public import Mathlib.Analysis.Calculus.Implicit
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.LocallyConvex.HahnBanach
+public import DifferentialGeometry.Topology.Connected.CompactComponentFiniteness
+
+@[expose] public section
 
 set_option autoImplicit false
 

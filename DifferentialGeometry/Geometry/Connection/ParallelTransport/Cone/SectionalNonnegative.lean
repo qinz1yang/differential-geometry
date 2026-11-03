@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+module
+
+public import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,23 +25,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance parallelTensor04NormedAddCommGroup (x : M) :
+local instance parallelTensor04NormedAddCommGroup (x : M) :
     NormedAddCommGroup (Tensor0SSpace 4 I x) :=
   Tensor0SBundle.tensor0SSpaceNormedAddCommGroup 4 x
 
-private local instance parallelTensor04NormedSpace (x : M) :
+local instance parallelTensor04NormedSpace (x : M) :
     NormedSpace ℝ (Tensor0SSpace 4 I x) :=
   Tensor0SBundle.tensor0SSpaceNormedSpace 4 x
 
-private local instance parallelTensor04AddCommGroup (x : M) :
+local instance parallelTensor04AddCommGroup (x : M) :
     AddCommGroup (Tensor0SSpace 4 I x) :=
   @NormedAddCommGroup.toAddCommGroup _ (parallelTensor04NormedAddCommGroup (I := I) x)
 
-private local instance parallelTensor04Module (x : M) :
+local instance parallelTensor04Module (x : M) :
     Module ℝ (Tensor0SSpace 4 I x) :=
   @NormedSpace.toModule _ _ _ _ (parallelTensor04NormedSpace (I := I) x)
 
-private local instance parallelTensor04TopologicalSpace (x : M) :
+local instance parallelTensor04TopologicalSpace (x : M) :
     TopologicalSpace (Tensor0SSpace 4 I x) :=
   @UniformSpace.toTopologicalSpace _
     (@PseudoMetricSpace.toUniformSpace _

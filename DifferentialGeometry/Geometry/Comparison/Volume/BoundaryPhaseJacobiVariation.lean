@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiRegularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

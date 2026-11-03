@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiring
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

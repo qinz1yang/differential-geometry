@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
-import DifferentialGeometry.Analysis.Integration.Lp.Curry
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+public import DifferentialGeometry.Analysis.Integration.Lp.Curry
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance CutoffTimeEquation.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_timeH1_of_cutoff_tensor_identity

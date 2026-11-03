@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyStage
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyStage
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSelectionContradiction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSelectionContradiction
+
+@[expose] public section
 
 set_option autoImplicit false
 

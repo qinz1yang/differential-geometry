@@ -1,16 +1,16 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Analysis.ODE.Flow.Box
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Box
+import all DifferentialGeometry.Analysis.ODE.Flow.Box
+
+@[expose] public section
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff
 set_option autoImplicit false
 noncomputable section
 
-open private DifferentialGeometry.Analysis.ODE.flowBoxLinear
-  DifferentialGeometry.Analysis.ODE.flowBoxLinear_apply
-  DifferentialGeometry.Analysis.ODE.flowBoxLinear_symm_apply
-  DifferentialGeometry.Analysis.ODE.hasFDerivAt_flowBox from
-  DifferentialGeometry.Analysis.ODE.Flow.Box
+open DifferentialGeometry.Analysis.ODE (flowBoxLinear flowBoxLinear_apply flowBoxLinear_symm_apply hasFDerivAt_flowBox)
 
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

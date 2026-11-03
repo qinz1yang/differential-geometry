@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryGluingSeamCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NestedBoundarySphereTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryGluingSeamCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NestedBoundarySphereTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,14 +21,14 @@ variable (N K1 : CompactCarrier.{u}) (hN : N.kind = .withBoundary)
   (hcut2 : T2.cutCarrier = N.withBoundarySum K1 hN hK1)
   (hcomp2 : (hcut2 ▸ T2.components) = rawBoundarySumComponents N K1 hN hK1)
 
-private def doubleLeftIndex (K : CompactCarrier.{u}) (DK : K.Components)
+def doubleLeftIndex (K : CompactCarrier.{u}) (DK : K.Components)
     (hcut : K = N.withBoundarySum K1 hN hK1)
     (hcomp : (hcut ▸ DK) = rawBoundarySumComponents N K1 hN hK1) : Fin DK.count := by
   subst K
   cases hcomp
   exact rawBoundaryLeftIndex N K1 hN hK1
 
-private theorem doubleLeftIndex_val (K : CompactCarrier.{u}) (DK : K.Components)
+theorem doubleLeftIndex_val (K : CompactCarrier.{u}) (DK : K.Components)
     (hcut : K = N.withBoundarySum K1 hN hK1)
     (hcomp : (hcut ▸ DK) = rawBoundarySumComponents N K1 hN hK1) :
     (doubleLeftIndex N K1 hN hK1 K DK hcut hcomp).val = 0 := by
@@ -32,7 +36,7 @@ private theorem doubleLeftIndex_val (K : CompactCarrier.{u}) (DK : K.Components)
   cases hcomp
   rfl
 
-private def doubleLeftDiffeomorph :=
+def doubleLeftDiffeomorph :=
   boundaryCanonicalLeftDiffeomorph N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2
     (doubleLeftIndex N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2)
     (doubleLeftIndex_val N K1 hN hK1 T2.cutCarrier T2.components hcut2 hcomp2)
@@ -40,7 +44,7 @@ private def doubleLeftDiffeomorph :=
 variable (T1 : TorusPresentation N) (j1 : Fin T1.pairing.count)
 
 omit [ConnectedSpace N.Carrier] in
-private theorem doubleSeamBase_mem : (torusBase, (0 : ℝ)) ∈ (T1.seam j1).source := by
+theorem doubleSeamBase_mem : (torusBase, (0 : ℝ)) ∈ (T1.seam j1).source := by
   rw [T1.seam_source]
   exact ⟨by norm_num, by norm_num⟩
 

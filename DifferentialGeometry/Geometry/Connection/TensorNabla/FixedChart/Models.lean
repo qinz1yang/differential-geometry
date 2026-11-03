@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

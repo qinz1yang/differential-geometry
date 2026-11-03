@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
+module
+
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,16 +29,16 @@ private local instance instNeckCylinderManifold : IsManifold NeckCylinderModel �
 private local instance instNeckCylinderManifoldOne : IsManifold NeckCylinderModel 1 NeckCylinder :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance instNeckCylinderT2 : T2Space NeckCylinder := inferInstance
-private local instance instNeckBufferManifold (δ : ℝ) :
+local instance NeckC1Alignment.instNeckBufferManifold (δ : ℝ) :
     IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
 private local instance instNeckBufferManifoldOne (δ : ℝ) :
     IsManifold NeckCylinderModel 1 (neckBuffer δ) := IsManifold.of_le (n := ∞) (by decide)
-private local instance instNeckBufferT2 (δ : ℝ) : T2Space (neckBuffer δ) := inferInstance
+local instance NeckC1Alignment.instNeckBufferT2 (δ : ℝ) : T2Space (neckBuffer δ) := inferInstance
 private local instance instNeckModelNormedAddCommGroup :
     NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
 private local instance instNeckModelNormedSpace :
     NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-private local instance instNeckModelFiniteDimensional :
+local instance NeckC1Alignment.instNeckModelFiniteDimensional :
     FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
 private local instance instNeckModelCompleteSpace :
     CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance

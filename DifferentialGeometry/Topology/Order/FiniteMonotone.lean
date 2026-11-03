@@ -1,7 +1,11 @@
-import Mathlib.Order.Fin.Basic
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Order.Fin.Basic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

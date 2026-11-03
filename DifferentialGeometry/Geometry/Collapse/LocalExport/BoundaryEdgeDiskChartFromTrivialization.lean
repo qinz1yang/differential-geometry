@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRegularSublevel
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTrivialization
-import DifferentialGeometry.Topology.Embedding.CrossModelLinear
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRegularSublevel
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTrivialization
+public import DifferentialGeometry.Topology.Embedding.CrossModelLinear
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 

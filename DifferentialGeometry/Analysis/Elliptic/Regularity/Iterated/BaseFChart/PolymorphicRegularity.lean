@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.BilinearRegularity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.H1ComplTendsto
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.Linearity
-import DifferentialGeometry.Analysis.Integration.Measure.ConvergenceInMeasure
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.BilinearRegularity
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.H1ComplTendsto
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.Linearity
+public import DifferentialGeometry.Analysis.Integration.Measure.ConvergenceInMeasure
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

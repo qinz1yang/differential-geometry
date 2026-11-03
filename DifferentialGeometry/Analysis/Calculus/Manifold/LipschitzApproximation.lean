@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Metrizable
-import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
+public import DifferentialGeometry.Geometry.Metric.CompactDerivative
+public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+
+@[expose] public section
 
 noncomputable section
 

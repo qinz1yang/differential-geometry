@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+@[expose] public section
 
 open Set Topology
 

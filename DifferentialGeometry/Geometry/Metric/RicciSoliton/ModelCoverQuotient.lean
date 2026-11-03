@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelQuotient
-import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelQuotient
+public import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

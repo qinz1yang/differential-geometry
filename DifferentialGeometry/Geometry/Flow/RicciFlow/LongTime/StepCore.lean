@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
-import DifferentialGeometry.Geometry.Metric.CompactlySupportedIsotopy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepIsotopy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepPieces
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
+public import DifferentialGeometry.Geometry.Metric.CompactlySupportedIsotopy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepIsotopy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

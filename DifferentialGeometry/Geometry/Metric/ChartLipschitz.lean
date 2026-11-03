@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

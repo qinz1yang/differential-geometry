@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientAnalyticGauge
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
-import DifferentialGeometry.Geometry.Manifold.ZeroDifferential
+module
+
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientAnalyticGauge
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
+public import DifferentialGeometry.Geometry.Manifold.ZeroDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

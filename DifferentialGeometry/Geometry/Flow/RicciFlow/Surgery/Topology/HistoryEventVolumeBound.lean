@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryComponentCount
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryVolumeDebit
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryComponentCount
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryVolumeDebit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +22,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
     MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance HistoryEventVolumeBound.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

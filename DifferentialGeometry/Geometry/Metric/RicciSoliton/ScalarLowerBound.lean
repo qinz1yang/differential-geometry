@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Geometry.Operator.WeightedOmoriYau
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
+public import DifferentialGeometry.Geometry.Operator.Pullback
+public import DifferentialGeometry.Geometry.Operator.WeightedOmoriYau
+import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+
+@[expose] public section
 
 set_option autoImplicit false
 

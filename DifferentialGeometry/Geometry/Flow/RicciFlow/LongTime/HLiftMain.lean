@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftAux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftAux
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

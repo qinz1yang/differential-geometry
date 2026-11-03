@@ -1,54 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.OperatorField.Composition
-import DifferentialGeometry.Analysis.Estimates.GeometricTail
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.PointwiseDerivative
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.L2JetBound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.ConnectionLaplacianMaximalRegularity
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.CenteredDecomposition
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Composition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.EndpointInverse
-import DifferentialGeometry.Geometry.Comparison.AmbientBufferComparison
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransport
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
-import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Manifold.TransportedCarrier
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransport
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

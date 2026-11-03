@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyEstimate
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyEstimate
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
+
+@[expose] public section
 
 noncomputable section
 

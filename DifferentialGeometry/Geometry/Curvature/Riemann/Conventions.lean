@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,8 +1,11 @@
-import Mathlib.Topology.Sets.Compacts
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
-import DifferentialGeometry.Topology.Homology.LocalOrientation
+module
+
+public import Mathlib.Topology.Sets.Compacts
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
+public import DifferentialGeometry.Topology.Homology.LocalOrientation
+
+@[expose] public section
 
 noncomputable section
 

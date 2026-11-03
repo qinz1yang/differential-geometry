@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudDisplacementJets
-import DifferentialGeometry.Topology.Manifold.SectionZeroSetManifold
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudDisplacementJets
+public import DifferentialGeometry.Topology.Manifold.SectionZeroSetManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

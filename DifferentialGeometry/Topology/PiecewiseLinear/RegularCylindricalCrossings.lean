@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAxisCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCurveLevels
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAxisCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCurveLevels
+
+@[expose] public section
 
 open Set Topology
 

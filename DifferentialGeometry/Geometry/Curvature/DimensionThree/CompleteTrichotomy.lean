@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Flat
-import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelLineSplitting
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Flat
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelLineSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

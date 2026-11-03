@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.EdgeEnds
-import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
-import DifferentialGeometry.Topology.PiecewiseLinear.SplitDisksDisjoint
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeEnds
+public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
+public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDisksDisjoint
+
+@[expose] public section
 
 open Set Topology
 

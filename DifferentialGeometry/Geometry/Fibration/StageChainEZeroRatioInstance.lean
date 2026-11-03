@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
+
+@[expose] public section
 
 noncomputable section
 
@@ -39,12 +41,18 @@ theorem global_ratio_dihedralTiny (Kj : ℕ) :
           (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero k C.toChain.E := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
-  have hk : dihedralTinyBase ∈
-      (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset :=
-    (Set.Finite.mem_toFinset _).mpr rfl
+  have hp : dihedralTinyBase ∈ scaledSplittingStratum dihedralTinyRho dihedralTinyRho_pos (dihedralTinyRowBeta β₂) 0 :=
+    dihedralTiny_mem_stratum_zero (dihedralTinyRowBeta_le h) dihedralTinyBase
+  have hcov := (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.covers_stratum hp
+  let hcov' := Set.mem_iUnion₂.mp hcov
+  let k : (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset :=
+    ⟨Classical.choose hcov',
+      (Set.Finite.mem_toFinset
+        (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.finite_centres).mpr
+        (Classical.choose (Classical.choose_spec hcov'))⟩
   obtain ⟨F, N, hNo, hZN, -, hFs, hFr, hFle, hF0, -⟩ :=
-    C.toStageChainWithPlanes.global_ratio (by norm_num) ⟨dihedralTinyBase, hk⟩
-  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨dihedralTinyBase, hk⟩, F, N, hNo,
+    C.toStageChainWithPlanes.global_ratio (by norm_num) k
+  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, k, F, N, hNo,
     hZN, hFs, hFr, hFle, hF0⟩
 
 end DifferentialGeometry.Geometry.Collapse

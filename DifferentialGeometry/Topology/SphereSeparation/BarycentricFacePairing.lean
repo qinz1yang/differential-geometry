@@ -1,6 +1,10 @@
-import Mathlib.Data.Fin.SuccPredOrder
-import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
-import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
+module
+
+public import Mathlib.Data.Fin.SuccPredOrder
+public import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
+public import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
+
+@[expose] public section
 
 set_option autoImplicit false
 

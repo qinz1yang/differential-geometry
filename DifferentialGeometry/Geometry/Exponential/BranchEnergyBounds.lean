@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+
+@[expose] public section
 
 noncomputable section
 

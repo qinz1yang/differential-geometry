@@ -1,12 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Analysis.Calculus.DSlope
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Calculus.DSlope
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+
+@[expose] public section
 
 section
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

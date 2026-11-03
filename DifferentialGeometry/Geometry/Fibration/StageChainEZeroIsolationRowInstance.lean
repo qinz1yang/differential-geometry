@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroIsolationRow
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroIsolationRow
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +39,10 @@ theorem exists_dihedralTiny_zero_block_isolation (Kj : ℕ) :
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
   obtain ⟨hδ, hrow⟩ := C.toStageChainWithPlanes.zeroBlock_isolation_row
-  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨dihedralTinyBase, rfl⟩, hδ,
+  obtain ⟨i, hi, -⟩ := Set.mem_iUnion₂.mp
+    ((dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.covers_stratum
+      (dihedralTiny_mem_stratum_zero (dihedralTinyRowBeta_le h) dihedralTinyBase))
+  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨i, hi⟩, hδ,
     fun i p => ((hrow i).2 p).1 2⟩
 
 end DifferentialGeometry.Geometry.Collapse

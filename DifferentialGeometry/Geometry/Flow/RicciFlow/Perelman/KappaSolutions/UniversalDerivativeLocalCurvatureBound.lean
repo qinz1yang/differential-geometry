@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundFlowMixedJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativesJetBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Evolution.Curvature.MixedJetPolynomials
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Topology.Manifold.WorldBridges
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundFlowMixedJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativesJetBridge
+import all Mathlib.Algebra.MonoidAlgebra.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,19 +26,19 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance localBoundTopology {D : RealTimeInterval}
+local instance localBoundTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance localBoundCharted {D : RealTimeInterval}
+local instance localBoundCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance localBoundSmooth {D : RealTimeInterval}
+local instance localBoundSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance localBoundC1 {D : RealTimeInterval}
+local instance localBoundC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance localBoundC2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance localBoundT2 {D : RealTimeInterval}
+local instance localBoundT2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
 private local instance localBoundSigma {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact

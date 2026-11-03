@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionRecenter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionVolumePort
-import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionRecenter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionVolumePort
+
+@[expose] public section
 
 set_option autoImplicit false
 

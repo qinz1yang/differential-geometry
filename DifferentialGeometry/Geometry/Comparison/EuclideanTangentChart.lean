@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
-import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
-import DifferentialGeometry.Geometry.Comparison.IntrinsicUniformStrutChart
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
+public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicUniformStrutChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

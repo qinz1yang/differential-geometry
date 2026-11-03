@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SimplyConnectedTarget
-import DifferentialGeometry.Topology.Homotopy.Connectivity
-import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SimplyConnectedTarget
+public import DifferentialGeometry.Topology.Homotopy.Connectivity
+public import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative
-import DifferentialGeometry.Geometry.Comparison.Variation.RadialCurvatureEstimate
-import DifferentialGeometry.Geometry.Curvature.CompactPositive
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative
+public import DifferentialGeometry.Geometry.Comparison.Variation.RadialCurvatureEstimate
+public import DifferentialGeometry.Geometry.Curvature.CompactPositive
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
+public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceCoordinates
-import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceCoordinates
+public import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

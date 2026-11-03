@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisjunctionUniverseLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+public import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisj
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

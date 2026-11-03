@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyDepthExtension
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Calculus.Asymptotics
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyDepthExtension
+public import DifferentialGeometry.Analysis.Calculus.Asymptotics
+
+@[expose] public section
 
 set_option autoImplicit false
 

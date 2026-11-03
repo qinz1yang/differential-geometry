@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
+
+@[expose] public section
 
 noncomputable section
 open Set

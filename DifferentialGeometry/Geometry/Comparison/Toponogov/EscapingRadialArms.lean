@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Geometry.Comparison.Toponogov.FarTriangleAngles
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.FarTriangleAngles
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
+
+@[expose] public section
 
 set_option autoImplicit false
 

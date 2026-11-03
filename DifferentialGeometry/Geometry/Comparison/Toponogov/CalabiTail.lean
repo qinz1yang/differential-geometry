@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Basic.Sign.Basic
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Basic.Sign.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

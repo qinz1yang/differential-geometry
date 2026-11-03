@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexBipyramid
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexBipyramid
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

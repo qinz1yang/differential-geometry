@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionRankStability
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionResolvent
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjection
-import DifferentialGeometry.Analysis.Integration.Integral.Resolvent
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionRankStability
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionResolvent
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjection
+public import DifferentialGeometry.Analysis.Integration.Integral.Resolvent
+
+@[expose] public section
 
 set_option autoImplicit false
 

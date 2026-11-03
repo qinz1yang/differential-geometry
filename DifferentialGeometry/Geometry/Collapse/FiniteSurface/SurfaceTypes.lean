@@ -1,5 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
+module
+
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.TensorProduct
+module
+
+public import Mathlib.Analysis.InnerProductSpace.TensorProduct
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,10 +16,10 @@ namespace TensorProduct
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-private def complexInner (u v : ℂ ⊗[ℝ] H) : ℂ :=
+def complexInner (u v : ℂ ⊗[ℝ] H) : ℂ :=
   (inner ℝ u v : ℂ) - I * (inner ℝ u (I • v) : ℂ)
 
-private theorem complexInner_add_left (u v w : ℂ ⊗[ℝ] H) :
+theorem complexInner_add_left (u v w : ℂ ⊗[ℝ] H) :
     complexInner (u + v) w = complexInner u w + complexInner v w := by
   simp only [complexInner, inner_add_left, ofReal_add]
   ring
@@ -31,7 +36,7 @@ private theorem complexInner_tmul (z w : ℂ) (x y : H) :
       Complex.inner, Complex.mul_re, Complex.mul_im] <;> ring_nf
   all_goals simp
 
-private theorem complexInner_conj_symm (u v : ℂ ⊗[ℝ] H) :
+theorem complexInner_conj_symm (u v : ℂ ⊗[ℝ] H) :
     conj (complexInner v u) = complexInner u v := by
   induction u using TensorProduct.inductionOn with
   | tmul z x =>
@@ -44,7 +49,7 @@ private theorem complexInner_conj_symm (u v : ℂ ⊗[ℝ] H) :
   | add a b ha hb =>
     simp only [complexInner_add_left, complexInner_add_right, map_add, ha, hb]
 
-private theorem complexInner_smul_left (u v : ℂ ⊗[ℝ] H) (c : ℂ) :
+theorem complexInner_smul_left (u v : ℂ ⊗[ℝ] H) (c : ℂ) :
     complexInner (c • u) v = conj c * complexInner u v := by
   induction u using TensorProduct.inductionOn with
   | tmul z x =>
@@ -62,7 +67,7 @@ private theorem complexInner_smul_right (u v : ℂ ⊗[ℝ] H) (c : ℂ) :
   rw [← complexInner_conj_symm, complexInner_smul_left, map_mul, conj_conj,
     complexInner_conj_symm]
 
-private theorem re_complexInner_self (u : ℂ ⊗[ℝ] H) :
+theorem re_complexInner_self (u : ℂ ⊗[ℝ] H) :
     (complexInner u u).re = ‖u‖ ^ 2 := by
   simp only [complexInner, sub_re, ofReal_re, mul_re, I_re, I_im, ofReal_im,
     zero_mul, mul_zero, sub_zero, real_inner_self_eq_norm_sq]

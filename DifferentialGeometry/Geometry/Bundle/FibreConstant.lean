@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

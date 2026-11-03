@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawPrefixFineRecordsPort
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FinitePrefix
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawPrefixFineRecordsPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FinitePrefix
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

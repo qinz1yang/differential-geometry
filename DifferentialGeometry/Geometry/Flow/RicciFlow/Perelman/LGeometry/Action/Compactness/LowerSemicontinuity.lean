@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
-import DifferentialGeometry.Geometry.Operator.Family.Gram.WeakConvergence
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.WeakConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

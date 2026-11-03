@@ -1,5 +1,47 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.Fintype.Sigma
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Matrix.Notation
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -355,7 +397,9 @@ def twistPD {C : CompactCarrier.{u}}
 theorem twistPD_apply {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (p : Torus × EuclideanHalfSpace 1) :
-    twistPD c σ p = c (σ p.1, p.2) := rfl
+    twistPD c σ p = c (σ p.1, p.2) := by
+  rw [twistPD, Diffeomorph.toPartialDiffeomorph.eq_1]
+  rfl
 
 theorem twistPD_source {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
@@ -432,8 +476,12 @@ def retwistPairing : TorusPairing T.cutCarrier where
   rightCollar k := Merge.twistPD (T.pairing.rightCollar k) (σR k)
   left_source k := Merge.twistPD_source _ _ (T.pairing.left_source k)
   right_source k := Merge.twistPD_source _ _ (T.pairing.right_source k)
-  left_zero k t := T.pairing.left_zero k (σL k t)
-  right_zero k t := T.pairing.right_zero k (σR k t)
+  left_zero k t := by
+    rw [Merge.twistPD_apply]
+    exact T.pairing.left_zero k (σL k t)
+  right_zero k t := by
+    rw [Merge.twistPD_apply]
+    exact T.pairing.right_zero k (σR k t)
   reversing k := by
     have h := Merge.reverses_twist (σL k)
       (fun t => Merge.mdifferentiableAt_comp_collar (T.pairing.leftCollar k)
@@ -477,7 +525,9 @@ def retwist : TorusPresentation W where
       p ∈ signedCollarSource
     rw [T.seam_source k]
     exact ⟨fun h => h.2, fun h => ⟨trivial, h⟩⟩
-  seam_zero k t := T.seam_zero k (σL k t)
+  seam_zero k t := by
+    rw [PartialDiffeomorph.trans_apply, Diffeomorph.toPartialDiffeomorph.eq_1]
+    exact T.seam_zero k (σL k t)
   seam_positive k t s hs hs1 := by
     have h := T.seam_positive k (σL k t) s hs hs1
     change T.seam k (σL k t, s) = T.reconstruction (T.pairing.quotientMap
@@ -485,7 +535,12 @@ def retwist : TorusPresentation W where
         halfSpacePoint s hs)))
     rw [Diffeomorph.apply_symm_apply]
     exact h
-  seam_negative k t s hs hs1 := T.seam_negative k (σL k t) s hs hs1
+  seam_negative k t s hs hs1 := by
+    have h := T.seam_negative k (σL k t) s hs hs1
+    rw [PartialDiffeomorph.trans_apply, Diffeomorph.toPartialDiffeomorph.eq_1]
+    change T.seam k (σL k t, s) = T.reconstruction (T.pairing.quotientMap
+      (T.pairing.leftCollar k (σL k t, halfSpacePoint (-s) (neg_nonneg.mpr hs))))
+    exact h
   seam_interior k := fun _ hy => T.seam_interior k hy.1
   seam_disjoint i j hij := (T.seam_disjoint hij).mono (fun _ hy => hy.1) (fun _ hy => hy.1)
   marked_collar := T.marked_collar

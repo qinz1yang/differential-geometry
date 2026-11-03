@@ -1,12 +1,15 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmoothTwo
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmoothTwo
+
+@[expose] public section
 
 set_option autoImplicit false
 

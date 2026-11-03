@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
-import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactHextBoundaryFrameReduction : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {P Q D N : OrientedThreeStage.{u}}
 

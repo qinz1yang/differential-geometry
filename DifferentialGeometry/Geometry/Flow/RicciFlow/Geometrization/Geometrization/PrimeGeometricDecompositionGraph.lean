@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FactorInheritance
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionGraph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.FactorInheritance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.Interfaces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereInstances
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.FactorInheritance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.Interfaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

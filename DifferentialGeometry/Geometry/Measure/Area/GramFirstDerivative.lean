@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
-import DifferentialGeometry.Analysis.Calculus.GramDeterminant
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.GramDeterminant
+
+@[expose] public section
 
 noncomputable section
 

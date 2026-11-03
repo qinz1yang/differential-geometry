@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.TerminalVariation
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.TerminalVariation
+
+@[expose] public section
 
 noncomputable section
 

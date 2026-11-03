@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Maps.SaturatedFaces
+module
+
+public import DifferentialGeometry.Topology.Maps.SaturatedFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter Topology

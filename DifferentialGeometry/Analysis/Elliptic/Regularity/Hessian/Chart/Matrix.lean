@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Invariance
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Invariance
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

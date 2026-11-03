@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
+
+@[expose] public section
 
 /-! # Actual pullback of integral singular cochains -/
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriCollar
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriCollar
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

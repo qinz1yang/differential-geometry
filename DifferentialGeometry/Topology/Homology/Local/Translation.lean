@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Local.Generator
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Generator
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

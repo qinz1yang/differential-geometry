@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.IntrinsicLine
-import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.IntrinsicLine
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

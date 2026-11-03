@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
-import DifferentialGeometry.Geometry.Neck.OrderReduction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
+public import DifferentialGeometry.Geometry.Neck.OrderReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

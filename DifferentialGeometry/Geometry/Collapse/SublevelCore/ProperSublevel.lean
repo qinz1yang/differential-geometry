@@ -1,7 +1,11 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import DifferentialGeometry.Topology.Manifold.RegularDomain
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Topology.Manifold.RegularDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

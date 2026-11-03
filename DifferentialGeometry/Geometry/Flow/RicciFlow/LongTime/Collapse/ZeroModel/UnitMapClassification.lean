@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolution
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.UnitMapClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.SphereInvolutionApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.SphereInvolutionApplications
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

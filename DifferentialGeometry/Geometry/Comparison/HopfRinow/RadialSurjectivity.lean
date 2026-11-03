@@ -1,10 +1,13 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Analysis.Convex.Star
-import Mathlib.Analysis.Convex.PathConnected
-import DifferentialGeometry.Geometry.Exponential.CompactBall
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Analysis.Convex.Star
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Geometry.Exponential.CompactBall
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

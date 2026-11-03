@@ -1,6 +1,10 @@
-import Mathlib.Topology.PartialHomeomorph.Basic
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
+module
+
+public import Mathlib.Topology.PartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
+public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

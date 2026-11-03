@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.AxialClosedGeodesic
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.PeriodicGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.AxialClosedGeodesic
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.PeriodicGeodesic
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff Bundle ENNReal Topology

@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   tensorInnerPointwise tensorPointwiseNorm)
@@ -23,7 +26,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private def retag (g₀ : SmoothRiemannianMetric I M)
+def retag (g₀ : SmoothRiemannianMetric I M)
     {g : SmoothRiemannianMetric I M} (S : SmoothCcTensor g 0 2) :
     SmoothCcTensor g₀ 0 2 where
   toSection := S.toSection
@@ -35,7 +38,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     {g : SmoothRiemannianMetric I M} (S : SmoothCcTensor g 0 2) :
     (retag (I := I) g₀ S).toFun = S.toFun := rfl
 
-private def rhsDiffSection (g_bg g g' g₀ : SmoothRiemannianMetric I M) :
+def rhsDiffSection (g_bg g g' g₀ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 0 2 :=
   retag (I := I) g₀ (deTurckRHSSection (I := I) g_bg g) -
     retag (I := I) g₀ (deTurckRHSSection (I := I) g_bg g')

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

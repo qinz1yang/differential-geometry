@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
+
+@[expose] public section
 
 noncomputable section
 

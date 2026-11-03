@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
+
+@[expose] public section
 
 section
 

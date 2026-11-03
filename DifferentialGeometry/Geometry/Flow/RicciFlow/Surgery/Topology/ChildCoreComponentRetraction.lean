@@ -1,9 +1,12 @@
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreDeformationRetract
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreDeformationRetract
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
+
+@[expose] public section
 
 set_option autoImplicit false
 

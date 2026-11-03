@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
-import DifferentialGeometry.Geometry.Fibration.StageChainRowReorderedInhabitant
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowReorderedInhabitant
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Algebra.GroupWithZero.Indicator
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Algebra.GroupWithZero.Indicator
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure Set Module
 open scoped ENNReal NNReal

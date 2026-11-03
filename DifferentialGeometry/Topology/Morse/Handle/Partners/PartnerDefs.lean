@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Dynamics.OmegaLimit
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Dynamics.OmegaLimit
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+
+@[expose] public section
 
 set_option autoImplicit false
 

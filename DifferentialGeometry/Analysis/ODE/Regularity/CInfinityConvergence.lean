@@ -1,7 +1,11 @@
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
-import DifferentialGeometry.Analysis.ODE.Stability.Tube
+module
+
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
+public import DifferentialGeometry.Analysis.ODE.Stability.Tube
+
+@[expose] public section
 
 set_option autoImplicit false
 

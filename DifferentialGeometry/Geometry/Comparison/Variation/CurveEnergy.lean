@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+
+@[expose] public section
 
 noncomputable section
 

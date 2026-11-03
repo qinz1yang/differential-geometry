@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

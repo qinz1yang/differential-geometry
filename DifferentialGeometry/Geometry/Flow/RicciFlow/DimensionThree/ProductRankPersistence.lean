@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.WarpedProduct
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.IsometryComplete
-import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.WarpedProduct
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.IsometryComplete
+public import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

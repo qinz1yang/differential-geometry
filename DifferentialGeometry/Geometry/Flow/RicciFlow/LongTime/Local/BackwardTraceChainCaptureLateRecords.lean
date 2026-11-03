@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceScalarControlTimeWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceScalarControlTimeWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,11 +25,10 @@ universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-open private ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp ObservedHistory.initialMetric_inner_le_exp_of_normSq_le BackwardPointTrace.apply_point_eq_of_stage_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp ObservedHistory.initialMetric_inner_le_exp_of_normSq_le BackwardPointTrace.apply_point_eq_of_stage_eq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
 
-open private ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (initialMetric_inner_le_exp_of_normSq_le_of_eq_last)
 
 namespace RetainedCoreHistory
 

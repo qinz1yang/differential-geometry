@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainZeroDomains
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainZeroDomains
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import DifferentialGeometry.Geometry.Bundle.Section.SectionBumpExtension
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import DifferentialGeometry.Geometry.Bundle.Section.SectionBumpExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

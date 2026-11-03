@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+
+@[expose] public section
 
 set_option autoImplicit false
 

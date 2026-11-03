@@ -1,6 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedBaseline
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedBaseline
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependent
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,18 +20,18 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleLinearizedLift.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 variable {ι : Type*} [Fintype ι]
 
-private theorem memLp_parameterDrift_high
+theorem memLp_parameterDrift_high
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     MemLp (fun t => AddCircle.parameterDriftOperatorHsPi (ι := ι) g (a₂ t))
       2 (timeMeasure T) :=
   AddCircle.memLp_parameterDriftOperatorHsPi (ι := ι) g (Lp.memLp a₂)
 
-private theorem memLp_parameterDrift_low
+theorem memLp_parameterDrift_low
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
     (Z : (PiLp 2 (fun _ : ι => TensorHs g 0 0 (0 : ℝ))) →L[ℝ]
@@ -38,7 +44,7 @@ private theorem memLp_parameterDrift_low
       (PiLp 2 (fun _ : ι => TensorHs g 0 0 (0 : ℝ)))
       (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ))) Z)
 
-private def affineHeatEquation
+def affineHeatEquation
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
     (A2 : ℝ → (PiLp 2 (fun _ : ι => TensorHs g 0 0 (a + 2))) →L[ℝ]
@@ -54,7 +60,7 @@ private def affineHeatEquation
       (g := g) (r := 0) (s := 0) (by linarith : a + 1 ≤ a + 2)
   ∀ᵐ t ∂timeMeasure T, F t = A2 t (V t) + A1 t (K (V t)) + f₀ t
 
-private def timeH1ToH0
+def timeH1ToH0
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ) :
     timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T →L[ℝ]
       timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ))) T :=
@@ -205,7 +211,7 @@ private theorem parameterDerivativeDuhamelForcing_affineHeatEquation
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι => J) (b₂ t))
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι => P) f₀) (V t) (G t) hw
 
-private def affineHeatLift
+def affineHeatLift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
     (A2 : ℝ → (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) →L[ℝ]
       PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
@@ -216,7 +222,7 @@ private def affineHeatLift
     (FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T) : Prop :=
   affineHeatEquation g ((1 : ℕ) : ℝ) hT A2 A1 fhigh FH ∧ G = timeH1ToH0 g T FH
 
-private def coefficientContractionBound
+def coefficientContractionBound
     {E : Type*} [NormedAddCommGroup E] {T : ℝ}
     (A : ℝ → E) (hA : MemLp A 2 (timeMeasure T)) (C : ℝ≥0) : Prop :=
   (C : ℝ) * (1 + T) + Real.sqrt (1 + T) * ‖hA.toLp A‖ < 1
@@ -299,27 +305,27 @@ private theorem parameterDriftOperator_normalized_compatibility
   rw [← AddCircle.tensorHsInclusion_parameterDriftOperatorHsPi g a₂ v]
   exact hnormalize (AddCircle.parameterDriftOperatorHsPi g a₂ v)
 
-private def lowerCoefficient
+def lowerCoefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ] TensorHs g 0 0 ((1 : ℕ) : ℝ) :=
   tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
 
-private def normalizeZeroPi
+def normalizeZeroPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     (PiLp 2 (fun _ : ι => TensorHs g 0 0 (0 : ℝ))) →L[ℝ]
       PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ)) :=
   ContinuousLinearMap.piLpMap 2 fun _ : ι => tensorHsInclusion
     (g := g) (r := 0) (s := 0) (by norm_num : ((0 : ℕ) : ℝ) ≤ (0 : ℝ))
 
-private def principalOperatorHigh
+def principalOperatorHigh
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ℝ → (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2))) →L[ℝ]
       PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) :=
   fun t => AddCircle.parameterPrincipalOperatorHsPi g (lowerCoefficient g (a₂ t))
 
-private def principalOperatorLow
+def principalOperatorLow
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ℝ → (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 2))) →L[ℝ]
@@ -327,21 +333,21 @@ private def principalOperatorLow
   fun t => (normalizeZeroPi g).comp
     (AddCircle.parameterPrincipalOperatorH0Pi g (lowerCoefficient g (a₂ t)))
 
-private def driftOperatorHigh
+def driftOperatorHigh
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ℝ → (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) →L[ℝ]
       PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) :=
   fun t => AddCircle.parameterDriftOperatorHsPi g (a₂ t)
 
-private def driftOperatorLow
+def driftOperatorLow
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ℝ → (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 1))) →L[ℝ]
       PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ)) :=
   fun t => (normalizeZeroPi g).comp (AddCircle.parameterDriftOperatorH0Pi g (a₂ t))
 
-private def weakParameterEquation
+def weakParameterEquation
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
     (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)

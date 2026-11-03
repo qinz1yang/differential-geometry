@@ -1,8 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusDeckSmooth
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.TorusDeckSmooth
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

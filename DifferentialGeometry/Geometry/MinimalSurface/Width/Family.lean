@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
-import DifferentialGeometry.Topology.LoopSpace.FamilySphere
-import DifferentialGeometry.Topology.LoopSpace.RegularFamily
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
+public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+public import DifferentialGeometry.Topology.LoopSpace.RegularFamily
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,14 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Data.List.FinRange
-import DifferentialGeometry.Topology.Cell.Coordinates
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.Cell.AttachmentFundamentalGroup
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Data.List.FinRange
+public import DifferentialGeometry.Topology.Cell.Coordinates
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+public import DifferentialGeometry.Topology.Cell.AttachmentFundamentalGroup
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrantsSigns
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrantsSigns
+
+@[expose] public section
 
 open Set Topology
 

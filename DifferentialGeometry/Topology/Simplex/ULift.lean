@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

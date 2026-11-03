@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

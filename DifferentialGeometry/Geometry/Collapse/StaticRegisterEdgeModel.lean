@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
+
+@[expose] public section
 
 set_option autoImplicit false
 

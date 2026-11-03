@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeightedCurvatureNormRescaling
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeightedCurvatureNormRescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

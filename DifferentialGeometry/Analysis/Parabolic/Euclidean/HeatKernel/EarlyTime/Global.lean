@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Near
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Near
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Affine.Isometry
-import Mathlib.Algebra.Module.Submodule.Lattice
+module
+
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import Mathlib.Algebra.Module.Submodule.Lattice
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
+
+@[expose] public section
 
 noncomputable section
 

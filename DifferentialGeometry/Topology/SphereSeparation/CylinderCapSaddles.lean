@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.CriticalSeparation
-import DifferentialGeometry.Topology.SphereSeparation.CylinderCapDisplacement
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularLevel.CriticalSeparation
+public import DifferentialGeometry.Topology.SphereSeparation.CylinderCapDisplacement
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

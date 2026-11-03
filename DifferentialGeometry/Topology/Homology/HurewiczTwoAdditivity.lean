@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SquareSphereGenerator
+module
+
+public import DifferentialGeometry.Topology.Homology.SquareSphereGenerator
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+
+@[expose] public section
 
 noncomputable section
 

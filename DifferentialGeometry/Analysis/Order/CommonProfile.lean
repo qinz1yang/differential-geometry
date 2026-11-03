@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 open Filter
 open scoped Topology

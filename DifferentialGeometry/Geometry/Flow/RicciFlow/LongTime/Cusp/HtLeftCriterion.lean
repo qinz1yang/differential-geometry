@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurvivorConfinement
-import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurvivorConfinement
+public import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

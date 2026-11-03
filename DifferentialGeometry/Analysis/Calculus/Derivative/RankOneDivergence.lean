@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Module.BigOperators
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Module.BigOperators
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open scoped BigOperators Topology
 

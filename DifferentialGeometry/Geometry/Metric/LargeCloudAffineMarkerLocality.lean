@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectralSection
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestSubmersion
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectralSection
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestSubmersion
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

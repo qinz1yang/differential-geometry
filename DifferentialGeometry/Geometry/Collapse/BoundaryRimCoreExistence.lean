@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
-import DifferentialGeometry.Geometry.Collapse.BoundaryRimCore
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRimCore
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
+
+@[expose] public section
 
 set_option autoImplicit false
 

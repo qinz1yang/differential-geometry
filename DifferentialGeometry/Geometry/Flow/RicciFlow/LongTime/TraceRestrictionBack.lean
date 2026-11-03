@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestriction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

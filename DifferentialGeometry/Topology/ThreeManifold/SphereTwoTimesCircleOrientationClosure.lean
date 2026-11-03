@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

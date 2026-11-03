@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,9 +27,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance instMeasTangent (x : M) :
+local instance Interior.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance Interior.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
+local instance Interior.instMeasTangent (x : M) :
     MeasurableSpace (TangentSpace I x) := borel _
 private local instance instBorelTangent (x : M) :
     BorelSpace (TangentSpace I x) := ⟨rfl⟩

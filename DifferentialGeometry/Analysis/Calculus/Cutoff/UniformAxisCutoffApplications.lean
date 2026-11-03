@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import DifferentialGeometry.Analysis.Calculus.WeightedAffineCutoff
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import DifferentialGeometry.Analysis.Calculus.WeightedAffineCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

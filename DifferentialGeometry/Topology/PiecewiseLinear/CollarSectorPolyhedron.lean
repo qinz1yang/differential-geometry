@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
+
+@[expose] public section
 
 open Set
 

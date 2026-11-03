@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-import DifferentialGeometry.Analysis.InnerProductSpace.ULift
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.Analysis.InnerProductSpace.ULift
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
-import DifferentialGeometry.Analysis.ODE.IndexForm.NegativeDirection
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+public import DifferentialGeometry.Analysis.ODE.IndexForm.NegativeDirection
+
+@[expose] public section
 
 set_option autoImplicit false
 

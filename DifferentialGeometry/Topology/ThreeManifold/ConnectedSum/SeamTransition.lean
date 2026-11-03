@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

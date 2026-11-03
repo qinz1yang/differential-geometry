@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftCriterion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgerySepWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedNonneg
-import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftCriterion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgerySepWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedNonneg
+public import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

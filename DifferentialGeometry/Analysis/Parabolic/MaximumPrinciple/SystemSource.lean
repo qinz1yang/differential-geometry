@@ -1,20 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Parabolic.MaximumPrinciple.SystemRank
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
-import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Connection.HomBundle.General
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Topology.VectorBundle.HomNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Parabolic.MaximumPrinciple.SystemRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

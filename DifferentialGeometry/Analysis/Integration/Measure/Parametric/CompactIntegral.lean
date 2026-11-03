@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 noncomputable section
 

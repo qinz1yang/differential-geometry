@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+
+@[expose] public section
 
 noncomputable section
 open scoped InnerProductSpace

@@ -1,13 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionFromObservedHistory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.ODE.ScalarThreshold
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionFromObservedHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocallyFiniteSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCellPiercing
+module
+
+public import DifferentialGeometry.Topology.LocallyFiniteSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellPiercing
+
+@[expose] public section
 
 open Set Topology
 

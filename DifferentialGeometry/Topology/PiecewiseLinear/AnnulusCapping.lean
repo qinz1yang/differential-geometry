@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusEuler
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusEuler
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+
+@[expose] public section
 
 open Set Topology
 

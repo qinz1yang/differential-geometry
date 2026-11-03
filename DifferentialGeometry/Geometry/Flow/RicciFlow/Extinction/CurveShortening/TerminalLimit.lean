@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Geometry.Metric.Family.DerivativeBounds
-import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.DerivativeBounds
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
+public import DifferentialGeometry.Topology.UniformConvergence
+
+@[expose] public section
 
 noncomputable section
 

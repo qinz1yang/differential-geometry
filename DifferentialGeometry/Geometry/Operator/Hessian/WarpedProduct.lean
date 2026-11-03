@@ -3,15 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Basic.Real.Sign
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Metric.Cylinder
-import DifferentialGeometry.Geometry.Metric.Evaluation
-import DifferentialGeometry.Geometry.Operator.HessianComposition
-import DifferentialGeometry.Geometry.VectorField.Product
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Hessian
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Hessian
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

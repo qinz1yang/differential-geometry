@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimCircleApplications
-import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
-import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimCircleApplications
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
+public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

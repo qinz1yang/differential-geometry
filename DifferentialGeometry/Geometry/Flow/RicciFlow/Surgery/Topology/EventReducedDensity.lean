@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory
@@ -13,7 +17,7 @@ universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
 
-private local instance : MeasurableSpace P.Carrier := borel P.Carrier
+local instance instMeasurableSpaceEventReducedDensity : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 
 def eventRegularizedC1Density (T d v : ℝ) (p : Q.Carrier) (q : P.Carrier) : ℝ≥0∞ :=

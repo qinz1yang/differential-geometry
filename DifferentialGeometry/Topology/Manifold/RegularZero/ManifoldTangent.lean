@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.ManifoldAtlas
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularZero.ManifoldAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

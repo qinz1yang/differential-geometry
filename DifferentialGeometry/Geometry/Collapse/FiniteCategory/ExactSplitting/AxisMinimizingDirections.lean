@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 set_option autoImplicit false
 

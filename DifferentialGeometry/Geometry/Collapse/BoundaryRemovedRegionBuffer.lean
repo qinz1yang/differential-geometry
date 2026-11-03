@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-import DifferentialGeometry.Topology.MetricSpace.BoundaryNeighbourhood
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
+public import DifferentialGeometry.Topology.MetricSpace.BoundaryNeighbourhood
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
+
+@[expose] public section
 
 open Set Topology
 

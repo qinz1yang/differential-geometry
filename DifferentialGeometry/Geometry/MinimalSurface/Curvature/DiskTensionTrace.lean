@@ -1,8 +1,10 @@
-import Mathlib.LinearAlgebra.Basis.SMul
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvature
+module
+
+public import Mathlib.LinearAlgebra.Basis.SMul
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Mathlib.Topology.Connected.PathConnected
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.Connected.PathConnectedExhaustion
+module
+
+public import Mathlib.Topology.Connected.PathConnected
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Topology.Connected.PathConnectedExhaustion
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 

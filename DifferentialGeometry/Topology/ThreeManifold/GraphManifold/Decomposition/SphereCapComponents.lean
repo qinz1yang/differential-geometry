@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOwnership
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCarrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOwnership
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -210,7 +214,7 @@ theorem sphereCapComponentSet_connected (j : Fin D.count) :
 def sphereCapComponentOpen (j : Fin D.count) : Opens B.sphereCapCarrier.Carrier :=
   ⟨B.sphereCapComponentSet D j, B.sphereCapComponentSet_open D j⟩
 
-private theorem sphereCapComponentInterior_connected (j : Fin D.count) :
+theorem sphereCapComponentInterior_connected (j : Fin D.count) :
     ConnectedSpace (B.sphereCapCarrier.pieceInterior (B.sphereCapComponentOpen D j)) := by
   let K := B.sphereCapCarrier
   let U := B.sphereCapComponentOpen D j

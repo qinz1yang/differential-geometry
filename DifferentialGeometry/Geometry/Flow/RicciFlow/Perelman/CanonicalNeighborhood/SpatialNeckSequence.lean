@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckAnnulus
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSeparation
-import DifferentialGeometry.Topology.Connected.FrontierChain
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
-import DifferentialGeometry.Topology.Order.Iteration
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckAnnulus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSeparation
+public import DifferentialGeometry.Topology.Connected.FrontierChain
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
+public import DifferentialGeometry.Topology.Order.Iteration
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,13 @@
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Order.Bounds.Lattice
-import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
-import Mathlib.Algebra.Order.Group.Defs
-import Mathlib.Algebra.Order.Monoid.WithTop
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Group.Defs
+public import Mathlib.Algebra.Order.Monoid.WithTop
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 namespace WithTop
 

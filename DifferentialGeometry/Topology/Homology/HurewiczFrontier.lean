@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
-import DifferentialGeometry.Topology.LoopSpace.HigherConnectivity
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+public import DifferentialGeometry.Topology.Homology.SphereHurewicz
+public import DifferentialGeometry.Topology.LoopSpace.HigherConnectivity
+
+@[expose] public section
 
 noncomputable section
 

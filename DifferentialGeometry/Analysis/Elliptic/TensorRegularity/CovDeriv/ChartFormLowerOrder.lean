@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

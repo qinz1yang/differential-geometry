@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannLine
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HorosphereHessianZero
-import DifferentialGeometry.Analysis.Convex.Affine
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannLine
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HorosphereHessianZero
+public import DifferentialGeometry.Analysis.Convex.Affine
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

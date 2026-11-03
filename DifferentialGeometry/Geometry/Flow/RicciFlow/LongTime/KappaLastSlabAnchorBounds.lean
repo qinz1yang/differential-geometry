@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabScalarComparison
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabScalarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

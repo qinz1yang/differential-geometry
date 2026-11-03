@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
-import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
-import DifferentialGeometry.Geometry.Measure.UniversalCoverCollapse
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
+public import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
+public import DifferentialGeometry.Geometry.Measure.UniversalCoverCollapse
+
+@[expose] public section
 
 noncomputable section
 

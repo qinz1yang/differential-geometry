@@ -1,7 +1,11 @@
-import Mathlib.Topology.Instances.AddCircle.Real
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Analysis.Normed.Group.Quotient
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Analysis.Normed.Group.Quotient
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 noncomputable section
 

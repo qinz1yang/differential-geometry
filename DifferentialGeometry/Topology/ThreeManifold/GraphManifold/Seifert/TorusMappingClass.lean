@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
-import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+
+@[expose] public section
 
 set_option autoImplicit false
 

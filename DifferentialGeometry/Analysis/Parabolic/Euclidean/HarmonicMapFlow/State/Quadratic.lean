@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Weighted
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Weighted
+
+@[expose] public section
 
 noncomputable section
 

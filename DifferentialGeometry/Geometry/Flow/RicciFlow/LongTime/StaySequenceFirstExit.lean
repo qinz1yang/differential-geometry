@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StayPrefixFirstExit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StayPrefixFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

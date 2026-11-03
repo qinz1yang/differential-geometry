@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThreshold
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThreshold
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 section
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
+public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Geometry.Manifold.Notation
-import DifferentialGeometry.Analysis.Calculus.Transversality
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Geometry.Manifold.Notation
+public import DifferentialGeometry.Analysis.Calculus.Transversality
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.Defs
+module
+
+public import Mathlib.Topology.MetricSpace.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

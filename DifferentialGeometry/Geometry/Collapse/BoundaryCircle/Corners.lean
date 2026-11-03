@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimChoiceApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCuspReduction
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimCorner
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCuspReduction
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimCorner
+
+@[expose] public section
 
 set_option autoImplicit false
 

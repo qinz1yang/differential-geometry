@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.Multilinear.Basis
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.Real.Sqrt
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Multilinear.Basis
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Real.Sqrt
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
+
+@[expose] public section
 
 noncomputable section
 

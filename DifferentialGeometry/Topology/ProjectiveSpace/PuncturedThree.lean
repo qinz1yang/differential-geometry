@@ -1,8 +1,45 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.GroupTheory.GroupAction.SubMulAction
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
-import Mathlib.Analysis.Convolution
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.GroupTheory.GroupAction.SubMulAction
+public import DifferentialGeometry.Topology.ProjectiveSpace.Real
+public import Mathlib.Analysis.Convolution
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,13 +49,13 @@ open Set
 
 namespace DifferentialGeometry
 
-private noncomputable def realProjectiveThreeSplit :
+noncomputable def realProjectiveThreeSplit :
     EuclideanSpace Real (Fin 4) ≃L[Real]
       EuclideanSpace Real (Fin 3) × EuclideanSpace Real (Fin 1) := by
   simpa only [Nat.reduceAdd] using
     (EuclideanSpace.finAddEquivProd (𝕜 := Real) (n := 3) (m := 1))
 
-private def realProjectiveThreeScalarLine
+def realProjectiveThreeScalarLine
     (t : Real) : EuclideanSpace Real (Fin 1) :=
   WithLp.toLp 2 (fun _ => t)
 
@@ -46,14 +83,14 @@ private theorem realProjectiveThreeScalarLine_continuous :
     (β := fun _ : Fin 1 => Real)).comp
       (continuous_pi fun _ => continuous_id)
 
-private def twoSphereProdRealVector
+def twoSphereProdRealVector
     (x : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     EuclideanSpace Real (Fin 4) :=
   realProjectiveThreeSplit.symm
     (x.1.1, realProjectiveThreeScalarLine x.2)
 
-private theorem twoSphereProdRealVector_ne_zero
+theorem twoSphereProdRealVector_ne_zero
     (x : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     twoSphereProdRealVector x ≠ 0 := by
@@ -84,13 +121,13 @@ private theorem twoSphereProdRealVector_neg
     fin_cases i
     simp [realProjectiveThreeScalarLine_apply]
 
-private def twoSphereProdRealNonzeroVector
+def twoSphereProdRealNonzeroVector
     (x : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     ({0}ᶜ : Set (EuclideanSpace Real (Fin 4))) :=
   ⟨twoSphereProdRealVector x, twoSphereProdRealVector_ne_zero x⟩
 
-private noncomputable def twoSphereProdRealToThreeSphere
+noncomputable def twoSphereProdRealToThreeSphere
     (x : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1 :=
@@ -149,11 +186,11 @@ private theorem twoSphereProdRealToThreeSphere_neg
     twoSphereProdRealToThreeSphere_coe]
   simp
 
-private abbrev ThreeSphereWithNonzeroFirst :=
+abbrev ThreeSphereWithNonzeroFirst :=
   {z : Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1 //
     (realProjectiveThreeSplit z.1).1 ≠ 0}
 
-private def twoSphereProdRealToThreeSphereWithNonzeroFirst
+def twoSphereProdRealToThreeSphereWithNonzeroFirst
     (x : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     ThreeSphereWithNonzeroFirst :=
@@ -164,16 +201,16 @@ private def twoSphereProdRealToThreeSphereWithNonzeroFirst
         (norm_ne_zero_iff.mpr (twoSphereProdRealVector_ne_zero x)))
       (ne_zero_of_mem_unit_sphere x.1)⟩
 
-private theorem twoSphereProdRealToThreeSphereWithNonzeroFirst_continuous :
+theorem twoSphereProdRealToThreeSphereWithNonzeroFirst_continuous :
     Continuous twoSphereProdRealToThreeSphereWithNonzeroFirst :=
   twoSphereProdRealToThreeSphere_continuous.subtype_mk _
 
-private def threeSphereFirstNonzeroVector
+def threeSphereFirstNonzeroVector
     (z : ThreeSphereWithNonzeroFirst) :
     ({0}ᶜ : Set (EuclideanSpace Real (Fin 3))) :=
   ⟨(realProjectiveThreeSplit z.1.1).1, z.2⟩
 
-private noncomputable def threeSphereWithNonzeroFirstToTwoSphereProdReal
+noncomputable def threeSphereWithNonzeroFirstToTwoSphereProdReal
     (z : ThreeSphereWithNonzeroFirst) :
     Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real :=
   ((homeomorphUnitSphereProd (EuclideanSpace Real (Fin 3))
@@ -197,7 +234,7 @@ private theorem threeSphereFirstNonzeroVector_continuous :
     (realProjectiveThreeSplit.continuous.comp
       (continuous_subtype_val.comp continuous_subtype_val))
 
-private theorem threeSphereWithNonzeroFirstToTwoSphereProdReal_continuous :
+theorem threeSphereWithNonzeroFirstToTwoSphereProdReal_continuous :
     Continuous threeSphereWithNonzeroFirstToTwoSphereProdReal := by
   apply Continuous.prodMk
   · exact continuous_fst.comp
@@ -219,7 +256,7 @@ private theorem threeSphereWithNonzeroFirstToTwoSphereProdReal_continuous :
     exact hsecond.div₀ hfirst.norm fun z =>
       norm_ne_zero_iff.mpr z.2
 
-private theorem threeSphereWithNonzeroFirstToTwoSphereProdReal_left_inv
+theorem threeSphereWithNonzeroFirstToTwoSphereProdReal_left_inv
     (x : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     threeSphereWithNonzeroFirstToTwoSphereProdReal
@@ -253,7 +290,7 @@ private theorem threeSphereWithNonzeroFirstToTwoSphereProdReal_left_inv
       mul_one]
     exact mul_div_cancel_left₀ x.2 ha.ne'
 
-private theorem twoSphereProdRealToThreeSphereWithNonzeroFirst_right_inv
+theorem twoSphereProdRealToThreeSphereWithNonzeroFirst_right_inv
     (z : ThreeSphereWithNonzeroFirst) :
     twoSphereProdRealToThreeSphereWithNonzeroFirst
       (threeSphereWithNonzeroFirstToTwoSphereProdReal z) = z := by
@@ -286,7 +323,7 @@ private theorem twoSphereProdRealToThreeSphereWithNonzeroFirst_right_inv
     NormedSpace.normalize_eq_self_of_norm_eq_one]
   exact norm_eq_of_mem_sphere z.1
 
-private noncomputable def twoSphereProdRealHomeomorphCoordinateComplement :
+noncomputable def twoSphereProdRealHomeomorphCoordinateComplement :
     Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real ≃ₜ
       ThreeSphereWithNonzeroFirst where
   toFun := twoSphereProdRealToThreeSphereWithNonzeroFirst
@@ -298,7 +335,7 @@ private noncomputable def twoSphereProdRealHomeomorphCoordinateComplement :
   continuous_invFun :=
     threeSphereWithNonzeroFirstToTwoSphereProdReal_continuous
 
-private noncomputable def realProjectiveThreeNorthVector :
+noncomputable def realProjectiveThreeNorthVector :
     EuclideanSpace Real (Fin 4) :=
   realProjectiveThreeSplit.symm
     (0, realProjectiveThreeScalarLine 1)
@@ -317,7 +354,7 @@ private theorem realProjectiveThreeNorthVector_ne_zero :
     (fun w : EuclideanSpace Real (Fin 1) => w 0) hsecond
   norm_num [realProjectiveThreeScalarLine_apply] at hone
 
-private noncomputable def realProjectiveThreeNorthPole :
+noncomputable def realProjectiveThreeNorthPole :
     Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1 :=
   ⟨NormedSpace.normalize realProjectiveThreeNorthVector, by
     rw [mem_sphere_zero_iff_norm]
@@ -441,7 +478,7 @@ theorem isOpen_threeSphereAwayFromRealProjectivePuncture :
   exact isOpen_compl_singleton.preimage
     realProjectiveSpaceQuotientMap_isOpenQuotientMap.continuous
 
-private theorem mem_threeSphereAwayFromRealProjectivePuncture_iff_split_fst_ne_zero
+theorem mem_threeSphereAwayFromRealProjectivePuncture_iff_split_fst_ne_zero
     (z : Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1) :
     z ∈ threeSphereAwayFromRealProjectivePuncture ↔
       (realProjectiveThreeSplit z.1).1 ≠ 0 := by
@@ -464,14 +501,14 @@ private theorem mem_threeSphereAwayFromRealProjectivePuncture_iff_split_fst_ne_z
     · exact Or.inl hquot
     · exact Or.inr (Subtype.ext hquot)
 
-private def realProjectivePuncturePreimageToCoordinateComplement
+def realProjectivePuncturePreimageToCoordinateComplement
     (z : threeSphereAwayFromRealProjectivePuncture) :
     ThreeSphereWithNonzeroFirst :=
   ⟨z.1,
     (mem_threeSphereAwayFromRealProjectivePuncture_iff_split_fst_ne_zero
       z.1).mp z.2⟩
 
-private theorem realProjectivePuncturePreimageToCoordinateComplement_continuous :
+theorem realProjectivePuncturePreimageToCoordinateComplement_continuous :
     Continuous realProjectivePuncturePreimageToCoordinateComplement :=
   continuous_subtype_val.subtype_mk _
 
@@ -522,12 +559,12 @@ def threeSphereAwayFromRealProjectivePunctureQuotientMap
     ThreeSphereAwayFromRealProjectivePunctureQuotient :=
   Quotient.mk'' z
 
-private def threeSphereAwayFromRealProjectivePunctureToPuncturedSpace
+def threeSphereAwayFromRealProjectivePunctureToPuncturedSpace
     (z : threeSphereAwayFromRealProjectivePuncture) :
     PuncturedRealProjectiveThreeSpace :=
   ⟨realProjectiveSpaceQuotientMap z.1, z.2⟩
 
-private theorem threeSphereAwayFromRealProjectivePunctureToPuncturedSpace_respects
+theorem threeSphereAwayFromRealProjectivePunctureToPuncturedSpace_respects
     {x y : threeSphereAwayFromRealProjectivePuncture}
     (hxy : MulAction.orbitRel
       (realProjectiveSpaceAntipodalGroup
@@ -540,7 +577,7 @@ private theorem threeSphereAwayFromRealProjectivePunctureToPuncturedSpace_respec
   rw [SubMulAction.orbitRel_of_subMul] at hxy
   exact hxy
 
-private def threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace :
+def threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace :
     ThreeSphereAwayFromRealProjectivePunctureQuotient →
       PuncturedRealProjectiveThreeSpace :=
   Quotient.lift
@@ -548,14 +585,14 @@ private def threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace :
     (fun _ _ hxy =>
       threeSphereAwayFromRealProjectivePunctureToPuncturedSpace_respects hxy)
 
-private theorem threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace_continuous :
+theorem threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace_continuous :
     Continuous
       threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace := by
   apply Continuous.quotient_lift
   exact (realProjectiveSpaceQuotientMap_isOpenQuotientMap.continuous.comp
     continuous_subtype_val).subtype_mk _
 
-private theorem threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace_bijective :
+theorem threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace_bijective :
     Function.Bijective
       threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace := by
   constructor
@@ -596,7 +633,7 @@ private theorem threeSphereAwayFromRealProjectivePunctureToPuncturedSpace_isOpen
       isOpen_threeSphereAwayFromRealProjectivePuncture.isOpenMap_subtype_val
   exact hopen.codRestrict _
 
-private theorem threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace_isOpenMap :
+theorem threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace_isOpenMap :
     IsOpenMap
       threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace := by
   apply IsOpenMap.of_comp

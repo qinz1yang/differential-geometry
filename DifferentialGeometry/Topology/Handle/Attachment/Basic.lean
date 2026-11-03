@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.Handle.Basic
+module
+
+public import DifferentialGeometry.Topology.Attachment.Union
+public import DifferentialGeometry.Topology.Handle.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 
@@ -7,7 +11,7 @@ universe u v
 
 open Set
 
-private theorem range_attachingInclusion_of_disjoint {k l : ℕ} {Y : Type v} {X₀ : Set Y}
+theorem range_attachingInclusion_of_disjoint {k l : ℕ} {Y : Type v} {X₀ : Set Y}
     (c : StandardHandle k l → Y)
     (hmeet : Disjoint (c '' (Set.univ \ attachingRegion k l)) X₀) :
     ∀ d : StandardHandle k l, c d ∈ X₀ → d ∈ Set.range (attachingInclusion k l) := by

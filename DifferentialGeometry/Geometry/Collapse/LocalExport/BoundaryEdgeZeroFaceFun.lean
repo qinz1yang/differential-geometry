@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
-import DifferentialGeometry.Topology.Proper.SignedFunction
-import DifferentialGeometry.Topology.Connected.DomainTrichotomy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+public import DifferentialGeometry.Topology.Proper.SignedFunction
+public import DifferentialGeometry.Topology.Connected.DomainTrichotomy
+
+@[expose] public section
 
 set_option autoImplicit false
 

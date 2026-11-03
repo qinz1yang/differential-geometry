@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

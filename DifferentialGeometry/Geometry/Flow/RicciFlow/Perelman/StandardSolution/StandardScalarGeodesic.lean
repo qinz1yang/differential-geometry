@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarEscape
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarEscape
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,15 +12,15 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardScalarGeodesic.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_standard_high_scalar_geodesic_tail
     {tau : ℝ} (htau : 0 < tau) (B : ℝ) :
     ∃ C r : ℝ, 0 < C ∧ 0 < r ∧ ∀ (S : PartialStandardSolution) (t : ℝ),
-      t ∈ S.domain → tau ≤ t → t < 1 → ∀ p y : E3,
+      t ∈ S.domain → tau ≤ t → t < 1 → ∀ p y : StandardScalarGeodesic.E3,
         metricScalarAt (S.metric t) p ≤ B → C < metricScalarAt (S.metric t) y →
         let L := (riemannianEDistOf (S.metric t) p y).toReal
-        ∃ (gamma : ℝ → E3) (s : ℝ), s ∈ Ico 0 L ∧
+        ∃ (gamma : ℝ → StandardScalarGeodesic.E3) (s : ℝ), s ∈ Ico 0 L ∧
           gamma 0 = p ∧ gamma L = y ∧ ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ gamma ∧
           (∀ u, DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesicAt
             (S.metric t) gamma u) ∧
@@ -61,12 +65,12 @@ theorem exists_standard_high_scalar_geodesic_tail
   exact (not_lt_of_ge hb) ((le_max_right B C).trans_lt hy)
 
 theorem exists_standard_scalar_level_sequence_of_bounded_anchor
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point target : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point target : ℕ → StandardScalarGeodesic.E3)
     {tau A B : ℝ} (htau : 0 < tau) (hAB : A ≤ B)
     (htime : ∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     (hbase : ∀ i, metricScalarAt ((S i).metric (time i)) (point i) ≤ A)
     (hblow : Tendsto (fun i => metricScalarAt ((S i).metric (time i)) (target i)) atTop atTop) :
-    ∃ (k : ℕ → ℕ) (q : ℕ → E3) (r : ℝ), StrictMono k ∧ 0 < r ∧
+    ∃ (k : ℕ → ℕ) (q : ℕ → StandardScalarGeodesic.E3) (r : ℝ), StrictMono k ∧ 0 < r ∧
       (∀ i, metricScalarAt ((S (k i)).metric (time (k i))) (q i) = B) ∧
       (∀ i, r < (riemannianEDistOf ((S (k i)).metric (time (k i))) (q i) (target (k i))).toReal ∧
         (riemannianEDistOf ((S (k i)).metric (time (k i))) (q i) (target (k i))).toReal ≤
@@ -93,13 +97,13 @@ theorem exists_standard_scalar_level_sequence_of_bounded_anchor
   exact ⟨hremain i, by linarith [(hs i).1]⟩
 
 theorem exists_standard_scalar_level_radius_escape
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point target : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point target : ℕ → StandardScalarGeodesic.E3)
     {tau A B D : ℝ} (htau : 0 < tau) (hAB : A ≤ B) (hD : 0 ≤ D)
     (htime : ∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     (hbase : ∀ i, metricScalarAt ((S i).metric (time i)) (point i) ≤ A)
     (hdist : ∀ i, (riemannianEDistOf ((S i).metric (time i)) (point i) (target i)).toReal ≤ D)
     (hblow : Tendsto (fun i => metricScalarAt ((S i).metric (time i)) (target i)) atTop atTop) :
-    ∃ (ind : ℕ → ℕ) (q y : ℕ → E3) (R : ℝ), StrictMono ind ∧ 0 < R ∧
+    ∃ (ind : ℕ → ℕ) (q y : ℕ → StandardScalarGeodesic.E3) (R : ℝ), StrictMono ind ∧ 0 < R ∧
       (∀ i, metricScalarAt ((S (ind i)).metric (time (ind i))) (q i) = B) ∧
       (∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ,
         ∀ᶠ i in atTop, ∀ z ∈ riemannianClosedBallOf ((S (ind i)).metric (time (ind i))) (q i) r,

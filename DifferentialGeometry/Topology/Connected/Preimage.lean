@@ -1,8 +1,12 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
+
+@[expose] public section
 
 open Set Topology
 

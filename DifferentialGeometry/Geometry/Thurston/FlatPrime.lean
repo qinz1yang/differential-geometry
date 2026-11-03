@@ -1,5 +1,58 @@
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import DifferentialGeometry.Geometry.Exponential.RadialFlat
+public import DifferentialGeometry.Topology.Covering.RegionDescent
+public import DifferentialGeometry.Topology.Covering.SphereLifts
+public import DifferentialGeometry.Topology.FiberBundle.Separation
+public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+public import DifferentialGeometry.Topology.SphereSeparation.Innermost
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 

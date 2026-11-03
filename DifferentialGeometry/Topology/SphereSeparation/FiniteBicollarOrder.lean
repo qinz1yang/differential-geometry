@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarAxialOrder
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceOrder
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarAxialOrder
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

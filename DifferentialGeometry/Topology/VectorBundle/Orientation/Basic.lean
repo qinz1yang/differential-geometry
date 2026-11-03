@@ -1,6 +1,10 @@
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import Mathlib.Topology.VectorBundle.Constructions
-import Mathlib.LinearAlgebra.Orientation
+module
+
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import Mathlib.Topology.VectorBundle.Constructions
+public import Mathlib.LinearAlgebra.Orientation
+
+@[expose] public section
 
 open Set Bundle
 open scoped Topology

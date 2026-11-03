@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Geometry.Curvature.Sections.Trace
-import DifferentialGeometry.Geometry.Metric.Family.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

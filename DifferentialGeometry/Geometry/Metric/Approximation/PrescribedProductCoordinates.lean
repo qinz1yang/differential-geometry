@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+@[expose] public section
 
 open Set Metric
 

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
-import DifferentialGeometry.Analysis.Integration.Lp.Steklov
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+public import DifferentialGeometry.Analysis.Integration.Lp.Steklov
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+
+@[expose] public section
 
 noncomputable section
 

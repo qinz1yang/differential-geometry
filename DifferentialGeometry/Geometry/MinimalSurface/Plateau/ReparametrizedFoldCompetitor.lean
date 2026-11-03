@@ -1,6 +1,62 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeam
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngine
-import DifferentialGeometry.Geometry.MinimalSurface.ConormalScaling
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeam
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngine
+public import DifferentialGeometry.Geometry.MinimalSurface.ConormalScaling
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.DedekindDomain.Basic
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -27,7 +83,9 @@ def homPD (c : ℝ) (hc : c ≠ 0) : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ,
 theorem homPD_apply (c : ℝ) (hc : c ≠ 0) (z : ℂ) : (homPD c hc : ℂ → ℂ) z = (c : ℂ) * z :=
   homCLE_apply c hc z
 
-theorem homPD_source (c : ℝ) (hc : c ≠ 0) : (homPD c hc).source = univ := rfl
+theorem homPD_source (c : ℝ) (hc : c ≠ 0) : (homPD c hc).source = univ := by
+  ext x
+  rfl
 
 private theorem inv_smul_closedHalfDisk {p R c : ℝ} (hc : 0 < c) :
     c⁻¹ • closedHalfDisk p R = closedHalfDisk (p / c) (R / c) := by

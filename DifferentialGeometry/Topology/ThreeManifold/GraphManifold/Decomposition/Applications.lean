@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfRimProduct
+module
+
+public import DifferentialGeometry.Geometry.Collapse.GraphManifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

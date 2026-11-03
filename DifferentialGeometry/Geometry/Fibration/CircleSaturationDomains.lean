@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSaturationOnDomains
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleSaturationOnDomains
+
+@[expose] public section
 
 set_option autoImplicit false
 

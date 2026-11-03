@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Quadrant
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Quadrant
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

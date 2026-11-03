@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Zassenhaus
-import DifferentialGeometry.Topology.Algebra.Group.CosetGrowth
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Zassenhaus
+public import DifferentialGeometry.Topology.Algebra.Group.CosetGrowth
+
+@[expose] public section
 
 noncomputable section
 

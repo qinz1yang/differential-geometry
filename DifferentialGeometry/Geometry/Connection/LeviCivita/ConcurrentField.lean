@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
-import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
-import DifferentialGeometry.Geometry.Comparison.ScaledPairedChart
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
+public import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

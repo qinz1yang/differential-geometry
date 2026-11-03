@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedRegions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeedUniformContracts
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedRegions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeedUniformContracts
+
+@[expose] public section
 
 set_option autoImplicit false
 

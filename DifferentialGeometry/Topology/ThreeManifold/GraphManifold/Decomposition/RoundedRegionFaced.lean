@@ -1,4 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+import all DifferentialGeometry.Topology.Attachment.CappingComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

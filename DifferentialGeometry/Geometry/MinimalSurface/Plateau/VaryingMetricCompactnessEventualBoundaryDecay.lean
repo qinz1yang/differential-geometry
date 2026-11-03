@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgue
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CoveringLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessBoundaryDecay
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessMonotoneLift
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgue
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CoveringLift
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessBoundaryDecay
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessMonotoneLift
+public import DifferentialGeometry.Topology.Circle.Lift
+
+@[expose] public section
 
 set_option autoImplicit false
 

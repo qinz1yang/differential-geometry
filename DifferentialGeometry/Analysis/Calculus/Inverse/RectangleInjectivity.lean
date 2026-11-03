@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Topology.Compactness.UniformBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Topology.Compactness.UniformBounds
+
+@[expose] public section
 
 open Set Filter Topology
 

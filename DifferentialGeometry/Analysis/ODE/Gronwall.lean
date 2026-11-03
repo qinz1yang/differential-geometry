@@ -1,6 +1,10 @@
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Order.Interval.Set.WithBotTop
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Order.Interval.Set.WithBotTop
+
+@[expose] public section
 
 set_option autoImplicit false
 

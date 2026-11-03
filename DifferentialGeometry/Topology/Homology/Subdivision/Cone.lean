@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.AlgebraicTopology.SingularHomology.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
-import DifferentialGeometry.Topology.Homology.Subdivision.AffineSimplex
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Basic
+public import DifferentialGeometry.Topology.Homology.Subdivision.AffineSimplex
+
+@[expose] public section
 
 set_option autoImplicit false
 

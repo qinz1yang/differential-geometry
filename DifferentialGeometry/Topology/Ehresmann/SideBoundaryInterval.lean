@@ -1,11 +1,16 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import DifferentialGeometry.Topology.Ehresmann.BandMargin
-import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Analysis.Calculus.SmoothSign
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Topology.Ehresmann.BandMargin
+public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Analysis.Calculus.SmoothSign
+public import DifferentialGeometry.Topology.Ehresmann.HorizontalLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

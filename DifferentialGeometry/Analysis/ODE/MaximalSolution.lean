@@ -1,10 +1,14 @@
-import Mathlib.Order.Zorn
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
-import DifferentialGeometry.Analysis.ODE.Uniqueness
-import DifferentialGeometry.Topology.Order.Interval
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
+
+public import Mathlib.Order.Zorn
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
+public import DifferentialGeometry.Analysis.ODE.Uniqueness
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+
+@[expose] public section
 
 noncomputable section
 

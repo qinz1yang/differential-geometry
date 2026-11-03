@@ -1,23 +1,12 @@
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.FiniteRegularity
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Distance
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
-import DifferentialGeometry.Topology.Equicontinuity
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Distance
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
+
+@[expose] public section
 
 set_option autoImplicit false
 

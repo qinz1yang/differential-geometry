@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+module
+
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+
+@[expose] public section
 
 noncomputable section
 

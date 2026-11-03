@@ -1,10 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.CoverRefinement
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Relative
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.CoverRefinement
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

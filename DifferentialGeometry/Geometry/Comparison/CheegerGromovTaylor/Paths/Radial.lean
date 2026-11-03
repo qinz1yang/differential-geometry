@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.ExponentialLift
-import DifferentialGeometry.Geometry.Exponential.RadialPath
-import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.ExponentialLift
+public import DifferentialGeometry.Geometry.Exponential.RadialPath
+public import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +34,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-private noncomputable def flatTime (t : Real) : Real :=
+noncomputable def flatTime (t : Real) : Real :=
   Real.smoothTransition (3 * t - 1)
 
 private theorem flatTime_zero : flatTime 0 = 0 := by

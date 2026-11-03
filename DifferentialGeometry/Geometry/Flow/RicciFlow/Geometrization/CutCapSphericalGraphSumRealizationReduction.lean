@@ -1,9 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentRealizationReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceSpanningTree
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalGraphSumRealizationReduction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalGraphSumRealizationReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

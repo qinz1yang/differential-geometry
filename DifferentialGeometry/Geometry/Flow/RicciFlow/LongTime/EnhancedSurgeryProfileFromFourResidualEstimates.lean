@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromFiveResidualEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromFiveResidualEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

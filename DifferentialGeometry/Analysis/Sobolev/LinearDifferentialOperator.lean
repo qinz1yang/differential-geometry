@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+
+@[expose] public section
 
 noncomputable section
 

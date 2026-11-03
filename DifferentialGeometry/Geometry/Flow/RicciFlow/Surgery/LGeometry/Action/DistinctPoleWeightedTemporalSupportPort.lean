@@ -1,11 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ControlledPolePhysicalSupportPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSupportBranchesPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.ClockBarrier
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ControlledPolePhysicalSupportPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSupportBranchesPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.ClockBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

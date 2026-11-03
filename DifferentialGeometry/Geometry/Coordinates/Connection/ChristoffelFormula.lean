@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import DifferentialGeometry.Analysis.Calculus.FiniteDimensional
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

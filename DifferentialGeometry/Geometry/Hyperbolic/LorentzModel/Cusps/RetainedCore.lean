@@ -1,14 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
-import DifferentialGeometry.Topology.Diffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.Handle.TorusBoundaryTori
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBoundary
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
+public import DifferentialGeometry.Topology.Handle.TorusBoundaryTori
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,7 +18,7 @@ open ProjectiveOrthogonalGroup (PO)
 open Hyperbolic (HUpper)
 open CuspCrossSections (endStabilizer)
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance RetainedCore.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
 variable {Γ : Subgroup (PO (2 + 1) 1)} [DiscreteTopology Γ]
@@ -36,12 +33,12 @@ local notation "S" ξ =>
     (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton (Subtype.val ξ))) (HUpper (2 + 1)))) ''
       Busemann.horosphere (Subtype.val ξ) (D.level ξ)
 
-private local instance (ξ : D.centers) :
+local instance RetainedCore.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper (ξ : D.centers) :
     IsCancelSMul (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val)) (HUpper (2 + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2)
     (show endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val) ≤ Γ from inf_le_left)
 
-private local instance (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
+local instance RetainedCore.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
   D.horosphereQuotientChartedSpace hΓ ξ
 
 theorem exists_boundaryTori_cylindricalCore_image

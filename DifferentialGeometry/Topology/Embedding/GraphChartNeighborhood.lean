@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
+public import DifferentialGeometry.Topology.Embedding.Lift
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
+
+@[expose] public section
 
 open Set Manifold Metric Filter Topology
 open scoped Manifold ContDiff

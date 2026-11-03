@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.SmallExponentLocalBoundedness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.SmallExponentLocalBoundedness
+
+@[expose] public section
 
 set_option autoImplicit false
 

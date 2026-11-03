@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+
+@[expose] public section
 
 set_option autoImplicit false
 

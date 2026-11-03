@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyDepthExtension
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyDepthExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

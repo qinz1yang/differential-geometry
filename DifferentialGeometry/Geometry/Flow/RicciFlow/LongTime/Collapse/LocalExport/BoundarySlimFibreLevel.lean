@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelAdjusted
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimLevelAdjusted
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimLevelAdjusted
+
+@[expose] public section
 
 set_option autoImplicit false
 

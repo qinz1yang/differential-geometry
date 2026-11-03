@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+
+@[expose] public section
 
 set_option autoImplicit false
 

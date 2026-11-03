@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -233,12 +237,12 @@ theorem mem_ballInner_iff {n : ℕ} {r R : ℝ} {z : ballOpens n r} :
   change (z : EuclideanSpace ℝ (Fin n)) ∈ ball (0 : EuclideanSpace ℝ (Fin n)) R ↔ _
   rw [mem_ball, dist_zero_right]
 
-private instance ballOpensChartedSpace (n : ℕ) (r : ℝ) :
+instance ballOpensChartedSpace (n : ℕ) (r : ℝ) :
     ChartedSpace (EuclideanSpace ℝ (Fin n)) (ballOpens n r) :=
   TopologicalSpace.Opens.instChartedSpace (H := EuclideanSpace ℝ (Fin n))
     (M := EuclideanSpace ℝ (Fin n)) (s := ballOpens n r)
 
-private instance ballInnerChartedSpace (n : ℕ) (r R : ℝ) :
+instance ballInnerChartedSpace (n : ℕ) (r R : ℝ) :
     ChartedSpace (EuclideanSpace ℝ (Fin n)) (ballInner n r R) :=
   TopologicalSpace.Opens.instChartedSpace (H := EuclideanSpace ℝ (Fin n))
     (M := ballOpens n r) (s := ballInner n r R)

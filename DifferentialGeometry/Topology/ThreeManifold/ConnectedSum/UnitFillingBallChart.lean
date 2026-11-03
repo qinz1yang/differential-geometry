@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

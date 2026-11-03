@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientVolumeComparison
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientVolumeComparison
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

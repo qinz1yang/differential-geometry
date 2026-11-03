@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopSurface
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCore
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCut
-import DifferentialGeometry.Topology.ThreeManifold.TriangulationOrientable
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopSurface
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCore
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCut
+public import DifferentialGeometry.Topology.ThreeManifold.TriangulationOrientable
+
+@[expose] public section
 
 set_option autoImplicit false
 

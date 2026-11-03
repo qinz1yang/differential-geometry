@@ -1,8 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+module
+
+public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

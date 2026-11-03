@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
+public import DifferentialGeometry.Geometry.Curvature.Components.Lowering
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+public import DifferentialGeometry.Geometry.Connection.Curvature.Bianchi
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

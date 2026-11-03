@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
+
+@[expose] public section
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature

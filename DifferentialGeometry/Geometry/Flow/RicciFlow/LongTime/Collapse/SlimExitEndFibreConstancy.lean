@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SlimExitExistence
-import DifferentialGeometry.Geometry.Collapse.SlimExitOfPieces
-import DifferentialGeometry.Geometry.Collapse.SlimEndFunctionFibre
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SlimExitExistence
+public import DifferentialGeometry.Geometry.Collapse.SlimEndFunctionFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,19 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.Connected.TwoComponentPartition
-import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairRelativeGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairSimplex
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLHomeomorphGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereBoundaryExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairRelativeGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereBoundaryExtension
+
+@[expose] public section
 
 open Set Topology
 

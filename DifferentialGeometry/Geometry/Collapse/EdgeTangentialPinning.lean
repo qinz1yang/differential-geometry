@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
-import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
-import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
+public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
+
+@[expose] public section
 
 set_option autoImplicit false
 

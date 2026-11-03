@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.LocalFlowInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointLocalCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.LocalFlowInjectivity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointLocalCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.LocalFlowInjectivity
+
+@[expose] public section
 
 noncomputable section
 

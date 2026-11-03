@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Connection.MixedDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Connection.MixedDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -284,7 +283,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance DifferenceJets.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_connection_difference_derivative_bound
     (j : ℕ) (ell B : ℝ) (hell : 0 < ell) (hB : 0 ≤ B) :
@@ -335,7 +334,7 @@ open TopologicalSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance DifferenceJets.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_connection_difference_derivative_bound_on_opens
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (j : ℕ)

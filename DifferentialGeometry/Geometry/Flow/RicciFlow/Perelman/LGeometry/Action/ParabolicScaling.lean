@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.VelocityComposition
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.VelocityComposition
+public import DifferentialGeometry.Topology.Metric.CompactUniformity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

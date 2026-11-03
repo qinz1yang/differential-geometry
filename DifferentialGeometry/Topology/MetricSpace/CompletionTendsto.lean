@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Order.Floor
-import Mathlib.Topology.MetricSpace.Completion
+module
+
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Topology.MetricSpace.Completion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

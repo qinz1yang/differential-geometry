@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
-import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
-import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductResidualBound
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
+public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
+public import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductResidualBound
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

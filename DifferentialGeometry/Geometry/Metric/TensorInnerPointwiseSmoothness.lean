@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
+
+@[expose] public section
 
 noncomputable section
 

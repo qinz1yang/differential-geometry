@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.EuclideanLinearization
-import DifferentialGeometry.Topology.LocalDegree.LinearDegree
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.EuclideanLinearization
+public import DifferentialGeometry.Topology.LocalDegree.LinearDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

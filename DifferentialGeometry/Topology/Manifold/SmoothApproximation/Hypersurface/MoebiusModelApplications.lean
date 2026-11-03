@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.MoebiusModel
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.MoebiusModel
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
+
+@[expose] public section
 
 set_option autoImplicit false
 

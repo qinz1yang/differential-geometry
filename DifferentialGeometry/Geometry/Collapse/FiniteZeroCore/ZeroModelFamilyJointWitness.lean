@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
+public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

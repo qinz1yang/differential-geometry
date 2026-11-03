@@ -1,8 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.TimeExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompactSublevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.Monotonicity
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.TimeExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.Monotonicity
+
+@[expose] public section
 
 noncomputable section
 

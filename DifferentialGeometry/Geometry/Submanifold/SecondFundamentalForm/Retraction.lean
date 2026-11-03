@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Retraction
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Retraction
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Product
+
+@[expose] public section
 
 noncomputable section
 

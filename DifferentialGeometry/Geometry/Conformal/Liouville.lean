@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellich
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellich
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,10 +25,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance scalarTopology : TopologicalSpace F.M := F.topology
-private local instance scalarCharted : ChartedSpace H F.M := F.charted
-private local instance scalarSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance scalarT2 : T2Space F.M := F.t2
+local instance scalarTopology : TopologicalSpace F.M := F.topology
+local instance scalarCharted : ChartedSpace H F.M := F.charted
+local instance scalarSmooth : IsManifold I ∞ F.M := F.smooth
+local instance scalarT2 : T2Space F.M := F.t2
 private local instance scalarSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem exists_neg_time_scalar_pos_of_ancient

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
-import DifferentialGeometry.Geometry.Metric.Path.Length
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
+public import DifferentialGeometry.Geometry.Metric.Path.Length
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 

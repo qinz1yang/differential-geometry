@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import DifferentialGeometry.Geometry.Submanifold.Gauss
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Geometry.Submanifold.Gauss
+
+@[expose] public section
 
 set_option autoImplicit false
 

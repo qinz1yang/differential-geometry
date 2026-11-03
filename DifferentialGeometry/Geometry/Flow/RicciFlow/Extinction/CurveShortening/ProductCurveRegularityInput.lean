@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductAllOrderDerivativeBernstein
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductAllOrderDerivativeBernstein
+
+@[expose] public section
 
 noncomputable section
 open Manifold Set

@@ -3,13 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
-import DifferentialGeometry.Topology.PuncturedConnected
-import DifferentialGeometry.Topology.Covering.PuncturedLifting
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Topology.Covering.PuncturedLifting
+
+@[expose] public section
 
 noncomputable section
 

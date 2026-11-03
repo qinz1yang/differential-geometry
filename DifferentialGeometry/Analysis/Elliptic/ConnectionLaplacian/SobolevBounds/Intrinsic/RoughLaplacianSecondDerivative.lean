@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
-import DifferentialGeometry.Analysis.Normed.Tensor.HilbertSchmidt
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+public import DifferentialGeometry.Analysis.Normed.Tensor.HilbertSchmidt
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent
   fiberNormSqSummand riemannianFiberNormSq riemannianFiberNormSq_eq_sum_componentS_sq

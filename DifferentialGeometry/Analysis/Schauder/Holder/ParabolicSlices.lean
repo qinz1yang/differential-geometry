@@ -1,5 +1,9 @@
-import Mathlib.Topology.ContinuousMap.Compact
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+
+@[expose] public section
 
 open Set
 open scoped NNReal ENNReal

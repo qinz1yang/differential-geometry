@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Topology.ContinuousMap.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : ℝ → F}
 
-private def iteratedDerivOnInterval (hf : ContDiff ℝ ∞ f) (j : ℕ) (a b : ℝ) :
+def iteratedDerivOnInterval (hf : ContDiff ℝ ∞ f) (j : ℕ) (a b : ℝ) :
     C(Icc a b, F) :=
   ⟨fun x => iteratedDeriv j f x,
     (hf.continuous_iteratedDeriv j

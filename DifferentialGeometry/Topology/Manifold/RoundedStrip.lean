@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.Calculus.ContDiff.WithLp
-import DifferentialGeometry.Topology.Manifold.CornerRounding
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import DifferentialGeometry.Topology.Manifold.CornerRounding
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold ContDiff
@@ -50,7 +54,7 @@ theorem stripCornerMap_root {q : EuclideanSpace ℝ (Fin 2)} (hq : 0 ≤ q 0) :
   · exact congrArg Prod.fst h
   · exact congrArg Prod.snd h
 
-private noncomputable def stripCornerInv (q : EuclideanHalfSpace 2) : halfOpenStrip :=
+noncomputable def stripCornerInv (q : EuclideanHalfSpace 2) : halfOpenStrip :=
   if h : (stripCornerRoot q.val).1 < 1 ∧ (stripCornerRoot q.val).2 ≤ 1 then
     ⟨stripCornerRoot q.val, (cornerRoot_nonneg _).1, h.1, (cornerRoot_nonneg _).2, h.2⟩
   else ⟨(0, 0), by norm_num [halfOpenStrip]⟩

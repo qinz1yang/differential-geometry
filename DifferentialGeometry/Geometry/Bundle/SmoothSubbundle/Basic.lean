@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Defs
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

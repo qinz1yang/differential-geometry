@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 noncomputable section
 

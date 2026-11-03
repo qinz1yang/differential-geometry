@@ -1,19 +1,22 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.UniformSpace.Ascoli
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.Volume.CompactAVR
-import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
-import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.CompactAVR
+public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
+public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
+@[expose] public section
 
 set_option autoImplicit false
 

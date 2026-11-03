@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Product
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Product
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

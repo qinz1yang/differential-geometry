@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedChartPullback
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedChartPullback
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
 noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
@@ -9,12 +13,12 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev BallChartAffine.E3 := EuclideanSpace ℝ (Fin 3)
 
 namespace AffineModel
 
-def affineDiffeomorph (s : E3) (r : ℝ) (hr : r ≠ 0) :
-    Diffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ where
+def affineDiffeomorph (s : BallChartAffine.E3) (r : ℝ) (hr : r ≠ 0) :
+    Diffeomorph 𝓘(ℝ, BallChartAffine.E3) 𝓘(ℝ, BallChartAffine.E3) BallChartAffine.E3 BallChartAffine.E3 ∞ where
   toEquiv :=
     { toFun := fun x => s + r • x
       invFun := fun y => r⁻¹ • (y - s)
@@ -29,11 +33,11 @@ def affineDiffeomorph (s : E3) (r : ℝ) (hr : r ≠ 0) :
   contMDiff_invFun := (contDiff_const_smul r⁻¹).contMDiff.comp
     (contMDiff_id.sub contMDiff_const)
 
-theorem mfderiv_affineDiffeomorph (s : E3) (r : ℝ) (x v : E3) :
-    mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => s + r • y) x v = r • v := by
-  have h1 : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (fun y : E3 => s + r • y) x
-      (ContinuousLinearMap.lsmul ℝ ℝ r : E3 →L[ℝ] E3) :=
-    (((ContinuousLinearMap.lsmul ℝ ℝ r : E3 →L[ℝ] E3).hasFDerivAt).const_add s).hasMFDerivAt
+theorem mfderiv_affineDiffeomorph (s : BallChartAffine.E3) (r : ℝ) (x v : BallChartAffine.E3) :
+    mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => s + r • y) x v = r • v := by
+  have h1 : HasMFDerivAt 𝓘(ℝ, BallChartAffine.E3) 𝓘(ℝ, BallChartAffine.E3) (fun y : BallChartAffine.E3 => s + r • y) x
+      (ContinuousLinearMap.lsmul ℝ ℝ r : BallChartAffine.E3 →L[ℝ] BallChartAffine.E3) :=
+    (((ContinuousLinearMap.lsmul ℝ ℝ r : BallChartAffine.E3 →L[ℝ] BallChartAffine.E3).hasFDerivAt).const_add s).hasMFDerivAt
   rw [h1.mfderiv]
   exact ContinuousLinearMap.lsmul_apply ℝ ℝ r v
 
@@ -41,9 +45,9 @@ end AffineModel
 
 namespace BallChart
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace BallChartAffine.E3 M] [IsManifold (𝓡 3) ∞ M]
 
-def affine (c : BallChart 3 (𝓡 3) M) (s : E3) (r : ℝ) (hr : 0 < r)
+def affine (c : BallChart 3 (𝓡 3) M) (s : BallChartAffine.E3) (r : ℝ) (hr : 0 < r)
     (hs : ‖s‖ + 2 * r ≤ 2) : BallChart 3 (𝓡 3) M where
   chart :=
     (AffineModel.affineDiffeomorph s r (ne_of_gt hr)).toPartialDiffeomorph.trans c.chart
@@ -65,13 +69,18 @@ def affine (c : BallChart 3 (𝓡 3) M) (s : E3) (r : ℝ) (hr : 0 < r)
       _ ≤ 2 := hs
 
 omit [IsManifold (𝓡 3) ∞ M] in
-theorem affine_apply (c : BallChart 3 (𝓡 3) M) (s : E3) (r : ℝ) (hr : 0 < r)
-    (hs : ‖s‖ + 2 * r ≤ 2) (x : E3) :
+private theorem affine_apply_aux (c : BallChart 3 (𝓡 3) M) (s : BallChartAffine.E3) (r : ℝ) (hr : 0 < r)
+    (hs : ‖s‖ + 2 * r ≤ 2) (x : BallChartAffine.E3) :
     (c.affine s r hr hs).chart x = c.chart (s + r • x) := rfl
 
 omit [IsManifold (𝓡 3) ∞ M] in
-theorem affine_source_subset (c : BallChart 3 (𝓡 3) M) (s : E3) (r : ℝ) (hr : 0 < r)
-    (hs : ‖s‖ + 2 * r ≤ 2) {x : E3} (hx : x ∈ (c.affine s r hr hs).chart.source) :
+theorem affine_apply (c : BallChart 3 (𝓡 3) M) (s : BallChartAffine.E3) (r : ℝ) (hr : 0 < r)
+    (hs : ‖s‖ + 2 * r ≤ 2) (x : BallChartAffine.E3) :
+    (c.affine s r hr hs).chart x = c.chart (s + r • x) := affine_apply_aux c s r hr hs x
+
+omit [IsManifold (𝓡 3) ∞ M] in
+theorem affine_source_subset (c : BallChart 3 (𝓡 3) M) (s : BallChartAffine.E3) (r : ℝ) (hr : 0 < r)
+    (hs : ‖s‖ + 2 * r ≤ 2) {x : BallChartAffine.E3} (hx : x ∈ (c.affine s r hr hs).chart.source) :
     s + r • x ∈ c.chart.source := by
   have hx' := hx
   change x ∈ (((AffineModel.affineDiffeomorph s r (ne_of_gt hr)).toPartialDiffeomorph
@@ -84,7 +93,7 @@ end BallChart
 namespace SeamOrientation
 
 theorem orientation_map_smulOfNeZero_tangent {M : Type*} [TopologicalSpace M]
-    [ChartedSpace E3 M] (y : M) (r : ℝ) (hr : 0 < r)
+    [ChartedSpace BallChartAffine.E3 M] (y : M) (r : ℝ) (hr : 0 < r)
     (o : Orientation ℝ (TangentSpace (𝓡 3) y) (Fin 3)) :
     Orientation.map (Fin 3)
       (LinearEquiv.smulOfNeZero ℝ (TangentSpace (𝓡 3) y) r (ne_of_gt hr)) o = o := by
@@ -101,29 +110,36 @@ theorem orientation_map_smulOfNeZero_tangent {M : Type*} [TopologicalSpace M]
 
 end SeamOrientation
 
-set_option backward.isDefEq.respectTransparency false in
-theorem affine_chart_mfderiv_apply {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
-    (c : BallChart 3 (𝓡 3) M) (s : E3) (r : ℝ) (hr : 0 < r) {x v : E3}
+theorem affine_chart_mfderiv_apply {M : Type*} [TopologicalSpace M] [ChartedSpace BallChartAffine.E3 M]
+    (c : BallChart 3 (𝓡 3) M) (s : BallChartAffine.E3) (r : ℝ) (hr : 0 < r) {x v : BallChartAffine.E3}
     (hxc : s + r • x ∈ c.chart.source) :
-    mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => c.chart (s + r • y)) x v
-      = r • mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => c.chart y) (s + r • x) v := by
-  have hcomp : mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => c.chart (s + r • y)) x
-      = mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => c.chart y) (s + r • x)
-        ∘L mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => s + r • y) x :=
-    mfderiv_comp (x := x) (f := fun y : E3 => s + r • y)
-      (g := fun y : E3 => c.chart y)
+    mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart (s + r • y)) x v
+      = r • mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart y) (s + r • x) v := by
+  have hcomp : mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart (s + r • y)) x
+      = mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart y) (s + r • x)
+        ∘L mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => s + r • y) x :=
+    mfderiv_comp (x := x) (f := fun y : BallChartAffine.E3 => s + r • y)
+      (g := fun y : BallChartAffine.E3 => c.chart y)
       (PartialDiffeomorph.mdifferentiableAt c.chart (by simp) hxc)
       ((AffineModel.affineDiffeomorph s r (ne_of_gt hr)).mdifferentiable (by simp) x)
-  have hv := DFunLike.congr_fun hcomp v
-  erw [ContinuousLinearMap.comp_apply, AffineModel.mfderiv_affineDiffeomorph] at hv
-  rw [map_smul] at hv
-  exact hv
+  calc
+    mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart (s + r • y)) x v
+        = ((mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart y) (s + r • x)) ∘L
+            mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => s + r • y) x) v := by
+          rw [hcomp]
+    _ = (mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart y) (s + r • x))
+          ((mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => s + r • y) x) v) :=
+          ContinuousLinearMap.comp_apply _ _ _
+    _ = (mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart y) (s + r • x)) (r • v) := by
+          rw [AffineModel.mfderiv_affineDiffeomorph]
+    _ = r • (mfderiv (𝓡 3) (𝓡 3) (fun y : BallChartAffine.E3 => c.chart y) (s + r • x)) v :=
+          ContinuousLinearMap.map_smul _ r v
 
 namespace OrientedBallChart
 
 variable {M : ClosedOrientedManifold.{u} 3}
 
-def affine (c : OrientedBallChart M) (s : E3) (r : ℝ) (hr : 0 < r)
+def affine (c : OrientedBallChart M) (s : BallChartAffine.E3) (r : ℝ) (hr : 0 < r)
     (hs : ‖s‖ + 2 * r ≤ 2) : OrientedBallChart M where
   toBallChart := c.toBallChart.affine s r hr hs
   preserves_orientation := by
@@ -155,38 +171,39 @@ def affine (c : OrientedBallChart M) (s : E3) (r : ℝ) (hr : 0 < r)
     exact SeamOrientation.orientation_map_smulOfNeZero_tangent _ r hr _
 
 @[simp]
-theorem affine_apply (c : OrientedBallChart M) (s : E3) (r : ℝ) (hr : 0 < r)
-    (hs : ‖s‖ + 2 * r ≤ 2) (x : E3) :
-    (c.affine s r hr hs).chart x = c.chart (s + r • x) := rfl
+theorem affine_apply (c : OrientedBallChart M) (s : BallChartAffine.E3) (r : ℝ) (hr : 0 < r)
+    (hs : ‖s‖ + 2 * r ≤ 2) (x : BallChartAffine.E3) :
+    (c.affine s r hr hs).chart x = c.chart (s + r • x) :=
+  BallChart.affine_apply c.toBallChart s r hr hs x
 
 end OrientedBallChart
 
 theorem exists_disjointOrientedBallChart {M : ClosedOrientedManifold.{u} 3}
     (c : OrientedBallChart M) :
     ∃ d δ : OrientedBallChart M,
-      (∀ x ∈ Metric.closedBall (0 : E3) 2, ∀ y ∈ Metric.ball (0 : E3) 1,
+      (∀ x ∈ Metric.closedBall (0 : BallChartAffine.E3) 2, ∀ y ∈ Metric.ball (0 : BallChartAffine.E3) 1,
         d.chart x ≠ δ.chart y) ∧
-      (∀ x ∈ Metric.closedBall (0 : E3) 2, ∀ y ∈ Metric.ball (0 : E3) 1,
+      (∀ x ∈ Metric.closedBall (0 : BallChartAffine.E3) 2, ∀ y ∈ Metric.ball (0 : BallChartAffine.E3) 1,
         δ.chart x ≠ d.chart y) := by
   classical
-  have hnorm : ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3)‖ = 3 / 2 := by
+  have hnorm : ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3)‖ = 3 / 2 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
     simp
-  have hs : ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3)‖ + 2 * (1 / 8) ≤ 2 := by
+  have hs : ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3)‖ + 2 * (1 / 8) ≤ 2 := by
     rw [hnorm]; norm_num
-  have h0 : ‖(0 : E3)‖ + 2 * (1 / 8) ≤ 2 := by norm_num
-  have hsc : ∀ u : E3, ‖(1 / 8 : ℝ) • u‖ = 1 / 8 * ‖u‖ := by
+  have h0 : ‖(0 : BallChartAffine.E3)‖ + 2 * (1 / 8) ≤ 2 := by norm_num
+  have hsc : ∀ u : BallChartAffine.E3, ‖(1 / 8 : ℝ) • u‖ = 1 / 8 * ‖u‖ := by
     intro u
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)]
-  have hfar : ∀ u : E3, ‖u‖ ≤ 2 →
-      ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3) + (1 / 8 : ℝ) • u‖ ≤ 2 := by
+  have hfar : ∀ u : BallChartAffine.E3, ‖u‖ ≤ 2 →
+      ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3) + (1 / 8 : ℝ) • u‖ ≤ 2 := by
     intro u hu
-    calc ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3) + (1 / 8 : ℝ) • u‖
-        ≤ ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3)‖ + ‖(1 / 8 : ℝ) • u‖ :=
+    calc ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3) + (1 / 8 : ℝ) • u‖
+        ≤ ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3)‖ + ‖(1 / 8 : ℝ) • u‖ :=
           norm_add_le _ _
       _ = 3 / 2 + 1 / 8 * ‖u‖ := by rw [hnorm, hsc]
       _ ≤ 2 := by nlinarith
-  have hnear : ∀ u : E3, ‖u‖ ≤ 2 → ‖(1 / 8 : ℝ) • u‖ ≤ 2 := by
+  have hnear : ∀ u : BallChartAffine.E3, ‖u‖ ≤ 2 → ‖(1 / 8 : ℝ) • u‖ ≤ 2 := by
     intro u hu
     rw [hsc]
     nlinarith
@@ -195,7 +212,7 @@ theorem exists_disjointOrientedBallChart {M : ClosedOrientedManifold.{u} 3}
   · intro x hx y hy heq
     have hx2 : ‖x‖ ≤ 2 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
     have hy1 : ‖y‖ < 1 := by simpa [Metric.mem_ball, dist_eq_norm] using hy
-    have h1 : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3) + (1 / 8 : ℝ) • x
+    have h1 : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3) + (1 / 8 : ℝ) • x
         ∈ c.toBallChart.chart.source :=
       c.toBallChart.closedBall_subset_source (by
         rw [Metric.mem_closedBall, dist_zero_right]
@@ -204,14 +221,14 @@ theorem exists_disjointOrientedBallChart {M : ClosedOrientedManifold.{u} 3}
       c.toBallChart.closedBall_subset_source (by
         rw [Metric.mem_closedBall, dist_zero_right]
         exact hnear y (by linarith))
-    have hinj : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3) + (1 / 8 : ℝ) • x
+    have hinj : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3) + (1 / 8 : ℝ) • x
         = (1 / 8 : ℝ) • y :=
       c.toBallChart.chart.toPartialEquiv.injOn h1 h2 (by simpa using heq)
-    have hdiff : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3)
+    have hdiff : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3)
         = (1 / 8 : ℝ) • (y - x) := by
       rw [smul_sub, ← hinj]
       abel
-    have hb : ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3)‖ < 3 / 8 := by
+    have hb : ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3)‖ < 3 / 8 := by
       rw [hdiff, hsc]
       have hsub : ‖y - x‖ ≤ ‖y‖ + ‖x‖ := norm_sub_le _ _
       nlinarith
@@ -224,19 +241,19 @@ theorem exists_disjointOrientedBallChart {M : ClosedOrientedManifold.{u} 3}
       c.toBallChart.closedBall_subset_source (by
         rw [Metric.mem_closedBall, dist_zero_right]
         exact hnear x hx2)
-    have h2 : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3) + (1 / 8 : ℝ) • y
+    have h2 : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3) + (1 / 8 : ℝ) • y
         ∈ c.toBallChart.chart.source :=
       c.toBallChart.closedBall_subset_source (by
         rw [Metric.mem_closedBall, dist_zero_right]
         exact hfar y (by linarith))
     have hinj : (1 / 8 : ℝ) • x
-        = ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3) + (1 / 8 : ℝ) • y :=
+        = ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3) + (1 / 8 : ℝ) • y :=
       c.toBallChart.chart.toPartialEquiv.injOn h1 h2 (by simpa using heq)
-    have hdiff : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3)
+    have hdiff : ((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3)
         = (1 / 8 : ℝ) • (x - y) := by
       rw [smul_sub, hinj]
       abel
-    have hb : ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : E3)‖ < 3 / 8 := by
+    have hb : ‖((3 / 2 : ℝ) • EuclideanSpace.single 0 1 : BallChartAffine.E3)‖ < 3 / 8 := by
       rw [hdiff, hsc]
       have hsub : ‖x - y‖ ≤ ‖x‖ + ‖y‖ := norm_sub_le _ _
       nlinarith

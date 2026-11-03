@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
-import DifferentialGeometry.Geometry.Connection.CovariantDerivative.CompactSupport
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivative.CompactSupport
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt
@@ -148,7 +151,7 @@ private lemma gradFun_eq_gramInv_sum
     _ = DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
         (gradFun (I := I) g (ζ : M → ℝ) x) (v k) := hgrad_k.symm
 
-private noncomputable def covDerivHomSection
+noncomputable def covDerivHomSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     Π x : M, TangentSpace I x →L[ℝ] TensorRSSpace r s I x :=
@@ -193,7 +196,7 @@ private lemma covDerivHomSection_contMDiff
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma covDerivAlong_section_contMDiff
+lemma covDerivAlong_section_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
     (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -210,7 +213,7 @@ private lemma covDerivAlong_section_contMDiff
     V.contMDiff
   simpa only [covDerivHomSection_apply] using ContMDiff.clm_bundle_apply hϕ hv
 
-private noncomputable def covDerivAlongSection
+noncomputable def covDerivAlongSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
     (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -278,7 +281,7 @@ private lemma covDerivAlongSection_eq_tensorRSCovariantDerivative
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply (V x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma covDerivAlongSection_hasCompactSupport
+lemma covDerivAlongSection_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
     (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :

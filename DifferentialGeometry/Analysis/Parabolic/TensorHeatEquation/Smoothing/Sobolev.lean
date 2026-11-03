@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

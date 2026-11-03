@@ -1,58 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.OperatorField.Composition
-import DifferentialGeometry.Analysis.Estimates.GeometricTail
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.PointwiseDerivative
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.L2JetBound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.ConnectionLaplacianMaximalRegularity
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.CenteredDecomposition
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
-import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Composition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.EndpointInverse
-import DifferentialGeometry.Geometry.Comparison.AmbientBufferComparison
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+
+@[expose] public section
 
 noncomputable section
 

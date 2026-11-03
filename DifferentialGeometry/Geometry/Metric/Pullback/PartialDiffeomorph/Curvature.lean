@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

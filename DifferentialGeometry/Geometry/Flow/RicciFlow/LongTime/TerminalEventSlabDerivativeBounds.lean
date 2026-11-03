@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixScalarLowerBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeilingLastSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopScalarCeiling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixScalarLowerBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeilingLastSlab
+
+@[expose] public section
 
 set_option autoImplicit false
 

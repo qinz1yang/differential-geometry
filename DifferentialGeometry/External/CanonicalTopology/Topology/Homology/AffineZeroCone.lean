@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineCarriers
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Augmentation
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineCarriers
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Augmentation
+
+@[expose] public section
 
 /-! # The augmented degree-zero identity for the original affine cone -/
 

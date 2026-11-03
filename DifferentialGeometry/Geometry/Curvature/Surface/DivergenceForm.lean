@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
-import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
-import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
+public import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
+public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
+
+@[expose] public section
 
 set_option autoImplicit false
 

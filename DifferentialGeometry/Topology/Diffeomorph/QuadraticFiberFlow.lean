@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

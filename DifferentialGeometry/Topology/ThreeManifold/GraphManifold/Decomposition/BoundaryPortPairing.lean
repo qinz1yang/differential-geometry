@@ -1,5 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierSum
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierSum
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -92,14 +108,14 @@ theorem boundaryPortRightCollar_target (i : Fin (n + 1)) :
   rfl
 
 omit [Nonempty C.Carrier] in
-private theorem boundaryPortRightCollar_disjoint (i j : Fin (n + 1)) (hij : i ≠ j) :
+theorem boundaryPortRightCollar_disjoint (i j : Fin (n + 1)) (hij : i ≠ j) :
     Disjoint (boundaryPortRightCollar C D hC hD E2 i).target
       (boundaryPortRightCollar C D hC hD E2 j).target := by
   rw [boundaryPortRightCollar_target, boundaryPortRightCollar_target]
   exact (E2.disjoint hij).image Sum.inr_injective.injOn (subset_univ _) (subset_univ _)
 
 omit [Nonempty C.Carrier] in
-private theorem boundaryPortRightCollar_boundary (i : Fin (n + 1)) (t : Torus) :
+theorem boundaryPortRightCollar_boundary (i : Fin (n + 1)) (t : Torus) :
     (withBoundarySum C D hC hD).model.IsBoundaryPoint
       (boundaryPortRightCollar C D hC hD E2 i (t, halfZero)) := by
   rw [boundaryPortRightCollar_apply]
@@ -123,12 +139,12 @@ def boundaryPortRightMap (i : Fin (n + 1)) :
   fun t => Sum.inr (E2.torusMap i t)
 
 omit [Nonempty C.Carrier] [Nonempty D.Carrier] in
-private theorem boundaryPortLeftMap_embedding :
+theorem boundaryPortLeftMap_embedding :
     _root_.Topology.IsEmbedding (boundaryPortLeftMap C D hC hD E1) :=
   _root_.Topology.IsEmbedding.inl.comp (E1.torusMap_isEmbedding 0)
 
 omit [Nonempty C.Carrier] [Nonempty D.Carrier] in
-private theorem boundaryPortRightMap_embedding (i : Fin (n + 1)) :
+theorem boundaryPortRightMap_embedding (i : Fin (n + 1)) :
     _root_.Topology.IsEmbedding (boundaryPortRightMap C D hC hD E2 i) :=
   _root_.Topology.IsEmbedding.inr.comp (E2.torusMap_isEmbedding i)
 

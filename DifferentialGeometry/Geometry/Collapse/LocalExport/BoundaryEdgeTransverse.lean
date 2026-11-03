@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependence
+
+@[expose] public section
 
 set_option autoImplicit false
 

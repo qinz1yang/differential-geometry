@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvt
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvt
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.TensorField.Field
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Field
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

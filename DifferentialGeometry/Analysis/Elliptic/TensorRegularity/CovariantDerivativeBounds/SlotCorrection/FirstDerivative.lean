@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.Smoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

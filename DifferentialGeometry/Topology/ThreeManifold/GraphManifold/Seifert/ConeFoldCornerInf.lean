@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldShapeBridges
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldShapeBridges
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

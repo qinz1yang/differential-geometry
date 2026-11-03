@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 

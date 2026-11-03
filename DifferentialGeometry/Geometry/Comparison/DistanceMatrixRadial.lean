@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Basic
-import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

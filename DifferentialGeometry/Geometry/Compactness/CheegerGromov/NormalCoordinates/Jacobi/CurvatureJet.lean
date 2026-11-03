@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.CurvatureOperator
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.CurvatureOperator
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -35,10 +40,10 @@ instance : Zero CurvatureJetTerm := ⟨CurvatureJetTerm.zero⟩
 instance : Add CurvatureJetTerm := ⟨CurvatureJetTerm.add⟩
 instance : SMul Real CurvatureJetTerm := ⟨CurvatureJetTerm.scale⟩
 
-private def slots3 (x y z : CurvatureJetTerm) : Fin 3 -> CurvatureJetTerm :=
+def slots3 (x y z : CurvatureJetTerm) : Fin 3 -> CurvatureJetTerm :=
   Fin.cons x (Fin.cons y (fun _ => z))
 
-private def slots4 (w x y z : CurvatureJetTerm) : Fin 4 -> CurvatureJetTerm :=
+def slots4 (w x y z : CurvatureJetTerm) : Fin 4 -> CurvatureJetTerm :=
   Fin.cons w (slots3 x y z)
 
 def intrinsicJacobiCorrectionTerm (n : Nat) : CurvatureJetTerm :=

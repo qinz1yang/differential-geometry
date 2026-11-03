@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseReparametrization
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseReparametrization
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

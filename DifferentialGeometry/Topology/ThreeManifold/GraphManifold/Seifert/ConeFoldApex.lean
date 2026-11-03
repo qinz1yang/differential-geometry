@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
-import Mathlib.Analysis.InnerProductSpace.NormDet
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

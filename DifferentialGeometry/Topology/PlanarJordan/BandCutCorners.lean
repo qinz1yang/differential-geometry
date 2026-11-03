@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PlanarJordan.BandCollar
-import DifferentialGeometry.Topology.PlanarJordan.BandCut
-import DifferentialGeometry.Topology.PlanarJordan.Regions
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.BandCollar
+public import DifferentialGeometry.Topology.PlanarJordan.BandCut
+public import DifferentialGeometry.Topology.PlanarJordan.Regions
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

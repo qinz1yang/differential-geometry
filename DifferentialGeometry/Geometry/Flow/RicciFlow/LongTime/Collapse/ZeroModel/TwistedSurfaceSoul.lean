@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedSurfaceSoul
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+import all DifferentialGeometry.Topology.Attachment.CappingComponents
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

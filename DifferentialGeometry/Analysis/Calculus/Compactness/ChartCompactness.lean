@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BumpMul
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BumpMul
+
+@[expose] public section
 
 set_option autoImplicit false
 

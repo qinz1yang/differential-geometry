@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import Mathlib.MeasureTheory.Constructions.UnitInterval
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import DifferentialGeometry.Analysis.Elliptic.QuasilinearLinearization
+module
+
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Analysis.Elliptic.QuasilinearLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 

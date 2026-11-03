@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Defs
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Maps.Basic
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Maps.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

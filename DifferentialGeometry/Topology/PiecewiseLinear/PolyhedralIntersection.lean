@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
+
+@[expose] public section
 
 open Set
 

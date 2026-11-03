@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainFrontier
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceConnectedness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainFrontier
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceConnectedness
+
+@[expose] public section
 
 set_option autoImplicit false
 

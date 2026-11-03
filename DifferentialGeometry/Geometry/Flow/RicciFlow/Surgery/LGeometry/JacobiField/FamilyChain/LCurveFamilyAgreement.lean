@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private mem_regularizedStage_Ioo from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo)
 
 universe u
 

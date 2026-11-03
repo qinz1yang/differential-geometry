@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
+module
+
+public import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
+
+@[expose] public section
 
 noncomputable section
 

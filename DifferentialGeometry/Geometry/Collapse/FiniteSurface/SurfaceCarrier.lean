@@ -1,16 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
-import DifferentialGeometry.Topology.Manifold.LinearModelChange
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvature
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+public import DifferentialGeometry.Topology.Manifold.LinearModelChange
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

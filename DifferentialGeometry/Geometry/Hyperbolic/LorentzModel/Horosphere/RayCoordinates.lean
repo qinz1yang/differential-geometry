@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+
+@[expose] public section
 
 namespace DifferentialGeometry.Horospherical
 

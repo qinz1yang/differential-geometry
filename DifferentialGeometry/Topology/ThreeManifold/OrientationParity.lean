@@ -1,8 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.LocalDegree.ChartParity
-import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
-import DifferentialGeometry.Topology.LocalDegree.ManifoldParity
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import DifferentialGeometry.Topology.LocalDegree.ChartParity
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+public import DifferentialGeometry.Topology.LocalDegree.ManifoldParity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

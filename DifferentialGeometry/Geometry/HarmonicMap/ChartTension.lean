@@ -1,11 +1,18 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Analytic.ChristoffelBridge
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.Analytic.ChristoffelBridge
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 section
 

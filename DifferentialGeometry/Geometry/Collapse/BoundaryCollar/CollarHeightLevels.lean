@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarBandProduct
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarBandProduct
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+
+@[expose] public section
 
 open scoped ContDiff
 

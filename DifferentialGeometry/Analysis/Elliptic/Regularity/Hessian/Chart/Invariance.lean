@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

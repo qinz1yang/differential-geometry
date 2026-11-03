@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+module
+
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+
+@[expose] public section
 
 set_option autoImplicit false
 

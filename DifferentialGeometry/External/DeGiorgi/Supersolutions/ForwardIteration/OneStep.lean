@@ -1,6 +1,10 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-20: made coefficient nonnegativity explicit
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.ForwardIteration.Energy
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.ForwardIteration.Energy
+
+@[expose] public section
 
 /-!
 # Supersolutions Forward One-Step Estimate

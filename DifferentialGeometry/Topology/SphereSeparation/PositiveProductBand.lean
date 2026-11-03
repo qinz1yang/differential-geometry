@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

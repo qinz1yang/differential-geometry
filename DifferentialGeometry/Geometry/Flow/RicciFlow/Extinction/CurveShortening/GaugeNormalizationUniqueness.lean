@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.AddCircleUniqueness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicGaugeLocalExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.AddCircleUniqueness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicGaugeLocalExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
+
+@[expose] public section
 
 noncomputable section
 

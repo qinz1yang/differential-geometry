@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.BilinearH1Compl
-import Mathlib.Analysis.Calculus.ContDiff.Comp
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.BilinearH1Compl
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+
+@[expose] public section
 
 noncomputable section
 

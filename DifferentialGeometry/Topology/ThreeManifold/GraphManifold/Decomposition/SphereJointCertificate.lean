@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointArcs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereG
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereHandleEndRim
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointArcs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
+
+@[expose] public section
 
 set_option autoImplicit false
 

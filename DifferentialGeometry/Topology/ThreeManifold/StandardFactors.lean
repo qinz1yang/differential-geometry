@@ -1,17 +1,42 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
+public import DifferentialGeometry.Topology.Manifold.ProductOrientation
+public import DifferentialGeometry.Topology.Manifold.Quotient
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +47,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
+instance instFactStandardFactors : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
 
 structure SphericalSpaceFormGroup where
@@ -131,11 +156,11 @@ structure SmoothQuotient where
 
 private abbrev SphereThree : Type := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-private noncomputable instance quotientChartedSpaceAux :
+noncomputable instance StandardFactors.quotientChartedSpaceAux :
     ChartedSpace (EuclideanSpace ℝ (Fin 3)) G.Orbit :=
   MulAction.instChartedSpaceQuotient
 
-private noncomputable instance quotientIsManifoldAux : IsManifold (𝓡 3) ∞ G.Orbit :=
+noncomputable instance StandardFactors.quotientIsManifoldAux : IsManifold (𝓡 3) ∞ G.Orbit :=
   MulAction.isManifold_quotient_of_contMDiffConstSMul (M := SphereThree) (G := G.group)
     (n := ∞) (𝓡 3)
 
@@ -237,7 +262,7 @@ private theorem quotient_tangent_trivialization {q y : G.Orbit}
   exact mfderiv_comp_apply y (mdifferentiableAt_extChartAt hb)
     (quotientSection_mdifferentiableAt G hy) v
 
-private noncomputable def sphereOrientationField (x : SphereThree) :
+noncomputable def sphereOrientationField (x : SphereThree) :
     Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) :=
   (sphereOrientation 3 (by decide)).orientation x
 
@@ -308,7 +333,7 @@ private theorem mem_sphere_triv_baseSet (c z : SphereThree)
     z ∈ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) c).baseSet := by
   rwa [TangentBundle.trivializationAt_baseSet]
 
-private theorem mem_quotient_triv_baseSet (c q : G.Orbit)
+theorem mem_quotient_triv_baseSet (c q : G.Orbit)
     (hq : q ∈ (chartAt (EuclideanSpace ℝ (Fin 3)) c).source) :
     q ∈ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) c).baseSet := by
   rwa [TangentBundle.trivializationAt_baseSet]
@@ -504,8 +529,8 @@ theorem exists_smooth_quotient : Nonempty G.SmoothQuotient := by
     (E := EuclideanSpace ℝ (Fin 3)) (hdim := by simp)
     (o := quotientOrientationField G) (ho := quotientOrientationField_compatible G)
   refine ⟨{
-    charts := quotientChartedSpaceAux G
-    smooth := quotientIsManifoldAux G
+    charts := StandardFactors.quotientChartedSpaceAux G
+    smooth := StandardFactors.quotientIsManifoldAux G
     hausdorff := hT2
     compact := inferInstance
     connected := inferInstance

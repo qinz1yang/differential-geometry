@@ -1,6 +1,34 @@
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,13 +44,13 @@ local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]
   (c : BallChart (n + 1) (𝓡 (n + 1)) M)
 
-private def angularHeightChart (z : (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) :
+def angularHeightChart (z : (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) :
     PartialDiffeomorph ((𝓡 n).prod 𝓘(ℝ, ℝ)) (𝓡 (n + 1)) ((sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) × ℝ) (EuclideanSpace ℝ (Fin (n + 1))) ∞ :=
   (PartialDiffeomorph.prod (PartialDiffeomorph.extendedChart (I := 𝓡 n) z)
     (translateDiffeomorph (-1 : ℝ)).toPartialDiffeomorph).trans
       (signedNormalFirstDiffeomorph n true).toPartialDiffeomorph
 
-private def unrestrictedRadialBoundaryChart (z : (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) :
+def unrestrictedRadialBoundaryChart (z : (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) :
     PartialDiffeomorph (𝓡 (n + 1)) (𝓡 (n + 1)) M (EuclideanSpace ℝ (Fin (n + 1))) ∞ :=
   (c.chart.symm.trans (Manifold.spherePolarChart (n := n) z).symm).trans
     (angularHeightChart z)

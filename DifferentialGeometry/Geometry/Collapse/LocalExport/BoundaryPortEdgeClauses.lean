@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeMarkers
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeMarkers
+
+@[expose] public section
 
 set_option autoImplicit false
 

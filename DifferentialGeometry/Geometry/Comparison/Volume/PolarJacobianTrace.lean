@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
-import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
+
+@[expose] public section
 
 set_option autoImplicit false
 

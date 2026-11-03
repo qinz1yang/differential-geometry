@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

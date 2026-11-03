@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
+public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

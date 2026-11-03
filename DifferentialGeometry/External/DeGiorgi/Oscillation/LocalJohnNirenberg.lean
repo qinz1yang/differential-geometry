@@ -1,6 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.Oscillation.BMO
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Oscillation.BMO
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.MeasureTheory.Covering.DensityTheorem
+
+@[expose] public section
 
 /-!
 # Chapter 02: Local John-Nirenberg Theory

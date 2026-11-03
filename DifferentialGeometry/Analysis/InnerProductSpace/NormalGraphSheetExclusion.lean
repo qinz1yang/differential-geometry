@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

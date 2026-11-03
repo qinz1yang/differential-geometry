@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialFundamentalGroup
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialFundamentalGroup
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

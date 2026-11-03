@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferCloud
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
-import DifferentialGeometry.Geometry.Fibration.EdgeGraph
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferCloud
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

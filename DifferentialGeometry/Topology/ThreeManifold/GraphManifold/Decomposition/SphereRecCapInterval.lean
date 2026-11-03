@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBall
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBall
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

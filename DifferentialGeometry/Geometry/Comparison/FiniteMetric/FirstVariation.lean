@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Sequences
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+module
+
+public import Mathlib.Topology.MetricSpace.Sequences
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

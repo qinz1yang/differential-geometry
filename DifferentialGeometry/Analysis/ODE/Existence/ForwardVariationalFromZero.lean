@@ -1,8 +1,11 @@
-import Mathlib.Analysis.ODE.PicardLindelof
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.PicardIntegral
+module
+
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
+
+@[expose] public section
 
 open Set Function Filter Metric Asymptotics Real MeasureTheory
 open scoped Topology NNReal

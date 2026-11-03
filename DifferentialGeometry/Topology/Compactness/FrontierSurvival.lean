@@ -1,7 +1,11 @@
-import Mathlib.Order.OrderIsoNat
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Order.OrderIsoNat
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

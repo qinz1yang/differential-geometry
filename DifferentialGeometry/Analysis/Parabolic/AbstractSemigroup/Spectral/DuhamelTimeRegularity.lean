@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
-import DifferentialGeometry.Analysis.Calculus.Integral.ExponentialConvolution
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelRegularity
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
+public import DifferentialGeometry.Analysis.Calculus.Integral.ExponentialConvolution
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelRegularity
+
+@[expose] public section
 
 noncomputable section
 

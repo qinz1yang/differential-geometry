@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Diffeomorph.HeightReparametrization
-import DifferentialGeometry.Topology.Morse.ScalarComposition
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.HeightReparametrization
+public import DifferentialGeometry.Topology.Morse.ScalarComposition
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

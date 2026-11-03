@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation
+module
+
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation
+
+@[expose] public section
 
 /-!
 # Chapter 04: Scaling
@@ -60,7 +64,7 @@ private lemma affine_map_volume
   rw [Measure.map_smul _ (measurable_const_add x₀).aemeasurable, (measurePreserving_add_left volume x₀).map_eq, abs_inv]
 
 omit [NeZero d] in
-private lemma affine_map_restrict_unitBall
+lemma affine_map_restrict_unitBall
     {x₀ : E} {R : ℝ} (hR : 0 < R) :
     Measure.map (fun z : E => x₀ + R • z) (volume.restrict (Metric.ball (0 : E) 1)) =
       ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) •
@@ -252,7 +256,7 @@ private lemma inverse_affine_map_restrict_ball
             rw [Measure.restrict_smul]
 
 omit [NeZero d] in
-private lemma transportFromUnitBall_memLp
+lemma transportFromUnitBall_memLp
     {p : ENNReal} {x₀ : E} {R : ℝ} {u : E → ℝ}
     (hR : 0 < R)
     (hu : MemLp u p (volume.restrict (Metric.ball (0 : E) 1))) :

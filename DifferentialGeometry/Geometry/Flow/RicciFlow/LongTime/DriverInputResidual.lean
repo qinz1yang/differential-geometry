@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefinedDriverResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithSpatialWitnessCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefinedDriverResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithSpatialWitnessCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

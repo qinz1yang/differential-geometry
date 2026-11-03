@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonHeight
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveAnnulus
-import DifferentialGeometry.Analysis.Calculus.Crossing.UpperArc
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonHeight
+public import DifferentialGeometry.Analysis.Calculus.Crossing.UpperArc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
+
+@[expose] public section
 
 set_option autoImplicit false
 

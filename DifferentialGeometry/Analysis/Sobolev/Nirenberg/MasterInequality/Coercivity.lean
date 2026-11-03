@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Substitution
-import DifferentialGeometry.Analysis.Elliptic.Coercivity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Substitution
+public import DifferentialGeometry.Analysis.Elliptic.Coercivity
+
+@[expose] public section
 
 noncomputable section
 

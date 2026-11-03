@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
-import DifferentialGeometry.Geometry.Curvature.Bounds.Reaction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Reaction
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

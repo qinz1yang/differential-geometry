@@ -1,7 +1,11 @@
-import Mathlib.Order.Interval.Set.ProjIcc
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 noncomputable section
 

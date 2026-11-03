@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,15 +15,15 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+abbrev StaticPinchingInsertionOrder.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : Fact (Module.finrank ℝ StaticPinchingInsertionOrder.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : NeZero (Module.finrank ℝ StaticPinchingInsertionOrder.E3) := ⟨by simp⟩
+local instance StaticPinchingInsertionOrder.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace StaticPinchingInsertionOrder.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance StaticPinchingInsertionOrder.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance StaticPinchingInsertionOrder.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
 theorem exists_uniform_positiveCoordinate_static_estimates_of_m_add_four_le :

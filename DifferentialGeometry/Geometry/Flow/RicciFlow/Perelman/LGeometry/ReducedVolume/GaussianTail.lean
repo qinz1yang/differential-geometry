@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
+
+@[expose] public section
 
 noncomputable section
 

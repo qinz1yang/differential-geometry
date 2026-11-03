@@ -1,5 +1,9 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

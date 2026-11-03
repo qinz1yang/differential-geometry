@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+
+@[expose] public section
 
 open Set Topology
 

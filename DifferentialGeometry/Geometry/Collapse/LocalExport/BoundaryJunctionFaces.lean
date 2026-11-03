@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaces
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierSlimCut
-import DifferentialGeometry.Geometry.Collapse.BoundaryRemovalApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaces
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierSlimCut
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovalApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

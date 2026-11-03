@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.LocalHopfRinow
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.LocalHopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
-import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.HyperbolicPrime
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.HyperbolicPrime
+
+@[expose] public section
 
 set_option autoImplicit false
 

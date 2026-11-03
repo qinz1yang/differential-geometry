@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

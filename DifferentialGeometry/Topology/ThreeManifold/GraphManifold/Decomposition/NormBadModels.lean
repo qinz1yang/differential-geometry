@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelsApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormMeasure
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelsApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormMeasure
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+
+@[expose] public section
 
 set_option autoImplicit false
 

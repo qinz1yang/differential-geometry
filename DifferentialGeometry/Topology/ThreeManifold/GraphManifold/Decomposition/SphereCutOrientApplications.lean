@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
+public import DifferentialGeometry.Topology.Manifold.BallChartOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryQuotientAtlas
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryQuotientAtlas
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

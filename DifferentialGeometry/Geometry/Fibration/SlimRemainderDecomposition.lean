@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.SlimRemainderExclusion
-import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SlimRemainderExclusion
+public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

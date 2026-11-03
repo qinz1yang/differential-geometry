@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryEuler
-import DifferentialGeometry.Topology.SimplicialComplex.LinkEulerSum
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryEuler
+public import DifferentialGeometry.Topology.SimplicialComplex.LinkEulerSum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

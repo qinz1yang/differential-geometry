@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartEndpoints
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseAtlas
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervals
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseAtlas
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervals
+
+@[expose] public section
 
 set_option autoImplicit false
 

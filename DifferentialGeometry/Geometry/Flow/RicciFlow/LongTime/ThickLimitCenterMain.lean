@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterExtraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSurvivor
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterExtraction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSurvivor
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

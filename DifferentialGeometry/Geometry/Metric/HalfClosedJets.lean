@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.HalfSpaceExtension
-import DifferentialGeometry.Geometry.Metric.LocalJoinJets
-import DifferentialGeometry.Geometry.Metric.OnDomain
+module
+
+public import DifferentialGeometry.Geometry.Metric.HalfSpaceExtension
+public import DifferentialGeometry.Geometry.Metric.LocalJoinJets
+public import DifferentialGeometry.Geometry.Metric.OnDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +16,7 @@ variable {E H S : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace S] [ChartedSpace H S] [IsManifold I ∞ S] [T2Space S]
   {A : ℝ}
 
-private structure LocalExtension
+structure LocalExtension
     (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
     (q : S × ℝ) where
   domain : TopologicalSpace.Opens (S × ℝ)
@@ -21,7 +25,7 @@ private structure LocalExtension
   agrees : ∀ y : domain, (y : S × ℝ).2 ∈ Ioc (-A) 0 →
     ∀ v w : TangentSpace (I.prod 𝓘(ℝ)) y, metric.inner y v w = h.inner (y : S × ℝ) v w
 
-private def localExtension
+def localExtension
     (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
     (q : S × ℝ) (hq : q ∈ univ ×ˢ Ioc (-A) 0) : LocalExtension h q := by
   have hex : Nonempty (LocalExtension h q) := by

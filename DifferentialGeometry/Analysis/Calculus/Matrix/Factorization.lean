@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
+
+@[expose] public section
 
 noncomputable section
 

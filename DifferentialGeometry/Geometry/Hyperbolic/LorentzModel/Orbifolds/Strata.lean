@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ParabolicRegions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ShortDisplacementCompactness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ParabolicRegions
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ShortDisplacementCompactness
+
+@[expose] public section
 
 noncomputable section
 

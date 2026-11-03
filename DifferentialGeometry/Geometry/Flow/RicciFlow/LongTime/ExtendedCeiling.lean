@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeCurvatureRetainedEventWindowDriverResidualRates
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeCurvatureRetainedEventWindowDriverResidualRates
+
+@[expose] public section
 
 set_option autoImplicit false
 

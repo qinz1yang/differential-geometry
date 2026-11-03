@@ -1,6 +1,10 @@
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import DifferentialGeometry.Geometry.Comparison.ModelSide
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
+
+@[expose] public section
 
 set_option autoImplicit false
 

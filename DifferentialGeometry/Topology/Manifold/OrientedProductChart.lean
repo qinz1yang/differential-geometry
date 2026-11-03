@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Topology.Sets.Opens
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Topology.Sets.Opens
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

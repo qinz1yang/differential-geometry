@@ -1,5 +1,30 @@
-import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBoundaryCollar
+module
+
+public import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBoundaryCollar
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,8 +37,8 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev SeamGE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev SeamGIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev SeamGE3 := EuclideanSpace ℝ (Fin 3)
+abbrev SeamGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace SeamGE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -21,9 +46,9 @@ private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (Inserti
 private local instance : NeZero (Module.finrank ℝ SeamGE3) := ⟨by simp⟩
 private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
-private abbrev SeamIH := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
-private abbrev SeamIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev SeamS2 := Metric.sphere (0 : SeamGE3) 1
+abbrev SeamIH := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
+abbrev SeamIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev SeamS2 := Metric.sphere (0 : SeamGE3) 1
 
 private theorem fullMetricSeam_curvature_of_restriction
     {Q₃ : Type*} [TopologicalSpace Q₃] [ChartedSpace SeamGE3 Q₃] [T2Space Q₃]

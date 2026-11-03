@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Transport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,15 +1,18 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
+public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+
+@[expose] public section
 
 noncomputable section
 

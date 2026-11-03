@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereHomology
-import DifferentialGeometry.Topology.LocalDegree.ZeroSphere
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.SphereHomology
+public import DifferentialGeometry.Topology.LocalDegree.ZeroSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
@@ -28,7 +32,7 @@ theorem euclideanZeroSphereHomeomorphReal_north :
   have hi : i = 0 := Fin.eq_zero i
   simp [euclideanNorth, hi]
 
-private def moduleIsoAddEquiv {A B : ModuleCat ℤ} (e : A ≅ B) : A ≃+ B where
+def moduleIsoAddEquiv {A B : ModuleCat ℤ} (e : A ≅ B) : A ≃+ B where
   toFun := e.hom
   invFun := e.inv
   left_inv x := congr($(e.hom_inv_id) x)

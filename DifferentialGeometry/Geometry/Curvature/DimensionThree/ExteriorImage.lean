@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

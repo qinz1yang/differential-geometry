@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CutChoiceBaseOpens
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
-import DifferentialGeometry.Geometry.Collapse.ClosedStages
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutChoiceBaseOpens
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
+public import DifferentialGeometry.Geometry.Collapse.ClosedStages
+
+@[expose] public section
 
 set_option autoImplicit false
 

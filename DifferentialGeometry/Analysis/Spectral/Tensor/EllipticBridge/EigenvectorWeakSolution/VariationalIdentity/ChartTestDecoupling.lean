@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightLimit
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.CovariantComponentBound
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightLimit
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.CovariantComponentBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

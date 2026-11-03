@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
-import DifferentialGeometry.Analysis.PDE.Quasilinear.Linearization
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
+public import DifferentialGeometry.Analysis.PDE.Quasilinear.Linearization
+
+@[expose] public section
 
 set_option autoImplicit false
 

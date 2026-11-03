@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.SlimArcFreeEnds
-import DifferentialGeometry.Geometry.Collapse.SlimArcEndsWithNeighbourFaces
-import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
-import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SlimArcFreeEnds
+public import DifferentialGeometry.Geometry.Collapse.SlimArcEndsWithNeighbourFaces
+public import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
+public import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

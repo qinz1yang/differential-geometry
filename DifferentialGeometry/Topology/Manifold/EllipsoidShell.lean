@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.EllipsoidRadialGraph
-import DifferentialGeometry.Topology.Manifold.RadialShell
+module
+
+public import DifferentialGeometry.Topology.Manifold.EllipsoidRadialGraph
+public import DifferentialGeometry.Topology.Manifold.RadialShell
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module

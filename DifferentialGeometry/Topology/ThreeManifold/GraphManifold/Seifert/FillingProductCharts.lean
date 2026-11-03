@@ -1,6 +1,11 @@
-import Mathlib.Topology.Homeomorph.Quotient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
+module
+
+public import Mathlib.Topology.Homeomorph.Quotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -436,11 +441,13 @@ def disjointOpensDiffeomorph (U V : TopologicalSpace.Opens M)
 
 theorem disjointOpensDiffeomorph_inl (U V : TopologicalSpace.Opens M)
     (hdis : Disjoint (U : Set M) (V : Set M)) (hcov : (U : Set M) ∪ V = univ)
-    (x : U) : disjointOpensDiffeomorph (I := I) U V hdis hcov (Sum.inl x) = x.val := rfl
+    (x : U) : disjointOpensDiffeomorph (I := I) U V hdis hcov (Sum.inl x) = x.val := by
+  rfl
 
 theorem disjointOpensDiffeomorph_inr (U V : TopologicalSpace.Opens M)
     (hdis : Disjoint (U : Set M) (V : Set M)) (hcov : (U : Set M) ∪ V = univ)
-    (x : V) : disjointOpensDiffeomorph (I := I) U V hdis hcov (Sum.inr x) = x.val := rfl
+    (x : V) : disjointOpensDiffeomorph (I := I) U V hdis hcov (Sum.inr x) = x.val := by
+  rfl
 
 end Partial
 
@@ -826,12 +833,14 @@ def NormalFillingTrivializations.cutDiffeomorph
 theorem NormalFillingTrivializations.cutDiffeomorph_inl
     {B : SeifertBlock W (selectedNormalData q)} (X : NormalFillingTrivializations B)
     (x : productSet.{u} 3) : X.cutDiffeomorph (Sum.inl x) =
-      (X.host ((productDiffeomorph 3).symm x)).val := rfl
+      (X.host ((productDiffeomorph 3).symm x)).val := by
+  rfl
 
 theorem NormalFillingTrivializations.cutDiffeomorph_inr
     {B : SeifertBlock W (selectedNormalData q)} (X : NormalFillingTrivializations B)
     (x : solidSet.{u}) : X.cutDiffeomorph (Sum.inr x) =
-      (X.solid (solidDiffeomorph.symm x)).val := rfl
+      (X.solid (solidDiffeomorph.symm x)).val := by
+  rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 

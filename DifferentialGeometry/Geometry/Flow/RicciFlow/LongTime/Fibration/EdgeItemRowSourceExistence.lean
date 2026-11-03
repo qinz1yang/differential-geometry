@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInteriorInhabitant
-import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
-import DifferentialGeometry.Geometry.Fibration.DihedralTinyEdgeGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
+public import DifferentialGeometry.Geometry.Fibration.EdgeCoordinateFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

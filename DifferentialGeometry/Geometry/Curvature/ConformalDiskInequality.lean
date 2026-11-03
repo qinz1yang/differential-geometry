@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskNonconstant
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskNonconstant
+
+@[expose] public section
 
 noncomputable section
 

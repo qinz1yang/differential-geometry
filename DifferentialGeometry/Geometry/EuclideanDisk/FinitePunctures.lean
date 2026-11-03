@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
-import DifferentialGeometry.Topology.ClosedBall.Punctures
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Topology.ClosedBall.Punctures
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 open Set Metric DifferentialGeometry.Topology
 open scoped InnerProductSpace

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.Naturality
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Naturality
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

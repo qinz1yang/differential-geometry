@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingTopology
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingTopology
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,7 +39,7 @@ variable {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 variable (hleft : ∀ j, (shrinkHalfCollar hδ (G.pairing.leftCollar j)).target ⊆ O.source)
 variable (hright : ∀ j, (shrinkHalfCollar hδ (G.pairing.rightCollar j)).target ⊆ O.source)
 
-private theorem fibreRetainedCollar_source
+theorem fibreRetainedCollar_source
     (c : PartialDiffeomorph halfCollarModel G.cutCarrier.model
       (Torus × EuclideanHalfSpace 1) G.cutCarrier.Carrier ∞)
     (hc : c.source = halfCollarSource) (ha : c.target ⊆ O.source) :
@@ -59,7 +64,7 @@ private theorem fibreRetainedCollar_apply
 
 set_option backward.isDefEq.respectTransparency false in
 include hsm hbij ho hO hδ1 hleft hright in
-private theorem fibreRetainedCollars_reversing (j : Fin G.pairing.count) :
+theorem fibreRetainedCollars_reversing (j : Fin G.pairing.count) :
     ReversesBoundaryOrientation K
       ((shrinkHalfCollar hδ (G.pairing.leftCollar j)).trans O)
       (fun p => ((shrinkHalfCollar hδ (G.pairing.rightCollar j)).trans O)

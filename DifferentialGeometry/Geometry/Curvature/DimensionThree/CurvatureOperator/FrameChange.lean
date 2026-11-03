@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+
+@[expose] public section
 
 set_option autoImplicit false
 

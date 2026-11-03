@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturation
-import DifferentialGeometry.Geometry.Collapse.SlimExitChoiceWithFreeEnds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturation
+public import DifferentialGeometry.Geometry.Collapse.SlimExitChoiceWithFreeEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

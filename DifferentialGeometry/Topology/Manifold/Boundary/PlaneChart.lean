@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+
+@[expose] public section
 
 open Set Metric Topology Manifold
 open scoped Manifold ContDiff

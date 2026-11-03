@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

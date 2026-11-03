@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
-import DifferentialGeometry.Geometry.Exponential.Trivialization
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+public import DifferentialGeometry.Geometry.Exponential.Trivialization
+
+@[expose] public section
 
 noncomputable section
 

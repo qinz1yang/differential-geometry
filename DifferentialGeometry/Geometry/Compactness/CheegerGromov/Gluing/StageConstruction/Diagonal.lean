@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Seed
-import DifferentialGeometry.Topology.Sequences.NestedSubsequence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Seed
+public import DifferentialGeometry.Topology.Sequences.NestedSubsequence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -27,7 +31,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-private structure NestedSubseq where
+structure NestedSubseq where
   sigma : Nat → Nat → Nat
   tau : Nat → Nat → Nat
   sigma_strict : ∀ m, StrictMono (sigma m)
@@ -56,7 +60,7 @@ structure StageConvergenceSelection
   convergence : HasStageJetConvergence inp P L hr phi phi_strict U C0 C1
     aInf Jinf Jbarinf gInf
 
-private theorem HasStageRefine.payload_nonempty
+theorem HasStageRefine.payload_nonempty
     (inp : MetricCompactnessAssumptions (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P)
@@ -89,7 +93,7 @@ structure StageConvergenceSelectionOn
   convergence : HasStageJetConvergenceOn inp P L hr phi phi_strict chart
     V U C0 C1 aInf Jinf Jbarinf gInf
 
-private theorem HasStageRefineOn.payload_nonempty
+theorem HasStageRefineOn.payload_nonempty
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData inp.decay inp.D P)
@@ -106,7 +110,7 @@ structure StageSubsequence where
   sigma : Nat → Nat
   sigma_strict : StrictMono sigma
 
-private noncomputable def choosePayload
+noncomputable def choosePayload
     (inp : MetricCompactnessAssumptions (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L0 : NetLimitData inp.decay inp.D P)
@@ -120,7 +124,7 @@ private noncomputable def choosePayload
         (NetLimitData.stable_subseq inp.decay P L0 S.sigma_strict hseed.1)
         (m : Real) (Nat.cast_nonneg m)
 
-private noncomputable def nextState
+noncomputable def nextState
     (inp : MetricCompactnessAssumptions (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L0 : NetLimitData inp.decay inp.D P)
@@ -146,7 +150,7 @@ noncomputable def radiusConvergenceSelection
   choosePayload inp P L0 hseed
     (stageSubsequence inp P L0 hseed m) m
 
-private noncomputable def stageNested
+noncomputable def stageNested
     (inp : MetricCompactnessAssumptions (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L0 : NetLimitData inp.decay inp.D P)
@@ -210,7 +214,7 @@ theorem HasStageSeed.exists_radius_diag
       (Nat.cast_nonneg q) dsel.phi_strict dsel.U dsel.C0 dsel.C1 dsel.aInf
       dsel.Jinf dsel.Jbarinf dsel.gInf hrho
 
-private noncomputable def choosePayloadOn
+noncomputable def choosePayloadOn
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L0 : NetLimitData inp.decay inp.D P)
@@ -226,7 +230,7 @@ private noncomputable def choosePayloadOn
         (NetLimitData.stable_subseq inp.decay P L0 S.sigma_strict hseed.1)
         (m : Real) (Nat.cast_nonneg m)
 
-private noncomputable def nextStateOn
+noncomputable def nextStateOn
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L0 : NetLimitData inp.decay inp.D P)
@@ -255,7 +259,7 @@ noncomputable def radiusConvergenceSelectionOn
   choosePayloadOn inp P L0 chart hseed
     (stageSubsequenceOn inp P L0 chart hseed m) m
 
-private noncomputable def stageNestedOn
+noncomputable def stageNestedOn
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L0 : NetLimitData inp.decay inp.D P)

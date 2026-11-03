@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
+public import DifferentialGeometry.Topology.Embedding.Lift
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

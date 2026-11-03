@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.Correspondence
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.Correspondence
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

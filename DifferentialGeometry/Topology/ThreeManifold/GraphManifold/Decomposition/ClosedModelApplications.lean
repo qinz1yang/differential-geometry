@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

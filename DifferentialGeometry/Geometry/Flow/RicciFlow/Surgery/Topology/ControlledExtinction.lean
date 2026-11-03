@@ -1,5 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareControl
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareControl
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,15 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 

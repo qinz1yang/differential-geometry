@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
+module
+
+public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

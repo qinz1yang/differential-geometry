@@ -1,13 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

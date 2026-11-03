@@ -1,8 +1,13 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

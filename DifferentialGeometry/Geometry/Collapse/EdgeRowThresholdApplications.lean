@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
-import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
+
+@[expose] public section
 
 set_option autoImplicit false
 

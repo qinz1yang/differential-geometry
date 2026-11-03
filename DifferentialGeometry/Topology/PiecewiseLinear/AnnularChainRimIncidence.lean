@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Between
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.RevolvedTorusConfiguration
+module
+
+public import Mathlib.Analysis.Convex.Between
+public import DifferentialGeometry.Topology.PiecewiseLinear.RevolvedTorusConfiguration
+
+@[expose] public section
 
 open Set Topology
 

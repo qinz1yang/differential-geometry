@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinateApproximation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinateApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

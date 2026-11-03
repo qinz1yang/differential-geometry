@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimArcs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryLaunchFlow
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryLaunchFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

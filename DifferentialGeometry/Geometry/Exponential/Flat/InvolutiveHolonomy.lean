@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.GroupTheory.SpecificGroups.KleinFour
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

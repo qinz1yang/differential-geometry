@@ -1,5 +1,53 @@
-import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
-import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
+public import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,13 +56,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev BallChartSupportedIsotopy.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace BallChartSupportedIsotopy.E3 M] [T2Space M]
 
 private theorem exists_compact_isotopy_eqOn_small_ballCharts_of_center_eq
-    (c d : BallChart 3 (𝓡 3) M) (hc : c.chart (0 : E3) = d.chart (0 : E3))
-    (hdet : 0 < (fderiv ℝ (fun x : E3 => d.chart.symm (c.chart x)) 0).det)
+    (c d : BallChart 3 (𝓡 3) M) (hc : c.chart (0 : BallChartSupportedIsotopy.E3) = d.chart (0 : BallChartSupportedIsotopy.E3))
+    (hdet : 0 < (fderiv ℝ (fun x : BallChartSupportedIsotopy.E3 => d.chart.symm (c.chart x)) 0).det)
     {V : Set M} (hV : IsOpen V) (hcV : c.chart '' closedBall 0 2 ⊆ V)
     (hdV : d.chart '' closedBall 0 2 ⊆ V) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧
@@ -22,16 +70,16 @@ private theorem exists_compact_isotopy_eqOn_small_ballCharts_of_center_eq
         ContMDiff (𝓘(ℝ).prod (𝓡 3)) (𝓡 3) ∞ (fun q : ℝ × M => J q.1 q.2) ∧
         ContMDiff (𝓘(ℝ).prod (𝓡 3)) (𝓡 3) ∞ (fun q : ℝ × M => (J q.1).symm q.2) ∧
         J 0 = Diffeomorph.refl (𝓡 3) M ∞ ∧
-        (∀ x ∈ closedBall (0 : E3) ρ, J 1 (c.chart x) = d.chart x) ∧
+        (∀ x ∈ closedBall (0 : BallChartSupportedIsotopy.E3) ρ, J 1 (c.chart x) = d.chart x) ∧
         ∃ K : Set M, IsCompact K ∧ K ⊆ V ∧
           ∀ t x, x ∉ K → J t x = x ∧ (J t).symm x = x := by
-  have h02 : (0 : E3) ∈ closedBall (0 : E3) 2 := mem_closedBall_self (by norm_num)
+  have h02 : (0 : BallChartSupportedIsotopy.E3) ∈ closedBall (0 : BallChartSupportedIsotopy.E3) 2 := mem_closedBall_self (by norm_num)
   have hc0 := c.closedBall_subset_source h02
   have hd0 := d.closedBall_subset_source h02
-  have htarget : d.chart.target ∈ 𝓝 (c.chart (0 : E3)) := by
+  have htarget : d.chart.target ∈ 𝓝 (c.chart (0 : BallChartSupportedIsotopy.E3)) := by
     rw [hc]
     exact d.chart.open_target.mem_nhds (d.chart.map_source hd0)
-  have hcont : ContinuousAt (c.chart : E3 → M) 0 :=
+  have hcont : ContinuousAt (c.chart : BallChartSupportedIsotopy.E3 → M) 0 :=
     c.chart.contMDiffOn_toFun.continuousOn.continuousAt (c.chart.open_source.mem_nhds hc0)
   obtain ⟨r, hr, hrsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
     (hcont.preimage_mem_nhds htarget)
@@ -40,42 +88,42 @@ private theorem exists_compact_isotopy_eqOn_small_ballCharts_of_center_eq
   have hρ1 : ρ ≤ 1 := min_le_right _ _
   have hρ2 : ρ ≤ 2 := hρ1.trans (by norm_num)
   have hρr : ρ ≤ r := min_le_left _ _
-  have hsub : closedBall (0 : E3) ρ ⊆ closedBall (0 : E3) 2 :=
+  have hsub : closedBall (0 : BallChartSupportedIsotopy.E3) ρ ⊆ closedBall (0 : BallChartSupportedIsotopy.E3) 2 :=
     _root_.Metric.closedBall_subset_closedBall hρ2
-  have hover (x : E3) (hx : x ∈ closedBall (0 : E3) ρ) : c.chart x ∈ d.chart.target :=
+  have hover (x : BallChartSupportedIsotopy.E3) (hx : x ∈ closedBall (0 : BallChartSupportedIsotopy.E3) ρ) : c.chart x ∈ d.chart.target :=
     hrsub (_root_.Metric.closedBall_subset_closedBall hρr hx)
   let ψ := c.chart.trans d.chart.symm
-  let W : Set E3 := d.chart.source ∩ d.chart ⁻¹' V
+  let W : Set BallChartSupportedIsotopy.E3 := d.chart.source ∩ d.chart ⁻¹' V
   have hW : IsOpen W := d.chart.toOpenPartialHomeomorph.isOpen_inter_preimage hV
-  have hψsrc : closedBall (0 : E3) ρ ⊆ ψ.source := by
+  have hψsrc : closedBall (0 : BallChartSupportedIsotopy.E3) ρ ⊆ ψ.source := by
     intro x hx
     rw [PartialDiffeomorph.trans_source]
     exact ⟨c.closedBall_subset_source (hsub hx), hover x hx⟩
-  have hψW : ψ '' closedBall (0 : E3) ρ ⊆ W := by
+  have hψW : ψ '' closedBall (0 : BallChartSupportedIsotopy.E3) ρ ⊆ W := by
     rintro z ⟨x, hx, rfl⟩
     refine ⟨d.chart.symm.map_source (hover x hx), ?_⟩
     change d.chart (d.chart.symm (c.chart x)) ∈ V
     rw [PartialDiffeomorph.apply_symm_apply d.chart (hover x hx)]
     exact hcV ⟨x, hsub hx, rfl⟩
-  let e : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ :=
-    (Diffeomorph.refl 𝓘(ℝ, E3) E3 ∞).toPartialDiffeomorph
-  have heW : e '' closedBall (0 : E3) ρ ⊆ W := by
+  let e : PartialDiffeomorph 𝓘(ℝ, BallChartSupportedIsotopy.E3) 𝓘(ℝ, BallChartSupportedIsotopy.E3) BallChartSupportedIsotopy.E3 BallChartSupportedIsotopy.E3 ∞ :=
+    (Diffeomorph.refl 𝓘(ℝ, BallChartSupportedIsotopy.E3) BallChartSupportedIsotopy.E3 ∞).toPartialDiffeomorph
+  have heW : e '' closedBall (0 : BallChartSupportedIsotopy.E3) ρ ⊆ W := by
     rintro z ⟨x, hx, rfl⟩
     exact ⟨d.closedBall_subset_source (hsub hx), hdV ⟨x, hsub hx, rfl⟩⟩
-  have hψ0 : ψ (0 : E3) = 0 := by
-    change d.chart.symm (c.chart (0 : E3)) = 0
+  have hψ0 : ψ (0 : BallChartSupportedIsotopy.E3) = 0 := by
+    change d.chart.symm (c.chart (0 : BallChartSupportedIsotopy.E3)) = 0
     rw [hc]
     exact d.chart.left_inv hd0
-  have he0 : e (0 : E3) = 0 := rfl
+  have he0 : e (0 : BallChartSupportedIsotopy.E3) = 0 := rfl
   have hseg : ∀ t ∈ Icc (0 : ℝ) 1, (1 - t) • ψ 0 + t • e 0 ∈ W := by
     intro t _
     rw [hψ0, he0, smul_zero, smul_zero, zero_add]
     exact ⟨hd0, hdV ⟨0, h02, rfl⟩⟩
-  have hedet : (fderiv ℝ (e : E3 → E3) 0).det = 1 := by
-    change (fderiv ℝ (id : E3 → E3) 0).det = 1
+  have hedet : (fderiv ℝ (e : BallChartSupportedIsotopy.E3 → BallChartSupportedIsotopy.E3) 0).det = 1 := by
+    change (fderiv ℝ (id : BallChartSupportedIsotopy.E3 → BallChartSupportedIsotopy.E3) 0).det = 1
     rw [fderiv_id]
     exact map_one _
-  have hori : 0 < (fderiv ℝ (ψ : E3 → E3) 0).det * (fderiv ℝ (e : E3 → E3) 0).det := by
+  have hori : 0 < (fderiv ℝ (ψ : BallChartSupportedIsotopy.E3 → BallChartSupportedIsotopy.E3) 0).det * (fderiv ℝ (e : BallChartSupportedIsotopy.E3 → BallChartSupportedIsotopy.E3) 0).det := by
     rw [hedet, mul_one]
     exact hdet
   obtain ⟨D, hD, hDi, hD0, hDact, K, hK, hKW, hDfix⟩ :=
@@ -90,7 +138,7 @@ private theorem exists_compact_isotopy_eqOn_small_ballCharts_of_center_eq
     intro x
     rw [(hJe 0 x).1, hD0]
     change extendChartById d.chart.symm.toOpenPartialHomeomorph
-      (Diffeomorph.refl 𝓘(ℝ, E3) E3 ∞) x = x
+      (Diffeomorph.refl 𝓘(ℝ, BallChartSupportedIsotopy.E3) BallChartSupportedIsotopy.E3 ∞) x = x
     unfold extendChartById
     split_ifs with hx
     · exact d.chart.symm.left_inv hx
@@ -106,15 +154,15 @@ private theorem exists_compact_isotopy_eqOn_small_ballCharts_of_center_eq
     exact (hKW hz).2
 
 theorem exists_compact_isotopy_eqOn_ballCharts_of_center_eq
-    (c d : BallChart 3 (𝓡 3) M) (hc : c.chart (0 : E3) = d.chart (0 : E3))
-    (hdet : 0 < (fderiv ℝ (fun x : E3 => d.chart.symm (c.chart x)) 0).det)
+    (c d : BallChart 3 (𝓡 3) M) (hc : c.chart (0 : BallChartSupportedIsotopy.E3) = d.chart (0 : BallChartSupportedIsotopy.E3))
+    (hdet : 0 < (fderiv ℝ (fun x : BallChartSupportedIsotopy.E3 => d.chart.symm (c.chart x)) 0).det)
     {V : Set M} (hV : IsOpen V) (hcV : c.chart '' closedBall 0 2 ⊆ V)
     (hdV : d.chart '' closedBall 0 2 ⊆ V) :
     ∃ J : ℝ → Diffeomorph (𝓡 3) (𝓡 3) M M ∞,
       ContMDiff (𝓘(ℝ).prod (𝓡 3)) (𝓡 3) ∞ (fun q : ℝ × M => J q.1 q.2) ∧
       ContMDiff (𝓘(ℝ).prod (𝓡 3)) (𝓡 3) ∞ (fun q : ℝ × M => (J q.1).symm q.2) ∧
       J 0 = Diffeomorph.refl (𝓡 3) M ∞ ∧
-      (∀ x ∈ closedBall (0 : E3) 2, J 1 (c.chart x) = d.chart x) ∧
+      (∀ x ∈ closedBall (0 : BallChartSupportedIsotopy.E3) 2, J 1 (c.chart x) = d.chart x) ∧
       ∃ K : Set M, IsCompact K ∧ K ⊆ V ∧
         ∀ t x, x ∉ K → J t x = x ∧ (J t).symm x = x := by
   obtain ⟨ρ, hρ, hρ1, A, hA, hAi, hA0, hAact, KA, hKA, hKAV, hAfix⟩ :=
@@ -150,7 +198,7 @@ theorem exists_compact_isotopy_eqOn_ballCharts_of_center_eq
     rw [zero_mul, hC0, hA0, hD0]
     rfl
   · intro x hx
-    have hεx : ε • x ∈ closedBall (0 : E3) ρ := by
+    have hεx : ε • x ∈ closedBall (0 : BallChartSupportedIsotopy.E3) ρ := by
       rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hε]
       have hx2 := mem_closedBall_zero_iff.mp hx
       dsimp only [ε]

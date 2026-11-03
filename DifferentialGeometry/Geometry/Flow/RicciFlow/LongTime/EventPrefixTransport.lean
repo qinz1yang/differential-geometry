@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.GoodCoeff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.GoodCoeff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
+
+@[expose] public section
 
 set_option autoImplicit false
 

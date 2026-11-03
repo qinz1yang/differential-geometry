@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.UnionLift
-import Mathlib.Order.Filter.AtTopBot.Basic
-import DifferentialGeometry.Topology.Compactness.FiniteRefinement
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+module
+
+public import Mathlib.Data.Set.UnionLift
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import DifferentialGeometry.Topology.Compactness.FiniteRefinement
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+
+@[expose] public section
 
 section
 

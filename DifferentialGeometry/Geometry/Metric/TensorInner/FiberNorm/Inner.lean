@@ -1,13 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
-import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
+
+@[expose] public section
 
 noncomputable section
 

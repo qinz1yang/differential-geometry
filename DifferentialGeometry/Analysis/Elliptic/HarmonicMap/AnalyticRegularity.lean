@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityChart
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityInduction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityChart
+public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityInduction
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

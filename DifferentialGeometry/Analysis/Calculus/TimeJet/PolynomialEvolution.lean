@@ -1,7 +1,11 @@
-import Mathlib.Algebra.MvPolynomial.Derivation
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
+
+public import Mathlib.Algebra.MvPolynomial.Derivation
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

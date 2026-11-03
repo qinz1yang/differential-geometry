@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.DifferentiatedTower
-import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+
+@[expose] public section
 
 noncomputable section
 

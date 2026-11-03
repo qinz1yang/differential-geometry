@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityIntegrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAsymptoticReducedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAsymptoticReducedVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -15,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (F : PointedFlowData (I := I) ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-private local instance : MeasurableSpace F.M := borel F.M
+local instance instMeasurableSpaceAncientReducedDensityIntegrability : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
 theorem integrable_ancient_perelmanDensity

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
-import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
+public import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

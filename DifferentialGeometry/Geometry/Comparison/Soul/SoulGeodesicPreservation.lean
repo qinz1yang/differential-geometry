@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicGerms
-import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceConnection
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicGerms
+public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceConnection
+public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

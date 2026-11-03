@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InverseSmooth
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InverseSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+
+@[expose] public section
 
 set_option autoImplicit false
 

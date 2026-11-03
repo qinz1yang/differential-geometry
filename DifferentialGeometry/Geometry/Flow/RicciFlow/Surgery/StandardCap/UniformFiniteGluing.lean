@@ -1,5 +1,35 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,18 +39,18 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
-private abbrev UniformE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev UniformIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace UniformE3 (InsertionQuotient hB) :=
+abbrev UniformFiniteGluing.UniformE3 := EuclideanSpace ℝ (Fin 3)
+abbrev UniformFiniteGluing.UniformIC := (𝓡 2).prod 𝓘(ℝ)
+local instance UniformFiniteGluing.instChartedSpaceUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace UniformFiniteGluing.UniformE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance UniformFiniteGluing.instIsManifoldUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private theorem actualNeck_local
+theorem UniformFiniteGluing.actualNeck_local
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     (U : Opens M) {g : SmoothRiemannianMetric I U} {x₀ : U} {δ : ℝ} {k : ℕ}
-    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph UniformIC I ∞ (neckAmbientMap U d) := by
+    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph UniformFiniteGluing.UniformIC I ∞ (neckAmbientMap U d) := by
   apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (contMDiff_neckAmbientMap U d) _ (by simpa using (Fact.out : Module.finrank ℝ E = 3).symm)
   intro x
@@ -43,14 +73,14 @@ theorem exists_uniform_finite_full_metric :
         (d₀ : ∀ i, normalizedDatum g (x₀ i) (precision i) (m + 6)),
       let f := fun i => neckAmbientMap U (d₀ i)
       let hf := fun i => isOpenEmbedding_neckAmbientMap U (d₀ i)
-      let hs := fun i => actualNeck_local U (d₀ i)
+      let hs := fun i => UniformFiniteGluing.actualNeck_local U (d₀ i)
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
       let B := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-      let : ChartedSpace UniformE3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace UniformFiniteGluing.UniformE3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       ∃ hrec : ∀ b : B, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹,
         ∃ d : ∀ b : B, normalizedDatum g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
@@ -92,11 +122,11 @@ theorem exists_uniform_finite_full_metric :
   intro hdisj R hRet
   let f := fun i => neckAmbientMap U (d₀ i)
   let hf := fun i => isOpenEmbedding_neckAmbientMap U (d₀ i)
-  let hs := fun i => actualNeck_local U (d₀ i)
+  let hs := fun i => UniformFiniteGluing.actualNeck_local U (d₀ i)
   let B := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
   let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace UniformE3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace UniformFiniteGluing.UniformE3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   have hp (b : B) := hprep (precision b.val.1) (hδ b.val.1) (hle b.val.1) g (x₀ b.val.1) (d₀ b.val.1) b.val.2
   choose hrec d hmap hside hratio w hw hcorr using hp

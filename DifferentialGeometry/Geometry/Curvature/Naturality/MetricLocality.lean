@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

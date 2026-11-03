@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMap
-import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMap
+public import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

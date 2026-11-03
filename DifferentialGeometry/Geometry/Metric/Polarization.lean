@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

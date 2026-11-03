@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
-import DifferentialGeometry.Topology.PlanarJordan.Transport
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
+public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

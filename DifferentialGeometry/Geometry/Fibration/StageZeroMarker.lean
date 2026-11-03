@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.StageCloudInputsApplications
-import DifferentialGeometry.Geometry.Fibration.StageCutoffs
-import DifferentialGeometry.Geometry.Fibration.StageOneStep
-import DifferentialGeometry.Geometry.Metric.StageMarkersUnrolled
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageCloudInputsApplications
+public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
+public import DifferentialGeometry.Geometry.Fibration.StageOneStep
+public import DifferentialGeometry.Geometry.Metric.StageMarkersUnrolled
+
+@[expose] public section
 
 set_option autoImplicit false
 

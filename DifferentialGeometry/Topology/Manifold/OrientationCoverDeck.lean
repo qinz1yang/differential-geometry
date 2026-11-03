@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Deck
-import DifferentialGeometry.Topology.FiberBundle.Compact
-import DifferentialGeometry.Topology.Manifold.OrientationCover
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Deck
+public import DifferentialGeometry.Topology.FiberBundle.Compact
+public import DifferentialGeometry.Topology.Manifold.OrientationCover
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

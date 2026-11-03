@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

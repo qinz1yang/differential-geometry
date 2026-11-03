@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import DifferentialGeometry.Analysis.Calculus.EdgeLineSection
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import DifferentialGeometry.Analysis.Calculus.EdgeLineSection
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillLength
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Velocity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillLength
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Velocity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.OfMetricDerivNorm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import Mathlib.Topology.UniformSpace.Basic
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.OfMetricDerivNorm
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
+public import Mathlib.Topology.UniformSpace.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

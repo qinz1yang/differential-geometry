@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

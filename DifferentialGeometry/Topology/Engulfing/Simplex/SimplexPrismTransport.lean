@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrism
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrism
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

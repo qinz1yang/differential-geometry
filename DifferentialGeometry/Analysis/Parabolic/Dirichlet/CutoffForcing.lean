@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
-import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+public import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+
+@[expose] public section
 
 noncomputable section
 

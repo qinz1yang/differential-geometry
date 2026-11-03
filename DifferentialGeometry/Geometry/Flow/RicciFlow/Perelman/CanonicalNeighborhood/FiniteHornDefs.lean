@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.Completion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Topology.MetricSpace.Completion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Metric.ConeDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

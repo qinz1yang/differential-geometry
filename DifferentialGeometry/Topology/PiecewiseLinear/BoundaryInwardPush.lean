@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.Boundary.InwardPush
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.Boundary.InwardPush
+
+@[expose] public section
 
 open Set Topology
 

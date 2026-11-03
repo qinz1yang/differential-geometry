@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryRestrictionContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromVanishingNeckRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryRestrictionContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromVanishingNeckRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarFromGaps
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,7 +32,7 @@ namespace ObservedHistory
 
 universe v
 
-private def hold {α : Sort v} (x : α) : α := x
+def hold {α : Sort v} (x : α) : α := x
 
 macro_rules
 | `(fun $k => ($K).toHistory) =>

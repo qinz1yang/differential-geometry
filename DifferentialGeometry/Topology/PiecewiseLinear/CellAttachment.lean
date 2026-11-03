@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+
+@[expose] public section
 
 open Set Topology
 

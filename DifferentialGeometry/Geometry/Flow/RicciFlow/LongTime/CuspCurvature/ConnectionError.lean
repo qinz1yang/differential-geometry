@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.MetricComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.MetricComparison
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

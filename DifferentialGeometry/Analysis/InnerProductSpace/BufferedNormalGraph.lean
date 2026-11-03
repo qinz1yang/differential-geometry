@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.LocalExtr
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.LocalExtr
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
-import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerMusicalBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerMusicalBundle
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,11 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
-
-private instance alternatingFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
 
 theorem IsMetricCompatible.exteriorPower_musicalEquiv
     {cov : CovariantDerivative I F V} (hcov : cov.IsMetricCompatible) (k : ℕ)

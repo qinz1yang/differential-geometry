@@ -1,7 +1,13 @@
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
-import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

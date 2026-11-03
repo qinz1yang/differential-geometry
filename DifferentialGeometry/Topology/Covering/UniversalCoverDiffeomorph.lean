@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Covering.SmoothLift
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

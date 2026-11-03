@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
-import DifferentialGeometry.Geometry.Comparison.ModelSide
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
+
+@[expose] public section
 
 set_option autoImplicit false
 

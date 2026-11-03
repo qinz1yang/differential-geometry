@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +25,7 @@ variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
 private local instance comparisonCurvatureSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance comparisonCurvatureModelC1 : IsManifold ThreeSpaceModel 1 N :=
+local instance ComparisonCurvatureBounds.comparisonCurvatureModelC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem comparison_constant_le {eps K : ℝ} (heps : 0 ≤ eps)

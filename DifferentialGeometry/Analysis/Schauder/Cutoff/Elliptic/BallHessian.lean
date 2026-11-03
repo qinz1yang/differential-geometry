@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,10 +15,10 @@ namespace DifferentialGeometry.Analysis.Schauder
 variable {V : Type*}
   [NormedAddCommGroup V] [InnerProductSpace Real V] [FiniteDimensional Real V]
 
-private abbrev Hess (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
+abbrev Hess (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
   V →L[Real] V →L[Real] Real
 
-private abbrev Third (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
+abbrev Third (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
   V →L[Real] Hess V
 
 local instance : NormedAddCommGroup (Hess V) :=

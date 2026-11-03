@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -82,7 +85,12 @@ theorem isAbsorbSeam_linearize (j : Fin σ.toTorus.pairing.count) (b : Bool) :
 
 theorem seam_linearize (k : Fin σ.toTorus.pairing.count) (p : Torus × ℝ) :
     (σ.linearize hL).toTorus.seam k p =
-      σ.toTorus.seam k (seamTwist hL (σ.toTorus.pairing.matching k) p.2 p.1, p.2) := rfl
+      σ.toTorus.seam k (seamTwist hL (σ.toTorus.pairing.matching k) p.2 p.1, p.2) := by
+  change ((seamSlice hL (σ.toTorus.pairing.matching k)).toPartialDiffeomorph.trans
+    (σ.toTorus.seam k)) p = _
+  rw [PartialDiffeomorph.trans_apply]
+  change σ.toTorus.seam k (seamSlice hL (σ.toTorus.pairing.matching k) p) = _
+  rw [seamSlice_apply]
 
 theorem seam_linearize_of_le (k : Fin σ.toTorus.pairing.count) (t : Torus) {s : ℝ}
     (hs : s ≤ 1 / 4) : (σ.linearize hL).toTorus.seam k (t, s) = σ.toTorus.seam k (t, s) := by

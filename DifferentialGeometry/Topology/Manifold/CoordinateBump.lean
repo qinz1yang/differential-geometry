@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BumpFunction
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BumpFunction
+
+@[expose] public section
 
 noncomputable section
 open Set Function Metric

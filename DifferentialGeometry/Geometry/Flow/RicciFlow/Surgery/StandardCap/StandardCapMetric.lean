@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+module
+
+public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,30 +13,30 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCapStandardCapMetric.E3 := EuclideanSpace ℝ (Fin 3)
 
-private theorem mfderiv_linearIsometryEquiv (f : E3 ≃ₗᵢ[ℝ] E3) (x : E3)
+private theorem mfderiv_linearIsometryEquiv (f : StandardCapStandardCapMetric.E3 ≃ₗᵢ[ℝ] StandardCapStandardCapMetric.E3) (x : StandardCapStandardCapMetric.E3)
     (v : TangentSpace (𝓡 3) x) :
-    mfderiv (𝓡 3) (𝓡 3) (f : E3 → E3) x v =
+    mfderiv (𝓡 3) (𝓡 3) (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) x v =
       (show TangentSpace (𝓡 3) (f x) from f v) := by
   rw [mfderiv_eq_fderiv]
-  change fderiv ℝ (f : E3 → E3) x v = f v
-  exact congrArg (fun D : E3 →L[ℝ] E3 => D v) f.toContinuousLinearEquiv.hasFDerivAt.fderiv
+  change fderiv ℝ (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) x v = f v
+  exact congrArg (fun D : StandardCapStandardCapMetric.E3 →L[ℝ] StandardCapStandardCapMetric.E3 => D v) f.toContinuousLinearEquiv.hasFDerivAt.fderiv
 
-theorem metric_pullback_linearIsometryEquiv (f : E3 ≃ₗᵢ[ℝ] E3) :
+theorem metric_pullback_linearIsometryEquiv (f : StandardCapStandardCapMetric.E3 ≃ₗᵢ[ℝ] StandardCapStandardCapMetric.E3) :
     Diffeomorph.pullbackMetric metric f.toContinuousLinearEquiv.toDiffeomorph = metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [Diffeomorph.pullbackMetric_inner]
   change metric.inner (f x)
-    (mfderiv (𝓡 3) (𝓡 3) (f : E3 → E3) x v)
-    (mfderiv (𝓡 3) (𝓡 3) (f : E3 → E3) x w) = metric.inner x v w
+    (mfderiv (𝓡 3) (𝓡 3) (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) x v)
+    (mfderiv (𝓡 3) (𝓡 3) (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) x w) = metric.inner x v w
   rw [mfderiv_linearIsometryEquiv, mfderiv_linearIsometryEquiv]
   exact metric_inner_linearIsometry f.toLinearIsometry x v w
 
-private theorem edist_linearIsometryEquiv_le (f : E3 ≃ₗᵢ[ℝ] E3) (x y : E3) :
+private theorem edist_linearIsometryEquiv_le (f : StandardCapStandardCapMetric.E3 ≃ₗᵢ[ℝ] StandardCapStandardCapMetric.E3) (x y : StandardCapStandardCapMetric.E3) :
     riemannianEDistOf metric (f x) (f y) ≤ riemannianEDistOf metric x y := by
-  have hf : ContMDiff (𝓡 3) (𝓡 3) 1 (f : E3 → E3) :=
+  have hf : ContMDiff (𝓡 3) (𝓡 3) 1 (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) :=
     f.toContinuousLinearEquiv.contDiff.contMDiff
   rw [edistOf_iInf metric x y]
   refine le_iInf fun γ => le_iInf fun hγ => ?_
@@ -47,7 +51,7 @@ private theorem edist_linearIsometryEquiv_le (f : E3 ≃ₗᵢ[ℝ] E3) (x y : E
   apply lintegral_congr
   intro t
   have hd : mfderiv (𝓡∂ 1) (𝓡 3) η t 1 = f (mfderiv (𝓡∂ 1) (𝓡 3) γ t 1) := by
-    change mfderiv (𝓡∂ 1) (𝓡 3) ((f : E3 → E3) ∘ γ) t 1 = _
+    change mfderiv (𝓡∂ 1) (𝓡 3) ((f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) ∘ γ) t 1 = _
     rw [mfderiv_comp t (hf.mdifferentiable one_ne_zero (γ t))
       (hγ.mdifferentiable one_ne_zero t), ContinuousLinearMap.comp_apply,
       mfderiv_linearIsometryEquiv]
@@ -55,7 +59,7 @@ private theorem edist_linearIsometryEquiv_le (f : E3 ≃ₗᵢ[ℝ] E3) (x y : E
   exact congrArg (fun r : ℝ => ENNReal.ofReal (Real.sqrt r))
     (metric_inner_linearIsometry f.toLinearIsometry (γ t) _ _)
 
-theorem edist_linearIsometryEquiv (f : E3 ≃ₗᵢ[ℝ] E3) (x y : E3) :
+theorem edist_linearIsometryEquiv (f : StandardCapStandardCapMetric.E3 ≃ₗᵢ[ℝ] StandardCapStandardCapMetric.E3) (x y : StandardCapStandardCapMetric.E3) :
     riemannianEDistOf metric (f x) (f y) = riemannianEDistOf metric x y := by
   apply le_antisymm (edist_linearIsometryEquiv_le f x y)
   simpa only [f.symm_apply_apply] using edist_linearIsometryEquiv_le f.symm (f x) (f y)

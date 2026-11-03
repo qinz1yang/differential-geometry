@@ -1,9 +1,13 @@
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
-import Mathlib.Basic.ENNReal.Basic
-import Mathlib.Basic.ENNReal.Real
-import DifferentialGeometry.Topology.Order.Argmin
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+public import Mathlib.Basic.ENNReal.Basic
+public import Mathlib.Basic.ENNReal.Real
+public import DifferentialGeometry.Topology.Order.Argmin
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

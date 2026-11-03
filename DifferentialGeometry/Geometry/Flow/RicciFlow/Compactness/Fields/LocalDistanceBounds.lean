@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphLocalDistance
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphLocalDistance
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 noncomputable section
 

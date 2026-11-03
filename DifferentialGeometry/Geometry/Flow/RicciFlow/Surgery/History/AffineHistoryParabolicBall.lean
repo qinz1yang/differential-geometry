@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private def castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q)
+def castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q)
     (p : P.Carrier) : Q.Carrier := h ▸ p
 
 private theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
@@ -199,7 +202,7 @@ theorem sliceMetric_shift_heq (hhor : J.horizon = K.horizon + c)
   rw [A.activeStage_shift_eq]
   exact A.stageMetric_shift_heq hfinal _ _
 
-private def sourceStage (j : Fin (J.eventCount + 1)) :
+def sourceStage (j : Fin (J.eventCount + 1)) :
     Fin (K.eventCount + 1) :=
   ⟨j.val - offset, by
     have := j.isLt
@@ -207,7 +210,7 @@ private def sourceStage (j : Fin (J.eventCount + 1)) :
     have h2 : J.toHistory.eventCount = offset + K.eventCount := A.count_eq
     omega⟩
 
-private theorem stageIndex_sourceStage (j : Fin (J.eventCount + 1)) (hj : offset ≤ j.val) :
+theorem stageIndex_sourceStage (j : Fin (J.eventCount + 1)) (hj : offset ≤ j.val) :
     A.stageIndex (A.sourceStage j) = j := by
   apply Fin.ext
   change offset + (j.val - offset) = j.val
@@ -219,7 +222,7 @@ private theorem sourceStage_stageIndex (j : Fin (K.eventCount + 1)) :
   change offset + j.val - offset = j.val
   omega
 
-private def pushTracePoint {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
+def pushTracePoint {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K.toHistory first last hle p)
     (j : Fin (J.eventCount + 1)) (hf : A.stageIndex first ≤ j) (hl : j ≤ A.stageIndex last) :
     (J.stage j).Carrier := by
@@ -246,7 +249,7 @@ private theorem pushTracePoint_heq {first last : Fin (K.eventCount + 1)} {hle : 
   exact (castPoint_heq _ _).trans
     (backwardPointTrace_point_heq_of_index_eq B (A.sourceStage_stageIndex j) _ _ hf hl)
 
-private def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
+def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K.toHistory first last hle p) :
     BackwardPointTrace J.toHistory (A.stageIndex first) (A.stageIndex last)
       ((A.stageIndex_le_iff first last).mpr hle) (castPoint (A.stageIndex_stage last).symm p) where
@@ -281,7 +284,7 @@ private def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ las
     · exact A.pushTracePoint_heq B k.castSucc hkf (k.castSucc_lt_succ.le.trans hkl) _ _
     · exact A.pushTracePoint_heq B k.succ (hkf.trans k.castSucc_lt_succ.le) hkl _ _
 
-private def pullTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
+def pullTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
     {p : (K.stage last).Carrier}
     (B : BackwardPointTrace J.toHistory (A.stageIndex first) (A.stageIndex last)
       ((A.stageIndex_le_iff first last).mpr hle) (castPoint (A.stageIndex_stage last).symm p)) :
@@ -337,7 +340,7 @@ theorem traceEquiv_symm_point_heq {first last : Fin (K.eventCount + 1)} {hle : f
 
 end AffineEventPrefix
 
-private def traceIndexEquiv {H : ObservedHistory.{u}}
+def traceIndexEquiv {H : ObservedHistory.{u}}
     {first last first' last' : Fin (H.eventCount + 1)}
     (hf : first' = first) (hl : last' = last) (hle : first ≤ last) (hle' : first' ≤ last')
     (p : (H.stage last).Carrier) (p' : (H.stage last').Carrier) (hp : HEq p' p) :

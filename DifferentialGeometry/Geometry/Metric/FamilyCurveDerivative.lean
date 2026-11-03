@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
-import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+public import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
+public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
+
+@[expose] public section
 
 noncomputable section
 

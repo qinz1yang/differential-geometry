@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.ParametrizationInterior
-import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
-import DifferentialGeometry.Topology.Manifold.NestedBallShell
+module
+
+public import DifferentialGeometry.Geometry.Boundary.ParametrizationInterior
+public import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
+public import DifferentialGeometry.Topology.Manifold.NestedBallShell
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Topology Manifold

@@ -1,7 +1,35 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRescaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRescaling
+import all DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRescaling
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -106,8 +134,8 @@ def rescaleHornParameters (P : TerminalCorePresentation D eps Lambda)
     exact he
   horn_injOn := by
     intro c e x hx y hy hxy
-    have he := P.horn_injOn c e ⟨mem_univ _, div_nonneg hx.2 hlambda.le⟩
-      ⟨mem_univ _, div_nonneg hy.2 hlambda.le⟩ hxy
+    have he := P.horn_injOn c e ⟨mem_univ _, mem_Ici.mpr (div_nonneg hx.2 hlambda.le)⟩
+      ⟨mem_univ _, mem_Ici.mpr (div_nonneg hy.2 hlambda.le)⟩ hxy
     have hh := Prod.mk.inj he
     exact Prod.ext hh.1 ((div_left_inj' hlambda.ne').mp hh.2)
   horn_proper := by

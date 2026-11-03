@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import DifferentialGeometry.Topology.Manifold.PartitionDerivative
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+public import DifferentialGeometry.Geometry.Metric.CompactDerivative
+public import DifferentialGeometry.Topology.Manifold.PartitionDerivative
+
+@[expose] public section
 
 noncomputable section
 

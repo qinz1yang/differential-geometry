@@ -1,16 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+module
 
-open private
-  CircleHsPi
-  circleHsPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CircleHsPi
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circleHsPiInclusion from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  fixedAmbientSobolev
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
 
 noncomputable section
 
@@ -202,9 +200,7 @@ end
 
 noncomputable section
 
-open private fixedAmbientSobolevExponent continuous_fixedAmbientSobolevExponent
-  fixedAmbientSobolevExponent_inclusion fixedAmbientSobolevExponent_three from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolevExponent continuous_fixedAmbientSobolevExponent fixedAmbientSobolevExponent_inclusion fixedAmbientSobolevExponent_three)
 
 open Set Filter
 open scoped Manifold ContDiff _root_.Topology

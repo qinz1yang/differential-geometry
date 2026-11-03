@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.EntryDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.EntryDerivatives
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

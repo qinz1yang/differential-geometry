@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.CurvatureConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Equation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowOfMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.CurvatureConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

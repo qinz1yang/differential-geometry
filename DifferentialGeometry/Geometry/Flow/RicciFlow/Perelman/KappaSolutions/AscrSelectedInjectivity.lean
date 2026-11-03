@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrThreeLocalCurvature
-import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrThreeLocalCurvature
+public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -42,7 +46,7 @@ variable {kappa : ℝ}
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem ascrSelectedInj_edist_comm
+theorem ascrSelectedInj_edist_comm
     (g : SmoothRiemannianMetric I F.M) (y z : F.M) :
     riemannianEDistOf (I := I) g y z = riemannianEDistOf (I := I) g z y := by
   let _ : RiemannianBundle (fun q : F.M => TangentSpace I q) := ⟨g.toRiemannianMetric⟩

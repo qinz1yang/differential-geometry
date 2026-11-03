@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCorners
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromExits
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromJunctionRimExit
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromJunctionRimExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

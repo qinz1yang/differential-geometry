@@ -1,13 +1,17 @@
-import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
-import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Topology.Algebra.Support
-import Mathlib.MeasureTheory.Measure.Regular
-import Mathlib.Geometry.Manifold.Metrizable
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+module
+
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.MeasureTheory.Measure.Regular
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,7 +47,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Properties.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem chartLocalMeasure_compact_lt_top

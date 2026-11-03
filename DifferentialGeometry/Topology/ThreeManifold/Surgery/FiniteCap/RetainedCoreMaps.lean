@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev CoreMapE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CoreMapS2 := Metric.sphere (0 : CoreMapE3) 1
+abbrev CoreMapE3 := EuclideanSpace ℝ (Fin 3)
+abbrev CoreMapS2 := Metric.sphere (0 : CoreMapE3) 1
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
 variable {precision : ι → ℝ} {L B : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)

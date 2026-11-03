@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.IntegralLinearity
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.IntegralLinearity
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+@[expose] public section
 
 noncomputable section
 

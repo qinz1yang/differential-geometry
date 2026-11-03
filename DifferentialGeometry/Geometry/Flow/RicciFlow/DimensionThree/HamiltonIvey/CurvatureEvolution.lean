@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorHeatReaction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorHeatReaction
+
+@[expose] public section
 
 set_option autoImplicit false
 

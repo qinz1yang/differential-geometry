@@ -3,10 +3,29 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.Finset.Lattice.Basic
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -72,7 +91,7 @@ private theorem localOrientationSign_mul_eq
     using heq
 
 open Classical in
-private noncomputable def localOrientationParity
+noncomputable def localOrientationParity
     (hK : IsCombinatorialManifoldWithBoundary n K) (r : LinearOrder E)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s)) (s t : Finset E) : Bool :=
   if h : s ∪ t ∈ K.faces then
@@ -81,7 +100,7 @@ private noncomputable def localOrientationParity
   else false
 
 open Classical in
-private theorem localOrientationParity_eq
+theorem localOrientationParity_eq
     (hK : IsCombinatorialManifoldWithBoundary n K) (r : LinearOrder E)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s))
     {s t S : Finset E} (hs : s ∈ K.faces) (ht : t ∈ K.faces) (hS : S ∈ K.faces)
@@ -97,13 +116,13 @@ private theorem localOrientationParity_eq
     Finset.subset_union_right htop.1 hS htop.2.2 hScard htop.2.1
       (Finset.union_subset hsS htS)]
 
-private theorem xor_decide_sign_mul {a b c : ℤ}
+theorem xor_decide_sign_mul {a b c : ℤ}
     (ha : a = 1 ∨ a = -1) (hb : b = 1 ∨ b = -1) (hc : c = 1 ∨ c = -1) :
     Bool.xor (decide (a * b = -1)) (decide (b * c = -1)) = decide (a * c = -1) := by
   rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> rcases hc with rfl | rfl <;> decide
 
 open Classical in
-private theorem exists_topFace_superset_carrierFaces
+theorem exists_topFace_superset_carrierFaces
     (hK : IsCombinatorialManifoldWithBoundary n K) {f : Finset E}
     (hf : f ∈ (barycentricSubdivision K).faces) :
     ∃ S ∈ K.faces, S.card = n + 1 ∧ ∀ x ∈ f, carrierFace K x ⊆ S :=

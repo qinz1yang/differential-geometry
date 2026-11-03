@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarPinching
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarVolumeApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarPinching
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarVolumeApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

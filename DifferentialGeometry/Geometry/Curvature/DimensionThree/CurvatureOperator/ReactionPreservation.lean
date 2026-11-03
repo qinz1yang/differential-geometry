@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionTensor
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionTensor
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+@[expose] public section
 
 set_option autoImplicit false
 

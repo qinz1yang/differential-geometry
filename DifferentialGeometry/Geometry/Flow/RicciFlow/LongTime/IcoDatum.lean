@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SharpEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SharpEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
+
+@[expose] public section
 
 set_option autoImplicit false
 

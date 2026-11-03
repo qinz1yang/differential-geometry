@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 

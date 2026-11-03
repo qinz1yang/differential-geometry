@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DisjointSupportedMotionComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSingleTraceRemoval
-import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubePiercingConditions
-import DifferentialGeometry.Topology.PiecewiseLinear.SingleTraceMotion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointSupportedMotionComposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSingleTraceRemoval
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubePiercingConditions
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingleTraceMotion
+
+@[expose] public section
 
 open Function Set Topology
 

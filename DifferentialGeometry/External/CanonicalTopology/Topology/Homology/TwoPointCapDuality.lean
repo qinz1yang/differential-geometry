@@ -1,8 +1,14 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapHomology
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import Mathlib.Topology.Instances.EReal.Lemmas
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCylinderLimit
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndLimit
-import DifferentialGeometry.Topology.Order.NonnegativeSubsequence
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCylinderLimit
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndLimit
+public import DifferentialGeometry.Topology.Order.NonnegativeSubsequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

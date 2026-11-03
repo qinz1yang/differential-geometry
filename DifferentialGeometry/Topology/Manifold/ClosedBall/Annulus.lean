@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.Basic
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.ClosedBall.AnnulusHomeomorph
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.Basic
+public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Topology.ClosedBall.AnnulusHomeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

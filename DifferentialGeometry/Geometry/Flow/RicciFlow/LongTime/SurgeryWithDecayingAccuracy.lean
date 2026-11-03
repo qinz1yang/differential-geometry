@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesOfAstra
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesOfAstra
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairDerivative
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.SmoothBilinearEigenpair
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.SmoothBilinearEigenpair
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

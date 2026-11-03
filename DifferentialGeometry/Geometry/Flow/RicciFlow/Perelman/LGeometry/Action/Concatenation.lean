@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import DifferentialGeometry.Analysis.Integration.CurveConcatenation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
+public import DifferentialGeometry.Analysis.Integration.CurveConcatenation
+
+@[expose] public section
 
 noncomputable section
 

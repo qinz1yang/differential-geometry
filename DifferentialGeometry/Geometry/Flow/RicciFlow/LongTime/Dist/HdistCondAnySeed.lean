@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.EarlierSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCond
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.EarlierSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCond
+
+@[expose] public section
 
 set_option autoImplicit false
 

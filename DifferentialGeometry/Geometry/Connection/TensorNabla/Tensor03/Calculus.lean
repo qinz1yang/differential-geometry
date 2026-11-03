@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.CovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.CovariantDerivative
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

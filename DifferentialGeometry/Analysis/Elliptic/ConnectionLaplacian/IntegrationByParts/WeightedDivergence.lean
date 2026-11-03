@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.Divergence
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
-import DifferentialGeometry.Geometry.Operator.CovariantTensor
-import DifferentialGeometry.Geometry.Operator.MetricTraceOrthonormalFrame
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.Divergence
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
+public import DifferentialGeometry.Geometry.Operator.CovariantTensor
+public import DifferentialGeometry.Geometry.Operator.MetricTraceOrthonormalFrame
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SScalarLiftCovariantDerivativeAgreement
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_eq_inner0S tensorInnerPointwise_smul_left tensorInnerPointwise_symm)

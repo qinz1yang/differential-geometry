@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

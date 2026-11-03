@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalProductCoordinates
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Geometry.Comparison.ProductLineCoordinates
-import DifferentialGeometry.Geometry.Metric.SharedCoordinateCancellation
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalProductCoordinates
+public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+public import DifferentialGeometry.Geometry.Comparison.LineSplitting
+public import DifferentialGeometry.Geometry.Comparison.ProductLineCoordinates
+public import DifferentialGeometry.Geometry.Metric.SharedCoordinateCancellation
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

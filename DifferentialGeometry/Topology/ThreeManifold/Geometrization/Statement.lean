@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialTensorPullback
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialTensorPullback
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance pullbackTimeSourceC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance pullbackTimeTargetC1 : IsManifold I 1 M :=
+local instance pullbackTimeTargetC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [T2Space M] in

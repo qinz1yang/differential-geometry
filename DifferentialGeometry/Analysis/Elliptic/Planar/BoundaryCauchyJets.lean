@@ -1,11 +1,15 @@
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Complex.ReImTopology
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.Regularity.CauchyJets
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Complex.ReImTopology
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
+public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.CauchyJets
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 local instance : Fact (Module.finrank ℝ ℂ = 2) := Complex.finrank_real_complex_fact
 

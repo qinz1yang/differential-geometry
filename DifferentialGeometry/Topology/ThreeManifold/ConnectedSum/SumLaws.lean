@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BallChartTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

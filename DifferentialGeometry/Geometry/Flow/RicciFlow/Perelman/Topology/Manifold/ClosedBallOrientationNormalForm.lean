@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Manifold
 

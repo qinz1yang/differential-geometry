@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

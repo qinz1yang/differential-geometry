@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
-import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
-import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
-import DifferentialGeometry.Geometry.Fibration.StageChainLater
-import DifferentialGeometry.Topology.Manifold.ChartPatch.Transport
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
+public import DifferentialGeometry.Geometry.Fibration.StageChainLater
+public import DifferentialGeometry.Topology.Manifold.ChartPatch.Transport
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

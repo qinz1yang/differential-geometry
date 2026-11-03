@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
-import DifferentialGeometry.Topology.Collar.Complement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedTwoSidedCollar
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapCollarSide
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedTwoSidedCollar
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapCollarSide
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
+
+@[expose] public section
 
 noncomputable section
 

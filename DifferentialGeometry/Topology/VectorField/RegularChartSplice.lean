@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.RegularSplice
-import DifferentialGeometry.Topology.VectorField.ChartPatchIndex
-import DifferentialGeometry.Topology.VectorField.FiniteZeros
-import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
+module
+
+public import DifferentialGeometry.Analysis.Calculus.RegularSplice
+public import DifferentialGeometry.Topology.VectorField.ChartPatchIndex
+public import DifferentialGeometry.Topology.VectorField.FiniteZeros
+public import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

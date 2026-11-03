@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HComp
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HNewLim
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HComp
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HNewLim
+
+@[expose] public section
 
 set_option autoImplicit false
 

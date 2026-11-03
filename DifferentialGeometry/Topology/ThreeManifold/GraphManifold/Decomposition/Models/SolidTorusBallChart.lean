@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
+
+@[expose] public section
 
 set_option autoImplicit false
 

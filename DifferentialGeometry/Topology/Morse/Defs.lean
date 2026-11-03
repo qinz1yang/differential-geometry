@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.Topology.ContinuousMap.Basic
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.Topology.ContinuousMap.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 

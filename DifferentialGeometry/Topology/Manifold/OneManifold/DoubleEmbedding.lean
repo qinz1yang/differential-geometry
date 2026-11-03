@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.Double
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.Double
+
+@[expose] public section
 
 set_option autoImplicit false
 

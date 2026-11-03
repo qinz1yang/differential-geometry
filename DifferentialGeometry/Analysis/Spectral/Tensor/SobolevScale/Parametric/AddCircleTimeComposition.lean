@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLocalComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeComposition
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLocalComposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeComposition
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal
@@ -13,9 +17,9 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Integral.L2
 
 variable {ι : Type*} [Fintype ι]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
+local instance AddCircleTimeComposition.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private def timeCoordinate
+def timeCoordinate
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ) :
     ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 σ) →L[ℝ]
       PiLp 2 (fun _ : Option ι => TensorHs g 0 0 σ) :=

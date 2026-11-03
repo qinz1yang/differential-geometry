@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubPoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubTrace
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubPoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

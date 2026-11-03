@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

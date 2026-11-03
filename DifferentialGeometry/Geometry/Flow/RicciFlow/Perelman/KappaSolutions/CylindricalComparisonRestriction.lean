@@ -1,10 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardNeck
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardNeck
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -29,16 +52,16 @@ private local instance comparisonRestrictionSourceC1
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance comparisonRestrictionLimitC1
+local instance comparisonRestrictionLimitC1
     (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) : IsManifold ThreeSpaceModel 1 L.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance comparisonRestrictionBufferSigma (epsilon : ℝ) :
+local instance comparisonRestrictionBufferSigma (epsilon : ℝ) :
     SigmaCompactSpace (spatialNeckBuffer epsilon) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
 
-private def restrictedCylinderTensor
+def restrictedCylinderTensor
     {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (epsilon : ℝ) (A : Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2) :
@@ -46,7 +69,7 @@ private def restrictedCylinderTensor
   restrictOpen0S (I := SpatialNeckCylinderModel) 2 (V := spatialNeckBuffer epsilon)
     (pullbackTensor02FieldCross e A)
 
-private theorem restrictedCylinderTensor_apply
+theorem restrictedCylinderTensor_apply
     {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (epsilon : ℝ) (A : Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2)
@@ -57,7 +80,7 @@ private theorem restrictedCylinderTensor_apply
     (pullbackTensor02FieldCross e A) x v).trans
       (pullbackTensor02FieldCross_apply e A (x : SpatialNeckCylinder) v)
 
-private theorem restrictedCylinderTensor_norm
+theorem restrictedCylinderTensor_norm
     {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (epsilon : ℝ) (A : Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2)

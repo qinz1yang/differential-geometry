@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingProductCoordinates
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequestIdx
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdx
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequestIdx
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingProductCoordinates
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequestIdx
+
+@[expose] public section
 
 set_option autoImplicit false
 

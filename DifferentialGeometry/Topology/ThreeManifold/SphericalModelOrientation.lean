@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPieceMaps
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPieceMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

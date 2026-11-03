@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Embedding.LevelFamily
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
-import DifferentialGeometry.Topology.Morse.RegularLevel.Family
+module
+
+public import DifferentialGeometry.Topology.Embedding.LevelFamily
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Family
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff Manifold Topology
@@ -13,7 +16,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]
   [IsManifold (𝓡 (n + 1)) ∞ M]
 
-private instance instBoundarylessTransEuclidean
+instance RegularLevelStraightening.instBoundarylessTransEuclidean
     {n : ℕ} {H : Type*} [TopologicalSpace H]
     (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (n + 1))) H) [I.Boundaryless] :
     (I.transContinuousLinearEquiv (EuclideanSpace.equiv (Fin (n + 1)) ℝ)).Boundaryless := ⟨by

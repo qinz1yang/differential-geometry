@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingReindex
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingTraceNonempty
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedBoundaryPreservation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingReindex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingTraceNonempty
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedBoundaryPreservation
+
+@[expose] public section
 
 open Set Topology
 

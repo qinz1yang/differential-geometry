@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,17 +14,15 @@ open scoped ContDiff
 
 variable {E0 : Type*} [NormedAddCommGroup E0] [NormedSpace Real E0]
 
-private noncomputable local instance finiteMetricBilinearNormedGroup :
+noncomputable local instance finiteMetricBilinearNormedGroup :
     NormedAddCommGroup (E0 →L[Real] E0 →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private noncomputable local instance finiteMetricBilinearNormedSpace :
+noncomputable local instance finiteMetricBilinearNormedSpace :
     NormedSpace Real (E0 →L[Real] E0 →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-open private isom_next_le isomEnvelope isomBudget isomBudget_le_of_le
-  one_le_isomEnv isomBudget_succ postBilin preBilin raisedKoszulOp isom_second_on from
-  DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+open DifferentialGeometry.CheegerGromovCompactness.MetricIsometry (isom_next_le isomEnvelope isomBudget isomBudget_le_of_le one_le_isomEnv isomBudget_succ postBilin preBilin raisedKoszulOp isom_second_on)
 
 section
 variable [ContinuousDualEquiv E0] [CoerciveBilinInverse E0]

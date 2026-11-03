@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.ClosedCollarNormalization
+module
+
+public import DifferentialGeometry.Topology.VectorField.ClosedCollarNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace

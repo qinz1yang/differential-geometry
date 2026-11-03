@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CompactParameterMaps
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
-import DifferentialGeometry.Geometry.Metric.RayCone
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.CompactParameterMaps
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
+public import DifferentialGeometry.Geometry.Metric.RayCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

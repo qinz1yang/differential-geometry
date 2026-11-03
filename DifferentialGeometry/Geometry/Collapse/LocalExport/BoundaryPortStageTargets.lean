@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageClouds
-import DifferentialGeometry.Geometry.Fibration.StageTargets
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageClouds
+public import DifferentialGeometry.Geometry.Fibration.StageTargets
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeGeneralPath
-import DifferentialGeometry.Topology.Order.FirstExit
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeGeneralPath
+
+@[expose] public section
 
 open Set Topology Metric
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
-import DifferentialGeometry.Geometry.Metric.LargeSupportPacking
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
-import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
+module
+
+public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

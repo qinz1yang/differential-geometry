@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Topology.Homeomorph.DisjointGluing
+module
+
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Topology.Homeomorph.DisjointGluing
+
+@[expose] public section
 
 open Set Filter Topology Uniformity
 

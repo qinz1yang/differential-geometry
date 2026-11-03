@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

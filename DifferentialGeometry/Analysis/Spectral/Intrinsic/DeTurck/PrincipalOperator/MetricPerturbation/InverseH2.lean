@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.SpecificLimits.Normed
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
-import DifferentialGeometry.Analysis.Calculus.Inverse.NeumannSeries
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+module
+
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
+public import DifferentialGeometry.Analysis.Calculus.Inverse.NeumannSeries
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,23 +28,23 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
+abbrev InverseH2.metricH2 (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
-private abbrev rank4H2 (g : SmoothRiemannianMetric I M) :=
+abbrev InverseH2.rank4H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
 
-private abbrev rank4End (g : SmoothRiemannianMetric I M) :=
-  rank4H2 (I := I) (M := M) g →L[ℝ] rank4H2 (I := I) (M := M) g
+abbrev InverseH2.rank4End (g : SmoothRiemannianMetric I M) :=
+  InverseH2.rank4H2 (I := I) (M := M) g →L[ℝ] InverseH2.rank4H2 (I := I) (M := M) g
 
-private local instance rank4EndNorm
+private local instance InverseH2.rank4EndNorm
     (g : SmoothRiemannianMetric I M) :
-    NormedAddCommGroup (rank4End (I := I) (M := M) g) :=
+    NormedAddCommGroup (InverseH2.rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance rank4EndSpace
+private local instance InverseH2.rank4EndSpace
     (g : SmoothRiemannianMetric I M) :
-    NormedSpace ℝ (rank4End (I := I) (M := M) g) :=
+    NormedSpace ℝ (InverseH2.rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedSpace
 
 private lemma inv_add_le_two
@@ -61,13 +65,13 @@ private lemma inv_add_le_two
 
 noncomputable def inverseMetricPerturbationCorrectionH2
     (g : SmoothRiemannianMetric I M)
-    (T : metricH2 (I := I) (M := M) g) :
-    rank4End (I := I) (M := M) g :=
+    (T : InverseH2.metricH2 (I := I) (M := M) g) :
+    InverseH2.rank4End (I := I) (M := M) g :=
   Ring.inverse (1 + metricPerturbationOperatorH2 (I := I) (M := M) g T) - 1
 
 theorem inverseMetricPerturbationCorrectionH2_mul
     (g : SmoothRiemannianMetric I M)
-    (T : metricH2 (I := I) (M := M) g)
+    (T : InverseH2.metricH2 (I := I) (M := M) g)
     (hT : ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ < 1) :
     (1 + inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T) *
         (1 + metricPerturbationOperatorH2 (I := I) (M := M) g T) = 1 := by
@@ -89,7 +93,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_norm_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : InverseH2.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ ≤ (1 : ℝ) / 2 ∧
           ‖inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨C₀, hC₀, hpert⟩ :=
@@ -121,9 +125,9 @@ theorem exists_inverseMetricPerturbationCorrectionH2_norm_bound
     ‖inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T‖ ≤
         2 * ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ := by
       have hnorm1 :
-          ‖(1 : rank4End (I := I) (M := M) g)‖ ≤ 1 := by
+          ‖(1 : InverseH2.rank4End (I := I) (M := M) g)‖ ≤ 1 := by
         change ‖ContinuousLinearMap.id ℝ
-          (rank4H2 (I := I) (M := M) g)‖ ≤ 1
+          (InverseH2.rank4H2 (I := I) (M := M) g)‖ ≤ 1
         exact ContinuousLinearMap.norm_id_le
       exact Analysis.Calculus.norm_inverse_one_add_sub_one_le
         (metricPerturbationOperatorH2 (I := I) (M := M) g T) hnorm1 hsmall
@@ -137,7 +141,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T U : metricH2 (I := I) (M := M) g,
+      ∀ T U : InverseH2.metricH2 (I := I) (M := M) g,
         ‖T‖ ≤ ρ → ‖U‖ ≤ ρ →
           ‖inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
               inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U‖ ≤
@@ -159,7 +163,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound
     rw [mul_inv_le_iff₀ hden]
     nlinarith
   have hsmall :
-      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : InverseH2.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ ≤ (1 : ℝ) / 2 := by
     intro T hT
     calc
@@ -167,9 +171,9 @@ theorem exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound
       _ ≤ C₀ * ρ := mul_le_mul_of_nonneg_left hT hC₀
       _ ≤ _ := hCrho
   have hnorm1 :
-      ‖(1 : rank4End (I := I) (M := M) g)‖ ≤ 1 := by
+      ‖(1 : InverseH2.rank4End (I := I) (M := M) g)‖ ≤ 1 := by
     change ‖ContinuousLinearMap.id ℝ
-      (rank4H2 (I := I) (M := M) g)‖ ≤ 1
+      (InverseH2.rank4H2 (I := I) (M := M) g)‖ ≤ 1
     exact ContinuousLinearMap.norm_id_le
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro T U hT hU
@@ -229,12 +233,12 @@ theorem exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound
     (show IsUnit (1 + metricPerturbationOperatorH2 (I := I) (M := M) g T) ↔
         IsUnit (1 + metricPerturbationOperatorH2 (I := I) (M := M) g U) from
       ⟨fun _ => hunitU, fun _ => hunitT⟩)]
-  let X : rank4End (I := I) (M := M) g :=
+  let X : InverseH2.rank4End (I := I) (M := M) g :=
     Ring.inverse (1 + metricPerturbationOperatorH2 (I := I) (M := M) g T)
-  let Y : rank4End (I := I) (M := M) g :=
+  let Y : InverseH2.rank4End (I := I) (M := M) g :=
     (1 + metricPerturbationOperatorH2 (I := I) (M := M) g U) -
       (1 + metricPerturbationOperatorH2 (I := I) (M := M) g T)
-  let Z : rank4End (I := I) (M := M) g :=
+  let Z : InverseH2.rank4End (I := I) (M := M) g :=
     Ring.inverse (1 + metricPerturbationOperatorH2 (I := I) (M := M) g U)
   have hX : ‖X‖ ≤ 2 := by
     simpa only [X] using hinvT

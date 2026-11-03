@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.Matrix.Spectrum
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.Matrix.Spectrum
+
+@[expose] public section
 
 set_option autoImplicit false
 

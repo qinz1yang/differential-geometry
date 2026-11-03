@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.CoveringBall
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Measure.CoveringBall
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+
+@[expose] public section
 
 open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)

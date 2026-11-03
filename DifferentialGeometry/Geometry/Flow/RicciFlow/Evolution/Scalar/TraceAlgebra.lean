@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

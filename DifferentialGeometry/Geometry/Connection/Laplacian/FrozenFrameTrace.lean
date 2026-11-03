@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.PartialMetricTrace
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.PartialMetricTrace
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

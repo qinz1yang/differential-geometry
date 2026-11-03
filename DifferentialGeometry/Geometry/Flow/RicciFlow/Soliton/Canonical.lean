@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
-import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Operations
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialCompleteness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
+public import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Operations
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialCompleteness
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Naturality
+
+@[expose] public section
 
 set_option autoImplicit false
 

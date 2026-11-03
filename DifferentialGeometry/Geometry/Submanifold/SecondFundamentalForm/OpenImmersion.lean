@@ -1,15 +1,18 @@
-import Batteries.Tactic.OpenPrivate
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.Geometry.Manifold.ContMDiff.Defs
-import Mathlib.Geometry.Manifold.HasGroupoid
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.HasGroupoid
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -325,8 +328,7 @@ end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry.Geometry
 
-open private gaussDefectModelValue secondFundamentalFormAmbientAt_apply
-  from DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+open DifferentialGeometry.Geometry (gaussDefectModelValue secondFundamentalFormAmbientAt_apply)
 
 section ModelCoordinateFormula
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

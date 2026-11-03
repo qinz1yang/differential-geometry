@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
-import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
+public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

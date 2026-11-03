@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Separation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

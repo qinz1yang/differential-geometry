@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
-import DifferentialGeometry.Topology.Manifold.CollarStretch
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -481,7 +484,7 @@ def surgerySeamHomeomorph (P : TorusPairing C)
     rw [heq]
     exact hc
 
-private theorem surgerySignedDomain_nonempty : Nonempty surgerySignedDomain :=
+theorem surgerySignedDomain_nonempty : Nonempty surgerySignedDomain :=
   ⟨⟨((1, 1), 0), by constructor <;> norm_num⟩⟩
 
 def surgerySignedSeam (P : TorusPairing C)

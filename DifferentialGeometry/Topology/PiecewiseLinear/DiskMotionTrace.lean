@@ -1,28 +1,32 @@
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingPreservation
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+module
+
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingPreservation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+
+@[expose] public section
 
 open Set Topology
 

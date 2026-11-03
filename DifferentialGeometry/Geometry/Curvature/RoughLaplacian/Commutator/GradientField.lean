@@ -1,7 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

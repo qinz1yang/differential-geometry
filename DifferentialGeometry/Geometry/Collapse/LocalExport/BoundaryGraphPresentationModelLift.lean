@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThreshold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
+
+@[expose] public section
 
 set_option autoImplicit false
 

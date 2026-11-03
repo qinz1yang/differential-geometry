@@ -1,15 +1,71 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+public import DifferentialGeometry.Analysis.Calculus.SmoothMax
+public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold Topology
@@ -44,7 +100,7 @@ theorem strictAntiOn_halfBallShearRadiusSq :
   intro t ht
   exact deriv_halfBallShearRadiusSq_neg (interior_subset ht)
 
-private theorem exists_halfBallShearRadiusSq_inverse :
+theorem exists_halfBallShearRadiusSq_inverse :
     ∃ e : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞,
       e.source = Ioo (-(1 / 4 : ℝ)) (5 / 4) ∧
       e.target = halfBallShearRadiusSq '' Ioo (-(1 / 4 : ℝ)) (5 / 4) ∧
@@ -75,7 +131,7 @@ private theorem halfBallShearRadiusSq_image_Ioo :
   rw [interior_Icc] at ht
   exact deriv_halfBallShearRadiusSq_neg ht
 
-private noncomputable def halfBallShearRadiusDiffeomorph :=
+noncomputable def halfBallShearRadiusDiffeomorph :=
   Classical.choose exists_halfBallShearRadiusSq_inverse
 
 private theorem halfBallShearRadiusDiffeomorph_source :

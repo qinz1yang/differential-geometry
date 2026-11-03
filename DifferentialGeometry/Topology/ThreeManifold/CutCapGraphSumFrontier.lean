@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapFactorNormalization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapNoTubeReduction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapFactorNormalization
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapNoTubeReduction
+
+@[expose] public section
 
 noncomputable section
 

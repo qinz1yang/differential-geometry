@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChordConnector
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
-import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChordConnector
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
+
+@[expose] public section
 
 noncomputable section
 

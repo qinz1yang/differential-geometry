@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.ArcEndDescent
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndDescent
+
+@[expose] public section
 
 set_option autoImplicit false
 

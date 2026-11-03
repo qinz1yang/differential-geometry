@@ -1,6 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.MeasureTheory.Integral.CircleIntegral
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+
+@[expose] public section
 
 section
 

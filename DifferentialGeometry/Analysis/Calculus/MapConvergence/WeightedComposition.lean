@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import Mathlib.Analysis.Normed.Operator.Mul
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import Mathlib.Analysis.Normed.Operator.Mul
+
+@[expose] public section
 
 set_option autoImplicit false
 

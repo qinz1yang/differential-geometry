@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
-import DifferentialGeometry.Analysis.ODE.Gronwall.Logarithmic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedTopology
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -11,7 +15,7 @@ variable {H : RetainedCoreHistory.{u}}
   (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
   (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
 
-private def IncomingBackwardNeck.extendHorizon
+def IncomingBackwardNeck.extendHorizon
     {i : Fin H.eventCount} {δ r : ℝ} {k : ℕ}
     {neck : NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
     (N : IncomingBackwardNeck H.toHistory i neck r) :

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

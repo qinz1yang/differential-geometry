@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
-import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
-import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalCellInterior
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
+public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalCellInterior
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology.PiecewiseLinear

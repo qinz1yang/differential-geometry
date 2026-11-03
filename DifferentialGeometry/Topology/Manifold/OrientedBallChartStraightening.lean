@@ -1,6 +1,47 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -92,7 +133,12 @@ def OrientedBallEmbedding.comp {U : Type u} [TopologicalSpace U] [ChartedSpace T
     (e : OrientedBallEmbedding U o) (Φ : Diffeomorph ThreeModel ThreeModel U U ∞)
     (hΦ : Φ.preservesOrientation o o) : OrientedBallEmbedding U o where
   chart := e.chart.trans Φ.toPartialDiffeomorph
-  closedBall_subset_source := fun _ hx => ⟨e.closedBall_subset_source hx, trivial⟩
+  closedBall_subset_source := by
+    intro x hx
+    change x ∈ (e.chart.toOpenPartialHomeomorph.trans
+      Φ.toPartialDiffeomorph.toOpenPartialHomeomorph).source
+    rw [OpenPartialHomeomorph.trans_source]
+    exact ⟨e.closedBall_subset_source hx, Set.mem_univ _⟩
   preserves_orientation := e.preserves_orientation_comp Φ hΦ
 
 def orientedBallChartIsotopicAwayFromCompact {U : Type u} [TopologicalSpace U]

@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ChartCoefficients
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityWeakEquation
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Analysis.Calculus.ChartRegularity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ChartCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityWeakEquation
+public import DifferentialGeometry.Analysis.Calculus.ChartRegularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -309,9 +311,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance instTopologicalSpacePoleEndpointDensityRegularity : TopologicalSpace F.M := F.topology
+local instance instChartedSpacePoleEndpointDensityRegularity : ChartedSpace H F.M := F.charted
+local instance instIsManifoldPoleEndpointDensityRegularity : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
@@ -320,7 +322,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpacePoleEndpointDensityRegularity : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -330,7 +332,7 @@ namespace HalfLineMetricConvergenceData
 
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : MeasurableSpace EuStd :=
+local instance instMeasurableSpacePoleEndpointDensityRegularity2 : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
 
 theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_zero

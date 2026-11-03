@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

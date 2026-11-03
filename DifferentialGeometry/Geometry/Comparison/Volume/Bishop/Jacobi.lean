@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
+public import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

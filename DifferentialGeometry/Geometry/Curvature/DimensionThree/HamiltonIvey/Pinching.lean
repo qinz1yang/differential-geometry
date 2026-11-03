@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
+public import DifferentialGeometry.Geometry.Metric.Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

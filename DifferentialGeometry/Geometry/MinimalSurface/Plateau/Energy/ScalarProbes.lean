@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ProbeLowerSemicontinuity
-import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ProbeLowerSemicontinuity
+public import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+
+@[expose] public section
 
 section
 

@@ -1,15 +1,12 @@
-import Mathlib.Topology.Constructions
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.Cylinder
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Topology.Constructions
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
+public import DifferentialGeometry.Geometry.Metric.Cylinder
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLMeridianGraph
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLMeridianGraph
+
+@[expose] public section
 
 open Set
 

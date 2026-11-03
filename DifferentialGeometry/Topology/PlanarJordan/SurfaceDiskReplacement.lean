@@ -3,9 +3,26 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.RelativeDiffeomorphPasting
-import DifferentialGeometry.Topology.PlanarJordan.PartialBoundaryGermExtension
-import DifferentialGeometry.Topology.PlanarJordan.Regions
+module
+
+public import DifferentialGeometry.Topology.Manifold.RelativeDiffeomorphPasting
+public import DifferentialGeometry.Topology.PlanarJordan.PartialBoundaryGermExtension
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

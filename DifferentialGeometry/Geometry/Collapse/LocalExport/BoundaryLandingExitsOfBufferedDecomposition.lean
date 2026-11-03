@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExits
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

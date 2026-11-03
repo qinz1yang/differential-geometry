@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BalancedCrossAngles
-import DifferentialGeometry.Geometry.Comparison.BalancedMidpoint
-import DifferentialGeometry.Geometry.Comparison.PairedAngleExtension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BalancedCrossAngles
+public import DifferentialGeometry.Geometry.Comparison.BalancedMidpoint
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

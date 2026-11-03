@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,11 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private RetainedCoreHistory.exists_spatial_crossing_bad_point
-  RetainedCoreHistory.le_static_scale_of_neckRadius_le
-  RetainedCoreHistory.metricScalarAt_extendAt_eq
-  RetainedCoreHistory.exists_spatialCanonicalWitness_of_extendAt from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (exists_spatial_crossing_bad_point le_static_scale_of_neckRadius_le metricScalarAt_extendAt_eq exists_spatialCanonicalWitness_of_extendAt)
 
 theorem exists_uniform_spatialCrossingContinuation :
   ∃ εbar : ℝ, 0 < εbar ∧ εbar ≤ coneAccuracy ∧

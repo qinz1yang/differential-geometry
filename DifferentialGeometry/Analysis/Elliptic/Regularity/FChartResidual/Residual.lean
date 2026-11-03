@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
+
+@[expose] public section
 
 noncomputable section
 

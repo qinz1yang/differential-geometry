@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-
 Adapted from plby/HopfProblem, Solution.lean, commit

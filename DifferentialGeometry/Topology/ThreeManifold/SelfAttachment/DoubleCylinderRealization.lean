@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderMappingTorus
+module
+
+public import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderMappingTorus
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

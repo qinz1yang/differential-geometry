@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Parabolic.Operator
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Analysis.Parabolic.Operator
+
+@[expose] public section
 
 set_option autoImplicit false
 

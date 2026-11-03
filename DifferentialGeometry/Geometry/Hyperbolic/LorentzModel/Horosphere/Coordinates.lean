@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Extension
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Cocycle
+module
+
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Extension
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Cocycle
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,12 +1,16 @@
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import DifferentialGeometry.Geometry.Connection.LeviCivita.SelfDerivative
-import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
-import DifferentialGeometry.Geometry.Measure.Area.NormalJacobiSecondVariation
-import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedTangentialTrace
-import DifferentialGeometry.Analysis.Integration.Measure.WithDensity
+module
+
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.SelfDerivative
+public import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
+public import DifferentialGeometry.Geometry.Measure.Area.NormalJacobiSecondVariation
+public import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivative
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedTangentialTrace
+public import DifferentialGeometry.Analysis.Integration.Measure.WithDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +27,7 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-private local instance : SigmaCompactSpace D := by infer_instance
+local instance NormalSecondIntegral.instSigmaCompactSpaceSubtypeComplexMemOpensMkBallOfNatReal_differentialGeometry : SigmaCompactSpace D := by infer_instance
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]

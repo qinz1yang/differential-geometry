@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
-import DifferentialGeometry.Topology.Connected.BallComplement
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+public import DifferentialGeometry.Topology.Connected.BallComplement
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -54,7 +58,7 @@ private theorem subset_closedBall_of_outside_subset_other
   by_contra hxBall
   exact Set.disjoint_left.1 hDisjoint (hOutside hxBall) hxRight
 
-private theorem sphereSidesOfComplementPair_nonempty {S : Set EuclideanThree}
+theorem sphereSidesOfComplementPair_nonempty {S : Set EuclideanThree}
     (hSCompact : IsCompact S) (p : ComplementPair S)
     (hSleft : S ⊆ closure p.left) (hSright : S ⊆ closure p.right) :
     Nonempty (SphereSides S) := by

@@ -1,16 +1,20 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Piecewise
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
+
+@[expose] public section
 
 noncomputable section
 

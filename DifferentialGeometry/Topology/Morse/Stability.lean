@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Topology.Morse.Naturality
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.Morse.Naturality
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff

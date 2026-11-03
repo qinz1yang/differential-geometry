@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

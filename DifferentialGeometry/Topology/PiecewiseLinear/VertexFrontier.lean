@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocallyFiniteFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.ImageLocalFiniteness
-import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexPairModel
+module
+
+public import DifferentialGeometry.Topology.LocallyFiniteFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.ImageLocalFiniteness
+public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexPairModel
+
+@[expose] public section
 
 open Set Topology
 

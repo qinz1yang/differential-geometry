@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
+
+@[expose] public section
 
 set_option autoImplicit false
 

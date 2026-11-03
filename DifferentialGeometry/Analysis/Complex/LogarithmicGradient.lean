@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
+module
+
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
+
+@[expose] public section
 
 section
 

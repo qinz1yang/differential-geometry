@@ -1,7 +1,11 @@
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+module
+
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+
+@[expose] public section
 
 noncomputable section
 

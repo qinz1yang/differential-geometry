@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.DimensionOne
-import DifferentialGeometry.Geometry.Metric.AddCircle
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.DimensionOne
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff Topology

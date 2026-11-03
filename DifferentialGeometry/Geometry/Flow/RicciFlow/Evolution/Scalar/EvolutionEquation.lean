@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

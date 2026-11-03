@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

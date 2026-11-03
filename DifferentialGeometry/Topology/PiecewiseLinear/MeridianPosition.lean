@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianRegularPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianRegularPosition
+
+@[expose] public section
 
 open Set
 

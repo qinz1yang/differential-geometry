@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

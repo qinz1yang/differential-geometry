@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.CradleSideLimit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CradleSideLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

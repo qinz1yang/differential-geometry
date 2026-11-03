@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegree
-import DifferentialGeometry.Topology.Homotopy.ManifoldVanishing
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegree
+public import DifferentialGeometry.Topology.Homotopy.ManifoldVanishing
+public import DifferentialGeometry.Topology.ThreeManifold.Homology
+
+@[expose] public section
 
 noncomputable section
 

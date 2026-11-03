@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

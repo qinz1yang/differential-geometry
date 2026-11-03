@@ -1,23 +1,56 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
-import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-import Mathlib.Data.Finset.Interval
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
+public import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Units.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.WithTop
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -40,7 +73,7 @@ variable {E F H G M N : Type*}
   [IsManifold I ((r : ℕ∞ω) + 2) M] [IsManifold J ((r : ℕ∞ω) + 2) N]
   [IsManifold I 1 M] [IsManifold J 1 N]
 
-private def coordinateMetric
+def coordinateMetric
     (h : ContMDiffRiemannianMetric J ((r : ℕ∞ω) + 1) F (TangentSpace J : N → Type _))
     (a : E → N) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
   let B : F →L[ℝ] F →L[ℝ] ℝ := h.inner (a y)
@@ -76,7 +109,7 @@ private theorem coordinateMetric_coercive
   exact hv (hinj (hz.trans (map_zero _).symm))
 
 omit [FiniteDimensional ℝ F] in
-private theorem metric_map_regular
+theorem metric_map_regular
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (h : ContMDiffRiemannianMetric J ((r : ℕ∞ω) + 1) F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N r) (hr : 2 ≤ r)
@@ -166,7 +199,7 @@ private theorem metric_map_regular
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
   [IsManifold I ((r : ℕ∞ω) + 2) M] [IsManifold J ((r : ℕ∞ω) + 2) N] in
-private theorem metric_inverse_preserves
+theorem metric_inverse_preserves
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (h : ContMDiffRiemannianMetric J ((r : ℕ∞ω) + 1) F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N r) (hr : 2 ≤ r)

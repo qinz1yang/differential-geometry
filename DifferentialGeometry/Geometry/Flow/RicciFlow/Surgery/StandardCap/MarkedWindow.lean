@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowScalarBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowScalarBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
+
+@[expose] public section
 
 noncomputable section
 

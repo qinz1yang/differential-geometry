@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyPEmpty
-import DifferentialGeometry.Geometry.Fibration.StageChainRow
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyPEmpty
+public import DifferentialGeometry.Geometry.Fibration.StageChainRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

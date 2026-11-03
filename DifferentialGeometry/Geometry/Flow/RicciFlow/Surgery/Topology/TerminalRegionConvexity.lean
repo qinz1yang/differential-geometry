@@ -1,6 +1,9 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

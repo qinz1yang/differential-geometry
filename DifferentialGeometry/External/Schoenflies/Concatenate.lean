@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Curve
+module
+
+public import DifferentialGeometry.External.Schoenflies.Curve
+
+@[expose] public section
 
 /-!
 # Gluing arcs

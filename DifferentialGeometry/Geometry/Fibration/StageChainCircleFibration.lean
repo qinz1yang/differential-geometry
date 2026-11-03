@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
-import DifferentialGeometry.Geometry.Fibration.CircleLevelSet
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
+public import DifferentialGeometry.Geometry.Fibration.CircleLevelSet
+
+@[expose] public section
 
 set_option autoImplicit false
 

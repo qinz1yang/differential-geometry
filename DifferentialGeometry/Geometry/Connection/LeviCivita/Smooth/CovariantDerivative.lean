@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Coordinates.LocalFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Interpolation.BoundedJet
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Schauder
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Extension
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Interpolation.BoundedJet
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Schauder
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Extension
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +24,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-private abbrev EuclN (E : Type uE) [NormedAddCommGroup E]
+abbrev Estimate.EuclN (E : Type uE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
@@ -31,21 +35,21 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : EuclN E) {r R Rext : Real}
+    (center : Estimate.EuclN E) {r R Rext : Real}
     (hr : 0 ≤ r) (hrR : r < R) (hRRext : R < Rext)
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
     (chartCenter : M) (intrinsicU : Real → M → Real)
-    (p0 : ParabolicPoint (EuclN E))
-    (u dtimeU : Real → BoundedContinuousFunction (EuclN E) Real)
+    (p0 : ParabolicPoint (Estimate.EuclN E))
+    (u dtimeU : Real → BoundedContinuousFunction (Estimate.EuclN E) Real)
     (du : Real →
-      BoundedContinuousFunction (EuclN E) (EuclN E →L[Real] Real))
-    (d2u : Real → BoundedContinuousFunction (EuclN E)
-      (EuclN E →L[Real] EuclN E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclN E) (Estimate.EuclN E →L[Real] Real))
+    (d2u : Real → BoundedContinuousFunction (Estimate.EuclN E)
+      (Estimate.EuclN E →L[Real] Estimate.EuclN E →L[Real] Real))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : EuclN E → Real) (du s x) x)
+      HasFDerivAt (u s : Estimate.EuclN E → Real) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : EuclN E → EuclN E →L[Real] Real)
+      HasFDerivAt (du s : Estimate.EuclN E → Estimate.EuclN E →L[Real] Real)
         (d2u s x) x)
     (huCont : Continuous u)
     (hrealize : Set.EqOn (fun p ↦ u p.time p.space)
@@ -143,7 +147,7 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
     center R Rext V chartCenter p0
   let chartU := parabolicEuclideanChartRepresentation I chartCenter intrinsicU
   let Qlocal := parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)
-  let Qglobal := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (EuclN E))
+  let Qglobal := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (Estimate.EuclN E))
   let Urealize := parabolicCylinder Set.univ (Metric.ball center R)
   have hR : 0 ≤ R := hr.trans hrR.le
   have hUrealize : IsOpen Urealize :=
@@ -238,7 +242,7 @@ theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
     (chartCenter : M) (intrinsicU : Real → M → Real)
     {a t₀ t₁ b r R Rext : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R) (hRRext : R < Rext)
-    (center : EuclN E)
+    (center : Estimate.EuclN E)
     (hpos : ∀ p,
       p ∈ parabolicCylinder (Set.Icc t₀ t₁) (Metric.closedBall center r) →
         (Matrix.of fun i j : Fin (Module.finrank Real E) ↦
@@ -261,16 +265,16 @@ theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
     (hcNorm : ∀ p,
       p ∈ parabolicCylinder (Set.Icc a b) (Metric.closedBall center R) →
         ‖parabolicChartPotentialCoefficient (I := I) V chartCenter p‖ ≤ Bc)
-    (u dtimeU : Real → BoundedContinuousFunction (EuclN E) Real)
+    (u dtimeU : Real → BoundedContinuousFunction (Estimate.EuclN E) Real)
     (du : Real →
-      BoundedContinuousFunction (EuclN E) (EuclN E →L[Real] Real))
-    (d2u : Real → BoundedContinuousFunction (EuclN E)
-      (EuclN E →L[Real] EuclN E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclN E) (Estimate.EuclN E →L[Real] Real))
+    (d2u : Real → BoundedContinuousFunction (Estimate.EuclN E)
+      (Estimate.EuclN E →L[Real] Estimate.EuclN E →L[Real] Real))
     (huTime : ∀ s ∈ Set.Icc a b, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (u s : EuclN E → Real) (du s x) x)
+      HasFDerivAt (u s : Estimate.EuclN E → Real) (du s x) x)
     (hdu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (du s : EuclN E → EuclN E →L[Real] Real)
+      HasFDerivAt (du s : Estimate.EuclN E → Estimate.EuclN E →L[Real] Real)
         (d2u s x) x)
     (huCont : Continuous u)
     (hrealize : Set.EqOn (fun p ↦ u p.time p.space)
@@ -417,7 +421,7 @@ variable {E : Type vE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-private abbrev EuclM (E : Type vE) [NormedAddCommGroup E]
+abbrev Estimate.EuclM (E : Type vE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
@@ -431,26 +435,26 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds
     {a t₀ t₁ b r R Rext : Real}
     (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R) (hRRext : R < Rext)
-    (chartCenter : M) (center : EuclM E)
-    (hchart : ((toEuclidean (E := E)).symm : EuclM E → E) ''
+    (chartCenter : M) (center : Estimate.EuclM E)
+    (hchart : ((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
       Metric.closedBall center R ⊆ interior (extChartAt I chartCenter).target)
     (V : Real → M → Real)
     (hV : ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I chartCenter).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall center R)))
     (intrinsicU : Real → M → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (EuclM E) Real)
+    (u dtimeU : Real → BoundedContinuousFunction (Estimate.EuclM E) Real)
     (du : Real →
-      BoundedContinuousFunction (EuclM E) (EuclM E →L[Real] Real))
-    (d2u : Real → BoundedContinuousFunction (EuclM E)
-      (EuclM E →L[Real] EuclM E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclM E) (Estimate.EuclM E →L[Real] Real))
+    (d2u : Real → BoundedContinuousFunction (Estimate.EuclM E)
+      (Estimate.EuclM E →L[Real] Estimate.EuclM E →L[Real] Real))
     (huTime : ∀ s ∈ Set.Icc a b, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (u s : EuclM E → Real) (du s x) x)
+      HasFDerivAt (u s : Estimate.EuclM E → Real) (du s x) x)
     (hdu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (du s : EuclM E → EuclM E →L[Real] Real)
+      HasFDerivAt (du s : Estimate.EuclM E → Estimate.EuclM E →L[Real] Real)
         (d2u s x) x)
     (huCont : Continuous u)
     (hrealize : Set.EqOn (fun p ↦ u p.time p.space)
@@ -531,26 +535,26 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds_of
     {a t₀ t₁ b r R Rext : Real}
     (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R) (hRRext : R < Rext)
-    (chartCenter : M) (center : EuclM E)
-    (hchart : ((toEuclidean (E := E)).symm : EuclM E → E) ''
+    (chartCenter : M) (center : Estimate.EuclM E)
+    (hchart : ((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
       Metric.closedBall center R ⊆ interior (extChartAt I chartCenter).target)
     (V : Real → M → Real)
     (hV : ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I chartCenter).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall center R)))
     (intrinsicU : Real → M → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (EuclM E) Real)
+    (u dtimeU : Real → BoundedContinuousFunction (Estimate.EuclM E) Real)
     (du : Real →
-      BoundedContinuousFunction (EuclM E) (EuclM E →L[Real] Real))
-    (d2u : Real → BoundedContinuousFunction (EuclM E)
-      (EuclM E →L[Real] EuclM E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclM E) (Estimate.EuclM E →L[Real] Real))
+    (d2u : Real → BoundedContinuousFunction (Estimate.EuclM E)
+      (Estimate.EuclM E →L[Real] Estimate.EuclM E →L[Real] Real))
     (huTime : ∀ s ∈ Set.Icc a b, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (u s : EuclM E → Real) (du s x) x)
+      HasFDerivAt (u s : Estimate.EuclM E → Real) (du s x) x)
     (hdu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (du s : EuclM E → EuclM E →L[Real] Real)
+      HasFDerivAt (du s : Estimate.EuclM E → Estimate.EuclM E →L[Real] Real)
         (d2u s x) x)
     (huCont : Continuous u)
     (hrealize : Set.EqOn (fun p ↦ u p.time p.space)
@@ -632,26 +636,26 @@ theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_bounded_of_lower_
     (hat₀ : a < t₀) (ht₁b : t₁ < b)
     (hrBuffer : r < rBuffer) (hrBufferR : rBuffer < R)
     (hRRext : R < Rext)
-    (chartCenter : M) (center : EuclM E)
-    (hchart : ((toEuclidean (E := E)).symm : EuclM E → E) ''
+    (chartCenter : M) (center : Estimate.EuclM E)
+    (hchart : ((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
       Metric.closedBall center R ⊆ interior (extChartAt I chartCenter).target)
     (V : Real → M → Real)
     (hV : ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I chartCenter).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall center R)))
     (intrinsicU : Real → M → Real)
-    (u dtimeU : Real → BoundedContinuousFunction (EuclM E) Real)
+    (u dtimeU : Real → BoundedContinuousFunction (Estimate.EuclM E) Real)
     (du : Real →
-      BoundedContinuousFunction (EuclM E) (EuclM E →L[Real] Real))
-    (d2u : Real → BoundedContinuousFunction (EuclM E)
-      (EuclM E →L[Real] EuclM E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclM E) (Estimate.EuclM E →L[Real] Real))
+    (d2u : Real → BoundedContinuousFunction (Estimate.EuclM E)
+      (Estimate.EuclM E →L[Real] Estimate.EuclM E →L[Real] Real))
     (huTime : ∀ s ∈ Set.Icc a b, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (u s : EuclM E → Real) (du s x) x)
+      HasFDerivAt (u s : Estimate.EuclM E → Real) (du s x) x)
     (hdu : ∀ s ∈ Set.Icc a b, ∀ x,
-      HasFDerivAt (du s : EuclM E → EuclM E →L[Real] Real)
+      HasFDerivAt (du s : Estimate.EuclM E → Estimate.EuclM E →L[Real] Real)
         (d2u s x) x)
     (huCont : Continuous u)
     (hrealize : Set.EqOn (fun p ↦ u p.time p.space)
@@ -745,30 +749,30 @@ theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_lower_jet_bounds_o
     {a t₀ t₁ b : Real}
     (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
     (hat₀ : a < t₀) (ht₁b : t₁ < b)
-    (chartCenter : Achart → M) (center : Achart → EuclM E)
+    (chartCenter : Achart → M) (center : Achart → Estimate.EuclM E)
     (r R Rext : Achart → Real)
     (hrR : ∀ i, r i < R i) (hRRext : ∀ i, R i < Rext i)
     (hchart : ∀ i,
-      ((toEuclidean (E := E)).symm : EuclM E → E) ''
+      ((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall (center i) (R i) ⊆
         interior (extChartAt I (chartCenter i)).target)
     (V : Real → M → Real)
     (hV : ∀ i, ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I (chartCenter i)).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall (center i) (R i))))
     (intrinsicU : Real → M → Real)
-    (u dtimeU : Achart → Real → BoundedContinuousFunction (EuclM E) Real)
+    (u dtimeU : Achart → Real → BoundedContinuousFunction (Estimate.EuclM E) Real)
     (du : Achart → Real →
-      BoundedContinuousFunction (EuclM E) (EuclM E →L[Real] Real))
-    (d2u : Achart → Real → BoundedContinuousFunction (EuclM E)
-      (EuclM E →L[Real] EuclM E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclM E) (Estimate.EuclM E →L[Real] Real))
+    (d2u : Achart → Real → BoundedContinuousFunction (Estimate.EuclM E)
+      (Estimate.EuclM E →L[Real] Estimate.EuclM E →L[Real] Real))
     (huTime : ∀ i s, s ∈ Set.Icc a b → HasDerivAt (u i) (dtimeU i s) s)
     (hu : ∀ i s, s ∈ Set.Icc a b → ∀ x,
-      HasFDerivAt (u i s : EuclM E → Real) (du i s x) x)
+      HasFDerivAt (u i s : Estimate.EuclM E → Real) (du i s x) x)
     (hdu : ∀ i s, s ∈ Set.Icc a b → ∀ x,
-      HasFDerivAt (du i s : EuclM E → EuclM E →L[Real] Real)
+      HasFDerivAt (du i s : Estimate.EuclM E → Estimate.EuclM E →L[Real] Real)
         (d2u i s x) x)
     (huCont : ∀ i, Continuous (u i))
     (hrealize : ∀ i, Set.EqOn (fun p ↦ u i p.time p.space)
@@ -844,30 +848,30 @@ theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_lower_jet_bounds_o
     (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
     (hat₀ : a < t₀) (ht₁b : t₁ < b)
     (epsilon : Achart → NNReal) (hepsilon : ∀ i, 0 < epsilon i)
-    (chartCenter : Achart → M) (center : Achart → EuclM E)
+    (chartCenter : Achart → M) (center : Achart → Estimate.EuclM E)
     (r R Rext : Achart → Real)
     (hrR : ∀ i, r i < R i) (hRRext : ∀ i, R i < Rext i)
     (hchart : ∀ i,
-      ((toEuclidean (E := E)).symm : EuclM E → E) ''
+      ((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall (center i) (R i) ⊆
         interior (extChartAt I (chartCenter i)).target)
     (V : Real → M → Real)
     (hV : ∀ i, ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I (chartCenter i)).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall (center i) (R i))))
     (intrinsicU : Real → M → Real)
-    (u dtimeU : Achart → Real → BoundedContinuousFunction (EuclM E) Real)
+    (u dtimeU : Achart → Real → BoundedContinuousFunction (Estimate.EuclM E) Real)
     (du : Achart → Real →
-      BoundedContinuousFunction (EuclM E) (EuclM E →L[Real] Real))
-    (d2u : Achart → Real → BoundedContinuousFunction (EuclM E)
-      (EuclM E →L[Real] EuclM E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclM E) (Estimate.EuclM E →L[Real] Real))
+    (d2u : Achart → Real → BoundedContinuousFunction (Estimate.EuclM E)
+      (Estimate.EuclM E →L[Real] Estimate.EuclM E →L[Real] Real))
     (huTime : ∀ i s, s ∈ Set.Icc a b → HasDerivAt (u i) (dtimeU i s) s)
     (hu : ∀ i s, s ∈ Set.Icc a b → ∀ x,
-      HasFDerivAt (u i s : EuclM E → Real) (du i s x) x)
+      HasFDerivAt (u i s : Estimate.EuclM E → Real) (du i s x) x)
     (hdu : ∀ i s, s ∈ Set.Icc a b → ∀ x,
-      HasFDerivAt (du i s : EuclM E → EuclM E →L[Real] Real)
+      HasFDerivAt (du i s : Estimate.EuclM E → Estimate.EuclM E →L[Real] Real)
         (d2u i s x) x)
     (huCont : ∀ i, Continuous (u i))
     (hrealize : ∀ i, Set.EqOn (fun p ↦ u i p.time p.space)
@@ -926,30 +930,30 @@ theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_uniform_gauge_boun
     (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
     (hat₀ : a < t₀) (ht₁b : t₁ < b)
     (epsilon : NNReal) (hepsilon : 0 < epsilon)
-    (chartCenter : Achart → M) (center : Achart → EuclM E)
+    (chartCenter : Achart → M) (center : Achart → Estimate.EuclM E)
     (r R Rext : Achart → Real)
     (hrR : ∀ i, r i < R i) (hRRext : ∀ i, R i < Rext i)
     (hchart : ∀ i,
-      ((toEuclidean (E := E)).symm : EuclM E → E) ''
+      ((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall (center i) (R i) ⊆
         interior (extChartAt I (chartCenter i)).target)
     (V : Real → M → Real)
     (hV : ∀ i, ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I (chartCenter i)).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall (center i) (R i))))
     (intrinsicU : Real → M → Real)
-    (u dtimeU : Achart → Real → BoundedContinuousFunction (EuclM E) Real)
+    (u dtimeU : Achart → Real → BoundedContinuousFunction (Estimate.EuclM E) Real)
     (du : Achart → Real →
-      BoundedContinuousFunction (EuclM E) (EuclM E →L[Real] Real))
-    (d2u : Achart → Real → BoundedContinuousFunction (EuclM E)
-      (EuclM E →L[Real] EuclM E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclM E) (Estimate.EuclM E →L[Real] Real))
+    (d2u : Achart → Real → BoundedContinuousFunction (Estimate.EuclM E)
+      (Estimate.EuclM E →L[Real] Estimate.EuclM E →L[Real] Real))
     (huTime : ∀ i s, s ∈ Set.Icc a b → HasDerivAt (u i) (dtimeU i s) s)
     (hu : ∀ i s, s ∈ Set.Icc a b → ∀ x,
-      HasFDerivAt (u i s : EuclM E → Real) (du i s x) x)
+      HasFDerivAt (u i s : Estimate.EuclM E → Real) (du i s x) x)
     (hdu : ∀ i s, s ∈ Set.Icc a b → ∀ x,
-      HasFDerivAt (du i s : EuclM E → EuclM E →L[Real] Real)
+      HasFDerivAt (du i s : Estimate.EuclM E → Estimate.EuclM E →L[Real] Real)
         (d2u i s x) x)
     (huCont : ∀ i, Continuous (u i))
     (hrealize : ∀ i, Set.EqOn (fun p ↦ u i p.time p.space)
@@ -993,32 +997,32 @@ theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn_bounded_of_lower
     {a t₀ t₁ b : Real}
     (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
     (hat₀ : a < t₀) (ht₁b : t₁ < b)
-    (chartCenter : Achart → M) (center : Achart → EuclM E)
+    (chartCenter : Achart → M) (center : Achart → Estimate.EuclM E)
     (r rBuffer R Rext : Achart → Real)
     (hrBuffer : ∀ i, r i < rBuffer i)
     (hrBufferR : ∀ i, rBuffer i < R i)
     (hRRext : ∀ i, R i < Rext i)
     (hchart : ∀ i,
-      ((toEuclidean (E := E)).symm : EuclM E → E) ''
+      ((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall (center i) (R i) ⊆
         interior (extChartAt I (chartCenter i)).target)
     (V : Real → M → Real)
     (hV : ∀ i, ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I (chartCenter i)).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Estimate.EuclM E → E) ''
           Metric.closedBall (center i) (R i))))
     (intrinsicU : Real → M → Real)
-    (u dtimeU : Achart → Real → BoundedContinuousFunction (EuclM E) Real)
+    (u dtimeU : Achart → Real → BoundedContinuousFunction (Estimate.EuclM E) Real)
     (du : Achart → Real →
-      BoundedContinuousFunction (EuclM E) (EuclM E →L[Real] Real))
-    (d2u : Achart → Real → BoundedContinuousFunction (EuclM E)
-      (EuclM E →L[Real] EuclM E →L[Real] Real))
+      BoundedContinuousFunction (Estimate.EuclM E) (Estimate.EuclM E →L[Real] Real))
+    (d2u : Achart → Real → BoundedContinuousFunction (Estimate.EuclM E)
+      (Estimate.EuclM E →L[Real] Estimate.EuclM E →L[Real] Real))
     (huTime : ∀ i s, s ∈ Set.Icc a b → HasDerivAt (u i) (dtimeU i s) s)
     (hu : ∀ i s, s ∈ Set.Icc a b → ∀ x,
-      HasFDerivAt (u i s : EuclM E → Real) (du i s x) x)
+      HasFDerivAt (u i s : Estimate.EuclM E → Real) (du i s x) x)
     (hdu : ∀ i s, s ∈ Set.Icc a b → ∀ x,
-      HasFDerivAt (du i s : EuclM E → EuclM E →L[Real] Real)
+      HasFDerivAt (du i s : Estimate.EuclM E → Estimate.EuclM E →L[Real] Real)
         (d2u i s x) x)
     (huCont : ∀ i, Continuous (u i))
     (hrealize : ∀ i, Set.EqOn (fun p ↦ u i p.time p.space)

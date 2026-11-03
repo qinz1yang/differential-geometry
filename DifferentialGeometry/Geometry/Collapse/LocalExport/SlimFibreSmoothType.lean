@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
-import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+public import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Ehresmann.FiberType
+
+@[expose] public section
 
 set_option autoImplicit false
 

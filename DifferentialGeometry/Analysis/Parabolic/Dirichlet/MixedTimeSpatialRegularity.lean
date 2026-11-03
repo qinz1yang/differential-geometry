@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdWeakDerivative
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdWeakDerivative
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
+
+@[expose] public section
 
 noncomputable section
 

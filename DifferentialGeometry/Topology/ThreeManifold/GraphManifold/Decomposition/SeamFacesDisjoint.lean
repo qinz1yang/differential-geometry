@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

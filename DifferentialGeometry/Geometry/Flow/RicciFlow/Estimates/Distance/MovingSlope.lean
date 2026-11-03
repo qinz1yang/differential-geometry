@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.UpperSupport
-import DifferentialGeometry.Geometry.Metric.Family.CurveDistance
-import DifferentialGeometry.Geometry.Metric.Family.MovingEndpoints
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.UpperSupport
+public import DifferentialGeometry.Geometry.Metric.Family.CurveDistance
+public import DifferentialGeometry.Geometry.Metric.Family.MovingEndpoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

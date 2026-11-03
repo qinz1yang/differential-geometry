@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Closure
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Closure
+
+@[expose] public section
 
 set_option autoImplicit false
 

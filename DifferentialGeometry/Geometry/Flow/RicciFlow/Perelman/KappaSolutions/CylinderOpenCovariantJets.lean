@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +19,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-private abbrev CylinderModel := EuclideanSpace ℝ (Fin 2) × ℝ
+abbrev CylinderOpenCovariantJets.CylinderModel := EuclideanSpace ℝ (Fin 2) × ℝ
 
 theorem shrinkingCylinder_open_connectionDifference_eq_zero
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
@@ -31,7 +35,7 @@ theorem shrinkingCylinder_open_connectionDifference_eq_zero
   intro v
   obtain ⟨sigma, hsigma⟩ := ContMDiffSection.exists_eq_at
     (I := SpatialNeckCylinderModel) (n := (⊤ : ℕ∞))
-    (F := CylinderModel)
+    (F := CylinderOpenCovariantJets.CylinderModel)
     (V := (TangentSpace SpatialNeckCylinderModel : SpatialNeckCylinder → Type _))
     (x : SpatialNeckCylinder) w
   have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
@@ -69,7 +73,7 @@ theorem shrinkingCylinder_open_leviCivita_apply_eq
 
 theorem shrinkingCylinder_open_connectionEndomorphism_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
-    (U : TopologicalSpace.Opens SpatialNeckCylinder) (p : U) (y : CylinderModel) :
+    (U : TopologicalSpace.Opens SpatialNeckCylinder) (p : U) (y : CylinderOpenCovariantJets.CylinderModel) :
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
       (leviCivitaConnectionOfMetric ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)) p y =
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
@@ -89,7 +93,7 @@ theorem shrinkingCylinder_open_connectionEndomorphism_eq
   · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem Cs p hy,
       DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem Ct p hy]
     have hbase : (extChartAt SpatialNeckCylinderModel p).symm y ∈
-        (trivializationAt CylinderModel (TangentSpace SpatialNeckCylinderModel) p).baseSet := by
+        (trivializationAt CylinderOpenCovariantJets.CylinderModel (TangentSpace SpatialNeckCylinderModel) p).baseSet := by
       simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
         (extChartAt SpatialNeckCylinderModel p).map_target hy
     apply congrArg

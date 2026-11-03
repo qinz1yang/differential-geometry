@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Family.ChartSmoothness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+public import DifferentialGeometry.Geometry.Metric.Family.ChartSmoothness
+import all Mathlib.Geometry.Manifold.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -216,8 +220,8 @@ def ofEmptyOutput (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
     oldCharts := C0
     oldSmooth := S0
     old_induced :=
-      { isImmersion :=
-          ⟨PUnit, inferInstance, inferInstance,
+      { isImmersion := by
+          exact ⟨PUnit, inferInstance, inferInstance,
             fun (x : ↥(∅ : Set X.trace.tubes.core)) => (x.2 : False).elim⟩
         isEmbedding := Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal }
     oldTerminal :=

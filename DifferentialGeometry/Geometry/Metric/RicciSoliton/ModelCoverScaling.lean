@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Product
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Product
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -87,8 +91,8 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-private instance euclideanFourFinrankFact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
-private instance euclideanThreeFinrankFact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+instance ModelCoverScaling.euclideanFourFinrankFact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+instance ModelCoverScaling.euclideanThreeFinrankFact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem solitonModelCovering_roundThreeSphere_unscaled_metric
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}

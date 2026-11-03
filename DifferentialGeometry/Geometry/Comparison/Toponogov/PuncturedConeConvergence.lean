@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeMetric
-import DifferentialGeometry.Topology.MetricSpace.CompactApproximation
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeMetric
+public import DifferentialGeometry.Topology.MetricSpace.CompactApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

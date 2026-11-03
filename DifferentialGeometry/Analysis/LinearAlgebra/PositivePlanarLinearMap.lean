@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Complex.Module
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+module
+
+public import Mathlib.LinearAlgebra.Complex.Module
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+
+@[expose] public section
 
 noncomputable section
 

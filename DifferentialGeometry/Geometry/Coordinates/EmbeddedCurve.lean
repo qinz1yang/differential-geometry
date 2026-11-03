@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Geometry.Coordinates.OrthogonalCurve
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Coordinates.OrthogonalCurve
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold

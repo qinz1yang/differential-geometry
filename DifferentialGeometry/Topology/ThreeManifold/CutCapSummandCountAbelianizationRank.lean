@@ -1,6 +1,10 @@
-import Mathlib.RingTheory.TensorProduct.Finite
-import DifferentialGeometry.Topology.Algebra.Group.FinitelyGeneratedFundamentalGroup
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentRealizationReduction
+module
+
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import DifferentialGeometry.Topology.Algebra.Group.FinitelyGeneratedFundamentalGroup
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentRealizationReduction
+
+@[expose] public section
 
 noncomputable section
 

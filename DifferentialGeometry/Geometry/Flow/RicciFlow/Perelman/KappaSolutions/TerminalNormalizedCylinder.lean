@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CylinderExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderSmoothModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedLine
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CylinderExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderSmoothModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedLine
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +26,7 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
-private local instance terminalCylinderSphereDimension :
+local instance terminalCylinderSphereDimension :
     Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 
 universe u uE uH

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinStandard
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.JoinStandard
+public import DifferentialGeometry.Topology.PiecewiseLinear.JoinTransport
+
+@[expose] public section
 
 open Set
 

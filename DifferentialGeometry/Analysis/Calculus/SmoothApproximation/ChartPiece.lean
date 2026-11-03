@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartApproximation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

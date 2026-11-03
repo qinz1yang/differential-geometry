@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
-import DifferentialGeometry.Analysis.Calculus.UniformLimit
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+public import DifferentialGeometry.Analysis.Calculus.UniformLimit
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

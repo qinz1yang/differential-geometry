@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 open Set Metric
 

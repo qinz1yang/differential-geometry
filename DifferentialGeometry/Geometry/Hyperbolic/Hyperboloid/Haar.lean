@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Measure.FundamentalDomain
-import DifferentialGeometry.Analysis.Integration.Measure.OrbitHaar
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoostContinuity
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryVolume
-import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.FundamentalDomain
+public import DifferentialGeometry.Analysis.Integration.Measure.OrbitHaar
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoostContinuity
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryVolume
+public import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
+public import Mathlib.Dynamics.Ergodic.Action.Regular
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [LocallyCompactSpace G] [SecondCountableTopology G]
   [MeasurableSpace G] [BorelSpace G]
 
-private local instance : MeasurableSpace (Hyperboloid E) := borel (Hyperboloid E)
+local instance instMeasurableSpaceHaar : MeasurableSpace (Hyperboloid E) := borel (Hyperboloid E)
 private local instance : BorelSpace (Hyperboloid E) := ⟨rfl⟩
 
 theorem exists_pos_map_haar_apply_symm_eq_smul_riemannianVolumeMeasure

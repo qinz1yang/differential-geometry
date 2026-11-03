@@ -1,5 +1,9 @@
-import Mathlib.Algebra.BigOperators.Field
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubdivision
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubdivision
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

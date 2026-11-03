@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerReduction
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerReduction
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

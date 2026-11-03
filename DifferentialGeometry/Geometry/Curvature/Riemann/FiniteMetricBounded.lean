@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+
+@[expose] public section
 
 set_option autoImplicit false
 

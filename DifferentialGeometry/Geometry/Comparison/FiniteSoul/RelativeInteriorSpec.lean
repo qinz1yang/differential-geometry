@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorLocal
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorLocal
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

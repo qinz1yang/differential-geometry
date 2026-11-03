@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Multilinear
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
-import DifferentialGeometry.Geometry.Metric.BundleAlternating
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Multilinear
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+public import DifferentialGeometry.Geometry.Metric.BundleAlternating
+
+@[expose] public section
 
 noncomputable section
 

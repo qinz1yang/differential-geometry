@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
-import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
+module
+
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
+public import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
+
+@[expose] public section
 
 noncomputable section
 

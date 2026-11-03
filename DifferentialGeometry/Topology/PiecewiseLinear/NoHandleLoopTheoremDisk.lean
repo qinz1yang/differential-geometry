@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePiecePushOff
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeHandlePieces
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeSurfaceTransfer
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePiecePushOff
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeHandlePieces
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeSurfaceTransfer
+
+@[expose] public section
 
 open Set Topology
 

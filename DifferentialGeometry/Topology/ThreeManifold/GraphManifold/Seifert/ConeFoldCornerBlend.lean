@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInfMap
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
-import DifferentialGeometry.Analysis.Calculus.PolarJacobian
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInfMap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
+public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
+
+@[expose] public section
 
 set_option autoImplicit false
 

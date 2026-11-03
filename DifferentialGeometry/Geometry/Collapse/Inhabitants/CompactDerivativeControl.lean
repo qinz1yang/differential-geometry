@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.CompactBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CompactBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

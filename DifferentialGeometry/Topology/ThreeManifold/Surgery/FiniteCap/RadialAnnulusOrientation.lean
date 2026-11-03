@@ -1,7 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
-import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMaps
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingAnnulusCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMaps
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingAnnulusCoordinates
+import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
+import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,14 +15,14 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev RadialAnnulusOrientation.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev S2 := Metric.sphere (0 : RadialAnnulusOrientation.E3) 1
+abbrev RadialAnnulusOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+private local instance : Fact (Module.finrank ℝ RadialAnnulusOrientation.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem cuttingAnnulusCollar_contMDiff {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
-    ContMDiff (𝓡 3) IR ∞ (cuttingAnnulusCollar (δ := δ) hL) := by
+    ContMDiff (𝓡 3) RadialAnnulusOrientation.IR ∞ (cuttingAnnulusCollar (δ := δ) hL) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
   have hn : ContMDiff (𝓡 3) 𝓘(ℝ) ∞ (fun x : cuttingAnnulus L δ => ‖x.val‖) := by
     intro x
@@ -38,27 +44,27 @@ theorem cuttingAnnulusCollar_contMDiff {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) 
 theorem cuttingAnnulusCollar_mfderiv_bijective {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
     (x : cuttingAnnulus L δ) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
-    Bijective (mfderiv (𝓡 3) IR (cuttingAnnulusCollar hL) x) := by
+    Bijective (mfderiv (𝓡 3) RadialAnnulusOrientation.IR (cuttingAnnulusCollar hL) x) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
   let a := cuttingAnnulusCollar (δ := δ) hL
   let ρ := radialCollarOrientationMap L (cuttingCollarWidth δ)
   have hρ := (radialCollarOrientationMap_isSmoothEmbedding hL (cuttingCollarWidth_pos hδ)).contMDiff
   have ha := cuttingAnnulusCollar_contMDiff hL hδ
-  have he : ρ ∘ a = (Subtype.val : cuttingAnnulus L δ → E3) :=
+  have he : ρ ∘ a = (Subtype.val : cuttingAnnulus L δ → RadialAnnulusOrientation.E3) :=
     funext (cuttingAnnulusCollar_radial hL)
   have hc := mfderiv_comp (f := a) (g := ρ) x (hρ.mdifferentiableAt (by simp)) (ha.mdifferentiableAt (by simp))
   rw [he, DifferentialGeometry.mfderiv_subtype_val] at hc
-  have hb : Bijective ((mfderiv IR (𝓡 3) ρ (a x)) ∘ (mfderiv (𝓡 3) IR a x)) := by
-    change Bijective ((mfderiv IR (𝓡 3) ρ (a x)).comp (mfderiv (𝓡 3) IR a x))
+  have hb : Bijective ((mfderiv RadialAnnulusOrientation.IR (𝓡 3) ρ (a x)) ∘ (mfderiv (𝓡 3) RadialAnnulusOrientation.IR a x)) := by
+    change Bijective ((mfderiv RadialAnnulusOrientation.IR (𝓡 3) ρ (a x)).comp (mfderiv (𝓡 3) RadialAnnulusOrientation.IR a x))
     rw [← hc]
     exact Function.bijective_id
   exact hb.of_comp_left (radialCollarOrientationMap_mfderiv_bijective hL (cuttingCollarWidth_pos hδ) (a x)).injective
 
 theorem cuttingAnnulusCollar_pullback_radialOrientation {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
-    (o : Orientation ℝ E3 (Fin (Module.finrank ℝ E3))) (x : cuttingAnnulus L δ) :
+    (o : Orientation ℝ RadialAnnulusOrientation.E3 (Fin (Module.finrank ℝ RadialAnnulusOrientation.E3))) (x : cuttingAnnulus L δ) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
     letI := halfClosedInterval_isManifold (cuttingCollarWidth_pos hδ)
-    (pullbackSmoothOrientation (𝓡 3) IR (cuttingAnnulusCollar hL)
+    (pullbackSmoothOrientation (𝓡 3) RadialAnnulusOrientation.IR (cuttingAnnulusCollar hL)
       (cuttingAnnulusCollar_contMDiff hL hδ) (cuttingAnnulusCollar_mfderiv_bijective hL hδ)
       (radialCollarSmoothOrientation hL (cuttingCollarWidth_pos hδ) o)).val x = o := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
@@ -69,13 +75,13 @@ theorem cuttingAnnulusCollar_pullback_radialOrientation {L δ : ℝ} (hL : 0 < L
   have ha := cuttingAnnulusCollar_contMDiff hL hδ
   have hba := cuttingAnnulusCollar_mfderiv_bijective hL hδ
   have hbρ := radialCollarOrientationMap_mfderiv_bijective hL (cuttingCollarWidth_pos hδ)
-  have hb := bijective_mfderiv_comp (𝓡 3) IR (𝓡 3) a ρ ha hρ hba hbρ
-  have hcomp := pullbackSmoothOrientation_comp_apply (𝓡 3) IR (𝓡 3)
-    a ρ ha hρ hba hbρ hb (euclideanSmoothOrientation E3 o) x
-  have he : ρ ∘ a = (Subtype.val : cuttingAnnulus L δ → E3) :=
+  have hb := bijective_mfderiv_comp (𝓡 3) RadialAnnulusOrientation.IR (𝓡 3) a ρ ha hρ hba hbρ
+  have hcomp := pullbackSmoothOrientation_comp_apply (𝓡 3) RadialAnnulusOrientation.IR (𝓡 3)
+    a ρ ha hρ hba hbρ hb (euclideanSmoothOrientation RadialAnnulusOrientation.E3 o) x
+  have he : ρ ∘ a = (Subtype.val : cuttingAnnulus L δ → RadialAnnulusOrientation.E3) :=
     funext (cuttingAnnulusCollar_radial hL)
   have hd : differentialEquivOfBijective (𝓡 3) (𝓡 3) (ρ ∘ a) hb x =
-      ContinuousLinearEquiv.refl ℝ E3 := by
+      ContinuousLinearEquiv.refl ℝ RadialAnnulusOrientation.E3 := by
     apply ContinuousLinearEquiv.ext
     funext v
     change mfderiv (𝓡 3) (𝓡 3) (ρ ∘ a) x v = v

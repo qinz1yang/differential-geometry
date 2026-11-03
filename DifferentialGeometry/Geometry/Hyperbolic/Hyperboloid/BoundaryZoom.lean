@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.LineDeriv
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNormalization
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundarySimilarity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LineDeriv
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNormalization
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundarySimilarity
+
+@[expose] public section
 
 noncomputable section
 

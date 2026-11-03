@@ -1,7 +1,11 @@
-import Mathlib.Order.LiminfLimsup
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Basic.ENNReal.Inv
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardBoundedRestart
+module
+
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Basic.ENNReal.Inv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardBoundedRestart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,20 +16,20 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCurvatureBlowup.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_curvature_unbounded_before_finite_lifetime
     (S : StandardSolution)
     (T : ℝ) (hT : 0 < T)
     (hLifetime : S.val.lifetime = ENNReal.ofReal T)
     (θ : ℝ) (hθ : θ ∈ Ico 0 T) (K : ℝ) :
-    ∃ t ∈ Ioo θ T, ∃ x : E3,
+    ∃ t ∈ Ioo θ T, ∃ x : StandardCurvatureBlowup.E3,
       K < Real.sqrt
         (normSq0S (S.val.metric t) x 4
           (metricRm04 (S.val.metric t) x)) := by
   by_contra hno
   have htail :
-      ∀ t ∈ Ioo θ T, ∀ x : E3,
+      ∀ t ∈ Ioo θ T, ∀ x : StandardCurvatureBlowup.E3,
         Real.sqrt
           (normSq0S (S.val.metric t) x 4
             (metricRm04 (S.val.metric t) x)) ≤ K := by
@@ -38,7 +42,7 @@ theorem standard_curvature_unbounded_before_finite_lifetime
     S.val.curvature_bound θ hθ.1 hθlife
   have hK : 0 ≤ max K₀ K := hK₀.trans (le_max_left K₀ K)
   have hwhole :
-      ∀ t ∈ Ico 0 T, ∀ x : E3,
+      ∀ t ∈ Ico 0 T, ∀ x : StandardCurvatureBlowup.E3,
         Real.sqrt
           (normSq0S (S.val.metric t) x 4
             (metricRm04 (S.val.metric t) x)) ≤ max K₀ K := by
@@ -57,7 +61,7 @@ theorem standard_curvature_limsup_eq_top
     (S : StandardSolution) (hfinite : S.val.lifetime ≠ ⊤) :
     Filter.limsup
       (fun t : ℝ =>
-        ⨆ x : E3,
+        ⨆ x : StandardCurvatureBlowup.E3,
           ENNReal.ofReal
             (Real.sqrt
               (normSq0S (S.val.metric t) x 4
@@ -89,7 +93,7 @@ theorem standard_curvature_limsup_eq_top
     simpa only [ENNReal.ofReal_coe_nnreal] using hh
   exact hr.trans
     (le_iSup
-      (fun y : E3 =>
+      (fun y : StandardCurvatureBlowup.E3 =>
         ENNReal.ofReal
           (Real.sqrt
             (normSq0S (S.val.metric t) y 4

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+
+@[expose] public section
 
 noncomputable section
 

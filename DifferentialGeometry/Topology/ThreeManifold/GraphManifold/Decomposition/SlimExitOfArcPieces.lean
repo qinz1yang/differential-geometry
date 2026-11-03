@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcPieceComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcPieceComponents
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

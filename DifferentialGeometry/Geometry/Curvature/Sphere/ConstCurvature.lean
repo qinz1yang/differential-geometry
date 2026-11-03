@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

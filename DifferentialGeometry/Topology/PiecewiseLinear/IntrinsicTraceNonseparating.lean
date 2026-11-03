@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnOperations
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicSeparatingReturn
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCarrying
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnOperations
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicSeparatingReturn
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCarrying
+
+@[expose] public section
 
 open Set Topology
 

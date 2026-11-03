@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
-import Mathlib.Topology.MetricSpace.Contracting
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
+public import Mathlib.Topology.MetricSpace.Contracting
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped ENNReal NNReal
@@ -38,7 +42,7 @@ variable {X Y Z W : Type*}
 
 section FixedPoint
 
-private def timeResponse
+def timeResponse
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (f : X) : timeL2 W T :=

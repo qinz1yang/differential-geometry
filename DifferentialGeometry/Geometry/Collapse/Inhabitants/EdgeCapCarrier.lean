@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapDistance
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EuclideanProductCoordinates
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapDistance
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EuclideanProductCoordinates
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
+public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+public import DifferentialGeometry.Geometry.Operator.Pullback
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 

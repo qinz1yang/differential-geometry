@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Geometry.Connection.MetricSpray
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Geometry.Connection.MetricSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

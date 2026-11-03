@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
-import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
-import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
-import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

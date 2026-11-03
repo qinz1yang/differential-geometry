@@ -1,8 +1,12 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.SimplicialComplex.Incidence
-import Mathlib.Analysis.Normed.Module.Basic
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.SimplicialComplex.Incidence
+public import Mathlib.Analysis.Normed.Module.Basic
+public import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
+
+@[expose] public section
 
 open Finset
 

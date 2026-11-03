@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHorizonExtinction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEvent
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHorizonExtinction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEvent
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory
@@ -12,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Extinction.Families
 open DifferentialGeometry.RicciFlow.Extinction.Width
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance SingularEventExtinction.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+
+@[expose] public section
 
 open scoped ContDiff
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.BoundedFactorRestriction
-import DifferentialGeometry.Geometry.Metric.Approximation.NonslimEndpointRecognition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedFactorRestriction
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonslimEndpointRecognition
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

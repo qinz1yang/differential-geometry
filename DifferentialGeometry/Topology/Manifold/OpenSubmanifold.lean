@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private noncomputable def interiorHSSetFirst {n : ℕ} [NeZero n]
+noncomputable def interiorHSSetFirst {n : ℕ} [NeZero n]
     (z : EuclideanSpace ℝ (Fin n)) (a : ℝ) : EuclideanSpace ℝ (Fin n) :=
   WithLp.toLp 2 (Function.update z.ofLp 0 a)
 
@@ -55,7 +59,7 @@ private theorem contDiffOn_interiorHSSetFirst_log {n : ℕ} [NeZero n] :
   · simp only [Function.update, hi, ↓reduceDIte]
     fun_prop
 
-private noncomputable def interiorHSChart {n : ℕ} [NeZero n] :
+noncomputable def interiorHSChart {n : ℕ} [NeZero n] :
     OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) where
   toFun z := ⟨interiorHSSetFirst z (Real.exp (z 0)), Real.exp_pos _ |>.le⟩
   invFun z := interiorHSSetFirst z.1 (Real.log (z.1 0))
@@ -134,14 +138,14 @@ private noncomputable def interiorHSAmbientChart {n : ℕ} [NeZero n] :
   open_source := isOpen_univ
   open_target := isOpen_lt continuous_const (PiLp.continuous_apply 2 _ 0)
 
-private noncomputable def openSubtypeChart {n : ℕ} [NeZero n] {N : Type*}
+noncomputable def openSubtypeChart {n : ℕ} [NeZero n] {N : Type*}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N]
     {s : Set N} (hs : IsOpen s) (p : s) :
     OpenPartialHomeomorph s (EuclideanHalfSpace n) :=
   ((chartAt (EuclideanSpace ℝ (Fin n)) p.1).subtypeRestr (s := ⟨s, hs⟩) ⟨p⟩).trans
     interiorHSChart
 
-private theorem openSubtypeChart_mem_source {n : ℕ} [NeZero n] {N : Type*}
+theorem openSubtypeChart_mem_source {n : ℕ} [NeZero n] {N : Type*}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N]
     {s : Set N} (hs : IsOpen s) (p : s) :
     p ∈ (openSubtypeChart (n := n) hs p).source := by

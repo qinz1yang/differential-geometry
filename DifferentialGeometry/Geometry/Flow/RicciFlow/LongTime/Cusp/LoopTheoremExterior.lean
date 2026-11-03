@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LoopCollarStage
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Producer1Basic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LoopCollarStage
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Producer1Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

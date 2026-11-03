@@ -1,8 +1,17 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelSphereJordan
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTypes
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
-import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExit
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+
+@[expose] public section
 
 set_option autoImplicit false
 

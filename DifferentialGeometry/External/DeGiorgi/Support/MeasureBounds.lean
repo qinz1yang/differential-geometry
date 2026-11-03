@@ -1,6 +1,12 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+module
+
+public import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+public import Mathlib.MeasureTheory.Function.EssSup
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+
+@[expose] public section
 
 /-!
 # Support: Measure Bounds

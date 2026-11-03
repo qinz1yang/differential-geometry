@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletWeakChartFlux.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem ae_cutoff_gradient_flux_eq_density_ratio

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.LocalRegularity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.LocalRegularity
+
+@[expose] public section
 
 noncomputable section
 

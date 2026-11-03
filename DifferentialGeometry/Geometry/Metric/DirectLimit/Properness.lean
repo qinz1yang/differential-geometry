@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Distance
+module
+
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Distance
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.LowerKyFan
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+module
+
+public import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,16 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

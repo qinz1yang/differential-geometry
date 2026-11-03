@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

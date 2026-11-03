@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set

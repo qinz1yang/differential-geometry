@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Seam
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Seam
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance ClosedEndExtension.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ClosedEndExtension.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_isSolutionOn_extension_past_right_endpoint [CompactSpace M] {a b : ℝ}
     (hab : a < b) (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b hab.le))

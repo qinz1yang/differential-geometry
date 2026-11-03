@@ -1,20 +1,23 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

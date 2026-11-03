@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
-import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
+public import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJunctionRimCorners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJunctionRimCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

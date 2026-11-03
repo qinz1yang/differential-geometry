@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

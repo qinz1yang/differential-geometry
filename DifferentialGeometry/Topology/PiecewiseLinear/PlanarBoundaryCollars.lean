@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskBoundary
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskBoundary
+
+@[expose] public section
 
 open Set Topology
 

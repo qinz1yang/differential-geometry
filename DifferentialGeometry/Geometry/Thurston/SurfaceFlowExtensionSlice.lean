@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
+public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

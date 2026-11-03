@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointPickSliceBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
-import DifferentialGeometry.Analysis.Calculus.RealInequalities
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointPickSliceBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

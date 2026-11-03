@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedCloudKernel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedCloudKernel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
+
+@[expose] public section
 
 set_option autoImplicit false
 

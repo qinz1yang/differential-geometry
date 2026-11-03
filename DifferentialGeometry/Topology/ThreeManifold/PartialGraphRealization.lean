@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentPieceGluing
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentPieceGluing
+
+@[expose] public section
 
 noncomputable section
 

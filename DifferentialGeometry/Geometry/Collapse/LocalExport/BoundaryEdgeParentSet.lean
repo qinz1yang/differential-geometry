@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreLevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

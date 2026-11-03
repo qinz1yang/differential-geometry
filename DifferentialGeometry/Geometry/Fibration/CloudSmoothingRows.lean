@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

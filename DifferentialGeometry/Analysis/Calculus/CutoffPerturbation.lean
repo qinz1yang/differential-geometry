@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import DifferentialGeometry.Analysis.Calculus.BumpPerturbation
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import DifferentialGeometry.Analysis.Calculus.BumpPerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

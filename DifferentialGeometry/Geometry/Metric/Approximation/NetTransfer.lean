@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

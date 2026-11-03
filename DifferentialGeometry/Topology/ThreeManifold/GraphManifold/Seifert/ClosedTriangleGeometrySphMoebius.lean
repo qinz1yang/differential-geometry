@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalScrew
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalScrew
+
+@[expose] public section
 
 set_option autoImplicit false
 

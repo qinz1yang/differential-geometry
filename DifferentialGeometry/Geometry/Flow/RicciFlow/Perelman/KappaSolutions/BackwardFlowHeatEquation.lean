@@ -1,10 +1,13 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.Deriv.Support
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowDensityFlux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHeatDistribution
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Analysis.Integration.Integral.SubtypeSupport
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowDensityFlux
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHeatDistribution
+public import DifferentialGeometry.Analysis.Integration.Integral.SubtypeSupport
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -268,7 +271,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance BackwardFlowHeatEquation.instCompleteSpace_differentialGeometry_2 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -402,7 +405,7 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_eq_in_chart
     hconv hcomplete ell hlim (a n) ⟨t, ht'⟩
   simpa only [g, u, ζ, ContinuousMap.coe_mk, projIcc_of_mem hT.le ht'] using hi
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpaceBackwardFlowHeatEquation : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in

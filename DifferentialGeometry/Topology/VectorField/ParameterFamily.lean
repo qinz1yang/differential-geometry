@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.ParameterFamily
-import DifferentialGeometry.Topology.VectorField.Transport
+module
+
+public import DifferentialGeometry.Geometry.Bundle.ParameterFamily
+public import DifferentialGeometry.Topology.VectorField.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

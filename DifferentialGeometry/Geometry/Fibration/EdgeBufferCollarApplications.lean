@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
-import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
-import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

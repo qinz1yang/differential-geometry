@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold Topology ContDiff

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvaturePresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHalfDepth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvaturePresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBallForwardFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,8 +20,7 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-open private ObservedHistory.exists_closedSlab_stageMetric_of_lt_stageEndTime from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBallForwardFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_closedSlab_stageMetric_of_lt_stageEndTime)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

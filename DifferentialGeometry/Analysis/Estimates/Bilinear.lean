@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

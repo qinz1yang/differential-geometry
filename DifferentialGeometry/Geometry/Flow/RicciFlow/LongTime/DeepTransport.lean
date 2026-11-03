@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckIsometries
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckRestriction
-import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckIsometries
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +26,7 @@ section Pullback
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
     {N N' : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-private theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ) :
     ∀ p : neckBuffer δ, ∀ t ∈ Icc (-θ) 0,
       ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
@@ -54,7 +57,7 @@ private theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep H
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun u hu x hx v w => heq u hu.2 x hx v w⟩
 
-private theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
     (j : Fin H.eventCount) (hj : j.val ≤ i.val)
     (ha : H.time i.succ - θ * r ^ 2 < H.time j.succ) (v : ℝ) (hv : v ∈ Ico (-θ) 0)
@@ -149,7 +152,7 @@ def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
       tensor02CovDerivNormWith_pullbackTensor02FieldCross]
     exact hh
 
-private local instance deepTransportFinrank_C12X :
+local instance deepTransportFinrank_C12X :
     Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 open DifferentialGeometry.Geometry.Neck
@@ -194,7 +197,7 @@ section Restriction
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ δ' : ℝ} {k : ℕ}
     {N : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-private theorem deep_restricted_jet_eq_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+theorem deep_restricted_jet_eq_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (h : δ ≤ δ') (b : ℕ) (v : Icc (-θ) 0) (x : neckBuffer δ') :
     restrictOpenTensor02FieldOfSubset (neckBuffer_le_of_le N.delta_pos h)
       (D.deepJet b v) x =
@@ -221,7 +224,7 @@ private theorem deep_restricted_jet_eq_C12X (D : IncomingBackwardNeckDeep H i N 
       (uniqueDiffOn_Icc hθ) v.2]
   exact D.deepJet_eq b v (TopologicalSpace.Opens.inclusion hle x)
 
-private theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep H i N r θ)
     (h : δ ≤ δ') :
     ∃ η : ℝ, η < δ' ∧ ∀ a b : ℕ, a + 2 * b ≤ k →
       ∀ v : Icc (-θ) 0, ∀ x ∈ neckClosedTest δ',

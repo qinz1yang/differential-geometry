@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Smooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.LpClass
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Smooth
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.LpClass
+
+@[expose] public section
 
 noncomputable section
 

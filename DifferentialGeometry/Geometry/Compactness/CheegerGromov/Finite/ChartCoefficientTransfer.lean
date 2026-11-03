@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

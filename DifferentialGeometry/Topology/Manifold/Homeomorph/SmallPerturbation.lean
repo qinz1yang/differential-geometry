@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homeomorph.SmallPerturbation
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.Manifold.ModelTransport
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.SmallPerturbation
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.ModelTransport
+
+@[expose] public section
 
 open Set Topology
 

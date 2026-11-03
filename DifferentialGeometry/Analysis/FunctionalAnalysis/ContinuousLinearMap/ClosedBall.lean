@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Operator.NNNorm
+module
+
+public import Mathlib.Analysis.Normed.Operator.NNNorm
+
+@[expose] public section
 
 noncomputable section
 

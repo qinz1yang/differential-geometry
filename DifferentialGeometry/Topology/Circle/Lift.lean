@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.Order.Hom.Set
-import Mathlib.Topology.Order.MonotoneContinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
+module
+
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Order.Hom.Set
+public import Mathlib.Topology.Order.MonotoneContinuity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedContractedBianchi
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacianRicci
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedContractedBianchi
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianRicci
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

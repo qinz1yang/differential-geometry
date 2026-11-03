@@ -3,13 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.Topology.PlanarJordan.CutPair
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+public import DifferentialGeometry.Topology.PlanarJordan.Regions
+public import DifferentialGeometry.Topology.PlanarJordan.CutPair
+
+@[expose] public section
 
 open Set Topology
 

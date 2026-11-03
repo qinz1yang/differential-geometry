@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
+import all DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 
-open private DifferentialGeometry.Analysis.mvfderiv_comp_val from
-  DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+open DifferentialGeometry.Analysis (mvfderiv_comp_val)
 
 noncomputable section
 

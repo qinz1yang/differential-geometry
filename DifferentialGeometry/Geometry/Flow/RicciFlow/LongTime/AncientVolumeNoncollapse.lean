@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparisonReverse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparisonReverse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance avrO9Measurable : MeasurableSpace M := borel M
 private local instance avrO9Borel : BorelSpace M := ⟨rfl⟩
-private local instance avrO9C1 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance avrO9C1 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in

@@ -1,8 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Measure.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.VolumeComparison
+module
+
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.VolumeComparison
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,7 +40,7 @@ theorem inner_le_exp_of_ricci_lower
         metricRicciAt_apply_eq_ricciTensor] using
         hRic t (Ioo_subset_Icc_self ht))
 
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceSetVolumeComparison : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem setVolume_le_exp_of_ricci_lower [SigmaCompactSpace M]

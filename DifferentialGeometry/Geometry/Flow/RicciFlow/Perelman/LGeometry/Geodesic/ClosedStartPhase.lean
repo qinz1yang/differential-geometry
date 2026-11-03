@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartCurvatureRegularity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartCurvatureRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

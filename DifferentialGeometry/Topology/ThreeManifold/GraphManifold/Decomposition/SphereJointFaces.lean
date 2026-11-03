@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersTube
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointRim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

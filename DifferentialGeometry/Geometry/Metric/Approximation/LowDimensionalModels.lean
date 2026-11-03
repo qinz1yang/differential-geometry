@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
-import DifferentialGeometry.Geometry.Metric.Approximation.VaryingKleinerLottConvergence
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
+public import DifferentialGeometry.Geometry.Metric.Approximation.VaryingKleinerLottConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter Metric

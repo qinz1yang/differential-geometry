@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

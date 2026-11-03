@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphFamily
-import DifferentialGeometry.Geometry.Metric.LargeCloudZeroSetManifold
-import DifferentialGeometry.Geometry.Metric.ZeroSetCloudProximity
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphFamily
+public import DifferentialGeometry.Geometry.Metric.LargeCloudZeroSetManifold
+public import DifferentialGeometry.Geometry.Metric.ZeroSetCloudProximity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

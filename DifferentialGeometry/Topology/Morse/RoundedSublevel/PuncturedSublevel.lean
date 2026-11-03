@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Localization
-import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
-import DifferentialGeometry.Topology.Morse.RoundedSublevel.SublevelProfile
-import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartDisk.Localization
+public import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+public import DifferentialGeometry.Topology.Morse.RoundedSublevel.SublevelProfile
+public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
-import DifferentialGeometry.Topology.Homotopy.SquareBoundary
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
+public import DifferentialGeometry.Topology.Homotopy.SquareBoundary
+
+@[expose] public section
 
 noncomputable section
 

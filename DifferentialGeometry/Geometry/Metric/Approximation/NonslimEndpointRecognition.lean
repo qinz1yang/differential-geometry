@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
-import DifferentialGeometry.Geometry.Metric.Approximation.TargetBallIsometry
-import DifferentialGeometry.Geometry.Metric.ProductBallIsometry
-import DifferentialGeometry.Topology.MetricSpace.RealBallCharts
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
+public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBallIsometry
+public import DifferentialGeometry.Geometry.Metric.ProductBallIsometry
+public import DifferentialGeometry.Topology.MetricSpace.RealBallCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

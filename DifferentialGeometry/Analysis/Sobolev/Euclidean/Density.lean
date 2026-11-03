@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.Analysis.Integration.Lp.Translation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+public import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+public import DifferentialGeometry.Analysis.Integration.Lp.Translation
+
+@[expose] public section
 
 noncomputable section
 

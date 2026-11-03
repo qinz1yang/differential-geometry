@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

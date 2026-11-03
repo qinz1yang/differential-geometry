@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
+
+@[expose] public section
 
 noncomputable section
 

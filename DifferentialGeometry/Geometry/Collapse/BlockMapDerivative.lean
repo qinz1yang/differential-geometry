@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

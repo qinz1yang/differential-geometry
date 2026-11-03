@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.BallMultiplicityBound
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Packing
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.BallMultiplicityBound
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.Packing
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

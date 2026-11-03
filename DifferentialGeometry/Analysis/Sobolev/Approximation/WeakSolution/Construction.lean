@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRankTwoChartFamilyConstructionIndexed
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundIndexedInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoLocalChartFamilySuccessor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarAndLocalChartFamilySuccessor
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarAndLocalChartFamilySuccessor
+
+@[expose] public section
 
 set_option autoImplicit false
 

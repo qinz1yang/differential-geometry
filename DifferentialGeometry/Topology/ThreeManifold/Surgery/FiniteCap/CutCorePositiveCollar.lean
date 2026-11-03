@@ -1,6 +1,25 @@
-import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMaps
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarSmooth
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PositiveCuttingCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMaps
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PositiveCuttingCoordinates
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,10 +27,10 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev PosE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev PosS2 := Metric.sphere (0 : PosE3) 1
-private abbrev PosIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev PosIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev PosE3 := EuclideanSpace ℝ (Fin 3)
+abbrev PosS2 := Metric.sphere (0 : PosE3) 1
+abbrev PosIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev PosIR := (𝓡 2).prod (𝓡∂ 1)
 private local instance : Fact (Module.finrank ℝ PosE3 = 2 + 1) := ⟨by simp⟩
 
 def positiveCuttingCollarInclusion (B : ℝ) : positiveCuttingCylinder B → PosS2 × Ico (0 : ℝ) B :=

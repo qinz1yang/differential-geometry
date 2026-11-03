@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CompleteTrichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Curvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRank
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CompleteTrichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Curvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

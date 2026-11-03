@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Defs
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Defs
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+
+@[expose] public section
 
 noncomputable section
 

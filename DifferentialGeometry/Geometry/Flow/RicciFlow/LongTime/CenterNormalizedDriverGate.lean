@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterNormalizedScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeparationCeiling
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterNormalizedScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeparationCeiling
+
+@[expose] public section
 
 set_option autoImplicit false
 

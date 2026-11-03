@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointAnchorSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindowTimeControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTracedEventDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointAnchorSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindowTimeControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTracedEventDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

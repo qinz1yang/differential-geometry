@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDomain
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.LocalValues
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Fiber
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.LocalValues
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Fiber
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensor00Scalar

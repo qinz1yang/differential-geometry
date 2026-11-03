@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
-import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EvolutionJets
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.EvolutionJets
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

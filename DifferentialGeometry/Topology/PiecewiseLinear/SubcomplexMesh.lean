@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+
+@[expose] public section
 
 open Set Metric
 

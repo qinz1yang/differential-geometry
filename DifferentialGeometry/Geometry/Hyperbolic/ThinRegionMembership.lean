@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionNeighborhoods
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionNeighborhoods
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+
+@[expose] public section
 
 noncomputable section
 

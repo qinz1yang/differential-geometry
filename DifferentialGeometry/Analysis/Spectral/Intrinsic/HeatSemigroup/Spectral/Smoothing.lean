@@ -1,13 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.FiberNormGradientDecomp
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.IntrinsicCovAtomL2Fiber
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.IntrinsicSlotOpNormRiem
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
@@ -54,7 +51,7 @@ theorem tensorL2Coeff_tensorHeatSemigroup
   exact tensorHeatSemigroup_inner_eigenbasis
     (I := I) (M := M) g r s ht u₀ i
 
-private def baseHZero (g : SmoothRiemannianMetric I M) (r s : ℕ)
+def baseHZero (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u₀ : TensorL2 r s g) :
     TensorHs (I := I) (M := M) g r s 0 :=
   (tensorHsZeroEquivL2 (I := I) (M := M)

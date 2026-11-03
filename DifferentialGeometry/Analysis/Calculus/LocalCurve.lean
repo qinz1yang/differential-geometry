@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-import DifferentialGeometry.Analysis.Calculus.ImplicitCurve
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ImplicitCurve
+
+@[expose] public section
 
 set_option autoImplicit false
 

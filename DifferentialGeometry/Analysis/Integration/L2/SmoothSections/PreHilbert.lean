@@ -1,10 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+
+@[expose] public section
 
 noncomputable section
 

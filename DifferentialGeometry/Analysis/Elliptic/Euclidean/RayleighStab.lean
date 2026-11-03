@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer
+
+@[expose] public section
 
 set_option autoImplicit false
 

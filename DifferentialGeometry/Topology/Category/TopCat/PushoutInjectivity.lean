@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Category.TopCat.PushoutClosedEmbedding
+module
+
+public import DifferentialGeometry.Topology.Category.TopCat.PushoutClosedEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

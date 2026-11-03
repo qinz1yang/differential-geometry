@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+module
+
+public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+
+@[expose] public section
 
 noncomputable section
 

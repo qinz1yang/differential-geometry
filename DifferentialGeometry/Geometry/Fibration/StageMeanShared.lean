@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
-import DifferentialGeometry.Geometry.Fibration.StageNearest
-import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Fibration.StageNearest
+public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

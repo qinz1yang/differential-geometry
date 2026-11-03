@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTangent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTangent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -154,7 +157,11 @@ def surgeryMatchedRightCollar (P : TorusPairing C) (j : Fin P.count) :
 
 theorem surgeryMatchedRightCollar_apply (P : TorusPairing C) (j : Fin P.count)
     (p : Torus × EuclideanHalfSpace 1) :
-    P.surgeryMatchedRightCollar j p = P.rightCollar j (P.matching j p.1, p.2) := rfl
+    P.surgeryMatchedRightCollar j p = P.rightCollar j (P.matching j p.1, p.2) := by
+  change P.rightCollar j
+    (((P.matching j).prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)) p) = _
+  rw [Diffeomorph.coe_prodCongr]
+  rfl
 
 theorem surgeryMatchedRightCollar_source (P : TorusPairing C) (j : Fin P.count) :
     (P.surgeryMatchedRightCollar j).source = halfCollarSource := by
@@ -196,7 +203,6 @@ theorem exists_surgeryHalfSignedOrientation (σ : ℝ) (hσ : σ ≠ 0)
     (fun p v => show surgeryHalfSignedTangent σ hσ p.val v =
       mfderiv halfCollarModel signedCollarModel (surgeryHalfSignedCoordinate σ) p.val v from rfl) O
 
-set_option backward.isDefEq.respectTransparency false in
 theorem surgeryHalfCollarOrientation_reversing (P : TorusPairing C) (j : Fin P.count)
     (OL OR : ManifoldOrientation halfCollarModel surgeryHalfDomain 3)
     (hL : ∀ p, Orientation.map (Fin 3)
@@ -233,7 +239,6 @@ theorem surgeryHalfCollarOrientation_reversing (P : TorusPairing C) (j : Fin P.c
     (OR.orientation p)
   exact hlc.symm.trans (ho.trans (congrArg Neg.neg hrc))
 
-set_option backward.isDefEq.respectTransparency false in
 theorem exists_surgerySignedOrientation_halves (P : TorusPairing C) (j : Fin P.count) :
     ∃ O : ManifoldOrientation signedCollarModel (Torus × ℝ) 3,
       ∃ OL OR : ManifoldOrientation halfCollarModel surgeryHalfDomain 3,
@@ -271,7 +276,7 @@ theorem exists_surgerySignedOrientation_halves (P : TorusPairing C) (j : Fin P.c
     · refine ⟨surgerySignedReferenceOrientation.opposite, ?_⟩
       have he : OL = OS.opposite := ManifoldOrientation.eq_of_eq_at OL OS.opposite p0 hp
       intro p
-      rw [he, ManifoldOrientation.opposite_orientation, Orientation.map_neg, hS p]
+      erw [he, ManifoldOrientation.opposite_orientation, Orientation.map_neg, hS p]
       rfl
   obtain ⟨O, hoL⟩ := hchoose
   obtain ⟨OP, hP⟩ := exists_surgeryHalfSignedOrientation 1 (by norm_num) O
@@ -280,7 +285,7 @@ theorem exists_surgerySignedOrientation_halves (P : TorusPairing C) (j : Fin P.c
     have hr0 : OL.orientation p0 = -OR.orientation p0 :=
       P.surgeryHalfCollarOrientation_reversing j OL OR hL hR 1
     have hl0 := hoL p0
-    rw [surgeryHalfSignedTangent_negative, DifferentialGeometry.orientation_map_trans] at hl0
+    erw [surgeryHalfSignedTangent_negative, DifferentialGeometry.orientation_map_trans] at hl0
     have hsign := surgerySignedNormalReflection_map
       (Orientation.map (Fin 3) (surgeryHalfSignedTangent 1 (by norm_num) p0.val)
         (OL.orientation p0))
@@ -293,7 +298,7 @@ theorem exists_surgerySignedOrientation_halves (P : TorusPairing C) (j : Fin P.c
       · rfl
       · change (-1 : ℝ) * 0 = 1 * 0
         norm_num
-    rw [hn, Orientation.map_neg, hP p0]
+    erw [hn, Orientation.map_neg, hP p0]
     exact hl0'.trans (congrArg (fun y : Torus × ℝ =>
       (show Orientation ℝ
         ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) (Fin 3)
@@ -332,7 +337,6 @@ theorem surgerySeamInverseCoordinates_matchedRightCollar (P : TorusPairing C)
   simp only [surgerySeamInverseCoordinates, hn, ↓reduceIte, hi,
     Diffeomorph.symm_apply_apply, surgeryHalfSignedCoordinate, one_mul]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem surgerySeamCoordinatesTangent_comp (P : TorusPairing C)
     (hd : Pairwise fun i j => Disjoint (P.surgerySideCollar i).target
       (P.surgerySideCollar j).target) (j : Fin P.count)
@@ -407,7 +411,6 @@ theorem surgerySeamOrientation_congr (P : TorusPairing C)
   subst y
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem exists_surgerySignedOrientation (P : TorusPairing C)
     (hd : Pairwise fun i j => Disjoint (P.surgerySideCollar i).target
       (P.surgerySideCollar j).target) (j : Fin P.count) :
@@ -429,19 +432,10 @@ theorem exists_surgerySignedOrientation (P : TorusPairing C)
     let F := P.surgerySeamInverseCoordinatesTangentEquiv hd j
       (Or.inl ((P.leftCollar j).map_source'
         ((P.left_source j).symm ▸ (show p.val ∈ halfCollarSource from p.property))))
-    calc
-      Orientation.map (Fin 3) F (C.orientation.orientation (P.leftCollar j p.val)) =
-          Orientation.map (Fin 3) F (Orientation.map (Fin 3) A (OL.orientation p)) :=
-        congrArg (Orientation.map (Fin 3) F) (hL p).symm
-      _ = Orientation.map (Fin 3) (A.trans F) (OL.orientation p) :=
-        (DifferentialGeometry.orientation_map_trans A F (OL.orientation p)).symm
-      _ = Orientation.map (Fin 3) (surgeryHalfSignedTangent (-1) (by norm_num) p.val)
-          (OL.orientation p) := by
-            rw [P.surgerySeamCoordinatesTangent_left hd j p]
-            rfl
-      _ = O.orientation (surgeryHalfSignedCoordinate (-1) p.val) := hnL p
-      _ = O.orientation (P.surgerySeamInverseCoordinates j (P.leftCollar j p.val)) := by
-        rw [P.surgerySeamInverseCoordinates_leftCollar j p.property]
+    erw [← hL p, ← DifferentialGeometry.orientation_map_trans A F (OL.orientation p),
+      P.surgerySeamCoordinatesTangent_left hd j p,
+      P.surgerySeamInverseCoordinates_leftCollar j p.property]
+    exact hnL p
   have hr (p : surgeryHalfDomain) :
       Orientation.map (Fin 3) (P.surgerySeamInverseCoordinatesTangentEquiv hd j
         (x := P.surgeryMatchedRightCollar j p.val)
@@ -454,21 +448,10 @@ theorem exists_surgerySignedOrientation (P : TorusPairing C)
     let F := P.surgerySeamInverseCoordinatesTangentEquiv hd j
       (x := P.surgeryMatchedRightCollar j p.val)
       (Or.inr (P.surgeryMatchedRightCollar_mem_target j p.property))
-    calc
-      Orientation.map (Fin 3) F
-          (C.orientation.orientation (P.surgeryMatchedRightCollar j p.val)) =
-          Orientation.map (Fin 3) F (Orientation.map (Fin 3) A (OR.orientation p)) :=
-        congrArg (Orientation.map (Fin 3) F) (hR p).symm
-      _ = Orientation.map (Fin 3) (A.trans F) (OR.orientation p) :=
-        (DifferentialGeometry.orientation_map_trans A F (OR.orientation p)).symm
-      _ = Orientation.map (Fin 3) (surgeryHalfSignedTangent 1 (by norm_num) p.val)
-          (OR.orientation p) := by
-            rw [P.surgerySeamCoordinatesTangent_right hd j p]
-            rfl
-      _ = O.orientation (surgeryHalfSignedCoordinate 1 p.val) := hnR p
-      _ = O.orientation (P.surgerySeamInverseCoordinates j
-          (P.surgeryMatchedRightCollar j p.val)) := by
-        rw [P.surgerySeamInverseCoordinates_matchedRightCollar hd j p.property]
+    erw [← hR p, ← DifferentialGeometry.orientation_map_trans A F (OR.orientation p),
+      P.surgerySeamCoordinatesTangent_right hd j p,
+      P.surgerySeamInverseCoordinates_matchedRightCollar hd j p.property]
+    exact hnR p
   refine ⟨O.restrictOpen surgerySignedDomain, fun x hx => ?_⟩
   change Orientation.map (Fin 3) (P.surgerySeamInverseCoordinatesTangentEquiv hd j hx)
     (C.orientation.orientation x) = O.orientation (P.surgerySeamInverseCoordinates j x)

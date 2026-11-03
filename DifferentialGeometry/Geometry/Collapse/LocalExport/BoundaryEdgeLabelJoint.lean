@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelFun
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimCover
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelFun
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecenterNeckScale
-import DifferentialGeometry.Analysis.Estimates.ProfileBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecenterNeckScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

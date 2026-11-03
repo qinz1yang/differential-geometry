@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.Growth
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

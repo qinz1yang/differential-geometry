@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Approximation
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceTent
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Approximation
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceTent
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

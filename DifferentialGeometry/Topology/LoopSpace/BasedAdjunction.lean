@@ -1,9 +1,13 @@
-import Mathlib.Logic.Equiv.Fin.Basic
-import DifferentialGeometry.Topology.Homotopy.Adjunction
-import DifferentialGeometry.Topology.Homotopy.BasedMap
-import DifferentialGeometry.Topology.Homotopy.PathModel
-import DifferentialGeometry.Topology.Homotopy.Reindex
-import DifferentialGeometry.Topology.LoopSpace.BasedNaturality
+module
+
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import DifferentialGeometry.Topology.Homotopy.Adjunction
+public import DifferentialGeometry.Topology.Homotopy.BasedMap
+public import DifferentialGeometry.Topology.Homotopy.PathModel
+public import DifferentialGeometry.Topology.Homotopy.Reindex
+public import DifferentialGeometry.Topology.LoopSpace.BasedNaturality
+
+@[expose] public section
 
 noncomputable section
 

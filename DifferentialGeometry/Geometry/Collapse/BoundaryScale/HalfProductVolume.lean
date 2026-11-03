@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRatio
-import DifferentialGeometry.Analysis.Integration.Measure.SliceVolume
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRatio
+public import DifferentialGeometry.Analysis.Integration.Measure.SliceVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,13 +1,100 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Topology.Handle.Gluing
-import DifferentialGeometry.Topology.Handle.Retraction
-import DifferentialGeometry.Topology.Homotopy.EquivUnder
-import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Analysis.Normed.ClosedBall
-import DifferentialGeometry.Analysis.ODE.Flow.Sublevel
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Topology.Handle.Gluing
+public import DifferentialGeometry.Topology.Handle.Retraction
+public import DifferentialGeometry.Topology.Homotopy.EquivUnder
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
+public import DifferentialGeometry.Analysis.Normed.ClosedBall
+public import DifferentialGeometry.Analysis.ODE.Flow.Sublevel
+public import DifferentialGeometry.Topology.Handle.Attachment.Basic
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.Module.Torsion.Pi
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Logic.Function.CompTypeclasses
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.MinMax
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Bornology.Constructions
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.MetricSpace.Pseudo.Pi
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.UniformSpace.Pi
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -3459,7 +3546,7 @@ noncomputable def morseAttachedToUpperFun {m k : ℕ} (hk : k ≤ m + 1) (c ε r
           ((CellAttachment.modelAttachedRegion_iff_sublevel hk c ε r δ b.1).mpr b.2)⟩ :
         morseUpperSublevel hk c r))
 
-private theorem morseAttachedToUpperFun_rel {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ : ℝ)
+theorem morseAttachedToUpperFun_rel {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ : ℝ)
     (hε : 0 ≤ ε) (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) :
     ∀ a b : morseLowerSublevel hk c ε ⊕ morseHandleSublevel hk c ε r δ,
       DifferentialGeometry.Topology.adjunctionRel
@@ -4605,7 +4692,7 @@ private theorem morseAttachingEmbedding_mem_lowerBelt {m k : ℕ} (hk : k ≤ m 
   · exact lt_of_le_of_lt (cocoreModelPoint_norm_le hk ε r (le_of_lt hε) p) hεr'
   · rfl
 
-private theorem morseBeltLowerMap_mem {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ)
+theorem morseBeltLowerMap_mem {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
     (data : MorseChart (m + 1) k hk c I f)
@@ -8245,7 +8332,7 @@ theorem morseCollarMap_of_strip {m k : ℕ} (hk : k ≤ m + 1) (c ε r η : ℝ)
     (hy : c - ε - η ≤ f y.1) :
     morseCollarMap hk c ε r η data hf hε hη v hv hsupp hdfOn hrate y =
       curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) y.1
-        (f y.1 - c + ε - morseCollarLevelMap hk c ε r η data
+        (f y.1 - c + ε - morseCollarLevelMap (f := f) hk c ε r η data
           (⟨curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) y.1 (f y.1 - c + ε), by
             exact (morseCollarFlow_levelValue (I := I) f c ε r η hε hη hf v hv hsupp hdfOn hrate (by
               constructor
@@ -8304,7 +8391,7 @@ theorem morseCollarMap_value {m k : ℕ} (hk : k ≤ m + 1) (c ε r η : ℝ)
     (y : SublevelSpace f (c + r ^ 2 / 2))
     (hy : c - ε - η ≤ f y.1) :
     f (morseCollarMap hk c ε r η data hf hε (le_of_lt hη) v hv hsupp hdfOn hrate y) =
-      c - ε + morseCollarLevelMap hk c ε r η data
+      c - ε + morseCollarLevelMap (f := f) hk c ε r η data
         (⟨curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) y.1 (f y.1 - c + ε), by
           exact (morseCollarFlow_levelValue (I := I) f c ε r η hε (le_of_lt hη) hf v hv hsupp hdfOn hrate (by
             constructor
@@ -8370,7 +8457,7 @@ theorem morseCollarMap_mem_lower_of_top_zero {m k : ℕ} (hk : k ≤ m + 1) (c �
       (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (v x)) ≤ 0)
     (y : SublevelSpace f (c + r ^ 2 / 2))
     (hy : c - ε - η ≤ f y.1)
-    (hTop : morseCollarTopLevel hk c ε r data
+    (hTop : morseCollarTopLevel (f := f) hk c ε r data
       (⟨curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) y.1 (f y.1 - c + ε), by
         exact (morseCollarFlow_levelValue (I := I) f c ε r η hε (le_of_lt hη) hf v hv hsupp hdfOn hrate (by
           constructor
@@ -8422,7 +8509,7 @@ theorem morseCollarMap_mem_handle_of_chart {m k : ℕ} (hk : k ≤ m + 1) (c ε 
         (exists_globalIntegralCurve_of_compactSupport v hv hsupp) y.1 (f y.1 - c + ε)))‖)
     (hr2 : ‖posPart hk (data.χ.symm (curveAt v
         (exists_globalIntegralCurve_of_compactSupport v hv hsupp) y.1 (f y.1 - c + ε)))‖ ^ 2 ≤ r ^ 2)
-    (hL0 : 0 ≤ morseCollarLevelMap hk c ε r η data
+    (hL0 : 0 ≤ morseCollarLevelMap (f := f) hk c ε r η data
       (⟨curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) y.1 (f y.1 - c + ε), by
         exact (morseCollarFlow_levelValue (I := I) f c ε r η hε (le_of_lt hη) hf v hv hsupp hdfOn hrate (by
           constructor
@@ -10369,7 +10456,7 @@ theorem morseFarExpandMapInverse_strict {m : ℕ} (c ε r δ ρ ρ' : ℝ) {H : 
     rwa [← hspec] at hlt
   exact (hstrict.lt_iff_lt).1 hlt'
 
-private theorem morseFarExpandTimeSmooth_profile {c ε δ ρ ρ' r : ℝ}
+theorem morseFarExpandTimeSmooth_profile {c ε δ ρ ρ' r : ℝ}
     (hρ : 0 < ρ) (hρ' : 0 < ρ') (hε : 0 < ε) (hδ : 0 < δ)
     (hr2 : r ^ 2 = 2 * ε) (hρρ' : ρ + ρ' ≤ δ) :
     (∀ t ≤ c - ε - δ + ρ', morseFarExpandTimeSmooth c ε δ ρ ρ' t = 0) ∧
@@ -10400,7 +10487,7 @@ private theorem morseFarExpandTimeSmooth_profile {c ε δ ρ ρ' r : ℝ}
       (ρ := ρ) (ρ' := ρ') (t := t) hδ hε
     linarith
 
-private theorem morseFarExpandLevelInverse_profile {c ε δ ρ ρ' r : ℝ}
+theorem morseFarExpandLevelInverse_profile {c ε δ ρ ρ' r : ℝ}
     (hρ : 0 < ρ) (hρ' : 0 < ρ') (hε : 0 < ε) (hδ : 0 < δ)
     (hr2 : r ^ 2 = 2 * ε) (hρρ' : ρ + ρ' ≤ δ) :
     (∀ t, morseFarExpandLevelInverse c ε δ ρ ρ' hρ hρ' hε hδ hρρ'
@@ -16060,7 +16147,9 @@ noncomputable def morseModifiedLowerSublevelHomotopyEquiv {n k : ℕ} (hk : k �
       morseModifiedRetraction (M := M) hk c ε R χ x.1) := by
     have hcont := continuousOn_morseModifiedRetraction (M := M) hk c ε δ R hε hδ hR
       χ f hg hχsource
-    exact (continuousOn_iff_continuous_domRestrict).1 (by
+    exact (continuousOn_iff_continuous_domRestrict
+      (f := morseModifiedRetraction (M := M) hk c ε R χ)
+      (s := {x : M | morseModifiedFunction (M := M) hk c ε δ R χ f x ≤ c - ε})).1 (by
       simpa [SublevelSpace, sublevel] using hcont)
   let toFun : C(SublevelSpace (morseModifiedFunction (M := M) hk c ε δ R χ f) (c - ε),
       {x : M // x ∈ sublevel f (c - ε) ∪ χ '' cellRange}) :=
@@ -18500,7 +18589,7 @@ theorem contMDiff_handleRoundEmbedding_sublevel_top {m : ℕ}
       hδr hR hR0' hbig' hR₁₂ hR₁₂R'' hR₁₂R''' hf hreg_f)
     (hchart := by intro y; rfl)
 
-private noncomputable def homeomorphOfSetEq {M : Type*} [TopologicalSpace M] {s t : Set M}
+noncomputable def homeomorphOfSetEq {M : Type*} [TopologicalSpace M] {s t : Set M}
     (h : s = t) : {x : M // x ∈ s} ≃ₜ {x : M // x ∈ t} where
   toEquiv := Set.equivOfEq h
   continuous_toFun := Continuous.subtype_mk continuous_subtype_val (by
@@ -18512,7 +18601,7 @@ private noncomputable def homeomorphOfSetEq {M : Type*} [TopologicalSpace M] {s 
     rw [h]
     exact x.2)
 
-private noncomputable def morseHandleAdjunctionEquivRoundedSublevelSharp {m k : ℕ} (hk : k ≤ m + 1)
+noncomputable def morseHandleAdjunctionEquivRoundedSublevelSharp {m k : ℕ} (hk : k ≤ m + 1)
     (c ε r δ R₀ R₁ : ℝ) {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
     [ChartedSpace H M] [T2Space M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
@@ -19833,7 +19922,7 @@ private theorem morseHandleAdjunctionEquivRoundedSublevelSharp_symm_rel_deep {m 
           change f y ≤ c - ε
           nlinarith only [hy, hη0]⟩))
 
-@[reducible] private noncomputable def morseHandleAdjunctionChartedSpaceSharp {m k : ℕ} (hk : k ≤ m + 1)
+@[reducible] noncomputable def morseHandleAdjunctionChartedSpaceSharp {m k : ℕ} (hk : k ≤ m + 1)
     (c ε r δ R₀ R₁ R₁' : ℝ) {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
     [ChartedSpace H M] [T2Space M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} [I.Boundaryless]
@@ -19862,7 +19951,7 @@ private theorem morseHandleAdjunctionEquivRoundedSublevelSharp_symm_rel_deep {m 
     (morseHandleAdjunctionEquivRoundedSublevelSharp hk c ε r δ R₀ R₁ data hε hδ hδr hr hεr' hbigR
       hR hR0 hbig hRbig hR₁big hR₁₂R hcont)
 
-@[reducible] private noncomputable def morseCapRoundedLowerUnionChartedSpace {m k : ℕ} (hk : k ≤ m + 1)
+@[reducible] noncomputable def morseCapRoundedLowerUnionChartedSpace {m k : ℕ} (hk : k ≤ m + 1)
     (c ε r δ θ R₀ R₁ R₁' : ℝ) {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
     [ChartedSpace H M] [T2Space M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} [I.Boundaryless]

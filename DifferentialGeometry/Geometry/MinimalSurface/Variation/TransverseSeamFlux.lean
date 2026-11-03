@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Topology.Algebra.Indicator
-import DifferentialGeometry.Geometry.Bundle.TangentMap
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
-import DifferentialGeometry.Topology.Manifold.CompactCutoff
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Topology.Algebra.Indicator
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
+public import DifferentialGeometry.Topology.Manifold.CompactCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

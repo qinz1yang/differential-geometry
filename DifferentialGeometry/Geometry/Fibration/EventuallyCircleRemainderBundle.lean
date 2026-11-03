@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
-import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
+public import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

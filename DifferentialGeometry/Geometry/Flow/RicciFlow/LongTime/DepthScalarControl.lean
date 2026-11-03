@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.LocalPropagation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceSeparation
-import DifferentialGeometry.Topology.SphereSeparation.TubularExcision
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceSeparation
+public import DifferentialGeometry.Topology.SphereSeparation.TubularExcision
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCollarGerm
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCollarGerm
+
+@[expose] public section
 
 set_option autoImplicit false
 

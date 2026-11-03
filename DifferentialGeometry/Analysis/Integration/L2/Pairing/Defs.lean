@@ -1,11 +1,15 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_zero_left)
 

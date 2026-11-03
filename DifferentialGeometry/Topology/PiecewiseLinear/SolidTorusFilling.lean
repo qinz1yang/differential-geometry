@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionRegions
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionRegions
+
+@[expose] public section
 
 open Set Topology
 

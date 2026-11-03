@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
+
+@[expose] public section
 
 noncomputable section
 open Set Metric

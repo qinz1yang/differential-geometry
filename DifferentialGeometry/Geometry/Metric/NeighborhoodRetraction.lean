@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
-import DifferentialGeometry.Geometry.Metric.LocalCollapse
+module
+
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
+public import DifferentialGeometry.Geometry.Metric.LocalCollapse
+
+@[expose] public section
 
 noncomputable section
 

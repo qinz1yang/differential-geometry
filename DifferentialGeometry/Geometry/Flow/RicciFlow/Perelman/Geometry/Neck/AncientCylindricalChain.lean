@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Curvature.AncientCover
-import DifferentialGeometry.Geometry.Neck.CylindricalChainAnnulus
-import DifferentialGeometry.Topology.Ehresmann.SphereAnnulus
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Curvature.AncientCover
+public import DifferentialGeometry.Geometry.Neck.CylindricalChainAnnulus
+public import DifferentialGeometry.Topology.Ehresmann.SphereAnnulus
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

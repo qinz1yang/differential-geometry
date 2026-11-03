@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
+
+@[expose] public section
 
 namespace DifferentialGeometry.MetricGeometry
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

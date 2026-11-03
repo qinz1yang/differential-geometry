@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -33,7 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Polar.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E]

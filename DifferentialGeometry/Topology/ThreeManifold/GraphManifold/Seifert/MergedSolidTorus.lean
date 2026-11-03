@@ -1,6 +1,41 @@
-import DifferentialGeometry.Topology.Manifold.CollarStretch
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+module
+
+public import DifferentialGeometry.Topology.Manifold.CollarStretch
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -349,7 +384,17 @@ def seamCoordinate (ν : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (b : Bo
 
 theorem seamCoordinate_apply (ν : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (b : Bool)
     (q : Torus × EuclideanHalfSpace 1) :
-    seamCoordinate ν b q = (ν q.1, seamSign b * (q.2.val 0 - 10)) := rfl
+    seamCoordinate ν b q = (ν q.1, seamSign b * (q.2.val 0 - 10)) := by
+  change DifferentialGeometry.Topology.PartialDiffeomorph.prod ν.toPartialDiffeomorph
+    (Manifold.halfSpaceOneInteriorDiffeomorph.symm.trans
+      (affineSeam b).toPartialDiffeomorph) q = _
+  simp only [PartialDiffeomorph.prod]
+  change (ν.toPartialDiffeomorph.toOpenPartialHomeomorph.prod
+    (Manifold.halfSpaceOneInteriorDiffeomorph.symm.trans
+      (affineSeam b).toPartialDiffeomorph).toOpenPartialHomeomorph) q = _
+  rw [OpenPartialHomeomorph.prod_apply]
+  simp only [Diffeomorph.toPartialDiffeomorph.eq_1]
+  rfl
 
 theorem mem_seamCoordinate_source (ν : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (b : Bool)
     {q : Torus × EuclideanHalfSpace 1} (hq : 0 < q.2.val 0) :

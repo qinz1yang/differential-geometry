@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.Monoid.Basic
-import Mathlib.Data.Fin.Basic
+module
+
+public import Mathlib.Algebra.Order.Monoid.Basic
+public import Mathlib.Data.Fin.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+module
+
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

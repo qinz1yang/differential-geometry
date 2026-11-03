@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRestart
-import DifferentialGeometry.Analysis.Calculus.ExponentialSmallness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryTransport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRestart
+public import DifferentialGeometry.Analysis.Calculus.ExponentialSmallness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

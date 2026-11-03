@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
-import DifferentialGeometry.Analysis.Integration.DominatedConvergenceWeight
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
+public import DifferentialGeometry.Analysis.Integration.DominatedConvergenceWeight
+
+@[expose] public section
 
 noncomputable section
 

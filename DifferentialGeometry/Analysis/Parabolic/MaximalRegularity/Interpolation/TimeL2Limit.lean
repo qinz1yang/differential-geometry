@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

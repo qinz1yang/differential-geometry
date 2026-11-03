@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialIncomingSlabBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalEventSlabDerivativeBounds
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialIncomingSlabBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalEventSlabDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

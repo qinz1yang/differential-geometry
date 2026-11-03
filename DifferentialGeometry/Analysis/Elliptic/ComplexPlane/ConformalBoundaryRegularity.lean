@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Complex.ConformalBoundary
-import DifferentialGeometry.Analysis.Complex.ConformalGradientHolder
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.TangentialRegularity
+module
+
+public import DifferentialGeometry.Analysis.Complex.ConformalBoundary
+public import DifferentialGeometry.Analysis.Complex.ConformalGradientHolder
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.TangentialRegularity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Metric InnerProductSpace

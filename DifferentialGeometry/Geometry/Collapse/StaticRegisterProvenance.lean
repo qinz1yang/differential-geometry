@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidityRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidityRows
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

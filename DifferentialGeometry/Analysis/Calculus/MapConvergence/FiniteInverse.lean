@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+
+@[expose] public section
 
 section
 

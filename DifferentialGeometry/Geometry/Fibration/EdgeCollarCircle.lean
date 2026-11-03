@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

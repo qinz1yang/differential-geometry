@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Convex.Contractible
+
+@[expose] public section
 
 /-! # The original punctured normed space and its same unit sphere -/
 

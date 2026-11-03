@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 

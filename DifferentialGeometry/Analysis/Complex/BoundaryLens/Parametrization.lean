@@ -1,13 +1,18 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Analysis.Complex.Argument
-import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
-import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Topology.LoopSpace.JoinedLoop
-import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.Plane
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
+public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
+public import DifferentialGeometry.Topology.LoopSpace.AffineLift
+public import DifferentialGeometry.Topology.LoopSpace.JoinedLoop
+public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.Plane
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Multilinear.Contraction.ProductRules
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.Ring
+module
+
+public import DifferentialGeometry.Analysis.Multilinear.Contraction.ProductRules
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

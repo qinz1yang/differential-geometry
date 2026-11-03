@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
-import DifferentialGeometry.Geometry.Neck.SpatialNeck
-import DifferentialGeometry.Topology.SphereSeparation.BicollarCompactSides
-import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
+module
+
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarCompactSides
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
+
+@[expose] public section
 
 set_option autoImplicit false
 

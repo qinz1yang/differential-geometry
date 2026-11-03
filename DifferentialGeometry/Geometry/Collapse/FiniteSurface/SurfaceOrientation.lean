@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
-import DifferentialGeometry.Topology.Manifold.AmbientHypersurfaceOrientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
+public import DifferentialGeometry.Topology.Manifold.AmbientHypersurfaceOrientation
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
+module
+
+public import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
+public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
+
+@[expose] public section
 
 noncomputable section
 

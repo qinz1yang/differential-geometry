@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
+
+@[expose] public section
 
 open Set
 

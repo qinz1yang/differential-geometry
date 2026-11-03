@@ -1,10 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Normed.Module.RCLike.Basic
-import Mathlib.Analysis.Real.Sqrt
-import DifferentialGeometry.Analysis.InnerProductSpace.SymmetricBilinearBound
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import DifferentialGeometry.Analysis.InnerProductSpace.SymmetricBilinearBound
+
+@[expose] public section
 
 noncomputable section
 

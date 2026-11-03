@@ -1,19 +1,22 @@
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.Floor.Semiring
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornParameterRescaling
-import DifferentialGeometry.Topology.Manifold.WorldBridges
+module
 
-open private scalar_le_on_retainedCore_of_truncated_bound from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornParameterRescaling
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-open private exists_fin_chosen_data exists_precision_order_compatible
-  precision_order_compatible_of_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (scalar_le_on_retainedCore_of_truncated_bound)
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_fin_chosen_data exists_precision_order_compatible precision_order_compatible_of_le)
 
 set_option autoImplicit false
 noncomputable section
@@ -568,8 +571,8 @@ open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
-private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+instance BaseHornMetricEvent.instFactEqNatFinrankRealThreeSpaceOfNat_1 : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
+instance instFactBaseHornMetricEvent : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

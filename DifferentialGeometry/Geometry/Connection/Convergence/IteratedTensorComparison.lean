@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
+
+@[expose] public section
 
 set_option autoImplicit false
 

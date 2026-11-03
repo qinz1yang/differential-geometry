@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEuler
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEuler
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAndCap
 

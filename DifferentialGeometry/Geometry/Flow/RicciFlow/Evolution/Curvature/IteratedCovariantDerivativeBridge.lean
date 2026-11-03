@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+
+@[expose] public section
 
 set_option autoImplicit false
 

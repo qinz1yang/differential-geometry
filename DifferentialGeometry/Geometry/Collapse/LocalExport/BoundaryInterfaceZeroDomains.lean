@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 

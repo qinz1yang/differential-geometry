@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+
+@[expose] public section
 
 set_option autoImplicit false
 

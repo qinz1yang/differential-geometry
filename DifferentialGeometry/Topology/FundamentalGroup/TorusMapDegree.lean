@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
-import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
-import DifferentialGeometry.Topology.FundamentalGroup.TorusSlope
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
+public import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusSlope
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
+
+@[expose] public section
 
 section
 noncomputable section

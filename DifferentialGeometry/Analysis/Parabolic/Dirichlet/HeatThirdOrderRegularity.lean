@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientScalarSource
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdOrderTimeNorm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientScalarSource
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdOrderTimeNorm
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Module.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+module
+
+public import Mathlib.Topology.Algebra.Module.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
+@[expose] public section
 
 noncomputable section
 

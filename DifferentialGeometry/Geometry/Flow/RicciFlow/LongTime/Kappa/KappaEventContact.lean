@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
+public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -68,8 +72,7 @@ open DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open private exists_old_seed_and_endpoint_outside_retained_cap_windows from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_old_seed_and_endpoint_outside_retained_cap_windows)
 
 theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)

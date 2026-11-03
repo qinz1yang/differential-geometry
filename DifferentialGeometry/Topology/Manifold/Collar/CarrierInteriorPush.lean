@@ -1,12 +1,16 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Basic.Finite.Sigma
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.GroupTheory.HNNExtension
-import Mathlib.GroupTheory.PushoutI
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-import DifferentialGeometry.Topology.Manifold.Collar.InwardHomotopy
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Basic.Finite.Sigma
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.GroupTheory.HNNExtension
+public import Mathlib.GroupTheory.PushoutI
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+public import DifferentialGeometry.Topology.Manifold.Collar.InwardHomotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

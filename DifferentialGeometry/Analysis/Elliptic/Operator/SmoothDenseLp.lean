@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Geometry.Manifold.BumpFunction
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
-import DifferentialGeometry.Analysis.Integration.Measure.SmoothDenseLp
+module
+
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDenseLp
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumLocalization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalExponentReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumLocalization
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+
+@[expose] public section
 
 noncomputable section
 

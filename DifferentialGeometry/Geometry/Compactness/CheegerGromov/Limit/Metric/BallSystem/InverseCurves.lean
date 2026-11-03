@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.InverseCurves
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.InverseCurves
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+public import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
+
+@[expose] public section
 
 section
 

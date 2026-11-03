@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

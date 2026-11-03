@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
-import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
+public import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

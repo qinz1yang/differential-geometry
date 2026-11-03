@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

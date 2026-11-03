@@ -1,5 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

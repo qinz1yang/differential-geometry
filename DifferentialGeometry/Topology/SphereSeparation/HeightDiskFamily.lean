@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Diffeomorph.IsotopyInterpolation
-import DifferentialGeometry.Topology.PlanarJordan.QuadraticCaps
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapIsotopy
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Diffeomorph.IsotopyInterpolation
+public import DifferentialGeometry.Topology.PlanarJordan.QuadraticCaps
+public import DifferentialGeometry.Topology.SphereSeparation.HeightCapIsotopy
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

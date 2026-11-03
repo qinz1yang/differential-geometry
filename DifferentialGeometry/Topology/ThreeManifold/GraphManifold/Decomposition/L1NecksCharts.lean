@@ -1,8 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfiles
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfiles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

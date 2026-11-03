@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.External.DeGiorgi.PositivePart
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.External.DeGiorgi.PositivePart
+
+@[expose] public section
 
 section
 

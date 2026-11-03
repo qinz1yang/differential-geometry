@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Exponential.Injectivity
-import DifferentialGeometry.Geometry.Exponential.MinimizingVector
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.MetricExtension
-import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
-import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Injectivity
+public import DifferentialGeometry.Geometry.Exponential.MinimizingVector
+public import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

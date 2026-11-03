@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Composition
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Composition
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_smul_self)

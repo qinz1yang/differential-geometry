@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandPost
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandSliceEstimates
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandSliceEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

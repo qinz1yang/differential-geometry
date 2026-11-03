@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelection
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

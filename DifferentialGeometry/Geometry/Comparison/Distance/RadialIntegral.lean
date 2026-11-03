@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
-import DifferentialGeometry.Analysis.Integration.WeightedIntegrationByParts
-import DifferentialGeometry.Geometry.Comparison.Distance.Distribution
-import DifferentialGeometry.Geometry.Comparison.Distance.RadialPairing
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Ray
-import DifferentialGeometry.Geometry.Comparison.Volume.SegmentBallIntegral
-import DifferentialGeometry.Geometry.Comparison.Volume.SegmentRadialDensity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
+public import DifferentialGeometry.Analysis.Integration.WeightedIntegrationByParts
+public import DifferentialGeometry.Geometry.Comparison.Distance.Distribution
+public import DifferentialGeometry.Geometry.Comparison.Distance.RadialPairing
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Ray
+public import DifferentialGeometry.Geometry.Comparison.Volume.SegmentBallIntegral
+public import DifferentialGeometry.Geometry.Comparison.Volume.SegmentRadialDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -36,12 +40,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [ConnectedSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-private local instance tangentSpaceNormedAddCommGroup (x : M) :
+local instance tangentSpaceNormedAddCommGroup (x : M) :
     NormedAddCommGroup (TangentSpace I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TangentSpace I y) x
 
-private local instance tangentSpaceInnerProductSpace (x : M) :
+local instance tangentSpaceInnerProductSpace (x : M) :
     InnerProductSpace Real (TangentSpace I x) :=
   Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
 

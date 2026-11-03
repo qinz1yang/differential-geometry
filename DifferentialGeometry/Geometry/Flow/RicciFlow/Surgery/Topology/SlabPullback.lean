@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +18,7 @@ universe u v
 
 variable {P : OrientedThreeStage.{u}} {Q : OrientedThreeStage.{v}} {a s : ℝ}
 
-private theorem pullback_smoothUpTo
+theorem pullback_smoothUpTo
     (G : Q.IncomingSlab a s)
     (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier) :
     P.MetricSmoothUpTo

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainStageSubmersion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainStageSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

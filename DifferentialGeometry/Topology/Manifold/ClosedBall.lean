@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import DifferentialGeometry.Topology.Handle.Manifold
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Topology.Handle.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 
-private local instance (m : ℕ) : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
+local instance ClosedBall.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
 private local instance (m : ℕ) : IsManifold (𝓡∂ (m + 1)) (⊤ : ℕ∞) (ClosedCell (m + 1)) :=

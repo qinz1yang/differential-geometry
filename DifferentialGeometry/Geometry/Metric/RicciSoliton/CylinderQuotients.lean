@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderIsometry
-import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
-import DifferentialGeometry.Topology.ProperlyDiscontinuousAction
-import DifferentialGeometry.Topology.GroupAction.Quotient
+module
+
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderIsometry
+public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+public import DifferentialGeometry.Topology.ProperlyDiscontinuousAction
+public import DifferentialGeometry.Topology.GroupAction.Quotient
+import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,9 +21,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open private roundTwoSphereAntipodalDiffeomorph
-  cylinderAntipodalDiffeomorph_toEquiv_ne_one cylinderDiagonalDiffeomorph_toEquiv_ne_one
-  from DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
+open DifferentialGeometry.Geometry (roundTwoSphereAntipodalDiffeomorph cylinderAntipodalDiffeomorph_toEquiv_ne_one cylinderDiagonalDiffeomorph_toEquiv_ne_one)
 
 theorem cylinderAntipodal_potential (x :
     Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
@@ -342,7 +345,7 @@ theorem cylinderDiagonalQuotientMetric_complete :
     localPullMetric_cylinderDiagonalQuotientMetric
     roundThreeCylinderShrinkerMetric_complete
 
-private theorem cylinderDiagonalOrbitRel_iff_threeSphereAwayFromRealProjectivePunctureOrbitRel
+theorem cylinderDiagonalOrbitRel_iff_threeSphereAwayFromRealProjectivePunctureOrbitRel
     (x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     MulAction.orbitRel cylinderDiagonalGroup _ x y ↔
       MulAction.orbitRel
@@ -402,7 +405,7 @@ private theorem cylinderDiagonalOrbitRel_iff_threeSphereAwayFromRealProjectivePu
         twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture_diagonal]
       exact hxy
 
-private noncomputable def
+noncomputable def
     cylinderDiagonalQuotientHomeomorphThreeSphereAwayFromRealProjectivePunctureQuotient :
     CylinderDiagonalQuotient ≃ₜ
       ThreeSphereAwayFromRealProjectivePunctureQuotient :=
@@ -436,7 +439,7 @@ theorem cylinderDiagonalQuotientHomeomorph_symm_apply
     cylinderDiagonalQuotientHomeomorph_apply,
     Homeomorph.apply_symm_apply]
 
-private theorem cylinderAntipodalPotential_respects
+theorem cylinderAntipodalPotential_respects
     {x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real}
     (hxy : MulAction.orbitRel cylinderAntipodalGroup _ x y) :
     roundThreeCylinderShrinkerPotential x =
@@ -450,7 +453,7 @@ private theorem cylinderAntipodalPotential_respects
     rw [h]
     exact cylinderAntipodal_potential y
 
-private theorem cylinderDiagonalPotential_respects
+theorem cylinderDiagonalPotential_respects
     {x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real}
     (hxy : MulAction.orbitRel cylinderDiagonalGroup _ x y) :
     roundThreeCylinderShrinkerPotential x =
@@ -464,12 +467,12 @@ private theorem cylinderDiagonalPotential_respects
     rw [h]
     exact cylinderDiagonal_potential y
 
-private noncomputable def cylinderAntipodalQuotientPotentialFn :
+noncomputable def cylinderAntipodalQuotientPotentialFn :
     CylinderAntipodalQuotient → Real :=
   Quotient.lift roundThreeCylinderShrinkerPotential
     (fun _ _ h => cylinderAntipodalPotential_respects h)
 
-private noncomputable def cylinderDiagonalQuotientPotentialFn :
+noncomputable def cylinderDiagonalQuotientPotentialFn :
     CylinderDiagonalQuotient → Real :=
   Quotient.lift roundThreeCylinderShrinkerPotential
     (fun _ _ h => cylinderDiagonalPotential_respects h)
@@ -540,7 +543,7 @@ theorem normalizedGradientRicciSoliton_cylinderDiagonalQuotient :
     localPullMetric_cylinderDiagonalQuotientMetric
     (fun x ↦ (cylinderDiagonalQuotientPotential_apply x).symm)
 
-private theorem cylinderAntipodalToRealProjectivePlaneProduct_respects
+theorem cylinderAntipodalToRealProjectivePlaneProduct_respects
     {x y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real}
     (hxy : MulAction.orbitRel cylinderAntipodalGroup _ x y) :
     (realProjectivePlaneQuotientMap x.1, x.2) =
@@ -559,14 +562,14 @@ private theorem cylinderAntipodalToRealProjectivePlaneProduct_respects
       exact realProjectivePlaneAntipodalHomeomorph_coe y.1
     · rfl
 
-private def cylinderAntipodalToRealProjectivePlaneProduct :
+def cylinderAntipodalToRealProjectivePlaneProduct :
     CylinderAntipodalQuotient → RealProjectivePlane × Real :=
   Quotient.lift
     (fun x => (realProjectivePlaneQuotientMap x.1, x.2))
     (fun _ _ hxy =>
       cylinderAntipodalToRealProjectivePlaneProduct_respects hxy)
 
-private theorem realProjectivePlaneProductToCylinderAntipodal_respects
+theorem realProjectivePlaneProductToCylinderAntipodal_respects
     (s : Real) {x y : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1}
     (hxy : MulAction.orbitRel realProjectivePlaneAntipodalGroup _ x y) :
@@ -585,14 +588,14 @@ private theorem realProjectivePlaneProductToCylinderAntipodal_respects
     · exact Subtype.ext hxy
     · rfl
 
-private def realProjectivePlaneProductToCylinderAntipodal :
+def realProjectivePlaneProductToCylinderAntipodal :
     RealProjectivePlane × Real → CylinderAntipodalQuotient :=
   fun q => Quotient.lift
     (fun x => cylinderAntipodalQuotientMap (x, q.2))
     (fun _ _ hxy =>
       realProjectivePlaneProductToCylinderAntipodal_respects q.2 hxy) q.1
 
-private noncomputable def cylinderAntipodalQuotientEquivRealProjectivePlaneProd :
+noncomputable def cylinderAntipodalQuotientEquivRealProjectivePlaneProd :
     CylinderAntipodalQuotient ≃ RealProjectivePlane × Real where
   toFun := cylinderAntipodalToRealProjectivePlaneProduct
   invFun := realProjectivePlaneProductToCylinderAntipodal
@@ -604,14 +607,14 @@ private noncomputable def cylinderAntipodalQuotientEquivRealProjectivePlaneProd 
     induction q using Quotient.inductionOn with
     | _ x => rfl
 
-private theorem cylinderAntipodalToRealProjectivePlaneProduct_continuous :
+theorem cylinderAntipodalToRealProjectivePlaneProduct_continuous :
     Continuous cylinderAntipodalToRealProjectivePlaneProduct := by
   exact ((continuous_quotient_mk'.comp continuous_fst).prodMk
     continuous_snd).quotient_lift
       (fun x y hxy =>
         cylinderAntipodalToRealProjectivePlaneProduct_respects hxy)
 
-private theorem realProjectivePlaneProductToCylinderAntipodal_continuous :
+theorem realProjectivePlaneProductToCylinderAntipodal_continuous :
     Continuous realProjectivePlaneProductToCylinderAntipodal := by
   let qmap : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real →
       RealProjectivePlane × Real :=

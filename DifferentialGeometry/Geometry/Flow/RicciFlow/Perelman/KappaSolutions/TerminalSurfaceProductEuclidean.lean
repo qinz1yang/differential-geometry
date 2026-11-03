@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductSplitting
-import DifferentialGeometry.Geometry.Metric.CompletenessPullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Product
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductSplitting
+public import DifferentialGeometry.Geometry.Metric.Pullback.Product
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

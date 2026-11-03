@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.Normed.Group.Tannery
-import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
+
+@[expose] public section
 
 noncomputable section
 
@@ -297,7 +301,7 @@ private lemma norm_sq_heatTerm_sum_le
   refine le_trans h_dom ?_
   rw [parseval_norm_sq (I := I) (M := M) g u]
 
-private lemma norm_heatTerm_sum_le
+lemma norm_heatTerm_sum_le
     (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 ≤ t)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     ‖∑' i : EigenIdx (I := I) (M := M) g,
@@ -312,7 +316,7 @@ private lemma norm_heatTerm_sum_le
   have h_rhs_nn : 0 ≤ ‖u‖ := norm_nonneg _
   exact (abs_le_of_sq_le_sq' h_sq h_rhs_nn).2
 
-private noncomputable def heatSemigroupFun
+noncomputable def heatSemigroupFun
     (g : SmoothRiemannianMetric I M) (t : ℝ)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -321,7 +325,7 @@ private noncomputable def heatSemigroupFun
       ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i, u⟫_ℝ •
       resolventHilbertEigenbasisSigma (I := I) (M := M) g i
 
-private lemma heatSemigroupFun_add
+lemma heatSemigroupFun_add
     (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 ≤ t)
     (u v : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     heatSemigroupFun (I := I) (M := M) g t (u + v) =
@@ -352,7 +356,7 @@ private lemma heatSemigroupFun_add
   rw [Summable.tsum_add (summable_heatTerm (I := I) (M := M) g ht u)
     (summable_heatTerm (I := I) (M := M) g ht v)]
 
-private lemma heatSemigroupFun_smul
+lemma heatSemigroupFun_smul
     (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 ≤ t) (c : ℝ)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     heatSemigroupFun (I := I) (M := M) g t (c • u) =

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Ring.Units
+module
+
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Ring.Units
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

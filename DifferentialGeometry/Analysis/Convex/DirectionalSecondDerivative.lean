@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Haar.Disintegration
-import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Analysis.Convex.SecondDerivative
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.Disintegration
+public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Analysis.Convex.SecondDerivative
+
+@[expose] public section
 
 noncomputable section
 

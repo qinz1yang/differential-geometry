@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+module
+
+public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+
+@[expose] public section
 
 open Set
 

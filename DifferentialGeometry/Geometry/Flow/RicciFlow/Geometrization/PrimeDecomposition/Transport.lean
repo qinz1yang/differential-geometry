@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SphereExample
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SphereExample
+
+@[expose] public section
 
 set_option autoImplicit false
 

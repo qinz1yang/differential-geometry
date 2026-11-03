@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.Basic
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import Mathlib.Topology.Order.Basic
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

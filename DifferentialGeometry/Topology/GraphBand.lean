@@ -1,9 +1,13 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Topology.Order.DisjointGraphs
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Order.DisjointGraphs
+
+@[expose] public section
 
 noncomputable section
 open Set

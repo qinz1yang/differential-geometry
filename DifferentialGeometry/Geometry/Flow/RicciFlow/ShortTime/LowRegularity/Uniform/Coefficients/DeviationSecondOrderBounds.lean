@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.DimensionBound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalPath.Decomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseSecondOrderBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PrincipalDefectBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseThirdOrderBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PrincipalDefectBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseThirdOrderBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -37,7 +38,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance instCompleteSpaceE : CompleteSpace E :=
+local instance DeviationSecondOrderBounds.instCompleteSpaceE : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 theorem phi_dev_h2_uniform

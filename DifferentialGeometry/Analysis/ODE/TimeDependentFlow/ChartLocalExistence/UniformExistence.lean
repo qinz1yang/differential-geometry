@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Analysis.ODE.ExistUnique
-import DifferentialGeometry.Topology.Compactness.FiniteSubcover
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Analysis.ODE.ExistUnique
+public import DifferentialGeometry.Topology.Compactness.FiniteSubcover
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

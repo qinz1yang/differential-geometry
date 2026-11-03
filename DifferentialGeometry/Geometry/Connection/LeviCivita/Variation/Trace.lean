@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.MetricDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.MetricDerivative
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

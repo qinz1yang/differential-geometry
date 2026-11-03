@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.EquationGerm
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+
+@[expose] public section
 
 set_option autoImplicit false
 

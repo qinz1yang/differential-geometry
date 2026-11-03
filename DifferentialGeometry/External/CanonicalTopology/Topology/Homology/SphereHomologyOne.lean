@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
+public import Mathlib.Analysis.Normed.Module.Connected
+
+@[expose] public section
 
 /-! # The degree-one sphere computation uses actual reduced H0 -/
 

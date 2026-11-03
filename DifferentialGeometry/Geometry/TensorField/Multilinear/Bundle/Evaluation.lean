@@ -1,9 +1,14 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 

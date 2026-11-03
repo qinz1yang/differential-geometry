@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
-import DifferentialGeometry.Topology.Ehresmann.SmoothLift
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
+public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

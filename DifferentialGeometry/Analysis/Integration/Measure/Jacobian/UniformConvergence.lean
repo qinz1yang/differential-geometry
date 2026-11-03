@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+
+@[expose] public section
 
 open Set Filter
 open scoped Matrix.Norms.Elementwise

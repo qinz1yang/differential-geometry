@@ -1,9 +1,12 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-23: made affine rescaling identities explicit for the Mathlib 4.33 API
-import DifferentialGeometry.External.DeGiorgi.BallScaling
-import DifferentialGeometry.External.DeGiorgi.Localization
-import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+module
 
+public import DifferentialGeometry.External.DeGiorgi.BallScaling
+public import DifferentialGeometry.External.DeGiorgi.Localization
+public import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+
+@[expose] public section
 
 /-!
 # Chapter 07: Scaled Moser Corollaries

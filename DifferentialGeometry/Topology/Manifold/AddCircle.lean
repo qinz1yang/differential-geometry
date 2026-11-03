@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

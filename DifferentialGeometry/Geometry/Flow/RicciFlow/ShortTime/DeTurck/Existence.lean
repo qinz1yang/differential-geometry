@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow
 

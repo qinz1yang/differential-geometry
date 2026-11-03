@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleIncidence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleNecks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleIncidence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleNecks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

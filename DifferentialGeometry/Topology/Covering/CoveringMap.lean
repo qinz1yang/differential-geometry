@@ -1,12 +1,14 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Subpath
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Connected.LocallyPathConnected
-import DifferentialGeometry.Topology.Covering.Basic
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
-import DifferentialGeometry.Topology.Covering.UniversalCover
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Subpath
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
+
+@[expose] public section
 
 open Set Function Filter
 open scoped Topology ContDiff

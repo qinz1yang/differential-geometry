@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

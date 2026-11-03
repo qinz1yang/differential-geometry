@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapDerivative
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology

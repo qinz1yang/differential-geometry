@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

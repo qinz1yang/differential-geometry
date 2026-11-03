@@ -1,6 +1,9 @@
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeight
-import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
+module
+
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

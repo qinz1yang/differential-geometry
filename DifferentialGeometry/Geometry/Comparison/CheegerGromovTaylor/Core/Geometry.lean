@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.Metric
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.PullbackDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.Metric
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.PullbackDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

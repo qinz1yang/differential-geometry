@@ -3,13 +3,17 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.VanKampen.CoverCycle
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.VanKampen.CoverCycle
+
+@[expose] public section
 
 set_option autoImplicit false
 

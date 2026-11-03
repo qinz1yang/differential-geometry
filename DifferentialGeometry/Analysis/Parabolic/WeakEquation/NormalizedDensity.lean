@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
-import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
-import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
-import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
+public import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
+public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
+public import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
+
+@[expose] public section
 
 noncomputable section
 

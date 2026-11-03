@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
-import DifferentialGeometry.Geometry.Collapse.SmallGeometry
-import DifferentialGeometry.Geometry.Collapse.SmallRadial
-import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

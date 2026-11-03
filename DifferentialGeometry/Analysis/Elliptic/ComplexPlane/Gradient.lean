@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Complex.Norm
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Complex.Norm
+
+@[expose] public section
 
 noncomputable section
 

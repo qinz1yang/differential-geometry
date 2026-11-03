@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Lattice.Fold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerSemicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedVolumeLimit
-import DifferentialGeometry.Topology.Compactness.UniformShortTime
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerSemicontinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedVolumeLimit
+public import DifferentialGeometry.Topology.Compactness.UniformShortTime
+
+@[expose] public section
 
 set_option autoImplicit false
 

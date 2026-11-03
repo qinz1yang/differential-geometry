@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Real
 

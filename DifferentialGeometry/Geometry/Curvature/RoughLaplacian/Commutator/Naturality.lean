@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Identity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Identity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

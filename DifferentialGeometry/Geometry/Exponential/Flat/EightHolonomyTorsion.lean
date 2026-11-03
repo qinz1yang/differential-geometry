@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.EightDihedralRelations
-import DifferentialGeometry.Geometry.Exponential.Flat.LargeHolonomyReduction
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourTorsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.EightDihedralRelations
+public import DifferentialGeometry.Geometry.Exponential.Flat.LargeHolonomyReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

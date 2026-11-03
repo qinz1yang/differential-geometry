@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CompatibleFactorModels
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
-import DifferentialGeometry.Geometry.Metric.Approximation.WeakEdgeDensity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.CompatibleFactorModels
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
+public import DifferentialGeometry.Geometry.Metric.Approximation.WeakEdgeDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

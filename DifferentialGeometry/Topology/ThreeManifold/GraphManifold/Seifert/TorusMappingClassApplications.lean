@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometryDispatch
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometryDispatch
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AnchoredCurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfEuclideanScale
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AnchoredCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfEuclideanScale
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,23 +23,23 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-private local instance seedFlowTopology {T : RealTimeInterval}
+local instance seedFlowTopology {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : TopologicalSpace F.M := F.topology
-private local instance seedFlowCharted {T : RealTimeInterval}
+local instance seedFlowCharted {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : ChartedSpace H F.M := F.charted
-private local instance seedFlowSmooth {T : RealTimeInterval}
+local instance seedFlowSmooth {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : IsManifold I ∞ F.M := F.smooth
-private local instance seedFlowC1 {T : RealTimeInterval}
+local instance seedFlowC1 {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-private local instance seedFlowT2 {T : RealTimeInterval}
+local instance seedFlowT2 {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : T2Space F.M := F.t2
-private local instance seedFlowSigma {T : RealTimeInterval}
+local instance seedFlowSigma {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance seedFlowTangentT2 {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-private local instance seedFlowMeasurable {T : RealTimeInterval}
+local instance seedFlowMeasurable {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : MeasurableSpace F.M := borel F.M
 private local instance seedFlowBorel {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : BorelSpace F.M := ⟨rfl⟩

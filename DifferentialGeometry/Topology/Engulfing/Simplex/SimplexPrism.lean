@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Topology.Order.Lattice
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Topology.Order.Lattice
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

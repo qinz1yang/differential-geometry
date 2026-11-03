@@ -1,10 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
-import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
+
+@[expose] public section
 
 noncomputable section
 

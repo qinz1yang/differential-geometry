@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+
+@[expose] public section
 
 noncomputable section
 

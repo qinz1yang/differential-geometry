@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+
+@[expose] public section
 
 open Set Function Topology Filter
 open scoped ContDiff

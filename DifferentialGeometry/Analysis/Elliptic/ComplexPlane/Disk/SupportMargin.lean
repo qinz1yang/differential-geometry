@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImagePotential
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImagePotential
+
+@[expose] public section
 
 noncomputable section
 

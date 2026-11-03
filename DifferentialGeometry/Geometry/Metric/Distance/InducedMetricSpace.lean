@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+
+@[expose] public section
 
 set_option autoImplicit false
 

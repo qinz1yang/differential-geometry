@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+
+@[expose] public section
 
 set_option autoImplicit false
 

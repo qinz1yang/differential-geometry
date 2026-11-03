@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Complex.StrictRadius
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetCoverR5
+module
+
+public import DifferentialGeometry.Analysis.Complex.StrictRadius
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetCoverR5
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

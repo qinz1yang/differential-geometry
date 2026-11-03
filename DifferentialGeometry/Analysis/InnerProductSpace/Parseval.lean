@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 noncomputable section
 

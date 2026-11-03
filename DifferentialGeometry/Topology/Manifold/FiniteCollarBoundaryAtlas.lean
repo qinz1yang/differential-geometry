@@ -1,7 +1,26 @@
-import DifferentialGeometry.Topology.Connected.ComponentFilling
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
+module
+
+public import DifferentialGeometry.Topology.Connected.ComponentFilling
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Connected.LocallyConnected
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 

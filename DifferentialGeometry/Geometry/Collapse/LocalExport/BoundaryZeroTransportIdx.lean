@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSuccessor
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSuccessor
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

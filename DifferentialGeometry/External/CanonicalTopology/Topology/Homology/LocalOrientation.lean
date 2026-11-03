@@ -1,8 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.TangentOrientation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.TangentOrientation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+
+@[expose] public section
 
 noncomputable section
 

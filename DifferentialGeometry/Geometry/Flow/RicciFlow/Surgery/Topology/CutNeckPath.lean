@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalCoreCapping
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.RelativeNeckPath
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalCoreCapping
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.RelativeNeckPath
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
+
+@[expose] public section
 
 noncomputable section
 

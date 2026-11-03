@@ -6,12 +6,16 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.K33Land
-import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
-import DifferentialGeometry.External.Schoenflies.TwoArcs
-import DifferentialGeometry.External.Schoenflies.SimpleArc
-import DifferentialGeometry.External.Schoenflies.SegmentCut
-import DifferentialGeometry.External.Schoenflies.SegmentOrder
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.K33Land
+public import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
+public import DifferentialGeometry.External.Schoenflies.TwoArcs
+public import DifferentialGeometry.External.Schoenflies.SimpleArc
+public import DifferentialGeometry.External.Schoenflies.SegmentCut
+public import DifferentialGeometry.External.Schoenflies.SegmentOrder
+
+@[expose] public section
 
 /-!
 # A Jordan curve separates the plane

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.ExteriorSelfAdjointEvolution
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ExteriorSelfAdjointEvolution
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

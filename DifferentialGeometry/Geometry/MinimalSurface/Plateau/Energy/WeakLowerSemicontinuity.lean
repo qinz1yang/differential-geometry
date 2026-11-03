@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.HarmonicMap.WeakLowerSemicontinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.WeakLowerSemicontinuity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+
+@[expose] public section
 
 noncomputable section
 

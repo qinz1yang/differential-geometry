@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Geometry.Bundle.RightInverse
+module
+
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Geometry.Bundle.RightInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

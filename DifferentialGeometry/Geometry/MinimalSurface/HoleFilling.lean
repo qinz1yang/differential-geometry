@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenSubmanifoldTransport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessQuasiMinimality
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenSubmanifoldTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessQuasiMinimality
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
+
+@[expose] public section
 
 set_option autoImplicit false
 

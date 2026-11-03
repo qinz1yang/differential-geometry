@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessRestriction
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -112,7 +113,7 @@ theorem orientedWitness_exists_strict_of_lt
 section RestrictOpen
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-private theorem trans_subtypeVal_symm_source {N : Type*} [TopologicalSpace N]
+theorem trans_subtypeVal_symm_source {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) :
     (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
@@ -122,7 +123,7 @@ private theorem trans_subtypeVal_symm_source {N : Type*} [TopologicalSpace N]
   rw [U.openPartialHomeomorphSubtypeCoe_target]
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-private theorem trans_subtypeVal_symm_coe {N : Type*} [TopologicalSpace N]
+theorem trans_subtypeVal_symm_coe {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {y : N} (hy : Φ y ∈ (U : Set M)) :
     ((Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
@@ -144,7 +145,7 @@ private theorem mfderiv_eq_of_coe_eqOn {N : Type*} [TopologicalSpace N]
     hlocal.mfderiv_eq
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-private theorem trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
+theorem trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {y : N}
     (hy : y ∈ (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal

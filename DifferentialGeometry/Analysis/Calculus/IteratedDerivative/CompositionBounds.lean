@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+
+@[expose] public section
 
 noncomputable section
 

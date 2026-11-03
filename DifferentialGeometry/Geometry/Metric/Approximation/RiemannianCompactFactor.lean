@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

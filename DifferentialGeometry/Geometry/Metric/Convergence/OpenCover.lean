@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.EventualPullback
-import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.EventualPullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

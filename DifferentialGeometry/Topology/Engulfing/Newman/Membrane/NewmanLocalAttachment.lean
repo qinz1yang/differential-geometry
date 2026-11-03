@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneAvoidance
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneAvoidance
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

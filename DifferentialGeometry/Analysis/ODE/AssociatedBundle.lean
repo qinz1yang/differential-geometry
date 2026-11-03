@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
-import DifferentialGeometry.Geometry.Metric.Associated
+module
+
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
+public import DifferentialGeometry.Geometry.Metric.Associated
+
+@[expose] public section
 
 open Set
 

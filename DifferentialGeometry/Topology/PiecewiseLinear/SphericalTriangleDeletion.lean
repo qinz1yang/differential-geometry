@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+
+@[expose] public section
 
 open Set
 

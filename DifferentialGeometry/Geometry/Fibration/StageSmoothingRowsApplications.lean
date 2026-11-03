@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
-import DifferentialGeometry.Geometry.Fibration.CloudSmoothingRows
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+public import DifferentialGeometry.Geometry.Fibration.CloudSmoothingRows
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

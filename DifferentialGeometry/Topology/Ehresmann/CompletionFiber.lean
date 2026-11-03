@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
-import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
-import DifferentialGeometry.Topology.Manifold.HomeomorphAtlas
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+module
+
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+public import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
+public import DifferentialGeometry.Topology.Manifold.HomeomorphAtlas
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold
@@ -40,7 +44,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ChartedSpace E (IntervalCompletionSpace u a b)]
   [IsManifold 𝓘(ℝ, E) ∞ (IntervalCompletionSpace u a b)]
 
-private theorem fiberAtlasData (hu : Continuous u) (hs : s ∈ Icc a b)
+theorem fiberAtlasData (hu : Continuous u) (hs : s ∈ Icc a b)
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ (intervalCompletionHeight u a b))
     (hreg : ∀ q, intervalCompletionHeight u a b q = s →
       Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ) (intervalCompletionHeight u a b) q)) :

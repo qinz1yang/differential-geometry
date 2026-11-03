@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Defs
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Defs
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 noncomputable section
 

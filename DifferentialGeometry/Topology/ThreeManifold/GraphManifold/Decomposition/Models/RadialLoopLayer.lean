@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEmptyHandleLayers
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLoopEmbedding
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEmptyHandleLayers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLoopEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

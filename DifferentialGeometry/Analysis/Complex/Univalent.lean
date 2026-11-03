@@ -1,7 +1,11 @@
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import DifferentialGeometry.Analysis.Complex.LocalPower
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import DifferentialGeometry.Analysis.Complex.LocalPower
+
+@[expose] public section
 
 section
 

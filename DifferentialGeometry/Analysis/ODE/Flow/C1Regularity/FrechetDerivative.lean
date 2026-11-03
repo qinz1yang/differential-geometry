@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
+public import DifferentialGeometry.Analysis.ODE.Flow.Defs
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.RadialFlat
+module
+
+public import DifferentialGeometry.Geometry.Exponential.RadialFlat
+
+@[expose] public section
 
 set_option autoImplicit false
 

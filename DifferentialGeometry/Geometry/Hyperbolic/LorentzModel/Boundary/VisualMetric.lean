@@ -2,10 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Basic
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
-import DifferentialGeometry.Analysis.Normed.SquaredTriangle
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Basic
+public import DifferentialGeometry.Analysis.Normed.SquaredTriangle
+
+@[expose] public section
 
 noncomputable section
 

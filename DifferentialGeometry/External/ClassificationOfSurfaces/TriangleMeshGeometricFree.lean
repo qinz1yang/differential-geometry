@@ -16,13 +16,17 @@ Authors: Álvaro Begué
 The finite-exclusion density proof is retained privately from FreshDenseSelection.lean.
 See GEOMETRIC_FREE_EXISTENCE.json for the exact native source and provenance.
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
-import DifferentialGeometry.External.Schoenflies.JordanSeparates
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangleMove
-import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
-import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonTriangulation
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
+public import DifferentialGeometry.External.Schoenflies.JordanSeparates
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangleMove
+public import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
+public import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonTriangulation
+
+@[expose] public section
 
 /-! Triangle Mesh Geometric Free. -/
 

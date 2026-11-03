@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+
+@[expose] public section
 
 set_option autoImplicit false
 

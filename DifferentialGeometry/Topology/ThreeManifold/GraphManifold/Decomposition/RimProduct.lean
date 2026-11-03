@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
+
+@[expose] public section
 
 set_option autoImplicit false
 

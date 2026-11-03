@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactPuncturedSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceCrossing
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexOperations
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactPuncturedSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceLocalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexOperations
+
+@[expose] public section
 
 open Set Topology
 

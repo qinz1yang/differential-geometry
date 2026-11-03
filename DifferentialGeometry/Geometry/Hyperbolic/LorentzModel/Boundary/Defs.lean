@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.RingTheory.Etale.Weakly
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.TotallySplit
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
+module
+
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

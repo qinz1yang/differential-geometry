@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Topology.Morse.CriticalPoints
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+
+@[expose] public section
 
 open Filter
 open scoped Topology Manifold ContDiff

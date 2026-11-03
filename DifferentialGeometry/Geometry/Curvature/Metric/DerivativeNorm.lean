@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

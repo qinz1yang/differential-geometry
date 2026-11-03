@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappa
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Comparison.Volume.RelativeBallVolume
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappa
+public import DifferentialGeometry.Geometry.Comparison.Volume.RelativeBallVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

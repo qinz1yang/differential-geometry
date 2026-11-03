@@ -1,48 +1,76 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
-import DifferentialGeometry.Analysis.Estimates.GeometricTail
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Composition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.EndpointInverse
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
-import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.VolumeNaturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
-import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
-import DifferentialGeometry.Topology.Equicontinuity
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
-import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+import all Mathlib.Algebra.Algebra.Rat
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Rat
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Rat
+import all Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Interval.Finset.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Instances.Discrete
+import all Mathlib.Topology.Instances.Nat
+import all Mathlib.Topology.Instances.Rat
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -195,25 +223,25 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-private local instance pointedBallUpperTopology : TopologicalSpace L.M := L.topology
-private local instance pointedBallUpperCharted : ChartedSpace H L.M := L.charted
-private local instance pointedBallUpperSmooth : IsManifold I ∞ L.M := L.smooth
-private local instance pointedBallUpperT2 : T2Space L.M := L.t2
-private local instance pointedBallUpperSigma : SigmaCompactSpace L.M := L.sigmaCompact
+local instance pointedBallUpperTopology : TopologicalSpace L.M := L.topology
+local instance pointedBallUpperCharted : ChartedSpace H L.M := L.charted
+local instance pointedBallUpperSmooth : IsManifold I ∞ L.M := L.smooth
+local instance pointedBallUpperT2 : T2Space L.M := L.t2
+local instance pointedBallUpperSigma : SigmaCompactSpace L.M := L.sigmaCompact
 private local instance pointedBallUpperTangentT2 : T2Space (TangentBundle I L.M) :=
   L.t2TangentBundle
 private local instance pointedBallUpperMeasurable : MeasurableSpace L.M := borel L.M
 private local instance pointedBallUpperBorel : BorelSpace L.M := ⟨rfl⟩
 
-private local instance pointedBallUpperSourceTopology (i : ℕ) :
+local instance pointedBallUpperSourceTopology (i : ℕ) :
     TopologicalSpace (X.obj i).M := (X.obj i).topology
-private local instance pointedBallUpperSourceCharted (i : ℕ) :
+local instance pointedBallUpperSourceCharted (i : ℕ) :
     ChartedSpace H (X.obj i).M := (X.obj i).charted
-private local instance pointedBallUpperSourceSmooth (i : ℕ) :
+local instance pointedBallUpperSourceSmooth (i : ℕ) :
     IsManifold I ∞ (X.obj i).M := (X.obj i).smooth
-private local instance pointedBallUpperSourceT2 (i : ℕ) : T2Space (X.obj i).M :=
+local instance pointedBallUpperSourceT2 (i : ℕ) : T2Space (X.obj i).M :=
   (X.obj i).t2
-private local instance pointedBallUpperSourceSigma (i : ℕ) :
+local instance pointedBallUpperSourceSigma (i : ℕ) :
     SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
 private local instance pointedBallUpperSourceMeasurable (i : ℕ) :
     MeasurableSpace (X.obj i).M := borel (X.obj i).M

@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
+public import Mathlib.CategoryTheory.Countable
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.Separation.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

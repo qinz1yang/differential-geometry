@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CompactInjectivity
+module
+
+public import DifferentialGeometry.Geometry.Metric.CompactInjectivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

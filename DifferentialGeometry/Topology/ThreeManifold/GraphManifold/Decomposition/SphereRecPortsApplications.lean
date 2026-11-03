@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
-import DifferentialGeometry.Topology.Covering.FibreLabel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+
+@[expose] public section
 
 noncomputable section
 

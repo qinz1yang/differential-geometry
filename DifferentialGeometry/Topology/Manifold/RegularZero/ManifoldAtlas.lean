@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,8 +14,8 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-private def leftRamp (R r : ℝ) := Real.smoothTransition (4 * r / R + 3)
-private def rightRamp (R r : ℝ) := Real.smoothTransition (3 - 4 * r / R)
+def leftRamp (R r : ℝ) := Real.smoothTransition (4 * r / R + 3)
+def rightRamp (R r : ℝ) := Real.smoothTransition (3 - 4 * r / R)
 
 def flattenedExponentialProfile (R r : ℝ) : ℝ :=
   leftRamp R r * rightRamp R r * (Real.exp (-r) - 1) +

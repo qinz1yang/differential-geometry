@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SeparatingSegments
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSidePoint
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SeparatingSegments
+public import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSidePoint
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

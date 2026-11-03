@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
-import DifferentialGeometry.Analysis.ODE.GlobalExistence
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
+public import DifferentialGeometry.Analysis.ODE.GlobalExistence
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Group.Units
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Group.Units
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

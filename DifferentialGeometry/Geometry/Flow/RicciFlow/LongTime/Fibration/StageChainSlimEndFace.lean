@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
-import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientTimeControlFromTracedSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalAncientLimitNoncollapse
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
-import DifferentialGeometry.Topology.Sequences.EventualDiagonal
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientTimeControlFromTracedSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalAncientLimitNoncollapse
+public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
+
+@[expose] public section
 
 set_option autoImplicit false
 

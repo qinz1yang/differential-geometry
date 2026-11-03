@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

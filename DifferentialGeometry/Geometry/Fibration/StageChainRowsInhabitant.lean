@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainRealization
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocksApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
-import DifferentialGeometry.Geometry.Fibration.StageChainRowReorderedInhabitant
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
-import DifferentialGeometry.Geometry.Fibration.StageChainZeroFaces
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainRealization
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocksApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowReorderedInhabitant
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
+public import DifferentialGeometry.Geometry.Fibration.StageChainZeroFaces
+public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

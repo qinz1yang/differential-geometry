@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

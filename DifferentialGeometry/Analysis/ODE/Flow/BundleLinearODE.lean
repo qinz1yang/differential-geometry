@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Analysis.ODE.Flow.Interval
-import DifferentialGeometry.Geometry.Bundle.Equiv
-import DifferentialGeometry.Topology.Manifold.ExtChartAt
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Analysis.ODE.Flow.Interval
+public import DifferentialGeometry.Geometry.Bundle.Equiv
+public import DifferentialGeometry.Topology.Manifold.ExtChartAt
+
+@[expose] public section
 
 set_option autoImplicit false
 

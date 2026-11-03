@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+
+@[expose] public section
 
 noncomputable section
 

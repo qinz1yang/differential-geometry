@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FunProp
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import DifferentialGeometry.Analysis.Integration.Integral.RegionBetween
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Shift
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FunProp
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Analysis.Integration.Integral.RegionBetween
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+
+@[expose] public section
 
 noncomputable section
 

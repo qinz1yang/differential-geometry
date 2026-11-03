@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -22,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable local instance tensorSobolevEmbeddingRiemannianNormedAddCommGroup
+noncomputable local instance tensorSobolevEmbeddingRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology

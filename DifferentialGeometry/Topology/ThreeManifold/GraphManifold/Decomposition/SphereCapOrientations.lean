@@ -1,9 +1,62 @@
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
-import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapTransitions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
+public import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapTransitions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.ULift
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,12 +79,12 @@ local instance sphereCapOrientationBallCharts :
 local instance sphereCapOrientationBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
-private abbrev SphereCapOrientationE3 := EuclideanSpace ℝ (Fin 3)
+abbrev SphereCapOrientationE3 := EuclideanSpace ℝ (Fin 3)
 
 def sphereCapEuclideanOrientation : Orientation ℝ SphereCapOrientationE3 (Fin 3) :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation
 
-private def sphereCapAmbientOrientation : ManifoldOrientation (𝓡 3) SphereCapOrientationE3 3 :=
+def sphereCapAmbientOrientation : ManifoldOrientation (𝓡 3) SphereCapOrientationE3 3 :=
   Classical.choose (exists_manifoldOrientation_eq_of_compatibleOrientation (𝓡 3) (by simp)
     (fun x : SphereCapOrientationE3 => sphereCapEuclideanOrientation)
     (DifferentialGeometry.Manifold.Orientation.isCompatibleOrientation_model
@@ -62,11 +115,11 @@ theorem sphereCapBallStandardOrientation_inclusion (x : ClosedCell 3) :
     (closedCell_inclusion_mfderiv_bijective 2) sphereCapAmbientOrientation x).trans
       (sphereCapAmbientOrientation_apply x.val)
 
-private def sphereCapAmbientReflection :
+def sphereCapAmbientReflection :
     SphereCapOrientationE3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereCapOrientationE3 :=
   (ContinuousLinearEquiv.neg ℝ).toDiffeomorph
 
-private theorem sphereCapAmbientReflection_ball :
+theorem sphereCapAmbientReflection_ball :
     sphereCapAmbientReflection '' Metric.closedBall (0 : SphereCapOrientationE3) 1 =
       Metric.closedBall (0 : SphereCapOrientationE3) 1 := by
   ext x

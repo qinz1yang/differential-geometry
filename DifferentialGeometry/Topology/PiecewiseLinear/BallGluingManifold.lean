@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
+
+@[expose] public section
 
 open Set
 

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanPreparation
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.SkeletalStages
-import DifferentialGeometry.Topology.Sphere.SphereHigherConnectivity
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanPreparation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.SkeletalStages
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianScalarSource
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeRestriction
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianScalarSource
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeRestriction
+
+@[expose] public section
 
 noncomputable section
 

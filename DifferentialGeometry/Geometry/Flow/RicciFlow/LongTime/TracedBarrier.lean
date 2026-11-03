@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
+
+@[expose] public section
 
 set_option autoImplicit false
 

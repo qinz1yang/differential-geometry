@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.CradleSmallHinges
-import DifferentialGeometry.Geometry.Comparison.HingeSuccessor
-import DifferentialGeometry.Topology.MetricSpace.CradleStepThreeFifths
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CradleSmallHinges
+public import DifferentialGeometry.Geometry.Comparison.HingeSuccessor
+public import DifferentialGeometry.Topology.MetricSpace.CradleStepThreeFifths
+
+@[expose] public section
 
 set_option autoImplicit false
 

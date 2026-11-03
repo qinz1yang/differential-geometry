@@ -1,11 +1,14 @@
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontier
+
+@[expose] public section
 
 noncomputable section
 

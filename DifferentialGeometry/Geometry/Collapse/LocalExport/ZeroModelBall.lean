@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.RankStrata
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBallsApplications
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankStrata
+public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBallsApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

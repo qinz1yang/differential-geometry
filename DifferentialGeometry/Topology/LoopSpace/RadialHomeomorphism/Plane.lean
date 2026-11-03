@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.RadialExtension
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.RadialExtension
+
+@[expose] public section
 
 noncomputable section
 

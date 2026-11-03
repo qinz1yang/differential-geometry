@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ChartDisk
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ChartDisk
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

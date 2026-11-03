@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Metric.LocalRealization
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Metric.LocalRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

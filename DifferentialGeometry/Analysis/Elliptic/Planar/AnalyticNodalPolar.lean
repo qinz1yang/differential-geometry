@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Algebra.Order.ToIntervalMod
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalRoot
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Algebra.Order.ToIntervalMod
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalRoot
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

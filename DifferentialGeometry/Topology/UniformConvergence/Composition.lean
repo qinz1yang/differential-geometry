@@ -1,5 +1,9 @@
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.UniformSpace.UniformConvergence
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+@[expose] public section
 
 open Filter Set
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.LevelSetContinuity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.LevelSetContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

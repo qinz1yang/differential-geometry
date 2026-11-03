@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.Stability
-import DifferentialGeometry.Topology.Morse.CriticalFinite
-import DifferentialGeometry.Topology.Morse.ExcellentFamily
-import DifferentialGeometry.Topology.Order.FiniteSeparation
+module
+
+public import DifferentialGeometry.Topology.Embedding.Stability
+public import DifferentialGeometry.Topology.Morse.CriticalFinite
+public import DifferentialGeometry.Topology.Morse.ExcellentFamily
+public import DifferentialGeometry.Topology.Order.FiniteSeparation
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff

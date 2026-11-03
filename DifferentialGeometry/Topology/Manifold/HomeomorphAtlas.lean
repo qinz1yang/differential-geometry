@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

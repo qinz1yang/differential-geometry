@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+
+@[expose] public section
 
 noncomputable section
 

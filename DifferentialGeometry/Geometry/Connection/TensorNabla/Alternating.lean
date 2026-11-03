@@ -1,15 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
-import DifferentialGeometry.Geometry.TensorField.Alternating.BundleComp
-import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleComp
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
+public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+import all DifferentialGeometry.Topology.Attachment.CappingComponents
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

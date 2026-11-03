@@ -1,9 +1,15 @@
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Constructions.SumProd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRebaseStability
-import DifferentialGeometry.Topology.Covering.OpenMapLift
+module
+
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Constructions.SumProd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRebaseStability
+public import DifferentialGeometry.Topology.Covering.OpenMapLift
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set Function DifferentialGeometry
@@ -12,8 +18,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u uE uJ uX
 
-open private slabMetric_restrict_eq_localPull incomingMetric_restrict_eq_localPull from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (slabMetric_restrict_eq_localPull incomingMetric_restrict_eq_localPull)
 
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -70,8 +75,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-open private slabMetric_restrict_eq_localPull incomingMetric_restrict_eq_localPull from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (slabMetric_restrict_eq_localPull incomingMetric_restrict_eq_localPull)
 
 private theorem normalized_footprint_stage_realization
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

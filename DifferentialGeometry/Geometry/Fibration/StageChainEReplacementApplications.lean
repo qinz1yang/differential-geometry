@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEReplacement
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeLimit
-import DifferentialGeometry.Geometry.Fibration.StageChainReplacementApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEReplacement
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeLimit
+public import DifferentialGeometry.Geometry.Fibration.StageChainReplacementApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

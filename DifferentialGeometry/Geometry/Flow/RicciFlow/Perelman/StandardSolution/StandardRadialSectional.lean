@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.RadialSphere
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinderSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RadialSphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinderSectional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
+import all DifferentialGeometry.Geometry.Curvature.RadialSphere
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,19 +16,19 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev C := S2 × ℝ
+abbrev StandardRadialSectional.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardRadialSectional.S2 := Metric.sphere (0 : StandardRadialSectional.E3) 1
+private abbrev C := StandardRadialSectional.S2 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ StandardRadialSectional.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     {theta : ℝ} (htheta : 0 ≤ theta) (htheta1 : theta < 1) :
     ∃ R : ℝ, 0 < R ∧ ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 theta →
-      ∀ r : ℝ, R ≤ r → ∃ f : S2 → E3,
+      ∀ r : ℝ, R ≤ r → ∃ f : StandardRadialSectional.S2 → StandardRadialSectional.E3,
         IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
-        frontier (Metric.closedBall (0 : E3) r) = range f ∧
-        ∀ (z : S2) (u v : TangentSpace (𝓡 2) z),
+        frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) = range f ∧
+        ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
           (1 / 16 : ℝ) *
             ((S.val.metric t).inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z u) *
               (S.val.metric t).inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z v) -
@@ -33,8 +37,8 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
               (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z v)
               (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z u) := by
   classical
-  let _ : IsManifold (𝓡 2) ∞ S2 := inferInstance
-  let _ : IsManifold (𝓡 2) 1 S2 := inferInstance
+  let _ : IsManifold (𝓡 2) ∞ StandardRadialSectional.S2 := inferInstance
+  let _ : IsManifold (𝓡 2) 1 StandardRadialSectional.S2 := inferInstance
   let _ : IsManifold IC ∞ C := inferInstance
   let _ : IsManifold IC 1 C := inferInstance
   let _ : TopologicalSpace (Bundle.TotalSpace (EuclideanSpace ℝ (Fin 2) × ℝ)
@@ -44,9 +48,9 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
   let _ : VectorBundle ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
       (TangentSpace IC : C → Type) := inferInstance
   let P (S : StandardSolution) (t r : ℝ) : Prop :=
-    ∃ f : S2 → E3, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
-      frontier (Metric.closedBall (0 : E3) r) = range f ∧
-      ∀ (z : S2) (u v : TangentSpace (𝓡 2) z),
+    ∃ f : StandardRadialSectional.S2 → StandardRadialSectional.E3, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
+      frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) = range f ∧
+      ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
         (1 / 16 : ℝ) *
           ((S.val.metric t).inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z u) *
             (S.val.metric t).inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z v) -
@@ -67,7 +71,7 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     exact not_not.mp fun hn => h ⟨S, t, r, ht, hr, hn⟩
   choose S time r htime hr hfail using hbad
   have hrpos (n : ℕ) : 0 < r n := (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one).trans_le (hr n)
-  let x (n : ℕ) : E3 := r n • (Geometry.Neck.spherePoint : E3)
+  let x (n : ℕ) : StandardRadialSectional.E3 := r n • (Geometry.Neck.spherePoint : StandardRadialSectional.E3)
   have hxnorm (n : ℕ) : ‖x n‖ = r n := by
     simp only [x, norm_smul, Real.norm_eq_abs, abs_of_pos (hrpos n), norm_eq_of_mem_sphere, mul_one]
   have hescape : Tendsto (fun n =>
@@ -90,9 +94,9 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
       (hescape.comp hsigma.tendsto_atTop)
   let K : Set C := univ ×ˢ ({0} : Set ℝ)
   have hK : IsCompact K := isCompact_univ.prod isCompact_singleton
-  have hcp := (hconv K hK 2).change_reference hK (shrinkingCylinderMetric (E := E3) t)
+  have hcp := (hconv K hK 2).change_reference hK (shrinkingCylinderMetric (E := StandardRadialSectional.E3) t)
   obtain ⟨N, hN⟩ := hcp (1 / 1000) (by norm_num)
-  have hsec : ∀ᶠ n in atTop, ∀ (z : S2) (u v : TangentSpace (𝓡 2) z),
+  have hsec : ∀ᶠ n in atTop, ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
       (1 / 16 : ℝ) * ((G n).inner (z, 0) (u, 0) (u, 0) *
         (G n).inner (z, 0) (v, 0) (v, 0) - ((G n).inner (z, 0) (u, 0) (v, 0)) ^ 2) ≤
       metricRm04StandardAt (G n) (z, 0) (u, 0) (v, 0) (v, 0) (u, 0) := by
@@ -104,7 +108,7 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     exact (derivNorm_le_sup hK hj (G n) _ _ (by exact ⟨mem_univ z, rfl⟩)).trans (hN n hn).le
   obtain ⟨n, hnlocal, hnsec⟩ := ((hlocal K hK).and hsec).exists
   obtain ⟨U, hU, hKU, hUF, hmetric⟩ := hnlocal
-  have hradial (z : S2) : F n (z, 0) = r (sigma (psi n)) •
+  have hradial (z : StandardRadialSectional.S2) : F n (z, 0) = r (sigma (psi n)) •
       pointedInitialRotation (x (sigma (psi n))) z.val := by
     simpa only [Function.comp_apply, hxnorm, add_zero] using hpolar n (z, 0)
   have hout := isSmoothEmbedding_and_frontier_and_tangent_sectional_lower_bound_of_radial_chart
@@ -118,7 +122,7 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
 open TopologicalSpace DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Connection
 open scoped ENNReal BigOperators
-private local instance (U : Opens E3) : SigmaCompactSpace U :=
+private local instance (U : Opens StandardRadialSectional.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
@@ -126,14 +130,14 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound_of_m
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
     ∃ R ε : ℝ, 0 < R ∧ 0 < ε ∧
       ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 θ → ∀ r : ℝ, R ≤ r →
-      ∀ (U : Opens E3), frontier (Metric.closedBall (0 : E3) r) ⊆ U →
+      ∀ (U : Opens StandardRadialSectional.E3), frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) ⊆ U →
       ∀ g : SmoothRiemannianMetric (𝓡 3) U,
-      (∀ x : U, x.val ∈ frontier (Metric.closedBall (0 : E3) r) → ∀ j ≤ 2,
+      (∀ x : U, x.val ∈ frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) → ∀ j ≤ 2,
         metricDerivNorm j g ((S.val.metric t).restrictOpen U)
           (StandardCap.metric.restrictOpen U) x ≤ ε) →
-      ∃ f : S2 → U, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
-        frontier (Metric.closedBall (0 : E3) r) = range (Subtype.val ∘ f) ∧
-        ∀ (z : S2) (u v : TangentSpace (𝓡 2) z),
+      ∃ f : StandardRadialSectional.S2 → U, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
+        frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) = range (Subtype.val ∘ f) ∧
+        ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
           (1 / 128 : ℝ) *
             (g.inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z u) *
               g.inner (f z) (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z v) -
@@ -165,11 +169,11 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound_of_m
   refine ⟨R, ε, hR, hε, ?_⟩
   intro S t ht r hr U hball g hclose
   obtain ⟨f₀, hf₀, hfront, hsec⟩ := hradial S t ht r hr
-  have hmem (z : S2) : f₀ z ∈ U := hball (hfront.symm ▸ mem_range_self z)
-  let f : S2 → U := fun z => ⟨f₀ z, hmem z⟩
+  have hmem (z : StandardRadialSectional.S2) : f₀ z ∈ U := hball (hfront.symm ▸ mem_range_self z)
+  let f : StandardRadialSectional.S2 → U := fun z => ⟨f₀ z, hmem z⟩
   have hf : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen (𝓡 2) (𝓡 3) U f hf₀
-  have hd (z : S2) : mfderiv (𝓡 2) (𝓡 3) f z = mfderiv (𝓡 2) (𝓡 3) f₀ z :=
+  have hd (z : StandardRadialSectional.S2) : mfderiv (𝓡 2) (𝓡 3) f z = mfderiv (𝓡 2) (𝓡 3) f₀ z :=
     (DifferentialGeometry.mfderiv_subtypeVal_comp f z).symm
   refine ⟨f, hf, hfront, ?_⟩
   intro z u v
@@ -219,19 +223,19 @@ theorem exists_uniform_standard_radial_image_frontier_tangent_sectional_lower_bo
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
     ∃ R ε : ℝ, 0 < R ∧ 0 < ε ∧
       ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 θ → ∀ r : ℝ, R ≤ r →
-      ∀ (U : Opens E3), Metric.closedBall (0 : E3) r ⊆ U →
-      ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+      ∀ (U : Opens StandardRadialSectional.E3), Metric.closedBall (0 : StandardRadialSectional.E3) r ⊆ U →
+      ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace StandardRadialSectional.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
         (g : SmoothRiemannianMetric (𝓡 3) M) (Ψ : U → M)
         (hΨ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Ψ), Function.Injective Ψ →
       ∀ (q : ℝ) (hq : 0 < q),
-      (∀ x : U, x.val ∈ frontier (Metric.closedBall (0 : E3) r) → ∀ j ≤ 2,
+      (∀ x : U, x.val ∈ frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) → ∀ j ≤ 2,
         metricDerivNorm j (localPullMetric (scaleMetric q hq g) Ψ hΨ)
           ((S.val.metric t).restrictOpen U) (StandardCap.metric.restrictOpen U) x ≤ ε) →
-      ∃ f : S2 → U, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
-        frontier (Metric.closedBall (0 : E3) r) = range (Subtype.val ∘ f) ∧
+      ∃ f : StandardRadialSectional.S2 → U, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
+        frontier (Metric.closedBall (0 : StandardRadialSectional.E3) r) = range (Subtype.val ∘ f) ∧
         IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (Ψ ∘ f) ∧
-        frontier (Ψ '' {x : U | x.val ∈ Metric.closedBall (0 : E3) r}) = range (Ψ ∘ f) ∧
-        ∀ (z : S2) (u v : TangentSpace (𝓡 2) z),
+        frontier (Ψ '' {x : U | x.val ∈ Metric.closedBall (0 : StandardRadialSectional.E3) r}) = range (Ψ ∘ f) ∧
+        ∀ (z : StandardRadialSectional.S2) (u v : TangentSpace (𝓡 2) z),
           (q / 128) *
             (g.inner ((Ψ ∘ f) z) (mfderiv (𝓡 2) (𝓡 3) (Ψ ∘ f) z u)
                 (mfderiv (𝓡 2) (𝓡 3) (Ψ ∘ f) z u) *
@@ -252,15 +256,15 @@ theorem exists_uniform_standard_radial_image_frontier_tangent_sectional_lower_bo
   have hΨopen := hΨ.isLocalHomeomorph.isOpenEmbedding_of_injective hinj
   have hΨsmooth := Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hΨ hinj
   refine ⟨f, hf, hfront, hΨsmooth.comp hf (by simp), ?_, ?_⟩
-  · have hcompact : IsCompact {x : U | x.val ∈ Metric.closedBall (0 : E3) r} :=
-      _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' (isCompact_closedBall (0 : E3) r)
+  · have hcompact : IsCompact {x : U | x.val ∈ Metric.closedBall (0 : StandardRadialSectional.E3) r} :=
+      _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' (isCompact_closedBall (0 : StandardRadialSectional.E3) r)
         (fun x hx => ⟨⟨x, hball hx⟩, rfl⟩)
     rw [← DifferentialGeometry.Topology.Embedding.image_frontier_of_isOpenEmbedding_of_isCompact
       hΨopen hcompact]
-    have hprefront : frontier {x : U | x.val ∈ Metric.closedBall (0 : E3) r} = range f := by
+    have hprefront : frontier {x : U | x.val ∈ Metric.closedBall (0 : StandardRadialSectional.E3) r} = range f := by
       have hp := U.isOpenEmbedding'.isOpenMap.preimage_frontier_eq_frontier_preimage
-        continuous_subtype_val (Metric.closedBall (0 : E3) r)
-      change frontier ((Subtype.val : U → E3) ⁻¹' Metric.closedBall (0 : E3) r) = range f
+        continuous_subtype_val (Metric.closedBall (0 : StandardRadialSectional.E3) r)
+      change frontier ((Subtype.val : U → StandardRadialSectional.E3) ⁻¹' Metric.closedBall (0 : StandardRadialSectional.E3) r) = range f
       rw [← hp, hfront]
       ext x
       simp only [mem_preimage, mem_range, Function.comp_apply]

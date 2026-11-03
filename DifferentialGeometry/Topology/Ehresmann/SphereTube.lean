@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryLevelTransport
-import DifferentialGeometry.Topology.Ehresmann.SphereBoundaryDegree
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryLevelTransport
+public import DifferentialGeometry.Topology.Ehresmann.SphereBoundaryDegree
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

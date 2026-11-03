@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-private local instance inverseMetricModelComplete : CompleteSpace E :=
+local instance inverseMetricModelComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 private local instance inverseMetricManifoldOne {P : Type*} [TopologicalSpace P]
@@ -28,7 +32,7 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance inverseMetricLimitTopology : TopologicalSpace L.M := L.topology
+local instance inverseMetricLimitTopology : TopologicalSpace L.M := L.topology
 private local instance inverseMetricLimitCharted : ChartedSpace H L.M := L.charted
 private local instance inverseMetricLimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance inverseMetricLimitT2 : T2Space L.M := L.t2

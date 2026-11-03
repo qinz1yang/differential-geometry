@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.CoordinateInvariance
-import DifferentialGeometry.Topology.LocalDegree.EuclideanLinearization
-import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZero
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.CoordinateInvariance
+public import DifferentialGeometry.Topology.LocalDegree.EuclideanLinearization
+public import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZero
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set

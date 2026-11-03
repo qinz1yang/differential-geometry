@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 noncomputable section
 
@@ -71,7 +75,7 @@ def euclForm (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma euclForm_apply (v w : E) : euclForm E v w = inner ℝ v w := rfl
 
-private def tangentTrivializationContinuousLinearMapAt (x₀ x : M) : E →L[ℝ] E :=
+def tangentTrivializationContinuousLinearMapAt (x₀ x : M) : E →L[ℝ] E :=
   ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt ℝ x : E →L[ℝ] E)
 
 def localFiber (x₀ x : M) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -179,7 +183,7 @@ lemma localFiber_contMDiffOn (x₀ : M) :
   intro x hx
   exact coord_localFiber x₀ hx
 
-private def posDefForms (x : M) : Set (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
+def posDefForms (x : M) : Set (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
   {φ | (∀ v w, φ v w = φ w v) ∧ (∀ v, v ≠ 0 → 0 < φ v v)}
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in

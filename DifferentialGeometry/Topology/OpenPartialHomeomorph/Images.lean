@@ -1,4 +1,8 @@
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+
+@[expose] public section
 
 open Set
 

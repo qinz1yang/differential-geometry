@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
-import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
+public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

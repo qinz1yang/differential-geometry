@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
+public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+
+@[expose] public section
 
 noncomputable section
 

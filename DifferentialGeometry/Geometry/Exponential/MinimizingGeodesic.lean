@@ -1,10 +1,14 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Continuity
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Continuity
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.RadialMinimizer
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

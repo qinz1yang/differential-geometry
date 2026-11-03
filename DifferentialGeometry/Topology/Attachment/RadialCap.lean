@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Topology.Attachment.Union
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Topology.Attachment.Union
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,12 +13,12 @@ open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.Attachment
 
-private abbrev E (n : ℕ) := EuclideanSpace ℝ (Fin n)
-private abbrev S (n : ℕ) := Metric.sphere (0 : E n) 1
-private abbrev Cap (n : ℕ) (L : ℝ) := {x : E n // ‖x‖ ≤ L}
-private abbrev Retained (n : ℕ) (B : ℝ) := S n × Ico (0 : ℝ) B
-private abbrev Ball (n : ℕ) (L B : ℝ) := {x : E n // ‖x‖ < L + B}
-private abbrev Shell (n : ℕ) (L B : ℝ) := {x : Ball n L B // L ≤ ‖x.val‖}
+abbrev E (n : ℕ) := EuclideanSpace ℝ (Fin n)
+abbrev S (n : ℕ) := Metric.sphere (0 : E n) 1
+abbrev Cap (n : ℕ) (L : ℝ) := {x : E n // ‖x‖ ≤ L}
+abbrev Retained (n : ℕ) (B : ℝ) := S n × Ico (0 : ℝ) B
+abbrev Ball (n : ℕ) (L B : ℝ) := {x : E n // ‖x‖ < L + B}
+abbrev Shell (n : ℕ) (L B : ℝ) := {x : Ball n L B // L ≤ ‖x.val‖}
 
 def radialCapBoundary {n : ℕ} {L : ℝ} (hL : 0 < L) : S n → Cap n L :=
   fun y => ⟨L • (y : E n), by
@@ -24,7 +28,7 @@ def radialCapBoundary {n : ℕ} {L : ℝ} (hL : 0 < L) : S n → Cap n L :=
 def retainedBoundary {n : ℕ} {B : ℝ} (hB : 0 < B) : S n → Retained n B :=
   fun y => (y, ⟨0, ⟨le_rfl, hB⟩⟩)
 
-private def retainedRadial {n : ℕ} {L B : ℝ} (q : Retained n B) : E n :=
+def retainedRadial {n : ℕ} {L B : ℝ} (q : Retained n B) : E n :=
   (L + q.2.val) • (q.1 : E n)
 
 private theorem retainedRadial_norm {n : ℕ} {L B : ℝ} (hL : 0 < L) (q : Retained n B) :
@@ -33,19 +37,19 @@ private theorem retainedRadial_norm {n : ℕ} {L B : ℝ} (hL : 0 < L) (q : Reta
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (add_pos_of_pos_of_nonneg hL q.2.property.1),
     mem_sphere_zero_iff_norm.mp q.1.property, mul_one]
 
-private def retainedToShell {n : ℕ} {L B : ℝ} (hL : 0 < L) (q : Retained n B) : Shell n L B :=
+def retainedToShell {n : ℕ} {L B : ℝ} (hL : 0 < L) (q : Retained n B) : Shell n L B :=
   ⟨⟨retainedRadial (L := L) q, by
     rw [retainedRadial_norm hL]
     linarith [q.2.property.2]⟩, by
     rw [retainedRadial_norm hL]
     exact le_add_of_nonneg_right q.2.property.1⟩
 
-private def shellPunctured {n : ℕ} {L B : ℝ} (hL : 0 < L) (x : Shell n L B) : ({0}ᶜ : Set (E n)) :=
+def shellPunctured {n : ℕ} {L B : ℝ} (hL : 0 < L) (x : Shell n L B) : ({0}ᶜ : Set (E n)) :=
   ⟨x.val.val, by
     simpa only [mem_compl_iff, mem_singleton_iff] using
       norm_pos_iff.mp (hL.trans_le x.property)⟩
 
-private def shellToRetained {n : ℕ} {L B : ℝ} (hL : 0 < L) (x : Shell n L B) : Retained n B :=
+def shellToRetained {n : ℕ} {L B : ℝ} (hL : 0 < L) (x : Shell n L B) : Retained n B :=
   ((homeomorphUnitSphereProd (E n) (shellPunctured hL x)).1,
     ⟨‖x.val.val‖ - L, ⟨sub_nonneg.mpr x.property, by linarith [x.val.property]⟩⟩)
 
@@ -95,30 +99,30 @@ theorem retainedCylinderHomeomorphShell_symm_snd {n : ℕ} {L B : ℝ} (hL : 0 <
     (x : Shell n L B) :
     ((retainedCylinderHomeomorphShell hL).symm x).2.val = ‖x.val.val‖ - L := rfl
 
-private def capInclusion {n : ℕ} {L B : ℝ} (hB : 0 < B) : Cap n L → Ball n L B :=
+def capInclusion {n : ℕ} {L B : ℝ} (hB : 0 < B) : Cap n L → Ball n L B :=
   fun x => ⟨x.val, by linarith [x.property]⟩
 
-private theorem capInclusion_injective {n : ℕ} {L B : ℝ} (hB : 0 < B) :
+theorem capInclusion_injective {n : ℕ} {L B : ℝ} (hB : 0 < B) :
     Injective (capInclusion (n := n) (L := L) hB) := by
   intro x y h
   exact Subtype.ext (congrArg (fun z : Ball n L B => z.val) h)
 
-private theorem capInclusion_continuous {n : ℕ} {L B : ℝ} (hB : 0 < B) :
+theorem capInclusion_continuous {n : ℕ} {L B : ℝ} (hB : 0 < B) :
     Continuous (capInclusion (n := n) (L := L) hB) :=
   continuous_subtype_val.subtype_mk _
 
-private theorem shell_isClosed (n : ℕ) (L B : ℝ) :
+theorem shell_isClosed (n : ℕ) (L B : ℝ) :
     IsClosed {x : Ball n L B | L ≤ ‖x.val‖} :=
   isClosed_le continuous_const (continuous_norm.comp continuous_subtype_val)
 
-private theorem cap_isCompact (n : ℕ) (L : ℝ) : IsCompact {x : E n | ‖x‖ ≤ L} := by
+theorem cap_isCompact (n : ℕ) (L : ℝ) : IsCompact {x : E n | ‖x‖ ≤ L} := by
   have he : {x : E n | ‖x‖ ≤ L} = Metric.closedBall (0 : E n) L := by
     ext x
     simp only [mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]
   rw [he]
   exact isCompact_closedBall 0 L
 
-private theorem capInclusion_boundary {n : ℕ} {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
+theorem capInclusion_boundary {n : ℕ} {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
     (x : Cap n L) (hx : L ≤ ‖(capInclusion hB x).val‖) :
     x ∈ range (radialCapBoundary (n := n) hL) := by
   have hxnorm : ‖x.val‖ = L := le_antisymm x.property hx
@@ -133,7 +137,7 @@ private theorem capInclusion_boundary {n : ℕ} {L B : ℝ} (hL : 0 < L) (hB : 0
   simpa only [homeomorphUnitSphereProd_symm_apply_coe,
     homeomorphUnitSphereProd_apply_snd_coe, p, hxnorm] using h
 
-private theorem shell_union_range_capInclusion {n : ℕ} {L B : ℝ} (hB : 0 < B) :
+theorem shell_union_range_capInclusion {n : ℕ} {L B : ℝ} (hB : 0 < B) :
     {x : Ball n L B | L ≤ ‖x.val‖} ∪ range (capInclusion (n := n) (L := L) hB) = univ := by
   ext x
   constructor
@@ -144,7 +148,7 @@ private theorem shell_union_range_capInclusion {n : ℕ} {L B : ℝ} (hB : 0 < B
     · exact Or.inl hx
     · exact Or.inr ⟨⟨x.val, (lt_of_not_ge hx).le⟩, Subtype.ext rfl⟩
 
-private theorem retainedBoundary_capInclusion {n : ℕ} {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
+theorem retainedBoundary_capInclusion {n : ℕ} {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
     (y : S n) :
     (retainedCylinderHomeomorphShell hL (retainedBoundary hB y)).val =
       capInclusion hB (radialCapBoundary hL y) := by

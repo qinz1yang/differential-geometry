@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SlimArcFreeEnds
-import DifferentialGeometry.Geometry.Collapse.SlimArcEndsWithNeighbourFaces
-import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
-import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
-import DifferentialGeometry.Geometry.Collapse.SlimArcEndFreeEnds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SlimArcEndFreeEnds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

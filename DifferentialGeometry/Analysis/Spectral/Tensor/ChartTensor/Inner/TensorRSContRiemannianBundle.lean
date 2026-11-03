@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Riemannian
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
-import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Tensor0SBundleLocalityIdentities
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Tensor0SBundleLocalityIdentities
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private def chartInnerRSBilin
+def chartInnerRSBilin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] TensorRSModel r s ℝ E →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ
@@ -59,7 +63,7 @@ private def chartInnerRSBilin
       chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T S := rfl
 
-private def chartInnerRSLinearOuter
+def chartInnerRSLinearOuter
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] (TensorRSModel r s ℝ E →L[ℝ] ℝ) where
   toFun := fun T =>

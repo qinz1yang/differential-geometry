@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Uniform
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Uniform
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance movingNormC1 : IsManifold I 1 M :=
+local instance movingNormC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in

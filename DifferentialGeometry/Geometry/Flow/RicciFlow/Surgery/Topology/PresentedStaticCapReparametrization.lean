@@ -1,6 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapWitnessReparametrization
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapWitnessReparametrization
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -43,7 +56,7 @@ variable {P Q : OrientedThreeStage.{u}} {t₀ t₁ : ℝ}
     Sum.inl (inclusion (S.retained x)))
 
 include hB hboundary in
-private theorem sphere_reparametrization_coe (y : Sphere 2) : (a b.1 y : ThreeSpace) = A y := by
+theorem sphere_reparametrization_coe (y : Sphere 2) : (a b.1 y : ThreeSpace) = A y := by
   have h : (B b.1 (sphereToThreeBall y) : ThreeSpace) = A y :=
     hB (sphereToThreeBall y)
   exact Eq.ndrec (motive := fun x : ThreeBall => (x : ThreeSpace) = A y)

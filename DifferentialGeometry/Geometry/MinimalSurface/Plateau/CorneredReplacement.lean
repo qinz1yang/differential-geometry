@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadial
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.Frontier
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadial
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Topology.Frontier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

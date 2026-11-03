@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
-import Mathlib.Topology.Compactness.Lindelof
-import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+public import Mathlib.Topology.Compactness.Lindelof
+public import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
+
+@[expose] public section
 
 noncomputable section
 

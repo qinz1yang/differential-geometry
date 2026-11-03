@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+module
+
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+
+@[expose] public section
 
 noncomputable section
 

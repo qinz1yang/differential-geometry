@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 set_option autoImplicit false
 

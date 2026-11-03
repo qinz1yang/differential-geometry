@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.ChartSmoothFactors
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.ChartSmoothFactors
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+
+@[expose] public section
 
 noncomputable section
 

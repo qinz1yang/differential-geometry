@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+
+@[expose] public section
 
 open Set
 

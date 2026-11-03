@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientEndpoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -16,10 +17,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance topology : TopologicalSpace F.M := F.topology
-private local instance charted : ChartedSpace H F.M := F.charted
-private local instance smooth : IsManifold I ∞ F.M := F.smooth
-private local instance t2 : T2Space F.M := F.t2
+local instance AncientTailEstimates.topology : TopologicalSpace F.M := F.topology
+local instance AncientTailEstimates.charted : ChartedSpace H F.M := F.charted
+local instance AncientTailEstimates.smooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientTailEstimates.t2 : T2Space F.M := F.t2
 private local instance sigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem metric_inner_le_exp_scalar_bound_of_ancient
@@ -282,10 +283,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
+local instance AncientTailEstimates.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientTailEstimates.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance instIsManifoldAncientTailEstimates : IsManifold I ∞ F.M := F.smooth
+local instance AncientTailEstimates.instT2SpaceM : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem metric_inner_le_exp_redLength_on_half_tail

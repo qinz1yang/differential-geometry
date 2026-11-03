@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.GermAngleTriangle
-import DifferentialGeometry.Geometry.Metric.GeodesicRepresentative
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GermAngleTriangle
+public import DifferentialGeometry.Geometry.Metric.GeodesicRepresentative
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,53 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPresentation
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Manifold.OpenSubmanifold
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPresentation
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
+public import DifferentialGeometry.Topology.Manifold.OpenSubmanifold
+public import Mathlib.Algebra.Order.PUnit
+public import Mathlib.CategoryTheory.Countable
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.Separation.Lemmas
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.PUnit
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Units
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.CategoryTheory.FinCategory.Basic
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Connected.Separation
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.NoetherianSpace
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Lemmas
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold
@@ -11,14 +55,14 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev SmoothCutCapTransitionInstance.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace SmoothCutCapTransitionInstance.E3 N]
 variable (s : Set N) (hs : IsOpen s)
 
 open DifferentialGeometry.Topology.SphereSeparation in
-noncomputable def subsetAmbientChart (p : s) : OpenPartialHomeomorph s E3 :=
-  (chartAt E3 p.1).subtypeRestr (s := ⟨s, hs⟩) ⟨p⟩
+noncomputable def subsetAmbientChart (p : s) : OpenPartialHomeomorph s SmoothCutCapTransitionInstance.E3 :=
+  (chartAt SmoothCutCapTransitionInstance.E3 p.1).subtypeRestr (s := ⟨s, hs⟩) ⟨p⟩
 
 open DifferentialGeometry.Topology.SphereSeparation in
 noncomputable def subsetChart (p : s) :
@@ -30,7 +74,7 @@ theorem subsetChart_mem_source (p : s) : p ∈ (subsetChart s hs p).source := by
   rw [subsetChart, OpenPartialHomeomorph.trans_source]
   refine ⟨?_, Set.mem_univ _⟩
   rw [subsetAmbientChart, OpenPartialHomeomorph.subtypeRestr_source]
-  exact mem_chart_source E3 p.1
+  exact mem_chart_source SmoothCutCapTransitionInstance.E3 p.1
 
 open DifferentialGeometry.Topology.SphereSeparation in
 @[instance_reducible]
@@ -43,31 +87,31 @@ theorem subsetChartedSpace_eq_openSubtypeChartedSpace :
       DifferentialGeometry.Topology.Manifold.openSubtypeChartedSpace (n := 3) hs := rfl
 
 open DifferentialGeometry.Topology.SphereSeparation in
-theorem subsetIsManifold [IsManifold (modelWithCornersSelf ℝ E3) ∞ N] :
+theorem subsetIsManifold [IsManifold (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞ N] :
     letI := subsetChartedSpace s hs
     IsManifold (𝓡∂ 3) ∞ s :=
   DifferentialGeometry.Topology.Manifold.isManifold_openSubtype (n := 3) hs
 
 open DifferentialGeometry.Topology.SphereSeparation in
-theorem subset_inclusion_isSmoothEmbedding [IsManifold (modelWithCornersSelf ℝ E3) ∞ N] :
+theorem subset_inclusion_isSmoothEmbedding [IsManifold (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞ N] :
     letI := subsetChartedSpace s hs
     letI := subsetIsManifold s hs
-    IsSmoothEmbedding (𝓡∂ 3) (modelWithCornersSelf ℝ E3) ∞ (Subtype.val : s → N) := by
+    IsSmoothEmbedding (𝓡∂ 3) (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞ (Subtype.val : s → N) := by
   let _ := subsetChartedSpace s hs
   let _ := subsetIsManifold s hs
   refine ⟨?_, Topology.IsEmbedding.subtypeVal⟩
   apply Manifold.IsImmersionOfComplement.isImmersion (F := PUnit)
   intro p
-  let a := chartAt E3 p.1
+  let a := chartAt SmoothCutCapTransitionInstance.E3 p.1
   let dom := subsetChart s hs p
   let cod := a.trans InteriorHalfSpace.ambientChart
   apply Manifold.IsImmersionAtOfComplement.mk_of_continuousAt
     continuous_subtype_val.continuousAt
-    (ContinuousLinearEquiv.prodUnique ℝ E3 PUnit)
+    (ContinuousLinearEquiv.prodUnique ℝ SmoothCutCapTransitionInstance.E3 PUnit)
     dom cod
   · exact subsetChart_mem_source s hs p
   · rw [OpenPartialHomeomorph.trans_source]
-    exact ⟨mem_chart_source E3 p.1, Set.mem_univ _⟩
+    exact ⟨mem_chart_source SmoothCutCapTransitionInstance.E3 p.1, Set.mem_univ _⟩
   · exact IsManifold.chart_mem_maximalAtlas p
   · apply InteriorHalfSpace.trans_mem_maximalAtlas
     · exact IsManifold.chart_mem_maximalAtlas p.1
@@ -118,11 +162,11 @@ namespace halfSpaceLogTwist
 
 open DifferentialGeometry.Topology.SphereSeparation
 
-theorem setFirst_ofLp_zero (z : E3) (a : ℝ) :
+theorem setFirst_ofLp_zero (z : SmoothCutCapTransitionInstance.E3) (a : ℝ) :
     (InteriorHalfSpace.setFirst z a).ofLp 0 = a := by
   simp [InteriorHalfSpace.setFirst, WithLp.ofLp_toLp]
 
-theorem setFirst_setFirst_same (z : E3) (a : ℝ) :
+theorem setFirst_setFirst_same (z : SmoothCutCapTransitionInstance.E3) (a : ℝ) :
     InteriorHalfSpace.setFirst (InteriorHalfSpace.setFirst z a) (z 0) = z := by
   apply WithLp.ofLp_injective 2
   funext i
@@ -132,17 +176,17 @@ theorem setFirst_setFirst_same (z : E3) (a : ℝ) :
   · simp [InteriorHalfSpace.setFirst, WithLp.ofLp_toLp]
 
 theorem contMDiffOn_log :
-    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞
-      (fun y : E3 => InteriorHalfSpace.setFirst y (Real.log (y 0))) {y | 0 < y 0} :=
+    ContMDiffOn 𝓘(ℝ, SmoothCutCapTransitionInstance.E3) 𝓘(ℝ, SmoothCutCapTransitionInstance.E3) ∞
+      (fun y : SmoothCutCapTransitionInstance.E3 => InteriorHalfSpace.setFirst y (Real.log (y 0))) {y | 0 < y 0} :=
   contMDiffOn_iff_contDiffOn.mpr InteriorHalfSpace.contDiffOn_setFirst_log
 
 theorem contMDiff_exp :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞
-      (fun y : E3 => InteriorHalfSpace.setFirst y (Real.exp (y 0))) :=
+    ContMDiff 𝓘(ℝ, SmoothCutCapTransitionInstance.E3) 𝓘(ℝ, SmoothCutCapTransitionInstance.E3) ∞
+      (fun y : SmoothCutCapTransitionInstance.E3 => InteriorHalfSpace.setFirst y (Real.exp (y 0))) :=
   contMDiff_iff_contDiff.mpr InteriorHalfSpace.contDiff_setFirst_exp
 
 noncomputable def partialDiffeomorph :
-    PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ where
+    PartialDiffeomorph 𝓘(ℝ, SmoothCutCapTransitionInstance.E3) 𝓘(ℝ, SmoothCutCapTransitionInstance.E3) SmoothCutCapTransitionInstance.E3 SmoothCutCapTransitionInstance.E3 ∞ where
   toPartialEquiv :=
     { toFun := fun y => InteriorHalfSpace.setFirst y (Real.log (y 0))
       invFun := fun y => InteriorHalfSpace.setFirst y (Real.exp (y 0))
@@ -162,7 +206,7 @@ noncomputable def partialDiffeomorph :
   contMDiffOn_toFun := contMDiffOn_log
   contMDiffOn_invFun := contMDiff_exp.contMDiffOn
 
-theorem apply_exp (w : E3) :
+theorem apply_exp (w : SmoothCutCapTransitionInstance.E3) :
     partialDiffeomorph (InteriorHalfSpace.setFirst w (Real.exp (w 0))) = w := by
   change InteriorHalfSpace.setFirst (InteriorHalfSpace.setFirst w (Real.exp (w 0)))
     (Real.log ((InteriorHalfSpace.setFirst w (Real.exp (w 0))) 0)) = w
@@ -176,15 +220,15 @@ open DifferentialGeometry.Topology.SphereSeparation
 
 theorem subsetChart_apply_val (x z : s) :
     ((subsetChart s hs x) z).val =
-      InteriorHalfSpace.setFirst ((chartAt E3 x.1) z.1)
-        (Real.exp (((chartAt E3 x.1) z.1) 0)) := by
+      InteriorHalfSpace.setFirst ((chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1)
+        (Real.exp (((chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1) 0)) := by
   rw [subsetChart, OpenPartialHomeomorph.trans_apply]
   rw [subsetAmbientChart, OpenPartialHomeomorph.subtypeRestr_coe, Set.domRestrict_apply]
   rfl
 
 section CoreLocal
 
-variable [IsManifold (modelWithCornersSelf ℝ E3) ∞ N]
+variable [IsManifold (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞ N]
 
 noncomputable def chartAtHalfEqData (x : s) :
     letI := subsetChartedSpace s hs
@@ -192,7 +236,7 @@ noncomputable def chartAtHalfEqData (x : s) :
   letI := subsetChartedSpace s hs
   exact ⟨rfl⟩
 
-omit [IsManifold (modelWithCornersSelf ℝ E3) ∞ N] in
+omit [IsManifold (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞ N] in
 theorem chartAt_half_eq (x : s) :
     letI := subsetChartedSpace s hs
     chartAt (EuclideanHalfSpace 3) x = subsetChart s hs x :=
@@ -204,7 +248,7 @@ noncomputable def extChartAtHalfApplyData (x z : s) :
   letI := subsetChartedSpace s hs
   exact ⟨by rw [extChartAt_coe]; rfl⟩
 
-omit [IsManifold (modelWithCornersSelf ℝ E3) ∞ N] in
+omit [IsManifold (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞ N] in
 theorem extChartAt_half_apply (x z : s) :
     letI := subsetChartedSpace s hs
     (extChartAt (𝓡∂ 3) x) z = ((subsetChart s hs x) z).val :=
@@ -213,7 +257,7 @@ theorem extChartAt_half_apply (x z : s) :
 noncomputable def chartAtHalfSourceSubsetData (x z : s) :
     letI := subsetChartedSpace s hs
     PLift (z ∈ (chartAt (EuclideanHalfSpace 3) x).source →
-      z.1 ∈ (chartAt E3 x.1).source) := by
+      z.1 ∈ (chartAt SmoothCutCapTransitionInstance.E3 x.1).source) := by
   letI := subsetChartedSpace s hs
   exact ⟨by
     intro h1
@@ -223,12 +267,12 @@ noncomputable def chartAtHalfSourceSubsetData (x z : s) :
     rw [subsetAmbientChart, OpenPartialHomeomorph.subtypeRestr_source] at h2
     exact h2⟩
 
-omit [IsManifold (modelWithCornersSelf ℝ E3) ∞ N] in
+omit [IsManifold (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞ N] in
 theorem chartAt_half_source_subset (x z : s) :
     letI := subsetChartedSpace s hs
-    z ∈ (chartAt (EuclideanHalfSpace 3) x).source → z.1 ∈ (chartAt E3 x.1).source := by
-  letI := subsetChartedSpace s hs
-  change z ∈ (subsetChart s hs x).source → z.1 ∈ (chartAt E3 x.1).source
+    z ∈ (chartAt (EuclideanHalfSpace 3) x).source → z.1 ∈ (chartAt SmoothCutCapTransitionInstance.E3 x.1).source := by
+  let _ := subsetChartedSpace s hs
+  change z ∈ (subsetChart s hs x).source → z.1 ∈ (chartAt SmoothCutCapTransitionInstance.E3 x.1).source
   rw [subsetChart, OpenPartialHomeomorph.trans_source, subsetAmbientChart,
     OpenPartialHomeomorph.subtypeRestr_source]
   exact fun hz => hz.1
@@ -237,59 +281,59 @@ noncomputable def coreLocalDiffeomorphWitness (x : s) :
     letI := subsetChartedSpace s hs
     letI := subsetIsManifold s hs
     (𝓡∂ 3).IsInteriorPoint x →
-      Subtype (fun F : PartialDiffeomorph (𝓡∂ 3) (modelWithCornersSelf ℝ E3) s N ∞ =>
+      Subtype (fun F : PartialDiffeomorph (𝓡∂ 3) (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) s N ∞ =>
         x ∈ F.source ∧ EqOn (Subtype.val : s → N) F F.source) := by
   letI := subsetChartedSpace s hs
   letI := subsetIsManifold s hs
   intro hx
   let c := DifferentialGeometry.Manifold.interiorChart (𝓡∂ 3) ∞ x
-  let d := DifferentialGeometry.Manifold.interiorChart (modelWithCornersSelf ℝ E3) ∞ x.1
+  let d := DifferentialGeometry.Manifold.interiorChart (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞ x.1
   let Ψ := halfSpaceLogTwist.partialDiffeomorph
-  let Φ : PartialDiffeomorph (𝓡∂ 3) (modelWithCornersSelf ℝ E3) s N ∞ :=
+  let Φ : PartialDiffeomorph (𝓡∂ 3) (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) s N ∞ :=
     (c.trans Ψ).trans d.symm
   have hxC : x ∈ c.source :=
     (DifferentialGeometry.Manifold.mem_interiorChart_source_iff _ _ _).mpr hx
   have hcval (z : s) (hz : z ∈ c.toOpenPartialHomeomorph.source) :
-      c z = InteriorHalfSpace.setFirst ((chartAt E3 x.1) z.1)
-        (Real.exp (((chartAt E3 x.1) z.1) 0)) := by
+      c z = InteriorHalfSpace.setFirst ((chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1)
+        (Real.exp (((chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1) 0)) := by
     rw [show c z = (extChartAt (𝓡∂ 3) x) z from rfl]
     rw [extChartAt_half_apply s hs x z]
     exact subsetChart_apply_val s hs x z
-  have hPsi (w : E3) : Ψ (InteriorHalfSpace.setFirst w (Real.exp (w 0))) = w :=
+  have hPsi (w : SmoothCutCapTransitionInstance.E3) : Ψ (InteriorHalfSpace.setFirst w (Real.exp (w 0))) = w :=
     halfSpaceLogTwist.apply_exp w
-  have hd (z : s) (hz : z.1 ∈ (chartAt E3 x.1).source) :
-      d.symm ((chartAt E3 x.1) z.1) = z.1 := by
-    rw [show d.symm ((chartAt E3 x.1) z.1) =
-      (extChartAt (modelWithCornersSelf ℝ E3) x.1).symm ((chartAt E3 x.1) z.1) from rfl]
-    have hext : (extChartAt (modelWithCornersSelf ℝ E3) x.1) z.1 =
-        (chartAt E3 x.1) z.1 := by
+  have hd (z : s) (hz : z.1 ∈ (chartAt SmoothCutCapTransitionInstance.E3 x.1).source) :
+      d.symm ((chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1) = z.1 := by
+    rw [show d.symm ((chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1) =
+      (extChartAt (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) x.1).symm ((chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1) from rfl]
+    have hext : (extChartAt (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) x.1) z.1 =
+        (chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1 := by
       rw [extChartAt_coe]
       rfl
     rw [← hext]
-    exact (extChartAt (modelWithCornersSelf ℝ E3) x.1).left_inv (by
+    exact (extChartAt (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) x.1).left_inv (by
       rw [extChartAt_source]; exact hz)
   have hPsiC (z : s) (hz : z ∈ c.toOpenPartialHomeomorph.source) :
-      Ψ (c z) = (chartAt E3 x.1) z.1 := by
+      Ψ (c z) = (chartAt SmoothCutCapTransitionInstance.E3 x.1) z.1 := by
     rw [hcval z hz]
     exact hPsi _
   have hxPsi : c x ∈ Ψ.source := by
     rw [hcval x hxC]
     change (0 : ℝ) <
-      (InteriorHalfSpace.setFirst ((chartAt E3 x.1) x.1)
-        (Real.exp (((chartAt E3 x.1) x.1) 0))).ofLp 0
+      (InteriorHalfSpace.setFirst ((chartAt SmoothCutCapTransitionInstance.E3 x.1) x.1)
+        (Real.exp (((chartAt SmoothCutCapTransitionInstance.E3 x.1) x.1) 0))).ofLp 0
     rw [halfSpaceLogTwist.setFirst_ofLp_zero]
     exact Real.exp_pos _
   have hxPsiVal : Ψ (c x) ∈ d.symm.source := by
     rw [hPsiC x hxC]
-    change (chartAt E3 x.1) x.1 ∈ d.target
-    rw [show d.target = interior (extChartAt (modelWithCornersSelf ℝ E3) x.1).target from rfl]
-    have hext : (extChartAt (modelWithCornersSelf ℝ E3) x.1) x.1 =
-        (chartAt E3 x.1) x.1 := by
+    change (chartAt SmoothCutCapTransitionInstance.E3 x.1) x.1 ∈ d.target
+    rw [show d.target = interior (extChartAt (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) x.1).target from rfl]
+    have hext : (extChartAt (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) x.1) x.1 =
+        (chartAt SmoothCutCapTransitionInstance.E3 x.1) x.1 := by
       rw [extChartAt_coe]
       rfl
     rw [← hext]
-    exact (chartAt E3 x.1).mem_interior_extend_target
-      ((chartAt E3 x.1).map_source (mem_chart_source E3 x.1)) (by simp)
+    exact (chartAt SmoothCutCapTransitionInstance.E3 x.1).mem_interior_extend_target
+      ((chartAt SmoothCutCapTransitionInstance.E3 x.1).map_source (mem_chart_source SmoothCutCapTransitionInstance.E3 x.1)) (by simp)
   have hxΦ : x ∈ Φ.source := by
     rw [show Φ.source = ((c.trans Ψ).toOpenPartialHomeomorph.trans
       d.symm.toOpenPartialHomeomorph).source from rfl,
@@ -313,7 +357,7 @@ noncomputable def coreLocalDiffeomorphWitness (x : s) :
       Ψ.toOpenPartialHomeomorph).source from rfl,
       OpenPartialHomeomorph.trans_source] at h
     exact h.1
-  have hzsrc : z.1 ∈ (chartAt E3 x.1).source := by
+  have hzsrc : z.1 ∈ (chartAt SmoothCutCapTransitionInstance.E3 x.1).source := by
     have h : z ∈ c.source := hzC
     rw [DifferentialGeometry.Manifold.interiorChart_source] at h
     exact chartAt_half_source_subset s hs x z h.1
@@ -327,7 +371,7 @@ theorem exists_localDiffeomorph (x : s) :
     letI := subsetChartedSpace s hs
     letI := subsetIsManifold s hs
     (𝓡∂ 3).IsInteriorPoint x →
-      ∃ F : PartialDiffeomorph (𝓡∂ 3) (modelWithCornersSelf ℝ E3) s N ∞,
+      ∃ F : PartialDiffeomorph (𝓡∂ 3) (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) s N ∞,
         x ∈ F.source ∧ EqOn (Subtype.val : s → N) F F.source := by
   intro hx
   obtain ⟨F, hF⟩ := coreLocalDiffeomorphWitness s hs x hx
@@ -337,20 +381,21 @@ noncomputable def localDiffeomorphAtData (x : s) :
     letI := subsetChartedSpace s hs
     letI := subsetIsManifold s hs
     (𝓡∂ 3).IsInteriorPoint x →
-      PLift (IsLocalDiffeomorphAt (𝓡∂ 3) (modelWithCornersSelf ℝ E3) ∞
+      PLift (IsLocalDiffeomorphAt (𝓡∂ 3) (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞
         (Subtype.val : s → N) x) := by
   letI := subsetChartedSpace s hs
   letI := subsetIsManifold s hs
   intro hx
-  exact PLift.up ⟨(coreLocalDiffeomorphWitness s hs x hx).1,
-    (coreLocalDiffeomorphWitness s hs x hx).2.1,
-    (coreLocalDiffeomorphWitness s hs x hx).2.2⟩
+  exact PLift.up (by
+    exact ⟨(coreLocalDiffeomorphWitness s hs x hx).1,
+      (coreLocalDiffeomorphWitness s hs x hx).2.1,
+      (coreLocalDiffeomorphWitness s hs x hx).2.2⟩)
 
 theorem isLocalDiffeomorphAt_subtype_val (x : s) :
     letI := subsetChartedSpace s hs
     letI := subsetIsManifold s hs
     (𝓡∂ 3).IsInteriorPoint x →
-      IsLocalDiffeomorphAt (𝓡∂ 3) (modelWithCornersSelf ℝ E3) ∞
+      IsLocalDiffeomorphAt (𝓡∂ 3) (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) ∞
         (Subtype.val : s → N) x :=
   fun hx => (localDiffeomorphAtData s hs x hx).down
 
@@ -359,7 +404,7 @@ noncomputable def bijectiveMfderivData (x : s) :
     letI := subsetIsManifold s hs
     (𝓡∂ 3).IsInteriorPoint x →
       PLift (Function.Bijective
-        (mfderiv (𝓡∂ 3) (modelWithCornersSelf ℝ E3) (Subtype.val : s → N) x)) := by
+        (mfderiv (𝓡∂ 3) (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) (Subtype.val : s → N) x)) := by
   letI := subsetChartedSpace s hs
   letI := subsetIsManifold s hs
   intro hx
@@ -372,7 +417,7 @@ theorem bijective_mfderiv_subtype_val (x : s) :
     letI := subsetIsManifold s hs
     (𝓡∂ 3).IsInteriorPoint x →
       Function.Bijective
-        (mfderiv (𝓡∂ 3) (modelWithCornersSelf ℝ E3) (Subtype.val : s → N) x) :=
+        (mfderiv (𝓡∂ 3) (modelWithCornersSelf ℝ SmoothCutCapTransitionInstance.E3) (Subtype.val : s → N) x) :=
   fun hx => (bijectiveMfderivData s hs x hx).down
 
 end CoreLocal
@@ -526,7 +571,7 @@ noncomputable def smoothCutCapTransitionInstance :
         (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
           (Subtype.val : sphereThreeEmptyTrace.tubes.core →
             sphereThreeEmptyStage.Carrier) x).toLinearMap hi) =
-        LinearEquiv.refl ℝ E3 := by
+        LinearEquiv.refl ℝ SmoothCutCapTransitionInstance.E3 := by
       apply LinearEquiv.ext
       intro v
       simp only [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]

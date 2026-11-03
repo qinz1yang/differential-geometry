@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Collar.AttachmentRescaling
-import DifferentialGeometry.Topology.Manifold.Collar.Rescaling
-import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
+module
+
+public import DifferentialGeometry.Topology.Collar.AttachmentRescaling
+public import DifferentialGeometry.Topology.Manifold.Collar.Rescaling
+public import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
+
+@[expose] public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

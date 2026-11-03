@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Topology.MetricSpace.Cauchy
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

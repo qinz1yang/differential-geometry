@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter

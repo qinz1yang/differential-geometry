@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
-import DifferentialGeometry.Analysis.Sobolev.Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+public import DifferentialGeometry.Analysis.Sobolev.Multiplication
+
+@[expose] public section
 
 section
 noncomputable section
@@ -48,7 +51,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private def scalarCcMultiplication (g : SmoothRiemannianMetric I M) (n : ℕ) :
+def scalarCcMultiplication (g : SmoothRiemannianMetric I M) (n : ℕ) :
     SmoothCcTensor g 0 0 →ₗ[ℝ]
       (TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
         TensorHs (I := I) (M := M) g 0 0 (n : ℝ)) where
@@ -80,7 +83,7 @@ private theorem scalarCcMultiplication_bound (g : SmoothRiemannianMetric I M) (n
     ← operatorFieldComposition_zero_eq_operatorFieldApply]
   exact hprod S T
 
-private theorem exists_scalarHsMul (g : SmoothRiemannianMetric I M) (n : ℕ)
+theorem exists_scalarHsMul (g : SmoothRiemannianMetric I M) (n : ℕ)
     (hn : Module.finrank ℝ E / 2 + 1 ≤ n) :
     ∃ m : TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 0 (n : ℝ) →L[ℝ]

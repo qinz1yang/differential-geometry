@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (abs_tensorInnerPointwise_le_mul
@@ -34,7 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance Basic.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 noncomputable def pointwiseTensorCurv
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :

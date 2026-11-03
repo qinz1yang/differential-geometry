@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Quotient
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+module
+
+public import Mathlib.Topology.Homeomorph.Quotient
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,13 +15,12 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphericalSpaceFormGroup
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
+abbrev AntipodalPresentation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev E4 := EuclideanSpace ℝ (Fin 4)
+abbrev S3 := Metric.sphere (0 : E4) 1
 private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
 
-open private antipodalIsometry from
-  DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
+open DifferentialGeometry.Topology (antipodalIsometry)
 
 theorem antipodal_projection_eq_iff (x y : S3) :
     antipodal.projection x = antipodal.projection y ↔
@@ -50,7 +53,7 @@ theorem antipodal_projection_eq_iff (x y : S3) :
       rw [h, neg_neg]
 
 theorem exists_antipodal_diffeomorph_of_presentation
-    {Z : Type*} [TopologicalSpace Z] [ChartedSpace E3 Z]
+    {Z : Type*} [TopologicalSpace Z] [ChartedSpace AntipodalPresentation.E3 Z]
     (p : S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (hsurj : Surjective p)
     (hfibers : ∀ x y : S3,
@@ -82,7 +85,7 @@ theorem exists_antipodal_diffeomorph_of_presentation
   exact (congrArg e.symm (heq x)).symm.trans (e.symm_apply_apply _)
 
 theorem exists_oriented_antipodal_diffeomorph_of_presentation
-    {Z : Type*} [TopologicalSpace Z] [ChartedSpace E3 Z] [IsManifold (𝓡 3) ∞ Z]
+    {Z : Type*} [TopologicalSpace Z] [ChartedSpace AntipodalPresentation.E3 Z] [IsManifold (𝓡 3) ∞ Z]
     (p : S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (hsurj : Function.Surjective p)
     (hfibers : ∀ x y : S3,
@@ -107,16 +110,16 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
+abbrev AntipodalPresentation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev AntipodalPresentation.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev AntipodalPresentation.S3 := Metric.sphere (0 : AntipodalPresentation.E4) 1
 
 theorem isPoincareStandard_of_antipodal_presentation
-    {Z : Type u} [TopologicalSpace Z] [ChartedSpace E3 Z]
-    (p : S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
+    {Z : Type u} [TopologicalSpace Z] [ChartedSpace AntipodalPresentation.E3 Z]
+    (p : AntipodalPresentation.S3 → Z) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (hsurj : Surjective p)
-    (hfibers : ∀ x y : S3,
-      p x = p y ↔ x = y ∨ (x : E4) = -(y : E4)) :
+    (hfibers : ∀ x y : AntipodalPresentation.S3,
+      p x = p y ↔ x = y ∨ (x : AntipodalPresentation.E4) = -(y : AntipodalPresentation.E4)) :
     isPoincareStandard Z := by
   obtain ⟨e, _, _⟩ := SphericalSpaceFormGroup.exists_antipodal_diffeomorph_of_presentation
     p hp hsurj hfibers

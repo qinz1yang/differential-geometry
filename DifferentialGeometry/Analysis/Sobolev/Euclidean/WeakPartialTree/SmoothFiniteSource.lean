@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SpatialDerivativeTree
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SpatialDerivativeTree
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
+
+@[expose] public section
 
 noncomputable section
 

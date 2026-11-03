@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.MeasureTheory.Measure.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Tactic.Choose
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 namespace Homeomorph
 

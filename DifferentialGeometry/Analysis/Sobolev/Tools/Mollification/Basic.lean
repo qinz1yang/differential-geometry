@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
+
+@[expose] public section
 
 noncomputable section
 

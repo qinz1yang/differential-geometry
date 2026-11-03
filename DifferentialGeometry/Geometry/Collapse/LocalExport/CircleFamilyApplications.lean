@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

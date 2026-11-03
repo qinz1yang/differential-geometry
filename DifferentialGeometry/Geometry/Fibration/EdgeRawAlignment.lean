@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
-import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
+public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

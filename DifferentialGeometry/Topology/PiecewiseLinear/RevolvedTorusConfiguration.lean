@@ -3,18 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.CarriesGeneratorOrIsPLCellOfDisjointCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.InnerSolidTorusToroidalShell
-import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCarrierOfSpine
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonNullhomotopicBoundaryDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.RevolutionOfCellInteriorSubsetInterior
-import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarriesGeneratorOrIsPLCellOfDisjointCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnerSolidTorusToroidalShell
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCarrierOfSpine
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonNullhomotopicBoundaryDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.RevolutionOfCellInteriorSubsetInterior
+public import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
+public import DifferentialGeometry.Topology.PiecewiseLinear.SkeletonReduction
+
+@[expose] public section
 
 open Set Topology
 

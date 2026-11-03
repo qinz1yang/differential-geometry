@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Measure.Prod
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Measure.Prod
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.WeakDerivative
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,37 @@
-import DifferentialGeometry.Geometry.Curvature.EmbeddingSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
-import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
+module
+
+public import DifferentialGeometry.Geometry.Curvature.EmbeddingSectional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
+public import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,21 +44,21 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev ModelGE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev ModelGIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ModelGE3 (InsertionQuotient hB) :=
+abbrev FullMetricModels.ModelGE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FullMetricModels.ModelGIC := (𝓡 2).prod 𝓘(ℝ)
+local instance instChartedSpaceInsertionQuotientFullMetricModels {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricModels.ModelGE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance : NeZero (Module.finrank ℝ ModelGE3) := ⟨by simp⟩
+private local instance : NeZero (Module.finrank ℝ FullMetricModels.ModelGE3) := ⟨by simp⟩
 private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : SigmaCompactSpace (InsertionQuotient hB) := by
   let : SecondCountableTopology (InsertionQuotient hB) := radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace ModelGE3 (InsertionQuotient hB)
+  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace FullMetricModels.ModelGE3 (InsertionQuotient hB)
   infer_instance
-private abbrev ModelCap := {x : ModelGE3 // ‖x‖ ≤ transitionEnd}
-private local instance : ChartedSpace (EuclideanHalfSpace 3) ModelCap := closedBallChartedSpace transitionEnd_pos
+abbrev ModelCap := {x : FullMetricModels.ModelGE3 // ‖x‖ ≤ transitionEnd}
+local instance instChartedSpaceFullMetricModels : ChartedSpace (EuclideanHalfSpace 3) ModelCap := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞ ModelCap := closedBall_isManifold transitionEnd_pos
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -37,7 +67,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph ModelGIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FullMetricModels.ModelGIC I ∞ (f i))
 local notation "ModelGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -61,7 +91,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 theorem finiteFullPreparedMetric_deep_inner {C : ℕ → ℝ}
     (hw : ∀ b : ModelGB, StaticInsertionAdditionalProperties C (w b)) (b : ModelGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricModels.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -70,10 +100,10 @@ theorem finiteFullPreparedMetric_deep_inner {C : ℕ → ℝ}
       (scaleMetric (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) (d b).scalar_pos gRet).inner
         (cap x) (mfderiv (𝓡∂ 3) (𝓡 3) cap x v) (mfderiv (𝓡∂ 3) (𝓡 3) cap x z) =
           (1 - Real.sqrt (c * precision b.val.1)) * metric.inner x.val
-            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ModelCap → ModelGE3) x v)
-            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ModelCap → ModelGE3) x z) := by
+            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ModelCap → FullMetricModels.ModelGE3) x v)
+            (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ModelCap → FullMetricModels.ModelGE3) x z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricModels.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only
@@ -90,7 +120,7 @@ theorem finiteFullPreparedMetric_deep_inner {C : ℕ → ℝ}
 
 theorem finiteFullPreparedMetric_window_inner (b : ModelGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricModels.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -99,7 +129,7 @@ theorem finiteFullPreparedMetric_window_inner (b : ModelGB) :
       metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) *
         gRet.inner (J x) (mfderiv (𝓡 3) (𝓡 3) J x v) (mfderiv (𝓡 3) (𝓡 3) J x z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricModels.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only
@@ -116,7 +146,7 @@ theorem finiteFullPreparedMetric_window_inner (b : ModelGB) :
 
 theorem finiteFullPreparedMetric_window_close (b : ModelGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricModels.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -133,7 +163,7 @@ theorem finiteFullPreparedMetric_window_close (b : ModelGB) :
         (scaleMetric (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) (d b).scalar_pos gRet) Φ hΦ hiΦ)
       (metric.restrictOpen (modelWindow (D + 1))) (metric.restrictOpen (modelWindow (D + 1))) < ENNReal.ofReal ε := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricModels.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only
@@ -147,9 +177,9 @@ theorem finiteFullPreparedMetric_window_close (b : ModelGB) :
   exact (w b).properties.window_close
 
 private theorem positive_sectional_transport
-    {N P : Type*} [TopologicalSpace N] [ChartedSpace ModelGE3 N]
+    {N P : Type*} [TopologicalSpace N] [ChartedSpace FullMetricModels.ModelGE3 N]
     [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N]
-    [TopologicalSpace P] [ChartedSpace ModelGE3 P] [IsManifold (𝓡 3) ∞ P] [T2Space P]
+    [TopologicalSpace P] [ChartedSpace FullMetricModels.ModelGE3 P] [IsManifold (𝓡 3) ∞ P] [T2Space P]
     (gN : SmoothRiemannianMetric (𝓡 3) N) (gP : SmoothRiemannianMetric (𝓡 3) P)
     (F : N → P) (hF : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ F) (hiF : Injective F)
     (hm : ∀ (q : N) (a z : TangentSpace (𝓡 3) q),
@@ -179,7 +209,7 @@ private theorem positive_sectional_transport
 theorem finiteFullPreparedMetric_positive_sectional {C : ℕ → ℝ}
     (hw : ∀ b : ModelGB, StaticInsertionAdditionalProperties C (w b)) (b : ModelGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricModels.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -189,10 +219,10 @@ theorem finiteFullPreparedMetric_positive_sectional {C : ℕ → ℝ}
         gRet.inner (F ((w b).data.capMap x)) u v ^ 2 ≠ 0 →
       0 < sectionalCurvature gRet (F ((w b).data.capMap x)) u v := by
   intro hLoc hChart hMan hT2 gRet F
-  letI := hLoc
-  letI := hChart
-  letI := hMan
-  letI := hT2
+  let := hLoc
+  let := hChart
+  let := hMan
+  let := hT2
   intro x hx
   let hF := isLocalDiffeomorph_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   exact positive_sectional_transport (w b).data.outMetric gRet F hF

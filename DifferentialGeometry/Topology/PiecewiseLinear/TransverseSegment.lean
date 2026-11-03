@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
+
+@[expose] public section
 
 open Set Topology Metric
 

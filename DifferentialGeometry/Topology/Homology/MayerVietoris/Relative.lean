@@ -1,4 +1,18 @@
-import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
+module
+
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CategoryTheory.Reassoc
+
+@[expose] public section
 
 open CategoryTheory Limits Simplicial Opposite HomologicalComplex
 
@@ -206,7 +220,7 @@ def quotMVSnakeInput : ShortComplex.SnakeInput (ChainComplex (ModuleCat.{u} ℤ)
   v₂₃ := splitToQuotMV A B R
   w₀₂ := zero_comp
   w₁₃ := mvToSplit_splitToQuotMV A B R
-  h₀ := by
+  h₀ := (by
     apply ShortComplex.isLimitOfIsLimitπ
     · refine (KernelFork.isLimitMapConeEquiv _ _).symm
         (KernelFork.IsLimit.ofMonoOfIsZero _ ?_ (isZero_zero _))
@@ -217,6 +231,16 @@ def quotMVSnakeInput : ShortComplex.SnakeInput (ChainComplex (ModuleCat.{u} ℤ)
     · refine (KernelFork.isLimitMapConeEquiv _ _).symm
         (KernelFork.IsLimit.ofMonoOfIsZero _ ?_ (isZero_zero _))
       exact mono_subι R (A ⊔ B)
+    : IsLimit (@KernelFork.ofι (ShortComplex (ChainComplex (ModuleCat.{u} ℤ) ℕ)) _ _
+        (mvShortComplex A B R)
+        (splitShortComplex (K.chainComplex R))
+        (mvToSplit A B R)
+        (ShortComplex.mk (0 : (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ) ⟶ 0)
+          (0 : (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ) ⟶ (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ)) zero_comp)
+        (0 : ShortComplex.mk (0 : (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ) ⟶ 0)
+          (0 : (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ) ⟶ (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ)) zero_comp ⟶
+          mvShortComplex A B R)
+        zero_comp))
   h₃ := by
     apply ShortComplex.isColimitOfIsColimitπ
     · exact (CokernelCofork.isColimitMapCoconeEquiv _ _).symm

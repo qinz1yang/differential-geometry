@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAttainment
-import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.SpanningDiskRegularity
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAttainment
+public import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.SpanningDiskRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

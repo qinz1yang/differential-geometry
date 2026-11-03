@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.BlockReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TriangularJets
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Reaction
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+module
+
+public import DifferentialGeometry.Analysis.Spectral.BlockReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TriangularJets
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
-import DifferentialGeometry.Geometry.Curvature.MetricDifference
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
-import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.VolumeNaturality
-import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
+public import DifferentialGeometry.Geometry.Curvature.MetricDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
+public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -62,7 +63,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance pointedNCCurvatureOne : IsManifold I 1 M :=
+local instance pointedNCCurvatureOne : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem metricRmNorm_le_of_relative_two_jets

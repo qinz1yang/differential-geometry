@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AddCircle
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Operator.Laplacian.OneDimensional
-import DifferentialGeometry.Geometry.Operator.Laplacian.LocalIsometry
-import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AddCircle
+public import DifferentialGeometry.Geometry.Operator.Laplacian.OneDimensional
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff Topology

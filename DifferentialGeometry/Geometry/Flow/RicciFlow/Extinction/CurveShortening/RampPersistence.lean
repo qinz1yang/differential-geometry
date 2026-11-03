@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Field.Periodic
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
-import DifferentialGeometry.Topology.Compactness.TimeInterval
+module
+
+public import Mathlib.Algebra.Field.Periodic
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+public import DifferentialGeometry.Topology.Compactness.TimeInterval
+
+@[expose] public section
 
 noncomputable section
 

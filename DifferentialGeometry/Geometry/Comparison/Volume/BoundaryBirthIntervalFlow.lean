@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

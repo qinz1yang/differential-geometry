@@ -1,7 +1,24 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreOpening
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Topology.Manifold.Embedding.Interior
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreOpening
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Topology.Manifold.Embedding.Interior
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,14 +32,14 @@ open DifferentialGeometry.Hyperbolic (HUpper)
 
 variable {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H)
 
-private local instance : BoundarylessManifold Tr.core.model Tr.core.interior :=
+local instance TruncationInterior.instBoundarylessManifoldRealEuclideanSpaceFinOfNatNatSpaceKindCoreModelSubtypeCarrierMemOpensInterior : BoundarylessManifold Tr.core.model Tr.core.interior :=
   DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior Tr.core.model ∞ (by simp)
 
-private local instance : SigmaCompactSpace Tr.core.interior :=
+local instance TruncationInterior.instSigmaCompactSpaceSubtypeCarrierCoreMemOpensInterior : SigmaCompactSpace Tr.core.interior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen Tr.core.model Tr.core.interior.isOpen)
 
-private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
+local instance TruncationInterior.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
 
 private local instance (Δ : Subgroup (PO 3 1)) : ContinuousConstSMul Δ (HUpper 3) :=

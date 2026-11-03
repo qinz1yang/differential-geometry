@@ -1,8 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.TwoPieceSplicing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CurveConnectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CurveSplice
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CurveConnectivity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CurveSplice
+
+@[expose] public section
 
 set_option autoImplicit false
 

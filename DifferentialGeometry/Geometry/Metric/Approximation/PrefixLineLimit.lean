@@ -1,9 +1,13 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Analysis.Normed.Group.Continuity
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
-import DifferentialGeometry.Topology.MetricSpace.FiniteFamilyIsometry
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+public import DifferentialGeometry.Topology.MetricSpace.FiniteFamilyIsometry
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

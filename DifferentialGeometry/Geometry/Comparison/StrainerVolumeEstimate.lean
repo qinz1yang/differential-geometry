@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AlmostOrthonormalTriple
-import DifferentialGeometry.Analysis.Integration.Measure.BallMeasureLowerBound
-import DifferentialGeometry.Topology.MetricSpace.LocalDescent
-import DifferentialGeometry.Geometry.Comparison.StrainerDirectionEstimate
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
-import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AlmostOrthonormalTriple
+public import DifferentialGeometry.Analysis.Integration.Measure.BallMeasureLowerBound
+public import DifferentialGeometry.Topology.MetricSpace.LocalDescent
+public import DifferentialGeometry.Geometry.Comparison.StrainerDirectionEstimate
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+public import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

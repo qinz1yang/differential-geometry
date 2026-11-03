@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramContinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance ChartGramContinuity.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem tensor0SFamilyContinuousOnSet.continuousOn_chartGram
     {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
@@ -48,7 +52,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance ChartGramContinuity.instIsManifoldRealOfNatWithTopENat : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace M] in
 theorem continuousOn_chartGram (S : SolutionOn (I := I) (M := M) D)

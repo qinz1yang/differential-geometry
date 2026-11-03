@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+module
+
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+
+@[expose] public section
 
 open Set
 open scoped Manifold

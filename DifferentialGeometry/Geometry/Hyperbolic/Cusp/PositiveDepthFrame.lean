@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.OrthonormalCoverProjection
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthMap
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ShiftedModelFrame
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.OrthonormalCoverProjection
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthMap
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ShiftedModelFrame
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

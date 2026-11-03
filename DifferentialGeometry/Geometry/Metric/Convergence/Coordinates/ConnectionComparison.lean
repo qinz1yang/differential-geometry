@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

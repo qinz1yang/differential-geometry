@@ -1,6 +1,11 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapAtlas
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapAtlas
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

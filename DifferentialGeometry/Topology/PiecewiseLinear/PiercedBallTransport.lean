@@ -3,12 +3,16 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CenteredPrismBallPair
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPolyhedralBall
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceConjugateEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceCrossingFrontiers
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallModel
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CenteredPrismBallPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPolyhedralBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceConjugateEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceCrossingFrontiers
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallModel
+
+@[expose] public section
 
 open Set Topology
 

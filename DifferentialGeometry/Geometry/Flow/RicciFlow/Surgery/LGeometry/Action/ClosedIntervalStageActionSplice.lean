@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+public import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

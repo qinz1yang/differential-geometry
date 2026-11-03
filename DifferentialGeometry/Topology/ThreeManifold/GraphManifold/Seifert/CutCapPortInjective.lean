@@ -1,9 +1,47 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.CapFundamentalGroup
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreAmbientFundamentalGroup
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.CapFundamentalGroup
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreAmbientFundamentalGroup
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
+
 noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -166,9 +204,8 @@ def cutCapPortCoreLift (X : SphericalCutCapTransition Q.toClosedOrientedManifold
     C(Torus, X.tubes.core) := by
   have hmem (t : Torus) : G.seamTorus j t ∈ X.tubes.core := by
     intro ht
-    obtain ⟨a, z, hz, he⟩ := by
-      simpa only [SphericalTubeSystem.core, mem_compl_iff, mem_iUnion,
-        SphericalTubeSystem.removedBand, mem_image] using ht
+    simp only [mem_iUnion, SphericalTubeSystem.removedBand, mem_image] at ht
+    obtain ⟨a, z, hz, he⟩ := ht
     have hreg : G.seamTorus j t ∈ X.tubes.surgeryRegion :=
       mem_iUnion.mpr ⟨a, z, ⟨by linarith [hz.1], by linarith [hz.2]⟩, he⟩
     exact disjoint_left.mp havoid (mem_range_self t) hreg

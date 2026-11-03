@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Transport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ConnectedSum
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 

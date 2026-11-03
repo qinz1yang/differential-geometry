@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

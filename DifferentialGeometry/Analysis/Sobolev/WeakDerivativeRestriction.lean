@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+
+@[expose] public section
 
 noncomputable section
 

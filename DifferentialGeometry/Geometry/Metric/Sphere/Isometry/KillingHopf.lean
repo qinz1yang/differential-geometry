@@ -1,9 +1,39 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedCartan
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedOverlap
-import DifferentialGeometry.Topology.Covering.SimplyConnected
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedCartan
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedOverlap
+public import DifferentialGeometry.Topology.Covering.SimplyConnected
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Ball.Action
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

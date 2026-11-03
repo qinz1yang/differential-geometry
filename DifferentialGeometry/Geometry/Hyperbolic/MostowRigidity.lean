@@ -1,13 +1,16 @@
-import Mathlib.Topology.DiscreteSubset
-import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
-import DifferentialGeometry.Geometry.Hyperbolic.HomotopyIsometryLift
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNonElementary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Centralizer
-import DifferentialGeometry.Geometry.Hyperbolic.IsometryDescent
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.MostowPrasad
-import DifferentialGeometry.Geometry.Hyperbolic.ThickPart
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+module
+
+public import Mathlib.Topology.DiscreteSubset
+public import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
+public import DifferentialGeometry.Geometry.Hyperbolic.HomotopyIsometryLift
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNonElementary
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Centralizer
+public import DifferentialGeometry.Geometry.Hyperbolic.IsometryDescent
+public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.MostowPrasad
+public import DifferentialGeometry.Geometry.Hyperbolic.ThickPart
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FourPointClosure
-import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
-import DifferentialGeometry.Geometry.Metric.TangentConeDensity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FourPointClosure
+public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
+public import DifferentialGeometry.Geometry.Metric.TangentConeDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceEnvelopes
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactSplitDiskIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionReroute
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceEnvelopes
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSplitDiskIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionReroute
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
+
+@[expose] public section
 
 open Set Topology
 

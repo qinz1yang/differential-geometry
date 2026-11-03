@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityTimeRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityTimeRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,7 +32,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance WeakDensityGradientEquation.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_local_lp_weak_gradient_equation_of_weighted_weak_equation

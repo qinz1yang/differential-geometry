@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 noncomputable section
 

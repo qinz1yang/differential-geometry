@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
-import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
+public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

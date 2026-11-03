@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleIncidence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdge
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleIncidence
+
+@[expose] public section
 
 set_option autoImplicit false
 

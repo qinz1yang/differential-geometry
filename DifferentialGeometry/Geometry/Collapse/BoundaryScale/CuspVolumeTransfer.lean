@@ -1,49 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.POUReduction
-import DifferentialGeometry.Analysis.Integration.Measure.Boundary
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.FiniteRegularity
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Geometry.Operator.CovariantTensor
-import DifferentialGeometry.Topology.Equicontinuity
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAngleArea
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Boundary
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -59,11 +20,11 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E₂" => EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private local instance instMeasE₂ : MeasurableSpace E₂ := borel E₂
+local instance CuspVolumeTransfer.instMeasE₂ : MeasurableSpace E₂ := borel E₂
 private local instance instBorelE₂ : BorelSpace E₂ := ⟨rfl⟩
-private local instance instMeasE₃ : MeasurableSpace E₃ := borel E₃
+local instance CuspVolumeTransfer.instMeasE₃ : MeasurableSpace E₃ := borel E₃
 private local instance instBorelE₃ : BorelSpace E₃ := ⟨rfl⟩
-private local instance instMeasTorus : MeasurableSpace Topology.Torus := borel Topology.Torus
+local instance instMeasTorus : MeasurableSpace Topology.Torus := borel Topology.Torus
 private local instance instBorelTorus : BorelSpace Topology.Torus := ⟨rfl⟩
 
 def cuspAngleSet (S : Set (Topology.Torus × ℝ)) : Set E₃ :=

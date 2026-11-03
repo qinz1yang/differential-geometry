@@ -1,7 +1,11 @@
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.MeasureTheory.MeasurableSpace.Prod
-import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
-import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.MeasureTheory.MeasurableSpace.Prod
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
+public import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
+
+@[expose] public section
 
 noncomputable section
 

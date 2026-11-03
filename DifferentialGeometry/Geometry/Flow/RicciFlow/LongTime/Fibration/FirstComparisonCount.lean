@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ShortBufferBounds
-import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
-import DifferentialGeometry.Geometry.Fibration.WeakEdgeDensityLocalInstances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ShortBufferBounds
+public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
+public import DifferentialGeometry.Geometry.Fibration.WeakEdgeDensityLocalInstances
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
+
+@[expose] public section
 
 set_option autoImplicit false
 

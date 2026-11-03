@@ -1,10 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

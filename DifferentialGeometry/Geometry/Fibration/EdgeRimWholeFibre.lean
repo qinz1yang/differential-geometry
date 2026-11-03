@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

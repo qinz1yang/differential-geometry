@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.CubeCompactification
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubeCompactification
+
+@[expose] public section
 
 noncomputable section
 

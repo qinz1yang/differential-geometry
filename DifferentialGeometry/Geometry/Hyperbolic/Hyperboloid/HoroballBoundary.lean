@@ -1,9 +1,13 @@
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
+module
+
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
+
+@[expose] public section
 
 open scoped Topology
 

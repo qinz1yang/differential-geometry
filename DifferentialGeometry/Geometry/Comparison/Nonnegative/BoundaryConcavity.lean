@@ -1,7 +1,12 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 set_option autoImplicit false
 

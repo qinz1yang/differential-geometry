@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaWeakBoundary
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaWeakBoundary
+public import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
+
+@[expose] public section
 
 noncomputable section
 

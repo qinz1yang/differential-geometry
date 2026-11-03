@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryNoncollapsePrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryNoncollapsePrefix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -65,7 +68,7 @@ private theorem volumeLowerBound_of_stageIndex_C11RO {κ ρ t₀ : ℝ}
   exact ⟨B.restrictFirst hfirst (H.toHistory.activeStage_mono hat), hobs,
     fun i hi hil => hseam i hi hil⟩
 
-private def incomingBackwardNeck_restrict_C11RO
+def incomingBackwardNeck_restrict_C11RO
     (a : Icc (0 : ℝ) H.horizon) {i : Fin (H.restrict a).eventCount}
     {δ r : ℝ} {m : ℕ}
     {neck : NormalizedNeck ((H.restrict a).toHistory.event i).terminal.metric δ m}

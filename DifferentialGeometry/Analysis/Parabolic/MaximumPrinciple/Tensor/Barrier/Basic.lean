@@ -1,7 +1,11 @@
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
-import DifferentialGeometry.Geometry.Operator.Heat.Tensor
-import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
+module
+
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
+public import DifferentialGeometry.Geometry.Operator.Heat.Tensor
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

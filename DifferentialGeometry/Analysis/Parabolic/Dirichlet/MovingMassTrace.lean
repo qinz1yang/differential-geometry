@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
-import DifferentialGeometry.Analysis.Integration.Bochner.TimeL2
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+public import DifferentialGeometry.Analysis.Integration.Bochner.TimeL2
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,72 +34,72 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev MovingMassTrace.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-private local instance : MeasurableSpace M := borel M
+local instance MovingMassTrace.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance : TopologicalSpace
-    (TotalSpace (EuclideanSpace ℝ (Fin n)) (TangentSpace (I_half n) : M → Type _)) :=
+local instance instTopologicalSpaceMovingMassTrace : TopologicalSpace
+    (TotalSpace (EuclideanSpace ℝ (Fin n)) (TangentSpace (MovingMassTrace.I_half n) : M → Type _)) :=
   inferInstance
-private local instance : NormedSpace ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
+local instance instNormedSpaceMovingMassTrace : NormedSpace ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
 private local instance : Module.Finite ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
-private local instance : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
+local instance instFiniteDimensionalMovingMassTrace : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
 
-private local instance (μ : Measure M) : TopologicalSpace (Lp ℝ 2 μ) := inferInstance
+local instance instTopologicalSpaceLpMovingMassTrace (μ : Measure M) : TopologicalSpace (Lp ℝ 2 μ) := inferInstance
 private local instance (μ : Measure M) : NormedAddCommGroup (Lp ℝ 2 μ) := inferInstance
-private local instance (q : SmoothRiemannianMetric (I_half n) M) :
+local instance (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M) :
     NormedAddCommGroup (H1ComplDirichlet q) := inferInstance
-private local instance (q : SmoothRiemannianMetric (I_half n) M) :
+local instance (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M) :
     NormedSpace ℝ (H1ComplDirichlet q) := inferInstance
-private local instance (q : SmoothRiemannianMetric (I_half n) M) :
+local instance (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M) :
     InnerProductSpace ℝ (H1ComplDirichlet q) := inferInstance
-private local instance (q : SmoothRiemannianMetric (I_half n) M) :
+private local instance (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M) :
     SeminormedAddCommGroup (SmoothScalarDirichlet q) := inferInstance
 private local instance : T2Space ℝ := inferInstance
 private local instance : NormedSpace ℝ (ℝ × EuclideanSpace ℝ (Fin n)) := inferInstance
 
 private theorem continuousOn_norm_sq_smoothScalarDirichlet_family
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M)
     {D : RealTimeInterval} {T : ℝ}
     (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (v : ℝ → SmoothScalarDirichlet q)
-    (hv : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+    (hv : ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => (v p.1).toFun p.2)
       (D.regular ×ˢ (Set.univ : Set M))) :
     ContinuousOn (fun t : ℝ => ‖v t‖ ^ 2) (Icc (0 : ℝ) T) := by
   have hgram : ∀ (α : M)
       (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (I := I_half n) q α p.2 i j)
+      ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
+        (fun p : ℝ × M => chartGramMatrix (I := MovingMassTrace.I_half n) q α p.2 i j)
         (D.regular ×ˢ
           (trivializationAt (EuclideanSpace ℝ (Fin n))
-            (TangentSpace (I_half n)) α).baseSet) := by
+            (TangentSpace (MovingMassTrace.I_half n)) α).baseSet) := by
     intro α i j
-    exact (chartGramMatrix_entry_contMDiffOn (I := I_half n) q α i j).comp
+    exact (chartGramMatrix_entry_contMDiffOn (I := MovingMassTrace.I_half n) q α i j).comp
       contMDiffOn_snd (fun p hp => hp.2)
-  have hgrad := gradSq_joint (I := I_half n) (fun _ : ℝ => q)
+  have hgrad := gradSq_joint (I := MovingMassTrace.I_half n) (fun _ : ℝ => q)
     D.regular_isOpen hgram (fun t x => (v t).toFun x) hv
   have hvI := hv.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
   have hgradI := hgrad.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
-  let μ : Measure M := riemannianVolumeMeasure (I := I_half n) (M := M) q
+  let μ : Measure M := riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q
   let _ : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I_half n) (M := M) q
+      (I := MovingMassTrace.I_half n) (M := M) q
   have hvalue : ContinuousOn
       (fun t : ℝ => ∫ x, (v t).toFun x ^ 2 ∂μ) (Icc (0 : ℝ) T) :=
     integral_contOn_compact μ (fun t x => (v t).toFun x ^ 2)
       isCompact_Icc (hvI.pow 2)
   have hgradient : ContinuousOn
       (fun t : ℝ => ∫ x, q.inner x
-        (gradientFun (I := I_half n) q (v t).toFun x)
-        (gradientFun (I := I_half n) q (v t).toFun x) ∂μ)
+        (gradientFun (I := MovingMassTrace.I_half n) q (v t).toFun x)
+        (gradientFun (I := MovingMassTrace.I_half n) q (v t).toFun x) ∂μ)
       (Icc (0 : ℝ) T) :=
     integral_contOn_compact μ (fun t x => q.inner x
-      (gradientFun (I := I_half n) q (v t).toFun x)
-      (gradientFun (I := I_half n) q (v t).toFun x))
+      (gradientFun (I := MovingMassTrace.I_half n) q (v t).toFun x)
+      (gradientFun (I := MovingMassTrace.I_half n) q (v t).toFun x))
       isCompact_Icc hgradI
   convert hvalue.add hgradient using 1
   funext t
@@ -104,15 +109,15 @@ private theorem continuousOn_norm_sq_smoothScalarDirichlet_family
   change
     (∫ x, (v t).toFun x * (v t).toFun x ∂μ) +
         ∫ x, q.inner x
-          (gradientFun (I := I_half n) q (v t).toFun x)
-          (gradientFun (I := I_half n) q (v t).toFun x) ∂μ = _
+          (gradientFun (I := MovingMassTrace.I_half n) q (v t).toFun x)
+          (gradientFun (I := MovingMassTrace.I_half n) q (v t).toFun x) ∂μ = _
   rfl
 
 private theorem continuousOn_inner_smoothMul_volumeDensity
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := MovingMassTrace.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := MovingMassTrace.I_half n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (u v : SmoothScalarDirichlet q) :
     ContinuousOn (fun t : ℝ => inner ℝ
@@ -120,37 +125,37 @@ private theorem continuousOn_inner_smoothMul_volumeDensity
       (smoothMulH1ComplDirichlet q
         (riemannianVolumeDensitySmoothMap q (G.metric t))
         (smoothToH1ComplDirichlet q v))) (Icc (0 : ℝ) T) := by
-  let ρ : ℝ → C^∞⟮I_half n, M; ℝ⟯ := fun t =>
+  let ρ : ℝ → C^∞⟮MovingMassTrace.I_half n, M; ℝ⟯ := fun t =>
     riemannianVolumeDensitySmoothMap q (G.metric t)
   let w : ℝ → SmoothScalarDirichlet q := fun t =>
     smoothScalarDirichletMul q (ρ t) v
-  have hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+  have hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => riemannianVolumeDensity q (G.metric p.1) p.2)
       (D.regular ×ˢ (Set.univ : Set M)) :=
     riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn
-      (I := I_half n) hG q
-  have hv : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+      (I := MovingMassTrace.I_half n) hG q
+  have hv : ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => v.toFun p.2)
       (D.regular ×ˢ (Set.univ : Set M)) := by
-    have hvSmooth : ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞ v.toFun := v.smooth
+    have hvSmooth : ContMDiff (MovingMassTrace.I_half n) 𝓘(ℝ, ℝ) ∞ v.toFun := v.smooth
     exact (hvSmooth.comp contMDiff_snd).contMDiffOn
-  have hw : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+  have hw : ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => (w p.1).toFun p.2)
       (D.regular ×ˢ (Set.univ : Set M)) := by
-    change ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+    change ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M =>
         riemannianVolumeDensity q (G.metric p.1) p.2 * v.toFun p.2)
       (D.regular ×ˢ (Set.univ : Set M))
     exact hρ.mul hv
-  have hu : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+  have hu : ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u.toFun p.2)
       (D.regular ×ˢ (Set.univ : Set M)) := by
-    have huSmooth : ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞ u.toFun := u.smooth
+    have huSmooth : ContMDiff (MovingMassTrace.I_half n) 𝓘(ℝ, ℝ) ∞ u.toFun := u.smooth
     exact (huSmooth.comp contMDiff_snd).contMDiffOn
-  have huw : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+  have huw : ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => (u + w p.1).toFun p.2)
       (D.regular ×ˢ (Set.univ : Set M)) := by
-    change ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+    change ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u.toFun p.2 + (w p.1).toFun p.2)
       (D.regular ×ˢ (Set.univ : Set M))
     exact hu.add hw
@@ -185,10 +190,10 @@ private theorem continuousOn_inner_smoothMul_volumeDensity
   rw [smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet]
 
 theorem smoothMulH1ComplDirichlet_volumeDensity_aestronglyMeasurable
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := MovingMassTrace.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := MovingMassTrace.I_half n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (u : H1ComplDirichlet q) :
     AEStronglyMeasurable (fun t : ℝ =>
@@ -233,31 +238,31 @@ theorem smoothMulH1ComplDirichlet_volumeDensity_aestronglyMeasurable
   exact (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).symm_apply_apply _
 
 theorem exists_uniform_norm_smoothMulH1ComplDirichlet_volumeDensity
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := MovingMassTrace.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := MovingMassTrace.I_half n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc (0 : ℝ) T,
       ‖smoothMulH1ComplDirichlet q
         (riemannianVolumeDensitySmoothMap q (G.metric t))‖ ≤
           Real.sqrt (3 * C) := by
-  have hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+  have hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => riemannianVolumeDensity q (G.metric p.1) p.2)
       (D.regular ×ˢ (Set.univ : Set M)) :=
     riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn
-      (I := I_half n) hG q
+      (I := MovingMassTrace.I_half n) hG q
   have hgram : ∀ (α : M)
       (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (I := I_half n) q α p.2 i j)
+      ContMDiffOn (𝓘(ℝ, ℝ).prod (MovingMassTrace.I_half n)) 𝓘(ℝ, ℝ) ∞
+        (fun p : ℝ × M => chartGramMatrix (I := MovingMassTrace.I_half n) q α p.2 i j)
         (D.regular ×ˢ
           (trivializationAt (EuclideanSpace ℝ (Fin n))
-            (TangentSpace (I_half n)) α).baseSet) := by
+            (TangentSpace (MovingMassTrace.I_half n)) α).baseSet) := by
     intro α i j
-    exact (chartGramMatrix_entry_contMDiffOn (I := I_half n) q α i j).comp
+    exact (chartGramMatrix_entry_contMDiffOn (I := MovingMassTrace.I_half n) q α i j).comp
       contMDiffOn_snd (fun p hp => hp.2)
-  have hgrad := gradSq_joint (I := I_half n) (fun _ : ℝ => q)
+  have hgrad := gradSq_joint (I := MovingMassTrace.I_half n) (fun _ : ℝ => q)
     D.regular_isOpen hgram
     (fun t x => riemannianVolumeDensity q (G.metric t) x) hρ
   let K : Set (ℝ × M) := Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)
@@ -267,9 +272,9 @@ theorem exists_uniform_norm_smoothMulH1ComplDirichlet_volumeDensity
     (hρ.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)).pow 2
   have hgradK : ContinuousOn (fun p : ℝ × M =>
       q.inner p.2
-        (gradientFun (I := I_half n) q
+        (gradientFun (I := MovingMassTrace.I_half n) q
           (riemannianVolumeDensity q (G.metric p.1)) p.2)
-        (gradientFun (I := I_half n) q
+        (gradientFun (I := MovingMassTrace.I_half n) q
           (riemannianVolumeDensity q (G.metric p.1)) p.2)) K :=
     hgrad.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
   obtain ⟨Cρ, hCρ⟩ := hK.exists_bound_of_continuousOn hρsq
@@ -289,19 +294,19 @@ theorem exists_uniform_norm_smoothMulH1ComplDirichlet_volumeDensity
   · intro x
     have hbound := hCgrad (t, x) ⟨ht, Set.mem_univ x⟩
     have hnonneg : 0 ≤ q.inner x
-        (gradientFun (I := I_half n) q
+        (gradientFun (I := MovingMassTrace.I_half n) q
           (riemannianVolumeDensity q (G.metric t)) x)
-        (gradientFun (I := I_half n) q
+        (gradientFun (I := MovingMassTrace.I_half n) q
           (riemannianVolumeDensity q (G.metric t)) x) :=
       WithBoundary.SmoothRiemannianMetric_inner_self_nonneg q x _
     rw [Real.norm_eq_abs, abs_of_nonneg hnonneg] at hbound
     exact hbound.trans ((le_max_right Cρ Cgrad).trans (le_max_right 0 _))
 
 theorem exists_timeL2_smoothMulH1ComplDirichlet_volumeDensity
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := MovingMassTrace.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := MovingMassTrace.I_half n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (u : timeL2 (H1ComplDirichlet q) T) :
     ∃ w : timeL2 (H1ComplDirichlet q) T,
@@ -321,17 +326,17 @@ theorem exists_timeL2_smoothMulH1ComplDirichlet_volumeDensity
     A hA hC u
 
 theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (MovingMassTrace.I_half n) M)
     {T Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (MovingMassTrace.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (g t).inner x v v ∧
           (g t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
+      riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) (g t) ≤
+        Cv • riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T)
     (u v : H1ComplDirichlet q) :
     dirichletMassComplOnIcc g hCg hequiv Cv hCv0 hCvtop hvol t u v =
@@ -340,16 +345,16 @@ theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
           (smoothMulH1ComplDirichlet q
             (riemannianVolumeDensitySmoothMap q (g t)) u))
         (H1ComplDirichletToLp q v) := by
-  let ρ : C^∞⟮I_half n, M; ℝ⟯ := riemannianVolumeDensitySmoothMap q (g t)
+  let ρ : C^∞⟮MovingMassTrace.I_half n, M; ℝ⟯ := riemannianVolumeDensitySmoothMap q (g t)
   let A : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q := smoothMulH1ComplDirichlet q ρ
-  have hselfEquiv : ∀ x : M, ∀ z : TangentSpace (I_half n) x,
+  have hselfEquiv : ∀ x : M, ∀ z : TangentSpace (MovingMassTrace.I_half n) x,
       (1 : ℝ)⁻¹ * q.inner x z z ≤ q.inner x z z ∧
         q.inner x z z ≤ (1 : ℝ) * q.inner x z z := by
     intro x z
     simp only [inv_one, one_mul, le_refl, and_self]
   have hselfVol :
-      riemannianVolumeMeasure (I := I_half n) (M := M) q ≤
-        (1 : ℝ≥0∞) • riemannianVolumeMeasure (I := I_half n) (M := M) q := by
+      riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q ≤
+        (1 : ℝ≥0∞) • riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q := by
     simp only [one_smul, le_refl]
   let mass : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
     dirichletMassComplOnIcc g hCg hequiv Cv hCv0 hCvtop hvol t
@@ -379,7 +384,7 @@ theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
     rw [dirichletMassCompl_apply_smooth]
     unfold dirichletMass
     rw [integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul
-      (I := I_half n) q (g t)]
+      (I := MovingMassTrace.I_half n) q (g t)]
     apply integral_congr_ae
     filter_upwards [] with x
     rw [smul_eq_mul, smoothScalarDirichletMul_toFun]
@@ -400,17 +405,17 @@ theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
     1 one_ne_zero ENNReal.one_ne_top hselfVol (A u) v
 
 theorem dirichletMassComplOnIcc_riesz_eq_resolvent_smoothMul_volumeDensity
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (MovingMassTrace.I_half n) M)
     {T Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (MovingMassTrace.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (g t).inner x v v ∧
           (g t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
+      riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) (g t) ≤
+        Cv • riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T)
     (u : H1ComplDirichlet q) :
     (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).symm
@@ -429,23 +434,23 @@ theorem dirichletMassComplOnIcc_riesz_eq_resolvent_smoothMul_volumeDensity
     real_inner_comm]
 
 theorem dirichletMassLp_riesz_eq_resolvent_smoothMul_volumeDensity
-    {q h : SmoothRiemannianMetric (I_half n) M}
+    {q h : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q)
     (f : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+      (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q)) :
     (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).symm
         ((dirichletMassLp h Cv hCvtop hvol f).comp
           (H1ComplDirichletToLp q)) =
       resolventDirichlet q
         (smoothMulLp q (riemannianVolumeDensitySmoothMap q h) f) := by
-  let ρ : C^∞⟮I_half n, M; ℝ⟯ := riemannianVolumeDensitySmoothMap q h
-  let B : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) →L[ℝ] ℝ :=
+  let ρ : C^∞⟮MovingMassTrace.I_half n, M; ℝ⟯ := riemannianVolumeDensitySmoothMap q h
+  let B : Lp ℝ 2 (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q) →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q) →L[ℝ] ℝ :=
     dirichletMassLp h Cv hCvtop hvol
-  let S : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
+  let S : Lp ℝ 2 (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q) →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q) :=
     smoothMulLp q ρ
   have hsmooth (u₀ : SmoothScalarDirichlet q) :
       (fun v => B (smoothToLpDirichlet q u₀) (H1ComplDirichletToLp q v)) =
@@ -469,7 +474,7 @@ theorem dirichletMassLp_riesz_eq_resolvent_smoothMul_volumeDensity
     rw [MeasureTheory.L2.inner_def]
     unfold dirichletMass
     rw [integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul
-      (I := I_half n) q h]
+      (I := MovingMassTrace.I_half n) q h]
     apply integral_congr_ae
     have hu := MemLp.coeFn_toLp u₀.memLp_two
     have hv := MemLp.coeFn_toLp v₀.memLp_two
@@ -506,9 +511,9 @@ theorem dirichletMassLp_riesz_eq_resolvent_smoothMul_volumeDensity
     resolventDirichlet_inner_eq_lpFunctional]
 
 private theorem smoothMulLp_volumeDensity_swap_apply
-    (q h k : SmoothRiemannianMetric (I_half n) M)
+    (q h k : SmoothRiemannianMetric (MovingMassTrace.I_half n) M)
     (f : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+      (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q)) :
     smoothMulLp q (riemannianVolumeDensitySmoothMap h k)
         (smoothMulLp q (riemannianVolumeDensitySmoothMap k h) f) = f := by
   rw [← ContinuousLinearMap.comp_apply, smoothMulLp_mul]
@@ -521,15 +526,15 @@ private theorem smoothMulLp_volumeDensity_swap_apply
   rw [hmul, smoothMulLp_one, ContinuousLinearMap.id_apply]
 
 theorem exists_continuous_l2_representative_of_volumeDensity_mass_timeH1
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := MovingMassTrace.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := MovingMassTrace.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (u : timeL2 (H1ComplDirichlet q) T)
     (w : timeH1 (H1ComplDirichlet q) T)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q))
+      (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q))
     (hmass : (fun t => resolventDirichlet q
       (H1ComplDirichletToLp q
         (smoothMulH1ComplDirichlet q
@@ -538,7 +543,7 @@ theorem exists_continuous_l2_representative_of_volumeDensity_mass_timeH1
     (hinit : w.initial = resolventDirichlet q
       (smoothMulLp q (riemannianVolumeDensitySmoothMap q (G.metric 0)) f₀)) :
     ∃ U : ℝ → Lp ℝ 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) q),
+        (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q),
       ContinuousOn U (Icc (0 : ℝ) T) ∧
       (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
       U 0 = f₀ ∧
@@ -567,10 +572,10 @@ theorem exists_continuous_l2_representative_of_volumeDensity_mass_timeH1
         (smoothMulLp q
           (riemannianVolumeDensitySmoothMap q (G.metric 0)) f₀)
         hmassz hinit
-  let σ : ℝ → C^∞⟮I_half n, M; ℝ⟯ := fun t =>
+  let σ : ℝ → C^∞⟮MovingMassTrace.I_half n, M; ℝ⟯ := fun t =>
     riemannianVolumeDensitySmoothMap (G.metric t) q
   let U : ℝ → Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q) := fun t =>
+      (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q) := fun t =>
     smoothMulLp q (σ t) (V t)
   have hσ : ContinuousOn (fun p : ℝ × M => σ p.1 p.2)
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) := by
@@ -605,41 +610,41 @@ theorem exists_continuous_l2_representative_of_volumeDensity_mass_timeH1
   rw [ht]
 
 theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_mass_energy
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := MovingMassTrace.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := MovingMassTrace.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮MovingMassTrace.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (MovingMassTrace.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (MovingMassTrace.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := MovingMassTrace.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u) :
     ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞,
       ∃ hCg : 1 ≤ Cg,
       ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-        ∀ v : TangentSpace (I_half n) x,
+        ∀ v : TangentSpace (MovingMassTrace.I_half n) x,
           Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
             (G.metric t).inner x v v ≤ Cg * q.inner x v v,
       ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
       ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-        riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-          Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q,
+        riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) (G.metric t) ≤
+          Cv • riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q,
       ∃ U : ℝ → Lp ℝ 2
-          (riemannianVolumeMeasure (I := I_half n) (M := M) q),
+          (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q),
         ContinuousOn U (Icc (0 : ℝ) T) ∧
         (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
         U 0 = f₀ ∧
@@ -691,31 +696,31 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_mass_en
   rfl
 
 theorem IsWeakEvolutionSolution.exists_continuous_l2_representative
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := MovingMassTrace.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := MovingMassTrace.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮MovingMassTrace.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (MovingMassTrace.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (MovingMassTrace.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := MovingMassTrace.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u) :
     ∃ U : ℝ → Lp ℝ 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) q),
+        (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q),
       ContinuousOn U (Icc (0 : ℝ) T) ∧
       (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
       U 0 = f₀ := by
@@ -724,38 +729,38 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative
   exact ⟨U, hUcont, hUae, hUzero⟩
 
 theorem IsWeakEvolutionSolution.integrable_volumeDensity_energy
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := MovingMassTrace.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := MovingMassTrace.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮MovingMassTrace.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (MovingMassTrace.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (MovingMassTrace.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := MovingMassTrace.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (MovingMassTrace.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
           (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q) :
+      riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := MovingMassTrace.I_half n) (M := M) q) :
     Integrable (fun t => 2 * (
       dirichletMassVariationComplOnIco hG hreg Bv htrace
         hCg hequiv Cv hCv0 hCvtop hvol t (u t)

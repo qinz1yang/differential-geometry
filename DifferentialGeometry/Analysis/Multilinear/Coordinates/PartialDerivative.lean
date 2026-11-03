@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+
+@[expose] public section
 
 noncomputable section
 

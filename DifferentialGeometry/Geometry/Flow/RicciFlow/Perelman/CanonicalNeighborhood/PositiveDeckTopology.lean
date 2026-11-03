@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.DeckCovering
-import DifferentialGeometry.Topology.FundamentalGroup.RealProjective
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.DeckCovering
+public import DifferentialGeometry.Topology.FundamentalGroup.RealProjective
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Complemented
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
-import DifferentialGeometry.Analysis.Sobolev.DifferenceQuotient.WeakDerivativeExistence
+module
+
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+public import DifferentialGeometry.Analysis.Sobolev.DifferenceQuotient.WeakDerivativeExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +18,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private local instance : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
+local instance CutoffWeakLimit.instMeasurableSpaceEuclideanSpaceRealFin_differentialGeometry : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
 
 theorem hasWeakPartialDeriv_of_cutoff_diffQuot_uniform_bound
     {Ω Ω₀ : Set E} (hΩ : IsOpen Ω) (hΩ₀ : IsOpen Ω₀)

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
+
+@[expose] public section
 
 noncomputable section
 

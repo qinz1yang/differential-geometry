@@ -1,13 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Topology.MetricSpace.ProperSpace.Real
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
-import DifferentialGeometry.Topology.Embedding.ParaboloidCap
-import DifferentialGeometry.Topology.Embedding.ParaboloidComponent
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Topology.MetricSpace.ProperSpace.Real
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
+public import DifferentialGeometry.Topology.Embedding.ParaboloidComponent
+public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
+
+@[expose] public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

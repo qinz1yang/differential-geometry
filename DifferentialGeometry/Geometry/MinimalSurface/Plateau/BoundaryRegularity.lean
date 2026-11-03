@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.ModelImmersion
-import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ModelImmersion
+public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,11 +14,11 @@ open scoped Manifold ContDiff
 
 namespace EuclideanHalfSpace
 
-private def tangentialShift (n : ℕ) (v : EuclideanSpace ℝ (Fin (n + 1)))
+def tangentialShift (n : ℕ) (v : EuclideanSpace ℝ (Fin (n + 1)))
     (hv : v 0 = 0) (x : EuclideanHalfSpace (n + 1)) : EuclideanHalfSpace (n + 1) :=
   ⟨x.val + v, by change 0 ≤ x.val 0 + v 0; rw [hv, add_zero]; exact x.property⟩
 
-private theorem tangentialShift_contMDiff (n : ℕ)
+theorem tangentialShift_contMDiff (n : ℕ)
     (v : EuclideanSpace ℝ (Fin (n + 1))) (hv : v 0 = 0) :
     ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) ∞ (tangentialShift n v hv) := by
   apply (ContMDiff.iff_comp_isImmersion ((𝓡∂ (n + 1)).isImmersion_coe ∞)).mpr

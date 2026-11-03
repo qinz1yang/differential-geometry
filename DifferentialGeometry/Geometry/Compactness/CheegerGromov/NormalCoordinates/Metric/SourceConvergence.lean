@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
-import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+
+@[expose] public section
 
 section
 

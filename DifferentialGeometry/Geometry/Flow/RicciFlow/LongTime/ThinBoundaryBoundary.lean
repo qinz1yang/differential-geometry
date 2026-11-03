@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

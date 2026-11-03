@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChartAtlasPartitionOfUnityDerivativeBound
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChartAtlasPartitionOfUnityDerivativeBound
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

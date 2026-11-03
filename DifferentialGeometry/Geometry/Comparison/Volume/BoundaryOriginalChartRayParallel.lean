@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelAlign
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelAlign
+
+@[expose] public section
 
 set_option autoImplicit false
 

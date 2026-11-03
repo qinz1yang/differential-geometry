@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+
+@[expose] public section
 
 open Set
 

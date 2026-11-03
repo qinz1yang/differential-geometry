@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
+public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

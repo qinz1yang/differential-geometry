@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Analysis.Calculus.CriticalHolder
-import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Analysis.Calculus.CriticalHolder
+public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric MeasureTheory Filter

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

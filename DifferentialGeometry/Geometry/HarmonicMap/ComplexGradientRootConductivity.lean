@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Analysis.Complex.NormalizedGradient
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
-import DifferentialGeometry.Analysis.Calculus.Taylor
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

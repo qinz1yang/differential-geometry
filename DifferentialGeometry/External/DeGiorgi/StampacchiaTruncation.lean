@@ -1,7 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.Common
-import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Common
+public import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 /-!
 # Chapter 02: Stampacchia

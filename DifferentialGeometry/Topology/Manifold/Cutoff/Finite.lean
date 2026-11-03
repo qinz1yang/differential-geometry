@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

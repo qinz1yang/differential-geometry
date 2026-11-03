@@ -1,6 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
-import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,15 +18,15 @@ namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+local instance TraceNormalizedOperator.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+abbrev TraceNormalizedOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
 def traceNormalizedCurvatureOperatorMatrixAt (g : SmoothRiemannianMetric I M)
     (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) : Matrix (Fin 3) (Fin 3) ℝ :=
   (2 : ℝ) • curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt g x)
 
 def traceNormalizedCurvatureOperatorAt (g : SmoothRiemannianMetric I M)
-    (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) : E3 →L[ℝ] E3 :=
+    (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) : TraceNormalizedOperator.E3 →L[ℝ] TraceNormalizedOperator.E3 :=
   (traceNormalizedCurvatureOperatorMatrixAt g x B).toEuclideanLin.toContinuousLinearMap
 
 theorem traceNormalizedCurvatureOperatorMatrixAt_apply (g : SmoothRiemannianMetric I M)
@@ -31,7 +36,7 @@ theorem traceNormalizedCurvatureOperatorMatrixAt_apply (g : SmoothRiemannianMetr
         (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1) := rfl
 
 theorem traceNormalizedCurvatureOperatorAt_apply (g : SmoothRiemannianMetric I M)
-    (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (v : E3) :
+    (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (v : TraceNormalizedOperator.E3) :
     traceNormalizedCurvatureOperatorAt g x B v =
       (2 : ℝ) • (curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt g x)).toEuclideanLin v := by
   change Matrix.toEuclideanLin ((2 : ℝ) • _) v = _
@@ -48,7 +53,7 @@ theorem traceNormalizedCurvatureOperatorAt_isSelfAdjoint (g : SmoothRiemannianMe
       (by simp : IsSelfAdjoint (2 : ℝ)))
 
 theorem traceNormalizedCurvatureOperatorAt_inner_self (g : SmoothRiemannianMetric I M)
-    (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (v : E3) :
+    (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (v : TraceNormalizedOperator.E3) :
     ⟪traceNormalizedCurvatureOperatorAt g x B v, v⟫_ℝ =
       2 * ∑ i : Fin 3, ∑ j : Fin 3, v i * v j *
         metricRm04StandardAt g x (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
@@ -60,7 +65,7 @@ theorem traceNormalizedCurvatureOperatorAt_inner_self (g : SmoothRiemannianMetri
 
 private theorem rayleigh_lower (g : SmoothRiemannianMetric I M)
     (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (v : E3) :
+    (v : TraceNormalizedOperator.E3) :
     2 * orderedSectionalCurvaturesAt x B (metricAlgebraicCurvatureTensorAt g x) 2 * ‖v‖ ^ 2 ≤
       ⟪traceNormalizedCurvatureOperatorAt g x B v, v⟫_ℝ := by
   have h := curvatureOperatorMatrixAt_rayleigh_lower x B
@@ -75,13 +80,13 @@ private theorem rayleigh_lower (g : SmoothRiemannianMetric I M)
 
 private theorem exists_minimizing_vector (g : SmoothRiemannianMetric I M)
     (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) :
-    ∃ v : E3, ‖v‖ = 1 ∧ traceNormalizedCurvatureOperatorAt g x B v =
+    ∃ v : TraceNormalizedOperator.E3, ‖v‖ = 1 ∧ traceNormalizedCurvatureOperatorAt g x B v =
       (2 * orderedSectionalCurvaturesAt x B (metricAlgebraicCurvatureTensorAt g x) 2) • v := by
   let A := curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt g x)
   let hA := curvatureOperatorMatrixAt_isHermitian x B (metricAlgebraicCurvatureTensorAt g x)
-  let T : E3 →ₗ[ℝ] E3 := A.toEuclideanLin
+  let T : TraceNormalizedOperator.E3 →ₗ[ℝ] TraceNormalizedOperator.E3 := A.toEuclideanLin
   let hT : T.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
-  let hn : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace
+  let hn : Module.finrank ℝ TraceNormalizedOperator.E3 = 3 := finrank_euclideanSpace
   let b := hT.eigenvectorBasis hn
   refine ⟨b 2, b.orthonormal.1 2, ?_⟩
   rw [traceNormalizedCurvatureOperatorAt_apply]
@@ -93,7 +98,7 @@ theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt
     (g : SmoothRiemannianMetric I M) (x : M)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (hB : OrthonormalBasisAt g x B) :
-    (⨅ v : {v : E3 // v ≠ 0}, (traceNormalizedCurvatureOperatorAt g x B).rayleighQuotient v) =
+    (⨅ v : {v : TraceNormalizedOperator.E3 // v ≠ 0}, (traceNormalizedCurvatureOperatorAt g x B).rayleighQuotient v) =
       2 * leastCurvatureOperatorEigenvalueAt g x (metricAlgebraicCurvatureTensorAt g x) := by
   rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin g x B hB]
   obtain ⟨v, hv, heig⟩ := exists_minimizing_vector g x B
@@ -119,8 +124,8 @@ theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt_basis_independent
     (g : SmoothRiemannianMetric I M) (x : M)
     (B C : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (hB : OrthonormalBasisAt g x B) (hC : OrthonormalBasisAt g x C) :
-    (⨅ v : {v : E3 // v ≠ 0}, (traceNormalizedCurvatureOperatorAt g x B).rayleighQuotient v) =
-      ⨅ v : {v : E3 // v ≠ 0}, (traceNormalizedCurvatureOperatorAt g x C).rayleighQuotient v := by
+    (⨅ v : {v : TraceNormalizedOperator.E3 // v ≠ 0}, (traceNormalizedCurvatureOperatorAt g x B).rayleighQuotient v) =
+      ⨅ v : {v : TraceNormalizedOperator.E3 // v ≠ 0}, (traceNormalizedCurvatureOperatorAt g x C).rayleighQuotient v := by
   rw [iInf_rayleigh_traceNormalizedCurvatureOperatorAt g x B hB,
     iInf_rayleigh_traceNormalizedCurvatureOperatorAt g x C hC]
 

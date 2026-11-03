@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Topology.MetricSpace.Holder
-import DifferentialGeometry.Analysis.Integration.Integral.HalfPlaneLaplacian
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Topology.MetricSpace.Holder
+public import DifferentialGeometry.Analysis.Integration.Integral.HalfPlaneLaplacian
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter InnerProductSpace

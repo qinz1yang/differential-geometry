@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+
+@[expose] public section
 
 noncomputable section
 

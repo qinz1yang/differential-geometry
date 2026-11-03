@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
-import DifferentialGeometry.Geometry.Connection.TensorNabla.AlongCurve
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.AlongCurve
+
+@[expose] public section
 
 noncomputable section
 

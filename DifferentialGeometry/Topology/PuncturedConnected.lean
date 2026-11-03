@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Piecewise
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Topology.Separation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

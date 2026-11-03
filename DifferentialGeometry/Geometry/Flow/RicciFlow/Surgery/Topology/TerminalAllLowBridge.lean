@@ -1,7 +1,10 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalConnectedCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalConnectedCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

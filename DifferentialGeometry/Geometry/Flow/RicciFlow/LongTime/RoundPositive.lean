@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
-import DifferentialGeometry.Geometry.Curvature.CanonicalCurvaturePerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalScalingTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
+public import DifferentialGeometry.Geometry.Curvature.CanonicalCurvaturePerturbation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalScalingTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

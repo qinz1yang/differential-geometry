@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+public import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+@[expose] public section
 
 set_option autoImplicit false
 

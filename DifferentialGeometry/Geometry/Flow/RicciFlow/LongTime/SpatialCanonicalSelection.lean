@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
-import DifferentialGeometry.Topology.Sequences.Subsequence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
+public import DifferentialGeometry.Topology.Sequences.Subsequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

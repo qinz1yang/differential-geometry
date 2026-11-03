@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
+
+@[expose] public section
 
 open Set
 

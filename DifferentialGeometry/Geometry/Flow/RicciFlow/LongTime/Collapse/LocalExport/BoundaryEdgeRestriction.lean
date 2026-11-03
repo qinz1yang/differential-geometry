@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimFacePartition
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelJoint
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsOfRim
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsOfRim
+
+@[expose] public section
 
 set_option autoImplicit false
 

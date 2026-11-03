@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets.CovariantJetBounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets.CovariantJetBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Jets.CovariantDerivativeChartPeeling
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis.Elliptic

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
+
+@[expose] public section
 
 set_option autoImplicit false
 

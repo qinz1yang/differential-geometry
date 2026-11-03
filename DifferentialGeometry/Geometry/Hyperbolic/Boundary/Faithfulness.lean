@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFaithfulness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFaithfulness
+
+@[expose] public section
 
 noncomputable section
 

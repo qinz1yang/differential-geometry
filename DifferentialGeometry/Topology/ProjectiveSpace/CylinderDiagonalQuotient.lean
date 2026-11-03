@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
-import DifferentialGeometry.Topology.Quotient.OpenMap
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
+public import DifferentialGeometry.Topology.Quotient.OpenMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

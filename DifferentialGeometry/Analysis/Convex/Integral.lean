@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

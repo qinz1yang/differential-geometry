@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

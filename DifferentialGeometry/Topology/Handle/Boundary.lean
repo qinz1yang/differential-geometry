@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Topology.Constructions
-import DifferentialGeometry.Topology.Handle.Defs
+module
+
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Topology.Constructions
+public import DifferentialGeometry.Topology.Handle.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyTorsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 

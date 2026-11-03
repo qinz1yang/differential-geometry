@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import Mathlib.Data.Nat.Nth
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeThinKite
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Data.Nat.Nth
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeThinKite
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
+
+@[expose] public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

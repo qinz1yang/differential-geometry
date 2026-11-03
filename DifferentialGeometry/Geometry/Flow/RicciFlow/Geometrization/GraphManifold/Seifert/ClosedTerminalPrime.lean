@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CentrePrime
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometryDispatch
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrime
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CentrePrime
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometryDispatch
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrime
+
+@[expose] public section
 
 set_option autoImplicit false
 

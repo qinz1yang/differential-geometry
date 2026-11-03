@@ -1,6 +1,49 @@
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,20 +52,20 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+abbrev ModelWindow.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : Fact (Module.finrank ℝ ModelWindow.E3 = 2 + 1) := ⟨by simp⟩
+local instance ModelWindow.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace ModelWindow.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance ModelWindow.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance ModelWindow.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
-def modelWindow (R : ℝ) : Opens E3 :=
+def modelWindow (R : ℝ) : Opens ModelWindow.E3 :=
   ⟨{x | ‖x‖ < R}, isOpen_lt continuous_norm continuous_const⟩
 
 theorem modelWindow_eq_intrinsic (R : ℝ) :
-    (modelWindow R : Set E3) = {x | (riemannianEDistOf metric 0 x).toReal < R} := by
+    (modelWindow R : Set ModelWindow.E3) = {x | (riemannianEDistOf metric 0 x).toReal < R} := by
   ext x
   change ‖x‖ < R ↔ (riemannianEDistOf metric 0 x).toReal < R
   rw [distance_zero]
@@ -41,11 +84,11 @@ theorem modelWindowMap_realization {R B : ℝ} (hB : 0 < B) (hfit : R ≤ transi
       Opens.inclusion (modelWindow_le_insertionBall hfit) x :=
   (radialCapAttachmentDiffeomorph transitionEnd_pos hB).apply_symm_apply _
 
-private theorem restrictedChart_mem_maximalAtlas (U : Opens E3) (hU : Nonempty U)
-    (e : OpenPartialHomeomorph E3 E3) (he : e ∈ maximalAtlas (𝓡 3) ∞ E3) :
+private theorem restrictedChart_mem_maximalAtlas (U : Opens ModelWindow.E3) (hU : Nonempty U)
+    (e : OpenPartialHomeomorph ModelWindow.E3 ModelWindow.E3) (he : e ∈ maximalAtlas (𝓡 3) ∞ ModelWindow.E3) :
     e.subtypeRestr hU ∈ maximalAtlas (𝓡 3) ∞ U := by
   apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
-  · change ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e ∘ (Subtype.val : U → E3))
+  · change ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e ∘ (Subtype.val : U → ModelWindow.E3))
       (e.subtypeRestr hU).source
     exact (contMDiffOn_of_mem_maximalAtlas he).comp
       (contMDiff_subtype_val (U := U)).contMDiffOn
@@ -60,8 +103,8 @@ private theorem restrictedChart_mem_maximalAtlas (U : Opens E3) (hU : Nonempty U
 private theorem smoothEmbedding_into_open
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    (U : Opens E3) (f : M → U)
-    (hf : IsSmoothEmbedding I (𝓡 3) ∞ (fun x => (f x : E3))) :
+    (U : Opens ModelWindow.E3) (f : M → U)
+    (hf : IsSmoothEmbedding I (𝓡 3) ∞ (fun x => (f x : ModelWindow.E3))) :
     IsSmoothEmbedding I (𝓡 3) ∞ f := by
   refine ⟨?_, (_root_.Topology.IsEmbedding.subtypeVal.of_comp_iff).mp hf.isEmbedding⟩
   obtain ⟨F, hF, hF', hfimm⟩ := hf.isImmersion
@@ -152,7 +195,7 @@ theorem modelWindowMap_isLocalDiffeomorph {R B : ℝ} (hB : 0 < B)
   · rfl
 
 theorem modelWindowMap_agrees_cap {R B : ℝ} (hB : 0 < B) (hfit : R ≤ transitionEnd + B)
-    (x : {x : E3 // ‖x‖ ≤ transitionEnd}) (hx : ‖x.val‖ < R) :
+    (x : {x : ModelWindow.E3 // ‖x‖ ≤ transitionEnd}) (hx : ‖x.val‖ < R) :
     modelWindowMap hB hfit ⟨x.val, hx⟩ =
       adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x := by
   apply (radialCapAttachmentDiffeomorph transitionEnd_pos hB).injective
@@ -243,7 +286,7 @@ theorem normalizedDatum_modelWindowPullback
   rw [d.positiveSideInsertionMetric_normalization]
   exact modelWindowPullback_insertedQuotientMetric hA hAB _ _ hfit
 
-private local instance (O : Opens E3) : SigmaCompactSpace O :=
+private local instance (O : Opens ModelWindow.E3) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
 

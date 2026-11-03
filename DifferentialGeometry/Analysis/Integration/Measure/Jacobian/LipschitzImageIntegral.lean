@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+
+@[expose] public section
 
 open Filter Set
 open scoped ENNReal

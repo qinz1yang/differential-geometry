@@ -1,5 +1,9 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.Connected.Separation
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.Connected.Separation
+
+@[expose] public section
 
 open Set
 

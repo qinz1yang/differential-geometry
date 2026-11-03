@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContribution
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContribution
+
+@[expose] public section
 
 set_option autoImplicit false
 

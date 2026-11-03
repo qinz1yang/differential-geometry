@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurveAlternating
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+module
+
+public import DifferentialGeometry.Geometry.Connection.AlongCurveAlternating
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,22 +35,22 @@ theorem parallelTransportSectionOnIcc_derivAlongWithin
     BoundarylessManifold.isInteriorPoint]
   exact parallelTransportSectionOnIcc_covDerivAlong g γ hγ hL v₀ ht
 
-private instance tangentT2Space (x : M) : T2Space (TangentSpace I x) :=
+instance tangentT2Space (x : M) : T2Space (TangentSpace I x) :=
   FiberBundle.t2Space E (TangentSpace I) x
 
-private instance tangentFiberBundle : FiberBundle E (TangentSpace I : M → Type _) :=
+instance tangentFiberBundle : FiberBundle E (TangentSpace I : M → Type _) :=
   TangentSpace.fiberBundle (I := I) (M := M)
 
-private instance tangentVectorBundle : VectorBundle ℝ E (TangentSpace I : M → Type _) :=
+instance tangentVectorBundle : VectorBundle ℝ E (TangentSpace I : M → Type _) :=
   TangentSpace.vectorBundle (I := I) (M := M)
 
-private instance tangentSmoothVectorBundle :
+instance tangentSmoothVectorBundle :
     ContMDiffVectorBundle ∞ E (TangentSpace I : M → Type _) I := by
   have h : IsManifold I ∞ M := inferInstance
   have : IsManifold I (∞ + 1) M := h
   exact TangentBundle.contMDiffVectorBundle (I := I) (M := M)
 
-private instance alternatingModelFiniteDimensional (k : ℕ) :
+instance Alternating.alternatingModelFiniteDimensional (k : ℕ) :
     FiniteDimensional ℝ (E [⋀^Fin k]→L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
     (Module.finBasis ℝ E)).finiteDimensional_of_finite
@@ -184,7 +188,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless]
 
-private instance alternatingModelFiniteDimensional (k : ℕ) :
+private instance Alternating.alternatingModelFiniteDimensional (k : ℕ) :
     FiniteDimensional ℝ (E [⋀^Fin k]→L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
     (Module.finBasis ℝ E)).finiteDimensional_of_finite

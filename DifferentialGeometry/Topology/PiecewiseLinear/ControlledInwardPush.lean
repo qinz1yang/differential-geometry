@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
+
+@[expose] public section
 
 open Set Topology
 

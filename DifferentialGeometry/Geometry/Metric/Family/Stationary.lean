@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+
+@[expose] public section
 
 noncomputable section
 

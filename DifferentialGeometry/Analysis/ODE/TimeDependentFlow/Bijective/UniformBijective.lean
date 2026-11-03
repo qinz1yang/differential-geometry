@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
-import DifferentialGeometry.Topology.Compactness.UniformCover
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+public import DifferentialGeometry.Topology.Compactness.UniformCover
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

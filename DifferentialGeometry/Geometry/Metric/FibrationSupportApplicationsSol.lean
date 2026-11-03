@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
-import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
-import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
+public import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
+public import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.Trace
-import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Smoothness
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Trace
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Smoothness
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Covering.DeckGroup
+module
+
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 

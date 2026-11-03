@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Variation
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan.Cancellation
-import DifferentialGeometry.Topology.Diffeomorph.Flow
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Variation
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan.Cancellation
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

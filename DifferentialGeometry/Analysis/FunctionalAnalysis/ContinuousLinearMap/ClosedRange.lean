@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Analysis.Normed.Operator.Prod
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Analysis.Normed.Operator.Prod
+
+@[expose] public section
 
 namespace ContinuousLinearMap
 

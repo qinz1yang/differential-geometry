@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Order.Interval.Set.Infinite
-import DifferentialGeometry.Topology.Morse.CriticalFinite
+module
+
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Order.Interval.Set.Infinite
+public import DifferentialGeometry.Topology.Morse.CriticalFinite
+
+@[expose] public section
 
 open Set Filter Function
 open scoped Manifold ContDiff Topology

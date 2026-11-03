@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+module
+
+public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+
+@[expose] public section
 
 noncomputable section
 

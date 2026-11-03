@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NestedBoundarySphereTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugPuncturedFactorBoundary
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NestedBoundarySphereTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugPuncturedFactorBoundary
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +15,7 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def plugSphereIndex (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
+def plugSphereIndex (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
     (hD : D.kind = .withBoundary) [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
     (K : CompactCarrier.{u}) (DK : K.Components)
     (hcut : K = C.withBoundarySum D hC hD)
@@ -20,7 +25,7 @@ private def plugSphereIndex (C D : CompactCarrier.{u}) (hC : C.kind = .withBound
   cases hcomp
   exact if right then rawBoundaryRightIndex C D hC hD else rawBoundaryLeftIndex C D hC hD
 
-private theorem plugSphereIndex_val (C D : CompactCarrier.{u})
+theorem plugSphereIndex_val (C D : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
     (K : CompactCarrier.{u}) (DK : K.Components)
@@ -45,11 +50,11 @@ variable (K0 W K1 : CompactCarrier.{u})
     (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
   (hI : d.target ⊆ W.interior)
 
-private def plugSphereLift : (SphereTwo × ℝ) ≃ₘ⟮(𝓡 2).prod (𝓘(ℝ)), sphereSignedCollarModel⟯
+def plugSphereLift : (SphereTwo × ℝ) ≃ₘ⟮(𝓡 2).prod (𝓘(ℝ)), sphereSignedCollarModel⟯
     (ClosureSphere.{u} × ℝ) :=
   (uliftDiffeomorph (I := 𝓡 2) (M := SphereTwo)).prodCongr (Diffeomorph.refl (𝓘(ℝ)) ℝ ∞)
 
-private def plugSphereLiftedChart :=
+def plugSphereLiftedChart :=
   nestedBoundarySpherePatch K0 W K1 hK0 hW hK1 hN T1 hcut1 hcomp1
     (plugSphereIndex K0 W hK0 hW T1.cutCarrier T1.components hcut1 hcomp1 true)
     (plugSphereIndex_val K0 W hK0 hW T1.cutCarrier T1.components hcut1 hcomp1 true)
@@ -153,7 +158,7 @@ variable (K0 K1 : CompactCarrier.{u}) (hK0 : K0.kind = .withBoundary)
 
 local notation "qN" => plugSphereCollarChart K0 W K1 hK0 hW hK1 hN T1 hcut1 hcomp1
   Q T2 hcut2 hcomp2 d hs hI
-private def plugSphereNestedFold (x : W.Carrier) : Q.Carrier :=
+def plugSphereNestedFold (x : W.Carrier) : Q.Carrier :=
   T2.cutMap (hcut2.symm ▸ (Sum.inl
     (T1.cutMap (hcut1.symm ▸ (Sum.inr x : (K0.withBoundarySum W hK0 hW).Carrier))) :
       (N.withBoundarySum K1 hN hK1).Carrier))

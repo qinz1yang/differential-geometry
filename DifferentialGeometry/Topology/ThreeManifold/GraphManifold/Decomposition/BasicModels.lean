@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.OnePiece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Flatten
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.OnePiece
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Flatten
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.Closure
+
+@[expose] public section
 
 noncomputable section
 

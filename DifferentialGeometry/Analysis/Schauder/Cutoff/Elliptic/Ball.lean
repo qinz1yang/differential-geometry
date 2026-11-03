@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
+
+@[expose] public section
 
 set_option autoImplicit false
 

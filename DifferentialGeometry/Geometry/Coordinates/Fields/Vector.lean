@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+
+@[expose] public section
 
 noncomputable section
 

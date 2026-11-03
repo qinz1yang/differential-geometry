@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CompactSectionalBound
-import DifferentialGeometry.Geometry.Curvature.DiskGauss
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CompactSectionalBound
+public import DifferentialGeometry.Geometry.Curvature.DiskGauss
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

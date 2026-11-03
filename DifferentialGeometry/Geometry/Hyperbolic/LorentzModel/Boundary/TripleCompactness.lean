@@ -2,9 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.VisualMetric
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Deformation
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.VisualMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Deformation
+
+@[expose] public section
 
 noncomputable section
 

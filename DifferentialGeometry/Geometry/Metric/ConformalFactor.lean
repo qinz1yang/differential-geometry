@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.FlatJoin
-import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
-import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.FlatJoin
+public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
+public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

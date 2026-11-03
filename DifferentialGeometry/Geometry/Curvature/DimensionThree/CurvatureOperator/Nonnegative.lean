@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Cone
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Cone
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

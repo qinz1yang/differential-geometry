@@ -1,7 +1,11 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.UrysohnsLemma
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquation
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.UrysohnsLemma
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquation
+
+@[expose] public section
 
 set_option autoImplicit false
 

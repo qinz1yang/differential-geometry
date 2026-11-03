@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

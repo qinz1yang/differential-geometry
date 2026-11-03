@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.EulerLagrange
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+
+@[expose] public section
 
 set_option autoImplicit false
 

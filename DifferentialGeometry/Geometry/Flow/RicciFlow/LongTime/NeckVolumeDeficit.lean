@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.VolumeTransport
-import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.BallVolume
+module
+
+public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
+public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
+public import DifferentialGeometry.Geometry.Neck.BallVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

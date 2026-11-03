@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Basic.NNReal.Defs
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Basic.NNReal.Defs
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

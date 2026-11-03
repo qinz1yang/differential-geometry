@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Embedding.Compact
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.Order.Compact
+module
+
+public import DifferentialGeometry.Topology.Embedding.Compact
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set Filter Topology
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

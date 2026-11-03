@@ -1,5 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Extrema
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Extrema
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+
+@[expose] public section
 
 set_option autoImplicit false
 

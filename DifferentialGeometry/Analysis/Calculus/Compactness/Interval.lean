@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
-import DifferentialGeometry.Analysis.Calculus.Compactness.PointwiseCompact
-import DifferentialGeometry.Topology.Equicontinuity
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
+public import DifferentialGeometry.Analysis.Calculus.Compactness.PointwiseCompact
+public import DifferentialGeometry.Topology.Equicontinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

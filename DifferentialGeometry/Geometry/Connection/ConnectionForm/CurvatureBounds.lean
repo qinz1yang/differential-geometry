@@ -1,6 +1,10 @@
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+module
+
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

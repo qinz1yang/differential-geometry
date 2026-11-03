@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.LineCoverScaleEstimate
-import DifferentialGeometry.Geometry.Neck.BufferedPatch
-import DifferentialGeometry.Geometry.Neck.CompactBand
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LineCoverScaleEstimate
+public import DifferentialGeometry.Geometry.Neck.BufferedPatch
+public import DifferentialGeometry.Geometry.Neck.CompactBand
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Topology

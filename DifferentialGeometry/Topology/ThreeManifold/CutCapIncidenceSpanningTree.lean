@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

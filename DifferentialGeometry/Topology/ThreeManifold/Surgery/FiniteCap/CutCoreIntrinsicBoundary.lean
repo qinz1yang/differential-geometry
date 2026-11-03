@@ -1,5 +1,10 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,10 +12,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev CoreBoundaryE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev CoreBoundaryIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev CoreBoundaryIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev CoreBoundaryIH := ModelProd CoreBoundaryE2 (EuclideanHalfSpace 1)
+abbrev CoreBoundaryE2 := EuclideanSpace ℝ (Fin 2)
+abbrev CoreBoundaryIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev CoreBoundaryIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CoreBoundaryIH := ModelProd CoreBoundaryE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

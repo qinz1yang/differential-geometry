@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.HomotopyExtension
-import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
-import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
+module
+
+public import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
+public import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
+
+@[expose] public section
 
 noncomputable section
 open Convexity.StdSimplex

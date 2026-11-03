@@ -1,6 +1,10 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.ScaledBallEstimates
-import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+module
+
+public import DifferentialGeometry.External.DeGiorgi.ScaledBallEstimates
+public import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+
+@[expose] public section
 
 /-!
 # Support: Iteration Constants

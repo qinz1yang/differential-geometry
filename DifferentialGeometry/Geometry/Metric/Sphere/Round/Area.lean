@@ -1,33 +1,37 @@
-import Mathlib.MeasureTheory.Constructions.HaarToSphere
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Geometry.Manifold.DerivationBundle
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import Mathlib.RingTheory.Derivation.Lie
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.GraphParametrization
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+module
+
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GraphParametrization
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -42,13 +46,13 @@ namespace DifferentialGeometry.Geometry
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+instance Area.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private instance : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
 
 variable {v : E3}
 
-private local instance : MeasurableSpace E2 := borel E2
-private local instance : BorelSpace E2 := ⟨rfl⟩
+local instance instMeasurableSpaceArea : MeasurableSpace E2 := borel E2
+local instance instBorelSpaceArea : BorelSpace E2 := ⟨rfl⟩
 
 theorem det_add_smul_vecMulVec_transpose_mulVec (B : Matrix (Fin 2) (Fin 2) ℝ)
     (c : Fin 2 → ℝ) (k : ℝ) :
@@ -192,7 +196,7 @@ theorem dIncl_mfderiv_sphereGraphParametrization (hv : ‖v‖ = 1)
     with_unfolding_all rfl
   exact hkey.trans hcomp.symm
 
-private noncomputable def graphBasisIndex : Fin (Module.finrank ℝ E2) ≃ Fin 2 :=
+noncomputable def graphBasisIndex : Fin (Module.finrank ℝ E2) ≃ Fin 2 :=
   finCongr (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2))
 
 theorem chartModelBasisTwo_apply_index (i : Fin 2) :

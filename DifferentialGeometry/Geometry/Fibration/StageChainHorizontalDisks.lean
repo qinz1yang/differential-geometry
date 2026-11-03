@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgePieces
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgePieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

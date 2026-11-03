@@ -1,16 +1,20 @@
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.Contraction
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.Tactic.Cases
-import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
+
+@[expose] public section
 
 set_option autoImplicit false
 

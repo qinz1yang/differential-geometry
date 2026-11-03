@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalHessian
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalHessian
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
+
+@[expose] public section
 
 set_option autoImplicit false
 

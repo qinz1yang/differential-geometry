@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.ConnellFromNewman
-import DifferentialGeometry.Topology.Manifold.CompatibleMetric
-import DifferentialGeometry.Topology.Manifold.SmoothStructureTransport
+module
+
+public import DifferentialGeometry.Topology.Engulfing.ConnellFromNewman
+public import DifferentialGeometry.Topology.Manifold.CompatibleMetric
+public import DifferentialGeometry.Topology.Manifold.SmoothStructureTransport
+
+@[expose] public section
 
 universe u
 

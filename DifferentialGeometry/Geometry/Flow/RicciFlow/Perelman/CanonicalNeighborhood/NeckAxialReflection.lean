@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainTransition
-import DifferentialGeometry.Geometry.Metric.CylinderAxial
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.Comparison.Naturality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainTransition
+public import DifferentialGeometry.Geometry.Metric.CylinderAxial
+public import DifferentialGeometry.Geometry.Metric.Comparison.Naturality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +19,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness
 
-private noncomputable def toGeneralMetricComparison
+noncomputable def toGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
@@ -32,7 +35,7 @@ private noncomputable def toGeneralMetricComparison
   equivalence := C.equivalence
   close := C.close
 
-private noncomputable def ofGeneralMetricComparison
+noncomputable def ofGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}

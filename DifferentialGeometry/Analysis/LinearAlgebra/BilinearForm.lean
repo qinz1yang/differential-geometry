@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 namespace LinearMap.BilinForm
 

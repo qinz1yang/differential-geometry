@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallGridTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallGridTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ namespace ObservedHistory
 private local instance stageSmoothInf (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
 
-private local instance stageSmoothOne (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+local instance stageSmoothOne (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_trace_transport2 {H : ObservedHistory.{u}} {f f' l l' : Fin (H.eventCount + 1)}

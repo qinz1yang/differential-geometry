@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
-import DifferentialGeometry.Topology.Morse.ScalarComposition
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+public import DifferentialGeometry.Topology.Morse.ScalarComposition
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

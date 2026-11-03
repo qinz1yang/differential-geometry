@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

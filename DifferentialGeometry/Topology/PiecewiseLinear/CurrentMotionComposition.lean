@@ -1,6 +1,10 @@
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+module
+
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

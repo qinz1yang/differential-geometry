@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,8 +24,8 @@ section Constant
 
 variable (E : Type uE) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance uniformCGTMeasurableE : MeasurableSpace E := borel E
-private local instance uniformCGTBorelE : BorelSpace E := ⟨rfl⟩
+local instance uniformCGTMeasurableE : MeasurableSpace E := borel E
+local instance uniformCGTBorelE : BorelSpace E := ⟨rfl⟩
 
 def cgtVolumeInjRadius (q R v : ℝ) : ℝ :=
   (R / 16) * v /
@@ -94,8 +98,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [ConnectedSpace M]
 
-private local instance uniformCGTScaleMeasurableE : MeasurableSpace E := borel E
-private local instance uniformCGTScaleBorelE : BorelSpace E := ⟨rfl⟩
+local instance uniformCGTScaleMeasurableE : MeasurableSpace E := borel E
+local instance uniformCGTScaleBorelE : BorelSpace E := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

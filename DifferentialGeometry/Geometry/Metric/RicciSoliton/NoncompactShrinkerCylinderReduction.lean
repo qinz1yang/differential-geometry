@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Topology.Covering.CylinderQuotientModels
-import DifferentialGeometry.Topology.Covering.CylindricalModel
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+module
+
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
+public import DifferentialGeometry.Topology.Covering.CylinderQuotientModels
+public import DifferentialGeometry.Topology.Covering.CylindricalModel
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +28,7 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance w5cSphereDimension :
+local instance w5cSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private noncomputable def lineMul (c : ℝ) (hc : c ≠ 0) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ :=
@@ -109,7 +113,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] [NoncompactSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-private local instance w5dManifoldOne : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance w5dManifoldOne : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 def NoncompactShrinkerCylinderClassification
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (sigma : ℝ) : Prop :=

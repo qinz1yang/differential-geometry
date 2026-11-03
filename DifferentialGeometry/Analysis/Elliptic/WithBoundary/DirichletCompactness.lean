@@ -1,11 +1,12 @@
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.EquivalenceReverse
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+module
+
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.EquivalenceReverse
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev DirichletCompactness.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -36,75 +37,75 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private lemma eLpNorm_smoothScalarDirichlet_le_norm
-    {g : SmoothRiemannianMetric (I_half n) M} (s : SmoothScalarDirichlet g) :
-    eLpNorm s.toFun 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) ≤
+    {g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M} (s : SmoothScalarDirichlet g) :
+    eLpNorm s.toFun 2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) ≤
       ENNReal.ofReal ‖s‖ := by
   have h_norm_le : ‖smoothToLpDirichlet g s‖ ≤ ‖s‖ := s.norm_smoothToLp_le
   have h_lp_norm_def :
       ‖smoothToLpDirichlet g s‖ =
         (eLpNorm s.toFun 2
-          (riemannianVolumeMeasure (I := I_half n) (M := M) g)).toReal := by
+          (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)).toReal := by
     unfold smoothToLpDirichlet
     rw [smoothToLpInterior_apply, Lp.norm_def]
     congr 1
     exact eLpNorm_congr_ae (MemLp.coeFn_toLp s.memLp_two)
   have h_finite : eLpNorm s.toFun 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) ≠ ⊤ :=
+      (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) ≠ ⊤ :=
     s.memLp_two.eLpNorm_ne_top
   have h_real : (eLpNorm s.toFun 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g)).toReal ≤ ‖s‖ := by
+      (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)).toReal ≤ ‖s‖ := by
     rw [← h_lp_norm_def]
     exact h_norm_le
   rw [show eLpNorm s.toFun 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) =
+      (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) =
       ENNReal.ofReal (eLpNorm s.toFun 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g)).toReal from
+        (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)).toReal from
     (ENNReal.ofReal_toReal h_finite).symm]
   exact ENNReal.ofReal_le_ofReal h_real
 
 lemma sqrt_g_inner_grad_smoothScalarDirichlet_memLp_two
-    {g : SmoothRiemannianMetric (I_half n) M} (s : SmoothScalarDirichlet g) :
+    {g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M} (s : SmoothScalarDirichlet g) :
     MemLp (fun x : M => Real.sqrt
         (g.inner x
-          (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-          (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)))
-      2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+          (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+          (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)))
+      2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) := by
   have : IsFiniteMeasureOnCompacts
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I_half n) (M := M) g
+      (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := DirichletCompactness.I_half n) (M := M) g
   have h_cont : Continuous (fun x : M => Real.sqrt
       (g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x))) :=
+        (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+        (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x))) :=
     Real.continuous_sqrt.comp
       (DifferentialGeometry.Geometry.Operator.WithBoundary.continuous_g_inner_gradFun_gradFun
         (M := M) g s.smooth s.smooth)
   exact h_cont.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 theorem eLpNorm_sqrt_g_inner_grad_smoothScalarDirichlet_le_norm
-    {g : SmoothRiemannianMetric (I_half n) M} (s : SmoothScalarDirichlet g) :
+    {g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M} (s : SmoothScalarDirichlet g) :
     eLpNorm (fun x : M => Real.sqrt
         (g.inner x
-          (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-          (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)))
-      2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) ≤
+          (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+          (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)))
+      2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) ≤
         ENNReal.ofReal ‖s‖ := by
   set f : M → ℝ := fun x : M => Real.sqrt
     (g.inner x
-      (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-      (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)) with hf_def
+      (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+      (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)) with hf_def
   have hf_memLp : MemLp f 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) :=
     sqrt_g_inner_grad_smoothScalarDirichlet_memLp_two s
-  set Fp : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+  set Fp : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) :=
     hf_memLp.toLp f with hFp_def
   have h_norm_sq : ‖Fp‖ ^ 2 = ∫ x, f x * f x
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+      ∂(riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) := by
     have h := real_inner_self_eq_norm_sq Fp
     rw [L2.inner_def (𝕜 := ℝ)] at h
     have hae : (fun x : M =>
         @inner ℝ _ _ ((Fp : Lp ℝ 2 _) x) ((Fp : Lp ℝ 2 _) x)) =ᵐ[
-          riemannianVolumeMeasure (I := I_half n) (M := M) g]
+          riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g]
         (fun x : M => f x * f x) := by
       filter_upwards [MemLp.coeFn_toLp hf_memLp] with x hx
       rw [hx]
@@ -113,32 +114,32 @@ theorem eLpNorm_sqrt_g_inner_grad_smoothScalarDirichlet_le_norm
     exact h.symm
   have h_f_sq : ∀ x : M, f x * f x =
       g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x) := by
+        (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+        (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x) := by
     intro x
     have h_nonneg : 0 ≤ g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x) :=
+        (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+        (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x) :=
       SmoothRiemannianMetric_inner_self_nonneg g x _
     rw [hf_def, show Real.sqrt _ * Real.sqrt _ = (Real.sqrt _) ^ 2 from (sq _).symm]
     exact Real.sq_sqrt h_nonneg
   rw [show (fun x : M => f x * f x) = fun x => g.inner x
-      (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-      (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x) from
+      (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+      (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x) from
     funext h_f_sq] at h_norm_sq
   have h_decomp : ‖s‖ ^ 2 =
       (∫ x, s.toFun x * s.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
+        ∂(riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)) +
       (∫ x, g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+        (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+        (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+        ∂(riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)) := by
     rw [s.norm_sq_eq_inner_self]
     rfl
   have h_grad_le : (∫ x, g.inner x
-      (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-      (DifferentialGeometry.Geometry.Operator.gradFun (I := I_half n) g s.toFun x)
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) ≤ ‖s‖ ^ 2 := by
+      (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+      (DifferentialGeometry.Geometry.Operator.gradFun (I := DirichletCompactness.I_half n) g s.toFun x)
+      ∂(riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)) ≤ ‖s‖ ^ 2 := by
     linarith [s.integral_mul_self_nonneg]
   have h_Fp_norm_le : ‖Fp‖ ≤ ‖s‖ := by
     have h_sq : ‖Fp‖ ^ 2 ≤ ‖s‖ ^ 2 := by
@@ -147,24 +148,24 @@ theorem eLpNorm_sqrt_g_inner_grad_smoothScalarDirichlet_le_norm
     exact (abs_le_of_sq_le_sq' h_sq (norm_nonneg _)).2
   have h_lp_norm_def : ‖Fp‖ =
       (eLpNorm f 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g)).toReal := by
+        (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)).toReal := by
     rw [hFp_def, Lp.norm_def]
     congr 1
     exact eLpNorm_congr_ae (MemLp.coeFn_toLp hf_memLp)
   have h_finite : eLpNorm f 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) ≠ ⊤ :=
+      (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) ≠ ⊤ :=
     hf_memLp.eLpNorm_ne_top
   rw [show eLpNorm f 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) =
+      (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) =
       ENNReal.ofReal (eLpNorm f 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g)).toReal from
+        (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)).toReal from
     (ENNReal.ofReal_toReal h_finite).symm]
   apply ENNReal.ofReal_le_ofReal
   rw [← h_lp_norm_def]
   exact h_Fp_norm_le
 
 theorem smoothScalarDirichlet_memWkpChart
-    {g : SmoothRiemannianMetric (I_half n) M} (s : SmoothScalarDirichlet g) :
+    {g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M} (s : SmoothScalarDirichlet g) :
     DifferentialGeometry.Analysis.Sobolev.WithBoundary.MemWkpChart
       (n := n) (M := M) 1 (2 : ℝ≥0∞) s.toFun := by
   apply DifferentialGeometry.Analysis.Sobolev.WithBoundary.MemWkpChart_of_contMDiff_AllChartsInteriorSupport
@@ -175,7 +176,7 @@ theorem smoothScalarDirichlet_memWkpChart
       (n := n) (M := M) s.interior_support
 
 theorem exists_smoothScalarDirichlet_wkpNormChart_bound
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ s : SmoothScalarDirichlet g,
         DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
@@ -191,14 +192,14 @@ theorem exists_smoothScalarDirichlet_wkpNormChart_bound
       (n := n) (M := M) s.interior_support)
   have hsum :
       eLpNorm s.toFun 2
-          (riemannianVolumeMeasure (I := I_half n) (M := M) g) +
+          (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) +
         eLpNorm (fun x : M => Real.sqrt
           (g.inner x
             (DifferentialGeometry.Geometry.Operator.gradFun
-              (I := I_half n) g s.toFun x)
+              (I := DirichletCompactness.I_half n) g s.toFun x)
             (DifferentialGeometry.Geometry.Operator.gradFun
-              (I := I_half n) g s.toFun x))) 2
-          (riemannianVolumeMeasure (I := I_half n) (M := M) g) ≤
+              (I := DirichletCompactness.I_half n) g s.toFun x))) 2
+          (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) ≤
       ENNReal.ofReal ‖s‖ + ENNReal.ofReal ‖s‖ :=
     add_le_add (eLpNorm_smoothScalarDirichlet_le_norm s)
       (eLpNorm_sqrt_g_inner_grad_smoothScalarDirichlet_le_norm s)
@@ -211,14 +212,14 @@ theorem exists_smoothScalarDirichlet_wkpNormChart_bound
   calc
     _ ≤ ENNReal.ofReal C₀ *
         (eLpNorm s.toFun 2
-            (riemannianVolumeMeasure (I := I_half n) (M := M) g) +
+            (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) +
           eLpNorm (fun x : M => Real.sqrt
             (g.inner x
               (DifferentialGeometry.Geometry.Operator.gradFun
-                (I := I_half n) g s.toFun x)
+                (I := DirichletCompactness.I_half n) g s.toFun x)
               (DifferentialGeometry.Geometry.Operator.gradFun
-                (I := I_half n) g s.toFun x))) 2
-            (riemannianVolumeMeasure (I := I_half n) (M := M) g)) := hC
+                (I := DirichletCompactness.I_half n) g s.toFun x))) 2
+            (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)) := hC
     _ ≤ ENNReal.ofReal C₀ * ENNReal.ofReal (2 * ‖s‖) :=
       mul_le_mul_of_nonneg_left hsum (by positivity)
     _ = ENNReal.ofReal (2 * C₀) * ENNReal.ofReal ‖s‖ := by
@@ -236,7 +237,7 @@ abbrev H1ComplDirichletChartWkp
   UniformSpace.Completion (DirichletChartWkp (n := n) (M := M))
 
 noncomputable def smoothToDirichletChartWkpLin
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     SmoothScalarDirichlet g →ₗ[ℝ] DirichletChartWkp (n := n) (M := M) :=
   { toFun := fun s =>
       ⟨s.toFun, smoothScalarDirichlet_memWkpChart (n := n) (M := M) s⟩
@@ -250,7 +251,7 @@ noncomputable def smoothToDirichletChartWkpLin
       rfl }
 
 theorem smoothToDirichletChartWkpLin_norm_le
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ s : SmoothScalarDirichlet g,
       ‖smoothToDirichletChartWkpLin (n := n) (M := M) g s‖ ≤ C * ‖s‖ := by
   obtain ⟨C, hC_nonneg, hC_bound⟩ :=
@@ -267,7 +268,7 @@ theorem smoothToDirichletChartWkpLin_norm_le
   simpa [ENNReal.toReal_ofReal hC_nonneg] using h_toReal
 
 noncomputable def smoothToDirichletChartWkp
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     SmoothScalarDirichlet g →L[ℝ] DirichletChartWkp (n := n) (M := M) := by
   classical
   let h := smoothToDirichletChartWkpLin_norm_le (n := n) (M := M) g
@@ -275,7 +276,7 @@ noncomputable def smoothToDirichletChartWkp
     (Classical.choose h) (Classical.choose_spec h).2
 
 noncomputable def smoothToH1ComplDirichletChartWkp
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     SmoothScalarDirichlet g →L[ℝ]
       H1ComplDirichletChartWkp (n := n) (M := M) :=
   (UniformSpace.Completion.toComplL :
@@ -284,7 +285,7 @@ noncomputable def smoothToH1ComplDirichletChartWkp
     (smoothToDirichletChartWkp (n := n) (M := M) g)
 
 private lemma isUniformInducing_smoothToH1ComplDirichlet
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     IsUniformInducing (smoothToH1ComplDirichlet g) := by
   change IsUniformInducing (UniformSpace.Completion.toComplL :
     SmoothScalarDirichlet g →L[ℝ] H1ComplDirichlet g)
@@ -296,7 +297,7 @@ private lemma isUniformInducing_smoothToH1ComplDirichlet
   exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalarDirichlet g)
 
 noncomputable def H1ComplDirichletToChartWkp
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     H1ComplDirichlet g →L[ℝ]
       H1ComplDirichletChartWkp (n := n) (M := M) :=
   ContinuousLinearMap.extend
@@ -304,7 +305,7 @@ noncomputable def H1ComplDirichletToChartWkp
     (smoothToH1ComplDirichlet g)
 
 @[simp] theorem H1ComplDirichletToChartWkp_smoothToH1ComplDirichlet
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M)
     (s : SmoothScalarDirichlet g) :
     H1ComplDirichletToChartWkp (n := n) (M := M) g
         (smoothToH1ComplDirichlet g s) =
@@ -319,7 +320,7 @@ noncomputable def H1ComplDirichletToChartWkp
   rfl
 
 private lemma exists_smooth_close_to_H1ComplDirichlet
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M)
     (v : H1ComplDirichlet g) {δ : ℝ} (hδ : 0 < δ) :
     ∃ s : SmoothScalarDirichlet g,
       ‖v - smoothToH1ComplDirichlet g s‖ < δ := by
@@ -334,7 +335,7 @@ private lemma exists_smooth_close_to_H1ComplDirichlet
   rwa [dist_eq_norm] at hs_close
 
 theorem norm_H1ComplDirichletToLp_apply_le
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M)
     (v : H1ComplDirichlet g) :
     ‖H1ComplDirichletToLp g v‖ ≤ ‖v‖ := by
   refine UniformSpace.Completion.induction_on
@@ -352,16 +353,16 @@ theorem norm_H1ComplDirichletToLp_apply_le
     exact s.norm_smoothToLp_le
 
 theorem H1ComplDirichletToLp_isCompactOperator
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     IsCompactOperator (H1ComplDirichletToLp g) := by
   classical
   have h_iff := isCompactOperator_iff_isCompact_closure_image_closedBall
     (H1ComplDirichletToLp g : H1ComplDirichlet g →ₗ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) zero_lt_one
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)) zero_lt_one
   refine h_iff.mpr ?_
   rw [isCompact_iff_isSeqCompact]
   set T : H1ComplDirichlet g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) :=
     H1ComplDirichletToLp g with hT_def
   intro y hy_in_closure
   have h_choose_z : ∀ k : ℕ,
@@ -424,14 +425,14 @@ theorem H1ComplDirichletToLp_isCompactOperator
     have h_grad := eLpNorm_sqrt_g_inner_grad_smoothScalarDirichlet_le_norm (s k)
     have h_sum_le :
         eLpNorm (s k).toFun 2
-            (riemannianVolumeMeasure (I := I_half n) (M := M) g) +
+            (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) +
           eLpNorm (fun q : M => Real.sqrt
             (g.inner q
               (DifferentialGeometry.Geometry.Operator.gradFun
-                (I := I_half n) g (s k).toFun q)
+                (I := DirichletCompactness.I_half n) g (s k).toFun q)
               (DifferentialGeometry.Geometry.Operator.gradFun
-                (I := I_half n) g (s k).toFun q))) 2
-            (riemannianVolumeMeasure (I := I_half n) (M := M) g) ≤
+                (I := DirichletCompactness.I_half n) g (s k).toFun q))) 2
+            (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) ≤
           ENNReal.ofReal ‖s k‖ + ENNReal.ofReal ‖s k‖ :=
       add_le_add h_l2 h_grad
     have h_norm_sum : ENNReal.ofReal ‖s k‖ + ENNReal.ofReal ‖s k‖ ≤
@@ -450,7 +451,7 @@ theorem H1ComplDirichletToLp_isCompactOperator
     DifferentialGeometry.Analysis.Sobolev.WithBoundary.rellich_kondrachov_chart_seq_of_tsupport_subset_interior
       (n := n) (M := M) g (fun k => (s k).smooth)
       (fun k => (s k).interior_support) h_wkp_bound
-  set L : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+  set L : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) :=
     hu_lim.toLp u_lim with hL_def
   have h_smooth_tendsto :
       Tendsto (fun k => smoothToLpDirichlet g (s (φ k))) atTop (𝓝 L) := by
@@ -513,19 +514,19 @@ theorem H1ComplDirichletToLp_isCompactOperator
     (Filter.Eventually.of_forall fun k => hy_in_closure (φ k))
 
 noncomputable def resolventDirichletL2
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g) :=
   (H1ComplDirichletToLp g).comp (resolventDirichlet g)
 
 @[simp] lemma resolventDirichletL2_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletCompactness.I_half n) (M := M) g)) :
     resolventDirichletL2 g f =
       H1ComplDirichletToLp g (resolventDirichlet g f) := rfl
 
 theorem resolventDirichletL2_isCompactOperator
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletCompactness.I_half n) M) :
     IsCompactOperator (resolventDirichletL2 g) := by
   change IsCompactOperator
     ((fun v => H1ComplDirichletToLp g v) ∘ fun f => resolventDirichlet g f)

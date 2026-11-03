@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMap
-import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
-import DifferentialGeometry.Topology.Manifold.Orientation.LocalDiffeomorphism
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMap
+public import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

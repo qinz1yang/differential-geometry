@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

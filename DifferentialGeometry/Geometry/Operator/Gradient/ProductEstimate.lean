@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+
+@[expose] public section
 
 noncomputable section
 

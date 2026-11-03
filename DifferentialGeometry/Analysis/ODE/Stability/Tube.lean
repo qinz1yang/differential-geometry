@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 

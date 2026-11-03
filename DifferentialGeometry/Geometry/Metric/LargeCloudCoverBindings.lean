@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudCover
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

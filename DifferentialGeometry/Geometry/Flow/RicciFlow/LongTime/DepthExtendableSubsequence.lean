@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriver
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriver
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
+
+@[expose] public section
 
 set_option autoImplicit false
 

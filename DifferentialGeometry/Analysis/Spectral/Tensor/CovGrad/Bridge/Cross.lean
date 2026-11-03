@@ -1,10 +1,12 @@
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Logic.Equiv.Fin.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
+module
+
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise gramMatrixAt
   lowerAllUpperIndices lowerAllUpperIndices_apply separableFormAt tensorInnerPointwise

@@ -1,4 +1,14 @@
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralProfile
+public import DifferentialGeometry.Topology.Covering.Basic
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 

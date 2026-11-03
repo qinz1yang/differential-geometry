@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

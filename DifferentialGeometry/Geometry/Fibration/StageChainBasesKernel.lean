@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesFibres
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesFibres
+
+@[expose] public section
 
 set_option autoImplicit false
 

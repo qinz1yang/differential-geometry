@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDriverResidualEventTimeNeckReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeckFromRecentCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithRefinedCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDriverResidualEventTimeNeckReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeckFromRecentCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithRefinedCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionMetric
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.Quotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+
+@[expose] public section
 
 noncomputable section
 

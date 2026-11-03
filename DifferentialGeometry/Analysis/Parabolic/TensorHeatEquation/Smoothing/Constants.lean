@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
+
+@[expose] public section
 
 noncomputable section
 

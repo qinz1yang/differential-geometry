@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Regression
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Regression
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
-import DifferentialGeometry.Topology.ThreeManifold.Closed
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow

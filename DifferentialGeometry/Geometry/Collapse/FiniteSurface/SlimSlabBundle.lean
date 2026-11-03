@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
-import DifferentialGeometry.Topology.Ehresmann.LineBallTrivialization
-import DifferentialGeometry.Topology.ProperMap.Slab
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
+public import DifferentialGeometry.Topology.Ehresmann.LineBallTrivialization
+public import DifferentialGeometry.Topology.ProperMap.Slab
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.LinearAlgebra.Basis.Prod
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+module
+
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 

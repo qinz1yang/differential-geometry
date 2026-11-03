@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexBranchChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBranchChart
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.Family.MovingPairing
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.MovingPairing
+
+@[expose] public section
 
 set_option autoImplicit false
 

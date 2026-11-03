@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev BoundedJet.Euc (n : Type*) := EuclideanSpace Real n
 
 namespace BoundedContinuousFunction
 
@@ -19,9 +23,9 @@ variable {n F : Type*} [Fintype n]
 omit [Fintype n] in
 theorem parabolicTimeDerivative_eq
     {J : Set Real}
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
-    {p : ParabolicPoint (Euc n)}
+    {p : ParabolicPoint (BoundedJet.Euc n)}
     (hp : p ∈ parabolicCylinder J Set.univ) :
     parabolicTimeDerivative (fun t x ↦ u t x) p =
       dtimeU p.time p.space := by
@@ -38,13 +42,13 @@ theorem parabolicTimeDerivative_eq
 
 theorem parabolicSpatialJet_one_eq
     {J : Set Real}
-    (u : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
-    {p : ParabolicPoint (Euc n)}
+      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
+    {p : ParabolicPoint (BoundedJet.Euc n)}
     (hp : p ∈ parabolicCylinder J Set.univ) :
-    continuousMultilinearCurryFin1 Real (Euc n) F
+    continuousMultilinearCurryFin1 Real (BoundedJet.Euc n) F
         (parabolicSpatialJet 1 (fun t x ↦ u t x) p) =
       du p.time p.space := by
   ext v
@@ -55,17 +59,17 @@ theorem parabolicSpatialJet_one_eq
 
 theorem hessianCurryEquiv_parabolicSpatialJet_two_eq
     {J : Set Real}
-    (u : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BoundedJet.Euc n)
+      (BoundedJet.Euc n →L[Real] BoundedJet.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
-    {p : ParabolicPoint (Euc n)}
+      HasFDerivAt (du s : BoundedJet.Euc n → BoundedJet.Euc n →L[Real] F) (d2u s x) x)
+    {p : ParabolicPoint (BoundedJet.Euc n)}
     (hp : p ∈ parabolicCylinder J Set.univ) :
-    hessianCurryEquiv (Euc n) F
+    hessianCurryEquiv (BoundedJet.Euc n) F
         (parabolicSpatialJet 2 (fun t x ↦ u t x) p) =
       d2u p.time p.space := by
   simpa only [parabolicPoint_time_space] using
@@ -76,7 +80,7 @@ theorem hessianCurryEquiv_parabolicSpatialJet_two_eq
 
 theorem parabolicTimeDerivative_holderWith_restrict
     {J : Set Real} {alpha C : NNReal}
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
     (hgauge : eParabolicC2HolderGaugeOn alpha
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x) ≤ C) :
@@ -96,7 +100,7 @@ theorem parabolicTimeDerivative_holderWith_restrict
 
 theorem norm_parabolicTimeDerivative_le
     {J : Set Real} {alpha C : NNReal}
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
     (hgauge : eParabolicC2HolderGaugeOn alpha
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x) ≤ C) :
@@ -110,10 +114,10 @@ theorem parabolicSpatialDerivative_holderWith_restrict_of_interpolation
     {J : Set Real} (hJ : Convex Real J)
     (epsilon : NNReal) (hepsilon : 0 < epsilon)
     {alpha C M : NNReal} (halpha : alpha ≤ 1)
-    (u : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
     (huC2 : IsParabolicC2On
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x))
     (hgauge : eParabolicC2HolderGaugeOn alpha
@@ -124,7 +128,7 @@ theorem parabolicSpatialDerivative_holderWith_restrict_of_interpolation
       (parabolicSpatialGradientInterpolationConst epsilon alpha C M) alpha
       ((parabolicCylinder J Set.univ).domRestrict
         (fun p ↦ du p.time p.space)) := by
-  let e := continuousMultilinearCurryFin1 Real (Euc n) F
+  let e := continuousMultilinearCurryFin1 Real (BoundedJet.Euc n) F
   have hjet := parabolicSpatialJet_one_holderWith_restrict_of_interpolation
     hJ epsilon hepsilon halpha huC2 hgauge huNorm
   have hcomp := e.lipschitzWith.holderWith.comp hjet
@@ -140,10 +144,10 @@ theorem parabolicSpatialDerivative_holderWith_restrict_of_interpolation
 theorem norm_parabolicSpatialDerivative_le_of_interpolation
     {J : Set Real} (epsilon : NNReal) (hepsilon : 0 < epsilon)
     {alpha C M : NNReal}
-    (u : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
     (huC2 : IsParabolicC2On
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x))
     (hgauge : eParabolicC2HolderGaugeOn alpha
@@ -160,20 +164,20 @@ theorem norm_parabolicSpatialDerivative_le_of_interpolation
 
 theorem parabolicSpatialSecondDerivative_holderWith_restrict
     {J : Set Real} {alpha C : NNReal}
-    (u : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BoundedJet.Euc n)
+      (BoundedJet.Euc n →L[Real] BoundedJet.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BoundedJet.Euc n → BoundedJet.Euc n →L[Real] F) (d2u s x) x)
     (hgauge : eParabolicC2HolderGaugeOn alpha
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x) ≤ C) :
     HolderWith C alpha
       ((parabolicCylinder J Set.univ).domRestrict
         (fun p ↦ d2u p.time p.space)) := by
-  let e := hessianCurryEquiv (Euc n) F
+  let e := hessianCurryEquiv (BoundedJet.Euc n) F
   have hbase := parabolicSpatialJet_holderWith_restrict hgauge
   have hcomp := e.lipschitzWith.holderWith.comp hbase
   have hfun : e ∘ (parabolicCylinder J Set.univ).domRestrict
@@ -187,14 +191,14 @@ theorem parabolicSpatialSecondDerivative_holderWith_restrict
 
 theorem norm_parabolicSpatialSecondDerivative_le
     {J : Set Real} {alpha C : NNReal}
-    (u : Real → BoundedContinuousFunction (Euc n) F)
-    (du : Real → BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+    (u : Real → BoundedContinuousFunction (BoundedJet.Euc n) F)
+    (du : Real → BoundedContinuousFunction (BoundedJet.Euc n) (BoundedJet.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BoundedJet.Euc n)
+      (BoundedJet.Euc n →L[Real] BoundedJet.Euc n →L[Real] F))
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BoundedJet.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BoundedJet.Euc n → BoundedJet.Euc n →L[Real] F) (d2u s x) x)
     (hgauge : eParabolicC2HolderGaugeOn alpha
       (parabolicCylinder J Set.univ) (fun t x ↦ u t x) ≤ C) :
     ∀ p, p ∈ parabolicCylinder J Set.univ →

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import DifferentialGeometry.Analysis.Calculus.Inverse.InverseSetup
-import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseSetup
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

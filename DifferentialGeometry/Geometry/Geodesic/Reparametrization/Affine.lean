@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

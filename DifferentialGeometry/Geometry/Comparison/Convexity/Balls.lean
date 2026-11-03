@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Topology.PathConvex
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Topology.PathConvex
+
+@[expose] public section
 
 set_option autoImplicit false
 

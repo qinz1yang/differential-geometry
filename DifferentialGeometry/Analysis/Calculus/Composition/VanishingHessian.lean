@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
-import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+
+@[expose] public section
 
 set_option autoImplicit false
 

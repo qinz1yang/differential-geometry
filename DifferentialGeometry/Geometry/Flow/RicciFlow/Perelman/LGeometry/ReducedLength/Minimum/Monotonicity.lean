@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.TimeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.WeakBarrier
+module
+
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.TimeRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.WeakBarrier
+
+@[expose] public section
 
 noncomputable section
 

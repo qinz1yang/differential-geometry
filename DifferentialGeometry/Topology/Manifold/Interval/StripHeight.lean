@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Topology.Manifold.Interval.Tangent
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

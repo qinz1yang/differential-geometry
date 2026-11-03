@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.UniformCoordinateJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedChartJetBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformMetricTime
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.UniformCoordinateJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedChartJetBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformMetricTime
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,13 +25,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance spatialUniformTopology {D : RealTimeInterval}
+local instance spatialUniformTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance spatialUniformCharted {D : RealTimeInterval}
+local instance spatialUniformCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance spatialUniformSmooth {D : RealTimeInterval}
+local instance spatialUniformSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance spatialUniformC1 {D : RealTimeInterval}
+local instance spatialUniformC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance spatialUniformT2 {D : RealTimeInterval}
@@ -35,9 +39,9 @@ private local instance spatialUniformT2 {D : RealTimeInterval}
 private local instance spatialUniformSigma {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
 
-private local instance spatialUniformMetricTopology
+local instance spatialUniformMetricTopology
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
-private local instance spatialUniformMetricCharted
+local instance spatialUniformMetricCharted
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance spatialUniformMetricSmooth
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth

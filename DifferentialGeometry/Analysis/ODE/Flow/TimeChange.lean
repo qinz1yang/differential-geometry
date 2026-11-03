@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
+
+@[expose] public section
 
 noncomputable section
 

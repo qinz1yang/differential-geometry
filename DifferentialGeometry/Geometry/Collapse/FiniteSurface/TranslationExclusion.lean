@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+
+@[expose] public section
 
 set_option autoImplicit false
 

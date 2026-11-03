@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

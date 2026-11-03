@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.ContMDiffMap
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.DifferentialForm.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import DifferentialGeometry.Geometry.DifferentialForm.Basic
+
+@[expose] public section
 
 noncomputable section
 

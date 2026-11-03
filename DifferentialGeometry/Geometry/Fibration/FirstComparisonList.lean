@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
-import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
-import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
+public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
+public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+
+@[expose] public section
 
 set_option autoImplicit false
 

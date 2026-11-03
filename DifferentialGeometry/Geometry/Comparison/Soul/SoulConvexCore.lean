@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import DifferentialGeometry.Geometry.Geodesic.LocalGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Geodesic.LocalGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

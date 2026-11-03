@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Covering.PLBoundaryLift
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexBoundaryNeighborhood
+module
+
+public import DifferentialGeometry.Topology.Covering.PLBoundaryLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexBoundaryNeighborhood
+
+@[expose] public section
 
 open Set Topology
 
-private noncomputable local instance euclideanDecidableEq (N : ℕ) :
+noncomputable local instance PLNeighborhoodLift.euclideanDecidableEq (N : ℕ) :
     DecidableEq (EuclideanSpace ℝ (Fin N)) := Classical.decEq _
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear

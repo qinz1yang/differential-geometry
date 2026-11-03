@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.Algebra.SMul
-import DifferentialGeometry.Geometry.Metric.MarkerRecovery
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import DifferentialGeometry.Geometry.Metric.MarkerRecovery
+
+@[expose] public section
 
 set_option autoImplicit false
 

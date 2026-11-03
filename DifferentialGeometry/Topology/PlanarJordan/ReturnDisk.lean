@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Flow.ReturnArc
-import DifferentialGeometry.Topology.Flow.ReturnBoundary
-import DifferentialGeometry.Topology.PlanarJordan.ArcAndSegment
-import DifferentialGeometry.Topology.PlanarJordan.ClosedInterior
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
-import DifferentialGeometry.Topology.PlanarJordan.Regions
+module
+
+public import DifferentialGeometry.Topology.Flow.ReturnArc
+public import DifferentialGeometry.Topology.Flow.ReturnBoundary
+public import DifferentialGeometry.Topology.PlanarJordan.ArcAndSegment
+public import DifferentialGeometry.Topology.PlanarJordan.ClosedInterior
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+public import DifferentialGeometry.Topology.PlanarJordan.Regions
+
+@[expose] public section
 
 open Set Metric
 

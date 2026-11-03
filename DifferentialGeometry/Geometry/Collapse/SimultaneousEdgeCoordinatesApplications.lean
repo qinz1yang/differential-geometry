@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

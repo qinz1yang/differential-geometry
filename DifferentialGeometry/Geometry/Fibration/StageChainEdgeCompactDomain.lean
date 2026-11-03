@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FacePoint
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseProjection
-import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceDescent
-import DifferentialGeometry.Geometry.Fibration.SlimRemainderDomain
-import DifferentialGeometry.Topology.Maps.ConnectedFibreFrontier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FacePoint
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseProjection
+public import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceDescent
+public import DifferentialGeometry.Geometry.Fibration.SlimRemainderDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

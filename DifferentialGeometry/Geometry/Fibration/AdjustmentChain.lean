@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageCutoffs
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
+
+@[expose] public section
 
 set_option autoImplicit false
 

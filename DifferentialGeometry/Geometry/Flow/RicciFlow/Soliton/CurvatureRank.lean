@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+
+@[expose] public section
 
 noncomputable section
 

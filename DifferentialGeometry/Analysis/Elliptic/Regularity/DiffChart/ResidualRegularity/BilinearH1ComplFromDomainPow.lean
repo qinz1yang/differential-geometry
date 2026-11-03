@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.BilinearH1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.BilinearH1Compl
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
+
+@[expose] public section
 
 noncomputable section
 
@@ -555,7 +558,7 @@ private lemma chosenFChartDeriv_memLp
     h_memW1p direction
 
 omit [SigmaCompactSpace M] in
-private lemma chosenFChartDeriv_locally_memLp
+lemma chosenFChartDeriv_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)

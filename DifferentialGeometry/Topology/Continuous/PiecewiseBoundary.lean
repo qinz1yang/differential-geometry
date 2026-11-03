@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Group.Continuity
-import Mathlib.Analysis.Normed.Group.Uniform
-import Mathlib.Topology.Piecewise
+module
+
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import Mathlib.Topology.Piecewise
+
+@[expose] public section
 
 section
 

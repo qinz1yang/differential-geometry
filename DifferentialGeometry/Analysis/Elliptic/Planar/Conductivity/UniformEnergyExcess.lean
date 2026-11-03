@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Asymptotics.CoupledEnergyExcess
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenExcess
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.PrescribedFrozenReplacement
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.CoupledEnergyExcess
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenExcess
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.PrescribedFrozenReplacement
+
+@[expose] public section
 
 set_option autoImplicit false
 

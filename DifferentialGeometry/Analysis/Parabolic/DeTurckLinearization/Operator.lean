@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

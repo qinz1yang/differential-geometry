@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
-import DifferentialGeometry.Analysis.Calculus.NoCrossing
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
+public import DifferentialGeometry.Analysis.Calculus.NoCrossing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

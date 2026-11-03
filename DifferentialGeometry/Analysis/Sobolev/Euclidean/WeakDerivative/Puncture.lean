@@ -1,8 +1,16 @@
-import Mathlib.MeasureTheory.Group.Integral
-import DifferentialGeometry.Analysis.Calculus.Trace
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
+module
+
+public import Mathlib.MeasureTheory.Group.Integral
+public import DifferentialGeometry.Analysis.Calculus.Trace
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 

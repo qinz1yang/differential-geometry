@@ -1,11 +1,15 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
+public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+
+@[expose] public section
 
 noncomputable section
 

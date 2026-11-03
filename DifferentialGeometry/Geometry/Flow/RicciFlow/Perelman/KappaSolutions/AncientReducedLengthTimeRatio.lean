@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostTimeContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostTimeSupport
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostTimeContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostTimeSupport
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,9 +21,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance ratioTopology : TopologicalSpace F.M := F.topology
-private local instance ratioCharted : ChartedSpace H F.M := F.charted
-private local instance ratioSmooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientReducedLengthTimeRatio.ratioTopology : TopologicalSpace F.M := F.topology
+local instance AncientReducedLengthTimeRatio.ratioCharted : ChartedSpace H F.M := F.charted
+local instance AncientReducedLengthTimeRatio.ratioSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance ratioT2 : T2Space F.M := F.t2
 private local instance ratioSigma : SigmaCompactSpace F.M := F.sigmaCompact
 

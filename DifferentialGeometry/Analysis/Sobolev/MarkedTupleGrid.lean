@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
+
+@[expose] public section
 
 open scoped BigOperators
 

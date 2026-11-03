@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

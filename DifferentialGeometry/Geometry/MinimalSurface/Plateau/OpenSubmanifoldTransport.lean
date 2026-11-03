@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexContainer
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
-import DifferentialGeometry.Geometry.Operator.Restriction
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexContainer
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
+public import DifferentialGeometry.Geometry.Operator.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

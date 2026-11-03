@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+module
+
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+
+@[expose] public section
 
 noncomputable section
 

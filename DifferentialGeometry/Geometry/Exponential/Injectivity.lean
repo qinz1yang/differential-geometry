@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
-import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
-import DifferentialGeometry.Geometry.Geodesic.ClosedGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.ClosedGeodesic
+
+@[expose] public section
 
 noncomputable section
 

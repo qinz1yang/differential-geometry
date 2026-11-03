@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import DifferentialGeometry.Analysis.ODE.Gronwall.IntegratingFactor
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegratingFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.GroupTheory.Archimedean
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.Module.ZLattice.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.GroupTheory.Archimedean
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Algebra.Module.ZLattice.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

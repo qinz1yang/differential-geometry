@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Distance.Convergence
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Convergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
+
+@[expose] public section
 
 set_option autoImplicit false
 

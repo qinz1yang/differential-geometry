@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.GermAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GermAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+
+@[expose] public section
 
 set_option autoImplicit false
 

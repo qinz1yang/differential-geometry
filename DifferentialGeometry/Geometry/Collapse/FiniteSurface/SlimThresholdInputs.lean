@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineSimplex
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineSimplex
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 /-! # Original affine chains and the ordered cone boundary -/
 

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Measure.AEMeasurable
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.MeasureTheory.Measure.AEMeasurable
+
+@[expose] public section
 
 noncomputable section
 

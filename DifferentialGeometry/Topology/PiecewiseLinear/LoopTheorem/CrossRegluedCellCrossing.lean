@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellFields
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingPrecomp
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellFields
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingPrecomp
+
+@[expose] public section
 
 open Set Topology
 

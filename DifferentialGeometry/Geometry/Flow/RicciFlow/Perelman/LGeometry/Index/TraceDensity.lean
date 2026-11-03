@@ -1,10 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.MetricPairing
-import DifferentialGeometry.Geometry.Metric.OrthonormalBasis
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
+public import DifferentialGeometry.Geometry.Curvature.MetricPairing
+public import DifferentialGeometry.Geometry.Metric.OrthonormalBasis
+
+@[expose] public section
 
 set_option autoImplicit false
 

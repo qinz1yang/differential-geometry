@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

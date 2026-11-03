@@ -1,8 +1,32 @@
-import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
-import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
+public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+public import DifferentialGeometry.Topology.Manifold.ProductOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,17 +37,19 @@ namespace DifferentialGeometry.Topology.Manifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 attribute [local instance] finrank_real_complex_fact'
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) :=
+local instance ClosedSolidTorusOrientation.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) :=
   ⟨by simp⟩
 
-private def circleSphereCoordinates :
+def circleSphereCoordinates :
     Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
   LinearIsometryEquiv.sphereDiffeomorph (n := 1) Complex.orthonormalBasisOneI.repr
 
-private def circleSmoothOrientation : SmoothOrientation (𝓡 1) Circle :=
+def circleSmoothOrientation : SmoothOrientation (𝓡 1) Circle :=
   pullbackSmoothOrientation (𝓡 1) (𝓡 1) circleSphereCoordinates
     circleSphereCoordinates.contMDiff
-    (fun x => (circleSphereCoordinates.mfderivToContinuousLinearEquiv (by simp) x).bijective)
+    (fun x => by
+      rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe (hn := by simp)]
+      exact (circleSphereCoordinates.mfderivToContinuousLinearEquiv (by simp) x).bijective)
     (smoothOrientationOfManifoldOrientation (𝓡 1)
       (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 1)
         (finCongr (by simp : 1 = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1))))
@@ -55,7 +81,7 @@ theorem circlePositiveOrientation_coordinates :
       circleSmoothOrientation)]
     rfl
 
-private def diskEuclideanOrientation :
+def diskEuclideanOrientation :
     Orientation ℝ (EuclideanSpace ℝ (Fin 2))
       (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)))) :=
   Orientation.reindex ℝ _ (finCongr (by simp))

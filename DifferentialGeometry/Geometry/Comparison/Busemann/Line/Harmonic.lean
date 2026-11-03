@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

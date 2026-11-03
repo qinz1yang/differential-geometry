@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

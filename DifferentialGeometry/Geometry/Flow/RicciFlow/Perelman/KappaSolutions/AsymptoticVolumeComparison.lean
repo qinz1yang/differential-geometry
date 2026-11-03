@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

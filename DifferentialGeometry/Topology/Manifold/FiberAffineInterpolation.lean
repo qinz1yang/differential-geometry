@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

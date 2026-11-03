@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

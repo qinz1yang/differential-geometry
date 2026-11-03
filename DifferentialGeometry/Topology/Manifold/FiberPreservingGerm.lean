@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
-import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

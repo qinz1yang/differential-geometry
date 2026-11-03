@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+
+@[expose] public section
 
 noncomputable section
 

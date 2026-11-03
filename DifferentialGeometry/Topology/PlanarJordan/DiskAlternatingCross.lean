@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
-import DifferentialGeometry.Topology.PlanarJordan.AlternatingCross
+module
+
+public import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
+public import DifferentialGeometry.Topology.PlanarJordan.AlternatingCross
+
+@[expose] public section
 
 section
 

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.Tactic.Ring
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.Parseval
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+public import Mathlib.Tactic.Ring
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.Parseval
+
+@[expose] public section
 
 noncomputable section
 

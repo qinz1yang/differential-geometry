@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
+
+@[expose] public section
 
 set_option autoImplicit false
 

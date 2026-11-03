@@ -1,11 +1,13 @@
-import Mathlib.Topology.MetricSpace.Completion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Analysis.Metric.WeightedDistance
-import DifferentialGeometry.Topology.Connected.Antipodal
+module
+
+public import Mathlib.Topology.MetricSpace.Completion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+public import DifferentialGeometry.Analysis.Metric.WeightedDistance
+public import DifferentialGeometry.Topology.Connected.Antipodal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

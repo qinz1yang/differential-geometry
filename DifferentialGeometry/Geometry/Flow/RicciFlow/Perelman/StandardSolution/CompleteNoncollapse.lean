@@ -1,7 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ComponentBallTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ConnectedNoncollapse
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentInjectivity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ComponentBallTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ConnectedNoncollapse
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentInjectivity
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,7 +41,7 @@ variable {E F M : Type*}
   [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance CompleteNoncollapse.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

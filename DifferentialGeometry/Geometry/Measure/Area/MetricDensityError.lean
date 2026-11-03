@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.ConvexLevelSet
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import Mathlib.Analysis.Convex.Intrinsic
+module
+
+public import DifferentialGeometry.Topology.ConvexLevelSet
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+public import Mathlib.Analysis.Convex.Intrinsic
+
+@[expose] public section
 
 open Set Topology
 

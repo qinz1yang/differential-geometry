@@ -1,8 +1,11 @@
-import Mathlib.Data.Finset.Lattice.Fold
-import DifferentialGeometry.Analysis.Estimates.ExponentialSums
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolumeGrowth
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+public import DifferentialGeometry.Analysis.Estimates.ExponentialSums
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolumeGrowth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +25,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     BorelSpace G.terminalRegularOpen := ⟨rfl⟩
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance HistoryVolumeDebit.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

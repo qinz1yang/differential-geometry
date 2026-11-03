@@ -1,9 +1,13 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import DifferentialGeometry.Topology.Homeomorph.Alexander
-import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskLocalExtension
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Topology.Homeomorph.Alexander
+public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskLocalExtension
+public import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
+
+@[expose] public section
 
 set_option autoImplicit false
 

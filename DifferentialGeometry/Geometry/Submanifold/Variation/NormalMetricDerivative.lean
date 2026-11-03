@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
-import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
-import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+module
+
+public import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+public import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
+public import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+
+@[expose] public section
 
 noncomputable section
 

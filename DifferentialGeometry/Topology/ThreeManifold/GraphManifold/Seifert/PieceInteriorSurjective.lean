@@ -1,7 +1,10 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +24,7 @@ def pieceInteriorToPiece (i : Fin G.components.count) :
     C(G.cutCarrier.pieceInterior (G.components.piece i), G.components.piece i) :=
   ⟨fun x => ⟨x.1, x.2.1⟩, continuous_subtype_val.subtype_mk (fun x => x.2.1)⟩
 
-private def collarHeightPush (t : unitInterval) (s : EuclideanHalfSpace 1) :
+def collarHeightPush (t : unitInterval) (s : EuclideanHalfSpace 1) :
     EuclideanHalfSpace 1 :=
   halfSpaceOneHomeomorph.symm
     ⟨max (s.val 0) ((t : ℝ) / 4), s.property.trans (le_max_left _ _)⟩
@@ -58,7 +61,7 @@ private theorem collarHeightPush_source (t : unitInterval)
   have ht := t.property.2
   linarith
 
-private def collarPush {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
+def collarPush {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
     (t : unitInterval) (x : C.Carrier) : C.Carrier := by
   classical
   exact if h : ∃ j, x ∈ (T.collar j).target then
@@ -79,7 +82,7 @@ private theorem collarPush_formula {C : CompactCarrier.{u}} {n : ℕ}
     exact (T.disjoint hne).le_bot ⟨hex.choose_spec, hx⟩
   simp only [collarPush, dite_eq_left hex, hj]
 
-private theorem continuous_collarPush {C : CompactCarrier.{u}} {n : ℕ}
+theorem continuous_collarPush {C : CompactCarrier.{u}} {n : ℕ}
     (T : BoundaryTori C n) :
     Continuous (fun p : unitInterval × C.Carrier => collarPush T p.1 p.2) := by
   classical

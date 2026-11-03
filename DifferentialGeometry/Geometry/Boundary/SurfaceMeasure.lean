@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +24,7 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace (BoundaryManifold I M) :=
+local instance SurfaceMeasure.instMeasurableSpaceBoundaryManifold : MeasurableSpace (BoundaryManifold I M) :=
   borel (BoundaryManifold I M)
 private local instance : BorelSpace (BoundaryManifold I M) := ⟨rfl⟩
 

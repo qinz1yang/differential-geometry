@@ -1,5 +1,9 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.IsLUB
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.IsLUB
+
+@[expose] public section
 
 noncomputable section
 

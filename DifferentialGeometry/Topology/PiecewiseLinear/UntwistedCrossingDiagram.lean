@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokePseudoIsotopySquare
-import DifferentialGeometry.Topology.PiecewiseLinear.CapPreservingCylinderUntwisting
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokePseudoIsotopySquare
+public import DifferentialGeometry.Topology.PiecewiseLinear.CapPreservingCylinderUntwisting
+
+@[expose] public section
 
 open Set
 

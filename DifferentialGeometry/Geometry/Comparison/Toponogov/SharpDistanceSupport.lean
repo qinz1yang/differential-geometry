@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

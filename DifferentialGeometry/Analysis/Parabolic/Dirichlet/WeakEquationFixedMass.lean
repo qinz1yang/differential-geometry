@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+
+@[expose] public section
 
 noncomputable section
 

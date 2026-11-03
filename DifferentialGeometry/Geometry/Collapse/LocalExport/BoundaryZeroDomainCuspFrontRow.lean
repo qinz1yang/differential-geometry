@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreWholeFiber
-import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreWholeFiber
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
+
+@[expose] public section
 
 set_option autoImplicit false
 

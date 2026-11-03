@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureContractions
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.ContractionBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureContractions
+public import DifferentialGeometry.Geometry.Curvature.ContractionBounds
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

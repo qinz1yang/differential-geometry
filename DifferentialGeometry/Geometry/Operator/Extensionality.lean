@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
-import DifferentialGeometry.Geometry.TensorField.Mixed.Field
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+
+@[expose] public section
 
 noncomputable section
 

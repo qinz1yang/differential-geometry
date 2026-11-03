@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FlatLensCollapse
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocalLine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotion
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FlatLensCollapse
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocalLine
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

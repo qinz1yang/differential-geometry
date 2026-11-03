@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliBoundary
+
+@[expose] public section
 
 open Set
 

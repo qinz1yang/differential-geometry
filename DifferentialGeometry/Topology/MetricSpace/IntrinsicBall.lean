@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
-import DifferentialGeometry.Topology.MetricSpace.VariationIsometry
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
+public import DifferentialGeometry.Topology.MetricSpace.VariationIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousMap.CompactlySupported
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientUniformTimeRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedWeightedDensityConvergence
+module
+
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientUniformTimeRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSelectedWeightedDensityConvergence
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,12 +29,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance : T2Space F.M := F.t2
+local instance PoleEndpointUniformWeightedDensityLimit.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance PoleEndpointUniformWeightedDensityLimit.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointUniformWeightedDensityLimit.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance PoleEndpointUniformWeightedDensityLimit.instIsManifoldM : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointUniformWeightedDensityLimit.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
+local instance PoleEndpointUniformWeightedDensityLimit.instT2SpaceM : T2Space F.M := F.t2
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 

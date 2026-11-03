@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
+
+@[expose] public section
 
 section
 

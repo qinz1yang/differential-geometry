@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.Manifold.ClosedCellChart
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +28,7 @@ local instance cycleBallsConnected : ConnectedSpace (ClosedCell 3) :=
 def cycleBallPole : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   ⟨EuclideanSpace.single 0 1, by simp⟩
 
-private def cycleBallStereo : PartialDiffeomorph (𝓡 3) (𝓡 3)
+def cycleBallStereo : PartialDiffeomorph (𝓡 3) (𝓡 3)
     (EuclideanSpace ℝ (Fin 3)) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞ :=
   (stereographicDiffeomorph cycleBallPole).toPartialDiffeomorph.trans
     (openSubtypePartialDiffeomorph (𝓡 3) (stereographicImage cycleBallPole)
@@ -52,14 +58,14 @@ private theorem cycleBallMap_eq (b : Bool) :
   change cycleBallAmbient b (0 + (1 : ℝ) • x.val) = cycleBallAmbient b x.val
   simp only [one_smul, zero_add]
 
-private theorem cycleBallMap_smooth (b : Bool) :
+theorem cycleBallMap_smooth (b : Bool) :
     ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (fun x : ClosedCell 3 => cycleBallAmbient b x.val) := by
   have h := contMDiff_closedCellChartMap (cycleBallAmbient b) 0 (r := 1) (by norm_num)
     (by rw [cycleBallAmbient_source]; exact subset_univ _)
   rw [cycleBallMap_eq] at h
   exact h
 
-private theorem cycleBallMap_bijective (b : Bool) (x : ClosedCell 3) :
+theorem cycleBallMap_bijective (b : Bool) (x : ClosedCell 3) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡 3)
       (fun y : ClosedCell 3 => cycleBallAmbient b y.val) x) := by
   have hi := injective_mfderiv_closedCellChartMap (cycleBallAmbient b) 0 (r := 1)

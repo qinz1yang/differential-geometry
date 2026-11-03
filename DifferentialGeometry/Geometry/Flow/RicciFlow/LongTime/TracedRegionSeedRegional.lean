@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTracedRegionDepthReach
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionOfImprovedRm
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTracedRegionDepthReach
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionOfImprovedRm
+
+@[expose] public section
 
 set_option autoImplicit false
 

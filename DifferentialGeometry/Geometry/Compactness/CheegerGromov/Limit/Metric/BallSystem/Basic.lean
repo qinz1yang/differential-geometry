@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,14 +1,17 @@
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
-import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobiPullback
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
-import DifferentialGeometry.Topology.LocallyUniformConvergence
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
+public import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobiPullback
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
+public import DifferentialGeometry.Topology.LocallyUniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -344,7 +347,7 @@ section BackwardFlow
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance BackwardFlowHamiltonJacobi.instCompleteSpace_differentialGeometry_2 : CompleteSpace E := FiniteDimensional.complete ℝ E
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted

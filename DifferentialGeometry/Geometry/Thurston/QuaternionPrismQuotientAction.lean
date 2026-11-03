@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign
+module
+
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions
+
+@[expose] public section
 
 set_option autoImplicit false
 

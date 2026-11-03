@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Geometry.Thurston.Transport
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Thurston.Transport
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

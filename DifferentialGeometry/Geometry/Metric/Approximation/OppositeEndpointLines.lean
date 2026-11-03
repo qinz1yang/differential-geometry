@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PrefixLineLimit
-import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixLineLimit
+public import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

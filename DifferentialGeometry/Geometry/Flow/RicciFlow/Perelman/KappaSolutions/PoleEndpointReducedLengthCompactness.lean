@@ -1,8 +1,11 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.Real
-import DifferentialGeometry.Analysis.Calculus.Compactness.ExhaustionArzelaAscoli
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ExhaustionArzelaAscoli
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,9 +29,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance instTopologicalSpacePoleEndpointReducedLengthCompactness : TopologicalSpace F.M :=
+  F.topology
+local instance instChartedSpacePoleEndpointReducedLengthCompactness : ChartedSpace H F.M := F.charted
+local instance instIsManifoldPoleEndpointReducedLengthCompactness : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 

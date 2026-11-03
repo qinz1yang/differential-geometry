@@ -1,10 +1,13 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.BoundaryAtlas
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialCapFilling
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SphereFrontierRegion
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialCapFilling
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SphereFrontierRegion
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold
@@ -15,19 +18,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private RecordedNeckSphere RecordedNeckSphere.map RecordedNeckSphere.range_map
-  RecordedNeckSphere.point RecordedNeckSphere.neck RecordedNeckSphere.level
-  RecordedNeckSphere.bound RecordedNeckSphere.param RecordedNeckSphere.mk
-  RecordedNeckSphere.isPreconnected_range
-  NeckFrontierState.region NeckFrontierState.compact NeckFrontierState.nonempty
-  NeckFrontierState.regular NeckFrontierState.alive NeckFrontierState.sphere
-  NeckFrontierState.frontier NeckFrontierState.disjoint NeckFrontierState.mk
-  NeckFrontierState OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove
-  NeckFrontierState.exists_step_at_of_neck_central
-  NeckFrontierState.exists_step_at_of_neck_preserving_incident_components NeckFrontierState.alive_nonempty
-  NeckFrontierState.exists_saved_end_family_of_fair_process
-  NeckFrontierState.exists_scheduled_process_of_transition
-  NeckFrontierState.exists_proper_end_of_process from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RecordedNeckSphere NeckFrontierState OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.RecordedNeckSphere (map range_map point neck level bound param mk isPreconnected_range)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.NeckFrontierState (region compact nonempty regular alive sphere frontier disjoint mk exists_step_at_of_neck_central exists_step_at_of_neck_preserving_incident_components alive_nonempty exists_saved_end_family_of_fair_process exists_scheduled_process_of_transition exists_proper_end_of_process)
 
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -57,7 +50,7 @@ private theorem spatial_cap_frontier_step_of_incident_anchor
       NeckFrontierState.sphere V = NeckFrontierState.sphere W ∧
       i ∉ NeckFrontierState.alive V := by
   classical
-  have hfront : frontier (NeckFrontierState.region W) = ⋃ j ∈ NeckFrontierState.alive W,
+  have hfront : _root_.frontier (NeckFrontierState.region W) = ⋃ j ∈ NeckFrontierState.alive W,
       range (fun z : Sphere 2 => (RecordedNeckSphere.neck (NeckFrontierState.sphere W j)).map
         (z, RecordedNeckSphere.level (NeckFrontierState.sphere W j))) := by
     simpa only [RecordedNeckSphere.range_map] using NeckFrontierState.frontier W
@@ -194,7 +187,7 @@ private theorem spatial_cap_frontier_step
       exact ⟨V, hWV, htransfer hWV hcomponents, Or.inl ⟨halive, hia, p, nk, P, hsource,
         hregion, hP0, hP1, hother, hinter, hfill, hcontrolled, hband, hpoint, hcentral⟩⟩
     · exact ⟨V, hWV, htransfer hWV hcomponents, Or.inr hr⟩
-  · have hfront : frontier (NeckFrontierState.region W) = ⋃ j ∈ NeckFrontierState.alive W,
+  · have hfront : _root_.frontier (NeckFrontierState.region W) = ⋃ j ∈ NeckFrontierState.alive W,
         range (fun z : Sphere 2 => (RecordedNeckSphere.neck (NeckFrontierState.sphere W j)).map
           (z, RecordedNeckSphere.level (NeckFrontierState.sphere W j))) := by
       simpa only [RecordedNeckSphere.range_map] using NeckFrontierState.frontier W
@@ -268,7 +261,7 @@ private theorem spatial_cap_fair_frontier_process [NoncompactSpace M]
     let f := NeckFrontierState.sphere W i
     have hx : (RecordedNeckSphere.neck f).map
         ((RecordedNeckSphere.neck f).center, RecordedNeckSphere.level f) ∈
-        frontier (NeckFrontierState.region W) := by
+        _root_.frontier (NeckFrontierState.region W) := by
       rw [NeckFrontierState.frontier W]
       refine mem_iUnion₂.mpr ⟨i, hi, ?_⟩
       rw [RecordedNeckSphere.range_map]
@@ -401,7 +394,7 @@ private theorem spatial_cap_fair_anchored_frontier_process [PreconnectedSpace M]
     let f := NeckFrontierState.sphere W.val (pick n W)
     have hxfront : (RecordedNeckSphere.neck f).map
         ((RecordedNeckSphere.neck f).center, RecordedNeckSphere.level f) ∈
-        frontier (NeckFrontierState.region W.val) := by
+        _root_.frontier (NeckFrontierState.region W.val) := by
       rw [NeckFrontierState.frontier W.val]
       refine mem_iUnion₂.mpr ⟨pick n W, hi, ?_⟩
       rw [RecordedNeckSphere.range_map]
@@ -499,7 +492,7 @@ private theorem NeckFrontierState.exists_boundaryAtlas (S : NeckFrontierState g 
   let face (i : J) : Sphere 2 → M :=
     fun q => (RecordedNeckSphere.neck (NeckFrontierState.sphere S i.val)).map
       (q, RecordedNeckSphere.level (NeckFrontierState.sphere S i.val))
-  have hfront : frontier (NeckFrontierState.region S) = ⋃ i : J, range (face i) := by
+  have hfront : _root_.frontier (NeckFrontierState.region S) = ⋃ i : J, range (face i) := by
     rw [NeckFrontierState.frontier S]
     ext x
     constructor
@@ -621,7 +614,7 @@ private theorem NeckFrontierState.exists_proper_attachment_ends
   have hcontained (n) : B n ⊆ NeckFrontierState.region (seq (n + 1)) := by
     rw [hregion n]
     exact subset_union_right
-  have hsphere (n) : range (sphere n (label n)) ⊆ frontier (NeckFrontierState.region (seq n)) := by
+  have hsphere (n) : range (sphere n (label n)) ⊆ _root_.frontier (NeckFrontierState.region (seq n)) := by
     intro x hx
     rw [NeckFrontierState.frontier (seq n)]
     exact mem_iUnion₂.mpr ⟨label n, (hmove n).2.1, hx⟩
@@ -697,13 +690,13 @@ private theorem NeckFrontierState.alive_eq_anchored_of_recurrent_ordinary_moves
     let x := RecordedNeckSphere.map g eps (NeckFrontierState.sphere (seq n) (label n)) q
     have hx : x ∈ B n ∩ W n := (hinter n).symm ▸ mem_range_self q
     exact ⟨x, hx.1, hcontact n hx⟩
-  have hfrontier (n) : frontier (R n) ⊆ ⋃ i, face n i := by
+  have hfrontier (n) : _root_.frontier (R n) ⊆ ⋃ i, face n i := by
     let J := {i // i ∈ NeckFrontierState.alive (seq n)}
     let F (i : J) := range (RecordedNeckSphere.map g eps
       (NeckFrontierState.sphere (seq n) i.val))
     have hF (i : J) : IsPreconnected (F i) :=
       RecordedNeckSphere.isPreconnected_range g eps (NeckFrontierState.sphere (seq n) i.val)
-    have hFW : frontier (W n) = ⋃ i : J, F i := by
+    have hFW : _root_.frontier (W n) = ⋃ i : J, F i := by
       rw [NeckFrontierState.frontier (seq n)]
       ext x
       exact ⟨fun hx => by
@@ -848,7 +841,7 @@ private theorem exists_saved_end_decomposition_of_anchors :
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) →
-          frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
+          _root_.frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
           ∀ A : ℝ,
           ((∀ x ∈ interior W, ∃ a ∈ connectedComponentIn (interior W) x,
             metricScalarAt g a ≤ A) ∨
@@ -863,7 +856,7 @@ private theorem exists_saved_end_decomposition_of_anchors :
           (∀ B : ℝ, IsCompact {x : M | metricScalarAt g x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Cylinder → M),
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
-            Function.Injective origin ∧ frontier K ⊆ frontier W ∧
+            Function.Injective origin ∧ _root_.frontier K ⊆ _root_.frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
             (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
@@ -882,7 +875,7 @@ private theorem exists_saved_end_decomposition_of_anchors :
                 P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) ∧
             Pairwise (fun i j => Disjoint (Θ i '' (univ ×ˢ Ici (0 : ℝ)))
               (Θ j '' (univ ×ˢ Ici (0 : ℝ)))) ∧
-            frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
+            _root_.frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
             K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ ∧
             ∀ alpha : ℝ, alpha < 1 / 11 → 13000 * eps ≤ alpha →
               ∀ i x, x ∈ Θ i '' (univ ×ˢ Ici (0 : ℝ)) →
@@ -905,7 +898,7 @@ private theorem exists_saved_end_decomposition_of_anchors :
   let W₀ : NeckFrontierState g eps ι :=
     NeckFrontierState.mk W hW hne hreg Finset.univ sphere
       (by
-        change frontier W = ⋃ i ∈ Finset.univ, range (fun q => (neck i).map (q, level i))
+        change _root_.frontier W = ⋃ i ∈ Finset.univ, range (fun q => (neck i).map (q, level i))
         simpa only [Finset.mem_univ, iUnion_true] using hfront)
       (fun i _ j _ hij => hpair hij)
   have hrec : eps ≤ 1 / 156000 :=
@@ -967,7 +960,7 @@ private theorem exists_saved_end_decomposition_of_anchors :
       simpa only [ends, Equiv.symm_apply_apply] using hxi
   let origin (i : Fin (Fintype.card Ind)) := (e.symm i).val
   have horigin : Function.Injective origin := fun i j h => e.symm.injective (Subtype.ext h)
-  have hfrontsub : frontier (NeckFrontierState.region T) ⊆ frontier W := by
+  have hfrontsub : _root_.frontier (NeckFrontierState.region T) ⊆ _root_.frontier W := by
     rw [(NeckFrontierState.frontier T)]
     intro x hx
     obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx
@@ -1018,7 +1011,7 @@ theorem exists_spatial_neck_saved_end_decomposition_with_pointwise_necks_of_neck
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) →
-          frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
+          _root_.frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
           ∀ A : ℝ,
           (∀ x ∈ interior W, ∃ a ∈ connectedComponentIn (interior W) x,
             metricScalarAt g a ≤ A) →
@@ -1031,7 +1024,7 @@ theorem exists_spatial_neck_saved_end_decomposition_with_pointwise_necks_of_neck
           (∀ B : ℝ, IsCompact {x : M | metricScalarAt g x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Cylinder → M),
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
-            Function.Injective origin ∧ frontier K ⊆ frontier W ∧
+            Function.Injective origin ∧ _root_.frontier K ⊆ _root_.frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
             (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
@@ -1050,7 +1043,7 @@ theorem exists_spatial_neck_saved_end_decomposition_with_pointwise_necks_of_neck
                 P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) ∧
             Pairwise (fun i j => Disjoint (Θ i '' (univ ×ˢ Ici (0 : ℝ)))
               (Θ j '' (univ ×ˢ Ici (0 : ℝ)))) ∧
-            frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
+            _root_.frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
             K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ ∧
             ∀ alpha : ℝ, alpha < 1 / 11 → 13000 * eps ≤ alpha →
               ∀ i x, x ∈ Θ i '' (univ ×ˢ Ici (0 : ℝ)) →
@@ -1073,7 +1066,7 @@ theorem exists_spatial_neck_saved_end_decomposition_of_neck_or_cap_core_toleranc
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) →
-          frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
+          _root_.frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
           ∀ A : ℝ,
           (∀ x ∈ interior W, ∃ a ∈ connectedComponentIn (interior W) x,
             metricScalarAt g a ≤ A) →
@@ -1086,7 +1079,7 @@ theorem exists_spatial_neck_saved_end_decomposition_of_neck_or_cap_core_toleranc
           (∀ B : ℝ, IsCompact {x : M | metricScalarAt g x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Cylinder → M),
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
-            Function.Injective origin ∧ frontier K ⊆ frontier W ∧
+            Function.Injective origin ∧ _root_.frontier K ⊆ _root_.frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
             (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
@@ -1105,7 +1098,7 @@ theorem exists_spatial_neck_saved_end_decomposition_of_neck_or_cap_core_toleranc
                 P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) ∧
             Pairwise (fun i j => Disjoint (Θ i '' (univ ×ˢ Ici (0 : ℝ)))
               (Θ j '' (univ ×ˢ Ici (0 : ℝ)))) ∧
-            frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
+            _root_.frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
             K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ := by
   obtain ⟨eta, heta, hproduce⟩ :=
     exists_spatial_neck_saved_end_decomposition_with_pointwise_necks_of_neck_or_cap_core_tolerance.{u, v}
@@ -1130,7 +1123,7 @@ theorem exists_spatial_neck_saved_end_decomposition_covering_scalar_sublevel_tol
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) →
-          frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
+          _root_.frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
           ∀ A : ℝ,
           {a : M | metricScalarAt g a ≤ A} ⊆ interior W →
           {a : M | metricScalarAt g a ≤ A}.Nonempty →
@@ -1143,7 +1136,7 @@ theorem exists_spatial_neck_saved_end_decomposition_covering_scalar_sublevel_tol
           (∀ B : ℝ, IsCompact {x : M | metricScalarAt g x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Cylinder → M),
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
-            Function.Injective origin ∧ frontier K ⊆ frontier W ∧
+            Function.Injective origin ∧ _root_.frontier K ⊆ _root_.frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
             (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
@@ -1162,7 +1155,7 @@ theorem exists_spatial_neck_saved_end_decomposition_covering_scalar_sublevel_tol
                 P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) ∧
             Pairwise (fun i j => Disjoint (Θ i '' (univ ×ˢ Ici (0 : ℝ)))
               (Θ j '' (univ ×ˢ Ici (0 : ℝ)))) ∧
-            frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
+            _root_.frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
             K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ ∧
             ∀ alpha : ℝ, alpha < 1 / 11 → 13000 * eps ≤ alpha →
               ∀ i x, x ∈ Θ i '' (univ ×ˢ Ici (0 : ℝ)) →

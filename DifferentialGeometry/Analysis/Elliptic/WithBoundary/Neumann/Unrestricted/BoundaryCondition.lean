@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.InteriorSupport
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenBoundaryIntegral
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.InteriorSupport
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenBoundaryIntegral
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -31,36 +35,36 @@ private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev BoundaryCondition.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 variable [T2Space M] [CompactSpace M]
 
 private lemma localDivergenceWithin_mul_pou_continuous
-    (g : SmoothRiemannianMetric (I_half n) M) (α : M)
-    (X : Cₛ^∞⟮(I_half n); EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
-    Continuous (fun x : M => localDivergenceWithin (I := I_half n) g α X x *
-      ((chartAtlasPOU (I_half n) M) α : M → ℝ) x) := by
+    (g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M) (α : M)
+    (X : Cₛ^∞⟮(BoundaryCondition.I_half n); EuclideanSpace ℝ (Fin n),
+      (TangentSpace (BoundaryCondition.I_half n) : M → Type _)⟯) :
+    Continuous (fun x : M => localDivergenceWithin (I := BoundaryCondition.I_half n) g α X x *
+      ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ) x) := by
   classical
-  set ρ : SmoothPartitionOfUnity M (I_half n) M (univ : Set M) :=
-    chartAtlasPOU (I_half n) M with hρ_def
+  set ρ : SmoothPartitionOfUnity M (BoundaryCondition.I_half n) M (univ : Set M) :=
+    chartAtlasPOU (BoundaryCondition.I_half n) M with hρ_def
   have hρsub : ρ.IsSubordinate
       (fun α : M => (chartAt (EuclideanHalfSpace n) α).source) :=
-    chartAtlasPOU_isSubordinate (I_half n) M
+    chartAtlasPOU_isSubordinate (BoundaryCondition.I_half n) M
   have hsupp_each : tsupport ((ρ α : M → ℝ)) ⊆
       (chartAt (EuclideanHalfSpace n) α).source := hρsub α
   have hα_cont_on_source : ContinuousOn
-      (localDivergenceWithin (I := I_half n) g α X)
+      (localDivergenceWithin (I := BoundaryCondition.I_half n) g α X)
       (chartAt (EuclideanHalfSpace n) α).source :=
-    localDivergenceWithin_continuousOn (I := I_half n) g α X
+    localDivergenceWithin_continuousOn (I := BoundaryCondition.I_half n) g α X
   have hρα_cont : Continuous ((ρ α : M → ℝ)) := (ρ α).contMDiff.continuous
   rw [continuous_iff_continuousAt]
   intro x
   by_cases hx : x ∈ (chartAt (EuclideanHalfSpace n) α).source
   · have h_localDiv_at : ContinuousAt
-        (localDivergenceWithin (I := I_half n) g α X) x :=
+        (localDivergenceWithin (I := BoundaryCondition.I_half n) g α X) x :=
       (hα_cont_on_source x hx).continuousAt
         ((chartAt (EuclideanHalfSpace n) α).open_source.mem_nhds hx)
     exact h_localDiv_at.mul hρα_cont.continuousAt
@@ -68,29 +72,29 @@ private lemma localDivergenceWithin_mul_pou_continuous
       fun h => hx (hsupp_each h)
     have h_open : IsOpen (tsupport ((ρ α : M → ℝ)))ᶜ :=
       (isClosed_tsupport _).isOpen_compl
-    have hev : (fun y : M => localDivergenceWithin (I := I_half n) g α X y *
+    have hev : (fun y : M => localDivergenceWithin (I := BoundaryCondition.I_half n) g α X y *
           (ρ α : M → ℝ) y) =ᶠ[nhds x] (fun _ : M => (0 : ℝ)) := by
       filter_upwards [h_open.mem_nhds hx_nots] with y hy
       have hρy : (ρ α : M → ℝ) y = 0 := by
         by_contra hne
         exact hy (subset_tsupport _ hne)
-      change localDivergenceWithin (I := I_half n) g α X y *
+      change localDivergenceWithin (I := BoundaryCondition.I_half n) g α X y *
         (ρ α : M → ℝ) y = 0
       rw [hρy, mul_zero]
     exact (continuousAt_const (y := (0 : ℝ))).congr hev.symm
 
 noncomputable def divergenceGWithBoundaryPou
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮(I_half n); EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) : M → ℝ :=
-  fun x => ∑ α ∈ chartAtlasPOUFinset (I := I_half n) (M := M),
-    localDivergenceWithin (I := I_half n) g α X x *
-      ((chartAtlasPOU (I_half n) M) α : M → ℝ) x
+    (g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M)
+    (X : Cₛ^∞⟮(BoundaryCondition.I_half n); EuclideanSpace ℝ (Fin n),
+      (TangentSpace (BoundaryCondition.I_half n) : M → Type _)⟯) : M → ℝ :=
+  fun x => ∑ α ∈ chartAtlasPOUFinset (I := BoundaryCondition.I_half n) (M := M),
+    localDivergenceWithin (I := BoundaryCondition.I_half n) g α X x *
+      ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ) x
 
 lemma divergence_g_with_boundary_pou_continuous
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮(I_half n); EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
+    (g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M)
+    (X : Cₛ^∞⟮(BoundaryCondition.I_half n); EuclideanSpace ℝ (Fin n),
+      (TangentSpace (BoundaryCondition.I_half n) : M → Type _)⟯) :
     Continuous (divergenceGWithBoundaryPou (n := n) (M := M) g X) := by
   classical
   unfold divergenceGWithBoundaryPou
@@ -98,70 +102,70 @@ lemma divergence_g_with_boundary_pou_continuous
     localDivergenceWithin_mul_pou_continuous (n := n) (M := M) g α X)
 
 private lemma divergence_g_with_boundary_mul_pou_chart_local_ae
-    (g : SmoothRiemannianMetric (I_half n) M) (α : M)
-    (X : Cₛ^∞⟮(I_half n); EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
-    (fun x : M => divergenceGWithBoundary (I := I_half n) g X x *
-        ((chartAtlasPOU (I_half n) M) α : M → ℝ) x)
-      =ᵐ[chartLocalMeasure (I := I_half n) g α]
-      (fun x : M => localDivergenceWithin (I := I_half n) g α X x *
-        ((chartAtlasPOU (I_half n) M) α : M → ℝ) x) := by
+    (g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M) (α : M)
+    (X : Cₛ^∞⟮(BoundaryCondition.I_half n); EuclideanSpace ℝ (Fin n),
+      (TangentSpace (BoundaryCondition.I_half n) : M → Type _)⟯) :
+    (fun x : M => divergenceGWithBoundary (I := BoundaryCondition.I_half n) g X x *
+        ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ) x)
+      =ᵐ[chartLocalMeasure (I := BoundaryCondition.I_half n) g α]
+      (fun x : M => localDivergenceWithin (I := BoundaryCondition.I_half n) g α X x *
+        ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ) x) := by
   classical
-  set ρ : SmoothPartitionOfUnity M (I_half n) M (univ : Set M) :=
-    chartAtlasPOU (I_half n) M with hρ_def
+  set ρ : SmoothPartitionOfUnity M (BoundaryCondition.I_half n) M (univ : Set M) :=
+    chartAtlasPOU (BoundaryCondition.I_half n) M with hρ_def
   have hρsub : ρ.IsSubordinate
       (fun α : M => (chartAt (EuclideanHalfSpace n) α).source) :=
-    chartAtlasPOU_isSubordinate (I_half n) M
+    chartAtlasPOU_isSubordinate (BoundaryCondition.I_half n) M
   have hsupp_each : tsupport ((ρ α : M → ℝ)) ⊆
       (chartAt (EuclideanHalfSpace n) α).source := hρsub α
   set bad : Set M := (chartAt (EuclideanHalfSpace n) α).source ∩
-    (I_half n).boundary M with hbad_def
+    (BoundaryCondition.I_half n).boundary M with hbad_def
   have h_bad_measzero :
-      chartLocalMeasure (I := I_half n) g α bad = 0 :=
-    chartLocalMeasure_chart_boundary_zero (I := I_half n) g α
+      chartLocalMeasure (I := BoundaryCondition.I_half n) g α bad = 0 :=
+    chartLocalMeasure_chart_boundary_zero (I := BoundaryCondition.I_half n) g α
   refine MeasureTheory.ae_iff.mpr ?_
   apply MeasureTheory.measure_mono_null _ h_bad_measzero
   intro x hx
   simp only [Set.mem_ofPred_eq] at hx
   by_cases hx_chart : x ∈ (chartAt (EuclideanHalfSpace n) α).source
-  · by_cases hx_int : x ∈ (I_half n).interior M
+  · by_cases hx_int : x ∈ (BoundaryCondition.I_half n).interior M
     · exfalso; apply hx
-      have hd_eq : divergenceGWithBoundary (I := I_half n) g X x =
-          localDivergenceWithin (I := I_half n) g α X x :=
+      have hd_eq : divergenceGWithBoundary (I := BoundaryCondition.I_half n) g X x =
+          localDivergenceWithin (I := BoundaryCondition.I_half n) g α X x :=
         voss_weyl_divergence_with_boundary_formula
-          (I := I_half n) g α X hx_chart
+          (I := BoundaryCondition.I_half n) g α X hx_chart
       rw [hd_eq]
     · refine ⟨hx_chart, ?_⟩
-      rw [← (I_half n).compl_interior]
+      rw [← (BoundaryCondition.I_half n).compl_interior]
       exact hx_int
   · exfalso; apply hx
     have hx_nots : x ∉ tsupport ((ρ α : M → ℝ)) :=
       fun h => hx_chart (hsupp_each h)
-    have hρ_zero : ((chartAtlasPOU (I_half n) M) α : M → ℝ) x = 0 := by
+    have hρ_zero : ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ) x = 0 := by
       by_contra hne
       exact hx_nots (subset_tsupport _ hne)
     rw [hρ_zero, mul_zero, mul_zero]
 
 lemma divergence_g_with_boundary_ae_pou
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮(I_half n); EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
-    (fun x : M => divergenceGWithBoundary (I := I_half n) g X x)
-      =ᵐ[riemannianVolumeMeasure (I := I_half n) (M := M) g]
+    (g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M)
+    (X : Cₛ^∞⟮(BoundaryCondition.I_half n); EuclideanSpace ℝ (Fin n),
+      (TangentSpace (BoundaryCondition.I_half n) : M → Type _)⟯) :
+    (fun x : M => divergenceGWithBoundary (I := BoundaryCondition.I_half n) g X x)
+      =ᵐ[riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g]
       divergenceGWithBoundaryPou (n := n) (M := M) g X := by
   classical
-  set ρ : SmoothPartitionOfUnity M (I_half n) M (univ : Set M) :=
-    chartAtlasPOU (I_half n) M with hρ_def
-  set S : Finset M := chartAtlasPOUFinset (I := I_half n) (M := M) with hS_def
+  set ρ : SmoothPartitionOfUnity M (BoundaryCondition.I_half n) M (univ : Set M) :=
+    chartAtlasPOU (BoundaryCondition.I_half n) M with hρ_def
+  set S : Finset M := chartAtlasPOUFinset (I := BoundaryCondition.I_half n) (M := M) with hS_def
   have hVol_eq :
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) =
+      (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) =
         ∑ α ∈ S,
-          (chartLocalMeasure (I := I_half n) g α).withDensity
+          (chartLocalMeasure (I := BoundaryCondition.I_half n) g α).withDensity
             (fun x : M => ENNReal.ofReal ((ρ α : M → ℝ) x)) := by
-    rw [hS_def]; exact riemannianVolumeMeasure_eq_finset_sum (I := I_half n) (M := M) g
+    rw [hS_def]; exact riemannianVolumeMeasure_eq_finset_sum (I := BoundaryCondition.I_half n) (M := M) g
   refine (Filter.EventuallyEq.refl _ _).trans ?_
-  show (fun x : M => divergenceGWithBoundary (I := I_half n) g X x)
-      =ᵐ[riemannianVolumeMeasure (I := I_half n) (M := M) g]
+  show (fun x : M => divergenceGWithBoundary (I := BoundaryCondition.I_half n) g X x)
+      =ᵐ[riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g]
       divergenceGWithBoundaryPou (n := n) (M := M) g X
   rw [hVol_eq]
   rw [Filter.EventuallyEq, ae_finsetSum_measure_iff]
@@ -171,24 +175,24 @@ lemma divergence_g_with_boundary_ae_pou
     ENNReal.measurable_ofReal.comp (ρ α).contMDiff.continuous.measurable
   rw [ae_withDensity_iff hρα_meas]
   have hae_per_α :
-      (fun x : M => divergenceGWithBoundary (I := I_half n) g X x *
-          ((chartAtlasPOU (I_half n) M) α : M → ℝ) x)
-        =ᵐ[chartLocalMeasure (I := I_half n) g α]
-        (fun x : M => localDivergenceWithin (I := I_half n) g α X x *
-          ((chartAtlasPOU (I_half n) M) α : M → ℝ) x) :=
+      (fun x : M => divergenceGWithBoundary (I := BoundaryCondition.I_half n) g X x *
+          ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ) x)
+        =ᵐ[chartLocalMeasure (I := BoundaryCondition.I_half n) g α]
+        (fun x : M => localDivergenceWithin (I := BoundaryCondition.I_half n) g α X x *
+          ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ) x) :=
     divergence_g_with_boundary_mul_pou_chart_local_ae (n := n) (M := M) g α X
   have hsupp_each :
       tsupport ((ρ α : M → ℝ)) ⊆
         (chartAt (EuclideanHalfSpace n) α).source := by
     have hρsub : ρ.IsSubordinate
         (fun α : M => (chartAt (EuclideanHalfSpace n) α).source) :=
-      chartAtlasPOU_isSubordinate (I_half n) M
+      chartAtlasPOU_isSubordinate (BoundaryCondition.I_half n) M
     exact hρsub α
   set bad : Set M := (chartAt (EuclideanHalfSpace n) α).source ∩
-    (I_half n).boundary M with hbad_def
+    (BoundaryCondition.I_half n).boundary M with hbad_def
   have h_bad_measzero :
-      chartLocalMeasure (I := I_half n) g α bad = 0 :=
-    chartLocalMeasure_chart_boundary_zero (I := I_half n) g α
+      chartLocalMeasure (I := BoundaryCondition.I_half n) g α bad = 0 :=
+    chartLocalMeasure_chart_boundary_zero (I := BoundaryCondition.I_half n) g α
   refine MeasureTheory.ae_iff.mpr ?_
   apply MeasureTheory.measure_mono_null _ h_bad_measzero
   intro x hx
@@ -196,35 +200,35 @@ lemma divergence_g_with_boundary_ae_pou
   rw [Classical.not_imp] at hx
   obtain ⟨hρne, hne⟩ := hx
   by_cases hx_chart : x ∈ (chartAt (EuclideanHalfSpace n) α).source
-  · by_cases hx_int : x ∈ (I_half n).interior M
+  · by_cases hx_int : x ∈ (BoundaryCondition.I_half n).interior M
     · exfalso
       apply hne
       unfold divergenceGWithBoundaryPou
       have h_sum_collapse : ∑ β ∈ S,
-            localDivergenceWithin (I := I_half n) g β X x *
-              ((chartAtlasPOU (I_half n) M) β : M → ℝ) x =
-            divergenceGWithBoundary (I := I_half n) g X x := by
+            localDivergenceWithin (I := BoundaryCondition.I_half n) g β X x *
+              ((chartAtlasPOU (BoundaryCondition.I_half n) M) β : M → ℝ) x =
+            divergenceGWithBoundary (I := BoundaryCondition.I_half n) g X x := by
         have h_each : ∀ β ∈ S,
-            localDivergenceWithin (I := I_half n) g β X x *
-              ((chartAtlasPOU (I_half n) M) β : M → ℝ) x =
-            divergenceGWithBoundary (I := I_half n) g X x *
-              ((chartAtlasPOU (I_half n) M) β : M → ℝ) x := by
+            localDivergenceWithin (I := BoundaryCondition.I_half n) g β X x *
+              ((chartAtlasPOU (BoundaryCondition.I_half n) M) β : M → ℝ) x =
+            divergenceGWithBoundary (I := BoundaryCondition.I_half n) g X x *
+              ((chartAtlasPOU (BoundaryCondition.I_half n) M) β : M → ℝ) x := by
           intro β _hβ
-          set w : ℝ := ((chartAtlasPOU (I_half n) M) β : M → ℝ) x with hw
+          set w : ℝ := ((chartAtlasPOU (BoundaryCondition.I_half n) M) β : M → ℝ) x with hw
           by_cases hβ_support : w = 0
           · rw [hβ_support, mul_zero, mul_zero]
           · have hx_in_support : x ∈ tsupport ((ρ β : M → ℝ)) :=
               subset_tsupport _ hβ_support
             have hβsub : ρ.IsSubordinate
                 (fun β : M => (chartAt (EuclideanHalfSpace n) β).source) :=
-              chartAtlasPOU_isSubordinate (I_half n) M
+              chartAtlasPOU_isSubordinate (BoundaryCondition.I_half n) M
             have hx_chart_β : x ∈ (chartAt (EuclideanHalfSpace n) β).source :=
               hβsub β hx_in_support
             have hd_eq :
-                divergenceGWithBoundary (I := I_half n) g X x =
-                  localDivergenceWithin (I := I_half n) g β X x :=
+                divergenceGWithBoundary (I := BoundaryCondition.I_half n) g X x =
+                  localDivergenceWithin (I := BoundaryCondition.I_half n) g β X x :=
               voss_weyl_divergence_with_boundary_formula
-                (I := I_half n) g β X hx_chart_β
+                (I := BoundaryCondition.I_half n) g β X hx_chart_β
             rw [hd_eq]
         rw [Finset.sum_congr rfl h_each]
         rw [← Finset.mul_sum]
@@ -233,9 +237,9 @@ lemma divergence_g_with_boundary_ae_pou
           intro β hβ
           by_contra hβS
           have hzero :
-              ((chartAtlasPOU (I_half n) M) β : M → ℝ) x = 0 :=
+              ((chartAtlasPOU (BoundaryCondition.I_half n) M) β : M → ℝ) x = 0 :=
             chartAtlasPOU_weight_zero_of_notMem
-              (I := I_half n) (M := M) hβS x
+              (I := BoundaryCondition.I_half n) (M := M) hβS x
           exact hβ hzero
         have h_finsum_eq_sum :
             (∑ᶠ β : M, (ρ β : M → ℝ) x) =
@@ -246,26 +250,26 @@ lemma divergence_g_with_boundary_ae_pou
         rw [← h_finsum_eq_sum, h_sum_one, mul_one]
       exact h_sum_collapse.symm
     · refine ⟨hx_chart, ?_⟩
-      rw [← (I_half n).compl_interior]
+      rw [← (BoundaryCondition.I_half n).compl_interior]
       exact hx_int
   · exfalso
     apply hρne
     have hx_nots : x ∉ tsupport ((ρ α : M → ℝ)) :=
       fun h => hx_chart (hsupp_each h)
-    have hρ_zero : ((chartAtlasPOU (I_half n) M) α : M → ℝ) x = 0 := by
+    have hρ_zero : ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ) x = 0 := by
       by_contra hne'
       exact hx_nots (subset_tsupport _ hne')
     rw [hρ_zero]
     simp
 
 noncomputable def UnrestrictedSmoothScalar.oneSubLapClassicalRep
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g) : M → ℝ :=
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M} (u : UnrestrictedSmoothScalar g) : M → ℝ :=
   fun x => u.toFun x -
     divergenceGWithBoundaryPou (n := n) (M := M) g
       (gradFunSection (M := M) (n := n) g u.smooth) x
 
 lemma UnrestrictedSmoothScalar.oneSubLapClassicalRep_continuous
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M} (u : UnrestrictedSmoothScalar g) :
     Continuous (u.oneSubLapClassicalRep) := by
   unfold UnrestrictedSmoothScalar.oneSubLapClassicalRep
   exact u.smooth.continuous.sub
@@ -273,33 +277,33 @@ lemma UnrestrictedSmoothScalar.oneSubLapClassicalRep_continuous
       (gradFunSection (M := M) (n := n) g u.smooth))
 
 lemma UnrestrictedSmoothScalar.oneSubLapClassicalRep_memLp
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M} (u : UnrestrictedSmoothScalar g) :
     MemLp u.oneSubLapClassicalRep 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+      (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) := by
   have : IsFiniteMeasureOnCompacts
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I_half n) (M := M) g
+      (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := BoundaryCondition.I_half n) (M := M) g
   exact u.oneSubLapClassicalRep_continuous.memLp_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 noncomputable def UnrestrictedSmoothScalar.oneSubLapClassicalLp
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M} (u : UnrestrictedSmoothScalar g) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) :=
   u.oneSubLapClassicalRep_memLp.toLp _
 
 lemma UnrestrictedSmoothScalar.coeFn_oneSubLapClassicalLp
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M} (u : UnrestrictedSmoothScalar g) :
     (u.oneSubLapClassicalLp :
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g)) =ᵐ[
+        riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g]
       u.oneSubLapClassicalRep :=
   MemLp.coeFn_toLp u.oneSubLapClassicalRep_memLp
 
 lemma UnrestrictedSmoothScalar.oneSubLapClassicalLp_ae_oneSubLap
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M} (u : UnrestrictedSmoothScalar g) :
     (u.oneSubLapClassicalLp :
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g)) =ᵐ[
+        riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g]
       (fun x : M => u.toFun x - ΔGClassical (M := M) (n := n) g u.smooth x) := by
   have hcoe := u.coeFn_oneSubLapClassicalLp
   have hpou := divergence_g_with_boundary_ae_pou (n := n) (M := M) g
@@ -311,101 +315,101 @@ lemma UnrestrictedSmoothScalar.oneSubLapClassicalLp_ae_oneSubLap
         (gradFunSection (M := M) (n := n) g u.smooth) x =
       u.toFun x - ΔGClassical (M := M) (n := n) g u.smooth x
   rw [show ΔGClassical (M := M) (n := n) g u.smooth x =
-      divergenceGWithBoundary (I := I_half n) g
+      divergenceGWithBoundary (I := BoundaryCondition.I_half n) g
         (gradFunSection (M := M) (n := n) g u.smooth) x from rfl]
   rw [hpou_x]
 
 theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neumann
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M}
     (u v : UnrestrictedSmoothScalar g)
-    (h_neumann : ∀ x : (I_half n).boundary M,
+    (h_neumann : ∀ x : (BoundaryCondition.I_half n).boundary M,
       g.inner x.val
-        (outwardNormal (I := I_half n) (M := M) g x :
+        (outwardNormal (I := BoundaryCondition.I_half n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := I_half n) g u.toFun x.val) = 0)
+        (gradFun (I := BoundaryCondition.I_half n) g u.toFun x.val) = 0)
     (h_chart_iden : ∀ α ∈ chartAtlasPOUFinset
-        (I := I_half n) (M := M),
+        (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := I_half n) v.toFun v.smooth
+        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (I_half n) M) α : M → ℝ))
+        ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : Integrable
-      (fun b : BoundaryManifold (I_half n) M =>
+      (fun b : BoundaryManifold (BoundaryCondition.I_half n) M =>
         g.inner b.val
           (outwardNormal
-              (I := I_half n) (M := M) g b :
+              (I := BoundaryCondition.I_half n) (M := M) g b :
             TangentSpace _ b.val)
-          ((smoothSmul (I := I_half n) v.toFun v.smooth
+          ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
               (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
       (surfaceMeasure
-        (I := I_half n) (M := M) g)) :
+        (I := BoundaryCondition.I_half n) (M := M) g)) :
     unrestrictedSmoothScalarH1Inner u v =
       ∫ x, (u.toFun x -
               ΔGClassical (M := M) (n := n) g u.smooth x) *
             v.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+        ∂(riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) := by
   classical
   have : IsFiniteMeasure
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I_half n) (M := M) g
+      (I := BoundaryCondition.I_half n) (M := M) g
   have h_green :=
     green_first_eq_boundary_surface_integral (M := M) (n := n) g v.smooth u.smooth
-  have h_bdy_zero : ∀ x : (I_half n).boundary M,
+  have h_bdy_zero : ∀ x : (BoundaryCondition.I_half n).boundary M,
       v.toFun x.val *
         g.inner x.val
-          (outwardNormal (I := I_half n) (M := M) g x :
+          (outwardNormal (I := BoundaryCondition.I_half n) (M := M) g x :
             TangentSpace _ x.val)
-          (gradFun (I := I_half n) g u.toFun x.val) = 0 := by
+          (gradFun (I := BoundaryCondition.I_half n) g u.toFun x.val) = 0 := by
     intro x
     rw [h_neumann x, mul_zero]
   have h_bdy_int_zero :
-      ∫ x : (I_half n).boundary M,
+      ∫ x : (BoundaryCondition.I_half n).boundary M,
           v.toFun x.val *
             g.inner x.val
-              (outwardNormal (I := I_half n) (M := M) g x :
+              (outwardNormal (I := BoundaryCondition.I_half n) (M := M) g x :
                 TangentSpace _ x.val)
-              (gradFun (I := I_half n) g u.toFun x.val)
-        ∂(surfaceMeasure (I := I_half n) (M := M) g) = 0 := by
-    rw [show (fun x : (I_half n).boundary M =>
+              (gradFun (I := BoundaryCondition.I_half n) g u.toFun x.val)
+        ∂(surfaceMeasure (I := BoundaryCondition.I_half n) (M := M) g) = 0 := by
+    rw [show (fun x : (BoundaryCondition.I_half n).boundary M =>
         v.toFun x.val *
           g.inner x.val
-            (outwardNormal (I := I_half n) (M := M) g x :
+            (outwardNormal (I := BoundaryCondition.I_half n) (M := M) g x :
               TangentSpace _ x.val)
-            (gradFun (I := I_half n) g u.toFun x.val)) =
-        (fun _ : (I_half n).boundary M => (0 : ℝ)) from funext h_bdy_zero]
+            (gradFun (I := BoundaryCondition.I_half n) g u.toFun x.val)) =
+        (fun _ : (BoundaryCondition.I_half n).boundary M => (0 : ℝ)) from funext h_bdy_zero]
     exact integral_zero _ _
   rw [h_bdy_int_zero] at h_green
   have h_symm : ∀ x : M,
-      g.inner x (gradFun (I := I_half n) g v.toFun x)
-        (gradFun (I := I_half n) g u.toFun x) =
-        g.inner x (gradFun (I := I_half n) g u.toFun x)
-          (gradFun (I := I_half n) g v.toFun x) := by
+      g.inner x (gradFun (I := BoundaryCondition.I_half n) g v.toFun x)
+        (gradFun (I := BoundaryCondition.I_half n) g u.toFun x) =
+        g.inner x (gradFun (I := BoundaryCondition.I_half n) g u.toFun x)
+          (gradFun (I := BoundaryCondition.I_half n) g v.toFun x) := by
     intro x; exact g.symm x _ _
   have h_int_symm :
-      ∫ x, g.inner x (gradFun (I := I_half n) g v.toFun x)
-            (gradFun (I := I_half n) g u.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) =
-        ∫ x, g.inner x (gradFun (I := I_half n) g u.toFun x)
-              (gradFun (I := I_half n) g v.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      ∫ x, g.inner x (gradFun (I := BoundaryCondition.I_half n) g v.toFun x)
+            (gradFun (I := BoundaryCondition.I_half n) g u.toFun x)
+          ∂(riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) =
+        ∫ x, g.inner x (gradFun (I := BoundaryCondition.I_half n) g u.toFun x)
+              (gradFun (I := BoundaryCondition.I_half n) g v.toFun x)
+          ∂(riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) :=
     integral_congr_ae (Filter.Eventually.of_forall h_symm)
   rw [h_int_symm] at h_green
   have h_green' := h_green h_chart_iden h_int
   have h_grad_eq :
-      ∫ x, g.inner x (gradFun (I := I_half n) g u.toFun x)
-            (gradFun (I := I_half n) g v.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) =
+      ∫ x, g.inner x (gradFun (I := BoundaryCondition.I_half n) g u.toFun x)
+            (gradFun (I := BoundaryCondition.I_half n) g v.toFun x)
+          ∂(riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) =
         -∫ x, v.toFun x *
               ΔGClassical (M := M) (n := n) g u.smooth x
-            ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+            ∂(riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) := by
     linarith [h_green']
   unfold unrestrictedSmoothScalarH1Inner
   have hu_cont : Continuous u.toFun := u.smooth.continuous
   have hv_cont : Continuous v.toFun := v.smooth.continuous
   have h_uv_int : Integrable (fun x : M => u.toFun x * v.toFun x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) :=
     (hu_cont.mul hv_cont).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hΔu_pou_cont : Continuous
@@ -416,19 +420,19 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
       (fun x : M => v.toFun x *
         divergenceGWithBoundaryPou (n := n) (M := M) g
           (gradFunSection (M := M) (n := n) g u.smooth) x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) :=
     (hv_cont.mul hΔu_pou_cont).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hpou_ae :
       (fun x : M => ΔGClassical (M := M) (n := n) g u.smooth x)
-        =ᵐ[riemannianVolumeMeasure (I := I_half n) (M := M) g]
+        =ᵐ[riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g]
       divergenceGWithBoundaryPou (n := n) (M := M) g
         (gradFunSection (M := M) (n := n) g u.smooth) :=
     divergence_g_with_boundary_ae_pou (n := n) (M := M) g _
   have hvΔu_int : Integrable
       (fun x : M => v.toFun x *
         ΔGClassical (M := M) (n := n) g u.smooth x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+      (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g) := by
     refine hvΔu_pou_int.congr ?_
     filter_upwards [hpou_ae] with x hx
     rw [hx]
@@ -454,30 +458,30 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
   ring
 
 theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLapClassical_neumann
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M}
     (u v : UnrestrictedSmoothScalar g)
-    (h_neumann : ∀ x : (I_half n).boundary M,
+    (h_neumann : ∀ x : (BoundaryCondition.I_half n).boundary M,
       g.inner x.val
-        (outwardNormal (I := I_half n) (M := M) g x :
+        (outwardNormal (I := BoundaryCondition.I_half n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := I_half n) g u.toFun x.val) = 0)
+        (gradFun (I := BoundaryCondition.I_half n) g u.toFun x.val) = 0)
     (h_chart_iden : ∀ α ∈ chartAtlasPOUFinset
-        (I := I_half n) (M := M),
+        (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := I_half n) v.toFun v.smooth
+        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (I_half n) M) α : M → ℝ))
+        ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : Integrable
-      (fun b : BoundaryManifold (I_half n) M =>
+      (fun b : BoundaryManifold (BoundaryCondition.I_half n) M =>
         g.inner b.val
           (outwardNormal
-              (I := I_half n) (M := M) g b :
+              (I := BoundaryCondition.I_half n) (M := M) g b :
             TangentSpace _ b.val)
-          ((smoothSmul (I := I_half n) v.toFun v.smooth
+          ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
               (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
       (surfaceMeasure
-        (I := I_half n) (M := M) g)) :
+        (I := BoundaryCondition.I_half n) (M := M) g)) :
     unrestrictedSmoothScalarH1Inner u v =
       ⟪u.oneSubLapClassicalLp, smoothToLpUnrestricted g v⟫_ℝ := by
   rw [unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neumann
@@ -485,8 +489,8 @@ theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLapClassical_neumann
   rw [MeasureTheory.L2.inner_def (𝕜 := ℝ)]
   have hae_lhs := u.oneSubLapClassicalLp_ae_oneSubLap
   have hae_rhs : (smoothToLpUnrestricted g v :
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g]
+        Lp ℝ 2 (riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g)) =ᵐ[
+        riemannianVolumeMeasure (I := BoundaryCondition.I_half n) (M := M) g]
         v.toFun :=
     MemLp.coeFn_toLp v.memLp_two
   refine integral_congr_ae ?_
@@ -505,30 +509,30 @@ theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLapClassical_neumann
   ring
 
 theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_neumann
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M}
     (u v : UnrestrictedSmoothScalar g)
-    (h_neumann : ∀ x : (I_half n).boundary M,
+    (h_neumann : ∀ x : (BoundaryCondition.I_half n).boundary M,
       g.inner x.val
-        (outwardNormal (I := I_half n) (M := M) g x :
+        (outwardNormal (I := BoundaryCondition.I_half n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := I_half n) g u.toFun x.val) = 0)
+        (gradFun (I := BoundaryCondition.I_half n) g u.toFun x.val) = 0)
     (h_chart_iden : ∀ α ∈ chartAtlasPOUFinset
-        (I := I_half n) (M := M),
+        (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := I_half n) v.toFun v.smooth
+        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (I_half n) M) α : M → ℝ))
+        ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : Integrable
-      (fun b : BoundaryManifold (I_half n) M =>
+      (fun b : BoundaryManifold (BoundaryCondition.I_half n) M =>
         g.inner b.val
           (outwardNormal
-              (I := I_half n) (M := M) g b :
+              (I := BoundaryCondition.I_half n) (M := M) g b :
             TangentSpace _ b.val)
-          ((smoothSmul (I := I_half n) v.toFun v.smooth
+          ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
               (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
       (surfaceMeasure
-        (I := I_half n) (M := M) g)) :
+        (I := BoundaryCondition.I_half n) (M := M) g)) :
     unrestrictedH1ComplBilin g
         (smoothToUnrestrictedH1Compl g u)
         (smoothToUnrestrictedH1Compl g v) =
@@ -542,31 +546,31 @@ theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_neumann
   exact real_inner_comm _ _
 
 theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_neumann
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M}
     (u : UnrestrictedSmoothScalar g)
-    (h_neumann : ∀ x : (I_half n).boundary M,
+    (h_neumann : ∀ x : (BoundaryCondition.I_half n).boundary M,
       g.inner x.val
-        (outwardNormal (I := I_half n) (M := M) g x :
+        (outwardNormal (I := BoundaryCondition.I_half n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := I_half n) g u.toFun x.val) = 0)
+        (gradFun (I := BoundaryCondition.I_half n) g u.toFun x.val) = 0)
     (h_chart_iden : ∀ (v : UnrestrictedSmoothScalar g),
-      ∀ α ∈ chartAtlasPOUFinset (I := I_half n) (M := M),
+      ∀ α ∈ chartAtlasPOUFinset (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := I_half n) v.toFun v.smooth
+        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (I_half n) M) α : M → ℝ))
+        ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : ∀ (v : UnrestrictedSmoothScalar g),
       Integrable
-        (fun b : BoundaryManifold (I_half n) M =>
+        (fun b : BoundaryManifold (BoundaryCondition.I_half n) M =>
           g.inner b.val
             (outwardNormal
-                (I := I_half n) (M := M) g b :
+                (I := BoundaryCondition.I_half n) (M := M) g b :
               TangentSpace _ b.val)
-            ((smoothSmul (I := I_half n) v.toFun v.smooth
+            ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
                 (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
         (surfaceMeasure
-          (I := I_half n) (M := M) g))
+          (I := BoundaryCondition.I_half n) (M := M) g))
     (w : UnrestrictedH1Compl g) :
     unrestrictedH1ComplBilin g (smoothToUnrestrictedH1Compl g u) w =
       lpFunctionalCLMUnrestricted g u.oneSubLapClassicalLp w := by
@@ -589,31 +593,31 @@ theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_neumann
       hLR_smooth) w
 
 theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_oneSubLap_neumann
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (BoundaryCondition.I_half n) M}
     (u : UnrestrictedSmoothScalar g)
-    (h_neumann : ∀ x : (I_half n).boundary M,
+    (h_neumann : ∀ x : (BoundaryCondition.I_half n).boundary M,
       g.inner x.val
-        (outwardNormal (I := I_half n) (M := M) g x :
+        (outwardNormal (I := BoundaryCondition.I_half n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := I_half n) g u.toFun x.val) = 0)
+        (gradFun (I := BoundaryCondition.I_half n) g u.toFun x.val) = 0)
     (h_chart_iden : ∀ (v : UnrestrictedSmoothScalar g),
-      ∀ α ∈ chartAtlasPOUFinset (I := I_half n) (M := M),
+      ∀ α ∈ chartAtlasPOUFinset (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := I_half n) v.toFun v.smooth
+        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
-        ((chartAtlasPOU (I_half n) M) α : M → ℝ))
+        ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : ∀ (v : UnrestrictedSmoothScalar g),
       Integrable
-        (fun b : BoundaryManifold (I_half n) M =>
+        (fun b : BoundaryManifold (BoundaryCondition.I_half n) M =>
           g.inner b.val
             (outwardNormal
-                (I := I_half n) (M := M) g b :
+                (I := BoundaryCondition.I_half n) (M := M) g b :
               TangentSpace _ b.val)
-            ((smoothSmul (I := I_half n) v.toFun v.smooth
+            ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
                 (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
         (surfaceMeasure
-          (I := I_half n) (M := M) g)) :
+          (I := BoundaryCondition.I_half n) (M := M) g)) :
     smoothToUnrestrictedH1Compl g u =
       unrestrictedNeumannResolvent g u.oneSubLapClassicalLp := by
   apply ext_inner_right ℝ

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+
+@[expose] public section
 
 noncomputable section
 

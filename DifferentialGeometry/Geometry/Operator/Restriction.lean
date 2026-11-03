@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,7 +52,12 @@ theorem StageChain.whole_disk
       range φ = {p | p ∈ Y ∧ gq p = a ∧ Tq p ≤ 4 * Δ} ∧
       range (φ ∘ cellBoundaryInclusion 2) = {p | p ∈ Y ∧ gq p = a ∧ Tq p = 4 * Δ} := by
   intro jF t A Tq gq Y
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
+  have hstd : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
+    4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
+    0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 := by
+    cases C
+    assumption
+  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := hstd
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
     nlinarith only [hLΛ]

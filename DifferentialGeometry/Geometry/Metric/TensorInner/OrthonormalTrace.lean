@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+module
+
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+
+@[expose] public section
 
 noncomputable section
 

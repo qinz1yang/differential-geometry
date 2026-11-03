@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+
+@[expose] public section
 
 set_option autoImplicit false
 

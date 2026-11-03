@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.JointRegularity
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteParameterGraph
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.JointRegularity
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteParameterGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Separation.Regular
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Relative
+module
+
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Relative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

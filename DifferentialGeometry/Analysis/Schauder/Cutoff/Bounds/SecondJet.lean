@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
-import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
+public import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
+
+@[expose] public section
 
 noncomputable section
 

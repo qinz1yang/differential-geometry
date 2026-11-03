@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.VolumeConvergence
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.VolumeConvergence
+
+@[expose] public section
 
 noncomputable section
 

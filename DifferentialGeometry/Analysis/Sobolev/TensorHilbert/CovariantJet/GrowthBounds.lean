@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Marked
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Marked
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

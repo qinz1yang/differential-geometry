@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+public import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

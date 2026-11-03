@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
-import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositiveTestDensity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositiveTestDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

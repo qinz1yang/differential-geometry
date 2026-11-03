@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapBallCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCutComponents
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapBallCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCutComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

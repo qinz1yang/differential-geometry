@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Topology.Algebra.Group.Basic
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Torsor
+module
+
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Topology.Algebra.Group.Basic
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Torsor
+
+@[expose] public section
 
 noncomputable section
 

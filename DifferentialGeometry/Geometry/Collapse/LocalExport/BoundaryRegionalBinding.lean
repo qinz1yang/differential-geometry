@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPointData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
-import DifferentialGeometry.Geometry.Metric.DistanceToBoundary
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPointData
+public import DifferentialGeometry.Geometry.Metric.DistanceToBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 

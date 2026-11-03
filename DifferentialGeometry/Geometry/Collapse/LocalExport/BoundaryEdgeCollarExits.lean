@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundConsequences
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollar
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundConsequences
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

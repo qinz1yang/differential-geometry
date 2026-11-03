@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThree
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.DerivedData
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.VariationalIdentity
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+module
+
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThree
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.DerivedData
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -51,7 +53,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private abbrev K_α (α : M) : Set EuclN :=
+abbrev K_α (α : M) : Set EuclN :=
   chartImagePOUTsupport (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

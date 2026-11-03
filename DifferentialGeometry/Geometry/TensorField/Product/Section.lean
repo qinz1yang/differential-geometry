@@ -2,7 +2,11 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+
+@[expose] public section
 
 noncomputable section
 

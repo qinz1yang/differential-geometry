@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
+
+@[expose] public section
 
 open Set
 

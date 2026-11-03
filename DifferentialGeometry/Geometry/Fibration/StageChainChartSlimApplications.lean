@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

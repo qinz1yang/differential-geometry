@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SeifertArithmetic
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Models
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SeifertArithmetic
+
+@[expose] public section
 
 set_option autoImplicit false
 

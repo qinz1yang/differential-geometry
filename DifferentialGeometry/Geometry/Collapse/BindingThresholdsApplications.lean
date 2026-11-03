@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BindingThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedGraphThresholdDisjunction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedGraphThresholdDisjunction
+public import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
+
+@[expose] public section
 
 set_option autoImplicit false
 

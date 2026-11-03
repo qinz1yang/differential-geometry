@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideCover
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideCover
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -87,7 +92,7 @@ theorem boundedPlugSideComponentMap_local_interior (t : Bool) (x : solidSet.{u})
   exact isLocalDiffeomorphAt_subtypeCodRestrict
     (fun y : solidSet => E.boundedPlugSideCanonicalMap_mem_component h hlin d hs hI heq
       hc hn hρ hρ1 havρ t ((mem_solidSet_iff y.val).mp y.property)) ha
-private def boundedPlugSideBoundaryCoordinates (_t : Bool) :
+def boundedPlugSideBoundaryCoordinates (_t : Bool) :
     (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
       Torus × EuclideanHalfSpace 1 :=
   (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
@@ -199,7 +204,8 @@ def boundedPlugSideSolidDiffeomorph (t : Bool) :
 theorem boundedPlugSideSolidDiffeomorph_apply (t : Bool) (x : solidSet.{u}) :
     (E.boundedPlugSideSolidDiffeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ t x).val =
       E.boundedPlugSideCanonicalMap h hlin d hs hI hρ hρ1 havρ t
-        (x.val.1.down, x.val.2) := rfl
+        (x.val.1.down, x.val.2) := by
+  rfl
 
 def boundedPlugSideDiffeomorph (t : Bool) :
     ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮
@@ -213,7 +219,8 @@ theorem boundedPlugSideDiffeomorph_apply (t : Bool)
     (x : (discPlanarBase.{u} 1).surface.Carrier × Circle) :
     (E.boundedPlugSideDiffeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ t x).val =
       E.boundedPlugSideCanonicalMap h hlin d hs hI hρ hρ1 havρ t
-        (x.1.val.down, x.2) := rfl
+        (x.1.val.down, x.2) := by
+  rfl
 
 theorem boundedPlugSideDiffeomorph_retained_collar (t : Bool) (p : Torus) {s : ℝ}
     (hs0 : 0 ≤ s) (hs1 : s < 1) (hs3 : ρ * s < 1 / 3)

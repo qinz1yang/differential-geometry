@@ -1,11 +1,13 @@
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.PathLifting
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Exponential.RadialPath
-import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.LocalIsometry.Holonomy
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Exponential.PathLifting
+public import DifferentialGeometry.Geometry.Exponential.RadialPath
+public import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry.Holonomy
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,14 +27,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private def loopRadialPath
+def loopRadialPath
     (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ}
     (hdom : MapsTo (normalFrame g p) (Metric.ball (0 : E) R) (expDomain g p))
     (c : Path p p) (z : Metric.ball (0 : E) R) :
     Path p (framedExpMap g p (z : E)) :=
   c.trans (radialPath g p (normalFrame g p (z : E)) (hdom z.property)).withSittingInstants
 
-private theorem exists_loopRadialPath_lift
+theorem exists_loopRadialPath_lift
     (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ}
     (hdom : MapsTo (normalFrame g p) (Metric.ball (0 : E) R) (expDomain g p))
     (hloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) I ∞

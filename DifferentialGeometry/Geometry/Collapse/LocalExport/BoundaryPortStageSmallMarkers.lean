@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageTargets
-import DifferentialGeometry.Geometry.Metric.LipschitzScale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageTargets
+public import DifferentialGeometry.Geometry.Metric.LipschitzScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

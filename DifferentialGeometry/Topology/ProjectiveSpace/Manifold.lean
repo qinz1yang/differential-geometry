@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.Covering.SimplyConnected
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
-import DifferentialGeometry.Topology.Covering.NonSimplyConnectedQuotient
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Manifold.Quotient
+public import DifferentialGeometry.Topology.ProjectiveSpace.Real
+public import DifferentialGeometry.Topology.Covering.NonSimplyConnectedQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

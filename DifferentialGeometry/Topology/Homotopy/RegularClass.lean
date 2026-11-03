@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.Loops
-import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.Loops
+public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+
+@[expose] public section
 
 noncomputable section
 

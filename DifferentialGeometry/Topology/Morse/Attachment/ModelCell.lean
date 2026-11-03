@@ -1,16 +1,17 @@
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.Handle.Defs
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
-import DifferentialGeometry.Topology.Attachment.EuclideanSplit
-import DifferentialGeometry.Topology.Handle.ModelHandle
-import DifferentialGeometry.Analysis.Calculus.RadialStretch
-import DifferentialGeometry.Analysis.Calculus.RadialVectorField
-import DifferentialGeometry.Analysis.ODE.RadialFlow
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Topology.Attachment.Union
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+public import DifferentialGeometry.Topology.Handle.ModelHandle
+public import DifferentialGeometry.Analysis.Calculus.RadialStretch
+public import DifferentialGeometry.Analysis.ODE.RadialFlow
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -1159,11 +1160,11 @@ theorem continuous_cellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) 
   exact (Topology.IsInducing.subtypeVal.continuous_iff).2
     (h.congr fun p => (congrFun hcomp p).symm)
 
-private noncomputable def cellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε) :
+noncomputable def cellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε) :
     C(upperSublevel hk c ε, lowerUnion hk c ε) :=
   ⟨cellAttachmentMap hk c ε hε, continuous_cellAttachmentMap hk c ε hε⟩
 
-private noncomputable def cellAttachmentInclusionC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤ ε) :
+noncomputable def cellAttachmentInclusionC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤ ε) :
     C(lowerUnion hk c ε, upperSublevel hk c ε) :=
   ⟨cellAttachmentInclusion hk c ε hε, continuous_cellAttachmentInclusion hk c ε hε⟩
 
@@ -5151,11 +5152,11 @@ theorem continuous_ballCellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε R :
   exact (Topology.IsInducing.subtypeVal.continuous_iff).2
     (h.congr fun p => (congrFun hcomp p).symm)
 
-private noncomputable def ballCellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε) :
+noncomputable def ballCellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε) :
     C(ballUpperSublevel hk c ε R, ballLowerUnion hk c ε R) :=
   ⟨ballCellAttachmentMap hk c ε R hε, continuous_ballCellAttachmentMap hk c ε R hε⟩
 
-private noncomputable def ballCellAttachmentInclusionC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε)
+noncomputable def ballCellAttachmentInclusionC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε)
     (hR : Real.sqrt (2 * ε) ≤ R) : C(ballLowerUnion hk c ε R, ballUpperSublevel hk c ε R) :=
   ⟨ballCellAttachmentInclusion hk c ε R hε hR, continuous_ballCellAttachmentInclusion hk c ε R hε hR⟩
 

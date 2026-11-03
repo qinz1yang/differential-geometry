@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarPartition
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Topology.Manifold.OrientedProductChart
-import DifferentialGeometry.Geometry.Boundary.SignedCollarPartition
+module
+
+public import DifferentialGeometry.Geometry.Neck.Chart
+public import DifferentialGeometry.Topology.Manifold.OrientedProductChart
+public import DifferentialGeometry.Geometry.Boundary.SignedCollarPartition
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

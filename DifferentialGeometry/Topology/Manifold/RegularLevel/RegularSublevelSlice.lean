@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

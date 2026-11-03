@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

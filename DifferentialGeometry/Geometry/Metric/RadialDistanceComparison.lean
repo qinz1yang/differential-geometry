@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

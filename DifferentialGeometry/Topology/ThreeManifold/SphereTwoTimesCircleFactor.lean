@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleOrientationClosure
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleOrientationClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

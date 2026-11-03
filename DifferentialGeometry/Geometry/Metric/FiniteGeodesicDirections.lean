@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+
+@[expose] public section
 
 set_option autoImplicit false
 

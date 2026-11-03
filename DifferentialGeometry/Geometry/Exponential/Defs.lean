@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

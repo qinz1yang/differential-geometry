@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+
+@[expose] public section
 
 namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
 

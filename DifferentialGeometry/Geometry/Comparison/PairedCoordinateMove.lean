@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Geometry.Comparison.PairedCorrection
-import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Comparison.PairedCorrection
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

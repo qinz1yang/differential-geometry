@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import DifferentialGeometry.Analysis.TimeInterval
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Analysis.TimeInterval
+
+@[expose] public section
 
 noncomputable section
 

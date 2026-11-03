@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CollarShrink
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CollarShrink
+
+@[expose] public section
 
 set_option autoImplicit false
 

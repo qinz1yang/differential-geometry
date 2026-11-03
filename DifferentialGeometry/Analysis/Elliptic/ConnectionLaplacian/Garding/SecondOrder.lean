@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondDerivativeBound
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondDerivativeBound
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.CauchySchwarz
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 

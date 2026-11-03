@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
-import DifferentialGeometry.Geometry.Comparison.SquaredDistanceConvexity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
+public import DifferentialGeometry.Geometry.Comparison.SquaredDistanceConvexity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

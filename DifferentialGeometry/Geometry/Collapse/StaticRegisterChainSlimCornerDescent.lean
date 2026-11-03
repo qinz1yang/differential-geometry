@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGate6d
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHorizontal
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGate6d
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHorizontal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,15 +1,19 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Nat.Find
-import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

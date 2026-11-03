@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
-import DifferentialGeometry.Geometry.Fibration.FirstGraphBlocks
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphBlocks
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Analysis.Calculus.Multilinear
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+public import DifferentialGeometry.Analysis.Calculus.Multilinear
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -30,7 +33,7 @@ theorem hasDerivWithinAt_tensor0S_of_eval {s : ℕ} {x : M}
     rfl
   · rfl
 
-private def insertEndomorphism {s : ℕ} {x : M}
+def insertEndomorphism {s : ℕ} {x : M}
     (T : Tensor0SSpace s I x) (L : TangentSpace I x →L[ℝ] TangentSpace I x) (q : Fin s) :
     Tensor0SSpace s I x :=
   Tensor0SSpace.ofModel (I := I) (x := x)

@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
+
+@[expose] public section
 
 open Set Topology
 

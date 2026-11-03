@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Distortion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.UniformContinuity
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.EquivariantGluing
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.InverseMaps
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Distortion
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.UniformContinuity
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.EquivariantGluing
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.InverseMaps
+
+@[expose] public section
 
 noncomputable section
 

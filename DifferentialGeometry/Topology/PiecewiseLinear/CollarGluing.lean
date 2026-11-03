@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
+
+@[expose] public section
 
 open Set
 

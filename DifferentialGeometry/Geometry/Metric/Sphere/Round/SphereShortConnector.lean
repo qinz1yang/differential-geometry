@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChord
+module
+
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChord
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private local instance shortSphereDimension :
+local instance shortSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

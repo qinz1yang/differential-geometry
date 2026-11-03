@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Diffeomorph.Collar
-import DifferentialGeometry.Topology.Morse.HandleCollar
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Collar
+public import DifferentialGeometry.Topology.Morse.HandleCollar
+
+@[expose] public section
 
 open scoped ContDiff Topology Manifold
 

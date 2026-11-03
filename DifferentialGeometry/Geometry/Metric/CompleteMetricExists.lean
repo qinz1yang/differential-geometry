@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

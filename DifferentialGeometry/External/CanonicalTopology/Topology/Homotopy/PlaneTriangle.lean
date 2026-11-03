@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! # The original barycentric triangle as a planar convex body -/
 

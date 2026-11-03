@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
-import DifferentialGeometry.Topology.LocalDegree.Product.Geometry
-import DifferentialGeometry.Topology.LocalDegree.SphereSuspension
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+public import DifferentialGeometry.Topology.LocalDegree.Product.Geometry
+public import DifferentialGeometry.Topology.LocalDegree.SphereSuspension
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

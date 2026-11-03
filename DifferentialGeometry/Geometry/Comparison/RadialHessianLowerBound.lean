@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
-import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
-import DifferentialGeometry.Analysis.ODE.JacobiComparison
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+public import DifferentialGeometry.Analysis.ODE.JacobiComparison
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

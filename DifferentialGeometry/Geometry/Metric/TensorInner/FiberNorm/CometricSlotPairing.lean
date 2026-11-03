@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
-import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+module
+
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 open DifferentialGeometry.Analysis.Spectral.MetricRealization

@@ -1,12 +1,13 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Topology.Morse.Defs
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Topology.Morse.Defs
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+
+@[expose] public section
 
 set_option autoImplicit false
 

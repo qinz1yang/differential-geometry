@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

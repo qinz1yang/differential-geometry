@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFaces
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

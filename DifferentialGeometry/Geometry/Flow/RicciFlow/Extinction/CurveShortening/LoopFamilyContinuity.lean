@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariation
-import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+
+@[expose] public section
 
 set_option autoImplicit false
 

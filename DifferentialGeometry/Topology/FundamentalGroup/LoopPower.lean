@@ -1,4 +1,8 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

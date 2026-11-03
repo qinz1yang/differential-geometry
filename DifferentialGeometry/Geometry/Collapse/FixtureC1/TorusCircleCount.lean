@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
-import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+module
+
+public import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+
+@[expose] public section
 
 noncomputable section
 

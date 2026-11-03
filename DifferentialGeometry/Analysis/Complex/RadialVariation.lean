@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
-import DifferentialGeometry.Topology.LoopSpace.RadialExtension
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+public import DifferentialGeometry.Topology.LoopSpace.RadialExtension
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

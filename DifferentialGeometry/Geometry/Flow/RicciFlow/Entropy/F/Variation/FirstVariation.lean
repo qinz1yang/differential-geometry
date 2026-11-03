@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Terms
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Terms
+
+@[expose] public section
 
 set_option autoImplicit false
 

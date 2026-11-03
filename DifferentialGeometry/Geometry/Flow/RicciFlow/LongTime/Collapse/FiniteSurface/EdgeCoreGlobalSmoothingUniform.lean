@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

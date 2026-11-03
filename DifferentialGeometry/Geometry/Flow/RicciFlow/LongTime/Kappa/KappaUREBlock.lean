@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoEventWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UniformRegularMinimizerBall
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoEventWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UniformRegularMinimizerBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

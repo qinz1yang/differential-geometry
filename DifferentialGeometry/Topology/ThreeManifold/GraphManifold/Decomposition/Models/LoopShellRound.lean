@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRounding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShell
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRounding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShell
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def shellCoreRadius : ℝ := Real.sqrt (7 / 4)
+def shellCoreRadius : ℝ := Real.sqrt (7 / 4)
 
 private theorem shellCoreRadius_pos : 0 < shellCoreRadius := by
   apply Real.sqrt_pos.mpr
@@ -24,7 +28,7 @@ private theorem shellCoreRadius_sq : shellCoreRadius ^ 2 = 7 / 4 :=
 private theorem shellCoreRadius_gt : 21 / 16 < shellCoreRadius := by
   nlinarith [shellCoreRadius_pos, shellCoreRadius_sq]
 
-private def shellOuterFactor (r : ℝ) : ℝ :=
+def shellOuterFactor (r : ℝ) : ℝ :=
   (1 - Real.smoothTransition (16 * (r - 5 / 4))) +
     Real.smoothTransition (16 * (r - 5 / 4)) * (shellCoreRadius - r)
 

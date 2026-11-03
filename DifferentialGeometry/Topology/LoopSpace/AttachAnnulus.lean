@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
-import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
+public import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+
+@[expose] public section
 
 noncomputable section
 

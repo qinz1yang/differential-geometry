@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Smoothness.BanachAlgebra
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Smoothness.BanachAlgebra
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
+
+@[expose] public section
 
 noncomputable section
 

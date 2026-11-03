@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexProjection
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexProjection
+
+@[expose] public section
 
 noncomputable section
 

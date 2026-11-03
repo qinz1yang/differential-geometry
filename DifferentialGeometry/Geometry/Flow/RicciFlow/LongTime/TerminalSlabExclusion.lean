@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthExtension
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.Homotopy.DeformationRetract
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+public import DifferentialGeometry.Topology.Homotopy.DeformationRetract
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+
+@[expose] public section
 
 open Set Topology
 open unitInterval

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
-import DifferentialGeometry.Geometry.Collapse.ClosedChainSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

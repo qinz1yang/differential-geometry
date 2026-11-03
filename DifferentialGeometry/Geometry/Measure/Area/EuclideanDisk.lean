@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import DifferentialGeometry.Geometry.Measure.Area.Euclidean
-import DifferentialGeometry.Geometry.Metric.ConvexProjection
-import DifferentialGeometry.Topology.EMetricSpace.Retraction
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Integration.BallBoundary
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+public import DifferentialGeometry.Geometry.Measure.Area.Euclidean
+public import DifferentialGeometry.Geometry.Metric.ConvexProjection
+public import DifferentialGeometry.Topology.EMetricSpace.Retraction
+
+@[expose] public section
 
 noncomputable section
 

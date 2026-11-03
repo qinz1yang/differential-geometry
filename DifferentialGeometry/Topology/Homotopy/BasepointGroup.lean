@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.BasepointTransport
-import DifferentialGeometry.Topology.Homotopy.CubeConcatenation
+module
+
+public import DifferentialGeometry.Topology.Homotopy.BasepointTransport
+public import DifferentialGeometry.Topology.Homotopy.CubeConcatenation
+
+@[expose] public section
 
 noncomputable section
 

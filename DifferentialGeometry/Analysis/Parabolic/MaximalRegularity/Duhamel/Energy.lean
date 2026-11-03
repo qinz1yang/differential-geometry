@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.Estimates
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.Estimates
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold MeasureTheory Set Filter

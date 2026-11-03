@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBinding
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

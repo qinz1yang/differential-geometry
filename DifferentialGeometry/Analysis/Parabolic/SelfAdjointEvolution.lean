@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.InjectiveDerivative
-import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointRestriction
+module
+
+public import DifferentialGeometry.Analysis.Calculus.InjectiveDerivative
+public import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.Permutation
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.Permutation
+
+@[expose] public section
 
 open Equiv.Perm
 

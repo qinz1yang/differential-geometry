@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallAlternative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallAlternative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,10 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private ObservedHistory.rmNormSq_incomingFootprint_slab
-  ObservedHistory.rmNormSq_incomingFootprint_last
-  ObservedHistory.rmNormSq_incomingFootprint_slab_before from
-    DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (rmNormSq_incomingFootprint_slab rmNormSq_incomingFootprint_last rmNormSq_incomingFootprint_slab_before)
 
 private theorem stage_norm_transport {H : ObservedHistory.{u}}
     {first last j k : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -245,7 +246,7 @@ private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and
       (normSq0S_nonneg _ _ _ _)).trans
         (hbound v ⟨hcv, hv.2.trans_lt ht.2⟩ z hz)
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance HistoryTerminalVolume.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
@@ -568,7 +569,7 @@ theorem RetainedCoreHistory.exists_uniform_terminal_volume_lower_of_spatial_rm_b
     exact (mul_le_mul' (ENNReal.ofReal_le_ofReal (min_le_right κcap κtest)) le_rfl).trans hvol
   · exact (mul_le_mul' (ENNReal.ofReal_le_ofReal (min_le_left κcap κtest)) le_rfl).trans hcapvolume
 
-private local instance (H : RetainedCoreHistory.{u}) {s : ℝ}
+local instance HistoryTerminalVolume.instSigmaCompactSpaceSubtypeCarrierStageToHistoryLastEventCountMemOpensBackwardSurvivorDomainBackwardSurvivorIncomingDomainBackwardSurvivorIncomingFootprint (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen) :
     SigmaCompactSpace (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerRankDescent
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerRankDescent
+
+@[expose] public section
 
 set_option autoImplicit false
 

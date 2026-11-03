@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

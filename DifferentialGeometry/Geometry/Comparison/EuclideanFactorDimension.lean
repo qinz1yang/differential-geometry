@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
-import DifferentialGeometry.Geometry.Metric.EuclideanFactorCovering
-import DifferentialGeometry.Topology.MetricSpace.GeodesicDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+public import DifferentialGeometry.Geometry.Metric.EuclideanFactorCovering
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

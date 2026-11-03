@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Connected.FiniteClosedCover
-import DifferentialGeometry.Topology.PlanarJordan.Innermost
-import DifferentialGeometry.Topology.Connected.FiniteUnion
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.Innermost
+public import DifferentialGeometry.Topology.Connected.FiniteUnion
+
+@[expose] public section
 
 open Set
 

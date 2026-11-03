@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
-import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

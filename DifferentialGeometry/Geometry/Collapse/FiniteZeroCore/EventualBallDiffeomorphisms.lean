@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteJointZeroCompactness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteJointZeroCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

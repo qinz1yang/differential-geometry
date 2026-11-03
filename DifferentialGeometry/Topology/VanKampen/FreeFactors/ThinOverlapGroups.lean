@@ -1,6 +1,11 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
-import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
+public import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+import all DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -9,8 +14,7 @@ open CategoryTheory Set
 open DifferentialGeometry.Topology.VanKampen
 namespace DifferentialGeometry.Topology
 universe u
-open private exists_coherent_connectors conjugationFunctor coboundaryFunctor
-  from DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+open DifferentialGeometry.Topology.VanKampen (exists_coherent_connectors conjugationFunctor coboundaryFunctor)
 
 variable {X : Type u} [TopologicalSpace X] (U V : Set X) (x₀ : ↥(U ∩ V))
 

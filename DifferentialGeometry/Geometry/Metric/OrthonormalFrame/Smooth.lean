@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Geometry.LieGroup.Orthogonal
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Principal
-import DifferentialGeometry.Topology.Manifold.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Geometry.LieGroup.Orthogonal
+public import DifferentialGeometry.Geometry.Metric.BundleContinuity
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Principal
+public import DifferentialGeometry.Topology.Manifold.Atlas
+
+@[expose] public section
 
 noncomputable section
 
@@ -47,7 +51,7 @@ variable {B F : Type*} [TopologicalSpace B]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [ChartedSpace H B]
   (n : ℕ∞ω) [IsContMDiffRiemannianBundle I n F V]
 
-private def smoothCoframeChart [IsContinuousRiemannianBundle F V]
+def smoothCoframeChart [IsContinuousRiemannianBundle F V]
     (U : Set B) (hU : IsOpen U) (q : ∀ x, V x ≃ₗᵢ[ℝ] F)
     (hq : ∀ w : F, ContMDiffOn I (I.prod 𝓘(ℝ, F)) n
       (fun x => (⟨x, (q x).symm w⟩ : TotalSpace F V)) U) :
@@ -59,7 +63,7 @@ private def smoothCoframeChart [IsContinuousRiemannianBundle F V]
     ⟨U, hU, q, (fun w => (hq w).continuousOn), rfl⟩).toOpenPartialHomeomorph
 
 @[instance_reducible]
-private def smoothCoframeChartedSpace [IsContinuousRiemannianBundle F V]
+def smoothCoframeChartedSpace [IsContinuousRiemannianBundle F V]
     [ContMDiffVectorBundle n F V I] :
     letI := (orthonormalFramePrebundle (F := F) V).totalSpaceTopology
     ChartedSpace (B × (F ≃ₗᵢ[ℝ] F))

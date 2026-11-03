@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
-import DifferentialGeometry.Geometry.Manifold.Sublevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
+public import DifferentialGeometry.Geometry.Manifold.Sublevel
+public import DifferentialGeometry.Analysis.Calculus.Sard
+
+@[expose] public section
 
 set_option autoImplicit false
 

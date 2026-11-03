@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

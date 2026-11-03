@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardFlow
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetric
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardFlow
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +19,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
-private instance roundSpaceForm_sphere4 :
+instance roundSpaceForm_sphere4 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 

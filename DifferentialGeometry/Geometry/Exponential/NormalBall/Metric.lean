@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,10 +31,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable [T2Space (TangentBundle I M)]
 
-private local instance : NormedAddCommGroup (E →L[Real] Real) :=
+local instance instNormedAddCommGroupMetric : NormedAddCommGroup (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace Real (E →L[Real] Real) :=
+local instance instNormedSpaceMetric : NormedSpace Real (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
 private local instance : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
@@ -64,7 +68,7 @@ noncomputable def ballDiffeo {p : M}
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in
-private theorem ballSigma {p : M}
+theorem ballSigma {p : M}
     (c : NormalBallChart (I := I) p) :
     SigmaCompactSpace c.ball := by
   let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
@@ -72,7 +76,7 @@ private theorem ballSigma {p : M}
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in
-private theorem imageSigma {p : M}
+theorem imageSigma {p : M}
     (c : NormalBallChart (I := I) p) :
     SigmaCompactSpace c.image := by
   let : SigmaCompactSpace c.ball := c.ballSigma
@@ -220,7 +224,7 @@ theorem inner_subset {p : M} (c : NormalBallChart (I := I) p) :
     Metric.ball (0 : E) (c.radius / 4) ⊆ (c.ball : Set E) :=
   _root_.Metric.ball_subset_ball (by linarith [c.radius_pos])
 
-private noncomputable def flatMetric :
+noncomputable def flatMetric :
     SmoothRiemannianMetric (modelWithCornersSelf Real E) E where
   inner := (riemannianMetricVectorSpace E).inner
   symm := (riemannianMetricVectorSpace E).symm

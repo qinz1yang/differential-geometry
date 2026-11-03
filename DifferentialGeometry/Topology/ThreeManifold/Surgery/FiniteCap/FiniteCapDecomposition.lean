@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ClopenDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClopenDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev DecompositionE3 := EuclideanSpace ℝ (Fin 3)
+abbrev DecompositionE3 := EuclideanSpace ℝ (Fin 3)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M]

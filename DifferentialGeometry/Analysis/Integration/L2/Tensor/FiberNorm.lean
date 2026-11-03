@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
+
+@[expose] public section
 
 noncomputable section
 

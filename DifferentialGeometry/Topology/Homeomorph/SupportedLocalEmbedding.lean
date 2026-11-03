@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.ProperMap.CompactSupport
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.ProperMap.CompactSupport
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

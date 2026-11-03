@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
-import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
+public import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

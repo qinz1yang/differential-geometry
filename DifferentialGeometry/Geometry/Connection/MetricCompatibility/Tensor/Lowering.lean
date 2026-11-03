@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.MixedCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.MixedCompatibility
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature

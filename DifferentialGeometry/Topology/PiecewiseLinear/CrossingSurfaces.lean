@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfacesTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfacesTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

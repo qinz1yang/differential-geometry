@@ -1,5 +1,9 @@
-import Mathlib.Topology.Baire.Lemmas
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Topology.Baire.Lemmas
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

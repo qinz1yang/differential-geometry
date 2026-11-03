@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricBounded
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Metric.Path.Speed
+module
+
+public import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricBounded
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 

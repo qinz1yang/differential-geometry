@@ -1,6 +1,9 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+
+@[expose] public section
 
 noncomputable section
 

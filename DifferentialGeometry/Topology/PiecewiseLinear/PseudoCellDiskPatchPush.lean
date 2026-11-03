@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+
+@[expose] public section
 
 open Set Topology
 

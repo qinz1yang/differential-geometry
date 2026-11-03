@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 

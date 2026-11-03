@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRicciHessian
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
-import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

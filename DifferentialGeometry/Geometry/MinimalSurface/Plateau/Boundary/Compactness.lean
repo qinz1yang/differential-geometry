@@ -1,12 +1,16 @@
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryCompactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryCompactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
+
+@[expose] public section
 
 noncomputable section
 

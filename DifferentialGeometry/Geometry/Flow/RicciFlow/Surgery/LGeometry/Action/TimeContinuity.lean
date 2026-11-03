@@ -1,10 +1,12 @@
-import Mathlib.Topology.Order.LeftRight
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-import DifferentialGeometry.Topology.Order.Semicontinuity
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Topology.Order.LeftRight
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+public import DifferentialGeometry.Topology.Order.Semicontinuity
+
+@[expose] public section
 
 noncomputable section
 

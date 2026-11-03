@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
+
+@[expose] public section
 
 set_option autoImplicit false
 

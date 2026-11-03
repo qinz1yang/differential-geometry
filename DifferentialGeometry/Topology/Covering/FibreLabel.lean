@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Maps.Basic
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Maps.Basic
+
+@[expose] public section
 
 open Set Topology
 

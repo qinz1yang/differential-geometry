@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Connected.DiskFaceDegree
-import DifferentialGeometry.Topology.Surface.Recognition.IntervalBundleTrivial
+module
+
+public import DifferentialGeometry.Topology.Connected.DiskFaceDegree
+public import DifferentialGeometry.Topology.Surface.Recognition.IntervalBundleTrivial
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 

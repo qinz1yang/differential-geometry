@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (gramMatrixAt tensorInnerPointwise
   tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_smul_left

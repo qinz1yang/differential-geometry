@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.OperatorLimit
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Compactness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.OperatorLimit
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Compactness
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,24 +14,24 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev SolutionCompactness.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n]
   [NormedAddCommGroup F] [NormedSpace Real F] [FiniteDimensional Real F]
 
 theorem exists_classical_nondivergence_solution_subseq_with_locally_holderOnWith
-    {Q : Set (ParabolicPoint (Euc n))} (hQ : IsOpen Q)
-    (aApprox : Nat → n → n → ParabolicPoint (Euc n) → Real)
-    (bApprox : Nat → n → ParabolicPoint (Euc n) → Real)
-    (cApprox : Nat → ParabolicPoint (Euc n) → Real)
-    (uApprox dtimeUApprox sourceApprox : Nat → ParabolicPoint (Euc n) → F)
-    (duApprox : Nat → ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2uApprox : Nat → ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (source : ParabolicPoint (Euc n) → F)
+    {Q : Set (ParabolicPoint (SolutionCompactness.Euc n))} (hQ : IsOpen Q)
+    (aApprox : Nat → n → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (bApprox : Nat → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (cApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (uApprox dtimeUApprox sourceApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → F)
+    (duApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] F)
+    (d2uApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) →
+      SolutionCompactness.Euc n →L[Real] SolutionCompactness.Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (b : n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (c : ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (source : ParabolicPoint (SolutionCompactness.Euc n) → F)
     {r : NNReal} (hr : 0 < r)
     (huHolder : ∀ K : Set Q, IsCompact K →
       ∃ C : NNReal, ∀ m, HolderOnWith C r (fun p : Q ↦ uApprox m p) K)
@@ -54,9 +58,9 @@ theorem exists_classical_nondivergence_solution_subseq_with_locally_holderOnWith
       (parabolicNondivergenceOperator (aApprox m) (bApprox m) (cApprox m)
         (fun t x ↦ uApprox m (parabolicPoint t x))) (sourceApprox m) Q) :
     ∃ (phi : Nat → Nat)
-        (u dtimeU : ParabolicPoint (Euc n) → F)
-        (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-        (d2u : ParabolicPoint (Euc n) → Euc n →L[Real] Euc n →L[Real] F),
+        (u dtimeU : ParabolicPoint (SolutionCompactness.Euc n) → F)
+        (du : ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] F)
+        (d2u : ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] SolutionCompactness.Euc n →L[Real] F),
       StrictMono phi ∧
         TendstoLocallyUniformlyOn (fun m ↦ uApprox (phi m)) u atTop Q ∧
         TendstoLocallyUniformlyOn (fun m ↦ dtimeUApprox (phi m)) dtimeU atTop Q ∧
@@ -93,18 +97,18 @@ theorem exists_classical_nondivergence_solution_subseq_with_locally_holderOnWith
     hlimit, hclassical, hlimitEquation, hholder⟩
 
 theorem exists_classical_nondivergence_solution_subseq_of_lower_jets_gauge
-    {Q : Set (ParabolicPoint (Euc n))} (hQ : IsOpen Q)
-    (aApprox : Nat → n → n → ParabolicPoint (Euc n) → Real)
-    (bApprox : Nat → n → ParabolicPoint (Euc n) → Real)
-    (cApprox : Nat → ParabolicPoint (Euc n) → Real)
-    (uApprox dtimeUApprox sourceApprox : Nat → ParabolicPoint (Euc n) → F)
-    (duApprox : Nat → ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2uApprox : Nat → ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (source : ParabolicPoint (Euc n) → F)
+    {Q : Set (ParabolicPoint (SolutionCompactness.Euc n))} (hQ : IsOpen Q)
+    (aApprox : Nat → n → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (bApprox : Nat → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (cApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (uApprox dtimeUApprox sourceApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → F)
+    (duApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] F)
+    (d2uApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) →
+      SolutionCompactness.Euc n →L[Real] SolutionCompactness.Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (b : n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (c : ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (source : ParabolicPoint (SolutionCompactness.Euc n) → F)
     {r : NNReal} (hr : 0 < r) (C : NNReal)
     (hgauge : ∀ m, eParabolicC2HolderGaugeWithLowerJetsOn r Q
       (fun t x ↦ uApprox m (parabolicPoint t x)) ≤ C)
@@ -121,9 +125,9 @@ theorem exists_classical_nondivergence_solution_subseq_of_lower_jets_gauge
       (parabolicNondivergenceOperator (aApprox m) (bApprox m) (cApprox m)
         (fun t x ↦ uApprox m (parabolicPoint t x))) (sourceApprox m) Q) :
     ∃ (phi : Nat → Nat)
-        (u dtimeU : ParabolicPoint (Euc n) → F)
-        (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-        (d2u : ParabolicPoint (Euc n) → Euc n →L[Real] Euc n →L[Real] F),
+        (u dtimeU : ParabolicPoint (SolutionCompactness.Euc n) → F)
+        (du : ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] F)
+        (d2u : ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] SolutionCompactness.Euc n →L[Real] F),
       StrictMono phi ∧
         TendstoLocallyUniformlyOn (fun m ↦ uApprox (phi m)) u atTop Q ∧
         TendstoLocallyUniformlyOn (fun m ↦ dtimeUApprox (phi m)) dtimeU atTop Q ∧
@@ -158,18 +162,18 @@ theorem exists_classical_nondivergence_solution_subseq_of_lower_jets_gauge
     hlimit, hclassical, hlimitEquation, hholder⟩
 
 theorem exists_classical_nondivergence_solution_subseq_of_locally_holderOnWith
-    {Q : Set (ParabolicPoint (Euc n))} (hQ : IsOpen Q)
-    (aApprox : Nat → n → n → ParabolicPoint (Euc n) → Real)
-    (bApprox : Nat → n → ParabolicPoint (Euc n) → Real)
-    (cApprox : Nat → ParabolicPoint (Euc n) → Real)
-    (uApprox dtimeUApprox sourceApprox : Nat → ParabolicPoint (Euc n) → F)
-    (duApprox : Nat → ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2uApprox : Nat → ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c : ParabolicPoint (Euc n) → Real)
-    (source : ParabolicPoint (Euc n) → F)
+    {Q : Set (ParabolicPoint (SolutionCompactness.Euc n))} (hQ : IsOpen Q)
+    (aApprox : Nat → n → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (bApprox : Nat → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (cApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (uApprox dtimeUApprox sourceApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → F)
+    (duApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] F)
+    (d2uApprox : Nat → ParabolicPoint (SolutionCompactness.Euc n) →
+      SolutionCompactness.Euc n →L[Real] SolutionCompactness.Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (b : n → ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (c : ParabolicPoint (SolutionCompactness.Euc n) → Real)
+    (source : ParabolicPoint (SolutionCompactness.Euc n) → F)
     {r : NNReal} (hr : 0 < r)
     (huHolder : ∀ K : Set Q, IsCompact K →
       ∃ C : NNReal, ∀ m, HolderOnWith C r (fun p : Q ↦ uApprox m p) K)
@@ -196,9 +200,9 @@ theorem exists_classical_nondivergence_solution_subseq_of_locally_holderOnWith
       (parabolicNondivergenceOperator (aApprox m) (bApprox m) (cApprox m)
         (fun t x ↦ uApprox m (parabolicPoint t x))) (sourceApprox m) Q) :
     ∃ (phi : Nat → Nat)
-        (u dtimeU : ParabolicPoint (Euc n) → F)
-        (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-        (d2u : ParabolicPoint (Euc n) → Euc n →L[Real] Euc n →L[Real] F),
+        (u dtimeU : ParabolicPoint (SolutionCompactness.Euc n) → F)
+        (du : ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] F)
+        (d2u : ParabolicPoint (SolutionCompactness.Euc n) → SolutionCompactness.Euc n →L[Real] SolutionCompactness.Euc n →L[Real] F),
       StrictMono phi ∧
         TendstoLocallyUniformlyOn (fun m ↦ uApprox (phi m)) u atTop Q ∧
         TendstoLocallyUniformlyOn (fun m ↦ dtimeUApprox (phi m)) dtimeU atTop Q ∧

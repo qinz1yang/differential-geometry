@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
 omit [IsManifold I ∞ M] [T2Space M] in
-private theorem preimage_source_localDiffeomorph (q : C(Hyperboloid E₃, M))
+theorem preimage_source_localDiffeomorph (q : C(Hyperboloid E₃, M))
     (hq : IsLocalDiffeomorph I₃ I ∞ q) (S : TopologicalSpace.Opens M) :
     let U : TopologicalSpace.Opens (Hyperboloid E₃) := ⟨q ⁻¹' S, S.isOpen.preimage q.continuous⟩
     IsLocalDiffeomorph I₃ I ∞ (fun x : U => (⟨q x, x.property⟩ : S)) := by

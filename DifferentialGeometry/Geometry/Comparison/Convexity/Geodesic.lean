@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+module
+
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvival
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvival
+
+@[expose] public section
 
 set_option autoImplicit false
 

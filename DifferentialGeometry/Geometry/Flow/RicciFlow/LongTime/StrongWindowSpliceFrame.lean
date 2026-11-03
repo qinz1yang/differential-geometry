@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
-import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +23,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-private local instance s16h_sphereDim4 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
+local instance s16h_sphereDim4 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
   ⟨by simp [ThreeSpace]⟩
 
 universe u

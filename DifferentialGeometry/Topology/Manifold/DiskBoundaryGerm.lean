@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
-import DifferentialGeometry.Topology.Embedding.Extension
-import DifferentialGeometry.Topology.Handle.Embedding
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
+public import DifferentialGeometry.Topology.Embedding.Extension
+public import DifferentialGeometry.Topology.Handle.Embedding
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FwdPersist
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FwdPersist
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
+
+@[expose] public section
 
 set_option autoImplicit false
 

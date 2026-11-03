@@ -1,12 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+module
+
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+
+@[expose] public section
 
 set_option autoImplicit false
 

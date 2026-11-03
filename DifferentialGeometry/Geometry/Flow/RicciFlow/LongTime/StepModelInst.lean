@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModel
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModel
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 

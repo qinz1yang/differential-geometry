@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
+
+@[expose] public section
 
 noncomputable section
 

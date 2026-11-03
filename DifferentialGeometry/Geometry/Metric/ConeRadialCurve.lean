@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ConeRadius
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConeRadius
+
+@[expose] public section
 
 section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleLiftFieldApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftFlow
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleLiftFieldApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

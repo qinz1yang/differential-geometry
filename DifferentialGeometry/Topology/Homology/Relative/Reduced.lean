@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Algebra.Augment
-import DifferentialGeometry.Topology.Homology.Reduced
-import DifferentialGeometry.Topology.Homology.Relative
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.Augment
+public import DifferentialGeometry.Topology.Homology.Reduced
+public import DifferentialGeometry.Topology.Homology.Relative
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
@@ -53,7 +57,7 @@ theorem augmentedRelativeShortExact : (augmentedRelativeShortComplex X s R).Shor
     exact (HomologicalComplex.shortExact_iff_degreewise_shortExact _).mp
       (relativeShortExact X s R) n
 
-private def relativePositiveShortComplexIso (n : ℕ) :
+def relativePositiveShortComplexIso (n : ℕ) :
     (augmentedRelativeChainComplex X s R).sc' (n + 3) (n + 2) (n + 1) ≅
       (relativeChainComplex X s R).sc' (n + 2) (n + 1) n :=
   ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)

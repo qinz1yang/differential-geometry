@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

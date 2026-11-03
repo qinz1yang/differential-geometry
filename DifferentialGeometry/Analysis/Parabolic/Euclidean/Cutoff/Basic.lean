@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
-import DifferentialGeometry.Analysis.Calculus.SecondOrderOperator
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
+public import DifferentialGeometry.Analysis.Calculus.SecondOrderOperator
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,60 +14,60 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev Basic.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
 def parabolicCutoffValue
-    (chi : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) : Real → Euc n → F :=
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (u : Real → Basic.Euc n → F) : Real → Basic.Euc n → F :=
   fun t x ↦ chi (parabolicPoint t x) • u t x
 
 def parabolicCutoffSpatialJet1
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (p : ParabolicPoint (Euc n)) : Euc n →L[Real] F :=
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (p : ParabolicPoint (Basic.Euc n)) : Basic.Euc n →L[Real] F :=
   chi p • du p + (dchi p).smulRight (u p.time p.space)
 
 def parabolicCutoffSpatialJet2
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
-    (p : ParabolicPoint (Euc n)) :
-    Euc n →L[Real] Euc n →L[Real] F :=
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] F)
+    (p : ParabolicPoint (Basic.Euc n)) :
+    Basic.Euc n →L[Real] Basic.Euc n →L[Real] F :=
   chi p • d2u p +
-    (ContinuousLinearMap.smulRightL Real (Euc n)
-      (Euc n →L[Real] F)) (dchi p) (du p) +
-    (ContinuousLinearMap.precompR (Euc n)
-      (ContinuousLinearMap.smulRightL Real (Euc n) F))
+    (ContinuousLinearMap.smulRightL Real (Basic.Euc n)
+      (Basic.Euc n →L[Real] F)) (dchi p) (du p) +
+    (ContinuousLinearMap.precompR (Basic.Euc n)
+      (ContinuousLinearMap.smulRightL Real (Basic.Euc n) F))
         (dchi p) (du p) +
-    (ContinuousLinearMap.precompL (Euc n)
-      (ContinuousLinearMap.smulRightL Real (Euc n) F))
+    (ContinuousLinearMap.precompL (Basic.Euc n)
+      (ContinuousLinearMap.smulRightL Real (Basic.Euc n) F))
         (d2chi p) (u p.time p.space)
 
 def parabolicCutoffTimeDerivative
-    (chi dtimeChi : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F)
-    (dtimeU : ParabolicPoint (Euc n) → F)
-    (p : ParabolicPoint (Euc n)) : F :=
+    (chi dtimeChi : ParabolicPoint (Basic.Euc n) → Real)
+    (u : Real → Basic.Euc n → F)
+    (dtimeU : ParabolicPoint (Basic.Euc n) → F)
+    (p : ParabolicPoint (Basic.Euc n)) : F :=
   chi p • dtimeU p + dtimeChi p • u p.time p.space
 
 def parabolicMatrixCutoffCommutator
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F) :
-    ParabolicPoint (Euc n) → F :=
+    (a : n → n → ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F) :
+    ParabolicPoint (Basic.Euc n) → F :=
   fun p ↦ ∑ i, ∑ j,
     ((a i j p * dchi p (EuclideanSpace.basisFun n Real i)) •
         du p (EuclideanSpace.basisFun n Real j) +
@@ -73,65 +77,65 @@ def parabolicMatrixCutoffCommutator
         (EuclideanSpace.basisFun n Real j)) • u p.time p.space)
 
 def parabolicCutoffOperatorCommutator
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F) :
-    ParabolicPoint (Euc n) → F :=
+    (a : n → n → ParabolicPoint (Basic.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F) :
+    ParabolicPoint (Basic.Euc n) → F :=
   fun p ↦ dtimeChi p • u p.time p.space -
     parabolicMatrixCutoffCommutator a dchi d2chi u du p
 
 def parabolicDriftCutoffCommutator
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F) : ParabolicPoint (Euc n) → F :=
+    (b : n → ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F) : ParabolicPoint (Basic.Euc n) → F :=
   fun p ↦ ∑ i,
     (b i p * dchi p (EuclideanSpace.basisFun n Real i)) •
       u p.time p.space
 
 def parabolicNondivergenceCutoffCommutator
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F) :
-    ParabolicPoint (Euc n) → F :=
+    (a : n → n → ParabolicPoint (Basic.Euc n) → Real)
+    (b : n → ParabolicPoint (Basic.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F) :
+    ParabolicPoint (Basic.Euc n) → F :=
   parabolicCutoffOperatorCommutator a dtimeChi dchi d2chi u du -
     parabolicDriftCutoffCommutator b dchi u
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicCutoffValue_apply
-    (chi : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (t : Real) (x : Euc n) :
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (u : Real → Basic.Euc n → F) (t : Real) (x : Basic.Euc n) :
     parabolicCutoffValue chi u t x =
       chi (parabolicPoint t x) • u t x := rfl
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicCutoffSpatialJet1_apply
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (p : ParabolicPoint (Euc n)) :
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (p : ParabolicPoint (Basic.Euc n)) :
     parabolicCutoffSpatialJet1 chi dchi u du p =
       chi p • du p + (dchi p).smulRight (u p.time p.space) := rfl
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffValue_hasFDerivAt
     [Finite n]
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (t : Real) (x : Euc n)
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (t : Real) (x : Basic.Euc n)
     (hchi : HasFDerivAt (fun y ↦ chi (parabolicPoint t y))
       (dchi (parabolicPoint t x)) x)
     (hu : HasFDerivAt (u t) (du (parabolicPoint t x)) x) :
@@ -146,15 +150,15 @@ theorem parabolicCutoffValue_hasFDerivAt
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSpatialJet1_hasFDerivAt
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
-    (t : Real) (x : Euc n)
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] F)
+    (t : Real) (x : Basic.Euc n)
     (hchi : HasFDerivAt (fun y ↦ chi (parabolicPoint t y))
       (dchi (parabolicPoint t x)) x)
     (hdchi : HasFDerivAt (fun y ↦ dchi (parabolicPoint t y))
@@ -169,7 +173,7 @@ theorem parabolicCutoffSpatialJet1_hasFDerivAt
         (parabolicPoint t x)) x := by
   have hleft := hchi.smul hdu
   have hright :=
-    (ContinuousLinearMap.smulRightL Real (Euc n) F).hasFDerivAt_of_bilinear
+    (ContinuousLinearMap.smulRightL Real (Basic.Euc n) F).hasFDerivAt_of_bilinear
       hdchi hu
   change HasFDerivAt
     (fun y ↦ chi (parabolicPoint t y) • du (parabolicPoint t y) +
@@ -179,14 +183,14 @@ theorem parabolicCutoffSpatialJet1_hasFDerivAt
 
 omit [DecidableEq n] [Nonempty n] in
 theorem hessianCurryEquiv_parabolicSpatialJet_two_cutoff
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] F)
     (t : Real)
     (hchi : ∀ x, HasFDerivAt (fun y ↦ chi (parabolicPoint t y))
       (dchi (parabolicPoint t x)) x)
@@ -195,8 +199,8 @@ theorem hessianCurryEquiv_parabolicSpatialJet_two_cutoff
     (hu : ∀ x, HasFDerivAt (u t) (du (parabolicPoint t x)) x)
     (hdu : ∀ x, HasFDerivAt (fun y ↦ du (parabolicPoint t y))
       (d2u (parabolicPoint t x)) x)
-    (x : Euc n) :
-    hessianCurryEquiv (Euc n) F
+    (x : Basic.Euc n) :
+    hessianCurryEquiv (Basic.Euc n) F
         (parabolicSpatialJet 2 (parabolicCutoffValue chi u)
           (parabolicPoint t x)) =
       parabolicCutoffSpatialJet2 chi dchi d2chi u du d2u
@@ -231,16 +235,16 @@ theorem hessianCurryEquiv_parabolicSpatialJet_two_cutoff
 
 omit [DecidableEq n] [Nonempty n] in
 theorem hessianCurryEquiv_parabolicSpatialJet_two_of_hasFDerivAt
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] F)
     (t : Real)
     (hu : ∀ x, HasFDerivAt (u t) (du (parabolicPoint t x)) x)
     (hdu : ∀ x, HasFDerivAt (fun y ↦ du (parabolicPoint t y))
       (d2u (parabolicPoint t x)) x)
-    (x : Euc n) :
-    hessianCurryEquiv (Euc n) F
+    (x : Basic.Euc n) :
+    hessianCurryEquiv (Basic.Euc n) F
         (parabolicSpatialJet 2 u (parabolicPoint t x)) =
       d2u (parabolicPoint t x) := by
   exact hessianCurryEquiv_iteratedFDeriv_two
@@ -249,10 +253,10 @@ theorem hessianCurryEquiv_parabolicSpatialJet_two_of_hasFDerivAt
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem parabolicTimeDerivative_cutoff
-    (chi dtimeChi : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F)
-    (dtimeU : ParabolicPoint (Euc n) → F)
-    (p : ParabolicPoint (Euc n))
+    (chi dtimeChi : ParabolicPoint (Basic.Euc n) → Real)
+    (u : Real → Basic.Euc n → F)
+    (dtimeU : ParabolicPoint (Basic.Euc n) → F)
+    (p : ParabolicPoint (Basic.Euc n))
     (hchi : HasDerivAt (fun t ↦ chi (parabolicPoint t p.space))
       (dtimeChi p) p.time)
     (hu : HasDerivAt (fun t ↦ u t p.space) (dtimeU p) p.time) :
@@ -270,16 +274,16 @@ theorem parabolicTimeDerivative_cutoff
 
 omit [DecidableEq n] [Nonempty n] in
 theorem matrixLap_parabolicCutoffSpatialJet2
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
-    (p : ParabolicPoint (Euc n)) :
+    (a : n → n → ParabolicPoint (Basic.Euc n) → Real)
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] F)
+    (p : ParabolicPoint (Basic.Euc n)) :
     matrixLap (fun i j ↦ a i j p)
         (parabolicCutoffSpatialJet2 chi dchi d2chi u du d2u p) =
       chi p • matrixLap (fun i j ↦ a i j p) (d2u p) +
@@ -304,17 +308,17 @@ theorem matrixLap_parabolicCutoffSpatialJet2
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicVariableMatrixOperator_cutoff
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (chi dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
-    (dtimeU : ParabolicPoint (Euc n) → F)
-    (p : ParabolicPoint (Euc n))
+    (a : n → n → ParabolicPoint (Basic.Euc n) → Real)
+    (chi dtimeChi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] F)
+    (dtimeU : ParabolicPoint (Basic.Euc n) → F)
+    (p : ParabolicPoint (Basic.Euc n))
     (hchi : ∀ x, HasFDerivAt
       (fun y ↦ chi (parabolicPoint p.time y))
       (dchi (parabolicPoint p.time x)) x)
@@ -334,14 +338,14 @@ theorem parabolicVariableMatrixOperator_cutoff
         parabolicCutoffOperatorCommutator
           a dtimeChi dchi d2chi u du p := by
   have hcutHessian :
-      hessianCurryEquiv (Euc n) F
+      hessianCurryEquiv (Basic.Euc n) F
           (parabolicSpatialJet 2 (parabolicCutoffValue chi u) p) =
         parabolicCutoffSpatialJet2 chi dchi d2chi u du d2u p := by
     simpa only [parabolicPoint_time_space] using
       hessianCurryEquiv_parabolicSpatialJet_two_cutoff
         chi dchi d2chi u du d2u p.time hchi hdchi hu hdu p.space
   have huHessian :
-      hessianCurryEquiv (Euc n) F (parabolicSpatialJet 2 u p) = d2u p := by
+      hessianCurryEquiv (Basic.Euc n) F (parabolicSpatialJet 2 u p) = d2u p := by
     simpa only [parabolicPoint_time_space] using
       hessianCurryEquiv_parabolicSpatialJet_two_of_hasFDerivAt
         u du d2u p.time hu hdu p.space
@@ -359,11 +363,11 @@ theorem parabolicVariableMatrixOperator_cutoff
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicGradientComponent_cutoff
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (i : n) (p : ParabolicPoint (Euc n))
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (i : n) (p : ParabolicPoint (Basic.Euc n))
     (hchi : HasFDerivAt
       (fun y ↦ chi (parabolicPoint p.time y)) (dchi p) p.space)
     (hu : HasFDerivAt (u p.time) (du p) p.space) :
@@ -385,12 +389,12 @@ theorem parabolicGradientComponent_cutoff
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicDriftTerm_cutoff
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (chi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (p : ParabolicPoint (Euc n))
+    (b : n → ParabolicPoint (Basic.Euc n) → Real)
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (p : ParabolicPoint (Basic.Euc n))
     (hchi : HasFDerivAt
       (fun y ↦ chi (parabolicPoint p.time y)) (dchi p) p.space)
     (hu : HasFDerivAt (u p.time) (du p) p.space) :
@@ -407,10 +411,10 @@ theorem parabolicDriftTerm_cutoff
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem parabolicPotentialTerm_cutoff
-    (c : ParabolicPoint (Euc n) → Real)
-    (chi : ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F)
-    (p : ParabolicPoint (Euc n)) :
+    (c : ParabolicPoint (Basic.Euc n) → Real)
+    (chi : ParabolicPoint (Basic.Euc n) → Real)
+    (u : Real → Basic.Euc n → F)
+    (p : ParabolicPoint (Basic.Euc n)) :
     parabolicPotentialTerm c (parabolicCutoffValue chi u) p =
       chi p • parabolicPotentialTerm c u p := by
   unfold parabolicPotentialTerm parabolicCutoffValue
@@ -419,18 +423,18 @@ theorem parabolicPotentialTerm_cutoff
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicNondivergenceOperator_cutoff
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (b : n → ParabolicPoint (Euc n) → Real)
-    (c chi dtimeChi : ParabolicPoint (Euc n) → Real)
-    (dchi : ParabolicPoint (Euc n) → Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] Real)
-    (u : Real → Euc n → F)
-    (du : ParabolicPoint (Euc n) → Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Euc n) →
-      Euc n →L[Real] Euc n →L[Real] F)
-    (dtimeU : ParabolicPoint (Euc n) → F)
-    (p : ParabolicPoint (Euc n))
+    (a : n → n → ParabolicPoint (Basic.Euc n) → Real)
+    (b : n → ParabolicPoint (Basic.Euc n) → Real)
+    (c chi dtimeChi : ParabolicPoint (Basic.Euc n) → Real)
+    (dchi : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] Real)
+    (u : Real → Basic.Euc n → F)
+    (du : ParabolicPoint (Basic.Euc n) → Basic.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (Basic.Euc n) →
+      Basic.Euc n →L[Real] Basic.Euc n →L[Real] F)
+    (dtimeU : ParabolicPoint (Basic.Euc n) → F)
+    (p : ParabolicPoint (Basic.Euc n))
     (hchi : ∀ x, HasFDerivAt
       (fun y ↦ chi (parabolicPoint p.time y))
       (dchi (parabolicPoint p.time x)) x)

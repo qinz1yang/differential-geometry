@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRawGraphPresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Refinement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRawGraphPresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,10 +11,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev DomainCoreE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev DomainCoreIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev DomainCoreIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev DomainCoreIH := ModelProd DomainCoreE2 (EuclideanHalfSpace 1)
+abbrev DomainCoreE2 := EuclideanSpace ℝ (Fin 2)
+abbrev DomainCoreIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev DomainCoreIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev DomainCoreIH := ModelProd DomainCoreE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

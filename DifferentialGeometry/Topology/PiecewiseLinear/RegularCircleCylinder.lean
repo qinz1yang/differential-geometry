@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassification
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactRegularNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassification
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactRegularNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+
+@[expose] public section
 
 open Set Topology
 

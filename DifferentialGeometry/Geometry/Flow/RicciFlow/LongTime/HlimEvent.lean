@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

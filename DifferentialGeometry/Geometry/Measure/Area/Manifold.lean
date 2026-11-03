@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
+module
+
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
+
+@[expose] public section
 
 noncomputable section
 

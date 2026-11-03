@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

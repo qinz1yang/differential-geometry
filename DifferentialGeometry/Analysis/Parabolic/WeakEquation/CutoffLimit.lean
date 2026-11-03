@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedCutoffMass
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ProductTest
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.WeightedCutoffMass
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ProductTest
+
+@[expose] public section
 
 noncomputable section
 

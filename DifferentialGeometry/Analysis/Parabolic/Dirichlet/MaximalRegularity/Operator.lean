@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Synthesis
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Spectral
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Synthesis
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Spectral
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev Operator.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -49,7 +52,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (Operator.I_half n) M}
 variable {a : ℝ} {T : ℝ}
 
 def solModeCoeff (hT : 0 ≤ T)

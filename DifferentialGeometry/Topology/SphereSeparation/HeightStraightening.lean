@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
-import DifferentialGeometry.Topology.Embedding.LevelFamily
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Morse.CriticalSet
-import DifferentialGeometry.Topology.Morse.RegularLevel.Family
-import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
-import DifferentialGeometry.Topology.Embedding.RegularLevelStraightening
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+public import DifferentialGeometry.Topology.Embedding.LinearEquiv
+public import DifferentialGeometry.Topology.Morse.CriticalSet
+public import DifferentialGeometry.Topology.Embedding.RegularLevelStraightening
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff

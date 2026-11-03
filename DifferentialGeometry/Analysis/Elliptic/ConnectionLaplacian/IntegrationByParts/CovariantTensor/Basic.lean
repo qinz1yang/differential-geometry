@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Basic
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Pointwise
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Basic
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices lowerAllUpperIndices_apply
   modelInnerAt modelInnerAt_apply tensorInnerPointwise tensorInnerPointwise_add_left

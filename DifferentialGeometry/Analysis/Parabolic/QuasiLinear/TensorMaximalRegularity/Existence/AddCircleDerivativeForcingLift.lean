@@ -1,12 +1,20 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleBaselineDependence
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleSourceContinuity
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleResidualContinuity
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.AddCircleIteratedDerivativeContinuity
+module
 
-open private vectorTensorHsNormedSpace from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentStability
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleBaselineDependence
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleSourceContinuity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleResidualContinuity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.AddCircleIteratedDerivativeContinuity
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleIteratedDifferentiation
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.HeatTraceLift
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentStability
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.AddCircleIteratedDerivativeContinuity
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -20,9 +28,9 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open AddCircle
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleDerivativeForcingLift.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private def scalarH0ToNatZeroPi
+def scalarH0ToNatZeroPi
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     PiLp 2 (fun _ : ι => TensorHs g 0 0 (0 : ℝ)) →L[ℝ]
@@ -38,7 +46,7 @@ private theorem norm_scalarH0ToNatZeroPi_le_one
   exact ContinuousLinearMap.norm_piLpMap_le _ zero_le_one
     (fun _ => tensorHsInclusion_opNorm_le_one _)
 
-private def normalizedPrincipalOperator
+def normalizedPrincipalOperator
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (a : TensorHs g 0 0 ((1 : ℕ) : ℝ)) :
@@ -46,7 +54,7 @@ private def normalizedPrincipalOperator
       PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ)) :=
   (scalarH0ToNatZeroPi g).comp (parameterPrincipalOperatorH0Pi (ι := ι) g a)
 
-private def normalizedDriftOperator
+def normalizedDriftOperator
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (a : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :
@@ -275,18 +283,19 @@ private theorem exists_normalized_parameterDerivative_forcing_lift
     exact (norm_normalizedPrincipalOperator_le g (J (a₂ t))).trans ht
   have hc := tensorResolventL2_isCompactOperator
     (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0
-  refine exists_heat_vector_forcing_lift_of_l2_coefficients
-    (ι := ι) (E := ℝ) (H := ℝ) (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
-    (g := g) (r := 0) (s := 0) (a := ((0 : ℕ) : ℝ)) (b := ((1 : ℕ) : ℝ))
-    (by norm_num) hT hc 0 G A2h hA2h C2h hC2h A1h hA1h R
-    A2l hA2l C2l hC2l' A1l hA1l R₀ ?_ ?_ rfl hfLeq hC2hlt hC2llt 0 ?_
-  · exact Eventually.of_forall fun t x =>
-      tensorHsInclusion_parameterPrincipalOperatorHsPi_normalized g (J (a₂ t)) x
-  · exact Eventually.of_forall fun t x =>
-      tensorHsInclusion_parameterDriftOperatorHsPi_normalized g (c • N (a₂ t)) x
-  · exact (map_zero _).symm
+  with_reducible_and_instances
+    refine exists_heat_vector_forcing_lift_of_l2_coefficients
+      (ι := ι) (E := ℝ) (H := ℝ) (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
+      (g := g) (r := 0) (s := 0) (a := ((0 : ℕ) : ℝ)) (b := ((1 : ℕ) : ℝ))
+      (by norm_num) hT hc 0 G A2h hA2h C2h hC2h A1h hA1h R
+      A2l hA2l C2l hC2l' A1l hA1l R₀ ?_ ?_ rfl hfLeq hC2hlt hC2llt 0 ?_
+    · exact Eventually.of_forall fun t x =>
+        tensorHsInclusion_parameterPrincipalOperatorHsPi_normalized g (J (a₂ t)) x
+    · exact Eventually.of_forall fun t x =>
+        tensorHsInclusion_parameterDriftOperatorHsPi_normalized g (c • N (a₂ t)) x
+    · exact (map_zero _).symm
 
-private theorem exists_iteratedParameterDerivative_source_forcing_equation
+theorem exists_iteratedParameterDerivative_source_forcing_equation
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     {T : ℝ} (hT : 0 < T)
@@ -637,9 +646,9 @@ theorem exists_parameterSecondDerivative_forcing_lift_of_principal_norm_lt_one
 
 section ResidualSource
 
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
-private abbrev circleResidualCore
+abbrev circleResidualCore
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (q : ℝ) {T : ℝ} :=
   @heatVectorForcingResidualL ι (by infer_instance)
@@ -708,7 +717,7 @@ private theorem normalized_principal_bound :
   filter_upwards [hCl] with t ht
   exact (norm_normalizedPrincipalOperator_le (ι := ι) g (a t)).trans ht
 
-private abbrev circleResidualHigh :=
+abbrev circleResidualHigh :=
   circleResidualCore (ι := ι) g ((1 : ℕ) : ℝ) hT
     (fun t => AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a t))
     (AddCircle.memLp_parameterPrincipalOperatorHsPi (ι := ι) g ha).aestronglyMeasurable
@@ -956,7 +965,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open AddCircle
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 private abbrev referenceForcingStabilityCore
     {X ι : Type*} [Fintype ι] {l : Filter X}
@@ -1045,7 +1054,33 @@ private theorem reference_forcing_tendsto_of_residual :
     Tendsto (fun x => Q x (FH x)) l (𝓝 (Q x₀ (FH x₀))) →
     Tendsto FH l (𝓝 (FH x₀)) := by
   intro J₀ Q hQ hF hR
-  exact referenceStabilityFamily (l := l) g hT x₀ a b ha hb Ch Cl hCh hCl hChlt hCllt FH hQ hF hR
+  with_reducible_and_instances
+    exact tendsto_heat_vector_forcing_of_tendsto_residual
+      (ι := ι) (E := ℝ) (H := ℝ) (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
+      (g := g) (r := 0) (s := 0) (a := ((0 : ℕ) : ℝ)) (b := ((1 : ℕ) : ℝ))
+      (by norm_num) hT
+      (tensorResolventL2_isCompactOperator (I := 𝓘(ℝ, ℝ))
+        (M := AddCircle (1 : ℝ)) g 0 0)
+      (fun t => parameterPrincipalOperatorHsPi g (a x₀ t))
+      (memLp_parameterPrincipalOperatorHsPi g (ha x₀)).aestronglyMeasurable
+      (Ch x₀) (hCh x₀)
+      (fun t => parameterDriftOperatorHsPi g (b x₀ t))
+      (memLp_parameterDriftOperatorHsPi g (hb x₀))
+      (fun t => normalizedPrincipalOperator g (a x₀ t))
+      (memLp_normalizedPrincipalOperator g (ha x₀)).aestronglyMeasurable
+      (Cl x₀) (normalized_principal_bound g (a x₀) (Cl x₀) (hCl x₀))
+      (fun t => normalizedDriftOperator g (b x₀ t))
+      (memLp_normalizedDriftOperator g (hb x₀))
+      (Eventually.of_forall fun t v =>
+        tensorHsInclusion_parameterPrincipalOperatorHsPi_normalized g (a x₀ t) v)
+      (Eventually.of_forall fun t v =>
+        tensorHsInclusion_parameterDriftOperatorHsPi_normalized g (b x₀ t) v)
+      hChlt hCllt
+      (fun x t => parameterPrincipalOperatorHsPi g (a x t))
+      (fun x => (memLp_parameterPrincipalOperatorHsPi g (ha x)).aestronglyMeasurable)
+      Ch hCh (fun x t => parameterDriftOperatorHsPi g (b x t))
+      (fun x => memLp_parameterDriftOperatorHsPi g (hb x))
+      (FH x₀) FH hQ hF hR
 
 end
 
@@ -1060,7 +1095,7 @@ open TensorHeatEquation TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 open AddCircle
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 private abbrev referenceResidualCongrCore
     {ι : Type*} [Fintype ι]
@@ -1167,10 +1202,11 @@ private theorem reference_residual_tendsto_of_coefficient_representatives
     exact reference_residual_congr_ae g hT (fun t => aTop x t) (a x)
       (fun t => bLp x t) (b x) (haTop₂ x) (ha x) (Lp.memLp (bLp x)) (hb x)
       (Ch x) (Ch x) (hbound x) (hCh x) (haTop x) (hbLp x)
-  change Tendsto (fun x => circleResidualHigh (ι := ι) g hT
-    (fun t => aTop x t) (fun t => bLp x t) (haTop₂ x) (Lp.memLp (bLp x)) (Ch x) (hbound x)) l
-    (𝓝 (circleResidualHigh (ι := ι) g hT (fun t => aTop x₀ t) (fun t => bLp x₀ t)
-      (haTop₂ x₀) (Lp.memLp (bLp x₀)) (Ch x₀) (hbound x₀))) at htend
+  with_reducible_and_instances
+    change Tendsto (fun x => circleResidualHigh (ι := ι) g hT
+      (fun t => aTop x t) (fun t => bLp x t) (haTop₂ x) (Lp.memLp (bLp x)) (Ch x) (hbound x)) l
+      (𝓝 (circleResidualHigh (ι := ι) g hT (fun t => aTop x₀ t) (fun t => bLp x₀ t)
+        (haTop₂ x₀) (Lp.memLp (bLp x₀)) (Ch x₀) (hbound x₀))) at htend
   simp only [heq] at htend
   exact htend
 
@@ -1185,8 +1221,8 @@ open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open AddCircle
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-attribute [local instance] vectorTensorHsNormedSpace
+local instance AddCircleDerivativeForcingLift.instNeZeroNatFinrankReal_differentialGeometry_3 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 section
 
@@ -1290,16 +1326,15 @@ noncomputable section
 open Filter MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-open private parameterDerivativeDuhamelForcing_affineHeatEquation affineHeatEquation timeH1ToH0 from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (parameterDerivativeDuhamelForcing_affineHeatEquation affineHeatEquation timeH1ToH0)
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-attribute [local instance] vectorTensorHsNormedSpace
+local instance instNeZeroAddCircleDerivativeForcingLift : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 theorem heatVectorForcingResidualL_parameterDerivative_lift_eq
     {ι : Type*} [Fintype ι]
@@ -1499,8 +1534,7 @@ theorem exists_parameterDerivative_forcing_lift_of_principal_norm_lt_one
 
 section
 
-open private tendsto_iteratedParameterDerivativeDuhamelForcing from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleIteratedDifferentiation
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (tendsto_iteratedParameterDerivativeDuhamelForcing)
 
 open AddCircle (parameterSecondDerivativeHs parameterPrincipalOperatorHsPi
   parameterPrincipalOperatorH0Pi)
@@ -1568,11 +1602,9 @@ end
 
 section
 
-open private exists_tendsto_normalized_duhamel_successor_states from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.AddCircleIteratedDerivativeContinuity
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (exists_tendsto_normalized_duhamel_successor_states)
 
-open private exists_tendsto_forcing_with_representative from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (exists_tendsto_forcing_with_representative)
 
 open _root_.AddCircle (parameterSecondDerivativeHs parameterPrincipalOperatorHsPi
   parameterPrincipalOperatorH0Pi)
@@ -1640,7 +1672,7 @@ private theorem exists_tendsto_duhamel_states_of_principal_norm_lt_one
   exact exists_tendsto_normalized_duhamel_successor_states
     g k hT x₀ F FH W hW hF hFHlim hFH hWU
 
-private def scalarSobolevPiInclusion
+def scalarSobolevPiInclusion
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {a b : ℝ} (hab : a ≤ b) :

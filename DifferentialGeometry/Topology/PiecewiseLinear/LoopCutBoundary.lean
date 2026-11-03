@@ -3,9 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopCutPL
-import DifferentialGeometry.Topology.Connected.LocalSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutting
+
+@[expose] public section
 
 set_option autoImplicit false
 

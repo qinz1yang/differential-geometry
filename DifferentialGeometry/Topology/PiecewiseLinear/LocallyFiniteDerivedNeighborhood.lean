@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialComplexExhaustion
+module
+
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialComplexExhaustion
+
+@[expose] public section
 
 open Set Topology
 

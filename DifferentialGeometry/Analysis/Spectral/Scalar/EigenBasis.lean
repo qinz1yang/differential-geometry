@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import DifferentialGeometry.Analysis.Spectral.Scalar.Compactness
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Compactness
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +27,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance EigenBasis.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
@@ -420,7 +424,7 @@ theorem resolventL2_apply_resolventEigenbasisSigma
   exact (mem_resolventEigenspace_iff (I := I) (M := M) g i.1.val
     (resolventEigenbasisVec (I := I) (M := M) g i)).mp h_mem
 
-private lemma laplacianEigenfunction_mem
+lemma laplacianEigenfunction_mem
     (g : SmoothRiemannianMetric I M)
     (i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
       Fin (Module.finrank ℝ

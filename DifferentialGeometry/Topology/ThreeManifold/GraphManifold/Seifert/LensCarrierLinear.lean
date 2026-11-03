@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSpacePresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierCut
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSpacePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierCut
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

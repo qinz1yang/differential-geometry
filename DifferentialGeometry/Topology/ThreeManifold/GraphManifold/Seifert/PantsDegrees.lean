@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
+
+@[expose] public section
 
 set_option autoImplicit false
 

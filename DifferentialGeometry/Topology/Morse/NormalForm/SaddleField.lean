@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import DifferentialGeometry.Topology.Morse.RegularLevel.DirectionalField
+module
+
+public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+public import DifferentialGeometry.Topology.Morse.RegularLevel.DirectionalField
+
+@[expose] public section
 
 open Set Manifold
 open scoped Manifold ContDiff

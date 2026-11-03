@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
+
+@[expose] public section
 
 noncomputable section
 

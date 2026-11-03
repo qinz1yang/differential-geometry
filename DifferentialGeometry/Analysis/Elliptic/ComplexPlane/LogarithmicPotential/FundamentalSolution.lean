@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import DifferentialGeometry.Analysis.Calculus.LogNorm
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import DifferentialGeometry.Analysis.Calculus.LogNorm
+
+@[expose] public section
 
 noncomputable section
 

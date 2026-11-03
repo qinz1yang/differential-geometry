@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Basic
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Basic
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 set_option autoImplicit false
 

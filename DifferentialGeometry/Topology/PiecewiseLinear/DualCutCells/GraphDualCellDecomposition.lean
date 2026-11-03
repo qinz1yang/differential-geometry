@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
+
+@[expose] public section
 
 open Set Topology
 

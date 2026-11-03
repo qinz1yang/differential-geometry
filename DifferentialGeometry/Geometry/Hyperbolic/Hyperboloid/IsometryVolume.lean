@@ -1,23 +1,23 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
@@ -27,7 +27,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance : MeasurableSpace (Hyperboloid E) := borel (Hyperboloid E)
+local instance instMeasurableSpaceIsometryVolume : MeasurableSpace (Hyperboloid E) := borel (Hyperboloid E)
 private local instance : BorelSpace (Hyperboloid E) := ⟨rfl⟩
 
 theorem measurePreserving_isometryEquiv (e : Hyperboloid E ≃ᵢ Hyperboloid E) :

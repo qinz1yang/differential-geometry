@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
+
+@[expose] public section
 
 noncomputable section
 

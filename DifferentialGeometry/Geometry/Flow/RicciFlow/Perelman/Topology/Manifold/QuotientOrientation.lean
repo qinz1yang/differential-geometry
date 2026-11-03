@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

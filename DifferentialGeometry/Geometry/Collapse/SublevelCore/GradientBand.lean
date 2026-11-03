@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

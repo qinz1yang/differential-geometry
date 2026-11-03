@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
-import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedMetricLipschitz
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedMetricLipschitz
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

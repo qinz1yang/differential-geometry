@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
+
+@[expose] public section
 
 noncomputable section
 

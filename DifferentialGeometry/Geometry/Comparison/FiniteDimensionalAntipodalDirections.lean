@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConeAntipodalGeodesic
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConeAntipodalGeodesic
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

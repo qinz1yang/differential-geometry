@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
+
+@[expose] public section
 
 noncomputable section
 

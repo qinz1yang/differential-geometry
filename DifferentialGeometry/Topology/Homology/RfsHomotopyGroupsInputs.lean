@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.RfsHomotopyGroupsHypothesis
-import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+module
+
+public import DifferentialGeometry.Topology.Homology.RfsHomotopyGroupsHypothesis
+public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+
+@[expose] public section
 
 noncomputable section
 

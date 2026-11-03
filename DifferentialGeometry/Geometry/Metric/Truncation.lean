@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.InterpolationNorm
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Metric.InterpolationNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -95,22 +96,22 @@ end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Truncation.E3 := EuclideanSpace ℝ (Fin 3)
 
-def truncationCutoff (R : ℝ) (x : E3) : ℝ :=
+def truncationCutoff (R : ℝ) (x : Truncation.E3) : ℝ :=
   1 - Real.smoothTransition (‖x‖ - (R - 2))
 
-theorem truncationCutoff_mem (R : ℝ) (x : E3) :
+theorem truncationCutoff_mem (R : ℝ) (x : Truncation.E3) :
     truncationCutoff R x ∈ Icc (0 : ℝ) 1 := by
   constructor
   · exact sub_nonneg.mpr (Real.smoothTransition.le_one _)
   · exact sub_le_self _ (Real.smoothTransition.nonneg _)
 
-theorem truncationCutoff_eq_one (R : ℝ) {x : E3} (hx : ‖x‖ ≤ R - 2) :
+theorem truncationCutoff_eq_one (R : ℝ) {x : Truncation.E3} (hx : ‖x‖ ≤ R - 2) :
     truncationCutoff R x = 1 := by
   rw [truncationCutoff, Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr hx), sub_zero]
 
-theorem truncationCutoff_eq_zero (R : ℝ) {x : E3} (hx : R - 1 ≤ ‖x‖) :
+theorem truncationCutoff_eq_zero (R : ℝ) {x : Truncation.E3} (hx : R - 1 ≤ ‖x‖) :
     truncationCutoff R x = 0 := by
   rw [truncationCutoff, Real.smoothTransition.one_of_one_le (by linarith), sub_self]
 
@@ -121,45 +122,45 @@ theorem truncationCutoff_contMDiff (R : ℝ) (hR : 2 < R) :
   intro x
   by_cases hx : x = 0
   · subst x
-    apply (contDiffAt_const : ContDiffAt ℝ ∞ (fun _ : E3 => (1 : ℝ)) 0).congr_of_eventuallyEq
+    apply (contDiffAt_const : ContDiffAt ℝ ∞ (fun _ : Truncation.E3 => (1 : ℝ)) 0).congr_of_eventuallyEq
     filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds
-      (show ‖(0 : E3)‖ < R - 2 by simpa using sub_pos.mpr hR)] with y hy
+      (show ‖(0 : Truncation.E3)‖ < R - 2 by simpa using sub_pos.mpr hR)] with y hy
     exact truncationCutoff_eq_one R hy.le
   · exact contDiffAt_const.sub
       (Real.smoothTransition.contDiff.contDiffAt.comp x
         ((contDiffAt_norm ℝ hx).sub contDiffAt_const))
 
-def metricTruncation (g : SmoothRiemannianMetric (𝓡 3) E3) (R : ℝ) (hR : 2 < R) :
-    SmoothRiemannianMetric (𝓡 3) E3 :=
+def metricTruncation (g : SmoothRiemannianMetric (𝓡 3) Truncation.E3) (R : ℝ) (hR : 2 < R) :
+    SmoothRiemannianMetric (𝓡 3) Truncation.E3 :=
   g.convexComb metric (truncationCutoff R) (truncationCutoff_contMDiff R hR)
     (truncationCutoff_mem R)
 
-theorem metricTruncation_inner (g : SmoothRiemannianMetric (𝓡 3) E3)
-    (R : ℝ) (hR : 2 < R) (x : E3) (v w : TangentSpace (𝓡 3) x) :
+theorem metricTruncation_inner (g : SmoothRiemannianMetric (𝓡 3) Truncation.E3)
+    (R : ℝ) (hR : 2 < R) (x : Truncation.E3) (v w : TangentSpace (𝓡 3) x) :
     (metricTruncation g R hR).inner x v w =
       truncationCutoff R x * g.inner x v w +
         (1 - truncationCutoff R x) * metric.inner x v w := by
   exact convexComb_inner _ _ _ _ _ _ _ _
 
-theorem metricTruncation_inner_core (g : SmoothRiemannianMetric (𝓡 3) E3)
-    (R : ℝ) (hR : 2 < R) {x : E3} (hx : ‖x‖ ≤ R - 2)
+theorem metricTruncation_inner_core (g : SmoothRiemannianMetric (𝓡 3) Truncation.E3)
+    (R : ℝ) (hR : 2 < R) {x : Truncation.E3} (hx : ‖x‖ ≤ R - 2)
     (v w : TangentSpace (𝓡 3) x) :
     (metricTruncation g R hR).inner x v w = g.inner x v w := by
   rw [metricTruncation_inner, truncationCutoff_eq_one R hx]
   ring
 
-theorem metricTruncation_inner_end (g : SmoothRiemannianMetric (𝓡 3) E3)
-    (R : ℝ) (hR : 2 < R) {x : E3} (hx : R - 1 ≤ ‖x‖)
+theorem metricTruncation_inner_end (g : SmoothRiemannianMetric (𝓡 3) Truncation.E3)
+    (R : ℝ) (hR : 2 < R) {x : Truncation.E3} (hx : R - 1 ≤ ‖x‖)
     (v w : TangentSpace (𝓡 3) x) :
     (metricTruncation g R hR).inner x v w = metric.inner x v w := by
   rw [metricTruncation_inner, truncationCutoff_eq_zero R hx]
   ring
 
-theorem metricTruncation_lower (g : SmoothRiemannianMetric (𝓡 3) E3)
+theorem metricTruncation_lower (g : SmoothRiemannianMetric (𝓡 3) Truncation.E3)
     (R : ℝ) (hR : 2 < R) (ell : ℝ)
-    (hlower : ∀ (x : E3) (v : TangentSpace (𝓡 3) x),
+    (hlower : ∀ (x : Truncation.E3) (v : TangentSpace (𝓡 3) x),
       ell * metric.inner x v v ≤ g.inner x v v)
-    (x : E3) (v : TangentSpace (𝓡 3) x) :
+    (x : Truncation.E3) (v : TangentSpace (𝓡 3) x) :
     min ell 1 * metric.inner x v v ≤ (metricTruncation g R hR).inner x v v := by
   have hnonneg : 0 ≤ metric.inner x v v := by
     by_cases hv : v = 0
@@ -176,9 +177,9 @@ theorem metricTruncation_lower (g : SmoothRiemannianMetric (𝓡 3) E3)
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left hleft hχ.1)
       (mul_le_mul_of_nonneg_left hright (sub_nonneg.mpr hχ.2))
 
-theorem metricTruncation_complete (g : SmoothRiemannianMetric (𝓡 3) E3)
+theorem metricTruncation_complete (g : SmoothRiemannianMetric (𝓡 3) Truncation.E3)
     (R : ℝ) (hR : 2 < R) (ell : ℝ) (hell : 0 < ell)
-    (hlower : ∀ (x : E3) (v : TangentSpace (𝓡 3) x),
+    (hlower : ∀ (x : Truncation.E3) (v : TangentSpace (𝓡 3) x),
       ell * metric.inner x v v ≤ g.inner x v v) :
     RiemannianMetricComplete (metricTruncation g R hR) :=
   DifferentialGeometry.SmoothRiemannianMetric.metricTruncation_complete g metric

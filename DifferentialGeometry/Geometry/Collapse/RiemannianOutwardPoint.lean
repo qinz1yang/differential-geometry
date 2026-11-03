@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtensionBounds
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtensionBounds
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+
+@[expose] public section
 
 set_option autoImplicit false
 

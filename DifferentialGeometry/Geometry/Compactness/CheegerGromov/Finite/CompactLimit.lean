@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Strata
-import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.FixedPoint
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Strata
+public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.FixedPoint
+
+@[expose] public section
 
 noncomputable section
 

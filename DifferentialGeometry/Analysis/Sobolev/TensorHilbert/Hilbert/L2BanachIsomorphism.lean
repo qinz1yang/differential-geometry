@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+
+@[expose] public section
 
 noncomputable section
 

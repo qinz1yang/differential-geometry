@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
-import DifferentialGeometry.Topology.Morse.OneSaddleIncidence
-import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticCap
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+public import DifferentialGeometry.Topology.Morse.OneSaddleIncidence
+public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticCap
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

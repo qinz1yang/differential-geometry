@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Integration.Fatou
-import DifferentialGeometry.Topology.Semicontinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
+public import DifferentialGeometry.Analysis.Integration.Fatou
+public import DifferentialGeometry.Topology.Semicontinuity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private mem_regularizedStage_Ioo from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo)
 
 universe u
 

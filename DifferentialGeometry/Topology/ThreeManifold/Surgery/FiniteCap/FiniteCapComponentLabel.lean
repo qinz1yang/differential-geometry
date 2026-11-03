@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,10 +17,10 @@ variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 local notation "LabelQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
-private def componentOnSum : IndexedCaps ι L ⊕ cutCore f → ConnectedComponents (cutCore f) :=
+def componentOnSum : IndexedCaps ι L ⊕ cutCore f → ConnectedComponents (cutCore f) :=
   Sum.elim (fun p => cuttingSphereComponent hδ f hf hdisj p.1) ConnectedComponents.mk
 
-private theorem componentOnSum_rel (a b : IndexedCaps ι L ⊕ cutCore f)
+theorem componentOnSum_rel (a b : IndexedCaps ι L ⊕ cutCore f)
     (h : adjunctionRel (indexedCapBoundary (ι := ι) hL)
       (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) a b) :
     componentOnSum hδ f hf hdisj a = componentOnSum hδ f hf hdisj b := by

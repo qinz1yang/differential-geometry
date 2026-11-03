@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.Algebra.Monoid
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Topology.Morse.Defs
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Geometry.Manifold.Algebra.Monoid
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Topology.Morse.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

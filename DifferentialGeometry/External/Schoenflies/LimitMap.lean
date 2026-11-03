@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.RefinementStars
-import DifferentialGeometry.External.Schoenflies.Inversion
+module
+
+public import DifferentialGeometry.External.Schoenflies.RefinementStars
+public import DifferentialGeometry.External.Schoenflies.Inversion
+
+@[expose] public section
 
 /-!
 # The limit homeomorphism of the interiors

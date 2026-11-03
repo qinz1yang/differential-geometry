@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightHalfDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSpanningDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightHalfDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSpanningDisk
+
+@[expose] public section
 
 open Set
 

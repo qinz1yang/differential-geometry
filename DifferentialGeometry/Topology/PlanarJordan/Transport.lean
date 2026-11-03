@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import DifferentialGeometry.External.Schoenflies.CrosscutCells
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import DifferentialGeometry.External.Schoenflies.CrosscutCells
+
+@[expose] public section
 
 open Set
 

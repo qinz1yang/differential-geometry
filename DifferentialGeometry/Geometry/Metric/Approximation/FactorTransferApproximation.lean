@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 

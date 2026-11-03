@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.FaceTransport
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.FaceTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

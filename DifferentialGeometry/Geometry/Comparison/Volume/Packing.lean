@@ -1,8 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Tactic
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Tactic
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

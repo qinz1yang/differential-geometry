@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Connected.FrontierCover
-import DifferentialGeometry.Topology.Embedding.Frontier
+module
+
+public import DifferentialGeometry.Topology.Connected.FrontierCover
+public import DifferentialGeometry.Topology.Embedding.Frontier
+
+@[expose] public section
 
 open Set Filter Topology
 

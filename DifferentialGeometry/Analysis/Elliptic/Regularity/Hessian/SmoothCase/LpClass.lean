@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.ChristoffelCorrection
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.ChristoffelCorrection
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Tactic.FinCases
-import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
-import DifferentialGeometry.Geometry.Metric.ConeChart.Connection
+module
+
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
+public import DifferentialGeometry.Geometry.Metric.ConeChart.Connection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureLow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransfer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureLow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

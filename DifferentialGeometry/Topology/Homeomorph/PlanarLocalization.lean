@@ -3,11 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
-import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
-import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
-import DifferentialGeometry.Topology.Homeomorph.PlanarSphereExtension
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
+public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
+public import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
+public import DifferentialGeometry.Topology.Homeomorph.PlanarSphereExtension
+
+@[expose] public section
 
 open Set Metric Filter Topology Schoenflies
 open DifferentialGeometry.Topology

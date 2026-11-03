@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceBoundary
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSharedRemoved
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHorizontalDisks
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.OrientedBallChart
 
 universe u v
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev OrientedBallChartMap.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ClosedOrientedManifold.{u} 3} {N : ClosedOrientedManifold.{v} 3}
 
@@ -19,7 +23,7 @@ def map (c : OrientedBallChart M) (F : ClosedOrientedManifold.OrientedDiffeomorp
   preserves_orientation := preservesOrientation_compPartialDiffeomorph c.chart
     M.orientation N.orientation F.val F.property c.preserves_orientation
 
-theorem map_apply (c : OrientedBallChart M) (F : ClosedOrientedManifold.OrientedDiffeomorph M N) (x : E3) :
+theorem map_apply (c : OrientedBallChart M) (F : ClosedOrientedManifold.OrientedDiffeomorph M N) (x : OrientedBallChartMap.E3) :
     (c.map F).chart x = F.val (c.chart x) := rfl
 
 theorem disjoint_map_closedBall (c d : OrientedBallChart M)

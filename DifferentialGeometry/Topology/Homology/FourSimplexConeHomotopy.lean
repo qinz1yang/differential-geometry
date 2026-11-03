@@ -1,8 +1,12 @@
-import Mathlib.Data.Finset.Sort
-import DifferentialGeometry.Topology.Homology.ConeTriangleNaturality
-import DifferentialGeometry.Topology.Simplex.OrderedSupportFace
-import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
-import DifferentialGeometry.Topology.Simplex.SkeletonSupportFaceGluing
+module
+
+public import Mathlib.Data.Finset.Sort
+public import DifferentialGeometry.Topology.Homology.ConeTriangleNaturality
+public import DifferentialGeometry.Topology.Simplex.OrderedSupportFace
+public import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
+public import DifferentialGeometry.Topology.Simplex.SkeletonSupportFaceGluing
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology

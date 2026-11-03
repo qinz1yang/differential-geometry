@@ -1,5 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

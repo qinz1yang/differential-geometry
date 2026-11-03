@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNormalizationSequence
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeSequenceStability
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalCompletionRows
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalDisplayedSeparators
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalStableEvenAnnuli
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNormalizationSequence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeSequenceStability
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalCompletionRows
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalDisplayedSeparators
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalStableEvenAnnuli
+
+@[expose] public section
 
 open Set Topology
 

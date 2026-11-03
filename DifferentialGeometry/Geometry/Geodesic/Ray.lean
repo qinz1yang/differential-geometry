@@ -1,13 +1,14 @@
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Geodesic.EquationGerm
-import DifferentialGeometry.Geometry.Metric.Ray
-import DifferentialGeometry.Geometry.Metric.Segment
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+public import DifferentialGeometry.Geometry.Metric.Ray
+public import DifferentialGeometry.Geometry.Metric.Segment
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+
+@[expose] public section
 
 noncomputable section
 

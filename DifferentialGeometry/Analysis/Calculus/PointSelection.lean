@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Basic.ENNReal.Basic
+module
+
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Basic.ENNReal.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

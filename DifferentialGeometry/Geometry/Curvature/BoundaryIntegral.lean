@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
-import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
+public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
+
+@[expose] public section
 
 set_option autoImplicit false
 

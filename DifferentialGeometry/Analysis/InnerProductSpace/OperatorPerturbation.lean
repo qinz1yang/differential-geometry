@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+
+@[expose] public section
 
 open scoped InnerProductSpace
 noncomputable section

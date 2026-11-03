@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.LocalFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.LocalFlow
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
+
+@[expose] public section
 
 open Set Function Topology Filter Manifold
 open scoped ContDiff

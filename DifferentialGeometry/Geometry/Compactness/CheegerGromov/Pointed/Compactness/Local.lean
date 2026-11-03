@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+import all DifferentialGeometry.Geometry.Metric.RestrictionDistance
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -24,8 +29,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-open private riemannianEDistOf_restrictOpen_le_pathELength from
-  DifferentialGeometry.Geometry.Metric.RestrictionDistance
+open DifferentialGeometry.Geometry.Metric (riemannianEDistOf_restrictOpen_le_pathELength)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

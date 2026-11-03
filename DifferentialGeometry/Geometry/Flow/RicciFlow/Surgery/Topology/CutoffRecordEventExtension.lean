@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapPreservation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapPreservation
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,17 +13,17 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private def castStageMap {P Q : OrientedThreeStage.{u}} (h : P = Q)
+def castStageMap {P Q : OrientedThreeStage.{u}} (h : P = Q)
     {X : Type*} [TopologicalSpace X] (f : C(X, P.Carrier)) : C(X, Q.Carrier) := h ▸ f
 
-private theorem castStageMap_smooth {P Q : OrientedThreeStage.{u}} (h : P = Q)
+theorem castStageMap_smooth {P Q : OrientedThreeStage.{u}} (h : P = Q)
     {δ : ℝ} (f : C(neckBuffer δ, P.Carrier))
     (hf : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ f) :
     IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (castStageMap h f) := by
   cases h
   exact hf
 
-private theorem neck_normalizedMetric_eq
+theorem neck_normalizedMetric_eq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
@@ -35,7 +38,7 @@ private theorem neck_normalizedMetric_eq
   cases eq_of_heq hN
   rfl
 
-private theorem neck_chart_transport
+theorem neck_chart_transport
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
@@ -52,7 +55,7 @@ private theorem neck_chart_transport
   cases eq_of_heq hN
   exact hf
 
-private theorem crossing_transport
+theorem crossing_transport
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
@@ -83,7 +86,7 @@ private theorem event_scalar_transport
   cases eq_of_heq hE
   rfl
 
-private theorem metric_transport
+theorem metric_transport
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
@@ -217,7 +220,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private structure CutoffFields {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+structure CutoffFields {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s)
     (backwardFamily : {δ : ℝ} → {k : ℕ} →
       NormalizedNeck E.terminal.metric δ k → ℝ → Type u)
@@ -287,7 +290,7 @@ private structure CutoffFields {P Q : OrientedThreeStage.{u}} {a s : ℝ}
       L ≤ metricScalarAt E.terminal.metric x) →
     ∀ x : Q.Carrier, L ≤ metricScalarAt E.outputMetric x
 
-private def CutoffFields.ofRecord
+def CutoffFields.ofRecord
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) :
     CutoffFields (H.event i) (fun {δ} {k} N r => @IncomingBackwardNeck H i δ k N r) p where
@@ -323,7 +326,7 @@ private def CutoffFields.ofRecord
   curvature_preserving := R.curvature_preserving
   scalar_preserving := R.scalar_preserving
 
-private def CutoffFields.toRecord
+def CutoffFields.toRecord
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : CutoffFields (H.event i) (fun {δ} {k} N r => @IncomingBackwardNeck H i δ k N r) p) :
     GeometricCutoffRecord H i p where
@@ -359,7 +362,7 @@ private def CutoffFields.toRecord
   curvature_preserving := R.curvature_preserving
   scalar_preserving := R.scalar_preserving
 
-private def CutoffFields.transport
+def CutoffFields.transport
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
@@ -412,7 +415,7 @@ private theorem CutoffFields.transport_static_heq
   cases eq_of_heq hE
   rfl
 
-private def GeometricCutoffRecord.ofEventHEq
+def GeometricCutoffRecord.ofEventHEq
     {H J : ObservedHistory.{u}} {i : Fin H.eventCount} {j : Fin J.eventCount}
     (hP : J.stage j.castSucc = H.stage i.castSucc)
     (hQ : J.stage j.succ = H.stage i.succ)

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

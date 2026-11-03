@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
-import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
+module
+
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.CurvatureAction
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.CurvatureAction
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
+
+@[expose] public section
 
 set_option autoImplicit false
 

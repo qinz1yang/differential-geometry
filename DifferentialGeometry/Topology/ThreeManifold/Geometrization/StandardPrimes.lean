@@ -1,14 +1,10 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
-import DifferentialGeometry.Topology.ThreeManifold.Poincare
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
+public import DifferentialGeometry.Topology.ThreeManifold.Poincare
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

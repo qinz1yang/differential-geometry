@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
-import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDerivativeApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusionApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

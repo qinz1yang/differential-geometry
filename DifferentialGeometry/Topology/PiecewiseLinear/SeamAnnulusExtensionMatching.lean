@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionMap
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
+
+@[expose] public section
 
 open Set
 

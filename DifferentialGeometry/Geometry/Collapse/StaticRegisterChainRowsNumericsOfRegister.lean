@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
-import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
+public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

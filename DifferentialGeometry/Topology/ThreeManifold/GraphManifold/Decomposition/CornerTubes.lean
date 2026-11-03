@@ -1,6 +1,12 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

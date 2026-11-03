@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.Bounded
+
+@[expose] public section
 
 open Set Bornology
 

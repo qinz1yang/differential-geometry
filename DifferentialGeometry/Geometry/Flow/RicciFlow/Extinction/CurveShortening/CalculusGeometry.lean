@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Analysis.Calculus.Sard
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Geometry.Submanifold.Gauss
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Calculus.Sard
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
+public import DifferentialGeometry.Geometry.Submanifold.Gauss
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory Topology

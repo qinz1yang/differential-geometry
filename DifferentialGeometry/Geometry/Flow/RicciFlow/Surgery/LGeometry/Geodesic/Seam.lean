@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Naturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.MinimizerRegularity
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
-import DifferentialGeometry.Geometry.Curve.OneSidedDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.MinimizerRegularity
+public import DifferentialGeometry.Geometry.Curve.OneSidedDerivative
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

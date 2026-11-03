@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

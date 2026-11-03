@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

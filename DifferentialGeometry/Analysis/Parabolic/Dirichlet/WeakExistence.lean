@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,26 +22,26 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev WeakExistence.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 omit [T2Space M] in
 private theorem exists_weak_evolution_coefficient_bounds
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakExistence.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakExistence.I_half n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hreg : K ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakExistence.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakExistence.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M)) (K ×ˢ (Set.univ : Set M))) :
+          TangentBundle (WeakExistence.I_half n) M)) (K ×ˢ (Set.univ : Set M))) :
     ∃ Bx Bv : ℝ,
       (∀ t ∈ K, ∀ x : M, (G.metric t).inner x (X t x) (X t x) ≤ Bx) ∧
       (∀ t ∈ K, ∀ x : M,
-        |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv) := by
+        |traceTimeDerivMetric (I := WeakExistence.I_half n) G.metric t x| ≤ Bv) := by
   have hquad : ContinuousOn
       (fun p : ℝ × M => (G.metric p.1).inner p.2 (X p.1 p.2) (X p.1 p.2))
       (K ×ˢ (Set.univ : Set M)) := by
@@ -54,7 +58,7 @@ private theorem exists_weak_evolution_coefficient_bounds
     simp only [FiberBundle.continuousWithinAt_totalSpace] at hpair
     exact hpair.2
   have htrace : ContinuousOn
-      (fun p : ℝ × M => traceTimeDerivMetric (I := I_half n) G.metric p.1 p.2)
+      (fun p : ℝ × M => traceTimeDerivMetric (I := WeakExistence.I_half n) G.metric p.1 p.2)
       (K ×ˢ (Set.univ : Set M)) := by
     apply (continuousOn_traceTimeDerivMetric_of_chartGram_contMDiffOn
       D.regular_isOpen ?_).mono (Set.prod_mono hreg Set.Subset.rfl)
@@ -69,23 +73,23 @@ private theorem exists_weak_evolution_coefficient_bounds
     exact hBv ⟨(t, x), ⟨ht, Set.mem_univ x⟩, rfl⟩
 
 theorem exists_continuous_dirichlet_weak_evolution_solution
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakExistence.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakExistence.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakExistence.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakExistence.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakExistence.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakExistence.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t)
-    (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+    (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := WeakExistence.I_half n) (M := M) q)) :
     ∃ u : timeL2 (H1ComplDirichlet q) T,
-      ∃ U : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q),
+      ∃ U : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := WeakExistence.I_half n) (M := M) q),
         ContinuousOn U (Icc (0 : ℝ) T) ∧
         (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
         U 0 = f₀ ∧
@@ -93,7 +97,7 @@ theorem exists_continuous_dirichlet_weak_evolution_solution
           ∃ hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
             (G.metric t).inner x (X t x) (X t x) ≤ Bx,
           ∃ htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-            |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv,
+            |traceTimeDerivMetric (I := WeakExistence.I_half n) G.metric t x| ≤ Bv,
           IsWeakEvolutionSolution hG hT.le hreg X a Bx Bv hX htrace f₀ u := by
   obtain ⟨Bx, Bv, hXIcc, htraceIcc⟩ :=
     exists_weak_evolution_coefficient_bounds hG isCompact_Icc hreg X hXcont
@@ -101,7 +105,7 @@ theorem exists_continuous_dirichlet_weak_evolution_solution
       (G.metric t).inner x (X t x) (X t x) ≤ Bx :=
     fun t ht x => hXIcc t ⟨ht.1, ht.2.le⟩ x
   have htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv :=
+      |traceTimeDerivMetric (I := WeakExistence.I_half n) G.metric t x| ≤ Bv :=
     fun t ht x => htraceIcc t ⟨ht.1, ht.2.le⟩ x
   obtain ⟨u, hu⟩ := exists_dirichlet_weak_evolution_solution
     hG hT hreg X hXcont a hacont Bx Bv hX htrace ha f₀

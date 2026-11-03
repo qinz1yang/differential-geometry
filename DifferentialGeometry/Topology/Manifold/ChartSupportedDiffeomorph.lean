@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Algebra.Support
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

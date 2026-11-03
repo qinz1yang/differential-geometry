@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

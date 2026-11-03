@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationRows
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

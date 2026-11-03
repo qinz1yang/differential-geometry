@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.FiniteJetTransfer
+module
+
+public import DifferentialGeometry.Geometry.Curvature.FiniteJetTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

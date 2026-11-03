@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,11 +12,11 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev RetInteriorDE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev RetInteriorDE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev RetInteriorDIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev RetInteriorDIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev RetInteriorDIH := ModelProd RetInteriorDE2 (EuclideanHalfSpace 1)
+abbrev RetInteriorDE3 := EuclideanSpace ℝ (Fin 3)
+abbrev RetInteriorDE2 := EuclideanSpace ℝ (Fin 2)
+abbrev RetInteriorDIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev RetInteriorDIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev RetInteriorDIH := ModelProd RetInteriorDE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

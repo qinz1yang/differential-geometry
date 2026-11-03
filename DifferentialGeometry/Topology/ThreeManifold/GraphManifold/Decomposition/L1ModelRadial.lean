@@ -1,10 +1,12 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelProfile
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

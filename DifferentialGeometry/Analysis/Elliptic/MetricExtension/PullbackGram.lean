@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.Pullback.Gram
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Geometry.Metric.Pullback.Gram
+
+@[expose] public section
 
 noncomputable section
 

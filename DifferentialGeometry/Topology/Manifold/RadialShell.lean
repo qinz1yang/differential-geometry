@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.SphereDirection
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module

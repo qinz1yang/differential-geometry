@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Average
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

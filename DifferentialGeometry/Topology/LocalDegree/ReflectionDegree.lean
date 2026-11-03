@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
-import DifferentialGeometry.Topology.LocalDegree.SphereAntipodal
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+public import DifferentialGeometry.Topology.LocalDegree.SphereAntipodal
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
@@ -48,7 +52,7 @@ theorem unitSphereReflection_injective (v : E) : Function.Injective (unitSphereR
   apply (ℝ ∙ v)ᗮ.reflection.injective
   simpa only [unitSphereReflection_apply] using congrArg Subtype.val h
 
-private theorem reflection_maps_first (v : sphere (0 : E) 1) :
+theorem reflection_maps_first (v : sphere (0 : E) 1) :
     Set.MapsTo (unitSphereReflection (v : E))
       (poleComplement v : Set (sphere (0 : E) 1))
       (poleComplement (-v) : Set (sphere (0 : E) 1)) := by
@@ -57,7 +61,7 @@ private theorem reflection_maps_first (v : sphere (0 : E) 1) :
   intro h
   exact hx (unitSphereReflection_injective (v : E) (h.trans (unitSphereReflection_normal v).symm))
 
-private theorem reflection_maps_second (v : sphere (0 : E) 1) :
+theorem reflection_maps_second (v : sphere (0 : E) 1) :
     Set.MapsTo (unitSphereReflection (v : E))
       (poleComplement (-v) : Set (sphere (0 : E) 1))
       (poleComplement v : Set (sphere (0 : E) 1)) := by

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 noncomputable section
 

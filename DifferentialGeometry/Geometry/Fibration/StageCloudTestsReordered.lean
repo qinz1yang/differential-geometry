@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
-import DifferentialGeometry.Geometry.Fibration.StageFirstTest
-import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
+public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+public import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

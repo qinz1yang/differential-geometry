@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedLastSlabContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedLastSlabRingsBody
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedLastSlabContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedLastSlabRingsBody
+
+@[expose] public section
 
 set_option autoImplicit false
 

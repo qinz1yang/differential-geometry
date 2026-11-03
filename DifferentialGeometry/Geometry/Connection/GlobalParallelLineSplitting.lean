@@ -1,13 +1,16 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
-import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
-import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.DifferentialForm.GlobalPoincare
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
+public import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
+public import DifferentialGeometry.Geometry.Metric.ProductSlice
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.DifferentialForm.GlobalPoincare
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+public import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
+
+@[expose] public section
 
 set_option autoImplicit false
 

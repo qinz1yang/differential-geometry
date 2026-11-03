@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallShell
+module
+
+public import DifferentialGeometry.Topology.Manifold.EmbeddedBallShell
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module

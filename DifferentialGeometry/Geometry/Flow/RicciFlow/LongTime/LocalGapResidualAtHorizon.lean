@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

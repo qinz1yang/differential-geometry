@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+
+@[expose] public section
 
 set_option autoImplicit false
 

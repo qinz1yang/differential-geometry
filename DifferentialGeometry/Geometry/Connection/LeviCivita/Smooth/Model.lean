@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
-import DifferentialGeometry.Analysis.Calculus.InverseFamily
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
+public import DifferentialGeometry.Analysis.Calculus.InverseFamily
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

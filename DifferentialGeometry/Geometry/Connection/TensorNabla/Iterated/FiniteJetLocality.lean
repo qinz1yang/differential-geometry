@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
+
+@[expose] public section
 
 set_option autoImplicit false
 

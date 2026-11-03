@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
+
+@[expose] public section
 
 set_option autoImplicit false
 

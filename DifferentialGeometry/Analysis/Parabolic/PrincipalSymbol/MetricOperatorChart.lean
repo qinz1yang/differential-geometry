@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
+
+@[expose] public section
 
 noncomputable section
 

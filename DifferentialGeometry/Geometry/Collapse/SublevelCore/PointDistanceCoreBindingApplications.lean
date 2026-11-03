@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

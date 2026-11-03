@@ -1,10 +1,12 @@
-import Mathlib.Order.Interval.Set.OrdConnected
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Topology.Connected.TerminalCollarStrip
-import DifferentialGeometry.Topology.Embedding.GraphCollarCover
-import DifferentialGeometry.Topology.Embedding.ProductChartInwardSegment
-import DifferentialGeometry.Topology.Manifold.OrientedProductChart
-import DifferentialGeometry.Topology.Embedding.GraphCollarSeparation
+module
+
+public import Mathlib.Order.Interval.Set.OrdConnected
+public import DifferentialGeometry.Geometry.Neck.Chart
+public import DifferentialGeometry.Topology.Manifold.OrientedProductChart
+public import DifferentialGeometry.Topology.Embedding.GraphCollarSeparation
+public import Mathlib.Analysis.Normed.Module.Connected
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

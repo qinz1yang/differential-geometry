@@ -1,8 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import Mathlib.Analysis.Calculus.Deriv.Add
+
+@[expose] public section
 
 set_option autoImplicit false
 

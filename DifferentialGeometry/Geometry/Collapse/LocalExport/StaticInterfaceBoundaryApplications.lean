@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

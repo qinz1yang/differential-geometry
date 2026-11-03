@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryHopf
-import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
-import DifferentialGeometry.Topology.MetricSpace.AnnulusContainment
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryHopf
+public import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
+public import DifferentialGeometry.Topology.MetricSpace.AnnulusContainment
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

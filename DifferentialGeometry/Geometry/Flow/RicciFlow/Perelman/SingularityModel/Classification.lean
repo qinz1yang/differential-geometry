@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HamiltonIvey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ClassificationNonnegative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HamiltonIvey
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ClassificationNonnegative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-private instance euclideanThreeFinrankFact :
+instance euclideanThreeFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private instance euclideanFourFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩

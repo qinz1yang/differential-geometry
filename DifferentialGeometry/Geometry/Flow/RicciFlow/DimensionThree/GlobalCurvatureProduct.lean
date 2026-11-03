@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.GlobalParallelLineFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureLine
+module
+
+public import DifferentialGeometry.Geometry.Connection.GlobalParallelLineFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureLine
+
+@[expose] public section
 
 noncomputable section
 

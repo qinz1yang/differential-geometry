@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeDependentL2
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeDependentL2
+
+@[expose] public section
 
 section
 

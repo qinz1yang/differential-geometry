@@ -1,7 +1,20 @@
-import Mathlib.Topology.Connected.PathConnected
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Topology.MetricSpace.GeodesicLine
-import DifferentialGeometry.Topology.MetricSpace.LpProductEnds
+module
+
+public import Mathlib.Topology.Connected.PathConnected
+public import DifferentialGeometry.Geometry.Comparison.LineSplitting
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicLine
+public import DifferentialGeometry.Topology.MetricSpace.LpProductEnds
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

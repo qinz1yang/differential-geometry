@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Metric.AddCircle
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ open scoped Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-private theorem smallFlatCircle_bound :
+theorem smallFlatCircle_bound :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ x y : AddCircle (1 : ℝ),
       riemannianEDistOf AddCircle.flatMetric x y ≤ ENNReal.ofReal D := by
   let intrinsic := inducedMetricSpace AddCircle.flatMetric
@@ -25,7 +29,7 @@ private theorem smallFlatCircle_bound :
   exact (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top AddCircle.flatMetric x y)).symm.trans_le
     (ENNReal.ofReal_le_ofReal hb)
 
-private def smallFlatCircleBound : ℝ := Classical.choose smallFlatCircle_bound
+def smallFlatCircleBound : ℝ := Classical.choose smallFlatCircle_bound
 
 private theorem smallFlatCircleBound_nonneg : 0 ≤ smallFlatCircleBound :=
   (Classical.choose_spec smallFlatCircle_bound).1

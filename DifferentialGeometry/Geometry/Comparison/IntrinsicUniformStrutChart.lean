@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
-import DifferentialGeometry.Geometry.Comparison.UniformStrutChart
+module
+
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
+public import DifferentialGeometry.Geometry.Comparison.UniformStrutChart
+import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

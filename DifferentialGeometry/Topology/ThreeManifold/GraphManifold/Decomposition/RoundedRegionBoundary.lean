@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionMeet
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionMeet
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +27,8 @@ def shrink : TorusSeam W where
   target_interior := (shrinkSignedCollar_target_subset hε _).trans S.target_interior
 
 theorem shrink_collar_apply (p : Torus × ℝ) :
-    (S.shrink hε hε1).collar p = S.collar (p.1, ε * p.2) := rfl
+    (S.shrink hε hε1).collar p = S.collar (p.1, ε * p.2) := by
+  exact shrinkSignedCollar_apply hε S.collar p
 
 theorem shrink_target_subset : (S.shrink hε hε1).collar.target ⊆ S.collar.target :=
   shrinkSignedCollar_target_subset hε _

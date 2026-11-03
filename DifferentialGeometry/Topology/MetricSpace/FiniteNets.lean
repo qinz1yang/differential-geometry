@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Nat.Find
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace Metric
 

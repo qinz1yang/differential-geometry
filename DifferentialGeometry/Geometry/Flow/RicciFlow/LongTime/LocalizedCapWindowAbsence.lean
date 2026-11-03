@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTraceDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.DerivativeThreshold
-import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTraceDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
+public import DifferentialGeometry.Analysis.Calculus.DerivativeThreshold
+
+@[expose] public section
 
 set_option autoImplicit false
 

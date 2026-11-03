@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.PartitionOfUnity.Localization
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+public import DifferentialGeometry.Analysis.Integration.Measure.PartitionOfUnity.Localization
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Localization.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 lemma chartAtlasPOU_finset_sum_eq_one

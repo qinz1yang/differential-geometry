@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+
+@[expose] public section
 
 noncomputable section
 

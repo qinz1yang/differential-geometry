@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.UniformSpace.Ascoli
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
-import DifferentialGeometry.Topology.Manifold.TransportedCarrier
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
+public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
-import DifferentialGeometry.Geometry.Metric.DensityUniqueness
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
+public import DifferentialGeometry.Geometry.Metric.DensityUniqueness
+
+@[expose] public section
 
 set_option autoImplicit false
 

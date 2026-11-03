@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
-import DifferentialGeometry.Topology.Simplex.VertexContraction
+module
+
+public import DifferentialGeometry.Topology.Simplex.CubeParametrization
+public import DifferentialGeometry.Topology.Simplex.VertexContraction
+
+@[expose] public section
 
 noncomputable section
 

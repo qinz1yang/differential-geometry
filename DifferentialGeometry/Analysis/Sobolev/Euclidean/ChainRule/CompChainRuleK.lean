@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Data.Nat.Choose.Bounds
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.ChainRuleHigherK
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Data.Nat.Choose.Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.ChainRuleHigherK
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+
+@[expose] public section
 
 noncomputable section
 

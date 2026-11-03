@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
-import DifferentialGeometry.Topology.Quotient.Relation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
+public import DifferentialGeometry.Topology.Quotient.Relation
+
+@[expose] public section
 
 set_option autoImplicit false
 

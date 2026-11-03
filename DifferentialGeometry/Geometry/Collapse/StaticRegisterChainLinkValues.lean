@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

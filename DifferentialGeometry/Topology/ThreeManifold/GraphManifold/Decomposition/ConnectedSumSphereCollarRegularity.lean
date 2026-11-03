@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFold
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFold
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,8 +18,8 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private abbrev Sphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-private abbrev CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev Sphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable (M N Q : ConnectedClosedOrientedManifold.{u} 3)
   (c : OrientedBallChart M.toClosedOrientedManifold)

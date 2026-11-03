@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Hom
-import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Tensor0SBundleLocalityIdentities
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Tensor0SBundleLocalityIdentities
+
+@[expose] public section
 
 noncomputable section
 

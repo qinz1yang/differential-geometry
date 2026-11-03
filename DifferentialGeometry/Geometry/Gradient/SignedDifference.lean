@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

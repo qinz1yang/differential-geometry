@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

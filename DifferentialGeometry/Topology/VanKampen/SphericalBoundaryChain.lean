@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VanKampen.CylindricalChainDomain
-import DifferentialGeometry.Topology.VanKampen.SphereBoundaryInjection
+module
+
+public import DifferentialGeometry.Topology.VanKampen.CylindricalChainDomain
+public import DifferentialGeometry.Topology.VanKampen.SphereBoundaryInjection
+
+@[expose] public section
 
 noncomputable section
 

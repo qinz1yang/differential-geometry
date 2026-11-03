@@ -1,5 +1,23 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,11 +29,11 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private local instance integralSingularCycle_module (n : ℕ) :
+local instance integralSingularCycle_module (n : ℕ) :
     Module ℤ (LinearMap.ker ((integralSingularChains X).sc n).g.hom) :=
   (LinearMap.ker ((integralSingularChains X).sc n).g.hom).module
 
-private local instance integralSingularCocycle_module (n : ℕ) :
+local instance integralSingularCocycle_module (n : ℕ) :
     Module ℤ (LinearMap.ker ((integralSingularCochains X).sc n).g.hom) :=
   (LinearMap.ker ((integralSingularCochains X).sc n).g.hom).module
 
@@ -39,7 +57,7 @@ private theorem integralSingularCapProduct_boundary_apply (k m : ℕ)
       (((integralSingularChains X).XIsoOfEq
         (show k + m + 1 = (k + 1) + m by omega)).hom c) + z) heval)
 
-private theorem integralSingularCapProduct_boundary_is_boundary (k m : ℕ)
+theorem integralSingularCapProduct_boundary_is_boundary (k m : ℕ)
     (φ : integralSingularCochain k X) (hφ : integralSingularCoboundary X k (k + 1) φ = 0)
     (c : (integralSingularChains X).X (k + m + 1)) :
     ∃ b : (integralSingularChains X).X (m + 1),
@@ -92,7 +110,7 @@ theorem integralSingularCapCycleMap_apply (k m : ℕ)
     (integralSingularCapCycleMap k m φ hφ c).val =
       integralSingularCapProduct k m φ c.val := rfl
 
-private theorem integralSingularHomologyClass_eq_zero_iff (n : ℕ)
+theorem integralSingularHomologyClass_eq_zero_iff (n : ℕ)
     (c : LinearMap.ker ((integralSingularChains X).sc n).g.hom) :
     moduleHomologyClass ((integralSingularChains X).sc n) c = 0 ↔
       ∃ b : (integralSingularChains X).X (n + 1),
@@ -103,7 +121,7 @@ private theorem integralSingularHomologyClass_eq_zero_iff (n : ℕ)
   exact h.trans (congrArg (fun i => ∃ b : (integralSingularChains X).X i,
     (integralSingularChains X).d i n b = c.val) (ChainComplex.prev ℕ n)).to_iff
 
-private def integralSingularCapHomology (k m : ℕ)
+def integralSingularCapHomology (k m : ℕ)
     (φ : integralSingularCochain k X) (hφ : integralSingularCoboundary X k (k + 1) φ = 0) :
     integralSingularHomology (k + m) X →ₗ[ℤ] integralSingularHomology m X := by
   let S := (integralSingularChains X).sc (k + m)
@@ -136,14 +154,14 @@ private theorem integralSingularCapHomology_class (k m : ℕ)
   erw [LinearMap.comp_apply, moduleHomologyClass_quotient]
   rfl
 
-private theorem integralSingularCocycle_closed (k : ℕ)
+theorem integralSingularCocycle_closed (k : ℕ)
     (φ : LinearMap.ker ((integralSingularCochains X).sc k).g.hom) :
     integralSingularCoboundary X k (k + 1) φ.val = 0 := by
   have h := φ.property
   change integralSingularCoboundary X k ((ComplexShape.up ℕ).next k) φ.val = 0 at h
   rwa [CochainComplex.next] at h
 
-private def integralSingularCapCocycles (k m : ℕ) :
+def integralSingularCapCocycles (k m : ℕ) :
     LinearMap.ker ((integralSingularCochains X).sc k).g.hom →ₗ[ℤ]
       integralSingularHomology (k + m) X →ₗ[ℤ] integralSingularHomology m X := by
   let f : LinearMap.ker ((integralSingularCochains X).sc k).g.hom →+
@@ -191,7 +209,7 @@ private theorem integralSingularCapCocycles_class (k m : ℕ)
         (integralSingularCapCycleMap k m φ.val (integralSingularCocycle_closed k φ) c) :=
   integralSingularCapHomology_class k m φ.val (integralSingularCocycle_closed k φ) c
 
-private theorem integralSingularCapCocycles_boundary (k m : ℕ)
+theorem integralSingularCapCocycles_boundary (k m : ℕ)
     (ψ : ((integralSingularCochains X).sc k).X₁) :
     integralSingularCapCocycles k m
       (((integralSingularCochains X).sc k).moduleCatToCycles ψ) = 0 := by
@@ -311,7 +329,7 @@ theorem integralSingularCohomologyCapProduct_natural (k m : ℕ)
   exact congrArg (fun L : (integralSingularChains X).X (k + m) →ₗ[ℤ]
     (integralSingularChains Y).X m => L c.val) (integralSingularCapProduct_natural k m f φ.val)
 
-private def integralSingularUnitCocycle :
+def integralSingularUnitCocycle :
     LinearMap.ker ((integralSingularCochains X).sc 0).g.hom := by
   refine ⟨(ULift.moduleEquiv : integralSingularCoefficients ≃ₗ[ℤ] ℤ).symm.toLinearMap.comp
     integralSingularAugmentation, ?_⟩

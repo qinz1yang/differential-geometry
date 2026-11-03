@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
-import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Maps.Proper.Basic
+
+@[expose] public section
 
 open Set Function
 

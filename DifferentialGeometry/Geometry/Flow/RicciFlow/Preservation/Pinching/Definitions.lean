@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Norm
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Norm
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
+import all DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -20,8 +23,7 @@ attribute [local instance] Fintype.ofFinite Classical.propDecidable
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
 
-open private fin4ikjl from
-  DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+open DifferentialGeometry.Tensor0SBundle (fin4ikjl)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

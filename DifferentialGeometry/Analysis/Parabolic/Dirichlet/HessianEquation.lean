@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferentiatedEquation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferentiatedEquation
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,7 +36,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance HessianEquation.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation

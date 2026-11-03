@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

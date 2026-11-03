@@ -1,11 +1,15 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Positivity
-import Mathlib.Analysis.Normed.Module.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.Normed.Module.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

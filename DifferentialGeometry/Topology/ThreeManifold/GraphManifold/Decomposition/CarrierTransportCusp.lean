@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportPorts
-import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportPorts
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -44,8 +46,8 @@ def CuspCores.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
   piece b := (C.piece b).mapCarrier e
   product b := C.product b
   external_end b t := by
-    change e ((C.piece b).map (C.product b (t, iccEnd false))) = e (E.torusMap b t)
-    rw [C.external_end b t]
+    rw [PieceEmbedding.mapCarrier_map, BoundaryTori.transport74_torusMap]
+    exact congrArg e (C.external_end b t)
   collar_owned b := by
     rw [E.transport74_target, PieceEmbedding.range_mapCarrier]
     exact image_mono (C.collar_owned b)

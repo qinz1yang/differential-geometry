@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardInjectivity
-import DifferentialGeometry.Topology.Manifold.BallComplement
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardInjectivity
+public import DifferentialGeometry.Topology.Manifold.BallComplement
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

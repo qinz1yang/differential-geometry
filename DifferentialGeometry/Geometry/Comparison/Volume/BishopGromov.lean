@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
-import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
+public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

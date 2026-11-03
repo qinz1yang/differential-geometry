@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferSupply
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
-import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferSupply
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
+public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

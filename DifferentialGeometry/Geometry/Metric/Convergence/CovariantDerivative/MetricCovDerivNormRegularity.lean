@@ -1,8 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JointRegularity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JointRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

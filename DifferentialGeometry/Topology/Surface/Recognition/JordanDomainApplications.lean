@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import DifferentialGeometry.Topology.Connected.DiskFaceDegree
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleApplications
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalApplications
-import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import DifferentialGeometry.Topology.Connected.DiskFaceDegree
+public import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalApplications
+public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -63,7 +67,7 @@ theorem round_plane_disk_recognized :
   exact exists_disk_of_jordan_frontier_plane_core h.1 h.2.1 unitPlaneCircle_data.1
     unitPlaneCircle_data.2.1 h.2.2
 
-private instance sphereFinrank :
+instance sphereFinrank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def sphereRoundCap : Set SphereTwo :=

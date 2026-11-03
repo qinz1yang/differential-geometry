@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
+
+@[expose] public section
 
 noncomputable section
 

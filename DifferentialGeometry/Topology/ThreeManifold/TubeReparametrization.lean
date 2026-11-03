@@ -1,6 +1,50 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Noetherian.Basic
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +66,7 @@ local notation "PI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 private local instance unitBounds : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
 private local instance tubeBounds : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
-private def parameterAffine : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
+def parameterAffine : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := (t + 1) / 2
   invFun t := 2 * t - 1
   left_inv t := by dsimp; ring
@@ -30,7 +74,7 @@ private def parameterAffine : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ 
   contMDiff_toFun := (by fun_prop : ContDiff ℝ ∞ (fun t : ℝ => (t + 1) / 2)).contMDiff
   contMDiff_invFun := (by fun_prop : ContDiff ℝ ∞ (fun t : ℝ => 2 * t - 1)).contMDiff
 
-private def unitTubeParameter (t : ℝ) : Unit := projIcc 0 1 zero_le_one (parameterAffine t)
+def unitTubeParameter (t : ℝ) : Unit := projIcc 0 1 zero_le_one (parameterAffine t)
 
 private theorem unitTubeParameter_eq {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) :
     unitTubeParameter t = (⟨(t + 1) / 2, by constructor <;> linarith [ht.1, ht.2]⟩ : Unit) := by
@@ -67,7 +111,7 @@ private theorem unitTubeParameter_injective_mfderiv {t : ℝ} (ht : t ∈ Ioo (-
     mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) unitTubeParameter t) at hinj
   exact hinj.of_comp
 
-private def expandedTubeParameter (t : Unit) : Interval :=
+def expandedTubeParameter (t : Unit) : Interval :=
   ⟨2 * t.val - 1, by constructor <;> linarith [t.property.1, t.property.2]⟩
 
 private theorem expandedTubeParameter_contMDiff :

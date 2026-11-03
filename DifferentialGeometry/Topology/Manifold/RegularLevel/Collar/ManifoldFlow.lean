@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.TransverseFlow
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.TransverseFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Manifold

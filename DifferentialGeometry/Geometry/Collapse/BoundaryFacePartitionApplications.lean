@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontTorus
-import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontTorus
+public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartition
+
+@[expose] public section
 
 set_option autoImplicit false
 

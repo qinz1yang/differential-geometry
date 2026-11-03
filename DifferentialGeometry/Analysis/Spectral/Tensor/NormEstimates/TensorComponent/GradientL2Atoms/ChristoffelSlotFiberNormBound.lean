@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberToModel
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberToModel
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -38,7 +42,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance tensorRSRiemannianNormedAddCommGroup
+local instance ChristoffelSlotFiberNormBound.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
@@ -441,7 +445,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
     letI : ∀ b : M, NormedAddCommGroup (TensorRSSpace r s I b) :=
-      fun b => tensorRSRiemannianNormedAddCommGroup r s b
+      fun b => ChristoffelSlotFiberNormBound.tensorRSRiemannianNormedAddCommGroup r s b
     ∃ M_F : ℝ, 0 ≤ M_F ∧
       ∀ (T : Π b' : M, TensorRSSpace r s I b') {b : M},
         b ∈ tsupport (fun x : M =>
@@ -454,7 +458,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
   let _ : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
   let _ : ∀ b : M, NormedAddCommGroup (TensorRSSpace r s I b) :=
-    fun b => tensorRSRiemannianNormedAddCommGroup r s b
+    fun b => ChristoffelSlotFiberNormBound.tensorRSRiemannianNormedAddCommGroup r s b
   have hK_compact : IsCompact (tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
     pouTsupport_isCompact (I := I) (M := M) α
@@ -540,7 +544,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_loca
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
     letI : ∀ b : M, NormedAddCommGroup (TensorRSSpace r s I b) :=
-      fun b => tensorRSRiemannianNormedAddCommGroup r s b
+      fun b => ChristoffelSlotFiberNormBound.tensorRSRiemannianNormedAddCommGroup r s b
     ∃ M_F : ℝ, 0 ≤ M_F ∧
       ∀ (T : Π b' : M, TensorRSSpace r s I b') {b : M},
         b ∈ tsupport (fun x : M =>
@@ -553,7 +557,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_loca
   let _ : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
   let _ : ∀ b : M, NormedAddCommGroup (TensorRSSpace r s I b) :=
-    fun b => tensorRSRiemannianNormedAddCommGroup r s b
+    fun b => ChristoffelSlotFiberNormBound.tensorRSRiemannianNormedAddCommGroup r s b
   have hK_compact : IsCompact (tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
     pouTsupport_isCompact (I := I) (M := M) α

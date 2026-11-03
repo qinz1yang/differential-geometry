@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
-import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompNaturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightFamily
-import DifferentialGeometry.Geometry.Metric.CkCloseness
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompNaturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightFamily
+public import DifferentialGeometry.Geometry.Metric.CkCloseness
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

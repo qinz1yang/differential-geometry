@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import DifferentialGeometry.Analysis.Calculus.Resolvent
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import Mathlib.Topology.Algebra.Module.PerfectSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

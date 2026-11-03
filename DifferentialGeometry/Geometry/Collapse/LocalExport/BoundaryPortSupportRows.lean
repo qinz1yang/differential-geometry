@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
+
+@[expose] public section
 
 set_option autoImplicit false
 

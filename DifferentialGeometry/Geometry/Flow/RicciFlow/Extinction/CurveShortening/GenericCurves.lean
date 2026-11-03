@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Convergence
-import DifferentialGeometry.Topology.LoopSpace.ContractibleLoopPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LeastAreaConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyExtension
-import DifferentialGeometry.Topology.LoopSpace.GenericApproximation
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Convergence
+public import DifferentialGeometry.Topology.LoopSpace.ContractibleLoopPerturbation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LeastAreaConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyExtension
+public import DifferentialGeometry.Topology.LoopSpace.GenericApproximation
+
+@[expose] public section
 
 noncomputable section
 

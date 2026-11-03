@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

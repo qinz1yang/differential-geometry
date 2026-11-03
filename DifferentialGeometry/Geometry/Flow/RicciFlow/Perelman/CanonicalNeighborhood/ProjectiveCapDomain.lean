@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
+import all DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
+import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+
+@[expose] public section
 
 section
-open private capCore_diagonalSlab from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
-open private closedSlab closedSlab_eq_image isCompact_closedSlab isConnected_closedSlab
-  closure_interior_closedSlab from DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
-open private exists_boundary_chart_closedSlab_image from DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (capCore_diagonalSlab)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image isCompact_closedSlab isConnected_closedSlab closure_interior_closedSlab)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (exists_boundary_chart_closedSlab_image)
 
 noncomputable section
 
@@ -52,7 +57,7 @@ end
 end
 
 section
-open private diagonalSlab_mem_interior_iff from DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (diagonalSlab_mem_interior_iff)
 
 noncomputable section
 
@@ -83,8 +88,8 @@ end
 end
 
 section
-open private diagonalSlab_subset_interior from DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
-open private exists_geometry_normalized_slab_collar from DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (diagonalSlab_subset_interior)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (exists_geometry_normalized_slab_collar)
 
 noncomputable section
 

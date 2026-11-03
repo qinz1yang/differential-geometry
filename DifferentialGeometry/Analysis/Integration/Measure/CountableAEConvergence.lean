@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Logic.Encodable.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Logic.Encodable.Basic
+
+@[expose] public section
 
 section
 

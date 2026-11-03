@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeetingTcp
-import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeetingTcp
+public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

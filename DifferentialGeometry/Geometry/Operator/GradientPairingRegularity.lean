@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+module
+
+public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+
+@[expose] public section
 
 noncomputable section
 

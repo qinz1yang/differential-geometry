@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 open Bundle CovariantDerivative Set
 open scoped Manifold ContDiff Topology InnerProductSpace

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

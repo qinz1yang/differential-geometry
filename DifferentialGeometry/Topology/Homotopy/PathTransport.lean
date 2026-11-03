@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.LoopClass
-import DifferentialGeometry.Topology.Homotopy.BasepointGroup
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.LoopClass
+public import DifferentialGeometry.Topology.Homotopy.BasepointGroup
+
+@[expose] public section
 
 noncomputable section
 

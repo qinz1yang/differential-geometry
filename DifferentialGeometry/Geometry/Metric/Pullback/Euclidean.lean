@@ -1,10 +1,14 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Product
-import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Pullback.Product
+public import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import DifferentialGeometry.Analysis.InnerProductSpace.Cayley
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Analysis.InnerProductSpace.Cayley
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
+import all DifferentialGeometry.Analysis.InnerProductSpace.Cayley
+
+@[expose] public section
 
 noncomputable section
 

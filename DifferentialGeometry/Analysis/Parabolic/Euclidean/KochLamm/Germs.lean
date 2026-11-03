@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Defs
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Defs
+
+@[expose] public section
 
 noncomputable section
 

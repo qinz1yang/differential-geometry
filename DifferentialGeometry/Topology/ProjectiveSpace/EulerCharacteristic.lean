@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.Coordinates
-import DifferentialGeometry.Topology.ProjectiveSpace.SimplexAttachment
-import DifferentialGeometry.Topology.Simplex.AttachmentEuler
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.Coordinates
+public import DifferentialGeometry.Topology.ProjectiveSpace.SimplexAttachment
+public import DifferentialGeometry.Topology.Simplex.AttachmentEuler
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

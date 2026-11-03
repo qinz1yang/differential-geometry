@@ -1,10 +1,13 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

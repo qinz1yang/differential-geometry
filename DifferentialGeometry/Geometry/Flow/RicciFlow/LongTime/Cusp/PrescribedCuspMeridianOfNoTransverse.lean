@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompressibleSeamPrimitiveMeridian
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompressibleSeamPrimitiveMeridian
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

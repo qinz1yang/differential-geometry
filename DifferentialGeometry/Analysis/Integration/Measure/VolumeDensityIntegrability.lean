@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter
@@ -10,7 +14,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-private local instance : MeasurableSpace M := borel M
+local instance VolumeDensityIntegrability.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem integrable_riemannianVolumeMeasure_iff

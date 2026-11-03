@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
-import Mathlib.Analysis.Complex.Trigonometric
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 set_option autoImplicit false
 

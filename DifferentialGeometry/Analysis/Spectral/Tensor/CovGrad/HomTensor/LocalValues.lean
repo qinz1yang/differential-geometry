@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
-import DifferentialGeometry.Geometry.Bundle.Hom.LocalValues
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
+public import DifferentialGeometry.Geometry.Bundle.Hom.LocalValues
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature

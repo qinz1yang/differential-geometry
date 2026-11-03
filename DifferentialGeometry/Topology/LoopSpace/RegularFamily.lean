@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.Family
-import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.Family
+public import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ReloweringDivergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ReloweringDivergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
+
+@[expose] public section
 
 noncomputable section
 

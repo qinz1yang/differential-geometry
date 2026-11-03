@@ -1,6 +1,10 @@
-import Mathlib.Logic.Function.Iterate
-import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
-import DifferentialGeometry.Geometry.Neck.SpatialNeckNesting
+module
+
+public import Mathlib.Logic.Function.Iterate
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckNesting
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-private local instance outwardSubsequenceC1 : IsManifold I 1 N :=
+local instance outwardSubsequenceC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_outward_spatialNeck_subsequence

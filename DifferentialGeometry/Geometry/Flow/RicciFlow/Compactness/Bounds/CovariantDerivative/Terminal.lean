@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.Backward
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
+module
+
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Backward
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +20,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance terminalCovEvolutionComplete : CompleteSpace E :=
+local instance terminalCovEvolutionComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 theorem metric_covariant_derivative_bound_from_terminal_value_of_evolution

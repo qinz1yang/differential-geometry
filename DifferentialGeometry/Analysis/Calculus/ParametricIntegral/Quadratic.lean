@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticBounds
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticBounds
+
+@[expose] public section
 
 noncomputable section
 

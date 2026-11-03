@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureNonneg
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBranch
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureNonneg
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBranch
+
+@[expose] public section
 
 set_option autoImplicit false
 

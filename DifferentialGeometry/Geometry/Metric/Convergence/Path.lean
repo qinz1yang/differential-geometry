@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Path
-import DifferentialGeometry.Analysis.Schauder.MetricDifference
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Path
+public import DifferentialGeometry.Analysis.Schauder.MetricDifference
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

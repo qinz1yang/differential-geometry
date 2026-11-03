@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.NegTraceRicci
+module
+
+public import DifferentialGeometry.Geometry.Curvature.NegTraceRicci
+
+@[expose] public section
 
 set_option autoImplicit false
 

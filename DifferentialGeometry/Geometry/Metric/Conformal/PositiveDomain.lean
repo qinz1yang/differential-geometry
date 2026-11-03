@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
-import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
+public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

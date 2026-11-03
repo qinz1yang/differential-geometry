@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
-import DifferentialGeometry.Topology.Embedding.IntervalExtension
-import DifferentialGeometry.Topology.Embedding.ParametricVelocity
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+public import DifferentialGeometry.Topology.Embedding.IntervalExtension
+public import DifferentialGeometry.Topology.Embedding.ParametricVelocity
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

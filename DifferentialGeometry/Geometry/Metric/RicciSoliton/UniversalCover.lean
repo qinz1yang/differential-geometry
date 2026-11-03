@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Curvature.UniversalCover
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+public import DifferentialGeometry.Geometry.Curvature.UniversalCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.CoordinateTransfer
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Exponential.Cartan.NormComparison
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Cartan.NormComparison
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

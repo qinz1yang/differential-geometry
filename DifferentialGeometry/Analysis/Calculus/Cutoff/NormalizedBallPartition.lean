@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

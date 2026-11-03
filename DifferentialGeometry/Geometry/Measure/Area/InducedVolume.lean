@@ -1,11 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,9 +20,9 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-private local instance (N : Opens ℂ) : MeasurableSpace N := borel N
+local instance instMeasurableSpaceInducedVolume (N : Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : Opens ℂ) : BorelSpace N := ⟨rfl⟩
-private local instance (N : Opens ℂ) : SigmaCompactSpace N := by
+local instance InducedVolume.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : Opens ℂ) : SigmaCompactSpace N := by
   let : LocallyCompactSpace N := N.isOpen.locallyCompactSpace
   infer_instance
 

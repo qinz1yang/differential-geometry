@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
-import DifferentialGeometry.Geometry.Neck.SeparatingChain
-import DifferentialGeometry.Topology.Connected.FiniteCollarOrder
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+public import DifferentialGeometry.Geometry.Neck.SeparatingChain
+public import DifferentialGeometry.Topology.Connected.FiniteCollarOrder
+public import Mathlib.Analysis.Normed.Module.Connected
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

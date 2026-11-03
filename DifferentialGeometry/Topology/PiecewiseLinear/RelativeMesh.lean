@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSubdivision
+
+@[expose] public section
 
 open Set Metric
 

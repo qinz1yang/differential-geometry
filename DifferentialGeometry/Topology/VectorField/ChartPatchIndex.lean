@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.ChartPatch
-import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
-import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
+module
+
+public import DifferentialGeometry.Topology.VectorField.ChartPatch
+public import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
+public import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -74,7 +78,7 @@ variable {d : ℕ} {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [Char
   (W : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))
 
 omit [IsManifold I 1 M] in
-private theorem isInteriorPoint_of_mem_chart {x : M} (hx : x ∈ c.source) :
+theorem isInteriorPoint_of_mem_chart {x : M} (hx : x ∈ c.source) :
     I.IsInteriorPoint x := by
   have hh := DifferentialGeometry.Manifold.isInteriorPoint_of_model_partialDiffeomorph I ∞ c.symm
     (by simp) (c.map_source hx)

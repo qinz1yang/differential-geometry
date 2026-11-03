@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryDiffeomorphism
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Topology.Disk.Diffeomorphism
-import DifferentialGeometry.Topology.Order.IntermediateValue
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryDiffeomorphism
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+public import DifferentialGeometry.Topology.Disk.Diffeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

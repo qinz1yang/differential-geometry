@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+
+@[expose] public section
 
 open Bundle Manifold Set
 open scoped Bundle Manifold Topology

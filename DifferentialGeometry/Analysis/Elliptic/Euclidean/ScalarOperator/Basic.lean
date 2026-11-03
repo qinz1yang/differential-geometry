@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
+
+@[expose] public section
 
 section
 

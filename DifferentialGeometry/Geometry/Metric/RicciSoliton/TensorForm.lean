@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+
+@[expose] public section
 
 set_option autoImplicit false
 

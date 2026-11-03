@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

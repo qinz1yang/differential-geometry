@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 section
 
@@ -18,22 +31,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-private local instance pullbackExtensionTopology
+local instance pullbackExtensionTopology
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
-private local instance pullbackExtensionCharted
+local instance pullbackExtensionCharted
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
-private local instance pullbackExtensionSmooth
+local instance pullbackExtensionSmooth
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
 private local instance pullbackExtensionT2
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space P.M := P.t2
 private local instance pullbackExtensionSigma
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : SigmaCompactSpace P.M := P.sigmaCompact
 
-private local instance pullbackExtensionFlowTopology {D : RealTimeInterval}
+local instance pullbackExtensionFlowTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance pullbackExtensionFlowCharted {D : RealTimeInterval}
+local instance pullbackExtensionFlowCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance pullbackExtensionFlowSmooth {D : RealTimeInterval}
+local instance pullbackExtensionFlowSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
 private local instance pullbackExtensionFlowSigma {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact

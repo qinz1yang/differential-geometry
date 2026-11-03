@@ -1,7 +1,11 @@
-import Mathlib.Topology.Algebra.ContinuousAffineEquiv
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Calculus.FDeriv.Affine
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
+module
+
+public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Calculus.FDeriv.Affine
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
+
+@[expose] public section
 
 noncomputable section
 

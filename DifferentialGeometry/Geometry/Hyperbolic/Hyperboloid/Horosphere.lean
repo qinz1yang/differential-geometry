@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Busemann
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Busemann
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.GeodesicStrip
-import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.GeodesicStrip
+public import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
+public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+public import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
+
+@[expose] public section
 
 open Set Topology
 

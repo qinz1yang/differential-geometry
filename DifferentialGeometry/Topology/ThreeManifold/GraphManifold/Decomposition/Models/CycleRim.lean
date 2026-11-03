@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +24,7 @@ private theorem rimMap_norm {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2)
   rw [neckRim, norm_smul, Real.norm_of_nonneg (rimRadius_pos hp).le,
     norm_planeOfCircle_eq_one, mul_one]
 
-private def rimInverse (q : EuclideanSpace ℝ (Fin 2) × ℝ) : Circle × (ℝ × ℝ) :=
+def rimInverse (q : EuclideanSpace ℝ (Fin 2) × ℝ) : Circle × (ℝ × ℝ) :=
   (unitOf (Complex.orthonormalBasisOneI.repr.symm q.1),
     ((‖q.1‖ - 1) / (1 / 16), q.2 / (1 / 16)))
 

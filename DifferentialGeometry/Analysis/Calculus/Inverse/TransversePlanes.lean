@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
+
+@[expose] public section
 
 set_option autoImplicit false
 

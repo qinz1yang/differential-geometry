@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalLocalChart
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalLocalChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
+
+@[expose] public section
 
 open Set Topology
 

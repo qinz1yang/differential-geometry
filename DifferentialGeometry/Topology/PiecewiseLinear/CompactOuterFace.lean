@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellBoundaryRemainder
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellResidualTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellBoundaryRemainder
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellResidualTrace
+
+@[expose] public section
 
 open Set Topology
 

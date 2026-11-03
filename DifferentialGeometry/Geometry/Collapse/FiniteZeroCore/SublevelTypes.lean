@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.FiniteZeroModelClassification
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+module
+
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

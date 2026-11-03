@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

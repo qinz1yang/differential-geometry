@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.SeedSegment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.BallChain
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.SeedSegment
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Geometry.Metric.BallChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

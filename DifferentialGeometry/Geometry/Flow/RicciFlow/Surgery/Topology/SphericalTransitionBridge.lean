@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingBridge
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingBridge
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,11 +17,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev SphericalTransitionBridge.E3 := EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-private def ballHomeo : ThreeBall ≃ₜ DifferentialGeometry.Topology.ClosedCell 3 :=
+def ballHomeo : ThreeBall ≃ₜ DifferentialGeometry.Topology.ClosedCell 3 :=
   (closedCellBallHomeo 3).symm
 
 @[reducible] def threeBallChartedSpace : ChartedSpace (EuclideanHalfSpace 3) ThreeBall :=
@@ -60,10 +63,10 @@ theorem range_sphereToThreeBall :
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    change ‖(y : E3)‖ = 1
+    change ‖(y : SphericalTransitionBridge.E3)‖ = 1
     simpa only [Metric.mem_sphere, dist_eq_norm, sub_zero] using y.2
   · intro hx
-    change ‖(x : E3)‖ = 1 at hx
+    change ‖(x : SphericalTransitionBridge.E3)‖ = 1 at hx
     exact ⟨⟨x.1, by simpa only [Metric.mem_sphere, dist_eq_norm, sub_zero] using hx⟩,
       Subtype.ext rfl⟩
 
@@ -78,7 +81,7 @@ theorem threeBall_boundary_eq_sphere :
     rw [threeBallDiffeomorph_apply_val]
     exact hy
   · intro hx
-    change ‖(x : E3)‖ = 1 at hx
+    change ‖(x : SphericalTransitionBridge.E3)‖ = 1 at hx
     exact ⟨⟨x.1, by rw [hx]⟩, hx, Subtype.ext rfl⟩
 
 variable {M Q : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}

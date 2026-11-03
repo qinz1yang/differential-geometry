@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

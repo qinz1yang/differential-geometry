@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleFaceResidual
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
+
+@[expose] public section
 
 set_option autoImplicit false
 

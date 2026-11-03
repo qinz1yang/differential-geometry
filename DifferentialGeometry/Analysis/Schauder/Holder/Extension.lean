@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Topology.ExtendFrom
-import Mathlib.Topology.UniformSpace.Cauchy
+module
+
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Topology.ExtendFrom
+public import Mathlib.Topology.UniformSpace.Cauchy
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

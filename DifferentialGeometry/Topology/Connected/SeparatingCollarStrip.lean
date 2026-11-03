@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Connected.CollarCover
+module
+
+public import DifferentialGeometry.Topology.Connected.CollarCover
+
+@[expose] public section
 
 open Set Topology
 

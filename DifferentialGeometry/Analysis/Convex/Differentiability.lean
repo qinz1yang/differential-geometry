@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Analysis.Calculus.Deriv.AffineMap
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Calculus.Sard
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import DifferentialGeometry.Analysis.Convex.Proximal
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.Sard
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Analysis.Convex.Proximal
+
+@[expose] public section
 
 noncomputable section
 

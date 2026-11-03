@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

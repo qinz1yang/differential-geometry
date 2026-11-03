@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.CoproductDerivative
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.CoproductDerivative
+
+@[expose] public section
 
 noncomputable section
 

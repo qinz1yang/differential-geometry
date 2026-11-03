@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleMarkedCellParameters
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleSheets
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorSurfaceCaps
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleMarkedCellParameters
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleSheets
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorSurfaceCaps
+
+@[expose] public section
 
 open Set
 

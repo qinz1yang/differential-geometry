@@ -1,24 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Estimates.GaussianTail
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
-import DifferentialGeometry.Geometry.Coordinates.RadialPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPulledDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceSlope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialCompleteness
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
+
+@[expose] public section
 
 section
 
@@ -43,11 +28,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance tailTopology : TopologicalSpace F.M := F.topology
-private local instance tailCharted : ChartedSpace H F.M := F.charted
-private local instance tailSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance tailT2 : T2Space F.M := F.t2
-private local instance tailSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance AncientReducedDensityTails.tailTopology : TopologicalSpace F.M := F.topology
+local instance AncientReducedDensityTails.tailCharted : ChartedSpace H F.M := F.charted
+local instance AncientReducedDensityTails.tailSmooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientReducedDensityTails.tailT2 : T2Space F.M := F.t2
+local instance AncientReducedDensityTails.tailSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -133,18 +118,18 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance uniformTailTopology
+local instance uniformTailTopology
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     TopologicalSpace F.M := F.topology
-private local instance uniformTailCharted
+local instance uniformTailCharted
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     ChartedSpace H F.M := F.charted
-private local instance uniformTailSmooth
+local instance uniformTailSmooth
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     IsManifold I ∞ F.M := F.smooth
-private local instance uniformTailT2
+local instance uniformTailT2
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : T2Space F.M := F.t2
-private local instance uniformTailSigma
+local instance uniformTailSigma
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 private local instance uniformTailMeasurable
@@ -232,19 +217,19 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance closedBallTailTopology
+local instance AncientReducedDensityTails.closedBallTailTopology
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     TopologicalSpace F.M := F.topology
-private local instance closedBallTailCharted
+local instance AncientReducedDensityTails.closedBallTailCharted
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     ChartedSpace H F.M := F.charted
-private local instance closedBallTailSmooth
+local instance AncientReducedDensityTails.closedBallTailSmooth
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     IsManifold I ∞ F.M := F.smooth
-private local instance closedBallTailT2
+local instance AncientReducedDensityTails.closedBallTailT2
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     T2Space F.M := F.t2
-private local instance closedBallTailSigma
+local instance AncientReducedDensityTails.closedBallTailSigma
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 private local instance closedBallTailMeasurable

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FibreSaturation
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBase
-import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
-import DifferentialGeometry.Topology.Manifold.OneManifold.Embedding
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBase
+public import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
+public import DifferentialGeometry.Topology.Manifold.OneManifold.Embedding
+import all DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

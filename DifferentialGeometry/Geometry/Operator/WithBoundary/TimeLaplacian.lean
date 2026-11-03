@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.TimeLaplacian
-import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
+module
+
+public import DifferentialGeometry.Geometry.Operator.TimeLaplacian
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
+
+@[expose] public section
 
 noncomputable section
 

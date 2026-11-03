@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
-import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.Basic
+public import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+
+@[expose] public section
 
 set_option autoImplicit false
 

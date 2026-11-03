@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.BlockBudgets
-import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivativeApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+public import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivativeApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

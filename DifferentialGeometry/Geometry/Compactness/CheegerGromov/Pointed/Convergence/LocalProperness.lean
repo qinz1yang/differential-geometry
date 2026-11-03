@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
+public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Topology.PartitionOfUnity
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Algebra.Module.BigOperators
+module
+
+public import Mathlib.Topology.PartitionOfUnity
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.Algebra.Module.BigOperators
+
+@[expose] public section
 
 open Set
 

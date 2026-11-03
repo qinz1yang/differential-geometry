@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.LoopSpace.ContractibleNearby
+module
+
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.LoopSpace.ContractibleNearby
+
+@[expose] public section
 
 noncomputable section
 

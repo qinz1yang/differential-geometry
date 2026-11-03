@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
-import DifferentialGeometry.Topology.Morse.RegularLevel.HeightComponents
+module
+
+public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
+public import DifferentialGeometry.Topology.Morse.RegularLevel.HeightComponents
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff

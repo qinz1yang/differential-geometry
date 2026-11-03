@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

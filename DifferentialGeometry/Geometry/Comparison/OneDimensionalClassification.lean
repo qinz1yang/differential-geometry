@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
-import DifferentialGeometry.Topology.MetricSpace.ModelTypeUniqueness
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.ModelTypeUniqueness
+public import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 

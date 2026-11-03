@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.MetricSpace.HausdorffDimension
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 

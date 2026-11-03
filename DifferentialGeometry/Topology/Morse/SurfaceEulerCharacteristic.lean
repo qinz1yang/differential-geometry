@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Homology.SphereEuler
-import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
-import DifferentialGeometry.Topology.Morse.CriticalExtrema
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Homology.SphereEuler
+public import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
+public import DifferentialGeometry.Topology.Morse.CriticalExtrema
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff

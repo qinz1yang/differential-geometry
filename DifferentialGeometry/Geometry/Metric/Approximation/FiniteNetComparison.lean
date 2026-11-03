@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.GromovHausdorff
+module
+
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+
+@[expose] public section
 
 namespace GromovHausdorff
 

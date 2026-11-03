@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierMajorant
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
+module
+
+public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

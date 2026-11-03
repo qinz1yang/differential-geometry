@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCutScaleProtection
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCutScaleProtection
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +17,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev WindowCrossing.E3 := EuclideanSpace ℝ (Fin 3)
 private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (standardCapWindow D).isOpen)
@@ -72,7 +77,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
   let g := (H.event i).terminal.metric
   let P := localPullMetric (scaleMetric q hq g) Ψ hΨ
   have hrpos : 0 < r := hR.trans_le hr
-  have hball (a : ℝ) (ha : a ≤ b) : Metric.closedBall (0 : E3) a ⊆ U := by
+  have hball (a : ℝ) (ha : a ≤ b) : Metric.closedBall (0 : WindowCrossing.E3) a ⊆ U := by
     intro x hx
     have hn : ‖x‖ ≤ a := by simpa only [Metric.mem_closedBall, dist_zero_right] using hx
     change ‖x‖ < D + 1
@@ -89,8 +94,8 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
   have hAK : A ⊆ K := image_mono fun _ hx => hx.trans hrb
   have hcompact : IsCompact A := by
     have hc : IsCompact {x : U | ‖x.val‖ ≤ r} := by
-      have hcr : IsCompact {x : E3 | ‖x‖ ≤ r} := by
-        simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : E3) r
+      have hcr : IsCompact {x : WindowCrossing.E3 | ‖x‖ ≤ r} := by
+        simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : WindowCrossing.E3) r
       exact _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hcr (by
         intro x hx
         refine ⟨⟨x, ?_⟩, rfl⟩
@@ -99,22 +104,22 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
         exact hx)
     exact hc.image hΨ.contMDiff.continuous
   have hconnected : IsPreconnected K := by
-    have hc : IsPreconnected ((Subtype.val : U → E3) ⁻¹' Metric.closedBall 0 b) :=
-      (convex_closedBall (0 : E3) b).isPreconnected.preimage_of_isOpenMap
+    have hc : IsPreconnected ((Subtype.val : U → WindowCrossing.E3) ⁻¹' Metric.closedBall 0 b) :=
+      (convex_closedBall (0 : WindowCrossing.E3) b).isPreconnected.preimage_of_isOpenMap
         Subtype.val_injective U.isOpenEmbedding'.isOpenMap
         (fun x hx => ⟨⟨x, hball b le_rfl hx⟩, rfl⟩)
-    have he : ((Subtype.val : U → E3) ⁻¹' Metric.closedBall 0 b) =
+    have he : ((Subtype.val : U → WindowCrossing.E3) ⁻¹' Metric.closedBall 0 b) =
         {x : U | ‖x.val‖ ≤ b} := by ext x; simp only [mem_preimage, Metric.mem_closedBall, dist_zero_right, mem_ofPred_eq]
     rw [he] at hc
     exact hc.image Ψ hΨ.contMDiff.continuous.continuousOn
   have hinterior : (interior A).Nonempty := by
     let x : U := ⟨0, by
-      change ‖(0 : E3)‖ < D + 1
+      change ‖(0 : WindowCrossing.E3)‖ < D + 1
       simpa only [norm_zero] using (hbpos.trans hbD).trans (lt_add_one D)⟩
     refine ⟨Ψ x, mem_interior.mpr ?_⟩
     refine ⟨Ψ '' {y : U | ‖y.val‖ < r}, image_mono (fun _ hy => le_of_lt (show ‖_‖ < r from hy)), ?_, ?_⟩
     · exact hΨ.isOpenMap _ (isOpen_lt (continuous_norm.comp continuous_subtype_val) continuous_const)
-    · exact mem_image_of_mem Ψ (by change ‖(0 : E3)‖ < r; simpa only [norm_zero] using hrpos)
+    · exact mem_image_of_mem Ψ (by change ‖(0 : WindowCrossing.E3)‖ < r; simpa only [norm_zero] using hrpos)
   have hfront' : frontier A = range (Ψ ∘ f) := by
     simpa only [A, Metric.mem_closedBall, dist_zero_right] using hfront
   have hscalar' : ∀ x ∈ K, metricScalarAt g x ≤ C * q := by

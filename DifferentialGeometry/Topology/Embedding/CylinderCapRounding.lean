@@ -1,7 +1,59 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
-import DifferentialGeometry.Topology.Embedding.CylinderCap
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
+public import DifferentialGeometry.Topology.Embedding.CylinderCap
+public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -67,10 +119,10 @@ end Diffeomorph
 
 namespace EuclideanGeometry
 
-private noncomputable def roundedCapRadiusSq (a ε w : ℝ) : ℝ :=
+noncomputable def roundedCapRadiusSq (a ε w : ℝ) : ℝ :=
   (1 + ((Real.smoothAbs ε w - w) / 2) / a) * (1 - (w + Real.smoothAbs ε w) / 2)
 
-private theorem contDiff_roundedCapRadiusSq (a ε : ℝ) :
+theorem contDiff_roundedCapRadiusSq (a ε : ℝ) :
     ContDiff ℝ ∞ (roundedCapRadiusSq a ε) :=
   (contDiff_const.add (((Real.smoothAbs.contDiff ε).sub contDiff_id).div_const 2 |>.div_const a)).mul
     (contDiff_const.sub ((contDiff_id.add (Real.smoothAbs.contDiff ε)).div_const 2))
@@ -97,7 +149,7 @@ private theorem hasDerivAt_roundedCapRadiusSq (a ε w : ℝ) :
   dsimp [roundedCapRadiusSq]
   ring
 
-private theorem deriv_roundedCapRadiusSq_neg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+theorem deriv_roundedCapRadiusSq_neg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) (w : ℝ) : deriv (roundedCapRadiusSq a ε) w < 0 := by
   rw [(hasDerivAt_roundedCapRadiusSq a ε w).deriv]
   by_cases hw : ε ≤ w
@@ -132,7 +184,7 @@ private theorem deriv_roundedCapRadiusSq_neg {a ε : ℝ} (ha : 0 < a) (hε : 0 
     convert! (div_neg_of_neg_of_pos (neg_neg_of_pos hpos) (by norm_num : (0 : ℝ) < 2)) using 1
     ring
 
-private theorem bijective_roundedCapRadiusSq {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+theorem bijective_roundedCapRadiusSq {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) : Function.Bijective (roundedCapRadiusSq a ε) := by
   refine ⟨(strictAnti_of_deriv_neg (deriv_roundedCapRadiusSq_neg ha hε hε1)).injective, ?_⟩
   intro y
@@ -153,7 +205,7 @@ private theorem bijective_roundedCapRadiusSq {a ε : ℝ} (ha : 0 < a) (hε : 0 
     (contDiff_roundedCapRadiusSq a ε).continuous.continuousOn ⟨hyu, hyl⟩
   exact ⟨x, hx⟩
 
-private noncomputable def roundedCapRadiusDiffeomorph {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+noncomputable def roundedCapRadiusDiffeomorph {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) : ℝ ≃ₘ[ℝ] ℝ := by
   have hlocal : IsLocalDiffeomorph 𝓘(ℝ) 𝓘(ℝ) ∞ (roundedCapRadiusSq a ε) := by
     intro w

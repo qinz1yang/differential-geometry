@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+
+@[expose] public section
 
 noncomputable section
 

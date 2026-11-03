@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedShortWindowReduction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedShortWindowReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

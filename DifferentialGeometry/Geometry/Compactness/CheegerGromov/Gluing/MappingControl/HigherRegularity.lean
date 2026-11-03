@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

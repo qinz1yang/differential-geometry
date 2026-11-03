@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
-import DifferentialGeometry.Geometry.Connection.PullbackScaling
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+public import DifferentialGeometry.Geometry.Connection.PullbackScaling
+
+@[expose] public section
 
 noncomputable section
 

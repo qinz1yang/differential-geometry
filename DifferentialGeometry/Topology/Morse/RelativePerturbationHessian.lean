@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.RegularZeroTangent
-import DifferentialGeometry.Topology.Morse.RelativePerturbationZeroLocus
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularZeroTangent
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationZeroLocus
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

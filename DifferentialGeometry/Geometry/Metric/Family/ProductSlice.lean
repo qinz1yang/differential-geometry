@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.ProductSlice
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+public import DifferentialGeometry.Geometry.Metric.ProductSlice
+
+@[expose] public section
 
 set_option autoImplicit false
 

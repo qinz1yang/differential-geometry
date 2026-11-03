@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartTest
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+
+@[expose] public section
 
 set_option autoImplicit false
 

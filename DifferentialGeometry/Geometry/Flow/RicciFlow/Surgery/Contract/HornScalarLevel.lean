@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+
+@[expose] public section
 
 noncomputable section
 open Set Function Manifold

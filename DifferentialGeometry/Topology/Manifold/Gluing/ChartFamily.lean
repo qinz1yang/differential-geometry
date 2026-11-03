@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+
+@[expose] public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Analysis.Convex.Optimization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnack
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+public import DifferentialGeometry.Analysis.Convex.Optimization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnack
+
+@[expose] public section
 
 set_option autoImplicit false
 

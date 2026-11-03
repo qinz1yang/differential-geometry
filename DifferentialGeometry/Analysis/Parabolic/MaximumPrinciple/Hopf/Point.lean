@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.CompactSet
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.CompactSet
+
+@[expose] public section
 
 set_option autoImplicit false
 

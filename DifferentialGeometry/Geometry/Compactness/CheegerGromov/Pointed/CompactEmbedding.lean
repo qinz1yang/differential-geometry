@@ -1,6 +1,10 @@
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,11 +23,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance pointedCompactLimitTopology : TopologicalSpace L.M := L.topology
-private local instance pointedCompactLimitCharted : ChartedSpace H L.M := L.charted
-private local instance pointedCompactApproxTopology (k : ℕ) :
+local instance pointedCompactLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedCompactLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedCompactApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-private local instance pointedCompactApproxCharted (k : ℕ) :
+local instance pointedCompactApproxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
 private local instance pointedCompactApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
 

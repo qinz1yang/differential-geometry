@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import DifferentialGeometry.Geometry.Measure.Area.ConformalMetricDerivative
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
-import DifferentialGeometry.Geometry.Metric.ParameterDerivative
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import DifferentialGeometry.Geometry.Measure.Area.ConformalMetricDerivative
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
+public import DifferentialGeometry.Geometry.Metric.ParameterDerivative
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+@[expose] public section
 
 noncomputable section
 

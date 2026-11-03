@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FineMarginOfCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundComponentTransfer
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FineMarginOfCap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundComponentTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Ehresmann.SphereBoundary
-import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
-import DifferentialGeometry.Topology.ThreeManifold.CapAttachingOrientation
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SphereBoundary
+public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
+public import DifferentialGeometry.Topology.ThreeManifold.CapAttachingOrientation
+
+@[expose] public section
 
 noncomputable section
 

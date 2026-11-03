@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold

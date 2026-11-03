@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
-import DifferentialGeometry.Geometry.Metric.ExteriorPower
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+public import DifferentialGeometry.Geometry.Metric.ExteriorPower
+
+@[expose] public section
 
 noncomputable section
 

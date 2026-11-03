@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
+
+@[expose] public section
 
 open Set
 

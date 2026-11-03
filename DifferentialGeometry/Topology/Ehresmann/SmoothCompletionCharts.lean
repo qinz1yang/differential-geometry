@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import DifferentialGeometry.Topology.Ehresmann.CompletionCharts
-import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionInterior
-import DifferentialGeometry.Topology.Manifold.HalfLine
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Topology.Ehresmann.CompletionCharts
+public import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionInterior
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

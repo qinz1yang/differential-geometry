@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMeridianClass
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleHomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMeridianClass
+
+@[expose] public section
 
 open Set DifferentialGeometry.Topology
 

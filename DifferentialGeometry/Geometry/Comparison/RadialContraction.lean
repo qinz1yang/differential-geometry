@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.LocalBufferComparison
-import DifferentialGeometry.Geometry.Comparison.RadialContractionEstimate
-import DifferentialGeometry.Topology.MetricSpace.RadialBall
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LocalBufferComparison
+public import DifferentialGeometry.Geometry.Comparison.RadialContractionEstimate
+public import DifferentialGeometry.Topology.MetricSpace.RadialBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

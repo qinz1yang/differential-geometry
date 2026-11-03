@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 open Set
 

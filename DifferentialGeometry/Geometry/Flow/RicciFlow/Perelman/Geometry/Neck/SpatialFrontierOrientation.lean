@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.SpatialReflection
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialReflection
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

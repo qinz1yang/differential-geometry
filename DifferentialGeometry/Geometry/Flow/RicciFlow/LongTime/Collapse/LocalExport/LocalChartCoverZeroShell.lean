@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleComparisonConstruction
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
-import DifferentialGeometry.Geometry.Collapse.ZeroShellSplittingConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,15 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.Algebra.Product
-import DifferentialGeometry.Analysis.InnerProductSpace.PositiveTrace
-import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+public import DifferentialGeometry.Geometry.TensorField.Algebra.Product
+public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveTrace
+public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+
+@[expose] public section
 
 set_option autoImplicit false
 

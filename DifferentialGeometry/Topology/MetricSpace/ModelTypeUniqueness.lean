@@ -1,5 +1,9 @@
-import Mathlib.Data.List.Pairwise
-import DifferentialGeometry.Topology.MetricSpace.ModelSeparation
+module
+
+public import Mathlib.Data.List.Pairwise
+public import DifferentialGeometry.Topology.MetricSpace.ModelSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

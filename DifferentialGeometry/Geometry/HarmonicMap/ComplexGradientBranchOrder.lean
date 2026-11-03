@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrderGrowth
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
+module
+
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrderGrowth
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

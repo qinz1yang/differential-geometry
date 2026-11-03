@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

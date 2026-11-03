@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
+
+@[expose] public section
 
 noncomputable section
 

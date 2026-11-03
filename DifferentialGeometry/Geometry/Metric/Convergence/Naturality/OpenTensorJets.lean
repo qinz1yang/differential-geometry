@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance openTensorJetsC1 : IsManifold I 1 M :=
+local instance openTensorJetsC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance openTensorJetsC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)

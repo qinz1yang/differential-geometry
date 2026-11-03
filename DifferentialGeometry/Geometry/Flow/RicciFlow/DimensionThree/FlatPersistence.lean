@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlatComplete
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlatComplete
+
+@[expose] public section
 
 noncomputable section
 

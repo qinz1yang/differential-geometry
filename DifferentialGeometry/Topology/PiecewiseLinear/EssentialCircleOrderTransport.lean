@@ -1,9 +1,13 @@
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.GroupTheory.PushoutI
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrder
+module
+
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.GroupTheory.PushoutI
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrder
+
+@[expose] public section
 
 open Set
 

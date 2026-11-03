@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscapePos
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreRecentre
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscapePos
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscape
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreRecentre
+
+@[expose] public section
 
 set_option autoImplicit false
 

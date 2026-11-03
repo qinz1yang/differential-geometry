@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerScaleBounds
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
+module
+
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerScaleBounds
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

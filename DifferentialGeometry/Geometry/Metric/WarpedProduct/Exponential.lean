@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.ProductSlice
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,13 +16,13 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
 
-private theorem halfLineT2 : T2Space (EuclideanHalfSpace 1) := by
+theorem halfLineT2 : T2Space (EuclideanHalfSpace 1) := by
   unfold EuclideanHalfSpace
   infer_instance
 
 attribute [local instance] halfLineT2
 
-private def halfLineMetric : SmoothRiemannianMetric (𝓡∂ 1) (EuclideanHalfSpace 1) :=
+def halfLineMetric : SmoothRiemannianMetric (𝓡∂ 1) (EuclideanHalfSpace 1) :=
   (euclideanMetric (E := EuclideanSpace ℝ (Fin 1))).pullback
     (𝓡∂ 1) (𝓡∂ 1).contMDiff (fun _ => by
       rw [(𝓡∂ 1).hasMFDerivAt.mfderiv]
@@ -37,7 +41,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem contMDiff_exponentialDepth (κ : ℝ) :
+theorem contMDiff_exponentialDepth (κ : ℝ) :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞
       (fun r : EuclideanHalfSpace 1 => Real.exp (-κ * r.val 0)) := by
   have hcoord : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassRealization
-import DifferentialGeometry.Topology.Manifold.PuncturedConnected
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassRealization
+public import DifferentialGeometry.Topology.Manifold.PuncturedConnected
+
+@[expose] public section
 
 noncomputable section
 open Set

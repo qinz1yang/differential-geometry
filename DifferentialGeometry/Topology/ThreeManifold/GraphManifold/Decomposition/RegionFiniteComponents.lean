@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Connected.FibreComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+module
+
+public import DifferentialGeometry.Topology.Connected.FibreComponents
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Topology.Connected.LocalFacesFiniteComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

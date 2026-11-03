@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-import DifferentialGeometry.Geometry.Metric.Convergence.Time
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,35 +13,35 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCylinderSliceConvergence.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
-private abbrev C := Metric.sphere (0 : E3) 1 × ℝ
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev StandardCylinderSliceConvergence.C := Metric.sphere (0 : StandardCylinderSliceConvergence.E3) 1 × ℝ
+abbrev StandardCylinderSliceConvergence.IC := (𝓡 2).prod 𝓘(ℝ)
+local instance StandardCylinderSliceConvergence.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardCylinderSliceConvergence.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
-private local instance : ChartedSpace E3 cylinderPointedReference.M := cylinderPointedReference.charted
+private local instance : ChartedSpace StandardCylinderSliceConvergence.E3 cylinderPointedReference.M := cylinderPointedReference.charted
 private local instance : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
 private local instance : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
 
 theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
     {τ t : ℝ} (hτ : 0 < τ) (hτ1 : τ < 1)
-    (S : ℕ → StandardSolution) (x : ℕ → E3) (time : ℕ → ℝ)
+    (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderSliceConvergence.E3) (time : ℕ → ℝ)
     (htime : ∀ n, time n ∈ Icc 0 τ)
     (hlim : Tendsto time atTop (𝓝 t))
     (hescape : Tendsto (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal)
       atTop atTop) :
-    ∃ (ψ : ℕ → ℕ) (G : ℕ → SmoothRiemannianMetric IC C)
-      (F : ℕ → PartialDiffeomorph IC (𝓡 3) C E3 ∞),
+    ∃ (ψ : ℕ → ℕ) (G : ℕ → SmoothRiemannianMetric StandardCylinderSliceConvergence.IC StandardCylinderSliceConvergence.C)
+      (F : ℕ → PartialDiffeomorph StandardCylinderSliceConvergence.IC (𝓡 3) StandardCylinderSliceConvergence.C StandardCylinderSliceConvergence.E3 ∞),
       StrictMono ψ ∧
-      MetricCInfConvergenceOnCompacts G (shrinkingCylinderMetric (E := E3) t)
-        (roundCylinderMetric (E := E3) (n := 2)) ∧
+      MetricCInfConvergenceOnCompacts G (shrinkingCylinderMetric (E := StandardCylinderSliceConvergence.E3) t)
+        (roundCylinderMetric (E := StandardCylinderSliceConvergence.E3) (n := 2)) ∧
       (∀ n z, F n z = (‖x (ψ n)‖ + z.2) • pointedInitialRotation (x (ψ n)) z.1.val) ∧
-      ∀ K : Set C, IsCompact K → ∀ᶠ n in atTop,
-        ∃ U : Set C, IsOpen U ∧ K ⊆ U ∧ U ⊆ (F n).source ∧
-          ∀ z ∈ U, ∀ v w : TangentSpace IC z,
+      ∀ K : Set StandardCylinderSliceConvergence.C, IsCompact K → ∀ᶠ n in atTop,
+        ∃ U : Set StandardCylinderSliceConvergence.C, IsOpen U ∧ K ⊆ U ∧ U ⊆ (F n).source ∧
+          ∀ z ∈ U, ∀ v w : TangentSpace StandardCylinderSliceConvergence.IC z,
             (G n).inner z v w = ((S (ψ n)).val.metric (time (ψ n))).inner (F n z)
-              (mfderiv IC (𝓡 3) (F n) z v) (mfderiv IC (𝓡 3) (F n) z w) := by
+              (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) (F n) z v) (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) (F n) z w) := by
   have hlt : ENNReal.ofReal τ < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
     simpa only [_root_.ENNReal.ofReal_one] using (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hτ1
@@ -47,12 +51,12 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
       exists_standard_cylinder_closed_limit τ hτ hlt S x hescape
   let hsrc := standardClosedPointedMaps_sourceSigma Φ
   let htgt := standardClosedPointedMaps_targetSigma Φ
-  let e : C ≃ₘ⟮IC, 𝓡 3⟯ cylinderPointedReference.M := cylinderReferenceCopy.equiv
+  let e : StandardCylinderSliceConvergence.C ≃ₘ⟮StandardCylinderSliceConvergence.IC, 𝓡 3⟯ cylinderPointedReference.M := cylinderReferenceCopy.equiv
   let ψ := φ ∘ co.φ
   let g := fun n => gSeqExt Φ cylinderReferenceMetric bf hsrc htgt (co.φ n) (time (ψ n))
   let G := fun n => Diffeomorph.pullbackMetricCross (g n) e
-  let F : ℕ → PartialDiffeomorph IC (𝓡 3) C E3 ∞ := fun n => e.toPartialDiffeomorph.trans (Φ.partialDiffeomorph (co.φ n))
-  have hF (n : ℕ) (z : C) : F n z = Φ.map (co.φ n) (e z) := rfl
+  let F : ℕ → PartialDiffeomorph StandardCylinderSliceConvergence.IC (𝓡 3) StandardCylinderSliceConvergence.C StandardCylinderSliceConvergence.E3 ∞ := fun n => e.toPartialDiffeomorph.trans (Φ.partialDiffeomorph (co.φ n))
+  have hF (n : ℕ) (z : StandardCylinderSliceConvergence.C) : F n z = Φ.map (co.φ n) (e z) := rfl
   have hid := standard_cylinder_closed_limit_eq_shrinking Φ hsrc htgt hinit bf co hzero
     hgram hpde t ht (ht.2.trans_lt hτ1)
   refine ⟨ψ, G, F, hmono, ?_, ?_, ?_⟩
@@ -71,14 +75,14 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
     have hp := Perelman.KappaSolutions.metricCPConvOn_pullbackCross
       K p g (co.gInf t) cylinderReferenceMetric e hc
     have hR : Diffeomorph.pullbackMetricCross cylinderReferenceMetric e =
-        roundCylinderMetric (E := E3) (n := 2) := pullback_cylinderReferenceMetric
+        roundCylinderMetric (E := StandardCylinderSliceConvergence.E3) (n := 2) := pullback_cylinderReferenceMetric
     exact (congrArg₂ (MetricCPConvergenceOn K p G) hid hR).mp hp
   · intro n z
     obtain ⟨hfit, heq⟩ := hcharts (co.φ n)
     have hh : Φ.map (co.φ n) = cylinderReferenceInitialMap
         (pointedInitialRotation (x (ψ n))) ‖x (ψ n)‖ ((co.φ n : ℝ) + 1) hfit :=
-      congrArg (fun P : PartialDiffeomorph (𝓡 3) (𝓡 3) cylinderPointedReference.M E3 ∞ =>
-        (P : cylinderPointedReference.M → E3)) heq
+      congrArg (fun P : PartialDiffeomorph (𝓡 3) (𝓡 3) cylinderPointedReference.M StandardCylinderSliceConvergence.E3 ∞ =>
+        (P : cylinderPointedReference.M → StandardCylinderSliceConvergence.E3)) heq
     calc
       F n z = Φ.map (co.φ n) (e z) := hF n z
       _ = cylinderReferenceInitialMap
@@ -99,23 +103,23 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
     · intro z hz
       exact ⟨mem_univ z, hUs hz⟩
     · intro z hz v w
-      have hd (a : TangentSpace IC z) : mfderiv IC (𝓡 3) (F n) z a =
+      have hd (a : TangentSpace StandardCylinderSliceConvergence.IC z) : mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) (F n) z a =
           mfderiv (𝓡 3) (𝓡 3) (Φ.map (co.φ n)) (e z)
-            (mfderiv IC (𝓡 3) e z a) := by
-        change mfderiv IC (𝓡 3) (Φ.map (co.φ n) ∘ e) z a = _
+            (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) e z a) := by
+        change mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) (Φ.map (co.φ n) ∘ e) z a = _
         exact mfderiv_comp_apply z
           ((Φ.partialDiffeomorph (co.φ n)).mdifferentiableAt (by simp) (hUs hz))
           (e.contMDiff.mdifferentiableAt (by simp)) a
       change (g n).inner (e z)
-        (mfderiv IC (𝓡 3) e z v) (mfderiv IC (𝓡 3) e z w) = _
+        (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) e z v) (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) e z w) = _
       calc
         _ = ((S (ψ n)).val.metric (time (ψ n))).inner (F n z)
             (mfderiv (𝓡 3) (𝓡 3) (Φ.map (co.φ n)) (e z)
-              (mfderiv IC (𝓡 3) e z v))
+              (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) e z v))
             (mfderiv (𝓡 3) (𝓡 3) (Φ.map (co.φ n)) (e z)
-              (mfderiv IC (𝓡 3) e z w)) :=
+              (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) e z w)) :=
           hmet (time (ψ n)) (e z) hz
-            (mfderiv IC (𝓡 3) e z v) (mfderiv IC (𝓡 3) e z w)
+            (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) e z v) (mfderiv StandardCylinderSliceConvergence.IC (𝓡 3) e z w)
         _ = _ := congrArg₂ (fun a b : TangentSpace (𝓡 3) (F n z) =>
           ((S (ψ n)).val.metric (time (ψ n))).inner (F n z) a b)
             (hd v).symm (hd w).symm

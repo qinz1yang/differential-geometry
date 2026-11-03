@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
-import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
+public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

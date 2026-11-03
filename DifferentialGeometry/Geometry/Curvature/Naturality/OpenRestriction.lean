@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

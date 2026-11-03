@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Analysis.Integration.Measure.Boundary
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Integration.Measure.Boundary
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+
+@[expose] public section
 
 namespace DifferentialGeometry.Integral.Measure
 

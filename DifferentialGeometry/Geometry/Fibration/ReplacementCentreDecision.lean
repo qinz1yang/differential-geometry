@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ReplacementExclusionsApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusionsApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

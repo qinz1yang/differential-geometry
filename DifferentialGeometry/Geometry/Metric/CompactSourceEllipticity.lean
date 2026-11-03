@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+module
+
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+
+@[expose] public section
 
 noncomputable section
 

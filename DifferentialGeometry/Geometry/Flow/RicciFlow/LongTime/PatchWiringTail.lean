@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiring
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiring
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

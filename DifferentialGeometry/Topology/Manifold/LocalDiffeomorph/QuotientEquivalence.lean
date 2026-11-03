@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.Quotient
+module
+
+public import DifferentialGeometry.Topology.Manifold.Quotient
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

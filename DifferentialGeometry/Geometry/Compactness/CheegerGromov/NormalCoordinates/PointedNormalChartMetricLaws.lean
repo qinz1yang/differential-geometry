@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.PointedFiniteNormalCharts
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.RotatedBallImage
-import DifferentialGeometry.Geometry.Metric.Comparison.RadialChartDistance
-import DifferentialGeometry.Geometry.Comparison.CheegerGromov.NormalCoordinates.FiniteNormalCharts
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.PointedFiniteNormalCharts
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.RotatedBallImage
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialChartDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

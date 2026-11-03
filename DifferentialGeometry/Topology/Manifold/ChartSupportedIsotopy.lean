@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ChartSupportedDiffeomorph
-import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
-import DifferentialGeometry.Topology.Manifold.CompactPlanarIsotopy
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartSupportedDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
+public import DifferentialGeometry.Topology.Manifold.CompactPlanarIsotopy
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

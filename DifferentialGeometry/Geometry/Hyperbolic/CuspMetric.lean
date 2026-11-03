@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -37,7 +41,7 @@ theorem HyperbolicCusp.metric_eq_exponentialWarpedEnd (H : HyperbolicCusp) :
   rw [H.metric_formula, SmoothRiemannianMetric.exponentialWarpedEnd_inner]
   norm_num
 
-private theorem circle_product_flat
+theorem circle_product_flat
     (g h : SmoothRiemannianMetric (𝓡 1) Circle) (p : Topology.Torus)
     (v w : TangentSpace torusModel p) :
     metricRm04StandardAt (g.prod h) p v w w v = 0 := by

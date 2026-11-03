@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Quotient.Defs
-import DifferentialGeometry.Topology.Homology.Subdivision.SimplexSmallness
+module
+
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import DifferentialGeometry.Topology.Homology.Subdivision.SimplexSmallness
+
+@[expose] public section
 
 set_option autoImplicit false
 

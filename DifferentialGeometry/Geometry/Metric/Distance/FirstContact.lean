@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Boundary
-import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
+import all DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,8 +20,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [RegularSpace M]
 
-open private exists_closest_level_in_complete_extension nearest_level_edist_le from
-  DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
+open DifferentialGeometry.Geometry (exists_closest_level_in_complete_extension nearest_level_edist_le)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

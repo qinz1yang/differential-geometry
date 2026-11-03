@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curve.NormalVelocityErrorDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
+module
+
+public import DifferentialGeometry.Geometry.Curve.NormalVelocityErrorDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

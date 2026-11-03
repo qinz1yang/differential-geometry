@@ -1,27 +1,58 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.AllBounds
-import Mathlib.Topology.Order.IsLUB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
-import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiTower
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceIteratedCovariantDerivativeEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialGaugeFlow
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
+module
 
-set_option autoImplicit false
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceIteratedCovariantDerivativeEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Module.PerfectSpace
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 noncomputable section
 
@@ -121,6 +152,70 @@ theorem towerU_le_towerCtl (S : SolutionOn (I := I) (M := M) (RealTimeInterval.c
   rw [towerCtl_eq_sum S Mf q ht x, Finset.sum_range_succ]
   exact le_add_of_nonneg_left (Finset.sum_nonneg fun j _ => towerU_nonneg S Mf j ht x)
 
+private theorem surfaceFlow_towerU_step_estimate
+    (q : ℕ) (ρ N N1 iE iL NE R U KE KR : ℝ) (hρ : 0 < ρ) (hNn : 0 ≤ N)
+    (hUq : ρ ^ (2 + q) * N ≤ U) (hU0 : 0 ≤ U)
+    (hCS : 2 * ρ * iE ≤ ρ ^ 2 * NE + N)
+    (hE : ρ ^ (q + 4) * NE ≤ KE * U) (hR : ρ ^ 2 * R ^ 2 ≤ KR) :
+    -2 * (2 + q) * ρ ^ (1 + q) * N +
+        ρ ^ (2 + q) * (2 * iL + 2 * iE + (2 + q) * R * N) ≤
+      ρ ^ (2 + q) * (2 * iL + 2 * N1) +
+        (-2 * (ρ ^ (2 + q) * ρ * N1) + ((2 + q) * (1 + |KR|) + 1 + |KE|) * U) / ρ := by
+  have hP : ρ ^ (2 + q) = ρ ^ (1 + q) * ρ := by
+    rw [← pow_succ, show 1 + q + 1 = 2 + q by omega]
+  have hP4 : ρ ^ (q + 4) = ρ ^ (2 + q) * ρ ^ 2 := by
+    rw [← pow_add, show 2 + q + 2 = q + 4 by omega]
+  have hPn : 0 ≤ ρ ^ (2 + q) := pow_nonneg hρ.le _
+  have hEb : ρ ^ (2 + q) * ρ ^ 2 * NE ≤ KE * U := by
+    rw [← hP4]
+    exact hE
+  have hRb : ρ * R ≤ (1 + |KR|) / 2 := by
+    have h := hR
+    have hsq : 0 ≤ (ρ * R - 1) ^ 2 := sq_nonneg _
+    have e1 : (ρ * R - 1) ^ 2 = (ρ * R) ^ 2 - 2 * (ρ * R) + 1 := by ring
+    have e2 : ρ ^ 2 * R ^ 2 = (ρ * R) ^ 2 := by ring
+    linarith only [h, hsq, e1, e2, le_abs_self KR]
+  have hT1 : ρ ^ (2 + q) * (2 * ρ * iE) ≤ KE * U + ρ ^ (2 + q) * N := by
+    calc ρ ^ (2 + q) * (2 * ρ * iE) ≤ ρ ^ (2 + q) * (ρ ^ 2 * NE + N) :=
+          mul_le_mul_of_nonneg_left hCS hPn
+      _ = ρ ^ (2 + q) * ρ ^ 2 * NE + ρ ^ (2 + q) * N := by ring
+      _ ≤ KE * U + ρ ^ (2 + q) * N := add_le_add hEb le_rfl
+  have hT2 : (2 + q) * (ρ * R) * (ρ ^ (2 + q) * N) ≤
+      (2 + q) * ((1 + |KR|) / 2) * (ρ ^ (2 + q) * N) := by
+    have hq : (0 : ℝ) ≤ 2 + q := by positivity
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hRb hq) (mul_nonneg hPn hNn)
+  have hKEU : KE * U ≤ |KE| * U := mul_le_mul_of_nonneg_right (le_abs_self _) hU0
+  have key : (-2 * (2 + q) * ρ ^ (1 + q) * N +
+      ρ ^ (2 + q) * (2 * iL + 2 * iE + (2 + q) * R * N) -
+      ρ ^ (2 + q) * (2 * iL + 2 * N1)) * ρ ≤
+      -2 * (ρ ^ (2 + q) * ρ * N1) + ((2 + q) * (1 + |KR|) + 1 + |KE|) * U := by
+    have e : (-2 * (2 + q) * ρ ^ (1 + q) * N +
+        ρ ^ (2 + q) * (2 * iL + 2 * iE + (2 + q) * R * N) -
+        ρ ^ (2 + q) * (2 * iL + 2 * N1)) * ρ =
+        -2 * (2 + q) * (ρ ^ (2 + q) * N) + ρ ^ (2 + q) * (2 * ρ * iE) +
+          (2 + q) * (ρ * R) * (ρ ^ (2 + q) * N) - 2 * (ρ ^ (2 + q) * ρ * N1) := by
+      rw [hP]; ring
+    rw [e]
+    have hq0 : (0 : ℝ) ≤ 2 + q := by positivity
+    let u : ℝ := ρ ^ (2 + q) * N
+    have hu0 : 0 ≤ u := mul_nonneg hPn hNn
+    have ha : 0 ≤ (2 + q) * ((1 + |KR|) / 2) + 1 := by positivity
+    have hA1 : ((2 + q) * ((1 + |KR|) / 2) + 1) * u ≤ ((2 + q) * ((1 + |KR|) / 2) + 1) * U :=
+      mul_le_mul_of_nonneg_left hUq ha
+    have hA2 : ((2 + q) * ((1 + |KR|) / 2) + 1) * U ≤ ((2 + q) * (1 + |KR|) + 1) * U := by
+      refine mul_le_mul_of_nonneg_right ?_ hU0
+      have : 0 ≤ (2 + q) * (1 + |KR|) := mul_nonneg hq0 (by positivity)
+      linarith only [this]
+    have hB : 0 ≤ 2 * (2 + q) * u := by positivity
+    have e3 : ((2 + q) * (1 + |KR|) + 1 + |KE|) * U =
+        ((2 + q) * (1 + |KR|) + 1) * U + |KE| * U := by ring
+    rw [e3]
+    have e4 : (2 + q) * ((1 + |KR|) / 2) * u + u =
+        ((2 + q) * ((1 + |KR|) / 2) + 1) * u := by ring
+    linarith only [hT1, hT2, hKEU, hA1, hA2, hB, e4]
+  have := (le_div_iff₀ hρ).mpr key
+  linarith only [this]
+
 theorem surfaceFlow_towerU_step (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     {Tst : ℝ} (hTT : T ≤ Tst) (Mf : ℝ → TF 2) (Err : (q : ℕ) → ℝ → TF (2 + q)) {t₀ : ℝ}
@@ -139,7 +234,7 @@ theorem surfaceFlow_towerU_step (hdim : Module.finrank ℝ E = 2)
           ∑ j ∈ Finset.range (q + 1), towerU S Tst Mf j t x) / (2 * (Tst - t)) := by
   have ht' : t ∈ Ioo 0 T := ⟨ht₀.trans ht.1, ht.2⟩
   have htJ : t ∈ Ico t₀ T := ⟨ht.1.le, ht.2⟩
-  have hτ : 0 < Tst - t := by linarith [ht.2]
+  have hτ : 0 < Tst - t := sub_pos.mpr (ht.2.trans_le hTT)
   set g := S.family.metric t with hg
   set ρ := 2 * (Tst - t) with hρdef
   have hρ : 0 < ρ := by positivity
@@ -185,72 +280,23 @@ theorem surfaceFlow_towerU_step (hdim : Module.finrank ℝ E = 2)
       ρ ^ (2 + q) * (2 * inner0S g x (2 + q)
         ((lapField g (2 + q) Aq + Err q t) x) (Aq x) + ↑(2 + q) * R * N) ≤ _
   rw [hder]
-  have hP : ρ ^ (2 + q) = ρ ^ (1 + q) * ρ := by rw [← pow_succ]; ring_nf
   have hP1 : ρ ^ (2 + (q + 1)) = ρ ^ (2 + q) * ρ := pow_succ ρ (2 + q)
-  have hP4 : ρ ^ (q + 4) = ρ ^ (2 + q) * ρ ^ 2 := by rw [← pow_add]; ring_nf
   have huq : towerU S Tst Mf q t x = ρ ^ (2 + q) * N := rfl
   have huq1 : towerU S Tst Mf (q + 1) t x = ρ ^ (2 + q) * ρ * N1 := by
     rw [← hP1]; rfl
   have hsum : ∑ j ∈ Finset.range (q + 1), towerU S Tst Mf j t x = U := by
-    rw [hU, towerCtl_eq_sum S Mf q (by linarith [ht.2]) x]
+    rw [hU, towerCtl_eq_sum S Mf q (ht.2.trans_le hTT) x]
   rw [hsum, huq1]
   have hNn : 0 ≤ N := normSq0S_nonneg _ _ _ _
-  have hN1n : 0 ≤ N1 := normSq0S_nonneg _ _ _ _
-  have hPn : 0 ≤ ρ ^ (2 + q) := pow_nonneg hρ.le _
   have hUq : ρ ^ (2 + q) * N ≤ U := by
-    rw [← huq, hU]; exact towerU_le_towerCtl S Mf q (by linarith [ht.2]) x
+    rw [← huq, hU]; exact towerU_le_towerCtl S Mf q (ht.2.trans_le hTT) x
   have hU0 : 0 ≤ U := towerCtl_nonneg S Tst Mf q t x
   have hCS : 2 * ρ * iE ≤ ρ ^ 2 * NE + N := by
     have h := two_inner0S_le g x (2 + q) (ρ • Err q t x) (Aq x)
     rw [inner0S_smul_left, normSq0S_smul'] at h
-    linarith
-  have hEb : ρ ^ (2 + q) * ρ ^ 2 * NE ≤ KE * U := by rw [← hP4]; exact hKE t htJ x
-  have hRb : ρ * R ≤ (1 + |KR|) / 2 := by
-    have h := hKR t htJ x
-    have hsq : 0 ≤ (ρ * R - 1) ^ 2 := sq_nonneg _
-    have e1 : (ρ * R - 1) ^ 2 = (ρ * R) ^ 2 - 2 * (ρ * R) + 1 := by ring
-    have e2 : ρ ^ 2 * R ^ 2 = (ρ * R) ^ 2 := by ring
-    linarith [le_abs_self KR]
-  have hT1 : ρ ^ (2 + q) * (2 * ρ * iE) ≤ KE * U + ρ ^ (2 + q) * N := by
-    calc ρ ^ (2 + q) * (2 * ρ * iE) ≤ ρ ^ (2 + q) * (ρ ^ 2 * NE + N) :=
-          mul_le_mul_of_nonneg_left hCS hPn
-      _ = ρ ^ (2 + q) * ρ ^ 2 * NE + ρ ^ (2 + q) * N := by ring
-      _ ≤ KE * U + ρ ^ (2 + q) * N := by linarith
-  have hT2 : (2 + q) * (ρ * R) * (ρ ^ (2 + q) * N) ≤
-      (2 + q) * ((1 + |KR|) / 2) * (ρ ^ (2 + q) * N) := by
-    have hq : (0 : ℝ) ≤ 2 + q := by positivity
-    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hRb hq) (mul_nonneg hPn hNn)
-  have hKEU : KE * U ≤ |KE| * U := mul_le_mul_of_nonneg_right (le_abs_self _) hU0
-  have key : (-2 * (2 + q) * ρ ^ (1 + q) * N +
-      ρ ^ (2 + q) * (2 * iL + 2 * iE + (2 + q) * R * N) -
-      ρ ^ (2 + q) * (2 * iL + 2 * N1)) * ρ ≤
-      -2 * (ρ ^ (2 + q) * ρ * N1) + ((2 + q) * (1 + |KR|) + 1 + |KE|) * U := by
-    have e : (-2 * (2 + q) * ρ ^ (1 + q) * N +
-        ρ ^ (2 + q) * (2 * iL + 2 * iE + (2 + q) * R * N) -
-        ρ ^ (2 + q) * (2 * iL + 2 * N1)) * ρ =
-        -2 * (2 + q) * (ρ ^ (2 + q) * N) + ρ ^ (2 + q) * (2 * ρ * iE) +
-          (2 + q) * (ρ * R) * (ρ ^ (2 + q) * N) - 2 * (ρ ^ (2 + q) * ρ * N1) := by
-      rw [hP]; ring
-    rw [e]
-    have hq0 : (0 : ℝ) ≤ 2 + q := by positivity
-    set u := ρ ^ (2 + q) * N with hu
-    have hu0 : 0 ≤ u := mul_nonneg hPn hNn
-    have ha : 0 ≤ (2 + q) * ((1 + |KR|) / 2) + 1 := by positivity
-    have hA1 : ((2 + q) * ((1 + |KR|) / 2) + 1) * u ≤ ((2 + q) * ((1 + |KR|) / 2) + 1) * U :=
-      mul_le_mul_of_nonneg_left hUq ha
-    have hA2 : ((2 + q) * ((1 + |KR|) / 2) + 1) * U ≤ ((2 + q) * (1 + |KR|) + 1) * U := by
-      refine mul_le_mul_of_nonneg_right ?_ hU0
-      have : 0 ≤ (2 + q) * (1 + |KR|) := mul_nonneg hq0 (by positivity)
-      linarith
-    have hB : 0 ≤ 2 * (2 + q) * u := by positivity
-    have e3 : ((2 + q) * (1 + |KR|) + 1 + |KE|) * U =
-        ((2 + q) * (1 + |KR|) + 1) * U + |KE| * U := by ring
-    rw [e3]
-    have e4 : (2 + q) * ((1 + |KR|) / 2) * u + u =
-        ((2 + q) * ((1 + |KR|) / 2) + 1) * u := by ring
-    linarith
-  have := (le_div_iff₀ hρ).mpr key
-  linarith
+    simpa only [mul_assoc] using h
+  exact surfaceFlow_towerU_step_estimate q ρ N N1 iE iL NE R U KE KR hρ hNn hUq hU0 hCS
+    (hKE t htJ x) (hKR t htJ x)
 
 end Helpers
 

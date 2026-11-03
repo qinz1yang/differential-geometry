@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

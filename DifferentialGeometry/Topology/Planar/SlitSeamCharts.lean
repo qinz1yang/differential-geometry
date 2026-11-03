@@ -1,13 +1,17 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Topology.Planar.SlitRegluing
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Topology.Planar.SlitRegluing
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,51 +45,51 @@ private theorem contDiff_complex_mk {f g : ℂ → ℝ}
     (Complex.ofRealCLM.contDiff.comp hf).add
       ((Complex.ofRealCLM.contDiff.comp hg).mul contDiff_const)
 
-private theorem contDiff_T (lam η : ℝ) : ContDiff ℝ ∞ (T lam η) := by
+theorem contDiff_T (lam η : ℝ) : ContDiff ℝ ∞ (T lam η) := by
   unfold T
   exact contDiff_const.sub (contDiff_const.mul contDiff_id)
 
-private theorem contDiff_TInv (lam η : ℝ) : ContDiff ℝ ∞ (TInv lam η) := by
+theorem contDiff_TInv (lam η : ℝ) : ContDiff ℝ ∞ (TInv lam η) := by
   unfold TInv
   exact (contDiff_const.sub contDiff_id).div_const _
 
-private theorem contDiff_Bplus (lam η : ℝ) : ContDiff ℝ ∞ (Bplus lam η) := by
+theorem contDiff_Bplus (lam η : ℝ) : ContDiff ℝ ∞ (Bplus lam η) := by
   apply contDiff_complex_mk
   · exact (contDiff_const.add (contDiff_const.mul Complex.reCLM.contDiff)).add
       (contDiff_const.mul Complex.imCLM.contDiff)
   · exact contDiff_const.mul Complex.imCLM.contDiff
 
-private theorem contDiff_Bminus (lam η : ℝ) : ContDiff ℝ ∞ (Bminus lam η) := by
+theorem contDiff_Bminus (lam η : ℝ) : ContDiff ℝ ∞ (Bminus lam η) := by
   apply contDiff_complex_mk
   · exact (contDiff_const.sub (contDiff_const.mul Complex.reCLM.contDiff)).sub
       (contDiff_const.mul Complex.imCLM.contDiff)
   · exact contDiff_const.mul Complex.imCLM.contDiff
 
-private theorem contDiff_BplusInv (lam η : ℝ) : ContDiff ℝ ∞ (BplusInv lam η) := by
+theorem contDiff_BplusInv (lam η : ℝ) : ContDiff ℝ ∞ (BplusInv lam η) := by
   apply contDiff_complex_mk
   · exact ((Complex.reCLM.contDiff.sub contDiff_const).sub
       (contDiff_const.mul Complex.imCLM.contDiff)).div_const η
   · exact Complex.imCLM.contDiff.div_const η
 
-private theorem contDiff_BminusInv (lam η : ℝ) : ContDiff ℝ ∞ (BminusInv lam η) := by
+theorem contDiff_BminusInv (lam η : ℝ) : ContDiff ℝ ∞ (BminusInv lam η) := by
   apply contDiff_complex_mk
   · exact ((Complex.reCLM.contDiff.neg.sub contDiff_const).sub
       (contDiff_const.mul Complex.imCLM.contDiff)).div_const η
   · exact Complex.imCLM.contDiff.div_const η
 
-private theorem T_inverse (lam η : ℝ) (hη : η ≠ 0) :
+theorem T_inverse (lam η : ℝ) (hη : η ≠ 0) :
     (∀ w, TInv lam η (T lam η w) = w) ∧ (∀ w, T lam η (TInv lam η w) = w) := by
   have hηc : (η : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hη
   constructor <;> intro w <;> unfold T TInv <;> field_simp [hηc] <;> ring
 
-private theorem Bplus_inverse (lam η : ℝ) (hη : η ≠ 0) :
+theorem Bplus_inverse (lam η : ℝ) (hη : η ≠ 0) :
     (∀ w, BplusInv lam η (Bplus lam η w) = w) ∧
       (∀ w, Bplus lam η (BplusInv lam η w) = w) := by
   constructor <;> intro w <;> apply Complex.ext <;>
     dsimp only [Bplus, BplusInv] <;>
     field_simp [hη] <;> ring
 
-private theorem Bminus_inverse (lam η : ℝ) (hη : η ≠ 0) :
+theorem Bminus_inverse (lam η : ℝ) (hη : η ≠ 0) :
     (∀ w, BminusInv lam η (Bminus lam η w) = w) ∧
       (∀ w, Bminus lam η (BminusInv lam η w) = w) := by
   constructor <;> intro w <;> apply Complex.ext <;>

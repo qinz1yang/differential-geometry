@@ -1,18 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.FiniteConnectedSum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.Manifold.ULift
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.FiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

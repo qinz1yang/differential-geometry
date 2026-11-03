@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.Connected.Components
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.Connected.Components
+
+@[expose] public section
 
 set_option autoImplicit false
 

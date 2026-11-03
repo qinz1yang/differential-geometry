@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

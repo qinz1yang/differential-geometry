@@ -1,5 +1,9 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homeomorph.Quotient
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homeomorph.Quotient
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

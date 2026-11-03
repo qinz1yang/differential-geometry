@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspRatio
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspRatio
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquation
+
+@[expose] public section
 
 set_option autoImplicit false
 

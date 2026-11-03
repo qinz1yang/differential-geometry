@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopAnnulusCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcEnds
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopEndDiskCoordinates
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopAnnulusCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcEnds
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopEndDiskCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

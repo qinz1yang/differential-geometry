@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Subspace
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Analysis.Convex.SupportFunction
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.Subspace
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Analysis.Convex.SupportFunction
+
+@[expose] public section
 
 open Set Metric
 open scoped BigOperators

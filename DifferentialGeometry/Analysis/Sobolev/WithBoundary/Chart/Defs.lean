@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+public import DifferentialGeometry.Geometry.Bundle.Section
+
+@[expose] public section
 
 noncomputable section
 

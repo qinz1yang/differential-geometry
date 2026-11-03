@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.SpatialNeckMetricControl
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckMetricControl
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
-import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
+public import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+
+@[expose] public section
 
 set_option autoImplicit false
 

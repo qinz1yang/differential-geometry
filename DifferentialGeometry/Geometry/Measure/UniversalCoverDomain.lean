@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Topology.Covering.DeckAction
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
+public import DifferentialGeometry.Topology.Covering.DeckAction
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace (UniversalCover M) := borel (UniversalCover M)
+local instance instMeasurableSpaceUniversalCoverDomain : MeasurableSpace (UniversalCover M) := borel (UniversalCover M)
 private local instance : BorelSpace (UniversalCover M) := ⟨rfl⟩
 
 theorem exists_fundamental_domain_volume_eq (g : SmoothRiemannianMetric I M) :

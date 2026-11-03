@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
-import DifferentialGeometry.Geometry.Metric.Convergence.Pushforward
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
+public import DifferentialGeometry.Geometry.Metric.Convergence.Pushforward
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance collarTransferDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-private local instance collarTransferBilinNormedGroup :
+local instance collarTransferBilinNormedGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 

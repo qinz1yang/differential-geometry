@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCutoff
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCutoff
+
+@[expose] public section
 
 noncomputable section
 

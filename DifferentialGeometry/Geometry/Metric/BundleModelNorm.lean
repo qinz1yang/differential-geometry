@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+
+@[expose] public section
 
 noncomputable section
 

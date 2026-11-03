@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise)
 open DifferentialGeometry.Analysis.Elliptic

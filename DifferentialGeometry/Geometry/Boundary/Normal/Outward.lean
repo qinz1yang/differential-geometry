@@ -1,30 +1,78 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Boundary.Metric.GramMatrix
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Boundary.Metric.GramMatrix
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.Metric.Duality
+import all DifferentialGeometry.Geometry.Boundary.Metric.Induced
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.VectorBundle.Constructions
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+
+@[expose] public section
 
 noncomputable section
 
@@ -142,7 +190,7 @@ omit [FiniteDimensional ℝ E] in
     boundaryFunOfInward (M := M) g x w =
       g.inner (x : M) (inwardCoord (M := M) x) (boundaryInclusionMfderiv (M := M) x w) := rfl
 
-private def boundaryFlatLinear :
+def boundaryFlatLinear :
     TangentSpace hI.boundaryI x →ₗ[ℝ] (TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ) where
   toFun u := (inducedMetricInner (M := M) g x u).toLinearMap
   map_add' u v := by
@@ -161,7 +209,7 @@ omit [FiniteDimensional ℝ E] in
     boundaryFlatLinear (M := M) g x u v = inducedMetricInner (M := M) g x u v := rfl
 
 omit [FiniteDimensional ℝ E] in
-private lemma boundaryFlatLinear_injective :
+lemma boundaryFlatLinear_injective :
     Function.Injective (boundaryFlatLinear (M := M) g x) := by
   intro u v hpoint
   by_contra hne
@@ -180,12 +228,12 @@ private lemma boundaryFlatLinear_injective :
   exact (lt_irrefl 0) (hzero (u - v) ▸ hpos)
 
 omit [FiniteDimensional ℝ E] in
-private lemma boundaryFlatLinear_finrank_eq :
+lemma boundaryFlatLinear_finrank_eq :
     Module.finrank ℝ (TangentSpace hI.boundaryI x) =
       Module.finrank ℝ (TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ) :=
   Subspace.dual_finrank_eq.symm
 
-private def boundaryFlatMap :
+def boundaryFlatMap :
     TangentSpace hI.boundaryI x ≃ₗ[ℝ] (TangentSpace hI.boundaryI x →ₗ[ℝ] ℝ) :=
   LinearMap.linearEquivOfInjective
     (boundaryFlatLinear (M := M) g x)

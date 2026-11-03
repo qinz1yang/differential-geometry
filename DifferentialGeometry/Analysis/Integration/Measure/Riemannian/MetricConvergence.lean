@@ -1,6 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergence
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergence
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace M := borel M
+local instance MetricConvergence.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem tendsto_riemannianVolumeDensity_of_metricDerivNorm

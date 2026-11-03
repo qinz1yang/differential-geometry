@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

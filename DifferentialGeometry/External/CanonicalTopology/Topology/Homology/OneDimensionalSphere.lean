@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+
+@[expose] public section
 
 /-! # The actual unit sphere of a one-dimensional real inner product space -/
 

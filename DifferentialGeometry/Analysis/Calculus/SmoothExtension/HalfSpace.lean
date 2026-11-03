@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

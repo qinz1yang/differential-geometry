@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Dual
-import Mathlib.Basic.Real.Sign
-import DifferentialGeometry.Geometry.Connection.GlobalParallelLineSplitting
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product
+module
+
+public import Mathlib.Analysis.Normed.Module.Dual
+public import Mathlib.Basic.Real.Sign
+public import DifferentialGeometry.Geometry.Connection.GlobalParallelLineSplitting
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+
+@[expose] public section
 
 noncomputable section
 

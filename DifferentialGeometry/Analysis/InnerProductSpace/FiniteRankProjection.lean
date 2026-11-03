@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Order.Filter.AtTopBot.Finset
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Order.Filter.AtTopBot.Finset
+
+@[expose] public section
 
 noncomputable section
 

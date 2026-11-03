@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.UniformConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.UniformConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccati
-import DifferentialGeometry.Analysis.ODE.MatrixJacobiComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+public import DifferentialGeometry.Analysis.ODE.MatrixJacobiComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

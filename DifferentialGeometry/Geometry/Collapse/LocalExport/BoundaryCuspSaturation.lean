@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 

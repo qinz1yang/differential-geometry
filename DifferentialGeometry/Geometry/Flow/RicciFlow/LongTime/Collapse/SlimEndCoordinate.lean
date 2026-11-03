@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SlimExitChoice
-import DifferentialGeometry.Geometry.Collapse.SlimEndFunctionFibre
-import DifferentialGeometry.Geometry.Collapse.SlimEndCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SlimExitChoice
+public import DifferentialGeometry.Geometry.Collapse.SlimEndFunctionFibre
+public import DifferentialGeometry.Geometry.Collapse.SlimEndCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

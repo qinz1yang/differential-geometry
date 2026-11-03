@@ -1,15 +1,19 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Set
 
 namespace Homeomorph
 
-private noncomputable def intervalShift (a c b d t : ℝ) : ℝ :=
+noncomputable def intervalShift (a c b d t : ℝ) : ℝ :=
   t + (d - c) * max 0 (min ((t - a) / (c - a)) ((b - t) / (b - c)))
 
 private theorem intervalShift_eq_self_of_le {a c b d t : ℝ}
@@ -78,7 +82,7 @@ private theorem intervalShift_right_mem {a c b d t : ℝ}
   · exact sub_le_self _ (div_nonneg (mul_nonneg (sub_nonneg.mpr ht.2)
       (sub_pos.mpr hdb).le) hbc.le)
 
-private theorem intervalShift_left_inv {a c b d : ℝ}
+theorem intervalShift_left_inv {a c b d : ℝ}
     (hac : a < c) (hcb : c < b) (had : a < d) (hdb : d < b) (t : ℝ) :
     intervalShift a d b c (intervalShift a c b d t) = t := by
   rcases le_total t a with ht | hat

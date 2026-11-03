@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.CutoffPoisson
+module
+
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.CutoffPoisson
+
+@[expose] public section
 
 set_option autoImplicit false
 

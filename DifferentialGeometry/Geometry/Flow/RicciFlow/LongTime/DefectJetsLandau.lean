@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

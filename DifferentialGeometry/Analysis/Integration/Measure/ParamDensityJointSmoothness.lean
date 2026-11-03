@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
+
+@[expose] public section
 
 noncomputable section
 

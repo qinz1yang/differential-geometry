@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+
+@[expose] public section
 
 set_option autoImplicit false
 

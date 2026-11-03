@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfacesNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfacesNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

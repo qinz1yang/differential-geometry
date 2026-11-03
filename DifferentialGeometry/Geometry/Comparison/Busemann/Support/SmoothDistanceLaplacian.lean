@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CoraySmoothSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CoraySmoothSupport
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+
+@[expose] public section
 
 set_option autoImplicit false
 

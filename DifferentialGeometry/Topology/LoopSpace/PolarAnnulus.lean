@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Normalization
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Normalization
+public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+
+@[expose] public section
 
 noncomputable section
 

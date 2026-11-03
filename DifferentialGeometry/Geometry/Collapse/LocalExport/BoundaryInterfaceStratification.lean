@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
+
+@[expose] public section
 
 set_option autoImplicit false
 

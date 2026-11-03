@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

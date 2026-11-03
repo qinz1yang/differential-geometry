@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
+
+@[expose] public section
 
 set_option autoImplicit false
 

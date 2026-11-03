@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductRotation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
-import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductRotation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
+public import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

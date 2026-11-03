@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.BallExtension
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Regularity
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.BallExtension
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Regularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,44 +28,44 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-private abbrev EuclN (E : Type uE) [NormedAddCommGroup E]
+abbrev Extension.EuclN (E : Type uE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
 def parabolicChartPrincipalCoefficientExtension
-    (center : EuclN E) (r R : Real)
+    (center : Extension.EuclN E) (r R : Real)
     (g : Real → SmoothRiemannianMetric I M) (chartCenter : M)
-    (p0 : ParabolicPoint (EuclN E))
+    (p0 : ParabolicPoint (Extension.EuclN E))
     (i j : Fin (Module.finrank Real E)) :
-    ParabolicPoint (EuclN E) → Real :=
+    ParabolicPoint (Extension.EuclN E) → Real :=
   parabolicBallCutoffExtension center r R
     (parabolicChartPrincipalCoefficient (I := I) g chartCenter i j p0)
     (parabolicChartPrincipalCoefficient (I := I) g chartCenter i j)
 
 def parabolicChartDriftCoefficientExtension
-    (center : EuclN E) (r R : Real)
+    (center : Extension.EuclN E) (r R : Real)
     (g : Real → SmoothRiemannianMetric I M) (chartCenter : M)
-    (p0 : ParabolicPoint (EuclN E))
+    (p0 : ParabolicPoint (Extension.EuclN E))
     (k : Fin (Module.finrank Real E)) :
-    ParabolicPoint (EuclN E) → Real :=
+    ParabolicPoint (Extension.EuclN E) → Real :=
   parabolicBallCutoffExtension center r R
     (parabolicChartDriftCoefficient (I := I) g chartCenter k p0)
     (parabolicChartDriftCoefficient (I := I) g chartCenter k)
 
 def parabolicChartPotentialCoefficientExtension
-    (center : EuclN E) (r R : Real)
+    (center : Extension.EuclN E) (r R : Real)
     (V : Real → M → Real) (chartCenter : M)
-    (p0 : ParabolicPoint (EuclN E)) :
-    ParabolicPoint (EuclN E) → Real :=
+    (p0 : ParabolicPoint (Extension.EuclN E)) :
+    ParabolicPoint (Extension.EuclN E) → Real :=
   parabolicBallCutoffExtension center r R
     (parabolicChartPotentialCoefficient (I := I) V chartCenter p0)
     (parabolicChartPotentialCoefficient (I := I) V chartCenter)
 
 theorem parabolicNondivergenceOperator_coefficientExtension_eq
-    (center : EuclN E) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (center : Extension.EuclN E) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
-    (chartCenter : M) (p0 : ParabolicPoint (EuclN E))
-    (u : Real → EuclN E → Real) (p : ParabolicPoint (EuclN E))
+    (chartCenter : M) (p0 : ParabolicPoint (Extension.EuclN E))
+    (u : Real → Extension.EuclN E → Real) (p : ParabolicPoint (Extension.EuclN E))
     (hpSpace : p.space ∈ Metric.closedBall center r) :
     parabolicNondivergenceOperator
         (parabolicChartPrincipalCoefficientExtension (I := I)
@@ -109,10 +113,10 @@ theorem parabolicNondivergenceOperator_coefficientExtension_eq
 
 theorem parabolicNondivergenceOperator_coefficientExtension_eq_intrinsic_in_euclideanChart
     [I.Boundaryless] [T2Space M]
-    (center : EuclN E) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (center : Extension.EuclN E) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (g : Real → SmoothRiemannianMetric I M) (V : Real → M → Real)
-    (chartCenter : M) (p0 : ParabolicPoint (EuclN E))
-    (u : Real → M → Real) (p : ParabolicPoint (EuclN E))
+    (chartCenter : M) (p0 : ParabolicPoint (Extension.EuclN E))
+    (u : Real → M → Real) (p : ParabolicPoint (Extension.EuclN E))
     (hu : ContMDiff I 𝓘(Real, Real) ∞ (u p.time))
     (hpSpace : p.space ∈ Metric.closedBall center r)
     (hpChart : (toEuclidean (E := E)).symm p.space ∈
@@ -152,7 +156,7 @@ variable {E : Type vE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-private abbrev EuclM (E : Type vE) [NormedAddCommGroup E]
+abbrev Extension.EuclM (E : Type vE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
@@ -161,19 +165,19 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_extension_scha
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
-    (chartCenter : M) (center : EuclM E) {R Rext : Real}
+    (chartCenter : M) (center : Extension.EuclM E) {R Rext : Real}
     (hR : 0 ≤ R) (hRRext : R < Rext)
-    (hchart : ((toEuclidean (E := E)).symm : EuclM E → E) ''
+    (hchart : ((toEuclidean (E := E)).symm : Extension.EuclM E → E) ''
       Metric.closedBall center Rext ⊆
         interior (extChartAt I chartCenter).target)
     (V : Real → M → Real)
     (hV : ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I chartCenter).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Extension.EuclM E → E) ''
           Metric.closedBall center Rext)))
     {alpha : NNReal} (halpha : alpha ≤ 1)
-    (p0 : ParabolicPoint (EuclM E))
+    (p0 : ParabolicPoint (Extension.EuclM E))
     (hp0Time : p0.time ∈ Set.Icc a b)
     (hp0Space : p0.space ∈ Metric.closedBall center R) :
     ∃ A Ka : Fin (Module.finrank Real E) →
@@ -229,12 +233,12 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_extension_scha
     exists_parabolic_chart_nondivergence_operator_coefficient_schauder_bounds_on_closedBall
       hG hab habreg chartCenter center Rext hchart V hV halpha
   let apr : Fin (Module.finrank Real E) →
-      Fin (Module.finrank Real E) → ParabolicPoint (EuclM E) → Real :=
+      Fin (Module.finrank Real E) → ParabolicPoint (Extension.EuclM E) → Real :=
     parabolicChartPrincipalCoefficient (I := I) G.metric chartCenter
   let bpr : Fin (Module.finrank Real E) →
-      ParabolicPoint (EuclM E) → Real :=
+      ParabolicPoint (Extension.EuclM E) → Real :=
     parabolicChartDriftCoefficient (I := I) G.metric chartCenter
-  let cpr : ParabolicPoint (EuclM E) → Real :=
+  let cpr : ParabolicPoint (Extension.EuclM E) → Real :=
     parabolicChartPotentialCoefficient (I := I) V chartCenter
   let A : Fin (Module.finrank Real E) →
       Fin (Module.finrank Real E) → NNReal := fun i j ↦

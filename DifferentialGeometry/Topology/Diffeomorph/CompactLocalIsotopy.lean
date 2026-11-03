@@ -1,6 +1,30 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Filter.Prod
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

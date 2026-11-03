@@ -1,8 +1,45 @@
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Analysis.Normed.Lp.PiLp
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousMapComplete
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 
@@ -19,7 +56,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable def scalarCcContinuousLinear
+noncomputable def scalarCcContinuousLinear
     (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 0 →ₗ[ℝ] C(M, ℝ) where
   toFun T := ⟨TensorRSField.scalar0 T.toSection, (TensorRSField.scalar0_smooth T.toSection).continuous⟩
   map_add' T S := by
@@ -72,7 +109,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance ScalarContinuous.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem tensorHsCongrL_core
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) {a b : ℝ} (h : a = b)
@@ -105,11 +142,11 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance ScalarContinuous.instNeZeroNatFinrankReal_differentialGeometry_1 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private local instance hsNorm (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
+local instance ScalarContinuous.hsNorm (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
     NormedAddCommGroup (TensorHs g 0 0 1) := TensorHs.instNormedAddCommGroup
-private local instance hsSpace (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
+local instance hsSpace (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
     NormedSpace ℝ (TensorHs g 0 0 1) :=
   (TensorHs.instInnerProductSpace (g := g) (r := 0) (s := 0) (σ := 1)).toNormedSpace
 private local instance hsComplete (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :

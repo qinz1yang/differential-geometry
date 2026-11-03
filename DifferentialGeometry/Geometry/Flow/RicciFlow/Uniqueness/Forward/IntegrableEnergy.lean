@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.Integrable
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.IntegratedCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
+module
+
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Integrable
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.IntegratedCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
+
+@[expose] public section
 
 noncomputable section
 

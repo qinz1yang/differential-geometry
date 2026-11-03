@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreEmbedding
-import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceSmooth
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnectedness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreEmbedding
+public import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnectedness
+
+@[expose] public section
 
 set_option autoImplicit false
 

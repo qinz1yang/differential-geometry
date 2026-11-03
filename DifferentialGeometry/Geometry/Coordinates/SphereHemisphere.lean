@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Coordinates.SphereEquator
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.SphereEquator
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+
+@[expose] public section
 
 set_option autoImplicit false
 

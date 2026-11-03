@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
+
+@[expose] public section
 
 open Set
 

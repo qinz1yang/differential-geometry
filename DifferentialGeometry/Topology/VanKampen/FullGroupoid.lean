@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-import DifferentialGeometry.Topology.VanKampen.HomotopyInvariance
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import DifferentialGeometry.Topology.VanKampen.HomotopyInvariance
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Algebra.Group.Pointwise.Set.Basic
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Analysis.Normed.Group.Bounded
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.Normed.Group.Bounded
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped Pointwise

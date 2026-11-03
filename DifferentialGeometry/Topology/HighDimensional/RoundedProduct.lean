@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.Cobordism.Filling.HomotopySpherePuncture
-import DifferentialGeometry.Topology.Cobordism.Filling.RoundedFilling
-import DifferentialGeometry.Topology.Double.Rounded.RoundedDisk
-import DifferentialGeometry.Topology.Double.Rounded.RoundedSimplyConnected
-import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedCollar
-import DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+module
+
+public import DifferentialGeometry.Topology.Cobordism.Filling.HomotopySpherePuncture
+public import DifferentialGeometry.Topology.Cobordism.Filling.RoundedFilling
+public import DifferentialGeometry.Topology.Double.Rounded.RoundedDisk
+public import DifferentialGeometry.Topology.Double.Rounded.RoundedSimplyConnected
+public import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedCollar
+public import DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

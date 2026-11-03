@@ -1,10 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TravelingBallComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.Coercivity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TravelingBallComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+public import DifferentialGeometry.Geometry.Operator.Gradient.Coercivity
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,20 +23,20 @@ open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev TravelingPhaseCoefficients.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem traveling_phase_laplacian
-    (G : MetricConnectionFamily (I := 𝓡 3) (M := E3) ℝ)
-    (T : ℝ) (x₀ : E3) (r s : ℝ) (x : E3) :
+    (G : MetricConnectionFamily (I := 𝓡 3) (M := TravelingPhaseCoefficients.E3) ℝ)
+    (T : ℝ) (x₀ : TravelingPhaseCoefficients.E3) (r s : ℝ) (x : TravelingPhaseCoefficients.E3) :
     laplacianAt G s (DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s) x =
-      -laplacianAt G s (fun y : E3 => ‖y‖ ^ 2) x +
+      -laplacianAt G s (fun y : TravelingPhaseCoefficients.E3 => ‖y‖ ^ 2) x +
         (2 * (s / T)) *
-          laplacianAt G s (fun y : E3 => ⟪y, x₀⟫_ℝ) x := by
+          laplacianAt G s (fun y : TravelingPhaseCoefficients.E3 => ⟪y, x₀⟫_ℝ) x := by
   exact DifferentialGeometry.Analysis.Parabolic.laplacianAt_travelingBallPhase
     (n := 3) G T r s x₀ x
 
 private theorem traveling_phase_time_derivative
-    (T : ℝ) (x₀ : E3) (r s : ℝ) (x : E3) :
+    (T : ℝ) (x₀ : TravelingPhaseCoefficients.E3) (r s : ℝ) (x : TravelingPhaseCoefficients.E3) :
     HasDerivAt
       (fun t => DifferentialGeometry.Analysis.travelingBallPhase T x₀ r t x)
       ((2 / T) * ⟪x - (s / T) • x₀, x₀⟫_ℝ) s := by
@@ -42,22 +46,22 @@ private theorem traveling_phase_time_derivative
   change HasDerivAt
     (fun t => r ^ 2 - ‖x - (t / T) • x₀‖ ^ 2) _ s
   have he : (2 / T) * ⟪x - (s / T) • x₀, x₀⟫_ℝ =
-      0 - 2 * ⟪x - (s / T) • x₀, (0 : E3) - (1 / T) • x₀⟫_ℝ := by
+      0 - 2 * ⟪x - (s / T) • x₀, (0 : TravelingPhaseCoefficients.E3) - (1 / T) • x₀⟫_ℝ := by
     simp only [zero_sub, inner_neg_right, real_inner_smul_right]
     ring
   rw [he]
   exact hh
 
 private theorem traveling_phase_operator
-    (G : MetricConnectionFamily (I := 𝓡 3) (M := E3) ℝ)
-    (T : ℝ) (hT : 0 < T) (x₀ : E3) (r s : ℝ)
-    (hs : s ∈ Icc 0 T) (x : E3) :
+    (G : MetricConnectionFamily (I := 𝓡 3) (M := TravelingPhaseCoefficients.E3) ℝ)
+    (T : ℝ) (hT : 0 < T) (x₀ : TravelingPhaseCoefficients.E3) (r s : ℝ)
+    (hs : s ∈ Icc 0 T) (x : TravelingPhaseCoefficients.E3) :
     parabolicOperatorWithDrift G T (fun _ _ => 0)
       (DifferentialGeometry.Analysis.travelingBallPhase T x₀ r) s x =
       (2 / T) * ⟪x - (s / T) • x₀, x₀⟫_ℝ +
-        laplacianAt G s (fun y : E3 => ‖y‖ ^ 2) x -
+        laplacianAt G s (fun y : TravelingPhaseCoefficients.E3 => ‖y‖ ^ 2) x -
         (2 * (s / T)) *
-          laplacianAt G s (fun y : E3 => ⟪y, x₀⟫_ℝ) x := by
+          laplacianAt G s (fun y : TravelingPhaseCoefficients.E3 => ⟪y, x₀⟫_ℝ) x := by
   rw [parabolicOperatorWithDrift_eq,
     (traveling_phase_time_derivative T x₀ r s x).hasDerivWithinAt.derivWithin
       ((uniqueDiffOn_Icc hT) s hs),
@@ -68,15 +72,15 @@ private theorem traveling_phase_operator
   ring
 
 private theorem traveling_phase_gradient_lower
-    (g : SmoothRiemannianMetric (𝓡 3) E3)
-    (T : ℝ) (x₀ : E3) (r s : ℝ) (x : E3)
+    (g : SmoothRiemannianMetric (𝓡 3) TravelingPhaseCoefficients.E3)
+    (T : ℝ) (x₀ : TravelingPhaseCoefficients.E3) (r s : ℝ) (x : TravelingPhaseCoefficients.E3)
     (M : ℝ) (hM : 0 < M)
-    (hmetric : ∀ v : E3, g.inner x v v ≤ M * ‖v‖ ^ 2) :
+    (hmetric : ∀ v : TravelingPhaseCoefficients.E3, g.inner x v v ≤ M * ‖v‖ ^ 2) :
     (4 / M) * ‖x - (s / T) • x₀‖ ^ 2 ≤
       g.inner x
         (gradientFun g (DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s) x)
         (gradientFun g (DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s) x) := by
-  let z : E3 := x - (s / T) • x₀
+  let z : TravelingPhaseCoefficients.E3 := x - (s / T) • x₀
   let V := gradientFun g (DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s) x
   let q : ℝ := g.inner x V V
   have hq : 0 ≤ q := metric_inner_self_nonneg g x V
@@ -90,17 +94,17 @@ private theorem traveling_phase_gradient_lower
         inner_gradientFun g _ x z
       _ = fderiv ℝ
           (DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s) x z := by
-        change (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
+        change (mfderiv 𝓘(ℝ, TravelingPhaseCoefficients.E3) 𝓘(ℝ, ℝ)
           (DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s) x) z = _
-        exact congrArg (fun L : E3 →L[ℝ] ℝ => L z)
+        exact congrArg (fun L : TravelingPhaseCoefficients.E3 →L[ℝ] ℝ => L z)
           (mfderiv_eq_fderiv (𝕜 := ℝ)
             (f := DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s) (x := x))
       _ = -2 * ‖z‖ ^ 2 := by
         change fderiv ℝ
-          (fun y : E3 => r ^ 2 - ‖y - (s / T) • x₀‖ ^ 2) x z = _
+          (fun y : TravelingPhaseCoefficients.E3 => r ^ 2 - ‖y - (s / T) • x₀‖ ^ 2) x z = _
         calc
-          _ = (-(2 • (innerSL ℝ z)).comp (ContinuousLinearMap.id ℝ E3)) z :=
-            congrArg (fun L : E3 →L[ℝ] ℝ => L z) hd.fderiv
+          _ = (-(2 • (innerSL ℝ z)).comp (ContinuousLinearMap.id ℝ TravelingPhaseCoefficients.E3)) z :=
+            congrArg (fun L : TravelingPhaseCoefficients.E3 →L[ℝ] ℝ => L z) hd.fderiv
           _ = -(2 * ⟪z, z⟫_ℝ) := by simp
           _ = -2 * ‖z‖ ^ 2 := by rw [real_inner_self_eq_norm_sq]; ring
   simpa only [z] using
@@ -112,7 +116,7 @@ theorem PartialStandardSolution.exists_traveling_phase_coefficients
     (S : PartialStandardSolution)
     (a t₀ : ℝ) (ha : 0 < a) (hat : a < t₀)
     (hTl : ENNReal.ofReal t₀ < S.lifetime)
-    (x₀ : E3) (r : ℝ) (hr : 0 < r) :
+    (x₀ : TravelingPhaseCoefficients.E3) (r : ℝ) (hr : 0 < r) :
     let Q := S.toSolutionOn.timeShift a
     let G := flowG Q
     let τ := t₀ - a
@@ -121,11 +125,11 @@ theorem PartialStandardSolution.exists_traveling_phase_coefficients
     (Icc 0 τ ⊆
       ((lifetimeInterval S.lifetime S.lifetime_pos).timeShift a).regular) ∧
     ∃ C c : ℝ, 0 < c ∧
-      (∀ s ∈ Icc 0 τ, ∀ x : E3,
+      (∀ s ∈ Icc 0 τ, ∀ x : TravelingPhaseCoefficients.E3,
         0 < DifferentialGeometry.Analysis.travelingBallPhase τ x₀ r s x →
           parabolicOperatorWithDrift G τ (fun _ _ => 0)
             (DifferentialGeometry.Analysis.travelingBallPhase τ x₀ r) s x ≤ C) ∧
-      (∀ s ∈ Icc 0 τ, ∀ x : E3,
+      (∀ s ∈ Icc 0 τ, ∀ x : TravelingPhaseCoefficients.E3,
         c * ‖x - (s / τ) • x₀‖ ^ 2 ≤
           (G.metric s).inner x
             (gradientAt G s (DifferentialGeometry.Analysis.travelingBallPhase τ x₀ r s) x)
@@ -153,43 +157,43 @@ theorem PartialStandardSolution.exists_traveling_phase_coefficients
     exact (lifetimeInterval S.lifetime S.lifetime_pos).regular_subset (hreg hs)
   have hQ : IsSolutionOn Q := isSolutionOn_timeShift S.isSolutionOn a
   have hf₀ :
-      ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun y : E3 => ‖y‖ ^ 2) :=
+      ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun y : TravelingPhaseCoefficients.E3 => ‖y‖ ^ 2) :=
     (contDiff_norm_sq ℝ).contMDiff
   have hf₁ :
-      ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun y : E3 => ⟪y, x₀⟫_ℝ) :=
-    ((contDiff_id (E := E3)).inner ℝ contDiff_const).contMDiff
+      ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun y : TravelingPhaseCoefficients.E3 => ⟪y, x₀⟫_ℝ) :=
+    ((contDiff_id (E := TravelingPhaseCoefficients.E3)).inner ℝ contDiff_const).contMDiff
   have hL₀ :
       ContinuousOn
-        (fun p : ℝ × E3 => laplacianAt G p.1 (fun y : E3 => ‖y‖ ^ 2) p.2)
-        (Icc 0 τ ×ˢ (univ : Set E3)) :=
+        (fun p : ℝ × TravelingPhaseCoefficients.E3 => laplacianAt G p.1 (fun y : TravelingPhaseCoefficients.E3 => ‖y‖ ^ 2) p.2)
+        (Icc 0 τ ×ˢ (univ : Set TravelingPhaseCoefficients.E3)) :=
     G.laplacianAt_continuousOn hQ.smoothMetric hreg
       (uniqueDiffOn_Icc hτ) (fun _ _ => rfl) hf₀
   have hL₁ :
       ContinuousOn
-        (fun p : ℝ × E3 => laplacianAt G p.1 (fun y : E3 => ⟪y, x₀⟫_ℝ) p.2)
-        (Icc 0 τ ×ˢ (univ : Set E3)) :=
+        (fun p : ℝ × TravelingPhaseCoefficients.E3 => laplacianAt G p.1 (fun y : TravelingPhaseCoefficients.E3 => ⟪y, x₀⟫_ℝ) p.2)
+        (Icc 0 τ ×ˢ (univ : Set TravelingPhaseCoefficients.E3)) :=
     G.laplacianAt_continuousOn hQ.smoothMetric hreg
       (uniqueDiffOn_Icc hτ) (fun _ _ => rfl) hf₁
   have htime :
-      Continuous (fun p : ℝ × E3 =>
+      Continuous (fun p : ℝ × TravelingPhaseCoefficients.E3 =>
         (2 / τ) * ⟪p.2 - (p.1 / τ) • x₀, x₀⟫_ℝ) :=
     continuous_const.mul
       ((continuous_snd.sub
         ((continuous_fst.div_const τ).smul continuous_const)).inner continuous_const)
   have hcoef :
-      Continuous (fun p : ℝ × E3 => 2 * (p.1 / τ)) :=
+      Continuous (fun p : ℝ × TravelingPhaseCoefficients.E3 => 2 * (p.1 / τ)) :=
     continuous_const.mul (continuous_fst.div_const τ)
   have hP :
       ContinuousOn
-        (fun p : ℝ × E3 =>
+        (fun p : ℝ × TravelingPhaseCoefficients.E3 =>
           parabolicOperatorWithDrift G τ (fun _ _ => 0)
             (DifferentialGeometry.Analysis.travelingBallPhase τ x₀ r) p.1 p.2)
-        (Icc 0 τ ×ˢ (univ : Set E3)) := by
+        (Icc 0 τ ×ˢ (univ : Set TravelingPhaseCoefficients.E3)) := by
     apply ((htime.continuousOn.add hL₀).sub
       (hcoef.continuousOn.mul hL₁)).congr
     intro p hp
     exact traveling_phase_operator G τ hτ x₀ r p.1 hp.1 p.2
-  let U : Set E3 := Metric.closedBall (0 : E3) (r + ‖x₀‖)
+  let U : Set TravelingPhaseCoefficients.E3 := Metric.closedBall (0 : TravelingPhaseCoefficients.E3) (r + ‖x₀‖)
   have hcompact : IsCompact (Icc 0 τ ×ˢ U) :=
     isCompact_Icc.prod (isCompact_closedBall _ _)
   obtain ⟨B, hB⟩ := hcompact.exists_bound_of_continuousOn
@@ -197,7 +201,7 @@ theorem PartialStandardSolution.exists_traveling_phase_coefficients
   obtain ⟨K, hK, hRm⟩ := S.curvature_bound t₀ ht₀.le hTl
   let M : ℝ := Real.exp (18 * K * t₀)
   have hM : 0 < M := Real.exp_pos _
-  have hmetric (s : ℝ) (hs : s ∈ Icc 0 τ) (x v : E3) :
+  have hmetric (s : ℝ) (hs : s ∈ Icc 0 τ) (x v : TravelingPhaseCoefficients.E3) :
       (G.metric s).inner x v v ≤ M * ‖v‖ ^ 2 := by
     have hh := hshift s hs
     have hcompare := (S.metric_comparison_closed hTl hK hRm

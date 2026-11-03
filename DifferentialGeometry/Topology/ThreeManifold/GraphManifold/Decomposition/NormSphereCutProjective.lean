@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSphereCutInterval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitProjective
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSphereCutInterval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitProjective
+
+@[expose] public section
 
 set_option autoImplicit false
 

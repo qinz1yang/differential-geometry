@@ -1,7 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
-import Mathlib.Topology.Constructions.SumProd
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
+public import Mathlib.Topology.Constructions.SumProd
+
+@[expose] public section
 
 noncomputable section
 

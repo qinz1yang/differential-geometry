@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+
+@[expose] public section
 
 open Set Filter
 

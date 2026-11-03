@@ -1,5 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Topology.Sequences.EventualDiagonal
+module
+
+public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Topology.Closure
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingLongitudes
-import Mathlib.Algebra.Group.Int.TypeTags
-import DifferentialGeometry.Topology.FundamentalGroup.Torus
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingLongitudes
+public import Mathlib.Algebra.Group.Int.TypeTags
+
+@[expose] public section
 
 open Set DifferentialGeometry.Topology
 

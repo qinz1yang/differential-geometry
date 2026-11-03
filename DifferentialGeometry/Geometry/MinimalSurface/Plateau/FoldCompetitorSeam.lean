@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalFoldCompetitor
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalFoldCompetitor
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

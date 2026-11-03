@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
+
+@[expose] public section
 
 noncomputable section
 

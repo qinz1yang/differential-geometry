@@ -1,5 +1,9 @@
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import Mathlib.Topology.UniformSpace.Pi
+module
+
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import Mathlib.Topology.UniformSpace.Pi
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Set

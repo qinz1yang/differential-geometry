@@ -1,5 +1,9 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
+
+@[expose] public section
 
 noncomputable section
 

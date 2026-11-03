@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Topology
-import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
+public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Function

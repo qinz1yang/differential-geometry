@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Topology.SeparatedMap
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Topology.SeparatedMap
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

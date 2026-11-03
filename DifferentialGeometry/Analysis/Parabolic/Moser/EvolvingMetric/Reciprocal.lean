@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ForwardIteration
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LocalBoundedness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ForwardIteration
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LocalBoundedness
+
+@[expose] public section
 
 set_option autoImplicit false
 

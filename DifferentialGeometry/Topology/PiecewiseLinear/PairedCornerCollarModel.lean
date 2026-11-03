@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingModelRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingModelRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
+
+@[expose] public section
 
 open Set Topology
 

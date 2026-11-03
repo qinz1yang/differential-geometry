@@ -1,9 +1,13 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
-import Mathlib.Topology.Order.Real
-import DifferentialGeometry.Geometry.Comparison.Distance.Eikonal
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Geometry.Metric.Distance.Differential
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+public import Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Geometry.Comparison.Distance.Eikonal
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
+public import DifferentialGeometry.Geometry.Metric.ConeDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.Differential
+
+@[expose] public section
 
 section
 

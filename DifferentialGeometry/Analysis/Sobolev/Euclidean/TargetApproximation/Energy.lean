@@ -1,13 +1,16 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convolution
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convolution
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
-import Mathlib.Analysis.Convolution
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHalfSpace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
+public import Mathlib.Analysis.Convolution
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHalfSpace
+import all DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
+
+@[expose] public section
 
 open Set Topology
 

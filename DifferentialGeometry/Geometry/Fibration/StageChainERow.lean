@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Fibration.ChainConstruction
-import DifferentialGeometry.Geometry.Fibration.StageChainE
-import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
-import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ChainConstruction
+public import DifferentialGeometry.Geometry.Fibration.StageChainE
+public import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
+public import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainRow
+public import DifferentialGeometry.Geometry.Fibration.StageEdgePlanes
+public import DifferentialGeometry.Geometry.Fibration.StageSlimPlanes
+
+@[expose] public section
 
 set_option autoImplicit false
 

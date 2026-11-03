@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
-import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

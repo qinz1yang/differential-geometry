@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
-import DifferentialGeometry.Analysis.Integration.Convolution.Holder
-import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Order.CompleteLattice.Finset
-import DifferentialGeometry.Topology.Manifold.PartialAtlas
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Order.CompleteLattice.Finset
+public import DifferentialGeometry.Topology.Manifold.PartialAtlas
+
+@[expose] public section
 
 open Set
 

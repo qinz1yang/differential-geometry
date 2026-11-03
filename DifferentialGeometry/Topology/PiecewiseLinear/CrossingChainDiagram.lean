@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellChain
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellPageAlignment
-import DifferentialGeometry.Topology.PiecewiseLinear.PageCellGluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellPageAlignment
+public import DifferentialGeometry.Topology.PiecewiseLinear.PageCellGluing
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.SqrtSupport
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.SqrtSupport
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+
+@[expose] public section
 
 set_option autoImplicit false
 

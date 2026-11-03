@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

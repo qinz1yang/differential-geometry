@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeRetainedEventWindowDriverResidualUniformRates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureRetainedEventWindowDriverResidual
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeRetainedEventWindowDriverResidualUniformRates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureRetainedEventWindowDriverResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

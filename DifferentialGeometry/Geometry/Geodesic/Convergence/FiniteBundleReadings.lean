@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Normed.Module.Complemented
-import Mathlib.Dynamics.Flow
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.Topology.UniformSpace.Dini
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+module
+
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import Mathlib.Dynamics.Flow
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance bundleReadingsDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-private local instance bundleReadingsBilinNormedGroup :
+local instance bundleReadingsBilinNormedGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 

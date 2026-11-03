@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Formula
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Formula
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

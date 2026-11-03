@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Topology.Bases
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Topology.Bases
+
+@[expose] public section
 
 open Set TopologicalSpace
 

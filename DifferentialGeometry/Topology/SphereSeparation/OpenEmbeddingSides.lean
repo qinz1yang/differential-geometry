@@ -1,7 +1,9 @@
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.Connected.ComplementSides
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
-import DifferentialGeometry.Topology.Connected.OpenEmbeddingSides
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.Connected.OpenEmbeddingSides
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

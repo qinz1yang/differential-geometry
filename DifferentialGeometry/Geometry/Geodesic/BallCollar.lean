@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.CompleteGeodesic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
-import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.CompleteGeodesic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
+public import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
+
+@[expose] public section
 
 set_option autoImplicit false
 

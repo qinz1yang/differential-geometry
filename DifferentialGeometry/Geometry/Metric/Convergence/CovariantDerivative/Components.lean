@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

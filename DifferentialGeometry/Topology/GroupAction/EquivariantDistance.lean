@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Topology.GroupAction.CompactLifting
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.GroupAction.CompactLifting
+
+@[expose] public section
 
 namespace MulAction
 

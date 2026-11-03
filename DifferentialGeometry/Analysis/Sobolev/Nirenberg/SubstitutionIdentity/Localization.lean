@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.IntegrationByParts
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.SmoothRegularity
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.IntegrationByParts
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.SmoothRegularity
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+
+@[expose] public section
 
 noncomputable section
 

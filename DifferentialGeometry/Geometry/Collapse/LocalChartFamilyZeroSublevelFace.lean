@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelRegularity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

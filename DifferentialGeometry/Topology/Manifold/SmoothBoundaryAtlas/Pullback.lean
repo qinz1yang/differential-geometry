@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

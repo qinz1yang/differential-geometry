@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 

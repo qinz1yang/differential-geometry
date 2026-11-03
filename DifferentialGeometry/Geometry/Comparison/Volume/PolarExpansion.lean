@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
-import DifferentialGeometry.Geometry.Metric.Bundle.Smoothness
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
+public import DifferentialGeometry.Geometry.Metric.Bundle.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

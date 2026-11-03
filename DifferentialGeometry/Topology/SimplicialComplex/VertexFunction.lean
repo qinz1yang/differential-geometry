@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationHomeomorphism
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

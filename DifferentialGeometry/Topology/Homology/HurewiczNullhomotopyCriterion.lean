@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+public import DifferentialGeometry.Topology.Homology.SphereHurewicz
+
+@[expose] public section
 
 noncomputable section
 

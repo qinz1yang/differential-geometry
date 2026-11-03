@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Bundle.Section
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+
+@[expose] public section
 
 noncomputable section
 

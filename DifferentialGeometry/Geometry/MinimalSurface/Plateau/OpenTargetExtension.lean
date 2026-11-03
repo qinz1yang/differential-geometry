@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.OpenTarget
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+
+@[expose] public section
 
 noncomputable section
 

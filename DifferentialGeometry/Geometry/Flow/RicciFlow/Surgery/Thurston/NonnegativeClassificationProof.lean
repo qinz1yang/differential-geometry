@@ -1,20 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.PositiveSectionalRicci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureScalar
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureEstimates
-import DifferentialGeometry.Geometry.Thurston.FlatPrime
-import DifferentialGeometry.Geometry.Thurston.FoldDescent
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Descent
-import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
-import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.FlatPrime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeGeometrizes
-import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectionalRicci
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureLine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureScalar
+public import DifferentialGeometry.Geometry.Thurston.FoldDescent
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Descent
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
+public import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.FlatPrime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeGeometrizes
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -71,7 +69,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let J := morseModelThree
   let idJ : M ≃ₘ⟮𝓡 3, J⟯ M := ContinuousLinearEquiv.toTransContinuousLinearEquiv (𝓡 3) M
     morseEquivThree
-  haveI : IsManifold morseModelThree 1 M := inferInstance
+  have : IsManifold morseModelThree 1 M := inferInstance
   have hg : DifferentialGeometry.RiemannianMetricComplete g :=
     DifferentialGeometry.RiemannianMetricComplete.of_compact g
   let : LocallyPathConnectedSpace E3 := J.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -79,7 +77,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let : Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
     Riemannian.Topology.manifold_semilocallySimplyConnectedSpace (I := J)
   let : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
-  haveI : IsManifold J 1 (UniversalCover M) := inferInstance
+  have : IsManifold J 1 (UniversalCover M) := inferInstance
   obtain ⟨N, topN, csN, mfdN, t2N, σN, h, hconn, hsc, hcompl, F, -, hiso⟩ :=
     exists_global_product_diffeomorph_of_parallel_line (I := J) (M := M) (m := 2) g hg S hS
       hpar
@@ -90,12 +88,12 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let : SigmaCompactSpace N := σN
   let : ConnectedSpace N := hconn
   let : SimplyConnectedSpace N := hsc
-  haveI : IsManifold 𝓘(ℝ, MM2) 1 N := inferInstance
-  haveI : IsManifold (𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)) 1 (N × ℝ) := inferInstance
-  haveI : IsManifold (𝓡 2) ∞ SpatialNeckSphere := inferInstance
-  haveI : IsManifold CI ∞ SpatialNeckCylinder := inferInstance
-  haveI : T2Space SpatialNeckSphere := inferInstance
-  haveI : T2Space SpatialNeckCylinder := inferInstance
+  have : IsManifold 𝓘(ℝ, MM2) 1 N := inferInstance
+  have : IsManifold (𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)) 1 (N × ℝ) := inferInstance
+  have : IsManifold (𝓡 2) ∞ SpatialNeckSphere := inferInstance
+  have : IsManifold CI ∞ SpatialNeckCylinder := inferInstance
+  have : T2Space SpatialNeckSphere := inferInstance
+  have : T2Space SpatialNeckCylinder := inferInstance
   have hprod : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) g) F =
       h.prod (DifferentialGeometry.euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
@@ -110,7 +108,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
   let : CompleteSpace MM3 := FiniteDimensional.complete ℝ _
   let : CompleteSpace MM2 := FiniteDimensional.complete ℝ _
-  have hfactor : ∀ y : N, metricScalarAt h y = metricScalarAt g (proj (F (y, 0))) := by
+  have hfactor : ∀ y : N, metricScalarAt h y = metricScalarAt g (UniversalCover.proj (F (y, 0))) := by
     intro y
     have hprod' : metricScalarAt (h.prod (DifferentialGeometry.euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
         metricScalarAt h y := by
@@ -210,7 +208,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
   have hcompat := metricFiberCompatible_proj_of_deck_invariant (I := J) gU hdeck
   let : PathConnectedSpace M := pathConnectedSpace_iff_connectedSpace.mpr inferInstance
   let G₀ : GeometricStructure J M :=
-    GeometricStructure.ofFold gU hatlas (by decide) proj (proj_localDiffeo (I := J))
+    GeometricStructure.ofFold gU hatlas (by decide) UniversalCover.proj (proj_localDiffeo (I := J))
     proj_surjective_of_pathConnected hcompat (foldMetric_complete_of_compact _ _ _ _ _)
   exact ⟨G₀.pullback idJ, rfl⟩
 

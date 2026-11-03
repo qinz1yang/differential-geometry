@@ -1,6 +1,10 @@
-import Mathlib.Topology.IsLocalHomeomorph
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 section
 

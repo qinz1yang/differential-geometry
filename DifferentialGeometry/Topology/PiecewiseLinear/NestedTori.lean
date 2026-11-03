@@ -3,16 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Closure
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellInclusionHomotopyEquiv
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShell
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ToroidalShell
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Closure
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShell
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ToroidalShell
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

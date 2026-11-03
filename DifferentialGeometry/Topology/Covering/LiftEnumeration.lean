@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.Lifting
+module
+
+public import DifferentialGeometry.Topology.Covering.Lifting
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Covering
 

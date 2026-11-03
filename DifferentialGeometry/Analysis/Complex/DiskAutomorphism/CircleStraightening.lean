@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
+
+@[expose] public section
 
 noncomputable section
 

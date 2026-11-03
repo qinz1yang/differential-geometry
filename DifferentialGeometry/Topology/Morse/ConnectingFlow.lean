@@ -3,11 +3,15 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Topology.Manifold.CompactCutoff
-import DifferentialGeometry.Topology.Compactness.TimeInterval
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Topology.Manifold.CompactCutoff
+public import DifferentialGeometry.Topology.Compactness.TimeInterval
+
+@[expose] public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

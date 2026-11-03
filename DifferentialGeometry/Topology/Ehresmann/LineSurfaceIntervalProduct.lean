@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
-import DifferentialGeometry.Topology.Embedding.Graph
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+public import DifferentialGeometry.Topology.Embedding.Graph
+public import DifferentialGeometry.Topology.Embedding.LinearEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 

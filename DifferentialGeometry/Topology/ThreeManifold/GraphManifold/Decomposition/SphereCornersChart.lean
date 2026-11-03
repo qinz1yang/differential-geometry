@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersBase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

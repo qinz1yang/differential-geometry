@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Normal.Outward
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Normal.Outward
+
+@[expose] public section
 
 noncomputable section
 open Set Function

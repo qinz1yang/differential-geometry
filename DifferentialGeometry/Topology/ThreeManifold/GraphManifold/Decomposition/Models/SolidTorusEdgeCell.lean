@@ -1,9 +1,14 @@
-import DifferentialGeometry.Topology.Embedding.CrossModelInstances
-import DifferentialGeometry.Topology.Embedding.CrossModelPartial
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeProjection
-import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
-import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+module
+
+public import DifferentialGeometry.Topology.Embedding.CrossModelInstances
+public import DifferentialGeometry.Topology.Embedding.CrossModelPartial
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeProjection
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+public import DifferentialGeometry.Topology.Embedding.LinearEquiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

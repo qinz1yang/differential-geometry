@@ -2,10 +2,13 @@
 -- Modified 2026-05-16: style-warning cleanup
 -- Modified 2026-08-12: merged isolated tactic bullets
 -- Modified 2026-08-23: migrated volume preservation and rescaling to the Mathlib 4.33 API
-import DifferentialGeometry.External.DeGiorgi.Supersolutions
-import DifferentialGeometry.External.DeGiorgi.Crossover
-import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+module
 
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions
+public import DifferentialGeometry.External.DeGiorgi.Crossover
+public import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+
+@[expose] public section
 
 /-!
 # Chapter 06: Weak Harnack Inequality
@@ -411,13 +414,13 @@ private theorem quarterBall_lpNorm_mono
 
 /-- The un-powered chain constant. The chain produces this times `(1-q)^{-dχ}`.
 Raising to `1/c'` gives `CWeakHarnack`. -/
-private noncomputable def C_chainGeom (_hd : 2 < (d : ℝ)) : ℝ :=
+noncomputable def C_chainGeom (_hd : 2 < (d : ℝ)) : ℝ :=
   ((((1 / 2 : ℝ) ^ (-(d : ℝ))) + 1) ^ 2) *
     ((volume.real (ball (0 : E) (1 / 2 : ℝ)) + 1) ^ 2) *
     ((cCrossover' d ^ 2 + 1) ^
       ((((d : ℝ) * moserChi d) / 2) + ((d : ℝ) / 2)))
 
-private noncomputable def C_chainMain (hd : 2 < (d : ℝ)) : ℝ :=
+noncomputable def C_chainMain (hd : 2 < (d : ℝ)) : ℝ :=
   CWeakHarnack0Forward (d := d) hd * CWeakHarnack0 d ^ 3 *
     CCrossover' d * C_chainGeom (d := d) hd
 
@@ -505,7 +508,7 @@ private theorem one_le_C_chainMain (hd : 2 < (d : ℝ)) : 1 ≤ C_chainMain (d :
           C_chainGeom (d := d) hd := by
         exact mul_le_mul_of_nonneg_left hgeom hmid_nonneg
 
-private noncomputable def C_chain (hd : 2 < (d : ℝ)) : ℝ :=
+noncomputable def C_chain (hd : 2 < (d : ℝ)) : ℝ :=
   C_chainMain (d := d) hd *
     (((1 - cCrossover' d) / 2) ^ ((d : ℝ) * moserChi d))⁻¹
 

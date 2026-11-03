@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 

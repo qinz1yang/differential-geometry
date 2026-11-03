@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import Mathlib.Topology.Constructions.SumProd
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
+public import Mathlib.Topology.Constructions.SumProd
+
+@[expose] public section
 
 noncomputable section
 

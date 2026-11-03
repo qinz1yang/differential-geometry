@@ -1,12 +1,16 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
-import Mathlib.GroupTheory.Coprod.Basic
-import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
-import Mathlib.GroupTheory.Rank
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic
+module
+
+public import Mathlib.GroupTheory.Coprod.Basic
+public import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
+public import Mathlib.GroupTheory.Rank
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Tactic
+
+@[expose] public section
 
 -- Preserve the original standalone port elaboration setting.
 set_option autoImplicit true

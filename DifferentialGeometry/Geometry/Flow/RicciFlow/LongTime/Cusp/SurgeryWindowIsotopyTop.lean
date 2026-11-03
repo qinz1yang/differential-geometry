@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryMetricTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTightWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransportTop
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryMetricTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTightWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransportTop
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

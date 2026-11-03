@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.OuterChain
+module
+
+public import DifferentialGeometry.External.Schoenflies.OuterChain
+
+@[expose] public section
 
 /-!
 # Building the crosscut of the outer-chain descent

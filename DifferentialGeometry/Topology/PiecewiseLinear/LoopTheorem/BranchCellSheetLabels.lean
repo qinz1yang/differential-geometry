@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Covering.CyclicSheetLabels
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchSourceSections
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneSource
+module
+
+public import DifferentialGeometry.Topology.Covering.CyclicSheetLabels
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchSourceSections
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneSource
+
+@[expose] public section
 
 open Set
 

@@ -1,8 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+
+@[expose] public section
 
 set_option autoImplicit false
 

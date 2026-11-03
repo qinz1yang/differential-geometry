@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

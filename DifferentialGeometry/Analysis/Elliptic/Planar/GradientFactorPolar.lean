@@ -1,11 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Topology.TietzeExtension
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FunProp
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FunProp
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

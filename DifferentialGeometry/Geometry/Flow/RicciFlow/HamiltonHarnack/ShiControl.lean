@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
+
+@[expose] public section
 
 set_option autoImplicit false
 

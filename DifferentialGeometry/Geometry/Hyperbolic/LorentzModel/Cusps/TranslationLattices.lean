@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Module.ZLattice.Basic
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.AffineMaps
-import DifferentialGeometry.Analysis.Normed.ZLattice.LinearExtension
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.AffineMaps
+public import DifferentialGeometry.Analysis.Normed.ZLattice.LinearExtension
+
+@[expose] public section
 
 noncomputable section
 

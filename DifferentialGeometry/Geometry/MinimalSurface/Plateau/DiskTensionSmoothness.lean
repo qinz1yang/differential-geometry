@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+
+@[expose] public section
 
 noncomputable section
 

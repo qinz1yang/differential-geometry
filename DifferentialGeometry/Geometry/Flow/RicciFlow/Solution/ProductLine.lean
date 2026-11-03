@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
-import DifferentialGeometry.Geometry.Metric.ProductLine
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
+
+@[expose] public section
 
 noncomputable section
 

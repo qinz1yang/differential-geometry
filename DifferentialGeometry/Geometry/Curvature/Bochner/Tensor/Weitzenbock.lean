@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

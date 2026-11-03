@@ -1,13 +1,16 @@
-import Mathlib.Analysis.Calculus.Deriv.AffineMap
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
-import DifferentialGeometry.Analysis.Integration.L2Convergence
-import DifferentialGeometry.External.DeGiorgi.Poincare
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Approximation
-import DifferentialGeometry.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Integration.ConvexScaling
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.Average
+public import DifferentialGeometry.Analysis.Integration.L2Convergence
+public import DifferentialGeometry.External.DeGiorgi.Poincare
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Approximation
+public import DifferentialGeometry.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Integration.ConvexScaling
+
+@[expose] public section
 
 noncomputable section
 

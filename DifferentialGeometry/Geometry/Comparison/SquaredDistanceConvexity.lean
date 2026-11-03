@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
-import DifferentialGeometry.Geometry.Comparison.CalabiDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CalabiDistanceSupport
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 

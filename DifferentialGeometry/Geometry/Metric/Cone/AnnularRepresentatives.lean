@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ConeDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConeDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

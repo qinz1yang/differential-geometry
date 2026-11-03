@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.EffectiveSource
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.VariationalIdentity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.ChosenFirstPartialW1p
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.MemW1pResidual
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBoundChartInvGramPartialCoeff
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.EffectiveSource
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.VariationalIdentity
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -399,7 +400,7 @@ theorem chosenSecondPartialChartPushedU_swap_ae
   simp [hd_def] at this
   linarith
 
-private noncomputable def derived_u_chart
+noncomputable def derived_u_chart
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -408,14 +409,14 @@ private noncomputable def derived_u_chart
     (laplacianDomainPow_succ_subset_laplacianDomain
       (I := I) (M := M) g 1 hu_h)).weakPartial l
 
-private noncomputable def derived_f_chart
+noncomputable def derived_f_chart
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) : EuclN → ℝ :=
   diffChartForcing (I := I) (M := M) g α l hu_h
 
-private noncomputable def derived_weak_partial
+noncomputable def derived_weak_partial
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -423,7 +424,7 @@ private noncomputable def derived_weak_partial
     (i : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l
 
-private lemma derived_weak_partial_isWeakPartial
+lemma derived_weak_partial_isWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -466,7 +467,7 @@ private lemma derived_weak_partial_isWeakPartial
   exact h_id_bridge
 
 omit [SigmaCompactSpace M] in
-private lemma derived_u_chart_memLp_weighted
+lemma derived_u_chart_memLp_weighted
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -481,7 +482,7 @@ private lemma derived_u_chart_memLp_weighted
       (I := I) (M := M) g 1 hu_h) l]
   exact Lp.memLp _
 
-private lemma derived_f_chart_memLp_weighted
+lemma derived_f_chart_memLp_weighted
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -493,7 +494,7 @@ private lemma derived_f_chart_memLp_weighted
   exact diffChartForcing_memLp_two_weighted (I := I) (M := M)
     (g := g) (α := α) (l := l) (u_h := u_h) (hu_h := hu_h)
 
-private lemma derived_weak_partial_locally_memLp
+lemma derived_weak_partial_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import DifferentialGeometry.Geometry.Metric.AddCircle
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
+
+@[expose] public section
 
 noncomputable section
 

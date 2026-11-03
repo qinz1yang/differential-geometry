@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.CompactChainSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactSubsurfaceNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusSeparatingSubsurface
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceHomologyRange
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactChainSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSubsurfaceNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusSeparatingSubsurface
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceHomologyRange
+
+@[expose] public section
 
 open Set Topology
 open scoped BigOperators ContinuousMap
@@ -16,7 +20,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear.SpineCarrier
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private noncomputable def firstHomologyInclusion {A B : Set E3} (h : A ⊆ B) :
+noncomputable def firstHomologyInclusion {A B : Set E3} (h : A ⊆ B) :
     integralSingularHomology 1 A →ₗ[ℤ] integralSingularHomology 1 B :=
   integralSingularHomologyMap 1 ⟨inclusion h, continuous_inclusion h⟩
 

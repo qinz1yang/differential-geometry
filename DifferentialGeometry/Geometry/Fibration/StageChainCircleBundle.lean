@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBase
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBase
+
+@[expose] public section
 
 set_option autoImplicit false
 

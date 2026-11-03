@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
-import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
+public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Topology.Compactness.Lindelof
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Topology.Compactness.Lindelof
+
+@[expose] public section
 
 noncomputable section
 

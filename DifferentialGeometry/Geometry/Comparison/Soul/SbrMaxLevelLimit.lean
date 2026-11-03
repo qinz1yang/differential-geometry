@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IsLUB
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Topology.Separation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

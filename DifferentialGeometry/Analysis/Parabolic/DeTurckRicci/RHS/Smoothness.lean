@@ -1,5 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.StrictParabolicity
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.StrictParabolicity
+import all DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

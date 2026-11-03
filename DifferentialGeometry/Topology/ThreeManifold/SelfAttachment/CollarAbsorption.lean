@@ -1,11 +1,60 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import DifferentialGeometry.Topology.ContinuousMap.ClosedEmbeddingExtension
-import DifferentialGeometry.Topology.Homeomorph.QuotientDescent
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedEmbeddingExtension
+public import DifferentialGeometry.Topology.Homeomorph.QuotientDescent
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,15 +68,15 @@ namespace DifferentialGeometry.Topology.SelfAttachment
 def collarStretch (r : ℝ) : ℝ :=
   r - (1 / 2 : ℝ) + (1 / 2 : ℝ) * Real.smoothTransition (4 * (r - 3 / 2))
 
-private theorem collarStretch_of_le {r : ℝ} (h : r ≤ 3 / 2) : collarStretch r = r - 1 / 2 := by
+theorem collarStretch_of_le {r : ℝ} (h : r ≤ 3 / 2) : collarStretch r = r - 1 / 2 := by
   rw [collarStretch, Real.smoothTransition.zero_of_nonpos (by linarith)]
   ring
 
-private theorem collarStretch_of_ge {r : ℝ} (h : 7 / 4 ≤ r) : collarStretch r = r := by
+theorem collarStretch_of_ge {r : ℝ} (h : 7 / 4 ≤ r) : collarStretch r = r := by
   rw [collarStretch, Real.smoothTransition.one_of_one_le (by linarith)]
   ring
 
-private theorem collarStretch_strictMono : StrictMono collarStretch := by
+theorem collarStretch_strictMono : StrictMono collarStretch := by
   intro x y hxy
   have h := Real.smoothTransition.monotone (show 4 * (x - 3 / 2) ≤ 4 * (y - 3 / 2) by linarith)
   dsimp [collarStretch]
@@ -39,7 +88,7 @@ theorem collarStretch_contDiff : ContDiff ℝ ∞ collarStretch := by
     (contDiff_const.mul (Real.smoothTransition.contDiff.comp
       (contDiff_const.mul (contDiff_id.sub contDiff_const))))
 
-private theorem collarStretch_continuous : Continuous collarStretch :=
+theorem collarStretch_continuous : Continuous collarStretch :=
     collarStretch_contDiff.continuous
 
 @[simp] private theorem collarStretch_one : collarStretch 1 = 1 / 2 := by
@@ -48,7 +97,7 @@ private theorem collarStretch_continuous : Continuous collarStretch :=
 
 @[simp] private theorem collarStretch_two : collarStretch 2 = 2 := collarStretch_of_ge (by norm_num)
 
-private theorem collarStretch_mem_Icc {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 2) :
+theorem collarStretch_mem_Icc {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 2) :
     collarStretch r ∈ Icc (1 / 2 : ℝ) 2 := by
   have h1 := collarStretch_strictMono.monotone hr.1
   have h2 := collarStretch_strictMono.monotone hr.2
@@ -84,7 +133,7 @@ section
 namespace DifferentialGeometry.Topology.SelfAttachment
 
 private abbrev BandCollarMapsModel := EuclideanSpace ℝ (Fin 3)
-private abbrev BandCollarMapsDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
+abbrev BandCollarMapsDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -93,19 +142,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hdisj : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
 
-private def stretchedFirstCore (p : BandCollarMapsDomain) : c.DoublePunctured d :=
+def stretchedFirstCore (p : BandCollarMapsDomain) : c.DoublePunctured d :=
   c.firstRadialMap d hdisj p.1 (max 1 (collarStretch p.2))
     ⟨le_max_left _ _, max_le (by norm_num) (collarStretch_mem_Icc p.2.property).2⟩
 
-private def stretchedSecondCore (p : BandCollarMapsDomain) : c.DoublePunctured d :=
+def stretchedSecondCore (p : BandCollarMapsDomain) : c.DoublePunctured d :=
   c.secondRadialMap d hdisj p.1 (max 1 (collarStretch p.2))
     ⟨le_max_left _ _, max_le (by norm_num) (collarStretch_mem_Icc p.2.property).2⟩
 
-private def stretchedLowerBand (p : BandCollarMapsDomain) : Band (n := 3) :=
+def stretchedLowerBand (p : BandCollarMapsDomain) : Band (n := 3) :=
   (p.1, ⟨max 0 (1 - collarStretch p.2), le_max_left _ _,
     max_le (by norm_num) (by linarith [(collarStretch_mem_Icc p.2.property).1])⟩)
 
-private def stretchedUpperBand (p : BandCollarMapsDomain) : Band (n := 3) :=
+def stretchedUpperBand (p : BandCollarMapsDomain) : Band (n := 3) :=
   (a.symm p.1, ⟨min 1 (collarStretch p.2),
     le_min (by norm_num) (by linarith [(collarStretch_mem_Icc p.2.property).1]), min_le_left _ _⟩)
 
@@ -252,8 +301,8 @@ section
 
 namespace DifferentialGeometry.Topology.BallChart
 
-private abbrev RadialEmbeddingModel := EuclideanSpace ℝ (Fin 3)
-private abbrev RadialEmbeddingDomain := sphere (0 : RadialEmbeddingModel) 1 × Icc (1 : ℝ) 2
+abbrev RadialEmbeddingModel := EuclideanSpace ℝ (Fin 3)
+abbrev RadialEmbeddingDomain := sphere (0 : RadialEmbeddingModel) 1 × Icc (1 : ℝ) 2
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -372,7 +421,7 @@ section
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev CoreToBandDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
+abbrev CoreToBandDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -381,7 +430,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hdisj : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
 
-private def firstCollarExtension : c.DoublePunctured d → SelfAttachment.Quotient c d hdisj a :=
+def firstCollarExtension : c.DoublePunctured d → SelfAttachment.Quotient c d hdisj a :=
   Function.extend (c.firstClosedRadial d hdisj) (stretchedLowerCollar c d hdisj a)
     (coreInclusion c d hdisj a)
 
@@ -504,7 +553,7 @@ section
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev BandCollarFibersDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
+abbrev BandCollarFibersDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -921,7 +970,7 @@ section
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev SurvivorFixedModel := EuclideanSpace ℝ (Fin 3)
+abbrev SurvivorFixedModel := EuclideanSpace ℝ (Fin 3)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1003,7 +1052,7 @@ section
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev RestrictedModel := EuclideanSpace ℝ (Fin 3)
+abbrev RestrictedModel := EuclideanSpace ℝ (Fin 3)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M]
@@ -1030,7 +1079,7 @@ private theorem directRel_not_mem
   · exact ⟨hsecond (a z), hfirst z⟩
 
 omit [T2Space M] [CompactSpace M] in
-private theorem eqvGen_restrict_compl
+theorem eqvGen_restrict_compl
     (U : Set (c.DoublePunctured d))
     (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : RestrictedModel) 2)
     (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : RestrictedModel) 2) :
@@ -1155,7 +1204,21 @@ def collarStretchDiffeomorph : ℝ ≃ₘ[ℝ] ℝ := by
   exact collarStretch_isLocalDiffeomorph.diffeomorphOfBijective
     ⟨collarStretch_strictMono.injective, collarStretch_continuous.surjective htop hbot⟩
 
-@[simp] theorem collarStretchDiffeomorph_apply (r : ℝ) : collarStretchDiffeomorph r = collarStretch r := rfl
+@[simp] theorem collarStretchDiffeomorph_apply (r : ℝ) : collarStretchDiffeomorph r = collarStretch r := by
+  have htop : Tendsto collarStretch atTop atTop := by
+    apply tendsto_id.congr'
+    filter_upwards [eventually_ge_atTop (7 / 4 : ℝ)] with r hr
+    exact (collarStretch_of_ge hr).symm
+  have hbot : Tendsto collarStretch atBot atBot := by
+    refine tendsto_atBot.mpr fun b => ?_
+    filter_upwards [eventually_le_atBot (min (3 / 2 : ℝ) b)] with r hr
+    rw [collarStretch_of_le (hr.trans (min_le_left _ _))]
+    linarith [hr.trans (min_le_right (3 / 2 : ℝ) b)]
+  have hbij : Function.Bijective collarStretch :=
+    ⟨collarStretch_strictMono.injective, collarStretch_continuous.surjective htop hbot⟩
+  change (collarStretch_isLocalDiffeomorph.diffeomorphOfBijective hbij) r = collarStretch r
+  rw [IsLocalDiffeomorph.diffeomorphOfBijective.eq_1]
+  rfl
 
 theorem collarStretch_radial_contDiffOn
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] :

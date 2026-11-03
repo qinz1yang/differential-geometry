@@ -3,9 +3,13 @@ Copyright (c) 2026 Antigravity. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Antigravity
 -/
-import Mathlib.Geometry.Manifold.LocalInvariantProperties
-import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+module
+
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Gluing
+module
+
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import DifferentialGeometry.Geometry.Metric.Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +16,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {ι : Type*} (U : ι → Opens M) (g : ∀ i, SmoothRiemannianMetric I (U i))
 
-private def familyInner (x : ↥(⨆ i, U i)) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
+def familyInner (x : ↥(⨆ i, U i)) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   (g (Opens.mem_iSup.mp x.property).choose).inner ⟨x.val, (Opens.mem_iSup.mp x.property).choose_spec⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
@@ -24,7 +27,7 @@ private theorem familyInner_on
   ext v w
   exact heq _ i x.val _ x.property v w
 
-private theorem familyInner_contMDiff
+theorem familyInner_contMDiff
     (heq : ∀ (i j : ι) (x : M) (hi : x ∈ U i) (hj : x ∈ U j) (v w : TangentSpace I x),
       (g i).inner ⟨x, hi⟩ v w = (g j).inner ⟨x, hj⟩ v w) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞

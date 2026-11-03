@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Shape
-import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gram
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Shape
+public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gram
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

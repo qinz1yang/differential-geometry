@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedSmooth
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,15 +12,15 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev LocalE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev LocalS2 := Metric.sphere (0 : LocalE3) 1
-private abbrev LocalIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev LocalAttachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
+abbrev LocalE3 := EuclideanSpace ℝ (Fin 3)
+abbrev LocalS2 := Metric.sphere (0 : LocalE3) 1
+abbrev LocalIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev LocalAttachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
   AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB)
-private theorem radialSubset {L r B : ℝ} (h : r ≤ B) :
+theorem radialSubset {L r B : ℝ} (h : r ≤ B) :
     finiteCapRestrictedBall L r ≤ finiteCapRestrictedBall L B :=
   fun _ hx => (show ‖_‖ < L + r from hx).trans_le (add_le_add le_rfl h)
-private def radialInclusion {L r B : ℝ} (h : r ≤ B) :
+def radialInclusion {L r B : ℝ} (h : r ≤ B) :
     finiteCapRestrictedBall L r → finiteCapRestrictedBall L B := Opens.inclusion (radialSubset h)
 private theorem radialInclusion_smooth {L r B : ℝ} (h : r ≤ B) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (radialInclusion (L := L) h) := contMDiff_inclusion (radialSubset h)

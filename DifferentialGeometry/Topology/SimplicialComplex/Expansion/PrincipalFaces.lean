@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

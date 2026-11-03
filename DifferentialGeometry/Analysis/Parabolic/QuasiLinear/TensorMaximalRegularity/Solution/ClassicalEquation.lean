@@ -1,7 +1,33 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Classical
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Classical
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped Manifold ContDiff ENNReal

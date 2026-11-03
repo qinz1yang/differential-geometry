@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
-import DifferentialGeometry.Topology.Covering.DeckGroup
-import DifferentialGeometry.Topology.StandardModel
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+public import DifferentialGeometry.Topology.StandardModel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -25,7 +29,7 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private instance roundSphereFinFact (n : ℕ) :
+instance PositiveSpaceForm.roundSphereFinFact (n : ℕ) :
     Fact (Module.finrank ℝ
       (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
   ⟨by rw [finrank_euclideanSpace_fin]⟩

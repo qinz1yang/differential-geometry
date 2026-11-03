@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SphereRadialSuspension
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentCollarExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.SphereRadialSuspension
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentCollarExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+@[expose] public section
 
 /-!
 # Chapter 02: Sobolev Chain Rule

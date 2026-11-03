@@ -3,19 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.Connected.TwoComponentPartition
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPatchDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
-import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfacePatchReplacement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfacePatchReplacement
+
+@[expose] public section
 
 open Set Topology
 

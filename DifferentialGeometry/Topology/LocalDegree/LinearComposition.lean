@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
-import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

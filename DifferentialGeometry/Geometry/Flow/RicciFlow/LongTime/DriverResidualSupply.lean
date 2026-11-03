@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualFromRecentCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualReduction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualFromRecentCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

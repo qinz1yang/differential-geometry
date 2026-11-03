@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +25,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private def curvatureRicciContractionSlots : Equiv.Perm (Fin 4) where
+def curvatureRicciContractionSlots : Equiv.Perm (Fin 4) where
   toFun := ![0, 2, 3, 1]
   invFun := ![0, 3, 1, 2]
   left_inv := by decide

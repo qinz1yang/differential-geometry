@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.BicollaredComplement
-import DifferentialGeometry.Topology.OpenEmbeddingFrontier
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.BicollaredComplement
+public import DifferentialGeometry.Topology.OpenEmbeddingFrontier
+
+@[expose] public section
 
 open Set Metric
 

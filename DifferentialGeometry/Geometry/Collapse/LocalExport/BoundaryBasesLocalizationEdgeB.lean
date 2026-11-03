@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationSlim
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationSlim
+
+@[expose] public section
 
 set_option autoImplicit false
 

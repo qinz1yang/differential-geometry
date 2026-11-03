@@ -1,8 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
-import Mathlib.CategoryTheory.Linear.Yoneda
-import Mathlib.Algebra.Homology.Opposite
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Topology.Homotopy.Equiv
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Algebra.Homology.Opposite
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Topology.Homotopy.Equiv
+
+@[expose] public section
 
 noncomputable section
 

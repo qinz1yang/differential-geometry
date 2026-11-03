@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

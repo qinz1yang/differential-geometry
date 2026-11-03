@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Geometry.Metric.CompactDerivative
+public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+
+@[expose] public section
 
 noncomputable section
 

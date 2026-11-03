@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.TruncatedGradient
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.TruncatedGradient
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

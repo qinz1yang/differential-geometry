@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+module
+
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+
+@[expose] public section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology

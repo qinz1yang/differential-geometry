@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
-import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
+public import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
+
+@[expose] public section
 
 open Set
 

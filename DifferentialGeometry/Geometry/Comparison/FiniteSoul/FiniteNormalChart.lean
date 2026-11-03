@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

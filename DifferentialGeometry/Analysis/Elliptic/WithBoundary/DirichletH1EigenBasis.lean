@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,7 +17,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev DirichletH1EigenBasis.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -23,7 +27,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem inner_dirichletLaplacianEigenvector
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M)
     (i : DirichletLaplacianEigenIndex g) (v : H1ComplDirichlet g) :
     ⟪(dirichletLaplacianEigenvector g i : H1ComplDirichlet g), v⟫_ℝ =
       i.1.1⁻¹ * ⟪H1ComplDirichletToLp g v,
@@ -33,14 +37,14 @@ theorem inner_dirichletLaplacianEigenvector
   rw [real_inner_smul_left,
     resolventDirichlet_inner_eq_lpFunctional]
 
-private noncomputable def dirichletH1Eigenvector
-    (g : SmoothRiemannianMetric (I_half n) M)
+noncomputable def dirichletH1Eigenvector
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M)
     (i : DirichletLaplacianEigenIndex g) : H1ComplDirichlet g :=
   Real.sqrt i.1.1 •
     (dirichletLaplacianEigenvector g i : H1ComplDirichlet g)
 
-private theorem dirichletH1Eigenvector_orthonormal
-    (g : SmoothRiemannianMetric (I_half n) M) :
+theorem dirichletH1Eigenvector_orthonormal
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M) :
     Orthonormal ℝ (dirichletH1Eigenvector g) := by
   classical
   rw [orthonormal_iff_ite]
@@ -66,8 +70,8 @@ private theorem dirichletH1Eigenvector_orthonormal
       ite_eq_right h]
     exact mul_zero _
 
-private theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
-    (g : SmoothRiemannianMetric (I_half n) M) :
+theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M) :
     ((Submodule.span ℝ (Set.range (dirichletH1Eigenvector g)) :
       Submodule ℝ (H1ComplDirichlet g)))ᗮ = ⊥ := by
   apply le_antisymm
@@ -96,13 +100,13 @@ private theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
     have hdense : Dense
         (↑(Submodule.span ℝ
           (Set.range (dirichletLaplacianHilbertBasis g))) : Set
-            (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))) := by
+            (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.I_half n) (M := M) g))) := by
       rw [dense_iff_closure_eq]
       change closure (↑(Submodule.span ℝ
           (Set.range (dirichletLaplacianHilbertBasis g))) : Set
-            (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))) =
+            (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.I_half n) (M := M) g))) =
         (↑(⊤ : Submodule ℝ
-          (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))) : Set _)
+          (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.I_half n) (M := M) g))) : Set _)
       simpa only [Submodule.topologicalClosure_coe] using
         congrArg SetLike.coe (dirichletLaplacianHilbertBasis g).dense_span
     apply hdense.eq_zero_of_inner_right ℝ
@@ -113,7 +117,7 @@ private theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
     · rintro y ⟨i, rfl⟩
       exact hcoeff i
     · change ⟪(0 : Lp ℝ 2
-          (riemannianVolumeMeasure (I := I_half n) (M := M) g)),
+          (riemannianVolumeMeasure (I := DirichletH1EigenBasis.I_half n) (M := M) g)),
         H1ComplDirichletToLp g v⟫_ℝ = 0
       exact inner_zero_left _
     · intro y z _ _ hy hz
@@ -123,14 +127,14 @@ private theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
   · exact bot_le
 
 noncomputable def dirichletH1HilbertBasis
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M) :
     HilbertBasis (DirichletLaplacianEigenIndex g) ℝ (H1ComplDirichlet g) :=
   HilbertBasis.mkOfOrthogonalEqBot
     (dirichletH1Eigenvector_orthonormal g)
     (span_dirichletH1Eigenvector_orthogonal_eq_bot g)
 
 @[simp] theorem dirichletH1HilbertBasis_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletH1HilbertBasis g i = Real.sqrt i.1.1 •
       (dirichletLaplacianEigenvector g i : H1ComplDirichlet g) := by
@@ -141,7 +145,7 @@ noncomputable def dirichletH1HilbertBasis
       (span_dirichletH1Eigenvector_orthogonal_eq_bot g)) i
 
 theorem resolventDirichlet_H1ComplDirichletToLp_dirichletH1HilbertBasis
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M)
     (i : DirichletLaplacianEigenIndex g) :
     resolventDirichlet g
         (H1ComplDirichletToLp g (dirichletH1HilbertBasis g i)) =

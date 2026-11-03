@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateLowerBound
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

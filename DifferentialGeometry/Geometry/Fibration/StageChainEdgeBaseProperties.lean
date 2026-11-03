@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseProjection
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseProjection
+
+@[expose] public section
 
 set_option autoImplicit false
 

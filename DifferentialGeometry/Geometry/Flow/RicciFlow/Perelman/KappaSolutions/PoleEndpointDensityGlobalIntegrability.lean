@@ -1,31 +1,16 @@
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Topology.Algebra.Support
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
-import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
-import DifferentialGeometry.Geometry.Coordinates.Calculus.ParametricZeroExtension
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackConnectionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPulledDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFlowSlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitzTests
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiAE
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FamilyContinuity
-import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
-import DifferentialGeometry.Geometry.Measure.ManifoldRademacher
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Geometry.Operator.Gradient.ChartFamilyIdentification
-import DifferentialGeometry.Geometry.Operator.GradientPullback
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
-import DifferentialGeometry.Topology.Manifold.CompactChartNeighborhood
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartResidualTransport
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.ParametricZeroExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitzTests
+public import DifferentialGeometry.Topology.Manifold.CompactChartNeighborhood
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartResidualTransport
+
+@[expose] public section
 
 section
 
@@ -225,6 +210,9 @@ private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.sigmaCompact PointedFlowData.t2
+
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -234,12 +222,6 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-
-private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup

@@ -1,7 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Gluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelForm
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Gluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelForm
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+@[expose] public section
 
 set_option autoImplicit false
 

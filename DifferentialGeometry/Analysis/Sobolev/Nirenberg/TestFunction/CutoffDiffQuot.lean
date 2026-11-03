@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivative
+
+@[expose] public section
 
 noncomputable section
 

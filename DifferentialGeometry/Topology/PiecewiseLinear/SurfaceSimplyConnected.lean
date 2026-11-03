@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Algebra.Field.ZMod
-import DifferentialGeometry.Topology.Homology.FieldPathCones
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
-import DifferentialGeometry.Topology.Homology.FundamentalClass
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import DifferentialGeometry.Topology.Homology.FieldPathCones
+public import DifferentialGeometry.Topology.Homology.FundamentalClass
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +21,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-private noncomputable def surfaceModTwoFundamentalChain
+noncomputable def surfaceModTwoFundamentalChain
     (K : Geometry.SimplicialComplex ℝ E) :
     {s : Finset E // s ∈ K.faces ∧ s.card = 3} → ZMod 2 :=
   fun _ => 1

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

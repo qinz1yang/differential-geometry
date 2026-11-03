@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SourceFormula
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearSource
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SourceFormula
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearSource
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
+
+@[expose] public section
 
 noncomputable section
 

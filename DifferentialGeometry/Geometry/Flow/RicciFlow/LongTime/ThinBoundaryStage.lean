@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryReal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryErrDiam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryOut
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryReal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryErrDiam
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryOut
+
+@[expose] public section
 
 set_option autoImplicit false
 

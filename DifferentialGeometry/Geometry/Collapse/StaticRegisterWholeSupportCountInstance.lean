@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCount
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCount
+
+@[expose] public section
 
 set_option autoImplicit false
 

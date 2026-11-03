@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

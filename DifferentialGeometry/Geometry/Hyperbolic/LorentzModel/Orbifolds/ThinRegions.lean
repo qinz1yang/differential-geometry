@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ElementaryEnds
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPoints
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FiniteLocusCompactness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ElementaryEnds
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPoints
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FiniteLocusCompactness
+
+@[expose] public section
 
 noncomputable section
 

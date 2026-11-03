@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Near
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.TailScale
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Piece
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Near
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.TailScale
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Piece
+
+@[expose] public section
 
 noncomputable section
 

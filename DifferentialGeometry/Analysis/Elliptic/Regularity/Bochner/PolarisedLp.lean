@@ -1,11 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLpSmooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.VariationalIdentity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.Smooth
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLpSmooth
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.VariationalIdentity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

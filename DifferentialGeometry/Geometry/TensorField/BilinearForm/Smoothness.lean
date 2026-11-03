@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

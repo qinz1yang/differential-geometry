@@ -1,7 +1,11 @@
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

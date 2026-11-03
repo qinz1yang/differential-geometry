@@ -1,6 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffFrontier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

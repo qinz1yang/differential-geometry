@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.VanKampen.FullGroupoid
-import DifferentialGeometry.Topology.VanKampen.Representative
-import DifferentialGeometry.Topology.VanKampen.RetractPushout
+module
+
+public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
+public import DifferentialGeometry.Topology.VanKampen.Representative
+public import DifferentialGeometry.Topology.VanKampen.RetractPushout
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.LiftedSphere
+module
+
+public import DifferentialGeometry.Topology.Homology.LiftedSphere
+
+@[expose] public section
 
 noncomputable section
 

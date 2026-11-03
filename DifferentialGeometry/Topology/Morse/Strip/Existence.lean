@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import Mathlib.Basic.Rel
+public import Mathlib.Geometry.Manifold.Notation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

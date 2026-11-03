@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Connection.Trivial
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+
+@[expose] public section
 
 noncomputable section
 

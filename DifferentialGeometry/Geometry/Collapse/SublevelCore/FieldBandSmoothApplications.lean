@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

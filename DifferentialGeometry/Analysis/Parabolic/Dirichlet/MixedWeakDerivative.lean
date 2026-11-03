@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
+
+@[expose] public section
 
 noncomputable section
 

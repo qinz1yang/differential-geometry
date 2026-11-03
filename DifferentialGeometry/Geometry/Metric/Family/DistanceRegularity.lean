@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
-import DifferentialGeometry.Analysis.Calculus.Lipschitz.DistanceDependence
+module
+
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DistanceDependence
+
+@[expose] public section
 
 noncomputable section
 

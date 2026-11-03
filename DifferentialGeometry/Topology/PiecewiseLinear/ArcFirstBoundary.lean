@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.GaugeRescale
-import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+
+@[expose] public section
 
 open Set Topology
 

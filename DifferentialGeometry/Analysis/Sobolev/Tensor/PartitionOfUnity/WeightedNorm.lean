@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+
+@[expose] public section
 
 noncomputable section
 

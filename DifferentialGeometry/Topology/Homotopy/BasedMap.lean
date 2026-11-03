@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.LoopTopology
-import DifferentialGeometry.Topology.Homotopy.Map
+module
+
+public import DifferentialGeometry.Topology.Homotopy.LoopTopology
+public import DifferentialGeometry.Topology.Homotopy.Map
+
+@[expose] public section
 
 noncomputable section
 

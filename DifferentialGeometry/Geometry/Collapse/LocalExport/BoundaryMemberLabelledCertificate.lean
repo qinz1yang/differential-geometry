@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowThresholds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCornersConstruction
-import DifferentialGeometry.Geometry.Collapse.BoundaryProductLabels
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+
+@[expose] public section
 
 set_option autoImplicit false
 

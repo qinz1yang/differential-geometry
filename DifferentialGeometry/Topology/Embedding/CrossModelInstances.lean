@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+module
+
+public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

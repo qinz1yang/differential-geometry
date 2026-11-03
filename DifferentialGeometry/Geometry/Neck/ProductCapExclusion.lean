@@ -1,17 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.ProductGraphPerturbation
-import DifferentialGeometry.Geometry.Neck.SectionCurvature
-import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SectionCurvature
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Homotopy.LoopModel
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ProductGraphPerturbation
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SectionCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

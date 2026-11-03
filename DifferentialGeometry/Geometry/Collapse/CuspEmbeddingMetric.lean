@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Cauchy
-import DifferentialGeometry.Geometry.Metric.ConeDistance
+module
+
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import DifferentialGeometry.Geometry.Metric.ConeDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+
+@[expose] public section
 
 open Set
 

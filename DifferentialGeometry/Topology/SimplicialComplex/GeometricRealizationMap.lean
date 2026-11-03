@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import DifferentialGeometry.Topology.Simplex.VertexMap
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+module
+
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import DifferentialGeometry.Topology.Simplex.VertexMap
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
+
+@[expose] public section
 
 set_option autoImplicit false
 

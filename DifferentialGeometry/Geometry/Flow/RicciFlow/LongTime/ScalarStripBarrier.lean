@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HScaleExact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+
+@[expose] public section
 
 set_option autoImplicit false
 

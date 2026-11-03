@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.FirstDerivative.LpPower
-import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.FirstDerivative.LpPower
+
+@[expose] public section
 
 noncomputable section
 

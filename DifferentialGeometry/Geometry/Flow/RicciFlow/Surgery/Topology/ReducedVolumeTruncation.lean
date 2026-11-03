@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Integration.WithTopLevels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Truncation
+module
+
+public import DifferentialGeometry.Analysis.Integration.WithTopLevels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Truncation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareBackwardCrossing
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareBackwardCrossing
+
+@[expose] public section
 
 open Set
 open scoped ContDiff

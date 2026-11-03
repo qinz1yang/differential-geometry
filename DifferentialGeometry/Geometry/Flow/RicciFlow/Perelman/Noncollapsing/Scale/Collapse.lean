@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.DyadicScale
-import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+public import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.BoundaryFunction
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.BoundaryFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

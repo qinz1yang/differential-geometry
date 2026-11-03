@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Topology.Compactness.Tube
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
+public import DifferentialGeometry.Topology.Compactness.Tube
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Intrinsic
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
+module
+
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Intrinsic
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
+
+@[expose] public section
 
 noncomputable section
 

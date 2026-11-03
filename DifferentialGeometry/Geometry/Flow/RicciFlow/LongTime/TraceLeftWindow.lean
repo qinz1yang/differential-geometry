@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingLeftWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageDistanceLeftWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingLeftWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageDistanceLeftWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

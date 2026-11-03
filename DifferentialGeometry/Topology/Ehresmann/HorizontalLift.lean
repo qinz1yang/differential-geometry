@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Geometry.Manifold.MFDeriv.Defs
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Topology.Algebra.Support
+
+@[expose] public section
 
 set_option autoImplicit false
 

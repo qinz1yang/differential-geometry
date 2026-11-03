@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.SphereArcs
+module
+
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.SphereArcs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.ReducedVolume.BallVolumeLowerBound
-import DifferentialGeometry.Analysis.Calculus.Derivative.UpperSupport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.ReducedVolume.BallVolumeLowerBound
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 

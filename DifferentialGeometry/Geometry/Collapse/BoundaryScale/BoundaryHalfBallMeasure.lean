@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

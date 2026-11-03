@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontierInstances
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+
+@[expose] public section
 
 noncomputable section
 

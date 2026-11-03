@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Applications
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Applications
+
+@[expose] public section
 
 set_option autoImplicit false
 

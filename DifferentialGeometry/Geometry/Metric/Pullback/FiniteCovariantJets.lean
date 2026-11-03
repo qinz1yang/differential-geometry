@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CoordinateJets
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.SmoothCompatibility
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteInnerRegularity
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CoordinateJets
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.SmoothCompatibility
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteInnerRegularity
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
+local instance instCompleteSpaceFiniteCovariantJets : CompleteSpace F := FiniteDimensional.complete ℝ F
 private local instance sourceC1 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 private local instance targetC1 : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 

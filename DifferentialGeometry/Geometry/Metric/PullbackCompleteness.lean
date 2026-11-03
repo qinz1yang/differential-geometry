@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.CompletenessPullback
-import DifferentialGeometry.Geometry.Metric.DistancePullback
+module
+
+public import DifferentialGeometry.Geometry.Metric.CompletenessPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 

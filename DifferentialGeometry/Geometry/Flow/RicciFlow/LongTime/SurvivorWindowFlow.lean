@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

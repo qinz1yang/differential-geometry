@@ -2,14 +2,16 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.PseudoIsometry
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.StabilizerCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
-import DifferentialGeometry.Geometry.Comparison.FiniteSubgroupFixedPoint
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.PseudoIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
+public import DifferentialGeometry.Geometry.Comparison.FiniteSubgroupFixedPoint
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

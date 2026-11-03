@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicLogShift
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.LogCosineBound
-import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicLogShift
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.LogCosineBound
+public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

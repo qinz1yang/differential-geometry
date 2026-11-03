@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.PointwiseBundleInstances
-import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
+public import DifferentialGeometry.Analysis.Spectral.Tensor.PointwiseBundleInstances
+public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -82,7 +86,7 @@ attribute [local instance]
   pointwiseTensorRSTotalSpaceTopology
   pointwiseTensorRSFiberBundle
 
-private local instance pointwiseTensorRSNormedAddCommGroup
+local instance pointwiseTensorRSNormedAddCommGroup
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y)] (x : M) :
     NormedAddCommGroup (TensorRSSpace r s I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
-import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
-import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
+public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+public import DifferentialGeometry.Topology.Manifold.SphereOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 
@@ -93,7 +97,7 @@ theorem boundary_eq (s : SmoothConnectedSum c d a)
 
 end SmoothConnectedSum
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Defs.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem orientation_map_trans {A F G : Type*} [AddCommGroup A] [Module ℝ A]
     [AddCommGroup F] [Module ℝ F] [AddCommGroup G] [Module ℝ G]
@@ -108,11 +112,11 @@ theorem orientation_map_symm_map {M N : Type*} [AddCommGroup M] [Module ℝ M]
     Orientation.map_refl]
   rfl
 
-theorem orientation_map_smulOfNeZero_pos (c : ℝ) (hc : 0 < c) (x : Orientation ℝ E3 (Fin 3)) :
-    Orientation.map (Fin 3) (LinearEquiv.smulOfNeZero ℝ E3 c (ne_of_gt hc)) x = x := by
-  rw [Orientation.map_eq_iff_det_pos x _ (by simp : Fintype.card (Fin 3) = Module.finrank ℝ E3)]
-  have hlm : ((LinearEquiv.smulOfNeZero ℝ E3 c (ne_of_gt hc) : E3 ≃ₗ[ℝ] E3) : E3 →ₗ[ℝ] E3)
-      = c • (LinearMap.id : E3 →ₗ[ℝ] E3) := by
+theorem orientation_map_smulOfNeZero_pos (c : ℝ) (hc : 0 < c) (x : Orientation ℝ Defs.E3 (Fin 3)) :
+    Orientation.map (Fin 3) (LinearEquiv.smulOfNeZero ℝ Defs.E3 c (ne_of_gt hc)) x = x := by
+  rw [Orientation.map_eq_iff_det_pos x _ (by simp : Fintype.card (Fin 3) = Module.finrank ℝ Defs.E3)]
+  have hlm : ((LinearEquiv.smulOfNeZero ℝ Defs.E3 c (ne_of_gt hc) : Defs.E3 ≃ₗ[ℝ] Defs.E3) : Defs.E3 →ₗ[ℝ] Defs.E3)
+      = c • (LinearMap.id : Defs.E3 →ₗ[ℝ] Defs.E3) := by
     ext v
     simp [LinearEquiv.smulOfNeZero_apply]
   rw [hlm, LinearMap.det_smul, LinearMap.det_id, mul_one]

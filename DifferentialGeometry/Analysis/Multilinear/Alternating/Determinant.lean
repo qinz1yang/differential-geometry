@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.Determinant
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+
+@[expose] public section
 
 namespace AlternatingMap
 

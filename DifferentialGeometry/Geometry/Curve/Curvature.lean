@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+
+@[expose] public section
 
 noncomputable section
 

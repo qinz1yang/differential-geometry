@@ -1,5 +1,9 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 set_option autoImplicit false
 

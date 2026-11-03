@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+
+@[expose] public section
 
 noncomputable section
 

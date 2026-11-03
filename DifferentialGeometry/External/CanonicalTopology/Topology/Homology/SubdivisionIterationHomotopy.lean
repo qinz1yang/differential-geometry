@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionIteration
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionIteration
+
+@[expose] public section
 
 /-! # The same explicit homotopy for every subdivision iterate -/
 

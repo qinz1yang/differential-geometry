@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Near
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Scale
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Near
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Scale
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
-import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
+public import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 noncomputable section
 

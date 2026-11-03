@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-import DifferentialGeometry.Topology.Homeomorph.PlanarLocalization
-import DifferentialGeometry.Topology.Homeomorph.RadialCompactification
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+public import DifferentialGeometry.Topology.Homeomorph.PlanarLocalization
+public import DifferentialGeometry.Topology.Homeomorph.RadialCompactification
+
+@[expose] public section
 
 open Set Metric Filter Topology Schoenflies
 open DifferentialGeometry.Topology

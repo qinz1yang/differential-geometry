@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
-import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
+
+@[expose] public section
 
 set_option autoImplicit false
 

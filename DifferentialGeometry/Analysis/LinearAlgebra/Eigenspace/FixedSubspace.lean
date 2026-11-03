@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
+module
+
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

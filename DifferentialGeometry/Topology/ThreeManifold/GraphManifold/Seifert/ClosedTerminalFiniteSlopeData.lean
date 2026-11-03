@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped BigOperators

@@ -1,13 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+public import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -34,7 +36,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := b
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
-private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
+local instance ImmersedTangentialTrace.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
 
 private def tangentialProjection
     (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)

@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
-import Mathlib.Topology.Connected.TotallyDisconnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
+public import Mathlib.Topology.Connected.TotallyDisconnected
+
+@[expose] public section
 
 open scoped ContinuousMap
 

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutiveAverageZero
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import DifferentialGeometry.Geometry.Exponential.Flat.InvolutiveAverageZero
+
+@[expose] public section
 
 set_option autoImplicit false
 

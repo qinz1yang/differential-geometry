@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ExcisionQuotient
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ExcisionQuotient
+
+@[expose] public section
 
 /-! # Excision for the original integral relative singular homology -/
 

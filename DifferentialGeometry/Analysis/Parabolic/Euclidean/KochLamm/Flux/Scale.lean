@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Kernel
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Kernel
+
+@[expose] public section
 
 noncomputable section
 

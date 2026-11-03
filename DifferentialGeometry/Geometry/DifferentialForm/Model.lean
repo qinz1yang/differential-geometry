@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.DifferentialForm.Basic
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+module
+
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+
+@[expose] public section
 
 noncomputable section
 

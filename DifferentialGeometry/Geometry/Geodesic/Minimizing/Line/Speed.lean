@@ -1,19 +1,12 @@
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Regularity
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+module
+
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Regularity
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
+@[expose] public section
 
 open Bundle Filter Manifold Set
 open scoped ContDiff ENNReal Manifold Topology

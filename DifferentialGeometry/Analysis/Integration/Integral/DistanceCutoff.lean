@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
+
+@[expose] public section
 
 noncomputable section
 

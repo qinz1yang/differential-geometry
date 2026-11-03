@@ -1,11 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Analysis.Elliptic.CompactPoisson
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

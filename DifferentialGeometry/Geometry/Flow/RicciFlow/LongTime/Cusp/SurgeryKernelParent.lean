@@ -1,9 +1,10 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.VanKampen.SurgeryKernelCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.VanKampen.SurgeryKernelCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

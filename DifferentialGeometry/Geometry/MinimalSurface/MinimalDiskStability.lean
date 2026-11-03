@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Stability.EveryAreaMinimizer
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Stability.EveryAreaMinimizer
+
+@[expose] public section
 
 set_option autoImplicit false
 

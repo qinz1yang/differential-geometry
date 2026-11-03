@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

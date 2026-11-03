@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.AngleShortening
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
-import DifferentialGeometry.Geometry.Comparison.EqualRadiusStrainerMargin
-import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
-import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AngleShortening
+public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+public import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
+public import DifferentialGeometry.Geometry.Comparison.EqualRadiusStrainerMargin
+public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
+public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

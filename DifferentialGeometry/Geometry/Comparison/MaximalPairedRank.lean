@@ -1,8 +1,12 @@
-import Mathlib.Data.Nat.Find
-import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
-import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
-import DifferentialGeometry.Geometry.Comparison.PairedAngleReindex
-import DifferentialGeometry.Geometry.Comparison.RankOneComparison
+module
+
+public import Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleReindex
+public import DifferentialGeometry.Geometry.Comparison.RankOneComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

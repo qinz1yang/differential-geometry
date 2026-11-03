@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
-import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

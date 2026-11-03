@@ -1,9 +1,36 @@
-import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianSpatialDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeightedSpatialLp
+module
+
+public import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianSpatialDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeightedSpatialLp
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpaceGaussianDensity : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "V" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))

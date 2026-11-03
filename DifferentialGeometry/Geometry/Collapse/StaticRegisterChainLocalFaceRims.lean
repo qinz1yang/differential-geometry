@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRegion
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHorizontal
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFaces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRegion
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHorizontal
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

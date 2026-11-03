@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLowerDistance
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLowerDistance
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskPair
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskPair
+
+@[expose] public section
 
 open Set
 

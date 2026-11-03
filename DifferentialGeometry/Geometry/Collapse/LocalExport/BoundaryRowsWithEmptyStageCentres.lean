@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChain
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

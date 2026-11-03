@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
+module
+
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

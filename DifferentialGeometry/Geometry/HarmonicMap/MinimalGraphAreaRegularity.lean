@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaEquation
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaEquation
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

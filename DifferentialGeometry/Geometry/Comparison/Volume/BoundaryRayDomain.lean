@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

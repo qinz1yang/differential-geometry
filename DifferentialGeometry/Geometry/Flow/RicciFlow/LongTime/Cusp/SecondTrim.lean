@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularDisk
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollar
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenSubmanifoldTransport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NoTransverseTransport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrim
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenSubmanifoldTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NoTransverseTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

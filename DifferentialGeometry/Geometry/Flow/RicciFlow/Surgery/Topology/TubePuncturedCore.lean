@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreCutSystems
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreCutSystems
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ open Set
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private def middleBandIntervalInclusion : Ioo (-1 : ℝ) 1 → Icc (-2 : ℝ) 2 :=
+def middleBandIntervalInclusion : Ioo (-1 : ℝ) 1 → Icc (-2 : ℝ) 2 :=
   fun t => ⟨t.1, by constructor <;> linarith [t.2.1, t.2.2]⟩
 
 private theorem middleBandIntervalInclusion_isEmbedding :
@@ -16,7 +20,7 @@ private theorem middleBandIntervalInclusion_isEmbedding :
   apply _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
   exact _root_.Topology.IsEmbedding.subtypeVal
 
-private def middleBandInclusion : Sphere 2 × Ioo (-1 : ℝ) 1 → TubeDomain :=
+def middleBandInclusion : Sphere 2 × Ioo (-1 : ℝ) 1 → TubeDomain :=
   Prod.map id middleBandIntervalInclusion
 
 private theorem middleBandInclusion_isEmbedding :
@@ -37,7 +41,7 @@ private theorem range_tube_middleBandInclusion (a : T.Index) :
     refine ⟨(z.1, ⟨z.2.1, hz⟩), ?_⟩
     congr 1
 
-private theorem tube_middleBandInclusion_isOpenEmbedding (a : T.Index)
+theorem tube_middleBandInclusion_isOpenEmbedding (a : T.Index)
     (hopen : IsOpen (T.removedBand a)) :
     _root_.Topology.IsOpenEmbedding (T.tube a ∘ middleBandInclusion) :=
   ⟨(T.embedding a).comp middleBandInclusion_isEmbedding,
@@ -209,7 +213,7 @@ namespace TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-private theorem middleSphereCollar_complement (a : T.Index) (hopen : IsOpen (T.removedBand a)) :
+theorem middleSphereCollar_complement (a : T.Index) (hopen : IsOpen (T.removedBand a)) :
     (T.middleSphereCollar a hopen).complement = (T.middleSphere a)ᶜ := by
   change (Set.range (fun y : Sphere 2 => T.tube a (y, middleLevel)))ᶜ = _
   rw [show (fun y : Sphere 2 => T.tube a (y, middleLevel)) =

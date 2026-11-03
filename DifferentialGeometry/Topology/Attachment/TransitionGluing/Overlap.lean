@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.TransitionGluing
-import DifferentialGeometry.Topology.Embedding.SubtypePreimage
+module
+
+public import DifferentialGeometry.Topology.Attachment.TransitionGluing
+public import DifferentialGeometry.Topology.Embedding.SubtypePreimage
+
+@[expose] public section
 
 section
 

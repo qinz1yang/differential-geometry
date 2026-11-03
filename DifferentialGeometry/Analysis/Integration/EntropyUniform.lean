@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import DifferentialGeometry.Analysis.Integration.EntropyLp
+module
+
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import DifferentialGeometry.Analysis.Integration.EntropyLp
+
+@[expose] public section
 
 set_option autoImplicit false
 

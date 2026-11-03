@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+module
+
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+
+@[expose] public section
 
 open Set Topology
 

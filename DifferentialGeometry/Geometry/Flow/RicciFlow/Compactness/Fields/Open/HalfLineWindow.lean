@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.BumpFamilyChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalWindow
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 section
 

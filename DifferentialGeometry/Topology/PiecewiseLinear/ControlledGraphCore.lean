@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BufferedGraphSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphRefinementControl
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphRegularNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BufferedGraphSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphRefinementControl
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphRegularNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

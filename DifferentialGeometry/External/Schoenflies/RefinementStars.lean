@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.GeneratedStructure
+module
+
+public import DifferentialGeometry.External.Schoenflies.GeneratedStructure
+
+@[expose] public section
 
 /-!
 # Carriers, refinement compatibility, and the star lemmas

@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Star
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
+module
+
+public import Mathlib.Analysis.Convex.Star
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
+
+@[expose] public section
 
 open Set Metric
 

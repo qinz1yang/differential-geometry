@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.TimeDerivatives
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SpacetimeRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.TimeDerivatives
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SpacetimeRegularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
   (contDiffOn_of_continuousOn_finite_time_weak_partial_trees)
 
-private local instance (m : ℕ) :
+local instance Regularity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
@@ -32,9 +36,9 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-private local instance : T2Space V := inferInstance
+local instance Regularity.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry : T2Space V := inferInstance
 
-private local instance : MeasurableSpace W :=
+local instance Regularity.instMeasurableSpaceEuclideanSpaceRealFinFinrankHAddNatOfNat_differentialGeometry : MeasurableSpace W :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
 
 theorem contDiffOn_of_continuousOn_weighted_weak_equation

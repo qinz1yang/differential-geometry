@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

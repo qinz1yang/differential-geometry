@@ -1,9 +1,54 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.UniformH2EnergyBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightLimitSobolevBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.PartialComponentSobolevBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.SecondOrderSobolevBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.ExplicitBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.CarrierBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.UniformH2EnergyBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.PartialComponentSobolevBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.SecondOrderSobolevBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.ExplicitBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.CarrierBounds
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.Image
+import all Mathlib.MeasureTheory.Measure.CompleteLattice
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -243,7 +288,7 @@ private lemma sharpDiff_eigen_inv_pow_le_inv_pow_succ
   exact pow_le_pow_right₀ h1 (by omega)
 
 omit [CompleteSpace E] in
-private lemma eigenvector_chartComponent_wkpNorm_step_perPair
+private lemma eigenvector_chartRHSDiff_wkpNorm_zero_bound_of_uniform_component_bound
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (m : ℕ) (C_IH : ℝ) (hC_IH_nn : 0 ≤ C_IH)
     (hC_IH_bd : ∀ (α' : M) (P₀' : TensorCompIdx (E := E) r s)
@@ -259,13 +304,14 @@ private lemma eigenvector_chartComponent_wkpNorm_step_perPair
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) ((m + 1) + 2) 2
-            (eigenvectorChartComponentFun (I := I) (M := M)
-              g r s i α P₀)
+    ∃ C_p5 : (Fin (m + 1) → Fin (Module.finrank ℝ E)) → ℝ,
+      (∀ directions, 0 ≤ C_p5 directions) ∧
+      ∀ directions (i : TensorEigenIdx (I := I) (M := M) g r s),
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2
+            (eigenvectorChartRHSDiff (I := I) (M := M)
+              g r s i α P₀ (m + 1) directions)
             (chartTargetEuclid (I := I) (M := M) α)
-          ≤ ENNReal.ofReal (C * (i.fst.val)⁻¹ ^ (m + 2)) *
+          ≤ ENNReal.ofReal (C_p5 directions * (i.fst.val)⁻¹ ^ (m + 2)) *
             ENNReal.ofReal
               ‖tensorResolventEigenbasisVec
                 (I := I) (M := M)
@@ -416,77 +462,42 @@ private lemma eigenvector_chartComponent_wkpNorm_step_perPair
     (eigenvectorChartRHSDiff_wkpNorm_le_chartcpt_sharp_bdd_explicit
       (I := I) (M := M) g r s α P₀ (m + 1) 0 directions H (m + 1)
       h_eAtomMax).choose_spec.2
-  obtain ⟨C_W2, hC_W2_pos, hC_W2_bd⟩ :=
-    eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
-      (I := I) (M := M) g r s α P₀ (m := m + 1)
-  obtain ⟨C_OR, hC_OR_pos, hC_OR_bd⟩ :=
-    eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
-      (I := I) (M := M) g r s α P₀ (m + 1)
-  obtain ⟨C_cmp, hC_cmp_nn, hC_cmp_bd⟩ :=
-    eLpNorm_chartPulledWeighted_le_of_ae_zero_off_chartPouKernel_uniform_local
-      (I := I) (M := M)
-      (ι := TensorEigenIdx (I := I) (M := M) g r s ×
-        (Fin (m + 1) → Fin n))
-      g α (f := fun p => eigenvectorChartRHSDiff (I := I) (M := M)
-        g r s p.1 α P₀ (m + 1) p.2)
-      (fun p => eigenvectorChartRHSDiff_ae_zero_off_chartPouKernel
-        (I := I) (M := M) g r s p.1 α P₀ (m + 1) p.2)
-  set Sum_p5 : ℝ := ∑ directions : Fin (m + 1) → Fin n, C_p5 directions
-    with hSum_p5_def
-  have hSum_p5_nn : 0 ≤ Sum_p5 :=
-    Finset.sum_nonneg (fun directions _ => hC_p5_nn directions)
-  set DirCard : ℕ :=
-    (Finset.univ : Finset (Fin (m + 1) → Fin n)).card with hDirCard_def
-  have hDirCard_nn : (0 : ℝ) ≤ (DirCard : ℝ) := Nat.cast_nonneg _
+  exact ⟨C_p5, hC_p5_nn, hC_p5_bd⟩
+
+omit [CompleteSpace E] in
+private lemma eigenvectorIteratedW1Aggregate_bound_of_uniform_component_bound
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (m : ℕ) (C_IH : ℝ)
+    (hC_IH_bd : ∀ (α' : M) (P₀' : TensorCompIdx (E := E) r s)
+        (i : TensorEigenIdx (I := I) (M := M) g r s),
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (m + 2) 2
+            (eigenvectorChartComponentFun (I := I) (M := M)
+              g r s i α' P₀')
+            (chartTargetEuclid (I := I) (M := M) α')
+          ≤ ENNReal.ofReal (C_IH * (i.fst.val)⁻¹ ^ (m + 1)) *
+            ENNReal.ofReal
+              ‖tensorResolventEigenbasisVec
+                (I := I) (M := M)
+                (tensorResolventL2_isCompactOperator (I := I) (M := M)
+                  g r s) i‖)
+    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    eigenvectorIteratedW1Aggregate (I := I) (M := M)
+        g r s i α P₀ (m + 1)
+      ≤ ENNReal.ofReal
+          (((∑ j ∈ Finset.range ((m + 1) + 1),
+            (Finset.univ : Finset (Fin j → Fin (Module.finrank ℝ E))).card : ℕ) : ℝ) *
+            (C_IH * (i.fst.val)⁻¹ ^ (m + 1))) *
+          ENNReal.ofReal
+            ‖tensorResolventEigenbasisVec
+              (I := I) (M := M)
+              (tensorResolventL2_isCompactOperator (I := I) (M := M)
+                g r s) i‖ := by
+  classical
+  set n : ℕ := Module.finrank ℝ E with hn_def
   set W1Card : ℕ := ∑ j ∈ Finset.range ((m + 1) + 1),
     (Finset.univ : Finset (Fin j → Fin n)).card with hW1Card_def
   have hW1Card_nn : (0 : ℝ) ≤ (W1Card : ℝ) := Nat.cast_nonneg _
-  set C : ℝ := C_OR * ((W1Card : ℝ) * C_IH + C_W2 *
-    ((DirCard : ℝ) * C_IH + C_cmp * Sum_p5)) with hC_def
-  have h_W2_inner_nn : 0 ≤ (DirCard : ℝ) * C_IH + C_cmp * Sum_p5 :=
-    add_nonneg (mul_nonneg hDirCard_nn hC_IH_nn)
-      (mul_nonneg hC_cmp_nn hSum_p5_nn)
-  have h_inner_nn : 0 ≤ (W1Card : ℝ) * C_IH + C_W2 *
-      ((DirCard : ℝ) * C_IH + C_cmp * Sum_p5) :=
-    add_nonneg (mul_nonneg hW1Card_nn hC_IH_nn)
-      (mul_nonneg hC_W2_pos.le h_W2_inner_nn)
-  have hC_nn : 0 ≤ C := mul_nonneg hC_OR_pos.le h_inner_nn
-  refine ⟨C, hC_nn, ?_⟩
-  intro i
-  have hμ_inv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
-    sharpDiff_eigen_inv_nn (I := I) (M := M) g r s i
-  have hμ_inv_pow_le := sharpDiff_eigen_inv_pow_le_inv_pow_succ
-    (I := I) (M := M) g r s i (m + 1)
-  have h_intermediate_w1p : ∀ (j : ℕ), j ≤ m + 1 →
-      ∀ (idx : Fin j → Fin n),
-        MemWkp (d := n) 1 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ j idx)
-          (chartTargetEuclid (I := I) (M := M) α) := by
-    intro j _ idx
-    have h_parent : MemWkp (d := n) (1 + j) 2
-        (eigenvectorChartComponentFun (I := I) (M := M)
-          g r s i α P₀)
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      eigenvector_chartComponent_memWkp_arbitrary
-        (I := I) (M := M) g r s i (1 + j) α P₀
-    exact eigenvectorChartIteratedPartial_memWkp_of_memWkp
-      (I := I) (M := M) g r s i α P₀ j 1 h_parent idx
-  have h_top_memWkp_two : ∀ (idx : Fin (m + 1) → Fin n),
-      MemWkp (d := n) 2 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
-          g r s i α P₀ (m + 1) idx)
-        (chartTargetEuclid (I := I) (M := M) α) := by
-    intro idx
-    have h_parent : MemWkp (d := n) (2 + (m + 1)) 2
-        (eigenvectorChartComponentFun (I := I) (M := M)
-          g r s i α P₀)
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      eigenvector_chartComponent_memWkp_arbitrary
-        (I := I) (M := M) g r s i (2 + (m + 1)) α P₀
-    exact eigenvectorChartIteratedPartial_memWkp_of_memWkp
-      (I := I) (M := M) g r s i α P₀ (m + 1) 2 h_parent idx
-  obtain ⟨_, h_raiser⟩ := hC_OR_bd i h_intermediate_w1p h_top_memWkp_two
   have h_parent_succ_arb : ∀ (j : ℕ),
       MemWkp (d := n) (j + 1) 2
         (eigenvectorChartComponentFun (I := I) (M := M)
@@ -601,6 +612,72 @@ private lemma eigenvector_chartComponent_wkpNorm_step_perPair
         ENNReal.ofReal (C_IH * (i.fst.val)⁻¹ ^ (m + 1)) by
       rw [ENNReal.ofReal_mul hW1Card_nn]]
     rw [mul_assoc]
+  exact h_W1_sum
+
+omit [CompleteSpace E] in
+private lemma eigenvectorChartIteratedPartial_wkpNorm_two_bound_of_uniform_component_bound
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (m : ℕ) (C_IH : ℝ) (hC_IH_nn : 0 ≤ C_IH)
+    (hC_IH_bd : ∀ (α' : M) (P₀' : TensorCompIdx (E := E) r s)
+        (i : TensorEigenIdx (I := I) (M := M) g r s),
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (m + 2) 2
+            (eigenvectorChartComponentFun (I := I) (M := M)
+              g r s i α' P₀')
+            (chartTargetEuclid (I := I) (M := M) α')
+          ≤ ENNReal.ofReal (C_IH * (i.fst.val)⁻¹ ^ (m + 1)) *
+            ENNReal.ofReal
+              ‖tensorResolventEigenbasisVec
+                (I := I) (M := M)
+                (tensorResolventL2_isCompactOperator (I := I) (M := M)
+                  g r s) i‖)
+    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (C_p5 : (Fin (m + 1) → Fin (Module.finrank ℝ E)) → ℝ)
+    (hC_p5_nn : ∀ directions, 0 ≤ C_p5 directions)
+    (hC_p5_bd : ∀ directions (i : TensorEigenIdx (I := I) (M := M) g r s),
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2
+          (eigenvectorChartRHSDiff (I := I) (M := M)
+            g r s i α P₀ (m + 1) directions)
+          (chartTargetEuclid (I := I) (M := M) α)
+        ≤ ENNReal.ofReal (C_p5 directions * (i.fst.val)⁻¹ ^ (m + 2)) *
+          ENNReal.ofReal
+            ‖tensorResolventEigenbasisVec
+              (I := I) (M := M)
+              (tensorResolventL2_isCompactOperator (I := I) (M := M)
+                g r s) i‖) :
+    ∃ C_cmp C_W2 : ℝ, 0 ≤ C_cmp ∧ 0 < C_W2 ∧
+      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
+        (idx : Fin (m + 1) → Fin (Module.finrank ℝ E)),
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 2 2
+            (eigenvectorChartIteratedPartial (I := I) (M := M)
+              g r s i α P₀ (m + 1) idx)
+            (chartTargetEuclid (I := I) (M := M) α)
+          ≤ ENNReal.ofReal (C_W2 *
+              (C_IH + C_cmp * C_p5 idx) * (i.fst.val)⁻¹ ^ (m + 2)) *
+            ENNReal.ofReal
+              ‖tensorResolventEigenbasisVec
+                (I := I) (M := M)
+                (tensorResolventL2_isCompactOperator (I := I) (M := M)
+                  g r s) i‖ := by
+  classical
+  let n : ℕ := Module.finrank ℝ E
+  obtain ⟨C_W2, hC_W2_pos, hC_W2_bd⟩ :=
+    eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
+      (I := I) (M := M) g r s α P₀ (m := m + 1)
+  obtain ⟨C_cmp, hC_cmp_nn, hC_cmp_bd⟩ :=
+    eLpNorm_chartPulledWeighted_le_of_ae_zero_off_chartPouKernel_uniform_local
+      (I := I) (M := M)
+      (ι := TensorEigenIdx (I := I) (M := M) g r s ×
+        (Fin (m + 1) → Fin n))
+      g α (f := fun p => eigenvectorChartRHSDiff (I := I) (M := M)
+        g r s p.1 α P₀ (m + 1) p.2)
+      (fun p => eigenvectorChartRHSDiff_ae_zero_off_chartPouKernel
+        (I := I) (M := M) g r s p.1 α P₀ (m + 1) p.2)
+  refine ⟨C_cmp, C_W2, hC_cmp_nn, hC_W2_pos, ?_⟩
+  intro i
+  have hμ_inv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
+    sharpDiff_eigen_inv_nn (I := I) (M := M) g r s i
+  have hμ_inv_pow_le := sharpDiff_eigen_inv_pow_le_inv_pow_succ
+    (I := I) (M := M) g r s i (m + 1)
   have h_parent_m2 : MemWkp (d := n) ((m + 1) + 1) 2
       (eigenvectorChartComponentFun (I := I) (M := M)
         g r s i α P₀)
@@ -761,6 +838,109 @@ private lemma eigenvector_chartComponent_wkpNorm_step_perPair
     rw [← mul_assoc, ← ENNReal.ofReal_mul hC_W2_pos.le]
     rw [show C_W2 * ((C_IH + C_cmp * C_p5 idx) * (i.fst.val)⁻¹ ^ (m + 2)) =
         C_W2 * (C_IH + C_cmp * C_p5 idx) * (i.fst.val)⁻¹ ^ (m + 2) by ring]
+  exact h_W2_per_summand
+
+omit [CompleteSpace E] in
+private lemma eigenvector_chartComponent_wkpNorm_step_perPair
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (m : ℕ) (C_IH : ℝ) (hC_IH_nn : 0 ≤ C_IH)
+    (hC_IH_bd : ∀ (α' : M) (P₀' : TensorCompIdx (E := E) r s)
+        (i : TensorEigenIdx (I := I) (M := M) g r s),
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (m + 2) 2
+            (eigenvectorChartComponentFun (I := I) (M := M)
+              g r s i α' P₀')
+            (chartTargetEuclid (I := I) (M := M) α')
+          ≤ ENNReal.ofReal (C_IH * (i.fst.val)⁻¹ ^ (m + 1)) *
+            ENNReal.ofReal
+              ‖tensorResolventEigenbasisVec
+                (I := I) (M := M)
+                (tensorResolventL2_isCompactOperator (I := I) (M := M)
+                  g r s) i‖)
+    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) ((m + 1) + 2) 2
+            (eigenvectorChartComponentFun (I := I) (M := M)
+              g r s i α P₀)
+            (chartTargetEuclid (I := I) (M := M) α)
+          ≤ ENNReal.ofReal (C * (i.fst.val)⁻¹ ^ (m + 2)) *
+            ENNReal.ofReal
+              ‖tensorResolventEigenbasisVec
+                (I := I) (M := M)
+                (tensorResolventL2_isCompactOperator (I := I) (M := M)
+                  g r s) i‖ := by
+  classical
+  set n : ℕ := Module.finrank ℝ E with hn_def
+  obtain ⟨C_p5, hC_p5_nn, hC_p5_bd⟩ :=
+    eigenvector_chartRHSDiff_wkpNorm_zero_bound_of_uniform_component_bound
+      (I := I) (M := M) g r s m C_IH hC_IH_nn hC_IH_bd α P₀
+  obtain ⟨C_cmp, C_W2, hC_cmp_nn, hC_W2_pos, h_W2_bd⟩ :=
+    eigenvectorChartIteratedPartial_wkpNorm_two_bound_of_uniform_component_bound
+      (I := I) (M := M) g r s m C_IH hC_IH_nn hC_IH_bd α P₀
+      C_p5 hC_p5_nn hC_p5_bd
+  obtain ⟨C_OR, hC_OR_pos, hC_OR_bd⟩ :=
+    eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
+      (I := I) (M := M) g r s α P₀ (m + 1)
+  set Sum_p5 : ℝ := ∑ directions : Fin (m + 1) → Fin n, C_p5 directions
+    with hSum_p5_def
+  have hSum_p5_nn : 0 ≤ Sum_p5 :=
+    Finset.sum_nonneg (fun directions _ => hC_p5_nn directions)
+  set DirCard : ℕ :=
+    (Finset.univ : Finset (Fin (m + 1) → Fin n)).card with hDirCard_def
+  have hDirCard_nn : (0 : ℝ) ≤ (DirCard : ℝ) := Nat.cast_nonneg _
+  set W1Card : ℕ := ∑ j ∈ Finset.range ((m + 1) + 1),
+    (Finset.univ : Finset (Fin j → Fin n)).card with hW1Card_def
+  have hW1Card_nn : (0 : ℝ) ≤ (W1Card : ℝ) := Nat.cast_nonneg _
+  set C : ℝ := C_OR * ((W1Card : ℝ) * C_IH + C_W2 *
+    ((DirCard : ℝ) * C_IH + C_cmp * Sum_p5)) with hC_def
+  have h_W2_inner_nn : 0 ≤ (DirCard : ℝ) * C_IH + C_cmp * Sum_p5 :=
+    add_nonneg (mul_nonneg hDirCard_nn hC_IH_nn)
+      (mul_nonneg hC_cmp_nn hSum_p5_nn)
+  have h_inner_nn : 0 ≤ (W1Card : ℝ) * C_IH + C_W2 *
+      ((DirCard : ℝ) * C_IH + C_cmp * Sum_p5) :=
+    add_nonneg (mul_nonneg hW1Card_nn hC_IH_nn)
+      (mul_nonneg hC_W2_pos.le h_W2_inner_nn)
+  have hC_nn : 0 ≤ C := mul_nonneg hC_OR_pos.le h_inner_nn
+  refine ⟨C, hC_nn, ?_⟩
+  intro i
+  have hμ_inv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
+    sharpDiff_eigen_inv_nn (I := I) (M := M) g r s i
+  have hμ_inv_pow_le := sharpDiff_eigen_inv_pow_le_inv_pow_succ
+    (I := I) (M := M) g r s i (m + 1)
+  have h_intermediate_w1p : ∀ (j : ℕ), j ≤ m + 1 →
+      ∀ (idx : Fin j → Fin n),
+        MemWkp (d := n) 1 2
+          (eigenvectorChartIteratedPartial (I := I) (M := M)
+            g r s i α P₀ j idx)
+          (chartTargetEuclid (I := I) (M := M) α) := by
+    intro j _ idx
+    have h_parent : MemWkp (d := n) (1 + j) 2
+        (eigenvectorChartComponentFun (I := I) (M := M)
+          g r s i α P₀)
+        (chartTargetEuclid (I := I) (M := M) α) :=
+      eigenvector_chartComponent_memWkp_arbitrary
+        (I := I) (M := M) g r s i (1 + j) α P₀
+    exact eigenvectorChartIteratedPartial_memWkp_of_memWkp
+      (I := I) (M := M) g r s i α P₀ j 1 h_parent idx
+  have h_top_memWkp_two : ∀ (idx : Fin (m + 1) → Fin n),
+      MemWkp (d := n) 2 2
+        (eigenvectorChartIteratedPartial (I := I) (M := M)
+          g r s i α P₀ (m + 1) idx)
+        (chartTargetEuclid (I := I) (M := M) α) := by
+    intro idx
+    have h_parent : MemWkp (d := n) (2 + (m + 1)) 2
+        (eigenvectorChartComponentFun (I := I) (M := M)
+          g r s i α P₀)
+        (chartTargetEuclid (I := I) (M := M) α) :=
+      eigenvector_chartComponent_memWkp_arbitrary
+        (I := I) (M := M) g r s i (2 + (m + 1)) α P₀
+    exact eigenvectorChartIteratedPartial_memWkp_of_memWkp
+      (I := I) (M := M) g r s i α P₀ (m + 1) 2 h_parent idx
+  obtain ⟨_, h_raiser⟩ := hC_OR_bd i h_intermediate_w1p h_top_memWkp_two
+  have h_W1_sum :=
+    eigenvectorIteratedW1Aggregate_bound_of_uniform_component_bound
+      (I := I) (M := M) g r s m C_IH hC_IH_bd α P₀ i
+  have h_W2_per_summand := h_W2_bd i
   have h_W2_sum : eigenvectorIteratedW2Aggregate (I := I) (M := M)
       g r s i α P₀ (m + 1)
         ≤ ENNReal.ofReal (C_W2 * ((DirCard : ℝ) * C_IH + C_cmp * Sum_p5) *

@@ -1,8 +1,12 @@
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+
+@[expose] public section
 
 noncomputable section
 

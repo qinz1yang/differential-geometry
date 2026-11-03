@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeGrowth
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeGrowth
+
+@[expose] public section
 
 set_option autoImplicit false
 

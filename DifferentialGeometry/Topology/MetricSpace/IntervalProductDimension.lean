@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Algebra.Order.Floor.Semiring
-import DifferentialGeometry.Topology.MetricSpace.PositiveHausdorffCover
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import DifferentialGeometry.Topology.MetricSpace.PositiveHausdorffCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

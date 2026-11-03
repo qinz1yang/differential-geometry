@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

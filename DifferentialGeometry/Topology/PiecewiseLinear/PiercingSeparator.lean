@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Connected.SeparatingComponent
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+module
+
+public import DifferentialGeometry.Topology.Connected.SeparatingComponent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
+public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+
+@[expose] public section
 
 noncomputable section
 

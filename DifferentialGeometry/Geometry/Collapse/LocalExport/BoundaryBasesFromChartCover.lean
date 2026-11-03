@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesChartRecord
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesChartRecord
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

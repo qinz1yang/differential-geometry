@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShellRegular
-import DifferentialGeometry.Topology.Manifold.LinearChartMaps
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShellRegular
+public import DifferentialGeometry.Topology.Manifold.LinearChartMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,14 +24,14 @@ def loopCircleDomain : TopologicalSpace.Opens SphereCarrier.{0} :=
 theorem loopCircleBase_nonempty : Nonempty loopCircleBase :=
   ⟨⟨0, by change ‖(0 : EuclideanSpace ℝ (Fin 2))‖ < 1; norm_num⟩⟩
 
-private def bundleForward (p : loopCircleDomain) : loopCircleBase × Circle :=
+def bundleForward (p : loopCircleDomain) : loopCircleBase × Circle :=
   (⟨(loopCircleCoordinates.symm p.val).1, loopCircleCoordinates.symm.map_source p.2⟩,
     (loopCircleCoordinates.symm p.val).2)
 
-private def bundleInverse (p : loopCircleBase × Circle) : loopCircleDomain :=
+def bundleInverse (p : loopCircleBase × Circle) : loopCircleDomain :=
   ⟨loopCircleCoordinates (p.1.val, p.2), loopCircleCoordinates.map_source p.1.2⟩
 
-private theorem bundleForward_smooth :
+theorem bundleForward_smooth :
     ContMDiff (𝓡 3) ((𝓡 2).prod (𝓡 1)) ∞ bundleForward := by
   have hh : ContMDiff (𝓡 3) ((𝓡 2).prod (𝓡 1)) ∞
       (fun p : loopCircleDomain => loopCircleCoordinates.symm p.val) := by
@@ -39,7 +43,7 @@ private theorem bundleForward_smooth :
     (ContMDiff.subtypeVal_comp_iff loopCircleBase _).mp (contMDiff_fst.comp hh)
   exact hf.prodMk (contMDiff_snd.comp hh)
 
-private theorem bundleInverse_smooth :
+theorem bundleInverse_smooth :
     ContMDiff ((𝓡 2).prod (𝓡 1)) (𝓡 3) ∞ bundleInverse := by
   have hi : ContMDiff ((𝓡 2).prod (𝓡 1)) ((𝓡 2).prod (𝓡 1)) ∞
       (fun p : loopCircleBase × Circle => (p.1.val, p.2)) :=
@@ -118,7 +122,7 @@ theorem loopCircleProjection_fibre (z : loopCircleBase) :
     change (loopCircleBundle (loopCircleBundle.symm (z, θ))).1 = z
     exact congrArg Prod.fst (loopCircleBundle.apply_symm_apply (z, θ))
 
-private def baseInclusion : PartialDiffeomorph (𝓡 2) (𝓡 2)
+def baseInclusion : PartialDiffeomorph (𝓡 2) (𝓡 2)
     loopCircleBase (EuclideanSpace ℝ (Fin 2)) ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
     loopCircleBase loopCircleBase_nonempty

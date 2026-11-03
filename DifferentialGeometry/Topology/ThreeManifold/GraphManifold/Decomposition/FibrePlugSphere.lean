@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlug
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlug
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,13 +21,13 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-private instance plugInteriorBoundaryless (W : CompactCarrier.{u}) :
+instance plugInteriorBoundaryless (W : CompactCarrier.{u}) :
     BoundarylessManifold W.model W.interior where
   isInteriorPoint' x := W.model.isInteriorPoint_iff_isInteriorPoint_val.mpr x.property
 
 def boundedSplitInterior (W : CompactCarrier.{u}) : Type u := W.interior
 
-private instance plugInteriorTopology (W : CompactCarrier.{u}) :
+instance plugInteriorTopology (W : CompactCarrier.{u}) :
     TopologicalSpace (boundedSplitInterior W) := inferInstanceAs (TopologicalSpace W.interior)
 
 instance boundedSplitInteriorCharts (W : CompactCarrier.{u}) :
@@ -45,7 +51,7 @@ private theorem boundedSplitInteriorVal_local (W : CompactCarrier.{u}) :
   exact ((plugInteriorIdentity W).symm.isLocalDiffeomorph x).comp _ _
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val W.interior _)
 
-private def plugInteriorClamp {W : CompactCarrier.{u}} (a : W.interior)
+def plugInteriorClamp {W : CompactCarrier.{u}} (a : W.interior)
     (x : W.Carrier) : boundedSplitInterior W := by
   classical
   exact if hx : x ∈ W.interior then ⟨x, hx⟩ else a
@@ -57,7 +63,7 @@ private theorem plugInteriorClamp_val {W : CompactCarrier.{u}} (a : W.interior)
   change (if hz : x ∈ W.interior then (⟨x, hz⟩ : W.interior) else a).val = x
   rw [dite_eq_left hx]
 
-private theorem plugInteriorClamp_local
+theorem plugInteriorClamp_local
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ V H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -79,19 +85,19 @@ private theorem plugInteriorClamp_local
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool}
 
-private def plugSolid (h : E.IsSplitSeam j b) : ℂ × Circle → W.Carrier :=
+def plugSolid (h : E.IsSplitSeam j b) : ℂ × Circle → W.Carrier :=
   E.toTorus.pieceChart (E.seamPiece j b) (discPlanarBase 1) (E.splitData h).ΘV clampDisc
 
-private def plugHost (h : E.IsSplitSeam j b) : ℂ × Circle → W.Carrier :=
+def plugHost (h : E.IsSplitSeam j b) : ℂ × Circle → W.Carrier :=
   E.toTorus.pieceChart (E.hostPiece j b) pantsPlanarBase (E.splitData h).ΘH clampPants
 
-private def plugSeam (j : Fin E.toTorus.pairing.count) (b : Bool) (q : Torus × ℝ) :
+def plugSeam (j : Fin E.toTorus.pairing.count) (b : Bool) (q : Torus × ℝ) :
     W.Carrier := E.toTorus.seam j (E.seamCoord j b q)
 
-private def plugHostSide (h : E.IsSplitSeam j b) : Fin 3 :=
+def plugHostSide (h : E.IsSplitSeam j b) : Fin 3 :=
   (E.standardPort (E.hostPiece j b) h.2.1).symm ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩
 
-private theorem plugCross_zero (h : E.IsSplitSeam j b) :
+theorem plugCross_zero (h : E.IsSplitSeam j b) :
     (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = 0 := by
   have h0 := h.2.2
   rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
@@ -103,7 +109,7 @@ private theorem plugSeam_zero (j : Fin E.toTorus.pairing.count) (b : Bool) (t : 
   rw [plugSeam, seamCoord_apply, neg_zero]
   exact (E.cutMap_sideCollar_eq_seam j b t 0 le_rfl zero_lt_one).symm
 
-private theorem plugSeam_local (j : Fin E.toTorus.pairing.count) (b : Bool) {q : Torus × ℝ}
+theorem plugSeam_local (j : Fin E.toTorus.pairing.count) (b : Bool) {q : Torus × ℝ}
     (hq : |q.2| < 1) :
     IsLocalDiffeomorphAt signedCollarModel W.model ∞ (E.plugSeam j b) q := by
   have hmem : E.seamCoord j b q ∈ (E.toTorus.seam j).source := by
@@ -113,7 +119,7 @@ private theorem plugSeam_local (j : Fin E.toTorus.pairing.count) (b : Bool) {q :
   exact ((E.seamCoord j b).isLocalDiffeomorph q).comp _ _
     ((E.toTorus.seam j).isLocalDiffeomorphAt _ _ ∞ hmem)
 
-private theorem plugSeam_inj (j : Fin E.toTorus.pairing.count) (b : Bool) {t t' : Torus}
+theorem plugSeam_inj (j : Fin E.toTorus.pairing.count) (b : Bool) {t t' : Torus}
     (h : E.plugSeam j b (t, 0) = E.plugSeam j b (t', 0)) : t = t' := by
   have hmem : ∀ x : Torus, E.seamCoord j b (x, 0) ∈ (E.toTorus.seam j).source := by
     intro x
@@ -134,7 +140,7 @@ private theorem plugPort_host (h : E.IsSplitSeam j b) :
       ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ :=
   Equiv.apply_symm_apply _ _
 
-private theorem plugSeam_neg (h : E.IsSplitSeam j b) (t : Torus) {r : ℝ}
+theorem plugSeam_neg (h : E.IsSplitSeam j b) (t : Torus) {r : ℝ}
     (hr : -min ((E.splitData h).δ / 2) (1 / 2) < r) (hr0 : r < 0) :
     E.plugSeam j b (t, r) = E.plugSolid h ((3 + 3 * r / 2 : ℝ) • (t.1 : ℂ), t.2) := by
   have hδ := (E.splitData h).hδ
@@ -159,7 +165,7 @@ private theorem plugSeam_neg (h : E.IsSplitSeam j b) (t : Torus) {r : ℝ}
   congr 4
   ring_nf
 
-private theorem plugSeam_pos (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) (t : Torus) {r : ℝ}
+theorem plugSeam_pos (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) (t : Torus) {r : ℝ}
     (hr0 : 0 < r) (hr : r < min ((E.splitData h).δ / 2) (1 / 2)) :
     E.plugSeam j b (t, r) = E.plugHost h (planarCollarFormula 3 (E.plugHostSide h)
       (((t.2 ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1 : Circle) : ℂ), r),
@@ -191,22 +197,22 @@ private theorem plugSeam_pos (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) (
   rw [pantsCollar_eq _ hr0.le hs1, hcross]
   rfl
 
-private theorem plugHost_local (h : E.IsSplitSeam j b) {q : ℂ × Circle}
+theorem plugHost_local (h : E.IsSplitSeam j b) {q : ℂ × Circle}
     (hq : q.1 ∈ SplitTube.pantsInterior) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model ∞ (E.plugHost h) q :=
   E.toTorus.isLocalDiffeomorphAt_pieceChart _ _ _ _ (isLocalDiffeomorphAt_clampPants hq)
 
-private theorem plugSolid_local (h : E.IsSplitSeam j b) {q : ℂ × Circle} (hq : ‖q.1‖ < 3) :
+theorem plugSolid_local (h : E.IsSplitSeam j b) {q : ℂ × Circle} (hq : ‖q.1‖ < 3) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) W.model ∞ (E.plugSolid h) q :=
   E.toTorus.isLocalDiffeomorphAt_pieceChart _ _ _ _ (isLocalDiffeomorphAt_clampDisc hq)
 
-private theorem plugInteriorClamp_eq_of_mem (a : W.interior) {x y : W.Carrier}
+theorem plugInteriorClamp_eq_of_mem (a : W.interior) {x y : W.Carrier}
     (hx : x ∈ W.interior) (hy : y ∈ W.interior)
     (heq : plugInteriorClamp a x = plugInteriorClamp a y) : x = y := by
   have he := congrArg (boundedSplitInteriorVal W) heq
   rwa [plugInteriorClamp_val a hx, plugInteriorClamp_val a hy] at he
 
-private theorem plugInterior_mem_of_local
+theorem plugInterior_mem_of_local
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ V H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -214,7 +220,7 @@ private theorem plugInterior_mem_of_local
     (hf : IsLocalDiffeomorphAt I W.model ∞ f x) : f x ∈ W.interior :=
   (hf.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
 
-private def plugFallback (h : E.IsSplitSeam j b) : W.interior :=
+def plugFallback (h : E.IsSplitSeam j b) : W.interior :=
   ⟨E.plugSolid h (0, 1), plugInterior_mem_of_local _
     (E.plugSolid_local h (q := (0, 1)) (by simp))⟩
 

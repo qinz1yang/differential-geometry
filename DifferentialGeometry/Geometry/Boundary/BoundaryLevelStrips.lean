@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Boundary.UniformGradientFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
-import DifferentialGeometry.Topology.Manifold.FlowInjectivity
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Boundary.UniformGradientFlow
+public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
+public import DifferentialGeometry.Topology.Manifold.FlowInjectivity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

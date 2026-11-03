@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Global
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Global
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
+
+@[expose] public section
 
 noncomputable section
 

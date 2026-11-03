@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchScaling
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

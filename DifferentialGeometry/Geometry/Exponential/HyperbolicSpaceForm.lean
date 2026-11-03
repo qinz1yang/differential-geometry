@@ -1,7 +1,39 @@
-import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.LocalIsometry.Covering
-import DifferentialGeometry.Topology.Covering.SimplyConnected
+module
+
+public import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry.Covering
+public import DifferentialGeometry.Topology.Covering.SimplyConnected
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 noncomputable section
 
@@ -53,10 +85,11 @@ def hyperbolicComparisonIsometryEquiv (g : SmoothRiemannianMetric I M)
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let Φ : Hyperboloid E ≃ₘ⟮𝓘(ℝ, E), I⟯ M := hcover.diffeomorphSc hlocal
+  have hΦ : ⇑Φ = F := IsCoveringMap.coe_diffeomorph_sc hcover hlocal
   have hpull : Diffeomorph.pullbackMetricCross g Φ = Hyperboloid.riemannianMetric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [Diffeomorph.pullbackMetricCross_inner, hΦ]
     exact hyperbolicComparison_inner g hg p hR i x v w
   refine { toEquiv := Φ.toEquiv, isometry_toFun := ?_ }
   intro x y

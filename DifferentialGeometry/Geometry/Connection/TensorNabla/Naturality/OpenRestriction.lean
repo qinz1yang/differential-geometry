@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+module
+
+public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+
+@[expose] public section
 
 set_option autoImplicit false
 

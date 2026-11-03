@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+
+@[expose] public section
 
 set_option autoImplicit false
 

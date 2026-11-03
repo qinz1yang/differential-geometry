@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleCutFactsFromBundles
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SubmersionRestriction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleCutFactsFromBundles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SubmersionRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

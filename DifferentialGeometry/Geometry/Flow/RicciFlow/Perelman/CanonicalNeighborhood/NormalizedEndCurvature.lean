@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedCurvatureWindows
-import DifferentialGeometry.Topology.MetricSpace.CompactBall
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedCurvatureWindows
+public import DifferentialGeometry.Topology.MetricSpace.CompactBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -93,7 +95,7 @@ private theorem eventually_source_ball_capture_near_completion_endpoint
         congr 1
         ring
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
+local instance NormalizedEndCurvature.pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
     RegularSpace L.M := by
   let _ : EMetricSpace L.M := L.emetricSpace
   infer_instance

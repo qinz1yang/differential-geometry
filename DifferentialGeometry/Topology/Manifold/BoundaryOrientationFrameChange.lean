@@ -1,7 +1,12 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
+public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation.Split
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

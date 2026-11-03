@@ -1,9 +1,13 @@
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.MetricSpace.PartitionOfUnity
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+
+@[expose] public section
 
 open Set Topology
 

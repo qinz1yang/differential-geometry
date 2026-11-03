@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,12 +25,12 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-private def bivectorOrderEmbedding3 (i : Fin 3) : Fin 2 ↪o Fin 3 :=
+def bivectorOrderEmbedding3 (i : Fin 3) : Fin 2 ↪o Fin 3 :=
   if i = 0 then Fin.castSuccOrderEmb
   else if i = 1 then Fin.succAboveOrderEmb (1 : Fin 3)
   else Fin.succOrderEmb 2
 
-private def bivectorOrderEquiv3 : Fin 3 ≃ (Fin 2 ↪o Fin 3) :=
+def bivectorOrderEquiv3 : Fin 3 ≃ (Fin 2 ↪o Fin 3) :=
   Equiv.ofBijective bivectorOrderEmbedding3 (by
     rw [Fintype.bijective_iff_injective_and_card]
     constructor

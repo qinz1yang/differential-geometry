@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
-import DifferentialGeometry.Analysis.Calculus.RightSlope
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+public import DifferentialGeometry.Analysis.Calculus.RightSlope
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 open Set Topology
 

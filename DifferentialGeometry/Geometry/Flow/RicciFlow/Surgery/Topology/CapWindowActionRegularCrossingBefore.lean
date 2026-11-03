@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SliverForwardComparison
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityClosure
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SliverForwardComparison
+public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityClosure
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -275,8 +279,7 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_nonregular_node_of_deriv
     (hf.trans i.castSucc_lt_succ.le) hbirth v hv hvE hlower hstart.le
     alpha halpha hint hscalar hterminal hnode z hbirthLabel
 
-open private exists_contMDiff_family_action_lt from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_contMDiff_family_action_lt)
 
 theorem exists_uniform_regularCrossing_of_sum_stageRegularizedAction_lt_of_derivative_before
     (A B E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)

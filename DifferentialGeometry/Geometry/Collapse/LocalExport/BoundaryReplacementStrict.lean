@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementWitnessApplications
-import DifferentialGeometry.Analysis.Calculus.LocalComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementWitnessApplications
+public import DifferentialGeometry.Analysis.Calculus.LocalComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

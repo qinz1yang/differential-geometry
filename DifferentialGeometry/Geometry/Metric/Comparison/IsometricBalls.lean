@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+@[expose] public section
 
 noncomputable section
 

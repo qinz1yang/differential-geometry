@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
+module
+
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.BoundaryDensity
-import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
-import DifferentialGeometry.Geometry.Boundary.SurfaceMeasure
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.BoundaryDensity
+public import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
+public import DifferentialGeometry.Geometry.Boundary.SurfaceMeasure
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,11 +25,11 @@ local notation "K" => HasSmoothBoundary.boundaryModel J
 local notation "HB" => HasSmoothBoundary.boundaryModelH J
 
 private local instance : Nonempty HB := ⟨(0 : EuclideanSpace Real (Fin n))⟩
-private local instance euclideanMeasurableSpace (i : Type*) :
+local instance SurfaceFlux.euclideanMeasurableSpace (i : Type*) :
     MeasurableSpace (EuclideanSpace Real i) := borel _
-private local instance euclideanBorelSpace (i : Type*) :
+local instance SurfaceFlux.euclideanBorelSpace (i : Type*) :
     BorelSpace (EuclideanSpace Real i) := ⟨rfl⟩
-private local instance : MeasurableSpace (BoundaryManifold J M) := borel _
+local instance instMeasurableSpaceSurfaceFlux : MeasurableSpace (BoundaryManifold J M) := borel _
 private local instance : BorelSpace (BoundaryManifold J M) := ⟨rfl⟩
 
 theorem integral_surfaceMeasure_flux_eq_integral_chart_density

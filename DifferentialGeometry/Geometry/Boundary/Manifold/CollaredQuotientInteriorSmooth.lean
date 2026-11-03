@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientInteriorAtlas
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientInteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -20,18 +24,18 @@ variable {ι : Type v} [Finite ι]
 
 namespace CollaredGluing
 
-private def intrinsicInteriorOpen (I : ModelWithCorners ℝ E H) (X : Type u)
+def intrinsicInteriorOpen (I : ModelWithCorners ℝ E H) (X : Type u)
     [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] :
     TopologicalSpace.Opens X :=
   DifferentialGeometry.Manifold.intrinsicInterior I ∞ (by norm_num)
 
-private noncomputable def intrinsicInteriorHomeomorph (I : ModelWithCorners ℝ E H) (X : Type u)
+noncomputable def intrinsicInteriorHomeomorph (I : ModelWithCorners ℝ E H) (X : Type u)
     [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] :
     ↥(I.interior X) ≃ₜ intrinsicInteriorOpen I X :=
   Homeomorph.setCongr (by rfl)
 
 @[instance_reducible]
-private noncomputable def intrinsicInteriorChartedSpace (I : ModelWithCorners ℝ E H)
+noncomputable def intrinsicInteriorChartedSpace (I : ModelWithCorners ℝ E H)
     (X : Type u) [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] :
     ChartedSpace E ↥(I.interior X) := by
   let _ : BoundarylessManifold I (intrinsicInteriorOpen I X) :=

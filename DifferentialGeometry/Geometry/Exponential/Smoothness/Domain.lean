@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Geometry.Exponential.Radial
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Geometry.Exponential.Radial
+
+@[expose] public section
 
 noncomputable section
 

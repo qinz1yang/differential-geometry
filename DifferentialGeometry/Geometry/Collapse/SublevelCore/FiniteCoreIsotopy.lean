@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.Comparison.CoreEnclosure
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Metric.Comparison.CoreEnclosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

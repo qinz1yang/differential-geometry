@@ -1,7 +1,11 @@
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.UnitInterval
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace Metric
 

@@ -1,8 +1,12 @@
-import Mathlib.Topology.Covering.Basic
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

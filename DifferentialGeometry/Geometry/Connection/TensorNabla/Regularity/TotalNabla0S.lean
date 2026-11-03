@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.BumpFunction
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

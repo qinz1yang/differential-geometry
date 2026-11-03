@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.BoundarySphereFilling
-import DifferentialGeometry.Topology.Simplex.TetrahedronFill
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundarySphereFilling
+public import DifferentialGeometry.Topology.Simplex.TetrahedronFill
+
+@[expose] public section
 
 noncomputable section
 

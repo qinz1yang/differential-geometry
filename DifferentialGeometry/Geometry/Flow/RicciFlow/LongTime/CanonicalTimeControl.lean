@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalAncientSolutionExclusion
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalAncientSolutionExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFaceDiskCounts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFaceDiskCounts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

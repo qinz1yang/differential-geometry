@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
-import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
-import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
+public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

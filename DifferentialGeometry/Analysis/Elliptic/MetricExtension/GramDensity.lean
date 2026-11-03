@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+
+@[expose] public section
 
 noncomputable section
 

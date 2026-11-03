@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.EulerUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldCapping
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldCapping
+
+@[expose] public section
 
 open Set
 

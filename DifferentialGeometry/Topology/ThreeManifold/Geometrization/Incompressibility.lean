@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+module
+
+public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

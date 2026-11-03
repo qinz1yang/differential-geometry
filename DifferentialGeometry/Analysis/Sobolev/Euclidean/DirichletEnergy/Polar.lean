@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+module
+
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+
+@[expose] public section
 
 noncomputable section
 

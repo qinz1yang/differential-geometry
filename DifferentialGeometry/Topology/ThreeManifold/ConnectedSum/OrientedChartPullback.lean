@@ -1,5 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
-import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
+public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open Set Metric Manifold Filter
 open scoped ContDiff Manifold Topology

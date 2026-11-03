@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,15 +17,15 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
+abbrev ScalarLowerBound.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ScalarLowerBound.Cap := {x : ScalarLowerBound.E3 // ‖x‖ ≤ transitionEnd}
+local instance ScalarLowerBound.instChartedSpaceE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace ScalarLowerBound.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance ScalarLowerBound.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
-private local instance (U : Opens E3) : SigmaCompactSpace U :=
+private local instance (U : Opens ScalarLowerBound.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
@@ -31,7 +37,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem CanonicalStaticInsertionWitness.cap_scalar_eq_modelWindowPullback
     (d : normalizedDatum g x₀ δ k) (w : CanonicalStaticInsertionWitness d A hA D m η)
-    {R : ℝ} (hfit : R ≤ transitionEnd + δ⁻¹) (x : Cap) (hx : ‖x.val‖ < R) :
+    {R : ℝ} (hfit : R ≤ transitionEnd + δ⁻¹) (x : ScalarLowerBound.Cap) (hx : ‖x.val‖ < R) :
     metricScalarAt w.data.outMetric (w.data.capMap x) = metricScalarAt g x₀ *
       metricScalarAt
         (modelWindowPullback (inv_pos.mpr d.precision_pos) hfit
@@ -55,13 +61,13 @@ end DifferentialGeometry.RicciFlow.StandardCap
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace E3 (InsertionQuotient hB) :=
+local instance instChartedSpaceScalarLowerBound {B : ℝ} {hB : 0 < B} : ChartedSpace ScalarLowerBound.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance instIsManifoldScalarLowerBound {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
-private local instance (U : Opens E3) : SigmaCompactSpace U :=
+private local instance (U : Opens ScalarLowerBound.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
@@ -79,10 +85,10 @@ theorem exists_canonicalStaticInsertionWitness_cap_scalar_lower_bound (A : ℝ) 
   let U := modelWindow (transitionEnd + 1 + 1)
   let K : Set U := {x | ‖x.val‖ ≤ transitionEnd}
   have hK : IsCompact K := by
-    have hcompact : IsCompact {x : E3 | ‖x‖ ≤ transitionEnd} := by
+    have hcompact : IsCompact {x : ScalarLowerBound.E3 | ‖x‖ ≤ transitionEnd} := by
       simpa only [Metric.closedBall, dist_zero_right] using
-        isCompact_closedBall (0 : E3) transitionEnd
-    let j : {x : E3 // ‖x‖ ≤ transitionEnd} → U := fun x =>
+        isCompact_closedBall (0 : ScalarLowerBound.E3) transitionEnd
+    let j : {x : ScalarLowerBound.E3 // ‖x‖ ≤ transitionEnd} → U := fun x =>
       ⟨x.val, by change ‖x.val‖ < transitionEnd + 1 + 1; linarith [x.property]⟩
     have hj : Continuous j := continuous_subtype_val.subtype_mk _
     have himage : range j = K := by
@@ -93,7 +99,7 @@ theorem exists_canonicalStaticInsertionWitness_cap_scalar_lower_bound (A : ℝ) 
       · intro hx
         exact ⟨⟨x.val, hx⟩, Subtype.ext rfl⟩
     rw [← himage]
-    let : CompactSpace {x : E3 // ‖x‖ ≤ transitionEnd} := isCompact_iff_compactSpace.mp hcompact
+    let : CompactSpace {x : ScalarLowerBound.E3 // ‖x‖ ≤ transitionEnd} := isCompact_iff_compactSpace.mp hcompact
     exact isCompact_range hj
   have hlower : ∀ x ∈ K, 1 ≤ metricScalarAt (metric.restrictOpen U) x := by
     intro x _

@@ -1,36 +1,27 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.LpInclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+module
 
-open private
-  circleFirstJet
-  circle_firstJetHs_normalized
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circle_firstJetHs_normalized from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+import all Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 
-open private ScalarVectorTimeCoefficients.diffusion ScalarVectorTimeCoefficients.diffusion_eval ScalarVectorTimeCoefficients.radius ScalarVectorTimeCoefficients.radius_pos ScalarVectorTimeCoefficients.range_mem ScalarVectorTimeCoefficients.reaction ScalarVectorTimeCoefficients.reaction_eval from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+@[expose] public section
 
-open private coordinateMultiplication CircleHsPi circleHsPiInclusion extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_apply circleHsPiCongr_inclusion from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  geometric_coefficients_contDiffOn
-  ambientCoordinateCc
-  ambientSobolev
-  ScalarVectorTimeCoefficients
-  ambientCoefficients from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-open private
-  scalarVectorTimeCoefficients_diffusion_higher_order
-  scalarVectorTimeCoefficients_reaction_higher_order
-  ambientFirstJet_eq_initialJet
-  ambientFirstJet_eq_higher_initialJet
-  scalarVectorTimeCoefficients_continuousOn_h2 from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
-open private parameterNormalizeZero parameterPrincipalLow ambientParameterDerivativeControl ambientDiffusionProjection ambientParameterDerivativeLiftAtRadius ambient_h2_coefficient_contraction ambientH2CoefficientsAtState ambient_parameterDerivative_forcing_lift_at_small_state ambientCappedSobolevSolutionSpec parameterDerivativeForcingFieldLift ambientSobolevSolutionFacts ambient_parameterDerivative_lift_of_solution_facts ambient_fourth_order_lift_of_parameterDerivative_lift scalarVectorClassicalTimeEquation ambient_firstJet_mem_of_sobolev_solution_facts ambient_classical_time_equation_of_parameterDerivative_lift ambient_chart_equation_of_parameterDerivative_lift ambient_original_forcing_higher_equation from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
+open DifferentialGeometry.Analysis.Parabolic (circleFirstJet circle_firstJetHs_normalized)
+
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (diffusion diffusion_eval radius radius_pos range_mem reaction reaction_eval)
+
+open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_apply circleHsPiCongr_inclusion)
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (geometric_coefficients_contDiffOn)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoordinateCc ambientSobolev ScalarVectorTimeCoefficients ambientCoefficients)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (scalarVectorTimeCoefficients_diffusion_higher_order scalarVectorTimeCoefficients_reaction_higher_order ambientFirstJet_eq_initialJet ambientFirstJet_eq_higher_initialJet scalarVectorTimeCoefficients_continuousOn_h2)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterNormalizeZero parameterPrincipalLow ambientParameterDerivativeControl ambientDiffusionProjection ambientParameterDerivativeLiftAtRadius ambient_h2_coefficient_contraction ambientH2CoefficientsAtState ambient_parameterDerivative_forcing_lift_at_small_state ambientCappedSobolevSolutionSpec parameterDerivativeForcingFieldLift ambientSobolevSolutionFacts ambient_parameterDerivative_lift_of_solution_facts ambient_fourth_order_lift_of_parameterDerivative_lift scalarVectorClassicalTimeEquation ambient_firstJet_mem_of_sobolev_solution_facts ambient_classical_time_equation_of_parameterDerivative_lift ambient_chart_equation_of_parameterDerivative_lift ambient_original_forcing_higher_equation)
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -1114,12 +1105,12 @@ private theorem ambient_coefficients_successor_order
         (fun t => P (Q (aHigh t))) =ᵐ[timeMeasure T] a₂ ∧
         (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P)
           (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => Q) (bHigh t))) =ᵐ[timeMeasure T] b₂ := by
-  intro C g₀ K E L J A P Q T hT Z W hW hWZ hbound a₂ b₂ ha₂ hb₂
-  let f₀ := ambientSobolev c₀ (g 0) e he (((k + 1 + 2 : ℕ) : ℝ) + 1)
-  obtain ⟨hS, hF, hReaction⟩ := geometric_coefficients_contDiffOn hG β
-  exact scalarVectorTimeCoefficients_successor_order g₀ _ _ _ _ C hF hReaction hS k f₀
+  have hsmooth := geometric_coefficients_contDiffOn hG β
+  exact scalarVectorTimeCoefficients_successor_order (c₀.pullbackMetric (g 0)) _ _ _ _
+    (ambientCoefficients c₀ g ht he hr hEU hleft β hG)
+    hsmooth.2.1 hsmooth.2.2 hsmooth.1 k
+    (ambientSobolev c₀ (g 0) e he (((k + 1 + 2 : ℕ) : ℝ) + 1))
     (ambientFirstJet_eq_higher_initialJet c₀ (g 0) he (k + 1))
-    T hT Z W hW hWZ hbound a₂ b₂ ha₂ hb₂
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
@@ -1621,6 +1612,422 @@ private theorem ambient_original_forcing_successor_order
   dsimp only [g₀, VN, aN, bN, N₂, N₂V, N₄, JN]
   exact hresult
 
+private theorem circle_sobolev_successor_projections
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (k : ℕ) (T : ℝ)
+    (W₃ : ℝ → CircleHsPi g₀ (Fin n) 3)
+    (W : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 3))
+    (V : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 4)) T)
+    (U₂ : timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℝ) + 2)) T) :
+    let P := circleHsPiInclusion g₀ (Fin n)
+      (by have hk := Nat.cast_nonneg (α := ℝ) k
+          linarith only [hk] : (3 : ℝ) ≤ (k : ℝ) + 3)
+    let Q := circleHsPiInclusion g₀ (Fin n)
+      (by have hk := Nat.cast_nonneg (α := ℝ) k
+          linarith only [hk] : (2 : ℝ) + 2 ≤ (k : ℝ) + 4)
+    let R := circleHsPiInclusion g₀ (Fin n)
+      (by linarith only : (k : ℝ) + 3 ≤ (k : ℝ) + 4)
+    let S := circleHsPiInclusion g₀ (Fin n)
+      (by linarith only : (k : ℝ) + 4 ≤ (k : ℝ) + 5)
+    (∀ t ∈ Icc 0 T, P (W t) = W₃ t) →
+    Q.compLpL 2 (timeMeasure T) V = U₂ →
+    (∃ (Wnew : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 4))
+      (Vnew : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 5)) T),
+      ContinuousOn Wnew (Icc 0 T) ∧
+      (∀ t ∈ Icc 0 T, R (Wnew t) = W t) ∧
+      S.compLpL 2 (timeMeasure T) Vnew = V ∧
+      Wnew =ᵐ[timeMeasure T] (fun t => S (Vnew t))) →
+    ∃ (Wnew : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 4))
+      (Vnew : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 5)) T),
+      ContinuousOn Wnew (Icc 0 T) ∧
+      (∀ t ∈ Icc 0 T, R (Wnew t) = W t) ∧
+      S.compLpL 2 (timeMeasure T) Vnew = V ∧
+      (Wnew =ᵐ[timeMeasure T] (fun t => S (Vnew t))) ∧
+      (∀ t ∈ Icc 0 T, circleHsPiInclusion g₀ (Fin n)
+        (by have hk := Nat.cast_nonneg (α := ℝ) k
+            linarith only [hk] : (3 : ℝ) ≤ (k : ℝ) + 4) (Wnew t) = W₃ t) ∧
+      (circleHsPiInclusion g₀ (Fin n)
+        (by have hk := Nat.cast_nonneg (α := ℝ) k
+            linarith only [hk] : (2 : ℝ) + 2 ≤ (k : ℝ) + 5)).compLpL
+              2 (timeMeasure T) Vnew = U₂ := by
+  intro P Q R S hWP hVQ hnew
+  obtain ⟨Wnew, Vnew, hnewFacts⟩ := hnew
+  have hWnewW := hnewFacts.2.1
+  have hVnewV := hnewFacts.2.2.1
+  refine ⟨Wnew, Vnew, hnewFacts.1, hWnewW, hVnewV, hnewFacts.2.2.2, ?_, ?_⟩
+  · intro t htt
+    have hh := (congrArg P (hWnewW t htt)).trans (hWP t htt)
+    refine Eq.trans ?_ hh
+    apply PiLp.ext
+    intro i
+    apply TensorHs.ext
+    rfl
+  · apply Lp.ext
+    have hS := S.coeFn_compLpL Vnew
+    rw [hVnewV] at hS
+    have hQ := Q.coeFn_compLpL V
+    rw [hVQ] at hQ
+    let Rbase := circleHsPiInclusion g₀ (Fin n)
+      (by have hk := Nat.cast_nonneg (α := ℝ) k
+          linarith only [hk] : (2 : ℝ) + 2 ≤ (k : ℝ) + 5)
+    filter_upwards [Rbase.coeFn_compLpL Vnew, hS, hQ] with t hr hs hq
+    rw [hr, hq, hs]
+    apply PiLp.ext
+    intro i
+    apply TensorHs.ext
+    rfl
+
+private theorem circle_sobolev_pde_baseline_congr
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (k : ℕ) (T : ℝ)
+    (VN : timeL2 (CircleHsPi g₀ (Fin n) (((k + 2 : ℕ) : ℝ) + 2)) T)
+    (Fm : timeL2 (CircleHsPi g₀ (Fin n) ((k + 2 : ℕ) : ℝ)) T)
+    (aN : ℝ → TensorHs g₀ 0 0 ((k + 2 : ℕ) : ℝ))
+    (bN : ℝ → CircleHsPi g₀ (Fin n) ((k + 2 : ℕ) : ℝ))
+    (fLow : CircleHsPi g₀ (Fin n) (((k + 2 : ℕ) : ℝ) + 2))
+    (fHigh : CircleHsPi g₀ (Fin n) (((k + 3 : ℕ) : ℝ) + 2)) :
+    let Pb := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by push_cast; linarith only :
+        ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
+    (∀ i : Fin n, Pb (fHigh i) = fLow i) →
+    (∀ᵐ t ∂timeMeasure T, ∀ i : Fin n,
+      tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((k + 2 : ℕ) : ℝ)
+          (VN t i) + Fm t i =
+        scalarHsMul g₀ (k + 2) (by simp) (aN t)
+          (AddCircle.parameterSecondDerivativeHs g₀ (k + 2)
+            (fLow i + VN t i)) + bN t i) →
+    ∀ᵐ t ∂timeMeasure T, ∀ i : Fin n,
+      tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((k + 2 : ℕ) : ℝ)
+          (VN t i) + Fm t i =
+        scalarHsMul g₀ (k + 2) (by simp) (aN t)
+          (AddCircle.parameterSecondDerivativeHs g₀ (k + 2)
+            (Pb (fHigh i) + VN t i)) + bN t i := by
+  intro Pb hbaseline hPDE
+  filter_upwards [hPDE] with t ht
+  intro i
+  rw [hbaseline]
+  exact ht i
+
+private theorem circle_sobolev_successor_of_baseline_projection
+    {n : ℕ}
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (k : ℕ) {T : ℝ} (hT : 0 < T)
+    (Fm : timeL2 (CircleHsPi g₀ (Fin n) ((k + 2 : ℕ) : ℝ)) T)
+    (fLow : CircleHsPi g₀ (Fin n) (((k + 2 : ℕ) : ℝ) + 2))
+    (fHigh : CircleHsPi g₀ (Fin n) (((k + 3 : ℕ) : ℝ) + 2))
+    (W₃ : ℝ → CircleHsPi g₀ (Fin n) 3)
+    (U₂ : timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℝ) + 2)) T)
+    (W : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 3))
+    (V : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 4)) T)
+    (a : ℝ → TensorHs g₀ 0 0 ((k : ℝ) + 2))
+    (b : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 2))
+    (aHigh : timeL2 (TensorHs g₀ 0 0 ((k : ℝ) + 3)) T)
+    (bHigh : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 3)) T)
+    (a₂ : ℝ → TensorHs g₀ 0 0 2) (C2h C2l : ℝ≥0) :
+    let R := circleHsPiInclusion g₀ (Fin n)
+      (by linarith only : (k : ℝ) + 3 ≤ (k : ℝ) + 4)
+    let S := circleHsPiInclusion g₀ (Fin n)
+      (by linarith only : (k : ℝ) + 4 ≤ (k : ℝ) + 5)
+    let Ih := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by linarith only : (k : ℝ) + 2 ≤ (k : ℝ) + 3)
+    let Ia := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by have hk := Nat.cast_nonneg (α := ℝ) k
+          linarith only [hk] : (2 : ℝ) ≤ (k : ℝ) + 2)
+    let A₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by norm_num : (1 : ℝ) ≤ 2)
+    let E₁ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by norm_num : ((1 : ℕ) : ℝ) ≤ (1 : ℝ))
+    let N₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) ≤ (k : ℝ) + 2)
+    let N₂V := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => N₂)
+    let N₄ := circleHsPiInclusion g₀ (Fin n)
+      (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) + 2 ≤ (k : ℝ) + 4)
+    let VN := N₄.compLpL 2 (timeMeasure T) V
+    let aN := fun t => N₂ (a t)
+    let bN := fun t => N₂V (b t)
+    let Pb := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by push_cast; linarith only :
+        ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
+    let P₃ := circleHsPiInclusion g₀ (Fin n)
+      (by have hk := Nat.cast_nonneg (α := ℝ) k
+          linarith only [hk] : (3 : ℝ) ≤ (k : ℝ) + 3)
+    let Q₂ := circleHsPiInclusion g₀ (Fin n)
+      (by have hk := Nat.cast_nonneg (α := ℝ) k
+          linarith only [hk] : (2 : ℝ) + 2 ≤ (k : ℝ) + 4)
+    (∀ i : Fin n, Pb (fHigh i) = fLow i) →
+    (∀ t ∈ Icc 0 T, P₃ (W t) = W₃ t) →
+    Q₂.compLpL 2 (timeMeasure T) V = U₂ →
+    ContinuousOn W (Icc 0 T) →
+    W =ᵐ[timeMeasure T] (fun t => R (V t)) →
+    (fun t => Ih (aHigh t)) =ᵐ[timeMeasure T] a →
+    (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => Ih) (bHigh t))
+      =ᵐ[timeMeasure T] b →
+    (fun t => Ia (Ih (aHigh t))) =ᵐ[timeMeasure T] a₂ →
+    VN = maximalRegularityDuhamelVectorField hT 0 Fm →
+    (∀ᵐ t ∂timeMeasure T, ∀ i : Fin n,
+      tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((k + 2 : ℕ) : ℝ)
+          (VN t i) + Fm t i =
+        scalarHsMul g₀ (k + 2) (by simp) (aN t)
+          (AddCircle.parameterSecondDerivativeHs g₀ (k + 2)
+            (fLow i + VN t i)) + bN t i) →
+    (∀ᵐ t ∂timeMeasure T,
+      ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (E₁ (A₂ (a₂ t)))‖ ≤ C2h) →
+    (∀ᵐ t ∂timeMeasure T,
+      ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (A₂ (a₂ t)))‖ ≤ C2l) →
+    (C2h : ℝ) < 1 → (C2l : ℝ) < 1 →
+    ∃ (Wnew : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 4))
+      (Vnew : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 5)) T),
+      ContinuousOn Wnew (Icc 0 T) ∧
+      (∀ t ∈ Icc 0 T, R (Wnew t) = W t) ∧
+      S.compLpL 2 (timeMeasure T) Vnew = V ∧
+      (Wnew =ᵐ[timeMeasure T] (fun t => S (Vnew t))) ∧
+      (∀ t ∈ Icc 0 T, circleHsPiInclusion g₀ (Fin n)
+        (by have hk := Nat.cast_nonneg (α := ℝ) k
+            linarith only [hk] : (3 : ℝ) ≤ (k : ℝ) + 4) (Wnew t) = W₃ t) ∧
+      (circleHsPiInclusion g₀ (Fin n)
+        (by have hk := Nat.cast_nonneg (α := ℝ) k
+            linarith only [hk] : (2 : ℝ) + 2 ≤ (k : ℝ) + 5)).compLpL
+              2 (timeMeasure T) Vnew = U₂  := by
+  intro R S Ih Ia A₂ E₁ N₂ N₂V N₄ VN aN bN Pb P₃ Q₂ hbaseline hWP hVQ
+    hW hWV haHigh hbHigh haHigh₂ hVF hPDE hC2h hC2l hC2hlt hC2llt
+  apply circle_sobolev_successor_projections g₀ k T W₃ W V U₂ hWP hVQ
+  exact circle_sobolev_successor_of_principal_norm_lt_one g₀ k hT Fm fHigh W V
+    a b aHigh bHigh a₂ C2h C2l hW hWV haHigh hbHigh haHigh₂ hVF
+    (circle_sobolev_pde_baseline_congr g₀ k T VN Fm aN bN fLow fHigh hbaseline hPDE)
+    hC2h hC2l hC2hlt hC2llt
+
+private abbrev circleSuccessorCoefficientLifts
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
+    (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
+    (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
+    (u₀ : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1))
+    (C : ScalarVectorTimeCoefficients g₀ F G S u₀) (k : ℕ) : Prop :=
+    let K := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
+      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+        (by linarith only [Nat.cast_nonneg (α := ℝ) k] : (k : ℝ) + 3 ≤ (k : ℝ) + 4))
+    let E := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
+      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+        (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] : ((k + 2 : ℕ) : ℝ) + 1 ≤ (k : ℝ) + 3))
+    let L := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n ⊕ Fin n =>
+      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+        (by push_cast; have := Nat.cast_nonneg (α := ℝ) k; linarith only [Nat.cast_nonneg (α := ℝ) k] :
+          (1 : ℝ) ≤ ((k + 2 : ℕ) : ℝ)))
+    let J := L.comp ((AddCircle.firstJetHs g₀ (k + 2)).comp E)
+    let A := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by have := Nat.cast_nonneg (α := ℝ) k; linarith only [Nat.cast_nonneg (α := ℝ) k] : (1 : ℝ) ≤ (k : ℝ) + 2)
+    let P := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by have := Nat.cast_nonneg (α := ℝ) k
+          linarith only [Nat.cast_nonneg (α := ℝ) k] : (2 : ℝ) ≤ (k : ℝ) + 2)
+    let Q := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by linarith only [Nat.cast_nonneg (α := ℝ) k] : (k : ℝ) + 2 ≤ (k : ℝ) + 3)
+    ∀ T : ℝ, T ≤ (ScalarVectorTimeCoefficients.radius C) →
+      ∀ Z : timeL2
+        (PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 ((k : ℝ) + 4))) T,
+      ∀ W : ℝ → PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 ((k : ℝ) + 3)),
+      ContinuousOn W (Icc 0 T) →
+      W =ᵐ[timeMeasure T] (fun t => K (Z t)) →
+      (∀ t ∈ Icc 0 T, ‖J (W t)‖ ≤ (ScalarVectorTimeCoefficients.radius C)) →
+      ∀ (a₂ : ℝ → TensorHs g₀ 0 0 2)
+        (b₂ : ℝ → PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 2)),
+      (∀ t ∈ Icc 0 T, tensorHsInclusion (by norm_num : (1 : ℝ) ≤ 2) (a₂ t) =
+        extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+          (ScalarVectorTimeCoefficients.diffusion C) t (J (W t))) →
+      (∀ t ∈ Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
+        tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+          (by norm_num : (1 : ℝ) ≤ 2)) (b₂ t) =
+        extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+          (ScalarVectorTimeCoefficients.reaction C) t (J (W t))) →
+      ∃ (a : ℝ → TensorHs g₀ 0 0 ((k : ℝ) + 2))
+        (b : ℝ → PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 ((k : ℝ) + 2)))
+        (aHigh : timeL2 (TensorHs g₀ 0 0 ((k : ℝ) + 3)) T)
+        (bHigh : timeL2 (PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 ((k : ℝ) + 3))) T),
+        ContinuousOn a (Icc 0 T) ∧ ContinuousOn b (Icc 0 T) ∧
+        (∀ t ∈ Icc 0 T, A (a t) =
+          extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+            (ScalarVectorTimeCoefficients.diffusion C) t (J (W t))) ∧
+        (∀ t ∈ Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A) (b t) =
+          extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+            (ScalarVectorTimeCoefficients.reaction C) t (J (W t))) ∧
+        (∀ t ∈ Icc 0 T, P (a t) = a₂ t) ∧
+        (∀ t ∈ Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P) (b t) = b₂ t) ∧
+        (fun t => Q (aHigh t)) =ᵐ[timeMeasure T] a ∧
+        (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => Q) (bHigh t))
+          =ᵐ[timeMeasure T] b ∧
+        (fun t => P (Q (aHigh t))) =ᵐ[timeMeasure T] a₂ ∧
+        (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P)
+          (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => Q) (bHigh t))) =ᵐ[timeMeasure T] b₂
+
+private abbrev circleSuccessorForcingLifts
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (k : ℕ) {T : ℝ} (hT : 0 < T)
+    (f₂ : CircleHsPi g₀ (Fin n) ((2 : ℝ) + 2))
+    (fLow : CircleHsPi g₀ (Fin n) (((k + 2 : ℕ) : ℝ) + 2)) : Prop :=
+    ∀ (F₂ : timeL2 (CircleHsPi g₀ (Fin n) 2) T)
+      (a₂ : ℝ → TensorHs g₀ 0 0 2)
+      (b₂ : ℝ → CircleHsPi g₀ (Fin n) 2)
+      (V : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 4)) T)
+      (a : ℝ → TensorHs g₀ 0 0 ((k : ℝ) + 2))
+      (b : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 2)),
+      ContinuousOn a (Icc 0 T) → ContinuousOn b (Icc 0 T) →
+    let U₂ := maximalRegularityDuhamelVectorField hT 0 F₂
+    let P := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by have hk := Nat.cast_nonneg (α := ℝ) k
+          linarith only [Nat.cast_nonneg (α := ℝ) k] : (2 : ℝ) ≤ (k : ℝ) + 2)
+    let Q := circleHsPiInclusion g₀ (Fin n)
+      (by have hk := Nat.cast_nonneg (α := ℝ) k
+          linarith only [Nat.cast_nonneg (α := ℝ) k] : (2 : ℝ) + 2 ≤ (k : ℝ) + 4)
+    let N₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] : ((k + 2 : ℕ) : ℝ) ≤ (k : ℝ) + 2)
+    let N₂V := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => N₂)
+    let N₄ := circleHsPiInclusion g₀ (Fin n)
+      (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] : ((k + 2 : ℕ) : ℝ) + 2 ≤ (k : ℝ) + 4)
+    let VN := N₄.compLpL 2 (timeMeasure T) V
+    let aN := fun t => N₂ (a t)
+    let bN := fun t => N₂V (b t)
+    let JN := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by exact_mod_cast (show 2 ≤ k + 2 by omega) :
+        ((2 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ))
+    (∀ t ∈ Icc 0 T, P (a t) = a₂ t) →
+    (∀ t ∈ Icc 0 T,
+      ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P) (b t) = b₂ t) →
+    Q.compLpL 2 (timeMeasure T) V = U₂ →
+    (∀ᵐ t ∂timeMeasure T, ∀ i : Fin n,
+      tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) 2 (U₂ t i) + F₂ t i =
+        scalarHsMul g₀ 2 (by norm_num) (a₂ t)
+          (AddCircle.parameterSecondDerivativeHs g₀ 2
+            (f₂ i + U₂ t i)) + b₂ t i) →
+    ∃ Fm : timeL2 (CircleHsPi g₀ (Fin n) ((k + 2 : ℕ) : ℝ)) T,
+      (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => JN)).compLpL
+        2 (timeMeasure T) Fm = F₂ ∧
+      VN = maximalRegularityDuhamelVectorField hT 0 Fm ∧
+      ∀ᵐ t ∂timeMeasure T, ∀ i : Fin n,
+        tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((k + 2 : ℕ) : ℝ)
+            (VN t i) + Fm t i =
+          scalarHsMul g₀ (k + 2) (by simp) (aN t)
+            (AddCircle.parameterSecondDerivativeHs g₀ (k + 2)
+              (fLow i + VN t i)) +
+                bN t i
+
+private theorem circle_sobolev_regularity_successor_of_coefficient_lifts
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
+    (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
+    (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
+    (u₀ : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1))
+    (C : ScalarVectorTimeCoefficients g₀ F G S u₀)
+    (k : ℕ) {T : ℝ} (hT : 0 < T) (C2h C2l : ℝ≥0)
+    (f₂ : CircleHsPi g₀ (Fin n) ((2 : ℝ) + 2))
+    (fLow : CircleHsPi g₀ (Fin n) (((k + 2 : ℕ) : ℝ) + 2))
+    (fHigh : CircleHsPi g₀ (Fin n) (((k + 3 : ℕ) : ℝ) + 2))
+    (hbaseline : ∀ i : Fin n, tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
+        ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2) (fHigh i) = fLow i)
+    (hcoefficientProducer : circleSuccessorCoefficientLifts g₀ F G S u₀ C k)
+    (hforcingProducer : circleSuccessorForcingLifts g₀ k hT f₂ fLow) :
+    let J₃ := (circleFirstJet (ι := Fin n) g₀).comp
+      (circleHsPiInclusion g₀ (Fin n) (by norm_num : (1 : ℝ) + 1 ≤ 3))
+    let A₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0) (by norm_num : (1 : ℝ) ≤ 2)
+    let E₁ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by norm_num : ((1 : ℕ) : ℝ) ≤ (1 : ℝ))
+    let P := circleHsPiInclusion g₀ (Fin n)
+      (by have := Nat.cast_nonneg (α := ℝ) k; linarith only [Nat.cast_nonneg (α := ℝ) k] : (3 : ℝ) ≤ (k : ℝ) + 3)
+    let Q := circleHsPiInclusion g₀ (Fin n)
+      (by have := Nat.cast_nonneg (α := ℝ) k; linarith only [Nat.cast_nonneg (α := ℝ) k] : (2 : ℝ) + 2 ≤ (k : ℝ) + 4)
+    let R := circleHsPiInclusion g₀ (Fin n)
+      (by linarith only [Nat.cast_nonneg (α := ℝ) k] : (k : ℝ) + 3 ≤ (k : ℝ) + 4)
+    T ≤ (ScalarVectorTimeCoefficients.radius C) →
+    ∀ (F₂ : timeL2 (CircleHsPi g₀ (Fin n) 2) T)
+      (W₃ : ℝ → CircleHsPi g₀ (Fin n) 3)
+      (a₂ : ℝ → TensorHs g₀ 0 0 2)
+      (b₂ : ℝ → CircleHsPi g₀ (Fin n) 2),
+    let U₂ := maximalRegularityDuhamelVectorField hT 0 F₂
+    (∀ t ∈ Icc 0 T, ‖J₃ (W₃ t)‖ ≤ (ScalarVectorTimeCoefficients.radius C)) →
+    (∀ t ∈ Icc 0 T, A₂ (a₂ t) =
+      extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+        (ScalarVectorTimeCoefficients.diffusion C) t (J₃ (W₃ t))) →
+    (∀ t ∈ Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A₂) (b₂ t) =
+      extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+        (ScalarVectorTimeCoefficients.reaction C) t (J₃ (W₃ t))) →
+    (∀ᵐ t ∂timeMeasure T, ∀ i : Fin n,
+      tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) 2 (U₂ t i) + F₂ t i =
+        scalarHsMul g₀ 2 (by norm_num) (a₂ t)
+          (AddCircle.parameterSecondDerivativeHs g₀ 2
+            (f₂ i + U₂ t i)) + b₂ t i) →
+    (∀ᵐ t ∂timeMeasure T,
+      ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (E₁ (A₂ (a₂ t)))‖ ≤ C2h) →
+    (∀ᵐ t ∂timeMeasure T,
+      ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (A₂ (a₂ t)))‖ ≤ C2l) →
+    (C2h : ℝ) < 1 → (C2l : ℝ) < 1 →
+    ∀ (W : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 3))
+      (V : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 4)) T),
+    ContinuousOn W (Icc 0 T) →
+    (∀ t ∈ Icc 0 T, P (W t) = W₃ t) →
+    Q.compLpL 2 (timeMeasure T) V = U₂ →
+    W =ᵐ[timeMeasure T] (fun t => R (V t)) →
+    ∃ (Wnew : ℝ → CircleHsPi g₀ (Fin n) ((k : ℝ) + 4))
+      (Vnew : timeL2 (CircleHsPi g₀ (Fin n) ((k : ℝ) + 5)) T),
+      ContinuousOn Wnew (Icc 0 T) ∧
+      (∀ t ∈ Icc 0 T, R (Wnew t) = W t) ∧
+      (circleHsPiInclusion g₀ (Fin n)
+        (by linarith only [Nat.cast_nonneg (α := ℝ) k] : (k : ℝ) + 4 ≤ (k : ℝ) + 5)).compLpL
+          2 (timeMeasure T) Vnew = V ∧
+      Wnew =ᵐ[timeMeasure T] (fun t => circleHsPiInclusion g₀ (Fin n)
+        (by linarith only [Nat.cast_nonneg (α := ℝ) k] : (k : ℝ) + 4 ≤ (k : ℝ) + 5) (Vnew t)) ∧
+      (∀ t ∈ Icc 0 T, circleHsPiInclusion g₀ (Fin n)
+        (by have := Nat.cast_nonneg (α := ℝ) k; linarith only [Nat.cast_nonneg (α := ℝ) k] : (3 : ℝ) ≤ (k : ℝ) + 4)
+          (Wnew t) = W₃ t) ∧
+      (circleHsPiInclusion g₀ (Fin n)
+        (by have := Nat.cast_nonneg (α := ℝ) k; linarith only [Nat.cast_nonneg (α := ℝ) k] : (2 : ℝ) + 2 ≤ (k : ℝ) + 5)).compLpL
+          2 (timeMeasure T) Vnew = U₂ := by
+  intro J₃ A₂ E₁ P Q R hTC F₂ W₃ a₂ b₂ U₂ hJ₃ ha₂ hb₂ hPDE₂
+    hC2h hC2l hC2hlt hC2llt W V hW hWP hVQ hWV
+  have hjetTransfer := circle_firstJetHs_coefficients_of_projection g₀ k T
+    (ScalarVectorTimeCoefficients.radius C) W W₃ a₂ b₂
+    (fun t => extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+      (ScalarVectorTimeCoefficients.diffusion C) t)
+    (fun t => extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+      (ScalarVectorTimeCoefficients.reaction C) t)
+  have hjetFacts := hjetTransfer hWP hJ₃ ha₂ hb₂
+  have hcoeff := hcoefficientProducer
+  whnf at hcoeff
+  have hcoeffT := hcoeff T hTC
+  have hcoeffW := hcoeffT V W hW hWV
+  have hcoeffBound := hcoeffW hjetFacts.1
+  have hcoeffBase := hcoeffBound a₂ b₂
+  have hcoeffDiffusion := hcoeffBase hjetFacts.2.1
+  have hcoeffAll := hcoeffDiffusion hjetFacts.2.2
+  refine exists_four_elim hcoeffAll ?_
+  intro a b aHigh bHigh hcoeffFacts
+  have ha := hcoeffFacts.1
+  have hb := hcoeffFacts.2.1
+  have hae := hcoeffFacts.2.2.1
+  have hbe := hcoeffFacts.2.2.2.1
+  have ha₂proj := hcoeffFacts.2.2.2.2.1
+  have hb₂proj := hcoeffFacts.2.2.2.2.2.1
+  have haHigh := hcoeffFacts.2.2.2.2.2.2.1
+  have hbHigh := hcoeffFacts.2.2.2.2.2.2.2.1
+  have haHigh₂ := hcoeffFacts.2.2.2.2.2.2.2.2.1
+  have hbHigh₂ := hcoeffFacts.2.2.2.2.2.2.2.2.2
+  let N₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] : ((k + 2 : ℕ) : ℝ) ≤ (k : ℝ) + 2)
+  let N₂V := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => N₂)
+  let N₄ := circleHsPiInclusion g₀ (Fin n)
+    (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] : ((k + 2 : ℕ) : ℝ) + 2 ≤ (k : ℝ) + 4)
+  let VN := N₄.compLpL 2 (timeMeasure T) V
+  let aN := fun t => N₂ (a t)
+  let bN := fun t => N₂V (b t)
+  have hforcing := hforcingProducer F₂ a₂ b₂ V a b ha hb
+  obtain ⟨Fm, hforcingFacts⟩ := hforcing ha₂proj hb₂proj hVQ hPDE₂
+  have hFm₂ := hforcingFacts.1
+  have hVF := hforcingFacts.2.1
+  have hPDE := hforcingFacts.2.2
+  exact circle_sobolev_successor_of_baseline_projection g₀ k hT Fm
+    fLow fHigh W₃ U₂ W V
+    a b aHigh bHigh a₂ C2h C2l hbaseline hWP hVQ hW hWV haHigh hbHigh haHigh₂ hVF
+    hPDE hC2h hC2l hC2hlt hC2llt
+
+
 private theorem ambient_sobolev_regularity_successor
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -1687,86 +2094,21 @@ private theorem ambient_sobolev_regularity_successor
       (circleHsPiInclusion g₀ (Fin n)
         (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (2 : ℝ) + 2 ≤ (k : ℝ) + 5)).compLpL
           2 (timeMeasure T) Vnew = U₂ := by
-  intro C g₀ J₃ A₂ E₁ P Q R hTC F₂ W₃ a₂ b₂ U₂ hJ₃ ha₂ hb₂ hPDE₂
-    hC2h hC2l hC2hlt hC2llt W V hW hWP hVQ hWV
-  have hjetTransfer := circle_firstJetHs_coefficients_of_projection g₀ k T
-    (ScalarVectorTimeCoefficients.radius C) W W₃ a₂ b₂
-    (fun t => extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
-      (ScalarVectorTimeCoefficients.diffusion C) t)
-    (fun t => extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
-      (ScalarVectorTimeCoefficients.reaction C) t)
-  have hjetFacts := hjetTransfer hWP hJ₃ ha₂ hb₂
-  dsimp only [C, g₀] at hjetFacts
-  have hcoeff := ambient_coefficients_successor_order c₀ g ht he hr hEU hleft β hG k
-  whnf at hcoeff
-  have hcoeffT := hcoeff T hTC
-  have hcoeffW := hcoeffT V W hW hWV
-  have hcoeffBound := hcoeffW hjetFacts.1
-  have hcoeffBase := hcoeffBound a₂ b₂
-  have hcoeffDiffusion := hcoeffBase hjetFacts.2.1
-  have hcoeffAll := hcoeffDiffusion hjetFacts.2.2
-  refine exists_four_elim hcoeffAll ?_
-  intro a b aHigh bHigh hcoeffFacts
-  have ha := hcoeffFacts.1
-  have hb := hcoeffFacts.2.1
-  have hae := hcoeffFacts.2.2.1
-  have hbe := hcoeffFacts.2.2.2.1
-  have ha₂proj := hcoeffFacts.2.2.2.2.1
-  have hb₂proj := hcoeffFacts.2.2.2.2.2.1
-  have haHigh := hcoeffFacts.2.2.2.2.2.2.1
-  have hbHigh := hcoeffFacts.2.2.2.2.2.2.2.1
-  have haHigh₂ := hcoeffFacts.2.2.2.2.2.2.2.2.1
-  have hbHigh₂ := hcoeffFacts.2.2.2.2.2.2.2.2.2
-  let N₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-    (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) ≤ (k : ℝ) + 2)
-  let N₂V := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => N₂)
-  let N₄ := circleHsPiInclusion g₀ (Fin n)
-    (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) + 2 ≤ (k : ℝ) + 4)
-  let VN := N₄.compLpL 2 (timeMeasure T) V
-  let aN := fun t => N₂ (a t)
-  let bN := fun t => N₂V (b t)
-  have hforcing := ambient_original_forcing_successor_order c₀ he (g 0) k hT
-    F₂ a₂ b₂ V a b ha hb
-  obtain ⟨Fm, hFm₂, hVF, hPDE⟩ := hforcing ha₂proj hb₂proj hVQ hPDE₂
-  let fHigh := ambientSobolev c₀ (g 0) e he (((k + 3 : ℕ) : ℝ) + 2)
-  let Pb := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-    (by push_cast; linarith only :
-      ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-  have hbaseline (i : Fin n) : Pb (fHigh i) =
-      ambientSobolev c₀ (g 0) e he (((k + 2 : ℕ) : ℝ) + 2) i := by
-    change tensorHsInclusion _ (ccTensorToHs g₀ 0 (((k + 3 : ℕ) : ℝ) + 2) _) = _
+  refine circle_sobolev_regularity_successor_of_coefficient_lifts
+    (c₀.pullbackMetric (g 0)) _ _ _ _
+    (ambientCoefficients c₀ g ht he hr hEU hleft β hG) k hT C2h C2l
+    (ambientSobolev c₀ (g 0) e he ((2 : ℝ) + 2))
+    (ambientSobolev c₀ (g 0) e he (((k + 2 : ℕ) : ℝ) + 2))
+    (ambientSobolev c₀ (g 0) e he (((k + 3 : ℕ) : ℝ) + 2))
+    ?_ (ambient_coefficients_successor_order c₀ g ht he hr hEU hleft β hG k) ?_
+  · intro i
+    change tensorHsInclusion _
+      (ccTensorToHs (c₀.pullbackMetric (g 0)) 0 (((k + 3 : ℕ) : ℝ) + 2) _) = _
     rw [tensorHsInclusion_ccTensorToHs]
     rfl
-  obtain ⟨Wnew, Vnew, hWnew, hWnewW, hVnewV, hWnewVnew⟩ :=
-    circle_sobolev_successor_of_principal_norm_lt_one g₀ k hT Fm fHigh W V
-      a b aHigh bHigh a₂ C2h C2l hW hWV haHigh hbHigh haHigh₂ hVF (by
-        filter_upwards [hPDE] with t ht
-        intro i
-        rw [hbaseline]
-        exact ht i) hC2h hC2l hC2hlt hC2llt
-  let S := circleHsPiInclusion g₀ (Fin n)
-    (by linarith only : (k : ℝ) + 4 ≤ (k : ℝ) + 5)
-  refine ⟨Wnew, Vnew, hWnew, hWnewW, hVnewV, hWnewVnew, ?_, ?_⟩
-  · intro t htt
-    have hh := (congrArg P (hWnewW t htt)).trans (hWP t htt)
-    refine Eq.trans ?_ hh
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
-  · apply Lp.ext
-    have hS := S.coeFn_compLpL Vnew
-    rw [hVnewV] at hS
-    have hQ := Q.coeFn_compLpL V
-    rw [hVQ] at hQ
-    let Rbase := circleHsPiInclusion g₀ (Fin n)
-      (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (2 : ℝ) + 2 ≤ (k : ℝ) + 5)
-    filter_upwards [Rbase.coeFn_compLpL Vnew, hS, hQ] with t hr hs hq
-    rw [hr, hq, hs]
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
+  · intro F₂ a₂ b₂ V a b ha hb
+    exact ambient_original_forcing_successor_order c₀ he (g 0) k hT
+      F₂ a₂ b₂ V a b ha hb
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
@@ -2262,8 +2604,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open private CircleHsPi circleHsPiInclusion from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem circle_firstJet_h3_normalization
@@ -2354,8 +2695,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open private CircleHsPi circleHsPiInclusion from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem parameterPrincipalLow_norm_eq
@@ -2498,6 +2838,243 @@ private theorem ambient_parameter_principal_bounds_of_sobolev_solution
         (mul_nonneg (Real.sqrt_nonneg (1 + T)) ENNReal.toReal_nonneg)).trans_lt hsmalll)
   exact ⟨C2h, C2l, hhigh, hlow, hC2hlt, hC2llt⟩
 
+private theorem tensorHsInclusion_eq_of_congr
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    {a b c : ℝ} (h : a = b) (hac : a ≤ c) (hbc : b ≤ c)
+    (u : TensorHs g₀ 0 0 c) (v : TensorHs g₀ 0 0 a)
+    (hu : tensorHsInclusion hbc u = tensorHsCongrL g₀ 0 0 h v) :
+    tensorHsInclusion hac u = v := by
+  cases h
+  simpa only [tensorHsCongrL_refl, ContinuousLinearMap.id_apply] using hu
+
+private theorem circleHsPiInclusion_eq_of_congr
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (ι : Type*) [Fintype ι] {a b c : ℝ} (h : a = b) (hac : a ≤ c) (hbc : b ≤ c)
+    (u : CircleHsPi g₀ ι c) (v : CircleHsPi g₀ ι a)
+    (hu : circleHsPiInclusion g₀ ι hbc u = circleHsPiCongr g₀ ι h v) :
+    circleHsPiInclusion g₀ ι hac u = v := by
+  cases h
+  apply PiLp.ext
+  intro i
+  have hh := congrArg (fun z => z i) hu
+  simpa only [circleHsPiCongr_apply, tensorHsCongrL_refl,
+    ContinuousLinearMap.id_apply] using hh
+
+private abbrev circleH2ForcingWitnesses
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
+    (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
+    (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
+    (u₀ : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1))
+    (C : ScalarVectorTimeCoefficients g₀ F G S u₀)
+    {T : ℝ} (hT : 0 < T)
+    (gforce : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
+    (f₄ : CircleHsPi g₀ (Fin n) ((2 : ℝ) + 2)) : Prop :=
+    let J := (circleFirstJet (ι := Fin n) g₀).comp
+      (circleHsPiCongr g₀ (Fin n)
+        (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
+    let K := circleHsPiInclusion g₀ (Fin n)
+      (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
+    let H₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
+    ∃ (W : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
+      (a₂ : ℝ → TensorHs g₀ 0 0 ((2 : ℕ) : ℝ))
+      (b₂ : ℝ → CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)),
+      ContinuousOn W (Icc 0 T) ∧
+      W =ᵐ[timeMeasure T] maximalRegularityDuhamelVectorField hT 0 gforce ∧
+      (∀ t ∈ Icc 0 T, ‖J (K (W t))‖ ≤ ScalarVectorTimeCoefficients.radius C) ∧
+      ContinuousOn a₂ (Icc 0 T) ∧ ContinuousOn b₂ (Icc 0 T) ∧
+      (∀ t ∈ Icc 0 T, H₂ (a₂ t) = tensorHsCongrL g₀ 0 0
+        (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
+          (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+            (ScalarVectorTimeCoefficients.diffusion C) t (J (K (W t))))) ∧
+      (∀ t ∈ Icc 0 T, circleHsPiInclusion g₀ (Fin n)
+        (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ)) (b₂ t) =
+          circleHsPiCongr g₀ (Fin n) (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
+            (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+              (ScalarVectorTimeCoefficients.reaction C) t (J (K (W t))))) ∧
+      ∃ FH : timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)) T,
+        (circleHsPiInclusion g₀ (Fin n)
+          (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))).compLpL
+            2 (timeMeasure T) FH = gforce ∧
+        (circleHsPiInclusion g₀ (Fin n)
+          (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)).compLpL
+            2 (timeMeasure T) (maximalRegularityDuhamelVectorField hT 0 FH) =
+              maximalRegularityDuhamelVectorField hT 0 gforce ∧
+        let UH := maximalRegularityDuhamelVectorField hT 0 FH
+        ∀ᵐ t ∂timeMeasure T, ∀ i : Fin n,
+          tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((2 : ℕ) : ℝ)
+              (UH t i) + FH t i =
+            scalarHsMul g₀ 2 (by norm_num) (a₂ t)
+              (AddCircle.parameterSecondDerivativeHs g₀ 2
+                (f₄ i + UH t i)) + b₂ t i
+
+private abbrev circleH2PrincipalBounds
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
+    (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
+    (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
+    (u₀ : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1))
+    (C : ScalarVectorTimeCoefficients g₀ F G S u₀)
+    {T : ℝ} (hT : 0 < T)
+    (gforce : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T) : Prop :=
+    let Jraw := (circleFirstJet (ι := Fin n) g₀).comp
+      (circleHsPiCongr g₀ (Fin n)
+        (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
+    let Kraw := circleHsPiInclusion g₀ (Fin n)
+      (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
+    let H₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by norm_num : (1 : ℝ) ≤ 2)
+    let E₁ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by norm_num : ((1 : ℕ) : ℝ) ≤ (1 : ℝ))
+    ∀ (Wraw : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
+      (a₂ : ℝ → TensorHs g₀ 0 0 ((2 : ℕ) : ℝ)),
+      Wraw =ᵐ[timeMeasure T] maximalRegularityDuhamelVectorField hT 0 gforce →
+      (∀ t ∈ Icc 0 T,
+        tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+          (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ)) (a₂ t) =
+          tensorHsCongrL g₀ 0 0 (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
+            (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+              (ScalarVectorTimeCoefficients.diffusion C) t (Jraw (Kraw (Wraw t))))) →
+      ∃ C2h C2l : ℝ≥0,
+        (∀ᵐ t ∂timeMeasure T,
+          ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (E₁ (H₂ (a₂ t)))‖ ≤ C2h) ∧
+        (∀ᵐ t ∂timeMeasure T,
+          ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (H₂ (a₂ t)))‖ ≤ C2l) ∧
+        (C2h : ℝ) < 1 ∧ (C2l : ℝ) < 1
+
+private theorem circle_sobolev_h2_forcing_normalization
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
+    (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
+    (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
+    (u₀ : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1))
+    (C : ScalarVectorTimeCoefficients g₀ F G S u₀)
+    {T : ℝ} (hT : 0 < T)
+    (gforce : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
+    (f₄ : CircleHsPi g₀ (Fin n) ((2 : ℝ) + 2))
+    (hrich : circleH2ForcingWitnesses g₀ F G S u₀ C hT gforce f₄)
+    (hprincipal : circleH2PrincipalBounds g₀ F G S u₀ C hT gforce) :
+    let J := (circleFirstJet (ι := Fin n) g₀).comp
+      (circleHsPiCongr g₀ (Fin n)
+        (by norm_num : (2 : ℝ) = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
+    let K := circleHsPiInclusion g₀ (Fin n) (by norm_num : (2 : ℝ) ≤ 3)
+    let H₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by norm_num : (1 : ℝ) ≤ 2)
+    let E₁ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      (by norm_num : ((1 : ℕ) : ℝ) ≤ (1 : ℝ))
+    ∃ F₂ : timeL2 (CircleHsPi g₀ (Fin n) (2 : ℝ)) T,
+      (circleHsPiInclusion g₀ (Fin n) (by norm_num : ((1 : ℕ) : ℝ) ≤ 2)).compLpL
+        2 (timeMeasure T) F₂ = gforce ∧
+      ∃ (W : ℝ → CircleHsPi g₀ (Fin n) (3 : ℝ))
+        (a₂ : ℝ → TensorHs g₀ 0 0 (2 : ℝ))
+        (b₂ : ℝ → CircleHsPi g₀ (Fin n) (2 : ℝ)) (C2h C2l : ℝ≥0),
+        ContinuousOn W (Icc 0 T) ∧
+        W =ᵐ[timeMeasure T] (fun t => circleHsPiInclusion g₀ (Fin n)
+          (by norm_num : (3 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)
+            (maximalRegularityDuhamelVectorField hT 0 gforce t)) ∧
+        W =ᵐ[timeMeasure T] (fun t => circleHsPiInclusion g₀ (Fin n)
+          (by norm_num : (3 : ℝ) ≤ (2 : ℝ) + 2)
+            (maximalRegularityDuhamelVectorField hT 0 F₂ t)) ∧
+        (∀ t ∈ Icc 0 T, ‖J (K (W t))‖ ≤ (ScalarVectorTimeCoefficients.radius C)) ∧
+        ContinuousOn a₂ (Icc 0 T) ∧ ContinuousOn b₂ (Icc 0 T) ∧
+        (∀ t ∈ Icc 0 T, H₂ (a₂ t) =
+          extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+            (ScalarVectorTimeCoefficients.diffusion C) t (J (K (W t)))) ∧
+        (∀ t ∈ Icc 0 T,
+          circleHsPiInclusion g₀ (Fin n) (by norm_num : (1 : ℝ) ≤ 2) (b₂ t) =
+            extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+              (ScalarVectorTimeCoefficients.reaction C) t (J (K (W t)))) ∧
+        (∀ᵐ t ∂timeMeasure T, ∀ i : Fin n,
+          tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) (2 : ℝ)
+              (maximalRegularityDuhamelVectorField hT 0 F₂ t i) + F₂ t i =
+            scalarHsMul g₀ 2 (by norm_num) (a₂ t)
+              (AddCircle.parameterSecondDerivativeHs g₀ 2
+                (f₄ i +
+                  maximalRegularityDuhamelVectorField hT 0 F₂ t i)) + b₂ t i) ∧
+        (∀ᵐ t ∂timeMeasure T,
+          ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (E₁ (H₂ (a₂ t)))‖ ≤ C2h) ∧
+        (∀ᵐ t ∂timeMeasure T,
+          ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (H₂ (a₂ t)))‖ ≤ C2l) ∧
+        (C2h : ℝ) < 1 ∧ (C2l : ℝ) < 1 := by
+  intro J K H₂ E₁
+  whnf at hrich hprincipal
+  obtain ⟨Wraw, a₂, b₂, hrawFacts⟩ := hrich
+  have hWraw := hrawFacts.1
+  have hWrawfield := hrawFacts.2.1
+  have hJWraw := hrawFacts.2.2.1
+  have ha₂ := hrawFacts.2.2.2.1
+  have hb₂ := hrawFacts.2.2.2.2.1
+  have haRaw := hrawFacts.2.2.2.2.2.1
+  have hbRaw := hrawFacts.2.2.2.2.2.2.1
+  obtain ⟨F₂, hforcingFacts⟩ := hrawFacts.2.2.2.2.2.2.2
+  have hF₂ := hforcingFacts.1
+  have hU₂ := hforcingFacts.2.1
+  have hPDE := hforcingFacts.2.2
+  let L₃ := circleHsPiInclusion g₀ (Fin n)
+    (by norm_num : (3 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)
+  let W := fun t => L₃ (Wraw t)
+  let Jraw : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →
+      PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 (1 : ℝ)) :=
+    fun x => circleFirstJet g₀ (circleHsPiCongr g₀ (Fin n)
+      (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1) x)
+  let Kraw := circleHsPiInclusion g₀ (Fin n)
+    (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
+  have hjet (x : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2)) :
+      J (K (L₃ x)) = Jraw (Kraw x) := by
+    exact circle_firstJet_seed_normalization g₀ x
+  have hW : ContinuousOn W (Icc 0 T) := L₃.continuous.comp_continuousOn hWraw
+  have hWfield : W =ᵐ[timeMeasure T] (fun t => L₃
+      (maximalRegularityDuhamelVectorField hT 0 gforce t)) := by
+    filter_upwards [hWrawfield] with t ht
+    exact congrArg L₃ ht
+  let Z := maximalRegularityDuhamelVectorField (g := g₀) (r := 0) (s := 0)
+    (a := (2 : ℝ)) hT 0 F₂
+  let P := circleHsPiInclusion g₀ (Fin n)
+    (by norm_num : (3 : ℝ) ≤ (2 : ℝ) + 2)
+  have hWU₂ : W =ᵐ[timeMeasure T] (fun t => P (Z t)) := by
+    have htransport := circleHsPi_ae_eq_of_projection g₀ T Z _ Wraw hWrawfield
+    exact htransport hU₂
+  have hJW (t : ℝ) (htt : t ∈ Icc 0 T) :
+      ‖J (K (W t))‖ ≤ (ScalarVectorTimeCoefficients.radius C) := by
+    change ‖J (K (L₃ (Wraw t)))‖ ≤ (ScalarVectorTimeCoefficients.radius C)
+    rw [hjet]
+    simpa only [Jraw, Kraw, ContinuousLinearMap.comp_apply,
+      LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry]
+      using hJWraw t htt
+  have haactual (t : ℝ) (htt : t ∈ Icc 0 T) : H₂ (a₂ t) =
+      extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+        (ScalarVectorTimeCoefficients.diffusion C) t (J (K (W t))) := by
+    have hh := tensorHsInclusion_eq_of_congr g₀
+      (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
+      (by norm_num : (1 : ℝ) ≤ 2) (by norm_num : ((1 : ℕ) : ℝ) ≤ 2)
+      (a₂ t) _ (haRaw t htt)
+    change H₂ (a₂ t) = extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+      (ScalarVectorTimeCoefficients.diffusion C) t (Jraw (Kraw (Wraw t))) at hh
+    rw [← hjet] at hh
+    simpa only [H₂, W, J, K, L₃] using hh
+  have hbactual (t : ℝ) (htt : t ∈ Icc 0 T) :
+      circleHsPiInclusion g₀ (Fin n) (by norm_num : (1 : ℝ) ≤ 2) (b₂ t) =
+        extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+          (ScalarVectorTimeCoefficients.reaction C) t (J (K (W t))) := by
+    have hh := circleHsPiInclusion_eq_of_congr g₀ (Fin n)
+      (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
+      (by norm_num : (1 : ℝ) ≤ 2) (by norm_num : ((1 : ℕ) : ℝ) ≤ 2)
+      (b₂ t) _ (hbRaw t htt)
+    change circleHsPiInclusion g₀ (Fin n) (by norm_num : (1 : ℝ) ≤ 2) (b₂ t) =
+      extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
+        (ScalarVectorTimeCoefficients.reaction C) t (Jraw (Kraw (Wraw t))) at hh
+    rw [← hjet] at hh
+    simpa only [H₂, W, J, K, L₃] using hh
+  obtain ⟨C2h, C2l, hprincipalFacts⟩ := hprincipal Wraw a₂ hWrawfield haRaw
+  have hhigh := hprincipalFacts.1
+  have hlow := hprincipalFacts.2.1
+  have hC2hlt := hprincipalFacts.2.2.1
+  have hC2llt := hprincipalFacts.2.2.2
+  exact ⟨F₂, hF₂, W, a₂, b₂, C2h, C2l, hW, hWfield, hWU₂,
+    hJW, ha₂, hb₂, haactual, hbactual, hPDE, hhigh, hlow, hC2hlt, hC2llt⟩
+
+
 private theorem ambient_sobolev_solution_h2_forcing
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
@@ -2551,82 +3128,13 @@ private theorem ambient_sobolev_solution_h2_forcing
         (∀ᵐ t ∂timeMeasure T,
           ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (H₂ (a₂ t)))‖ ≤ C2l) ∧
         (C2h : ℝ) < 1 ∧ (C2l : ℝ) < 1 := by
-  intro C g₀ J K H₂ E₁
-  have hrich := ambient_original_forcing_h2_equation
-    c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift
-  whnf at hrich
-  rcases hrich with ⟨Wraw, a₂, b₂, hWraw, hWrawfield, hJWraw, ha₂, hb₂, haRaw, hbRaw,
-    F₂, hF₂, hU₂, hPDE⟩
-  let L₃ := circleHsPiInclusion g₀ (Fin n)
-    (by norm_num : (3 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)
-  let W := fun t => L₃ (Wraw t)
-  let Jraw : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →
-      PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 (1 : ℝ)) :=
-    fun x => circleFirstJet g₀ (circleHsPiCongr g₀ (Fin n)
-      (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1) x)
-  let Kraw := circleHsPiInclusion g₀ (Fin n)
-    (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
-  have hcongr {a b : ℝ} (hab : a = b) (v : TensorHs g₀ 0 0 a) :
-      (tensorHsCongrL g₀ 0 0 hab v).coeff = v.coeff := by
-    cases hab
-    rfl
-  have hjet (x : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2)) :
-      J (K (L₃ x)) = Jraw (Kraw x) := by
-    exact circle_firstJet_seed_normalization g₀ x
-  have hW : ContinuousOn W (Icc 0 T) := L₃.continuous.comp_continuousOn hWraw
-  have hWfield : W =ᵐ[timeMeasure T] (fun t => L₃
-      (maximalRegularityDuhamelVectorField hT 0 gforce t)) := by
-    filter_upwards [hWrawfield] with t ht
-    exact congrArg L₃ ht
-  let Z := maximalRegularityDuhamelVectorField (g := g₀) (r := 0) (s := 0)
-    (a := (2 : ℝ)) hT 0 F₂
-  let P := circleHsPiInclusion g₀ (Fin n)
-    (by norm_num : (3 : ℝ) ≤ (2 : ℝ) + 2)
-  have hWU₂ : W =ᵐ[timeMeasure T] (fun t => P (Z t)) := by
-    have htransport := circleHsPi_ae_eq_of_projection g₀ T Z _ Wraw hWrawfield
-    exact htransport hU₂
-  have hJW (t : ℝ) (htt : t ∈ Icc 0 T) :
-      ‖J (K (W t))‖ ≤ (ScalarVectorTimeCoefficients.radius C) := by
-    change ‖J (K (L₃ (Wraw t)))‖ ≤ (ScalarVectorTimeCoefficients.radius C)
-    rw [hjet]
-    simpa only [C, g₀, Jraw, Kraw, ContinuousLinearMap.comp_apply,
-      LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry]
-      using hJWraw t htt
-  have haactual (t : ℝ) (htt : t ∈ Icc 0 T) : H₂ (a₂ t) =
-      extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
-        (ScalarVectorTimeCoefficients.diffusion C) t (J (K (W t))) := by
-    apply TensorHs.ext
-    have hh := congrArg TensorHs.coeff (haRaw t htt)
-    rw [hcongr] at hh
-    change (a₂ t).coeff =
-      (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
-        (ScalarVectorTimeCoefficients.diffusion C) t (J (K (L₃ (Wraw t))))).coeff
-    rw [hjet]
-    exact hh
-  have hbactual (t : ℝ) (htt : t ∈ Icc 0 T) :
-      circleHsPiInclusion g₀ (Fin n) (by norm_num : (1 : ℝ) ≤ 2) (b₂ t) =
-        extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
-          (ScalarVectorTimeCoefficients.reaction C) t (J (K (W t))) := by
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    have hh := congrArg (fun z => (z i).coeff) (hbRaw t htt)
-    rw [circleHsPiCongr_apply, hcongr] at hh
-    change (b₂ t i).coeff =
-      (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
-        (ScalarVectorTimeCoefficients.reaction C) t (J (K (L₃ (Wraw t)))) i).coeff
-    rw [hjet]
-    simpa only [circleHsPiInclusion, ContinuousLinearMap.piLpMap_apply,
-      tensorHsInclusion_coeff, C, g₀, Jraw, Kraw, ContinuousLinearMap.comp_apply,
-      LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry]
-      using hh
-  have hprincipal := ambient_parameter_principal_bounds_of_sobolev_solution
-    c₀ g ht he hr hEU hleft β hG hT hTρ hρδ u gforce hfacts
-  whnf at hprincipal
-  obtain ⟨C2h, C2l, hhigh, hlow, hC2hlt, hC2llt⟩ :=
-    hprincipal Wraw a₂ hWrawfield haRaw
-  exact ⟨F₂, hF₂, W, a₂, b₂, C2h, C2l, hW, hWfield, hWU₂,
-    hJW, ha₂, hb₂, haactual, hbactual, hPDE, hhigh, hlow, hC2hlt, hC2llt⟩
+  exact circle_sobolev_h2_forcing_normalization (c₀.pullbackMetric (g 0)) _ _ _ _
+    (ambientCoefficients c₀ g ht he hr hEU hleft β hG) hT gforce
+    (ambientSobolev c₀ (g 0) e he ((2 : ℝ) + 2))
+    (ambient_original_forcing_h2_equation
+      c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift)
+    (ambient_parameter_principal_bounds_of_sobolev_solution
+      c₀ g ht he hr hEU hleft β hG hT hTρ hρδ u gforce hfacts)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
@@ -2765,8 +3273,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open private CircleHsPi circleHsPiInclusion from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem circle_sobolev_tower_of_successor

@@ -1,4 +1,8 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+
+@[expose] public section
 
 section
 

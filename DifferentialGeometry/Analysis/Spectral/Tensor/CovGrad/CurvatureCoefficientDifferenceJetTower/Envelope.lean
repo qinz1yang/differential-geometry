@@ -1,8 +1,11 @@
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Data.Fin.Tuple.NatAntidiagonal
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TraceGrid
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TraceGrid
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)

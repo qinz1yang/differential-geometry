@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualCover
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualCover
+
+@[expose] public section
 
 open Set
 

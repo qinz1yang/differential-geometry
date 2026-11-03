@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergIntegration
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationFixedMass
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergIntegration
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationFixedMass
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
+
+@[expose] public section
 
 noncomputable section
 

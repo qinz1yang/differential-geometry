@@ -1,7 +1,49 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ForwardTimeDifference
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedLimitRicciLipschitz
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ForwardTimeDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedLimitRicciLipschitz
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
@@ -12,33 +54,33 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCompactFirstTimeJet.E3 := EuclideanSpace ℝ (Fin 3)
 
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → E3}
+  {S : ℕ → StandardSolution} {x : ℕ → StandardCompactFirstTimeJet.E3}
   {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
-private local instance : TopologicalSpace P.M := P.topology
-private local instance : ChartedSpace E3 P.M := P.charted
-private local instance : T2Space P.M := P.t2
-private local instance : IsManifold (𝓡 3) ∞ P.M := P.smooth
+local instance StandardCompactFirstTimeJet.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
+local instance StandardCompactFirstTimeJet.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace StandardCompactFirstTimeJet.E3 P.M := P.charted
+local instance StandardCompactFirstTimeJet.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
+local instance instIsManifoldStandardCompactFirstTimeJet : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
-private local instance : IsManifold (𝓡 3) 1 P.M :=
+local instance StandardCompactFirstTimeJet.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfWithTopENatM : IsManifold (𝓡 3) 1 P.M :=
   IsManifold.of_le (I := 𝓡 3) (M := P.M) (n := ∞) (by decide)
 
 variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
 
-private local instance (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
-private local instance (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
-private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
+local instance StandardCompactFirstTimeJet.instTopologicalSpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+private local instance (j : ℕ) : ChartedSpace StandardCompactFirstTimeJet.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+local instance StandardCompactFirstTimeJet.instT2SpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
+local instance instIsManifoldSourceDomainStandardCompactFirstTimeJet (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 private local instance (j : ℕ) : TopologicalSpace (TargetDomain Φ j) := targetDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (TargetDomain Φ j) := targetDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace StandardCompactFirstTimeJet.E3 (TargetDomain Φ j) := targetDomCharted Φ j
 private local instance (j : ℕ) : T2Space (TargetDomain Φ j) := targetDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (TargetDomain Φ j) := targetDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
@@ -114,10 +156,10 @@ private theorem value_error_of_canonical_sup
 theorem standard_closed_source_first_time_jet_converges_on_compacts
     (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
     (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ)
-    (hgram : ∀ (q : P.M) (i j : Fin (Module.finrank ℝ E3)),
+    (hgram : ∀ (q : P.M) (i j : Fin (Module.finrank ℝ StandardCompactFirstTimeJet.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
-        (Icc 0 τ ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) q).baseSet))
+        (Icc 0 τ ×ˢ (trivializationAt StandardCompactFirstTimeJet.E3 (TangentSpace (𝓡 3)) q).baseSet))
     (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : P.M) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (co.gInf s).inner q v w)
         (-2 * ricciTensor (co.gInf t) q v w) t)

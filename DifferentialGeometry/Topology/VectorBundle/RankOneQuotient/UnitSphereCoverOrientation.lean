@@ -1,5 +1,19 @@
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
-import DifferentialGeometry.Topology.Manifold.OrientationTransport
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
+public import DifferentialGeometry.Topology.Manifold.OrientationTransport
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -82,7 +96,7 @@ private theorem unitTangentCoverMap_localTriv_snd_LFR54Q0 (h2 : finrank ℝ EB =
   exact hh.trans (congrArg (fun L : EB ≃L[ℝ] EB =>
       Orientation.map (Fin 2) L.toLinearEquiv (unitTangentOrientation (EB := EB) h2 h1 o z)) ht)
 
-private theorem unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 (h2 : finrank ℝ EB = 2)
+theorem unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1) (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (c : B) (U : Set {z : TotalSpace F V // ‖z.2‖ = 1})
     (hU : ∀ z ∈ U, z.val.proj ∈ (chartAt EB c).source) :

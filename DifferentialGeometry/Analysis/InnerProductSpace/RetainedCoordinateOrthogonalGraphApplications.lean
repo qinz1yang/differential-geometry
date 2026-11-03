@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Complex.OperatorNorm
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
+module
+
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

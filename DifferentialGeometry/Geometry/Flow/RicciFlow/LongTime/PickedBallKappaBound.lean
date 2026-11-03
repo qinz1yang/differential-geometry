@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallAnchorInputs
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallAnchorInputs
+
+@[expose] public section
 
 set_option autoImplicit false
 

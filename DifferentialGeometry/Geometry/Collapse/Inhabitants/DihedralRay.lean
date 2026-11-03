@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
-import DifferentialGeometry.Geometry.Metric.Approximation.RayZeroRank
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayZeroRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

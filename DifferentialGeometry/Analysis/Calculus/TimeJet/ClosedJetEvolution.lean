@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

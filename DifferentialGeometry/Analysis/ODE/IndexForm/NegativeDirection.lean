@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.Uniqueness
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Uniqueness
+
+@[expose] public section
 
 set_option autoImplicit false
 

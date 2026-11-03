@@ -3,15 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Algebra.AffineSubspace
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
-import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
-import DifferentialGeometry.Analysis.Convex.AffineIntersection
+module
+
+public import Mathlib.Topology.Algebra.AffineSubspace
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
+public import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
+public import DifferentialGeometry.Analysis.Convex.AffineIntersection
+
+@[expose] public section
 
 open Set Topology Metric
 

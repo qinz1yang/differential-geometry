@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
+
+@[expose] public section
 
 noncomputable section
 

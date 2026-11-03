@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
-import DifferentialGeometry.Analysis.Integration.WeightedIntegral
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeLocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
+public import DifferentialGeometry.Analysis.Integration.WeightedIntegral
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

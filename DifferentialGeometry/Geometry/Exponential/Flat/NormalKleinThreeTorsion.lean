@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FourElementRepresentationAverage
-import DifferentialGeometry.Geometry.Exponential.Flat.KleinAutomorphismCycle
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
-import DifferentialGeometry.Geometry.Exponential.Flat.TetrahedralTorsion
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.FourElementRepresentationAverage
+public import DifferentialGeometry.Geometry.Exponential.Flat.KleinAutomorphismCycle
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
+public import DifferentialGeometry.Geometry.Exponential.Flat.TetrahedralTorsion
+
+@[expose] public section
 
 set_option autoImplicit false
 

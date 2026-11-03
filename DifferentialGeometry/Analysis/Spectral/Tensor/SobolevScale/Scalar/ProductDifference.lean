@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Multiplication
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+public import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import Mathlib.Algebra.Module.ZLattice.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

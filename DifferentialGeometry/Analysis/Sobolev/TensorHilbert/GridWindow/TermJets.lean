@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Marked
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.SelfLowCap
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GrowthBounds
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.SelfLowCap
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GrowthBounds
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le)

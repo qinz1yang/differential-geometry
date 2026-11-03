@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature

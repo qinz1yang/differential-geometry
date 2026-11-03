@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+
+@[expose] public section
 
 /-! # The actual punctured sphere and stereographic coordinates -/
 

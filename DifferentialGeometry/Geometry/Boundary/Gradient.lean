@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
-import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
-import DifferentialGeometry.Geometry.Gradient.Normalized
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
+public import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
+public import DifferentialGeometry.Geometry.Gradient.Normalized
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

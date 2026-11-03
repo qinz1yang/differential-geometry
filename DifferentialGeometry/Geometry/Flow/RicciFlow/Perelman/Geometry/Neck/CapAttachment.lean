@@ -1,14 +1,18 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
-import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
+public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import all DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-open private slab_boundary_chart from
-  DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (slab_boundary_chart)
 
 namespace DifferentialGeometry.Geometry.Neck
 

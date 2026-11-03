@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.IntrinsicComparison
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.IntrinsicComparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
+@[expose] public section
 
 section
 open DifferentialGeometry.Geometry.Curvature

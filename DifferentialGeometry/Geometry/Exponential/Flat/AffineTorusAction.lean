@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Topology.Connected.TotallyDisconnected
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+public import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -53,7 +57,7 @@ private theorem affineTorus_linear_mem_iff {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
     exact hi
   · exact affineTranslationModule_linear_mem G g
 
-private theorem affineTorus_cover_exists (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
+theorem affineTorus_cover_exists (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G) (g : G) :
     ∃ e : T3 ≃ₘ⟮addTripleModel, addTripleModel⟯ T3,

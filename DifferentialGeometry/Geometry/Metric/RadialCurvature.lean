@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Metric.RadialConnection
-import DifferentialGeometry.Analysis.Calculus.NormDerivative
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Metric.RadialConnection
+
+@[expose] public section
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection

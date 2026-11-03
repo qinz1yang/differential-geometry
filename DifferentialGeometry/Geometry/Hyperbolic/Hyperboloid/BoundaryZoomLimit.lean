@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Coordinates.StereographicConvergence
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryReturning
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomCompactness
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.StereographicConvergence
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryReturning
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomCompactness
+
+@[expose] public section
 
 noncomputable section
 

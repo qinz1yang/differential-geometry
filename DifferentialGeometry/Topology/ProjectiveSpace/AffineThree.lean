@@ -1,9 +1,44 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
-import DifferentialGeometry.Topology.ProjectiveSpace.Affine
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+public import DifferentialGeometry.Topology.ProjectiveSpace.Affine
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
+import all DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,15 +47,12 @@ open TopologicalSpace
 
 namespace DifferentialGeometry
 
-open private realProjectiveThreeSplit realProjectiveThreeScalarLine
-  realProjectiveThreeScalarLine_apply realProjectiveThreeScalarLine_ext
-  realProjectiveThreeScalarLine_smul
-  from DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+open DifferentialGeometry (realProjectiveThreeSplit realProjectiveThreeScalarLine realProjectiveThreeScalarLine_apply realProjectiveThreeScalarLine_ext realProjectiveThreeScalarLine_smul)
 
 local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩
 
-private def realProjectiveThreeAffineVector (v : EuclideanSpace Real (Fin 3)) :
+def realProjectiveThreeAffineVector (v : EuclideanSpace Real (Fin 3)) :
     EuclideanSpace Real (Fin 4) :=
   realProjectiveThreeSplit.symm (v, realProjectiveThreeScalarLine 1)
 
@@ -37,7 +69,7 @@ private theorem realProjectiveThreeHeight_affineVector (v : EuclideanSpace Real 
   rw [realProjectiveThreeSplit.apply_symm_apply]
   rfl
 
-private theorem realProjectiveThreeAffineVector_ne_zero (v : EuclideanSpace Real (Fin 3)) :
+theorem realProjectiveThreeAffineVector_ne_zero (v : EuclideanSpace Real (Fin 3)) :
     realProjectiveThreeAffineVector v ≠ 0 := by
   intro h
   have hh := realProjectiveThreeHeight_affineVector v
@@ -203,19 +235,19 @@ def realProjectiveThreeAffinePartialDiffeomorph :
   exact PartialDiffeomorph.liftTargetOpen
     (Topology.Manifold.diffeomorphOntoImage realProjectiveThreeAffineChart
       realProjectiveThreeAffineChart_isLocalDiffeomorph
-      realProjectiveThreeAffineChart_injective).toPartialDiffeomorph rfl
+      realProjectiveThreeAffineChart_injective).toPartialDiffeomorph (by rfl)
 
 @[simp] theorem realProjectiveThreeAffinePartialDiffeomorph_apply
     (v : EuclideanSpace Real (Fin 3)) :
     realProjectiveThreeAffinePartialDiffeomorph v = realProjectiveThreeAffineChart v :=
-  rfl
+  by rfl
 
 @[simp] theorem realProjectiveThreeAffinePartialDiffeomorph_source :
     realProjectiveThreeAffinePartialDiffeomorph.source = Set.univ :=
-  rfl
+  by rfl
 
 @[simp] theorem realProjectiveThreeAffinePartialDiffeomorph_target :
     realProjectiveThreeAffinePartialDiffeomorph.target = Set.range realProjectiveThreeAffineChart :=
-  rfl
+  by rfl
 
 end DifferentialGeometry

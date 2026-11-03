@@ -1,6 +1,55 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
-import DifferentialGeometry.Topology.Algebra.Group.Bezout
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
+public import DifferentialGeometry.Topology.Algebra.Group.Bezout
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.Matrix.Notation
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.DivMod
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +58,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private def screwLiftTranslate (v : ModelCoordinates) :
+def screwLiftTranslate (v : ModelCoordinates) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
   toFun x := x + v
   invFun x := x - v
@@ -18,7 +67,7 @@ private def screwLiftTranslate (v : ModelCoordinates) :
   contMDiff_toFun := (by fun_prop : ContDiff ℝ ∞ fun x : ModelCoordinates => x + v).contMDiff
   contMDiff_invFun := (by fun_prop : ContDiff ℝ ∞ fun x : ModelCoordinates => x - v).contMDiff
 
-private def screwLiftChart (m : ConnectionModel) :
+def screwLiftChart (m : ConnectionModel) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   match m with
   | .euclidean => shearDiffeo 0
@@ -27,7 +76,7 @@ private def screwLiftChart (m : ConnectionModel) :
   | .universalSL2 => hyperboloidDiffeo 1
   | .sphericalProduct | .spherical => Diffeomorph.refl (𝓡 3) ModelCoordinates ∞
 
-private def screwLiftNormalMetric (m : ConnectionModel) :
+def screwLiftNormalMetric (m : ConnectionModel) :
     SmoothRiemannianMetric (𝓡 3) ModelCoordinates :=
   match m with
   | .nil => coordinateModelMetric .nil
@@ -35,7 +84,7 @@ private def screwLiftNormalMetric (m : ConnectionModel) :
   | .universalSL2 => coordinateModelMetric .universalSL2
   | .euclidean | .sphericalProduct | .spherical => euclideanModelMetric
 
-private def screwLiftNormalShift (m : ConnectionModel) (a b : ModelCoordinates) :
+def screwLiftNormalShift (m : ConnectionModel) (a b : ModelCoordinates) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   match m with
   | .nil => coordinateShiftDiffeomorph .nil a b
@@ -43,7 +92,7 @@ private def screwLiftNormalShift (m : ConnectionModel) (a b : ModelCoordinates) 
   | .universalSL2 => coordinateShiftDiffeomorph .universalSL2 a b
   | .euclidean | .sphericalProduct | .spherical => screwLiftTranslate (b - a)
 
-private def screwLiftRecentre (m : ConnectionModel) (v : ModelCoordinates) :
+def screwLiftRecentre (m : ConnectionModel) (v : ModelCoordinates) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   let Φ := screwLiftChart m
   Φ.trans ((screwLiftNormalShift m (Φ 0) (Φ v)).trans Φ.symm)
@@ -455,7 +504,7 @@ theorem screwBezout (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
   refine ⟨hu, hpower, hlongitude, hsubgroup, ?_⟩
   rw [screwLiftClockwise p q a b ℓ hpb, screwAt_conj]
 
-private instance screwLiftStep_ne_zero (p : ℕ+) (ℓ : ℝ) [Fact (0 < ℓ)] :
+instance screwLiftStep_ne_zero (p : ℕ+) (ℓ : ℝ) [Fact (0 < ℓ)] :
     Fact (ℓ / (p : ℝ) ≠ 0) :=
   ⟨ne_of_gt (div_pos (Fact.out : 0 < ℓ) (by positivity))⟩
 
@@ -472,8 +521,8 @@ theorem scaledScrewTubeDiffeomorph_mk (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 
         Circle.exp (2 * Real.pi * p * x 2 / ℓ)) := by
   have hp : (p : ℝ) ≠ 0 := by positivity
   have hℓ : ℓ ≠ 0 := ne_of_gt (Fact.out : 0 < ℓ)
-  change (discDiffeo (ScrewGroup.untwist (2 * Real.pi * (-a) / p) (ℓ / p) x).1,
-    (ScrewGroup.untwist (2 * Real.pi * (-a) / p) (ℓ / p) x).2) = _
+  simp only [scaledScrewTubeDiffeomorph, Diffeomorph.coe_trans, Function.comp_apply,
+    Diffeomorph.coe_prodCongr, Diffeomorph.coe_refl, ScrewGroup.untwistDiffeo_mk]
   simp only [ScrewGroup.untwist]
   have hphase : -(2 * Real.pi * -(a : ℝ) / (p : ℝ) * x 2 / (ℓ / p)) =
       2 * Real.pi * a * x 2 / ℓ := by
@@ -483,6 +532,7 @@ theorem scaledScrewTubeDiffeomorph_mk (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 
       2 * Real.pi * p * x 2 / ℓ := by
     field_simp
   rw [hphase, hcircle]
+  rfl
 
 theorem discMap_circle_mul (c : Circle) (w : ℂ) :
     discMap ((c : ℂ) * w) = (c : ℂ) * discMap w := by

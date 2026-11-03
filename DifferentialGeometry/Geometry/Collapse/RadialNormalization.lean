@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

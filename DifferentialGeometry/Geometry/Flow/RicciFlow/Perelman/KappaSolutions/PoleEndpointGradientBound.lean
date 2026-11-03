@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSqrtLipschitz
-import DifferentialGeometry.Geometry.Operator.Gradient.SqrtLipschitz
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSqrtLipschitz
+public import DifferentialGeometry.Geometry.Operator.Gradient.SqrtLipschitz
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,9 +28,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance instTopologicalSpacePoleEndpointGradientBound : TopologicalSpace F.M := F.topology
+local instance instChartedSpacePoleEndpointGradientBound : ChartedSpace H F.M := F.charted
+local instance instIsManifoldPoleEndpointGradientBound : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 

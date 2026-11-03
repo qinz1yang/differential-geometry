@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+
+@[expose] public section
 
 noncomputable section
 

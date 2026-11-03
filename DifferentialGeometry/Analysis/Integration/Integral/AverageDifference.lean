@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+module
+
+public import Mathlib.MeasureTheory.Integral.Average
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+
+@[expose] public section
 
 noncomputable section
 

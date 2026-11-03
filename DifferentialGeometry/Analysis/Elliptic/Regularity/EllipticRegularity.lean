@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+
+@[expose] public section
 
 noncomputable section
 

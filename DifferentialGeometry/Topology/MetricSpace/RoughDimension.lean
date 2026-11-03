@@ -1,8 +1,12 @@
-import Mathlib.Basic.Real.ENatENNReal
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
-import DifferentialGeometry.Topology.MetricSpace.FinitePacking
+module
+
+public import Mathlib.Basic.Real.ENatENNReal
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
+public import DifferentialGeometry.Topology.MetricSpace.FinitePacking
+
+@[expose] public section
 
 set_option autoImplicit false
 

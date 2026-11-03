@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+
+@[expose] public section
 
 open Set
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
-import DifferentialGeometry.Geometry.Metric.InjectivityRadius
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteNoncollapseScope
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
+public import DifferentialGeometry.Geometry.Metric.InjectivityRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteNoncollapseScope
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,12 +20,12 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev StandardParabolicNoncollapse.E3 := EuclideanSpace ℝ (Fin 3)
 
-private def parabolicCapCurvatureBound : ℝ :=
+def parabolicCapCurvatureBound : ℝ :=
   Classical.choose (DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0)
 
-private def parabolicCapInjectivityBound : ℝ :=
+def parabolicCapInjectivityBound : ℝ :=
   Classical.choose DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
 
 def standardParabolicNoncollapseCoeff : ℝ :=
@@ -50,7 +52,7 @@ theorem standard_uniform_parabolic_noncollapse :
             (∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ z ∈ B.set,
               Real.sqrt (FlowMetricBall.rmNormSq S.toSolutionOn t z) ≤ (B.radius ^ 2)⁻¹) →
             B.IsKappaNoncollapsed standardParabolicNoncollapseCoeff := by
-  let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+  let : NeZero (Module.finrank ℝ StandardParabolicNoncollapse.E3) := ⟨by simp⟩
   have hK : 0 < parabolicCapCurvatureBound :=
     (Classical.choose_spec
       (DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0)).1
@@ -83,19 +85,19 @@ theorem standard_uniform_parabolic_noncollapse :
     exact S.complete t
       ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mpr ⟨ht.1, htlife⟩)
   have hboundedT : ∀ b ∈ Ico (0 : ℝ) T, ∃ Q : ℝ,
-      ∀ t ∈ Icc (0 : ℝ) b, ∀ z : E3,
+      ∀ t ∈ Icc (0 : ℝ) b, ∀ z : StandardParabolicNoncollapse.E3,
         Real.sqrt (FlowMetricBall.rmNormSq S' t z) ≤ Q := by
     obtain ⟨Q, _hQ, hbound⟩ := S.curvature_bound T hTpos.le hTlife
     intro b hb
     exact ⟨Q, fun t ht z => hbound t ⟨ht.1, ht.2.trans hb.2.le⟩ z⟩
-  have hinitT : ∀ z : E3,
+  have hinitT : ∀ z : StandardParabolicNoncollapse.E3,
       Real.sqrt (FlowMetricBall.rmNormSq S' 0 z) ≤ parabolicCapCurvatureBound := by
     intro z
     change Real.sqrt (normSq0S (S.metric 0) z 4 (metricRm04 (S.metric 0) z)) ≤ _
     rw [S.initial]
     exact (Classical.choose_spec
       (DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0)).2 z
-  have hInjT : ∀ p : E3, ENNReal.ofReal parabolicCapInjectivityBound ≤
+  have hInjT : ∀ p : StandardParabolicNoncollapse.E3, ENNReal.ofReal parabolicCapInjectivityBound ≤
       intrinsicInjectivityRadiusOf (S'.base.metric 0)
         (hcompleteT 0 ⟨le_rfl, hTpos⟩) p := by
     intro p
@@ -105,7 +107,7 @@ theorem standard_uniform_parabolic_noncollapse :
         (Classical.choose_spec
           DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius).2 p
   have hfixed := complete_bounded_geometry_noncollapsed_belowScale
-    (E := E3) (F := E3) (M := E3) 1 1 parabolicCapCurvatureBound
+    (E := StandardParabolicNoncollapse.E3) (F := StandardParabolicNoncollapse.E3) (M := StandardParabolicNoncollapse.E3) 1 1 parabolicCapCurvatureBound
     parabolicCapInjectivityBound zero_lt_one zero_lt_one hK hc T hTpos hT1
     S' hS' hcompleteT hboundedT hinitT hInjT
   let timeD : RealTimeInterval.FlowTime D :=
@@ -128,7 +130,7 @@ theorem standard_uniform_parabolic_noncollapse :
     exact hRm t ht z hz
   have hball := hfixed.2 timeD B' hradius hslabD hRmD
   change B.IsKappaNoncollapsed
-    (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E3) 1
+    (boundedGeometryNoncollapseCoeff (Module.finrank ℝ StandardParabolicNoncollapse.E3) 1
       parabolicCapCurvatureBound parabolicCapInjectivityBound) at hball
   simpa only [standardParabolicNoncollapseCoeff, finrank_euclideanSpace, Fintype.card_fin]
     using hball

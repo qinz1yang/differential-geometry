@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedScale
-import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedScale
+public import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

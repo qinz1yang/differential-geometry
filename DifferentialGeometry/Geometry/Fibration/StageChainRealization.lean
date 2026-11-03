@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
-import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
+public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

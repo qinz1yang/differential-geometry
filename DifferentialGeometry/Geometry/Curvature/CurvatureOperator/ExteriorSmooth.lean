@@ -1,14 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Spacetime
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
-import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphismRegularity
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
-import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+module
+
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Spacetime
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+public import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphismRegularity
+public import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

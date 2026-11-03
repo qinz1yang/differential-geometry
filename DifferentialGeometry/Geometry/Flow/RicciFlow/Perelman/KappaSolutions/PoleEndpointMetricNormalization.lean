@@ -1,9 +1,48 @@
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
+module
+
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Order.Field
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,12 +61,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance backwardEndpointComplete : CompleteSpace E :=
+local instance backwardEndpointComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
-private local instance backwardEndpointTopology : TopologicalSpace F.M := F.topology
-private local instance backwardEndpointCharted : ChartedSpace H F.M := F.charted
-private local instance backwardEndpointSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance backwardEndpointT2 : T2Space F.M := F.t2
+local instance backwardEndpointTopology : TopologicalSpace F.M := F.topology
+local instance backwardEndpointCharted : ChartedSpace H F.M := F.charted
+local instance backwardEndpointSmooth : IsManifold I ∞ F.M := F.smooth
+local instance backwardEndpointT2 : T2Space F.M := F.t2
 
 variable (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ)
@@ -134,7 +173,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance normalizedEndpointComplete : CompleteSpace E :=
+local instance normalizedEndpointComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted

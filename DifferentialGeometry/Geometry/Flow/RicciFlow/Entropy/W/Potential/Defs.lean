@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,13 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.GroupTheory.PushoutI
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.GroupTheory.PushoutI
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
+
+@[expose] public section
 
 open Set Topology
 

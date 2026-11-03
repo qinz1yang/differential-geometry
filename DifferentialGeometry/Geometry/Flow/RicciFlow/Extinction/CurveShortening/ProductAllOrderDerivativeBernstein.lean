@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.Finite.Lattice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBernstein
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductHigherDerivativeBernstein
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSecondDerivativeBernstein
+module
+
+public import Mathlib.Data.Set.Finite.Lattice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBernstein
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductHigherDerivativeBernstein
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSecondDerivativeBernstein
+
+@[expose] public section
 
 noncomputable section
 

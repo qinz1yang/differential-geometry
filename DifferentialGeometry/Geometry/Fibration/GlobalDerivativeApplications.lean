@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
+module
+
+public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

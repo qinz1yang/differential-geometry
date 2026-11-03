@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,18 @@
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
-import DifferentialGeometry.Topology.Compactness.UniformBounds
-import DifferentialGeometry.Topology.Manifold.AddCircle.AffinePeriodicLift
-import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
-import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
+public import DifferentialGeometry.Topology.Compactness.UniformBounds
+public import DifferentialGeometry.Topology.Manifold.AddCircle.AffinePeriodicLift
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
+public import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+
+@[expose] public section
 
 noncomputable section
 

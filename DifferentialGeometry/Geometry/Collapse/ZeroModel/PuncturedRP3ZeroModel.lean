@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBallChart
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBallChart
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.Index
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+module
+
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+
+@[expose] public section
 
 noncomputable section
 

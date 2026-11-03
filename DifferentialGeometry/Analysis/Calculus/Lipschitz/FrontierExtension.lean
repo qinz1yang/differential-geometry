@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 section
 

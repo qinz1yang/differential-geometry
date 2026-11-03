@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.IteratedRegularityBootstrap
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.IteratedRegularityBootstrap
+
+@[expose] public section
 
 noncomputable section
 

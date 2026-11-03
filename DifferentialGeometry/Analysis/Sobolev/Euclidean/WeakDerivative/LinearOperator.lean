@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+
+@[expose] public section
 
 noncomputable section
 

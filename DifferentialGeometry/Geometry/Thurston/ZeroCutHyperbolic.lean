@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +16,7 @@ namespace DifferentialGeometry.Topology.TorusDecomposition
 
 universe u
 
-private def openTopDiffeomorph {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+def openTopDiffeomorph {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
     [IsManifold I ∞ X] (U : TopologicalSpace.Opens X) (h : ∀ x : X, x ∈ U) :
     U ≃ₘ⟮I, I⟯ X where

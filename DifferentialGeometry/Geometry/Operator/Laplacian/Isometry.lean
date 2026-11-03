@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
+
+@[expose] public section
 
 noncomputable section
 

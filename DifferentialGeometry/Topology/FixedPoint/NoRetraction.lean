@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Connected.TotallyDisconnected
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+
+@[expose] public section
 
 open Metric Module
 

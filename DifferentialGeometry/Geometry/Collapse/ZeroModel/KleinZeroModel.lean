@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
+
+@[expose] public section
 
 set_option autoImplicit false
 

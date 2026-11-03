@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleSolidTorus
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleSolidTorus
+
+@[expose] public section
 
 set_option autoImplicit false
 

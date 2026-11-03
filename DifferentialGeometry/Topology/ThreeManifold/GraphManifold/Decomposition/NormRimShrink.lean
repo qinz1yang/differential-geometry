@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormCircleShrink
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormMeasure
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormCircleShrink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormMeasure
+
+@[expose] public section
 
 set_option autoImplicit false
 

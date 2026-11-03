@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-import DifferentialGeometry.Analysis.Sobolev.SteklovAverage
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+public import DifferentialGeometry.Analysis.Sobolev.SteklovAverage
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +18,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private local instance : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
+local instance SteklovAverage.instMeasurableSpaceEuclideanSpaceRealFin_differentialGeometry : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
 
 theorem hasWeakPartialDeriv_integral_translate
     {w : E → ℝ} (hw : MemLp w 2 volume) (k : Fin d) (h : ℝ) :

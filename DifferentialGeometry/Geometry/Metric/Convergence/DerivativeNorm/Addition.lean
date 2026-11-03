@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Addition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Addition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryArcCardinality
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkGerm
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkUnionSection
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleBoundaryVertices
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryArcCardinality
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkGerm
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkUnionSection
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleBoundaryVertices
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionSubdivision
+
+@[expose] public section
 
 open Set Topology
 

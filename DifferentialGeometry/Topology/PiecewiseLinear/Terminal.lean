@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.Normalization
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBalls
-import DifferentialGeometry.Topology.PiecewiseLinear.SourceFaceOrder
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDisks
+public import DifferentialGeometry.Topology.PiecewiseLinear.Normalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBalls
+public import DifferentialGeometry.Topology.PiecewiseLinear.SourceFaceOrder
+
+@[expose] public section
 
 open Set Topology
 

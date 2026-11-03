@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
-import DifferentialGeometry.Geometry.Fibration.BorderWitness
-import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
-import DifferentialGeometry.Geometry.Boundary.Distance
-import DifferentialGeometry.Geometry.Collapse.EdgeChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+public import DifferentialGeometry.Geometry.Collapse.EdgeChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

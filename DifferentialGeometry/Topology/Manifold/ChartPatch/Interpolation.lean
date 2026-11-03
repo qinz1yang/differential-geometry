@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.Algebra.SMul
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Geometry.Manifold.Algebra.SMul
+
+@[expose] public section
 
 set_option autoImplicit false
 

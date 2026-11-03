@@ -1,5 +1,45 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.SlotPermutations
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.SlotPermutations
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply)
@@ -40,7 +80,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private noncomputable def tangentModel (x : M) : TangentSpace I x →L[ℝ] E :=
+noncomputable def FibrePointwise.tangentModel (x : M) : TangentSpace I x →L[ℝ] E :=
   tangentSpaceModelContinuousLinearEquiv (I := I) x
 
 section UniformBound
@@ -183,7 +223,7 @@ private lemma dualPair_sum_swap (g₀ : SmoothRiemannianMetric I M) (x : M)
 def fibPointwiseBound (g₀ : SmoothRiemannianMetric I M) (x : M) (d : ℕ) (c : ℝ)
     (Z : Tensor0SBundle.Tensor0SSpace d I x) : Prop :=
   0 ≤ c ∧ ∀ w : Fin d → TangentSpace I x,
-    |Tensor0SBundle.Tensor0SSpace.toModel Z (fun j => tangentModel (I := I) x (w j))| ≤
+    |Tensor0SBundle.Tensor0SSpace.toModel Z (fun j => FibrePointwise.tangentModel (I := I) x (w j))| ≤
       c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -198,7 +238,7 @@ lemma fibPointwiseBound_coframe (g₀ : SmoothRiemannianMetric I M) (x : M) (d :
   intro w
   have hval : Tensor0SBundle.Tensor0SSpace.toModel
       (coframeS (I := I) (M := M) g₀ x d e K)
-        (fun j => tangentModel (I := I) x (w j)) =
+        (fun j => FibrePointwise.tangentModel (I := I) x (w j)) =
       coframeS (I := I) (M := M) g₀ x d e K (fun j => w j) := rfl
   rw [hval, coframeS_apply, one_mul, Finset.abs_prod]
   refine Finset.prod_le_prod₀ (fun j _ => abs_nonneg _) (fun j _ => ?_)
@@ -216,9 +256,9 @@ private lemma fibPointwiseBound_slotPerm (g₀ : SmoothRiemannianMetric I M) (x 
   refine ⟨hZ.1, ?_⟩
   intro w
   have hsp : Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) ρ x Z)
-      (fun j => tangentModel (I := I) x (w j)) =
+      (fun j => FibrePointwise.tangentModel (I := I) x (w j)) =
       (ContinuousMultilinearMap.domDomCongr ρ (Tensor0SBundle.Tensor0SSpace.toModel Z))
-        (fun j => tangentModel (I := I) x (w j)) := by
+        (fun j => FibrePointwise.tangentModel (I := I) x (w j)) := by
     rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
   rw [hsp, ContinuousMultilinearMap.domDomCongr_apply]
   have hb := hZ.2 (fun j => w (ρ j))
@@ -287,7 +327,7 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
     (hB : ∀ (a : Fin n) (v : Fin 2 → TangentSpace I x),
       |(Tensor0SBundle.TensorRSSpace.toModel B
           (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-          (fun j => tangentModel (I := I) x (v j))| ≤
+          (fun j => FibrePointwise.tangentModel (I := I) x (v j))| ≤
         CB * (Real.sqrt (g₀.inner x (v 0) (v 0)) * Real.sqrt (g₀.inner x (v 1) (v 1))))
     {c : ℝ} {D : Tensor0SBundle.Tensor0SSpace 3 I x}
     (hD : fibPointwiseBound (I := I) g₀ x 3 c D) :
@@ -295,25 +335,25 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
   refine ⟨mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCB) hD.1, ?_⟩
   intro w
   rw [connContrCLM_toModel_apply (I := I) 2 1 x B D
-    (fun j => tangentModel (I := I) x (w j))]
+    (fun j => FibrePointwise.tangentModel (I := I) x (w j))]
   have hfirst : ∀ z : E,
-      (Fin.cons z (fun j => tangentModel (I := I) x (w j)) ∘ Fin.castAdd 2 : Fin 3 → E) =
-        ![z, tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)] := by
+      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 2 : Fin 3 → E) =
+        ![z, FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   have hlast : ∀ z : E,
-      (Fin.cons z (fun j => tangentModel (I := I) x (w j)) ∘ Fin.natAdd 3 : Fin 2 → E) =
-        ![tangentModel (I := I) x (w 2), tangentModel (I := I) x (w 3)] := by
+      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 3 : Fin 2 → E) =
+        ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   simp only [hfirst, hlast]
   set F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
     Tensor0SBundle.Tensor0SSpace.toModel D
-        ![z, tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)] *
+        ![z, FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)] *
       (Tensor0SBundle.TensorRSSpace.toModel B β)
-        ![tangentModel (I := I) x (w 2), tangentModel (I := I) x (w 3)] with hF
+        ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)] with hF
   have hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z) := by
     intro z
     constructor
@@ -330,70 +370,70 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
     · intro z₁ z₂
       rw [hF]
       simp only
-      rw [show (![z₁ + z₂, tangentModel (I := I) x (w 0),
-          tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons (z₁ + z₂) ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)] from rfl]
-      rw [show (![z₁, tangentModel (I := I) x (w 0),
-          tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons z₁ ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)] from rfl]
-      rw [show (![z₂, tangentModel (I := I) x (w 0),
-          tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons z₂ ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)] from rfl]
+      rw [show (![z₁ + z₂, FibrePointwise.tangentModel (I := I) x (w 0),
+          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
+      rw [show (![z₁, FibrePointwise.tangentModel (I := I) x (w 0),
+          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
+      rw [show (![z₂, FibrePointwise.tangentModel (I := I) x (w 0),
+          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
       rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (z₁ + z₂) ![tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)]) =
+          (Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) =
           Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₁ ![tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)]) +
+              (Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) +
             Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₂ ![tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)]) from
+              (Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) from
         (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
       ring
     · intro cc z
       rw [hF]
       simp only
-      rw [show (![cc • z, tangentModel (I := I) x (w 0),
-          tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons (cc • z) ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)] from rfl]
-      rw [show (![z, tangentModel (I := I) x (w 0),
-          tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          Fin.cons z ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)] from rfl]
+      rw [show (![cc • z, FibrePointwise.tangentModel (I := I) x (w 0),
+          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
+      rw [show (![z, FibrePointwise.tangentModel (I := I) x (w 0),
+          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)] from rfl]
       rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (cc • z) ![tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)]) =
+          (Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) =
           cc • Tensor0SBundle.Tensor0SSpace.toModel D
-            (Fin.cons z ![tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)]) from
+            (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) from
         (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
       rw [smul_eq_mul, smul_eq_mul]
       ring
   rw [show (∑ i : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.toModel D ![((Module.finBasis ℝ E) i),
-          tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)] *
+          FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)] *
         (Tensor0SBundle.TensorRSSpace.toModel B
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis i)))
-          ![tangentModel (I := I) x (w 2), tangentModel (I := I) x (w 3)]) =
+          ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)]) =
       ∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a)) from
+          (FibrePointwise.tangentModel (I := I) x (e a)) from
     dualPair_sum_swap (I := I) g₀ x F hFβ hFz e horth hrepr]
   have hterm : ∀ a : Fin n,
       |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a))| ≤
+          (FibrePointwise.tangentModel (I := I) x (e a))| ≤
         CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) := by
     intro a
     rw [hF]
     simp only
     rw [abs_mul]
     have hDterm : |Tensor0SBundle.Tensor0SSpace.toModel D
-        ![tangentModel (I := I) x (e a), tangentModel (I := I) x (w 0),
-          tangentModel (I := I) x (w 1)]| ≤
+        ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0),
+          FibrePointwise.tangentModel (I := I) x (w 1)]| ≤
         c * (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
-      have harg : (![tangentModel (I := I) x (e a), tangentModel (I := I) x (w 0),
-          tangentModel (I := I) x (w 1)] : Fin 3 → E) =
-          (fun j => tangentModel (I := I) x
+      have harg : (![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0),
+          FibrePointwise.tangentModel (I := I) x (w 1)] : Fin 3 → E) =
+          (fun j => FibrePointwise.tangentModel (I := I) x
             ((![e a, w 0, w 1] : Fin 3 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
@@ -412,20 +452,20 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
       exact hb
     have hBterm : |(Tensor0SBundle.TensorRSSpace.toModel B
         (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-        ![tangentModel (I := I) x (w 2), tangentModel (I := I) x (w 3)]| ≤
+        ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)]| ≤
         CB * (Real.sqrt (g₀.inner x (w 2) (w 2)) * Real.sqrt (g₀.inner x (w 3) (w 3))) := by
-      have harg : (![tangentModel (I := I) x (w 2), tangentModel (I := I) x (w 3)] : Fin 2 → E) =
-          (fun j => tangentModel (I := I) x ((![w 2, w 3] : Fin 2 → TangentSpace I x) j)) := by
+      have harg : (![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)] : Fin 2 → E) =
+          (fun j => FibrePointwise.tangentModel (I := I) x ((![w 2, w 3] : Fin 2 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
       rw [harg]
       exact hB a ![w 2, w 3]
     calc |Tensor0SBundle.Tensor0SSpace.toModel D
-          ![tangentModel (I := I) x (e a), tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)]| *
+          ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)]| *
           |(Tensor0SBundle.TensorRSSpace.toModel B
               (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-              ![tangentModel (I := I) x (w 2), tangentModel (I := I) x (w 3)]|
+              ![FibrePointwise.tangentModel (I := I) x (w 2), FibrePointwise.tangentModel (I := I) x (w 3)]|
         ≤ (c * (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1)))) *
             (CB * (Real.sqrt (g₀.inner x (w 2) (w 2)) * Real.sqrt (g₀.inner x (w 3) (w 3)))) :=
           mul_le_mul hDterm hBterm (abs_nonneg _)
@@ -435,10 +475,10 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
           ring
   calc |∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a))|
+          (FibrePointwise.tangentModel (I := I) x (e a))|
       ≤ ∑ a : Fin n,
           |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-            (tangentModel (I := I) x (e a))| :=
+            (FibrePointwise.tangentModel (I := I) x (e a))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a : Fin n, CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) :=
         Finset.sum_le_sum (fun a _ => hterm a)
@@ -464,24 +504,24 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
   refine ⟨mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCB) hD.1, ?_⟩
   intro w
   rw [connContrCLM_toModel_apply (I := I) 1 1 x B D
-    (fun j => tangentModel (I := I) x (w j))]
+    (fun j => FibrePointwise.tangentModel (I := I) x (w j))]
   have hfirst : ∀ z : E,
-      (Fin.cons z (fun j => tangentModel (I := I) x (w j)) ∘ Fin.castAdd 2 : Fin 2 → E) =
-        ![z, tangentModel (I := I) x (w 0)] := by
+      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 2 : Fin 2 → E) =
+        ![z, FibrePointwise.tangentModel (I := I) x (w 0)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   have hlast : ∀ z : E,
-      (Fin.cons z (fun j => tangentModel (I := I) x (w j)) ∘ Fin.natAdd 2 : Fin 2 → E) =
-        ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2)] := by
+      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 2 : Fin 2 → E) =
+        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   simp only [hfirst, hlast]
   set F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
-    Tensor0SBundle.Tensor0SSpace.toModel D ![z, tangentModel (I := I) x (w 0)] *
+    Tensor0SBundle.Tensor0SSpace.toModel D ![z, FibrePointwise.tangentModel (I := I) x (w 0)] *
       (Tensor0SBundle.TensorRSSpace.toModel B β)
-        ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2)] with hF
+        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)] with hF
   have hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z) := by
     intro z
     constructor
@@ -498,59 +538,59 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
     · intro z₁ z₂
       rw [hF]
       simp only
-      rw [show (![z₁ + z₂, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons (z₁ + z₂) ![tangentModel (I := I) x (w 0)] from rfl,
-        show (![z₁, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z₁ ![tangentModel (I := I) x (w 0)] from rfl,
-        show (![z₂, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z₂ ![tangentModel (I := I) x (w 0)] from rfl]
+      rw [show (![z₁ + z₂, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z₁, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z₂, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl]
       rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (z₁ + z₂) ![tangentModel (I := I) x (w 0)]) =
+          (Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0)]) =
           Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₁ ![tangentModel (I := I) x (w 0)]) +
+              (Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0)]) +
             Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₂ ![tangentModel (I := I) x (w 0)]) from
+              (Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0)]) from
         (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
       ring
     · intro cc z
       rw [hF]
       simp only
-      rw [show (![cc • z, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons (cc • z) ![tangentModel (I := I) x (w 0)] from rfl,
-        show (![z, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z ![tangentModel (I := I) x (w 0)] from rfl]
+      rw [show (![cc • z, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl]
       rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (cc • z) ![tangentModel (I := I) x (w 0)]) =
+          (Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0)]) =
           cc • Tensor0SBundle.Tensor0SSpace.toModel D
-            (Fin.cons z ![tangentModel (I := I) x (w 0)]) from
+            (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0)]) from
         (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
       rw [smul_eq_mul, smul_eq_mul]
       ring
   rw [show (∑ i : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.toModel D
-          ![((Module.finBasis ℝ E) i), tangentModel (I := I) x (w 0)] *
+          ![((Module.finBasis ℝ E) i), FibrePointwise.tangentModel (I := I) x (w 0)] *
         (Tensor0SBundle.TensorRSSpace.toModel B
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis i)))
-          ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2)]) =
+          ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)]) =
       ∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a)) from
+          (FibrePointwise.tangentModel (I := I) x (e a)) from
     dualPair_sum_swap (I := I) g₀ x F hFβ hFz e horth hrepr]
   have hterm : ∀ a : Fin n,
       |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a))| ≤
+          (FibrePointwise.tangentModel (I := I) x (e a))| ≤
         CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) := by
     intro a
     rw [hF]
     simp only
     rw [abs_mul]
     have hDterm : |Tensor0SBundle.Tensor0SSpace.toModel D
-        ![tangentModel (I := I) x (e a), tangentModel (I := I) x (w 0)]| ≤
+        ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0)]| ≤
         c * Real.sqrt (g₀.inner x (w 0) (w 0)) := by
-      have harg : (![tangentModel (I := I) x (e a),
-          tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          (fun j => tangentModel (I := I) x
+      have harg : (![FibrePointwise.tangentModel (I := I) x (e a),
+          FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          (fun j => FibrePointwise.tangentModel (I := I) x
             ((![e a, w 0] : Fin 2 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
@@ -568,21 +608,21 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
       exact hb
     have hBterm : |(Tensor0SBundle.TensorRSSpace.toModel B
         (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-        ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2)]| ≤
+        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)]| ≤
         CB * (Real.sqrt (g₀.inner x (w 1) (w 1)) * Real.sqrt (g₀.inner x (w 2) (w 2))) := by
-      have harg : (![tangentModel (I := I) x (w 1),
-          tangentModel (I := I) x (w 2)] : Fin 2 → E) =
-          (fun j => tangentModel (I := I) x
+      have harg : (![FibrePointwise.tangentModel (I := I) x (w 1),
+          FibrePointwise.tangentModel (I := I) x (w 2)] : Fin 2 → E) =
+          (fun j => FibrePointwise.tangentModel (I := I) x
             ((![w 1, w 2] : Fin 2 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
       rw [harg]
       exact hB a ![w 1, w 2]
     calc |Tensor0SBundle.Tensor0SSpace.toModel D
-          ![tangentModel (I := I) x (e a), tangentModel (I := I) x (w 0)]| *
+          ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0)]| *
           |(Tensor0SBundle.TensorRSSpace.toModel B
               (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-              ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2)]|
+              ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2)]|
         ≤ (c * Real.sqrt (g₀.inner x (w 0) (w 0))) *
             (CB * (Real.sqrt (g₀.inner x (w 1) (w 1)) * Real.sqrt (g₀.inner x (w 2) (w 2)))) :=
           mul_le_mul hDterm hBterm (abs_nonneg _)
@@ -592,10 +632,10 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
           ring
   calc |∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a))|
+          (FibrePointwise.tangentModel (I := I) x (e a))|
       ≤ ∑ a : Fin n,
           |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-            (tangentModel (I := I) x (e a))| :=
+            (FibrePointwise.tangentModel (I := I) x (e a))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a : Fin n, CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) :=
         Finset.sum_le_sum (fun a _ => hterm a)
@@ -622,26 +662,26 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
   refine ⟨mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCB) hD.1, ?_⟩
   intro w
   rw [connContrCLM_toModel_apply (I := I) 1 2 x B D
-    (fun j => tangentModel (I := I) x (w j))]
+    (fun j => FibrePointwise.tangentModel (I := I) x (w j))]
   have hfirst : ∀ z : E,
-      (Fin.cons z (fun j => tangentModel (I := I) x (w j)) ∘ Fin.castAdd 3 : Fin 2 → E) =
-        ![z, tangentModel (I := I) x (w 0)] := by
+      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.castAdd 3 : Fin 2 → E) =
+        ![z, FibrePointwise.tangentModel (I := I) x (w 0)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   have hlast : ∀ z : E,
-      (Fin.cons z (fun j => tangentModel (I := I) x (w j)) ∘ Fin.natAdd 2 : Fin 3 → E) =
-        ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2),
-          tangentModel (I := I) x (w 3)] := by
+      (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j)) ∘ Fin.natAdd 2 : Fin 3 → E) =
+        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
+          FibrePointwise.tangentModel (I := I) x (w 3)] := by
     intro z
     funext j
     fin_cases j <;> rfl
   simp only [hfirst, hlast]
   set F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
-    Tensor0SBundle.Tensor0SSpace.toModel D ![z, tangentModel (I := I) x (w 0)] *
+    Tensor0SBundle.Tensor0SSpace.toModel D ![z, FibrePointwise.tangentModel (I := I) x (w 0)] *
       (Tensor0SBundle.TensorRSSpace.toModel B β)
-        ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2),
-          tangentModel (I := I) x (w 3)] with hF
+        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
+          FibrePointwise.tangentModel (I := I) x (w 3)] with hF
   have hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z) := by
     intro z
     constructor
@@ -658,60 +698,60 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
     · intro z₁ z₂
       rw [hF]
       simp only
-      rw [show (![z₁ + z₂, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons (z₁ + z₂) ![tangentModel (I := I) x (w 0)] from rfl,
-        show (![z₁, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z₁ ![tangentModel (I := I) x (w 0)] from rfl,
-        show (![z₂, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z₂ ![tangentModel (I := I) x (w 0)] from rfl]
+      rw [show (![z₁ + z₂, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z₁, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z₂, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl]
       rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (z₁ + z₂) ![tangentModel (I := I) x (w 0)]) =
+          (Fin.cons (z₁ + z₂) ![FibrePointwise.tangentModel (I := I) x (w 0)]) =
           Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₁ ![tangentModel (I := I) x (w 0)]) +
+              (Fin.cons z₁ ![FibrePointwise.tangentModel (I := I) x (w 0)]) +
             Tensor0SBundle.Tensor0SSpace.toModel D
-              (Fin.cons z₂ ![tangentModel (I := I) x (w 0)]) from
+              (Fin.cons z₂ ![FibrePointwise.tangentModel (I := I) x (w 0)]) from
         (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_add _ z₁ z₂]
       ring
     · intro cc z
       rw [hF]
       simp only
-      rw [show (![cc • z, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons (cc • z) ![tangentModel (I := I) x (w 0)] from rfl,
-        show (![z, tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          Fin.cons z ![tangentModel (I := I) x (w 0)] from rfl]
+      rw [show (![cc • z, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl,
+        show (![z, FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0)] from rfl]
       rw [show Tensor0SBundle.Tensor0SSpace.toModel D
-          (Fin.cons (cc • z) ![tangentModel (I := I) x (w 0)]) =
+          (Fin.cons (cc • z) ![FibrePointwise.tangentModel (I := I) x (w 0)]) =
           cc • Tensor0SBundle.Tensor0SSpace.toModel D
-            (Fin.cons z ![tangentModel (I := I) x (w 0)]) from
+            (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0)]) from
         (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.cons_smul _ cc z]
       rw [smul_eq_mul, smul_eq_mul]
       ring
   rw [show (∑ i : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.toModel D
-          ![((Module.finBasis ℝ E) i), tangentModel (I := I) x (w 0)] *
+          ![((Module.finBasis ℝ E) i), FibrePointwise.tangentModel (I := I) x (w 0)] *
         (Tensor0SBundle.TensorRSSpace.toModel B
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis i)))
-          ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2),
-            tangentModel (I := I) x (w 3)]) =
+          ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
+            FibrePointwise.tangentModel (I := I) x (w 3)]) =
       ∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a)) from
+          (FibrePointwise.tangentModel (I := I) x (e a)) from
     dualPair_sum_swap (I := I) g₀ x F hFβ hFz e horth hrepr]
   have hterm : ∀ a : Fin n,
       |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a))| ≤
+          (FibrePointwise.tangentModel (I := I) x (e a))| ≤
         CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) := by
     intro a
     rw [hF]
     simp only
     rw [abs_mul]
     have hDterm : |Tensor0SBundle.Tensor0SSpace.toModel D
-        ![tangentModel (I := I) x (e a), tangentModel (I := I) x (w 0)]| ≤
+        ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0)]| ≤
         c * Real.sqrt (g₀.inner x (w 0) (w 0)) := by
-      have harg : (![tangentModel (I := I) x (e a),
-          tangentModel (I := I) x (w 0)] : Fin 2 → E) =
-          (fun j => tangentModel (I := I) x
+      have harg : (![FibrePointwise.tangentModel (I := I) x (e a),
+          FibrePointwise.tangentModel (I := I) x (w 0)] : Fin 2 → E) =
+          (fun j => FibrePointwise.tangentModel (I := I) x
             ((![e a, w 0] : Fin 2 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
@@ -729,24 +769,24 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
       exact hb
     have hBterm : |(Tensor0SBundle.TensorRSSpace.toModel B
         (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-        ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2),
-          tangentModel (I := I) x (w 3)]| ≤
+        ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
+          FibrePointwise.tangentModel (I := I) x (w 3)]| ≤
         CB * (Real.sqrt (g₀.inner x (w 1) (w 1)) * Real.sqrt (g₀.inner x (w 2) (w 2)) *
           Real.sqrt (g₀.inner x (w 3) (w 3))) := by
-      have harg : (![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2),
-          tangentModel (I := I) x (w 3)] : Fin 3 → E) =
-          (fun j => tangentModel (I := I) x
+      have harg : (![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
+          FibrePointwise.tangentModel (I := I) x (w 3)] : Fin 3 → E) =
+          (fun j => FibrePointwise.tangentModel (I := I) x
             ((![w 1, w 2, w 3] : Fin 3 → TangentSpace I x) j)) := by
         funext j
         fin_cases j <;> rfl
       rw [harg]
       exact hB a ![w 1, w 2, w 3]
     calc |Tensor0SBundle.Tensor0SSpace.toModel D
-          ![tangentModel (I := I) x (e a), tangentModel (I := I) x (w 0)]| *
+          ![FibrePointwise.tangentModel (I := I) x (e a), FibrePointwise.tangentModel (I := I) x (w 0)]| *
           |(Tensor0SBundle.TensorRSSpace.toModel B
               (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a))))
-              ![tangentModel (I := I) x (w 1), tangentModel (I := I) x (w 2),
-                tangentModel (I := I) x (w 3)]|
+              ![FibrePointwise.tangentModel (I := I) x (w 1), FibrePointwise.tangentModel (I := I) x (w 2),
+                FibrePointwise.tangentModel (I := I) x (w 3)]|
         ≤ (c * Real.sqrt (g₀.inner x (w 0) (w 0))) *
             (CB * (Real.sqrt (g₀.inner x (w 1) (w 1)) * Real.sqrt (g₀.inner x (w 2) (w 2)) *
               Real.sqrt (g₀.inner x (w 3) (w 3)))) :=
@@ -757,10 +797,10 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
           ring
   calc |∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-          (tangentModel (I := I) x (e a))|
+          (FibrePointwise.tangentModel (I := I) x (e a))|
       ≤ ∑ a : Fin n,
           |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
-            (tangentModel (I := I) x (e a))| :=
+            (FibrePointwise.tangentModel (I := I) x (e a))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a : Fin n, CB * c * ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) :=
         Finset.sum_le_sum (fun a _ => hterm a)
@@ -783,14 +823,14 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
     (hZ : fibPointwiseBound (I := I) g₀ x 4 c Z)
     (w : Fin 2 → TangentSpace I x) :
     |Tensor0SBundle.Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₁ 2 x Z)
-        (fun j => tangentModel (I := I) x (w j))| ≤
+        (fun j => FibrePointwise.tangentModel (I := I) x (w j))| ≤
       (n : ℝ) * q * c *
         (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
   rw [cometricDoubleTraceFib_toModel, modelDoubleTrace_apply]
   set F : Tensor0SBundle.Tensor0SModel 1 ℝ E → E → ℝ := fun β z =>
     Tensor0SBundle.Tensor0SSpace.toModel Z
       (Fin.cons (cometricLmodel (I := I) g₁ x β)
-        (Fin.cons z ![tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)])) with hF
+        (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)])) with hF
   have hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z) := by
     intro z
     constructor
@@ -806,11 +846,11 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
     intro β
     have hupd : ∀ z : E,
         (Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons z ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)]) : Fin 4 → E) =
+          (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)]) : Fin 4 → E) =
         Function.update (Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons (0 : E) ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)])) 1 z := by
+          (Fin.cons (0 : E) ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)])) 1 z := by
       intro z
       funext j
       fin_cases j <;> rfl
@@ -826,8 +866,8 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
       rw [hupd (cc • z), hupd z, smul_eq_mul]
       have := (Tensor0SBundle.Tensor0SSpace.toModel Z).map_update_smul
         (Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons (0 : E) ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)])) 1 cc z
+          (Fin.cons (0 : E) ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)])) 1 cc z
       rw [this, smul_eq_mul]
   have hswap : (∑ k : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.toModel Z
@@ -835,17 +875,17 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
           (Fin.cons ((Module.finBasis ℝ E) k)
-            (fun j => tangentModel (I := I) x (w j))))) =
+            (fun j => FibrePointwise.tangentModel (I := I) x (w j))))) =
       ∑ b : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))
-          (tangentModel (I := I) x (e b)) := by
+          (FibrePointwise.tangentModel (I := I) x (e b)) := by
     have hargs : ∀ (z : E) (β : Tensor0SBundle.Tensor0SModel 1 ℝ E),
         (Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons z (fun j => tangentModel (I := I) x (w j))) :
+          (Fin.cons z (fun j => FibrePointwise.tangentModel (I := I) x (w j))) :
           Fin 4 → E) =
         Fin.cons (cometricLmodel (I := I) g₁ x β)
-          (Fin.cons z ![tangentModel (I := I) x (w 0),
-            tangentModel (I := I) x (w 1)]) := by
+          (Fin.cons z ![FibrePointwise.tangentModel (I := I) x (w 0),
+            FibrePointwise.tangentModel (I := I) x (w 1)]) := by
       intro z β
       funext j
       fin_cases j <;> rfl
@@ -855,7 +895,7 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
               (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)))
             (Fin.cons ((Module.finBasis ℝ E) k)
-              (fun j => tangentModel (I := I) x (w j))))) =
+              (fun j => FibrePointwise.tangentModel (I := I) x (w j))))) =
         ∑ k : Fin (Module.finrank ℝ E),
           F (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)) ((Module.finBasis ℝ E) k) := by
@@ -868,17 +908,17 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
   rw [hswap]
   have hterm : ∀ b : Fin n,
       |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))
-          (tangentModel (I := I) x (e b))| ≤
+          (FibrePointwise.tangentModel (I := I) x (e b))| ≤
         q * c * (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
     intro b
     rw [hF]
     simp only
     have hcml : cometricLmodel (I := I) g₁ x
         (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b))) =
-        tangentModel (I := I) x
+        FibrePointwise.tangentModel (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b))) := by
       with_unfolding_all
-        change tangentModel (I := I) x
+        change FibrePointwise.tangentModel (I := I) x
               (inverseMetricSharpFib (I := I) g₁ x
                 (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x)
                   (Tensor0SBundle.Tensor0SSpace.toModel
@@ -887,10 +927,10 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
     rw [hcml]
     set qb : TangentSpace I x :=
       inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b)) with hqbdef
-    have harg : (Fin.cons (tangentModel (I := I) x qb)
-        (Fin.cons (tangentModel (I := I) x (e b))
-          ![tangentModel (I := I) x (w 0), tangentModel (I := I) x (w 1)]) : Fin 4 → E) =
-        (fun j => tangentModel (I := I) x
+    have harg : (Fin.cons (FibrePointwise.tangentModel (I := I) x qb)
+        (Fin.cons (FibrePointwise.tangentModel (I := I) x (e b))
+          ![FibrePointwise.tangentModel (I := I) x (w 0), FibrePointwise.tangentModel (I := I) x (w 1)]) : Fin 4 → E) =
+        (fun j => FibrePointwise.tangentModel (I := I) x
           ((![qb, e b, w 0, w 1] : Fin 4 → TangentSpace I x) j)) := by
       funext j
       fin_cases j <;> rfl
@@ -923,10 +963,10 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
           ring
   calc |∑ b : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))
-          (tangentModel (I := I) x (e b))|
+          (FibrePointwise.tangentModel (I := I) x (e b))|
       ≤ ∑ b : Fin n,
           |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))
-            (tangentModel (I := I) x (e b))| :=
+            (FibrePointwise.tangentModel (I := I) x (e b))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _b : Fin n, q * c *
           (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) :=
@@ -952,7 +992,7 @@ lemma fourTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (w : Fin 2 → TangentSpace I x) :
     |Tensor0SBundle.Tensor0SSpace.toModel
         (ricciCometricFourTraceCLM (I := I) g₁ x Z)
-          (fun j => tangentModel (I := I) x (w j))| ≤
+          (fun j => FibrePointwise.tangentModel (I := I) x (w j))| ≤
       2 * (n : ℝ) * q * c *
         (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
   have hexpand : ricciCometricFourTraceCLM (I := I) g₁ x Z =
@@ -1063,22 +1103,22 @@ lemma fibPointwiseBound_order1CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
   set v₁ := Tensor0SBundle.Tensor0SSpace.toModel
     (slotPermCLM (I := I) cdPerm40312 x
       (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x D)))
-    (fun j => tangentModel (I := I) x (w j)) with hv₁
+    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₁
   set v₂ := Tensor0SBundle.Tensor0SSpace.toModel
     (slotPermCLM (I := I) cdPerm40213 x
       (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x D)))
-    (fun j => tangentModel (I := I) x (w j)) with hv₂
+    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₂
   set v₃ := Tensor0SBundle.Tensor0SSpace.toModel
     (slotPermCLM (I := I) cdPerm42301 x (connContrCLM (I := I) 2 1 x A D))
-    (fun j => tangentModel (I := I) x (w j)) with hv₃
+    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₃
   set v₄ := Tensor0SBundle.Tensor0SSpace.toModel
     (slotPermCLM (I := I) cdPerm41302 x
       (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x D)))
-    (fun j => tangentModel (I := I) x (w j)) with hv₄
+    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₄
   set v₅ := Tensor0SBundle.Tensor0SSpace.toModel
     (slotPermCLM (I := I) cdPerm41203 x
       (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x D)))
-    (fun j => tangentModel (I := I) x (w j)) with hv₅
+    (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₅
   have habs : |v₁ + v₂ + v₃ + v₄ + v₅| ≤ |v₁| + |v₂| + |v₃| + |v₄| + |v₅| := by
     have i1 : |v₁ + v₂| ≤ |v₁| + |v₂| := abs_add_le _ _
     have i2 : |v₁ + v₂ + v₃| ≤ |v₁ + v₂| + |v₃| := abs_add_le _ _

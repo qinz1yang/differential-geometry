@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfRimProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Presentation.Recognition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRawApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Presentation.Recognition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
+
+@[expose] public section
 
 set_option autoImplicit false
 

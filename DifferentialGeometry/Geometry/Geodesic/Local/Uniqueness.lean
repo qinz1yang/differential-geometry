@@ -1,9 +1,11 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
-import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import DifferentialGeometry.Geometry.Geodesic.Local.Existence
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
+
+@[expose] public section
 
 noncomputable section
 

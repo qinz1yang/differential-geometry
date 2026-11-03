@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianDistance
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianDistance
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +33,7 @@ universe u
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
+local instance ThickBallVolumeEstimate.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
 
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)

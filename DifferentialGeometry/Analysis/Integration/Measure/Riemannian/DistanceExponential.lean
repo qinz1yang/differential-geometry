@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Estimates.DistanceExponential
-import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.DistanceExponential
+public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
+
+@[expose] public section
 
 noncomputable section
 
@@ -126,7 +130,7 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace M := borel M
+local instance DistanceExponential.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

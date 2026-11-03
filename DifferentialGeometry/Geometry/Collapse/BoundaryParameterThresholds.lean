@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
-import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+module
+
+public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+
+@[expose] public section
 
 set_option autoImplicit false
 

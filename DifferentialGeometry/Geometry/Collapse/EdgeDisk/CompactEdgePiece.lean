@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Algebra.Order.Group
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Algebra.Order.Group
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Topology.Order.LastThreshold
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Topology.Order.LastThreshold
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 

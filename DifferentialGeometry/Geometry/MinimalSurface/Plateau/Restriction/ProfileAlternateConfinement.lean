@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
-import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Geometry.Operator.Restriction
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+public import DifferentialGeometry.Geometry.Operator.Restriction
+
+@[expose] public section
 
 noncomputable section
 

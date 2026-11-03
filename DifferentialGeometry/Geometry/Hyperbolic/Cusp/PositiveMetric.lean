@@ -3,9 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.PathConnected
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthMap
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ShiftedModelFrame
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthMap
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ShiftedModelFrame
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

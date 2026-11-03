@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.BasedRotations
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
-import DifferentialGeometry.Geometry.Exponential.Flat.NearConjugateAxes
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.BasedRotations
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+public import DifferentialGeometry.Geometry.Exponential.Flat.NearConjugateAxes
+
+@[expose] public section
 
 set_option autoImplicit false
 

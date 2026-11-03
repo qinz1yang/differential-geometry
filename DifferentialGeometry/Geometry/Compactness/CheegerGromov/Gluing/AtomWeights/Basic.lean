@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Radial
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Radial
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -344,7 +347,7 @@ theorem seqWeights_ev (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   filter_upwards [L.innerBall_cover hd hD P hre pb r] with k hcover
   exact seqWeights_weightDataOn hd hD P L pb r k i0 hcover
 
-private theorem packA_pos (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
+theorem packA_pos (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hre : hd.RealizesDistance) (pb : hd.PackingBound D) {r : Real} (hr : 0 ≤ r) :
     0 < pb.A r := by
   let O := (X.obj 0).basepoint

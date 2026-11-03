@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSegmentNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.PointedRay
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSegmentNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.PointedRay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+
+@[expose] public section
 
 noncomputable section
 

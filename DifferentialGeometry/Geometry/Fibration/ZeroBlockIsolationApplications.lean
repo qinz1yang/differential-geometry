@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ZeroBlockIsolation
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ZeroBlockIsolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

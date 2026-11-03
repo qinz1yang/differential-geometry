@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 

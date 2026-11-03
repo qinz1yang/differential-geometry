@@ -1,7 +1,23 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryAncestry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCompatibility
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryAncestry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.Finite.Range
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set
@@ -256,7 +272,7 @@ def sourceComponent (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier) : ConnectedComponents P.Carrier :=
   A.map.toHomeomorph.symm.continuous.connectedComponentsMap c
 
-private theorem initial_component_map_mem (A : InitialIdentification P g H)
+theorem initial_component_map_mem (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier)
     (x : (P.component (A.sourceComponent c)).Carrier) :
     ConnectedComponents.mk (A.map x.1) = c := by
@@ -272,7 +288,7 @@ private theorem initial_component_map_mem (A : InitialIdentification P g H)
       (A.map.symm.continuous.connectedComponentsMap c) at hx
   exact hx.trans (hinv c)
 
-private theorem initial_component_inv_mem (A : InitialIdentification P g H)
+theorem initial_component_inv_mem (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier) (y : ((H.stage 0).component c).Carrier) :
     ConnectedComponents.mk (A.map.symm y.1) = A.sourceComponent c := by
   have hy := congrArg A.map.symm.continuous.connectedComponentsMap y.property

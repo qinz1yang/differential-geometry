@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.MeasureTheory.Measure.Map
-import DifferentialGeometry.Analysis.Calculus.ParametricIntegral
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Measure.Map
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral
+
+@[expose] public section
 
 universe u v w
 

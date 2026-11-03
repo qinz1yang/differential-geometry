@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.LocallyConstant.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Ray
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

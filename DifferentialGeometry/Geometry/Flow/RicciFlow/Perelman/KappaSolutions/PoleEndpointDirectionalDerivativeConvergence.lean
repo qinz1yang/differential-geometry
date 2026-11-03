@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.IntrinsicLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointSemiconcavity
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.IntrinsicLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointSemiconcavity
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,6 +29,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -75,8 +81,16 @@ theorem tendsto_mvfderiv_poleEndpoint_redLength_along_of_geodesic
         (fun y ↦ redLength ((U).term (phi (co.φ (rho k)))).S 0 p
           (Phi.map (co.φ (rho k)) y) (lag k)) (beta r) (lVelocity (I := I) beta r))
       atTop (𝓝 (mvfderiv (I := I) f (beta r) (lVelocity (I := I) beta r))) := by
-  obtain ⟨D, _hD, n, hconcave⟩ :=
-    exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time_interval
+  obtain ⟨D, _hD, n, hconcave⟩ :
+      ∃ D : ℝ, 0 ≤ D ∧ ∃ n : ℕ, ∀ k ≥ n, ∀ t ∈ Icc δ T,
+        ∀ (beta : ℝ → P.M) (a b : ℝ),
+        (∀ r ∈ Icc a b, IsGeodesicAt R beta r) → MapsTo beta (Icc a b) J →
+        (∀ r ∈ Icc a b, Real.sqrt (R.inner (beta r)
+          (lVelocity (I := I) beta r) (lVelocity (I := I) beta r)) ≤ B) →
+        ConcaveOn ℝ (Icc a b)
+          (fun r ↦ redLength ((U).term (phi (co.φ k))).S 0 p
+            (Phi.map (co.φ k) (beta r)) t - D / 2 * r ^ 2) := by
+    exact exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time_interval
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
       kappa hF p hJ hδ hbase
   have hconcaveEv : ∀ᶠ k in atTop, ConcaveOn ℝ (Icc a c)

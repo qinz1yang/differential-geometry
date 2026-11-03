@@ -1,9 +1,13 @@
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Semicontinuity.Defs
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Semicontinuity.Defs
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

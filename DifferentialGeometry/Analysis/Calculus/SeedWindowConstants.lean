@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

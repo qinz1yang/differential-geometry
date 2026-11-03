@@ -1,4 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+
+@[expose] public section
 
 set_option autoImplicit false
 

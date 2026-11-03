@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
+module
+
+public import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
+
+@[expose] public section
 
 noncomputable section
 

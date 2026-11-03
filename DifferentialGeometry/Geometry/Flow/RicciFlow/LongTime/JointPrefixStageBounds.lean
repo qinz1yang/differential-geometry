@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterEstimateEventTimeSequenceExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterEstimateEventTimeSequenceExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
+public import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

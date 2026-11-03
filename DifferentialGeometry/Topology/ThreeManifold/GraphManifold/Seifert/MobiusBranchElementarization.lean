@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SurfaceCoreDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeInstances
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobius
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SurfaceCoreDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeInstances
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobius
+
+@[expose] public section
 
 set_option autoImplicit false
 

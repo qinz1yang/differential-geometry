@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.LocalExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Continuity
-import DifferentialGeometry.Geometry.Metric.Scaling
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Continuity
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

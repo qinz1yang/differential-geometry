@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
-import DifferentialGeometry.Geometry.Collapse.BoundaryJointConstruction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.BlockBudgets
-import DifferentialGeometry.Geometry.Metric.CloudSupportScale
+module
+
+public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+public import DifferentialGeometry.Geometry.Metric.CloudSupportScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

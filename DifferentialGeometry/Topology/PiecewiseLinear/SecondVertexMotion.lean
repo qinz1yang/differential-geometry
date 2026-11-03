@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCircleSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCircleSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+
+@[expose] public section
 
 open Set Topology
 

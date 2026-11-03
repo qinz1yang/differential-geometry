@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
+
+public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Sections.Connection
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

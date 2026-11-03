@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarRetraction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarCompletionMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompletionMetricTransport
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarRetraction
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarCompletionMetric
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompletionMetricTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

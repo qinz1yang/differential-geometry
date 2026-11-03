@@ -1,14 +1,18 @@
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Order.Filter.Basic
-import Mathlib.Order.Filter.Finite
-import DifferentialGeometry.Analysis.InnerProductSpace.UniformQuadraticForm
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Order.Filter.Basic
+public import Mathlib.Order.Filter.Finite
+public import DifferentialGeometry.Analysis.InnerProductSpace.UniformQuadraticForm
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

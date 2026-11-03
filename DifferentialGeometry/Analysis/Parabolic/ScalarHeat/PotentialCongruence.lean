@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff

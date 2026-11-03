@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

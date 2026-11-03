@@ -1,9 +1,12 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
-import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
-import DifferentialGeometry.Analysis.Calculus.SmoothCornerGraph
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
+public import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
+
+@[expose] public section
 
 open Set
 open scoped ContDiff

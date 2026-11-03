@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
-import DifferentialGeometry.Topology.PiecewiseLinear.NormalCrossingTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlock
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingNormalizer
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import DifferentialGeometry.Topology.PiecewiseLinear.NormalCrossingTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlock
+public import DifferentialGeometry.Topology.ThreeManifold.PL.StableCrossing
+
+@[expose] public section
 
 open Set Topology
 

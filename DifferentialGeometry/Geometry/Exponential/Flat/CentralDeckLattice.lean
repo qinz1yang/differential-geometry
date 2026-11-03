@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+
+@[expose] public section
 
 set_option autoImplicit false
 

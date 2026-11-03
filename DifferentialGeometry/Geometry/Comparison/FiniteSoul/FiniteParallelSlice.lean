@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransport
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransport
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 

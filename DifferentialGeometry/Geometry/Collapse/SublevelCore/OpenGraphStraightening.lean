@@ -1,13 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import DifferentialGeometry.Topology.Manifold.FiberHeightCoordinate
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Analysis.Integration.ImproperIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenGraphStraightening
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenGraphStraightening
+
+@[expose] public section
 
 set_option autoImplicit false
 

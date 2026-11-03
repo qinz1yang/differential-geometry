@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HigherRegularity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalChartTransitionLimits
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ChartBounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HigherRegularity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalChartTransitionLimits
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ChartBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupTracedRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupTracedRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
+
+@[expose] public section
 
 set_option autoImplicit false
 

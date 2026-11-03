@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

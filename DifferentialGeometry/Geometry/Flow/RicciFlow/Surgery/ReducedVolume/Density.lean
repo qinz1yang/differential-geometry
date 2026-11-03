@@ -1,9 +1,14 @@
-import Mathlib.Topology.Order.Monotone
-import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventReducedDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
-import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds
+module
+
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventReducedDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
+public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,7 +69,7 @@ theorem regularizedC1Density_eq_of_minimum
     linarith
   · exact H.le_regularizedC1Density_of_action_le first last hle T hv p q hA le_rfl
 
-private local instance (j : Fin (H.eventCount + 1)) :
+local instance (j : Fin (H.eventCount + 1)) :
     MeasurableSpace (H.stage j).Carrier := borel (H.stage j).Carrier
 private local instance (j : Fin (H.eventCount + 1)) :
     BorelSpace (H.stage j).Carrier := ⟨rfl⟩
@@ -422,7 +427,7 @@ theorem regularizedDensity_eq_exp_of_cost_eq
     (by simpa using hupper) hscalar p q]
   exact hcost
 
-private local instance (j : Fin (H.eventCount + 1)) :
+local instance (j : Fin (H.eventCount + 1)) :
     MeasurableSpace (H.stage j).Carrier := borel (H.stage j).Carrier
 private local instance (j : Fin (H.eventCount + 1)) :
     BorelSpace (H.stage j).Carrier := ⟨rfl⟩

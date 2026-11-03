@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBallBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarBound
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBallBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

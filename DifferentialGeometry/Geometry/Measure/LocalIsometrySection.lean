@@ -1,6 +1,27 @@
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import DifferentialGeometry.Geometry.Measure.LocalIsometryOn
+module
+
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import DifferentialGeometry.Geometry.Measure.LocalIsometryOn
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Interval.Finset.Nat
+import all Mathlib.Order.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +44,7 @@ variable {E F H H' X Y : Type*}
 
 private local instance : MeasurableSpace X := borel X
 private local instance : BorelSpace X := ⟨rfl⟩
-private local instance : MeasurableSpace Y := borel Y
+local instance LocalIsometrySection.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace Y := borel Y
 private local instance : BorelSpace Y := ⟨rfl⟩
 
 theorem exists_measurable_subset_bijOn_volume_eq_of_local_isometry

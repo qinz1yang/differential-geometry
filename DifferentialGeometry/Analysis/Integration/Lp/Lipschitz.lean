@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.LineDeriv.Measurable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.Measurable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
+public import DifferentialGeometry.Topology.LocallyLipschitzOperations
+public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 

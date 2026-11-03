@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskMeetsPseudoCells
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPushOff
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCircleDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskMeetsPseudoCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPushOff
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCircleDisk
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.VelocityLift
-import DifferentialGeometry.Geometry.Connection.SectionAlongSmooth
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Connection.SectionAlongSmooth
+public import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+@[expose] public section
 
 noncomputable section
 

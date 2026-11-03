@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerBirth
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerCircle
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerMove
+module
+
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerCircle
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerMove
+public import DifferentialGeometry.Topology.Morse.Handle.PairInsertion
+
+@[expose] public section
 
 set_option autoImplicit false
 

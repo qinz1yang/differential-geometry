@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.ParabolicTerminalBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Invariance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBallFlow
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.ParabolicTerminalBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Invariance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBallFlow
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold
@@ -447,10 +450,10 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private local instance : SigmaCompactSpace G.terminalRegularOpen :=
+local instance ParabolicTerminalBallFlow.instSigmaCompactSpaceSubtypeCarrierStageMemOpensTerminalRegularOpen : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-private local instance (K : Set G.terminalRegularOpen) :
+local instance ParabolicTerminalBallFlow.instSigmaCompactSpaceSubtypeCarrierStageMemOpensBackwardSurvivorDomainBackwardSurvivorIncomingDomainBackwardSurvivorIncomingFootprint (K : Set G.terminalRegularOpen) :
     SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp

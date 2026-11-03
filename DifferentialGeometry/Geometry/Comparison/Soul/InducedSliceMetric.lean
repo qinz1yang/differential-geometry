@@ -1,6 +1,26 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {S : Set M} {d : ℕ}
 
-private def inducedSliceInner (g : SmoothRiemannianMetric I M)
+def inducedSliceInner (g : SmoothRiemannianMetric I M)
     (hS : IsEmbeddedSlice I d S) (p : S) :
     let _ := embeddedSliceChartedSpace hS
     TangentSpace 𝓘(ℝ, Fin d → ℝ) p →L[ℝ]
@@ -29,7 +49,7 @@ private def inducedSliceInner (g : SmoothRiemannianMetric I M)
   let L := mfderiv 𝓘(ℝ, Fin d → ℝ) I (Subtype.val : S → M) p
   exact (ContinuousLinearMap.precomp ℝ L).comp ((g.inner p.1).comp L)
 
-private theorem inducedSliceInner_apply (g : SmoothRiemannianMetric I M)
+theorem inducedSliceInner_apply (g : SmoothRiemannianMetric I M)
     (hS : IsEmbeddedSlice I d S) (p : S) :
     let _ := embeddedSliceChartedSpace hS
     ∀ u v : TangentSpace 𝓘(ℝ, Fin d → ℝ) p,
@@ -46,7 +66,7 @@ private theorem inducedSliceInner_apply (g : SmoothRiemannianMetric I M)
   intro u v
   rfl
 
-private theorem inducedSliceInner_pos (g : SmoothRiemannianMetric I M)
+theorem inducedSliceInner_pos (g : SmoothRiemannianMetric I M)
     (hS : IsEmbeddedSlice I d S) (p : S) :
     let _ := embeddedSliceChartedSpace hS
     ∀ u : TangentSpace 𝓘(ℝ, Fin d → ℝ) p,
@@ -63,7 +83,7 @@ private theorem inducedSliceInner_pos (g : SmoothRiemannianMetric I M)
   rw [map_zero]
   exact hzero
 
-private theorem inclusion_derivative_section_contMDiff
+theorem inclusion_derivative_section_contMDiff
     (hS : IsEmbeddedSlice I d S) :
     let _ := embeddedSliceChartedSpace hS
     let _ := embeddedSlice_isManifold hS

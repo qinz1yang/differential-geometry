@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRecords
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRecords
+
+@[expose] public section
 
 set_option autoImplicit false
 

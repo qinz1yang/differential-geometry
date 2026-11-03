@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRestriction
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRestriction
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,13 +1,16 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Module.Determinant
-import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
-import DifferentialGeometry.Topology.LocalDegree.ComplexPower
-import DifferentialGeometry.Topology.LocalDegree.Determinant
-import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
-import DifferentialGeometry.Topology.PuncturedConnected
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Algebra.Module.Determinant
+public import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
+public import DifferentialGeometry.Topology.LocalDegree.Determinant
+public import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
+public import DifferentialGeometry.Topology.PuncturedConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -300,10 +303,10 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.LocalDegree
 
-private abbrev complexPlaneCoordinates : ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+abbrev complexPlaneCoordinates : ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   Complex.orthonormalBasisOneI.repr
 
-private theorem isolatedZero_complexPlaneCoordinates {F : ℂ → ℂ} {a : ℂ}
+theorem isolatedZero_complexPlaneCoordinates {F : ℂ → ℂ} {a : ℂ}
     (h : isolatedZero (fun z => F z - F a) a) :
     isolatedZero (fun x : EuclideanSpace ℝ (Fin 2) =>
       complexPlaneCoordinates (F (complexPlaneCoordinates.symm x) - F a))

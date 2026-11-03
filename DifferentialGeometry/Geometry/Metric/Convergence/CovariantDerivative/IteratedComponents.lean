@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeLinear
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSectionsLocal
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Analysis.ODE.Gronwall.BinomialRecurrence
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeLinear
+public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSectionsLocal
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+public import DifferentialGeometry.Analysis.ODE.Gronwall.BinomialRecurrence
+public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.RicciFlow
@@ -115,7 +119,7 @@ def rotEquiv (p q : ℕ) : Fin (p + (q + 1)) ≃ Fin (p + q + 1) :=
   (finCongr (by omega)).trans (Fin.cycleRange ⟨p, by omega⟩)
 
 omit [Fintype Idx] [DecidableEq Idx] in
-private theorem slotId1 {p q : ℕ} (d : Idx) (aPart : Fin p → Idx) (bPart : Fin q → Idx) :
+theorem slotId1 {p q : ℕ} (d : Idx) (aPart : Fin p → Idx) (bPart : Fin q → Idx) :
     (Fin.append (Fin.cons d aPart) bPart : Fin (p + 1 + q) → Idx) =
       fun j => (Fin.cons d (Fin.append aPart bPart) : Fin (p + q + 1) → Idx)
         (Fin.cast (show p + 1 + q = p + q + 1 by omega) j) := by

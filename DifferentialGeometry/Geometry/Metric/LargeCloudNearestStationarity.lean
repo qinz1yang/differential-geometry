@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNormalProjectorExamples
-import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNormalProjectorExamples
+public import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

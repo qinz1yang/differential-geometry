@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.HalfBandComponents
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.HalfBandComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

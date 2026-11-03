@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
-import DifferentialGeometry.Geometry.Metric.CloudManifoldLocalityFlat
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocalityFlat
+
+@[expose] public section
 
 set_option autoImplicit false
 

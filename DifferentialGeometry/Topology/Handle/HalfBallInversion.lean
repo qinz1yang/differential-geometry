@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -8,7 +12,7 @@ namespace PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private noncomputable def halfBallInversionMap (r : ℝ) (p : E × ℝ) : E × ℝ :=
+noncomputable def halfBallInversionMap (r : ℝ) (p : E × ℝ) : E × ℝ :=
   ((2 * r ^ 2 / (‖p.1‖ ^ 2 + (p.2 + r) ^ 2)) • p.1,
     (2 * r ^ 2 / (‖p.1‖ ^ 2 + (p.2 + r) ^ 2)) * (p.2 + r) - r)
 
@@ -32,7 +36,7 @@ private theorem halfBallInversion_denominator_apply (r : ℝ) {p : E × ℝ}
   field_simp
   ring
 
-private theorem halfBallInversionMap_mem {r : ℝ} (hr : r ≠ 0) {p : E × ℝ}
+theorem halfBallInversionMap_mem {r : ℝ} (hr : r ≠ 0) {p : E × ℝ}
     (hp : p ≠ (0, -r)) : halfBallInversionMap r p ≠ (0, -r) := by
   have heq := halfBallInversion_denominator_apply r hp
   intro hh
@@ -44,7 +48,7 @@ private theorem halfBallInversionMap_mem {r : ℝ} (hr : r ≠ 0) {p : E × ℝ}
   simp only [norm_zero, zero_pow (by decide : 2 ≠ 0), neg_add_cancel, add_zero] at heq
   linarith
 
-private theorem halfBallInversionMap_involutive {r : ℝ} (hr : r ≠ 0) {p : E × ℝ}
+theorem halfBallInversionMap_involutive {r : ℝ} (hr : r ≠ 0) {p : E × ℝ}
     (hp : p ≠ (0, -r)) : halfBallInversionMap r (halfBallInversionMap r p) = p := by
   have hd := (halfBallInversion_denominator hp).ne'
   have heq := halfBallInversion_denominator_apply r hp
@@ -61,7 +65,7 @@ private theorem halfBallInversionMap_involutive {r : ℝ} (hr : r ≠ 0) {p : E 
     field_simp
     ring
 
-private theorem contDiffOn_halfBallInversionMap (r : ℝ) :
+theorem contDiffOn_halfBallInversionMap (r : ℝ) :
     ContDiffOn ℝ ∞ (halfBallInversionMap (E := E) r) {(0, -r)}ᶜ := by
   have hd : ContDiff ℝ ∞ (fun p : E × ℝ => ‖p.1‖ ^ 2 + (p.2 + r) ^ 2) :=
     ((contDiff_norm_sq ℝ).comp contDiff_fst).add ((contDiff_snd.add contDiff_const).pow 2)

@@ -1,9 +1,13 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import DifferentialGeometry.Topology.CylinderBoundarySide
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.CylinderBoundarySide
+
+@[expose] public section
 
 open Set
 open scoped Topology

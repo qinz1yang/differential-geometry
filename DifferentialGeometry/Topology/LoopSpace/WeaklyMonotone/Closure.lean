@@ -1,12 +1,16 @@
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+@[expose] public section
 
 noncomputable section
 

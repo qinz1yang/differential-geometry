@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.UnitVectorBound
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormPerturbation
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.UnitVectorBound
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormPerturbation
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

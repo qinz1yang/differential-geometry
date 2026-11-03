@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetParabolicWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetParabolicWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

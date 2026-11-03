@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
+
+@[expose] public section
 
 noncomputable section
 

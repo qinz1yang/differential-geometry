@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Geometry.Neck.SpatialNeckSideDistance
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckSideDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -49,7 +53,7 @@ variable [I.Boundaryless]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-private local instance inwardBusemannC1 : IsManifold I 1 N :=
+local instance inwardBusemannC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [I.Boundaryless] in

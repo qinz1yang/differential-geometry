@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
-import DifferentialGeometry.Geometry.Collapse.BoundaryJointConstruction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarLinearCompletion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarHeightAlignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarLinearCompletion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarHeightAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

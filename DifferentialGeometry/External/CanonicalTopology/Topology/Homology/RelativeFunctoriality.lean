@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
+
+@[expose] public section
 
 /-! # Exact functoriality of the original relative singular chain maps -/
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
-import DifferentialGeometry.Topology.Manifold.RoundingComparison
+module
+
+public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
+public import DifferentialGeometry.Topology.Manifold.RoundingComparison
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

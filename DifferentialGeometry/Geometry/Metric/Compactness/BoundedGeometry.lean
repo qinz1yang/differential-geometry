@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Bounds
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
+module
+
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Bounds
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+public import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
+
+@[expose] public section
 
 noncomputable section
 

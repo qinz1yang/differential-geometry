@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbCw
+
+@[expose] public section
 
 set_option autoImplicit false
 

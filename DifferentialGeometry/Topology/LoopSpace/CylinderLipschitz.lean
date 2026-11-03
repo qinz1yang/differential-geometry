@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 

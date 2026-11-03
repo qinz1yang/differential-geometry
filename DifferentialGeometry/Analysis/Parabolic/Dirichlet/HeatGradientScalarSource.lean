@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartFlux
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeEquation
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartFlux
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeEquation
+
+@[expose] public section
 
 noncomputable section
 

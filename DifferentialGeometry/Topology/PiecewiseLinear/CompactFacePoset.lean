@@ -3,25 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkDirections
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartLocalApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactRelativeApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelConvexification
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactSplitDiskIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.TameNestedCells
-import DifferentialGeometry.Topology.PiecewiseLinear.TaperedInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSplitDiskIntersection
+
+@[expose] public section
 
 open Set
 

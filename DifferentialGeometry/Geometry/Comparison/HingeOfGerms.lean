@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.HingeModel
-import DifferentialGeometry.Topology.MetricSpace.GermSegment
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HingeModel
+public import DifferentialGeometry.Topology.MetricSpace.GermSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

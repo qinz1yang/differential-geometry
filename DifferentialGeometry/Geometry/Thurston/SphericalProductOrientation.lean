@@ -1,9 +1,67 @@
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
-import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SmoothOrientationPartialDiffeomorph
+module
+
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
+public import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
+public import DifferentialGeometry.Topology.Manifold.OpenSphereCylinder
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Etale.Weakly
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +78,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
 local notation "U3" => puncturedSpace (EuclideanSpace ℝ (Fin 3))
 
-private local instance orientationSphereDimension :
+local instance orientationSphereDimension :
     Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def lineDiffeo (b : LineIsometry) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
@@ -44,7 +102,7 @@ def cylinderActDiffeo (γ : CylinderIsometry) :
 theorem cylinderActDiffeo_apply (γ : CylinderIsometry) (p : SpatialNeckCylinder) :
     cylinderActDiffeo γ p = cylinderAct γ p := rfl
 
-private def cylinderBasePoint : SpatialNeckSphere :=
+def cylinderBasePoint : SpatialNeckSphere :=
   ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), by
     simp only [Metric.mem_sphere, dist_zero_right, PiLp.norm_single, norm_one]⟩
 

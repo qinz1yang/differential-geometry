@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCarrier
+module
+
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

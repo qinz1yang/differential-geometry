@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearlyCuspidalBoundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfNearlyCuspidalComponents
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearlyCuspidalBoundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfNearlyCuspidalComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

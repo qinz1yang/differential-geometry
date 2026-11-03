@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.Path.Length
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Metric.Path.Length
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+module
+
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

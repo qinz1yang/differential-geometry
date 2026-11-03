@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.MetricSpace.HolderNorm
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import DifferentialGeometry.Analysis.Sobolev.Tensor.MetricDifference
-import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.MetricDifference
+public import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -29,7 +32,7 @@ variable
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance iterFDerivTargetNormedAddCommGroup (m : ℕ) :
+local instance iterFDerivTargetNormedAddCommGroup (m : ℕ) :
     NormedAddCommGroup
       (ContinuousMultilinearMap ℝ (fun _ : Fin m => EuclN) ℝ) :=
   ContinuousMultilinearMap.normedAddCommGroup

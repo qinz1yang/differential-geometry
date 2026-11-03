@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Calculus.Derivative.NormSq
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Analysis.Calculus.Derivative.NormSq
+
+@[expose] public section
 
 open Filter
 open scoped Topology InnerProductSpace

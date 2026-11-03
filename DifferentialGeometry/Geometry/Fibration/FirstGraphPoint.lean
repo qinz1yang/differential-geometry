@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
-import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
+
+@[expose] public section
 
 set_option autoImplicit false
 

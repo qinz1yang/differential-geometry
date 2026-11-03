@@ -3,11 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Algebra.Group.Equiv.Opposite
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+module
+
+public import Mathlib.Algebra.Group.Equiv.Opposite
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

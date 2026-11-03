@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry

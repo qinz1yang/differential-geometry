@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Extension
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Projection
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Extension
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Projection
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
 

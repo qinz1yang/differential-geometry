@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalConnection
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantChain
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalConnection
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantChain
+
+@[expose] public section
 
 noncomputable section
 

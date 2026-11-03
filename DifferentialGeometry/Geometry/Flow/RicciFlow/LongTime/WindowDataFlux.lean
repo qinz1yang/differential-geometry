@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

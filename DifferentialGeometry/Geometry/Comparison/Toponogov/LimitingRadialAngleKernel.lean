@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

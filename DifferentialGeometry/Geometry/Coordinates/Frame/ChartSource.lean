@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+
+@[expose] public section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology

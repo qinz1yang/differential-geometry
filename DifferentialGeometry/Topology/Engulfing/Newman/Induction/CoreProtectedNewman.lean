@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

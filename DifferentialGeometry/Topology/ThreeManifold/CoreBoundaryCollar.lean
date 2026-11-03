@@ -1,6 +1,43 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Noetherian.Basic
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +57,7 @@ local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
 private local instance tubeBounds : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-private local instance halfCharts : ChartedSpace (EuclideanHalfSpace 1) Half :=
+local instance halfCharts : ChartedSpace (EuclideanHalfSpace 1) Half :=
   Manifold.halfClosedIntervalChartedSpace (by norm_num : (0 : ℝ) < 1 / 2)
 private local instance halfSmooth : IsManifold (𝓡∂ 1) ∞ Half :=
   Manifold.halfClosedInterval_isManifold (by norm_num : (0 : ℝ) < 1 / 2)

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+
+@[expose] public section
 
 open Set Topology
 

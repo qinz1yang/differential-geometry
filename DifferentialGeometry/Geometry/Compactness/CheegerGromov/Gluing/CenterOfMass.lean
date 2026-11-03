@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageRegularity
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

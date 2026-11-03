@@ -1,10 +1,14 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionRestart
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.FiniteCover
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
-import DifferentialGeometry.Topology.Order.IntervalContinuation
-import DifferentialGeometry.Topology.Order.FiniteIntervalCover
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionRestart
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.FiniteCover
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
+public import DifferentialGeometry.Topology.Order.FiniteIntervalCover
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
+
+@[expose] public section
 
 noncomputable section
 
@@ -49,15 +53,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a b T : ℝ}
 
-private abbrev HsPi (q : ℝ) := PiLp 2 (fun _ : ι => TensorHs g r s q)
+abbrev HeatTraceLift.HsPi (q : ℝ) := PiLp 2 (fun _ : ι => TensorHs g r s q)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem heat_vector_forcing_equation_slice
     (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀L : HsPi (a + 1)) (FL : timeL2 (HsPi a) T)
-    (A2l : ℝ → HsPi (a + 2) →L[ℝ] HsPi a)
-    (A1l : ℝ → HsPi (a + 1) →L[ℝ] HsPi a) (f0l : timeL2 (HsPi a) T)
+    (u₀L : HeatTraceLift.HsPi (a + 1)) (FL : timeL2 (HeatTraceLift.HsPi a) T)
+    (A2l : ℝ → HeatTraceLift.HsPi (a + 2) →L[ℝ] HeatTraceLift.HsPi a)
+    (A1l : ℝ → HeatTraceLift.HsPi (a + 1) →L[ℝ] HeatTraceLift.HsPi a) (f0l : timeL2 (HeatTraceLift.HsPi a) T)
     (hfLeq : ∀ᵐ t ∂timeMeasure T,
       FL t = A2l t (heatDuhamelVectorField hT u₀L FL t) +
         A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -90,13 +94,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem heat_vector_trace_eq_on_Icc_of_lift
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀L : HsPi (a + 1)) (FL : timeL2 (HsPi a) T)
+    (u₀L : HeatTraceLift.HsPi (a + 1)) (FL : timeL2 (HeatTraceLift.HsPi a) T)
     {c d : ℝ} (hc0 : 0 ≤ c) (hcd : c < d) (hdT : d ≤ T)
-    (vH : HsPi (b + 1))
+    (vH : HeatTraceLift.HsPi (b + 1))
     (hvH : heatDuhamelVectorTrace hT hc u₀L FL c =
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) vH)
-    (FH : timeL2 (HsPi b) (d - c))
+    (FH : timeL2 (HeatTraceLift.HsPi b) (d - c))
     (hFH : timeL2.slice FL c d hc0 hdT =
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure (d - c)) FH) :
@@ -118,17 +122,17 @@ private theorem heat_vector_trace_eq_on_Icc_of_lift
 theorem exists_heat_vector_trace_lift_on_Icc
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀L : HsPi (a + 1)) (FL : timeL2 (HsPi a) T)
-    (A2h : ℝ → HsPi (b + 2) →L[ℝ] HsPi b)
+    (u₀L : HeatTraceLift.HsPi (a + 1)) (FL : timeL2 (HeatTraceLift.HsPi a) T)
+    (A2h : ℝ → HeatTraceLift.HsPi (b + 2) →L[ℝ] HeatTraceLift.HsPi b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HsPi (b + 1) →L[ℝ] HsPi b)
-    (hA1h : MemLp A1h 2 (timeMeasure T)) (f0h : timeL2 (HsPi b) T)
-    (A2l : ℝ → HsPi (a + 2) →L[ℝ] HsPi a)
+    (A1h : ℝ → HeatTraceLift.HsPi (b + 1) →L[ℝ] HeatTraceLift.HsPi b)
+    (hA1h : MemLp A1h 2 (timeMeasure T)) (f0h : timeL2 (HeatTraceLift.HsPi b) T)
+    (A2l : ℝ → HeatTraceLift.HsPi (a + 2) →L[ℝ] HeatTraceLift.HsPi a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HsPi (a + 1) →L[ℝ] HsPi a)
-    (hA1l : MemLp A1l 2 (timeMeasure T)) (f0l : timeL2 (HsPi a) T)
+    (A1l : ℝ → HeatTraceLift.HsPi (a + 1) →L[ℝ] HeatTraceLift.HsPi a)
+    (hA1l : MemLp A1l 2 (timeMeasure T)) (f0l : timeL2 (HeatTraceLift.HsPi a) T)
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
@@ -147,7 +151,7 @@ theorem exists_heat_vector_trace_lift_on_Icc
           (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
           (heatDuhamelVectorField hT u₀L FL t)) + f0l t)
     {c d : ℝ} (hc0 : 0 ≤ c) (hcd : c < d) (hdT : d ≤ T)
-    (vH : HsPi (b + 1))
+    (vH : HeatTraceLift.HsPi (b + 1))
     (hvH : heatDuhamelVectorTrace hT hc u₀L FL c =
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) vH)
@@ -155,7 +159,7 @@ theorem exists_heat_vector_trace_lift_on_Icc
       ‖timeL2.slice (hA1h.toLp A1h) c d hc0 hdT‖ < 1)
     (hsmalll : (C2l : ℝ) * (1 + (d - c)) + Real.sqrt (1 + (d - c)) *
       ‖timeL2.slice (hA1l.toLp A1l) c d hc0 hdT‖ < 1) :
-    ∃ FH : timeL2 (HsPi b) (d - c),
+    ∃ FH : timeL2 (HeatTraceLift.HsPi b) (d - c),
       (∀ᵐ t ∂timeMeasure (d - c),
         FH t = A2h (t + c) (heatDuhamelVectorField (sub_pos.mpr hcd) vH FH t) +
           A1h (t + c) ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -196,11 +200,11 @@ theorem exists_heat_vector_trace_lift_on_Icc
     (r := r) (s := s) (a := a) (b := b) (T := d - c)
     hab (sub_pos.mpr hcd) vH vL hvH
     (fun t => A2h (t + c))
-    (aestronglyMeasurable_add_timeMeasure (X := HsPi (b + 2) →L[ℝ] HsPi b) hA2h hc0 hdT)
+    (aestronglyMeasurable_add_timeMeasure (X := HeatTraceLift.HsPi (b + 2) →L[ℝ] HeatTraceLift.HsPi b) hA2h hc0 hdT)
     C2h (ae_add_right_timeMeasure hc0 hdT hC2h)
     (fun t => A1h (t + c)) hshifth (timeL2.slice f0h c d hc0 hdT) hsmallh'
     (fun t => A2l (t + c))
-    (aestronglyMeasurable_add_timeMeasure (X := HsPi (a + 2) →L[ℝ] HsPi a) hA2l hc0 hdT)
+    (aestronglyMeasurable_add_timeMeasure (X := HeatTraceLift.HsPi (a + 2) →L[ℝ] HeatTraceLift.HsPi a) hA2l hc0 hdT)
     C2l (ae_add_right_timeMeasure hc0 hdT hC2l)
     (fun t => A1l (t + c)) hshiftl (timeL2.slice f0l c d hc0 hdT) hsmalll'
     (ae_add_right_timeMeasure hc0 hdT hA2) (ae_add_right_timeMeasure hc0 hdT hA1)
@@ -211,17 +215,17 @@ theorem exists_heat_vector_trace_lift_on_Icc
 theorem exists_heat_vector_trace_lift_of_l2_coefficients
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀L : HsPi (a + 1)) (FL : timeL2 (HsPi a) T)
-    (A2h : ℝ → HsPi (b + 2) →L[ℝ] HsPi b)
+    (u₀L : HeatTraceLift.HsPi (a + 1)) (FL : timeL2 (HeatTraceLift.HsPi a) T)
+    (A2h : ℝ → HeatTraceLift.HsPi (b + 2) →L[ℝ] HeatTraceLift.HsPi b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HsPi (b + 1) →L[ℝ] HsPi b)
-    (hA1h : MemLp A1h 2 (timeMeasure T)) (f0h : timeL2 (HsPi b) T)
-    (A2l : ℝ → HsPi (a + 2) →L[ℝ] HsPi a)
+    (A1h : ℝ → HeatTraceLift.HsPi (b + 1) →L[ℝ] HeatTraceLift.HsPi b)
+    (hA1h : MemLp A1h 2 (timeMeasure T)) (f0h : timeL2 (HeatTraceLift.HsPi b) T)
+    (A2l : ℝ → HeatTraceLift.HsPi (a + 2) →L[ℝ] HeatTraceLift.HsPi a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HsPi (a + 1) →L[ℝ] HsPi a)
-    (hA1l : MemLp A1l 2 (timeMeasure T)) (f0l : timeL2 (HsPi a) T)
+    (A1l : ℝ → HeatTraceLift.HsPi (a + 1) →L[ℝ] HeatTraceLift.HsPi a)
+    (hA1l : MemLp A1l 2 (timeMeasure T)) (f0l : timeL2 (HeatTraceLift.HsPi a) T)
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
@@ -240,10 +244,10 @@ theorem exists_heat_vector_trace_lift_of_l2_coefficients
           (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
           (heatDuhamelVectorField hT u₀L FL t)) + f0l t)
     (hC2h_lt : (C2h : ℝ) < 1) (hC2l_lt : (C2l : ℝ) < 1)
-    (u₀H : HsPi (b + 1))
+    (u₀H : HeatTraceLift.HsPi (b + 1))
     (hu₀ : u₀L = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) u₀H) :
-    ∀ t ∈ Icc (0 : ℝ) T, ∃ vH : HsPi (b + 1),
+    ∀ t ∈ Icc (0 : ℝ) T, ∃ vH : HeatTraceLift.HsPi (b + 1),
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) vH =
         heatDuhamelVectorTrace hT hc u₀L FL t := by
@@ -254,7 +258,7 @@ theorem exists_heat_vector_trace_lift_of_l2_coefficients
   let δ := min δh δl
   have hδ : 0 < δ := lt_min hδh hδl
   refine Set.forall_mem_Icc_of_uniform_forward_propagation (a := 0) (b := T) (δ := δ)
-    (P := fun t => ∃ vH : HsPi (b + 1),
+    (P := fun t => ∃ vH : HeatTraceLift.HsPi (b + 1),
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) vH =
         heatDuhamelVectorTrace hT hc u₀L FL t) hδ ?_ ?_
@@ -296,17 +300,17 @@ private theorem exists_finite_short_time_cover {T δ : ℝ} (hT : 0 < T) (hδ : 
 theorem exists_heat_vector_forcing_lift_of_l2_coefficients
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀L : HsPi (a + 1)) (FL : timeL2 (HsPi a) T)
-    (A2h : ℝ → HsPi (b + 2) →L[ℝ] HsPi b)
+    (u₀L : HeatTraceLift.HsPi (a + 1)) (FL : timeL2 (HeatTraceLift.HsPi a) T)
+    (A2h : ℝ → HeatTraceLift.HsPi (b + 2) →L[ℝ] HeatTraceLift.HsPi b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HsPi (b + 1) →L[ℝ] HsPi b)
-    (hA1h : MemLp A1h 2 (timeMeasure T)) (f0h : timeL2 (HsPi b) T)
-    (A2l : ℝ → HsPi (a + 2) →L[ℝ] HsPi a)
+    (A1h : ℝ → HeatTraceLift.HsPi (b + 1) →L[ℝ] HeatTraceLift.HsPi b)
+    (hA1h : MemLp A1h 2 (timeMeasure T)) (f0h : timeL2 (HeatTraceLift.HsPi b) T)
+    (A2l : ℝ → HeatTraceLift.HsPi (a + 2) →L[ℝ] HeatTraceLift.HsPi a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HsPi (a + 1) →L[ℝ] HsPi a)
-    (hA1l : MemLp A1l 2 (timeMeasure T)) (f0l : timeL2 (HsPi a) T)
+    (A1l : ℝ → HeatTraceLift.HsPi (a + 1) →L[ℝ] HeatTraceLift.HsPi a)
+    (hA1l : MemLp A1l 2 (timeMeasure T)) (f0l : timeL2 (HeatTraceLift.HsPi a) T)
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
@@ -325,10 +329,10 @@ theorem exists_heat_vector_forcing_lift_of_l2_coefficients
           (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
           (heatDuhamelVectorField hT u₀L FL t)) + f0l t)
     (hC2h_lt : (C2h : ℝ) < 1) (hC2l_lt : (C2l : ℝ) < 1)
-    (u₀H : HsPi (b + 1))
+    (u₀H : HeatTraceLift.HsPi (b + 1))
     (hu₀ : u₀L = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) u₀H) :
-    ∃ FH : timeL2 (HsPi b) T,
+    ∃ FH : timeL2 (HeatTraceLift.HsPi b) T,
       FL = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) FH := by
   classical
@@ -343,7 +347,7 @@ theorem exists_heat_vector_forcing_lift_of_l2_coefficients
   have hδ : 0 < δ := lt_min hδh hδl
   obtain ⟨n, c, d, hc0, hdT, hcd, hlength, hcover⟩ :=
     exists_finite_short_time_cover hT hδ
-  let J : HsPi b →L[ℝ] HsPi a :=
+  let J : HeatTraceLift.HsPi b →L[ℝ] HeatTraceLift.HsPi a :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
   have hJ : Function.Injective J := by
@@ -352,7 +356,7 @@ theorem exists_heat_vector_forcing_lift_of_l2_coefficients
     intro i
     apply tensorHsInclusion_injective hab
     exact congrArg (fun v => v i) hxy
-  have hlocal (i : Fin (n + 1)) : ∃ v : timeL2 (HsPi b) (d i - c i),
+  have hlocal (i : Fin (n + 1)) : ∃ v : timeL2 (HeatTraceLift.HsPi b) (d i - c i),
       J.compLpL 2 (timeMeasure (d i - c i)) v =
         timeL2.slice FL (c i) (d i) (hc0 i) (hdT i) := by
     by_cases hpos : c i < d i

@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
+
+@[expose] public section
 
 /-! # Original simplex generators and their alternating boundaries -/
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

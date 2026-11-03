@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
-import DifferentialGeometry.Analysis.Complex.CircleRotation
-import DifferentialGeometry.Analysis.Integration.PlaneRotation
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+module
+
+public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
+public import DifferentialGeometry.Analysis.Integration.PlaneRotation
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+@[expose] public section
 
 noncomputable section
 

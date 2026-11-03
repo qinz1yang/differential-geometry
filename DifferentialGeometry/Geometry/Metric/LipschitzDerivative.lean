@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
+
+@[expose] public section
 
 noncomputable section
 

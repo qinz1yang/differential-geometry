@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
-import DifferentialGeometry.Geometry.Metric.StageSmallMarkerNear
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+public import DifferentialGeometry.Geometry.Metric.StageSmallMarkerNear
+
+@[expose] public section
 
 set_option autoImplicit false
 

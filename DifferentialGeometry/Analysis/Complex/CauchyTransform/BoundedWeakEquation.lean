@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedData
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.WeakEquation
+module
+
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedData
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.WeakEquation
+
+@[expose] public section
 
 set_option autoImplicit false
 

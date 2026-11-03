@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakPDE
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakPDE
+
+@[expose] public section
 
 noncomputable section
 

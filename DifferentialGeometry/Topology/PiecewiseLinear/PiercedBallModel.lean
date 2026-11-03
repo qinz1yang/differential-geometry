@@ -3,13 +3,16 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallFrontiers
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallRoof
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingMarkerRoutes
-import DifferentialGeometry.Topology.PiecewiseLinear.SignedHeightCrossing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallFrontiers
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallRoof
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingMarkerRoutes
+public import DifferentialGeometry.Topology.PiecewiseLinear.SignedHeightCrossing
+
+@[expose] public section
 
 open Set Topology
 

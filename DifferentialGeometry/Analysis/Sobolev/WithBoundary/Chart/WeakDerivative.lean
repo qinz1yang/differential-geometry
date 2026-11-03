@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Analysis.Normed.Module.Completion
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.Analysis.Normed.Module.Completion
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +29,7 @@ variable {k j : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 local notation "hp" => (Fact.out : 1 ≤ p)
 
-private noncomputable def chartIterWeakPartialLpLinear
+noncomputable def chartIterWeakPartialLpLinear
     (hj : j ≤ k) (α : M) (β : Fin j → Fin n) :
     WkpChart (n := n) (M := M) k p hp →ₗ[ℝ]
       Lp ℝ p (volume.restrict (Euclidean.interiorHalfSpace

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 

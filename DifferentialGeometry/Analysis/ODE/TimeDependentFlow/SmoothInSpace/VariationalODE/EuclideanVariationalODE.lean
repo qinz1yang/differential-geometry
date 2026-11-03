@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderDerivative
+
+@[expose] public section
 
 noncomputable section
 

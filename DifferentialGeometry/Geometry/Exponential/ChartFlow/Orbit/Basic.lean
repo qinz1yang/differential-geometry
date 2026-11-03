@@ -1,5 +1,9 @@
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

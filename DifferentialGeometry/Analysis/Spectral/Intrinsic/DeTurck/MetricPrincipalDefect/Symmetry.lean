@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlot
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
-import DifferentialGeometry.Geometry.Curvature.HessianContraction
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
+public import DifferentialGeometry.Geometry.Curvature.HessianContraction
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

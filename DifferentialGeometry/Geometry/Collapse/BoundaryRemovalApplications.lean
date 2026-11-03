@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRemoval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ResidualFaceDisjointness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemoval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ResidualFaceDisjointness
+
+@[expose] public section
 
 set_option autoImplicit false
 

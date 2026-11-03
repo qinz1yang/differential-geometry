@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+module
+
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+
+@[expose] public section
 
 set_option autoImplicit false
 

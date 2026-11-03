@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

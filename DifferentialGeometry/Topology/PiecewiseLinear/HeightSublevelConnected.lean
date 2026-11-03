@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Combinatorics.HeightConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkHeightConnected
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+module
+
+public import DifferentialGeometry.Topology.Combinatorics.HeightConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkHeightConnected
+public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+
+@[expose] public section
 
 open Set
 

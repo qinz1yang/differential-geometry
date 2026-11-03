@@ -1,14 +1,18 @@
-import Mathlib.Dynamics.Flow
-import DifferentialGeometry.Geometry.VectorField.Bump
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Dynamics.OmegaLimit
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Dynamics.Flow
+public import DifferentialGeometry.Geometry.VectorField.Bump
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Dynamics.OmegaLimit
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

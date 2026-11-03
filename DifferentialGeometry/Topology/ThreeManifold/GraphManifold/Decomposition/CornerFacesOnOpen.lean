@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesCorner
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesCorner
+
+@[expose] public section
 
 set_option autoImplicit false
 

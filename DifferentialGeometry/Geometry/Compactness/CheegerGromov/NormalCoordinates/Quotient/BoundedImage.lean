@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
-import DifferentialGeometry.Topology.Compactness.OpenCoverImages
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
+public import DifferentialGeometry.Topology.Compactness.OpenCoverImages
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

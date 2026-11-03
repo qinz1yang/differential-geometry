@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

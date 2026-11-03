@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.SphereFaceChains
-import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyPairing
-import DifferentialGeometry.Topology.Homology.TriangleSphereHurewicz
+module
+
+public import DifferentialGeometry.Topology.Homology.SphereFaceChains
+public import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyPairing
+public import DifferentialGeometry.Topology.Homology.TriangleSphereHurewicz
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianMinimum
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.LogSumLaplacian
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianMinimum
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.LogSumLaplacian
+
+@[expose] public section
 
 noncomputable section
 

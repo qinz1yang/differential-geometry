@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Convergence
-import DifferentialGeometry.Analysis.Integration.Integral.UniformConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Naturality
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Convergence
+public import DifferentialGeometry.Analysis.Integration.Integral.UniformConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Naturality
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set

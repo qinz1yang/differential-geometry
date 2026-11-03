@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

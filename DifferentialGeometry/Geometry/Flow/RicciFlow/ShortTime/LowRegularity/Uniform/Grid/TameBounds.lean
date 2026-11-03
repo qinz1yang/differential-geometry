@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBounds
-import DifferentialGeometry.Analysis.Integration.L2.GridBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBounds
+public import DifferentialGeometry.Analysis.Integration.L2.GridBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance TameBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private local instance : MeasurableSpace M := borel M
 

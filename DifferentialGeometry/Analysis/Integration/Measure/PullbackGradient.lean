@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
+public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+@[expose] public section
 
 noncomputable section
 

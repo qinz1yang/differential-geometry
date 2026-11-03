@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
+
+@[expose] public section
 
 set_option autoImplicit false
 

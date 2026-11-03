@@ -1,7 +1,11 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

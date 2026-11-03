@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
-import DifferentialGeometry.Geometry.Metric.ProductHessianSplitting
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Metric.ProductHessianSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

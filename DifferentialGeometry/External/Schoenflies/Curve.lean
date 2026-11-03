@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Plane
-import Mathlib.Topology.UnitInterval
+module
+
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 /-!
 # Arcs and Jordan curves

@@ -1,11 +1,10 @@
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcDecomposition
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleCrosscutDecomposition
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCurveLevels
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCrosscutDecomposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
+
+@[expose] public section
 
 open Set Topology
 

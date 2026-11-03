@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Category.TopCat.ClosedCover
-import DifferentialGeometry.Topology.Simplex.Reindex
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceHomeomorphism
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationMap
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedCellAttachment
-import DifferentialGeometry.Topology.SimplicialSet.BoundaryRealization
+module
+
+public import DifferentialGeometry.Topology.Category.TopCat.ClosedCover
+public import DifferentialGeometry.Topology.Simplex.Reindex
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceHomeomorphism
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationMap
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedCellAttachment
+public import DifferentialGeometry.Topology.SimplicialSet.BoundaryRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

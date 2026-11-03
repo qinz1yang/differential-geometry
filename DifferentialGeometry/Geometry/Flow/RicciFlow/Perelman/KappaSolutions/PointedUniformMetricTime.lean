@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedCompactTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricTimeControl
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedCompactTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricTimeControl
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,11 +19,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance uniformTimeTopology {D : RealTimeInterval}
+local instance uniformTimeTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance uniformTimeCharted {D : RealTimeInterval}
+local instance uniformTimeCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance uniformTimeSmooth {D : RealTimeInterval}
+local instance uniformTimeSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
 private local instance uniformTimeC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
@@ -29,9 +31,9 @@ private local instance uniformTimeC1 {D : RealTimeInterval}
 private local instance uniformTimeT2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
 
-private local instance uniformTimeMetricTopology
+local instance uniformTimeMetricTopology
     (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace F.M := F.topology
-private local instance uniformTimeMetricCharted
+local instance uniformTimeMetricCharted
     (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H F.M := F.charted
 private local instance uniformTimeMetricSmooth
     (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ F.M := F.smooth

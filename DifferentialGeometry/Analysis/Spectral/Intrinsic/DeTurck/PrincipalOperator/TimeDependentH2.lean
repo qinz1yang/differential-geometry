@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,31 +27,31 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
+abbrev TimeDependentH2.metricH2 (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
-private abbrev rank2H4 (g : SmoothRiemannianMetric I M) :=
+abbrev TimeDependentH2.rank2H4 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
 
-private abbrev rank2H2 (g : SmoothRiemannianMetric I M) :=
+abbrev TimeDependentH2.rank2H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
 def principalOperatorDomainBall (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
-    Set (metricH2 (I := I) (M := M) g) :=
+    Set (TimeDependentH2.metricH2 (I := I) (M := M) g) :=
   {T | ‖T‖ ≤ ρ}
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem principalOperatorDomainBall_zero (g : SmoothRiemannianMetric I M)
     {ρ : ℝ} (hρ : 0 ≤ ρ) :
-    (0 : metricH2 (I := I) (M := M) g) ∈
+    (0 : TimeDependentH2.metricH2 (I := I) (M := M) g) ∈
       principalOperatorDomainBall (I := I) (M := M) g ρ := by
   simpa only [principalOperatorDomainBall, Set.mem_ofPred_eq, norm_zero] using hρ
 
 def principalOperatorOnBall (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
     principalOperatorDomainBall (I := I) (M := M) g ρ →
-      (rank2H4 (I := I) (M := M) g →L[ℝ]
-        rank2H2 (I := I) (M := M) g) :=
+      (TimeDependentH2.rank2H4 (I := I) (M := M) g →L[ℝ]
+        TimeDependentH2.rank2H2 (I := I) (M := M) g) :=
   fun T => lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T.1
 
 theorem exists_principal_operator_ball_bounds
@@ -58,10 +62,10 @@ theorem exists_principal_operator_ball_bounds
         ‖principalOperatorOnBall (I := I) (M := M) g ρ T -
             principalOperatorOnBall (I := I) (M := M) g ρ U‖ ≤
           (C : ℝ) *
-            ‖(T : metricH2 (I := I) (M := M) g) - (U : metricH2 (I := I) (M := M) g)‖) ∧
+            ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g) - (U : TimeDependentH2.metricH2 (I := I) (M := M) g)‖) ∧
       ∀ T : principalOperatorDomainBall (I := I) (M := M) g ρ,
         ‖principalOperatorOnBall (I := I) (M := M) g ρ T‖ ≤
-          (C : ℝ) * ‖(T : metricH2 (I := I) (M := M) g)‖ := by
+          (C : ℝ) * ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ := by
   obtain ⟨ρn, Cn, hρn, hCn, hn⟩ :=
     lowRegularityPrincipalOperatorH2_norm_bound (I := I) (M := M) hDim g
   obtain ⟨ρl, Cl, hρl, hCl, hl⟩ :=
@@ -71,11 +75,11 @@ theorem exists_principal_operator_ball_bounds
   have hρ : 0 < ρ := lt_min hρn hρl
   refine ⟨ρ, C, hρ, ?_, ?_⟩
   · intro T U
-    have hTρ : ‖(T : metricH2 (I := I) (M := M) g)‖ ≤ ρ := T.property
-    have hUρ : ‖(U : metricH2 (I := I) (M := M) g)‖ ≤ ρ := U.property
-    have hT : ‖(T : metricH2 (I := I) (M := M) g)‖ ≤ ρl :=
+    have hTρ : ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ ≤ ρ := T.property
+    have hUρ : ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ ≤ ρ := U.property
+    have hT : ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ ≤ ρl :=
       hTρ.trans (min_le_right ρn ρl)
-    have hU : ‖(U : metricH2 (I := I) (M := M) g)‖ ≤ ρl :=
+    have hU : ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ ≤ ρl :=
       hUρ.trans (min_le_right ρn ρl)
     have hLip := hl T.1 U.1 hT hU
     calc
@@ -88,16 +92,16 @@ theorem exists_principal_operator_ball_bounds
         mul_le_mul_of_nonneg_right (le_max_right Cn Cl) (norm_nonneg _)
       _ = (C : ℝ) * ‖T.1 - U.1‖ := rfl
   · intro T
-    have hTρ : ‖(T : metricH2 (I := I) (M := M) g)‖ ≤ ρ := T.property
-    have hT : ‖(T : metricH2 (I := I) (M := M) g)‖ ≤ ρn :=
+    have hTρ : ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ ≤ ρ := T.property
+    have hT : ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ ≤ ρn :=
       hTρ.trans (min_le_left ρn ρl)
     calc
       ‖principalOperatorOnBall (I := I) (M := M) g ρ T‖ =
           ‖lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T.1‖ := rfl
       _ ≤ Cn * ‖T.1‖ := hn T.1 hT
-      _ ≤ max Cn Cl * ‖(T : metricH2 (I := I) (M := M) g)‖ :=
+      _ ≤ max Cn Cl * ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ :=
         mul_le_mul_of_nonneg_right (le_max_left Cn Cl) (norm_nonneg _)
-      _ = (C : ℝ) * ‖(T : metricH2 (I := I) (M := M) g)‖ := rfl
+      _ = (C : ℝ) * ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ := rfl
 
 theorem principalOperatorOnBall_continuous
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} {C : NNReal}
@@ -105,34 +109,34 @@ theorem principalOperatorOnBall_continuous
       ‖principalOperatorOnBall (I := I) (M := M) g ρ T -
           principalOperatorOnBall (I := I) (M := M) g ρ U‖ ≤
         (C : ℝ) *
-          ‖(T : metricH2 (I := I) (M := M) g) -
-            (U : metricH2 (I := I) (M := M) g)‖) :
+          ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+            (U : TimeDependentH2.metricH2 (I := I) (M := M) g)‖) :
     Continuous (principalOperatorOnBall (I := I) (M := M) g ρ) := by
   rw [continuous_iff_continuousAt]
   intro T
   have hsub :
       Tendsto
         (fun U : principalOperatorDomainBall (I := I) (M := M) g ρ =>
-          ‖(U : metricH2 (I := I) (M := M) g) -
-            (T : metricH2 (I := I) (M := M) g)‖)
+          ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+            (T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖)
         (𝓝 T) (𝓝 0) := by
     have hcont : Continuous
         (fun U : principalOperatorDomainBall (I := I) (M := M) g ρ =>
-          ‖(U : metricH2 (I := I) (M := M) g) -
-            (T : metricH2 (I := I) (M := M) g)‖) :=
+          ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+            (T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖) :=
       (continuous_subtype_val.sub
         (continuous_const :
           Continuous
             (fun _ : principalOperatorDomainBall (I := I) (M := M) g ρ =>
-              (T : metricH2 (I := I) (M := M) g)))).norm
+              (T : TimeDependentH2.metricH2 (I := I) (M := M) g)))).norm
     have ht :
         Tendsto
           (fun U : principalOperatorDomainBall (I := I) (M := M) g ρ =>
-            ‖(U : metricH2 (I := I) (M := M) g) -
-              (T : metricH2 (I := I) (M := M) g)‖)
+            ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+              (T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖)
           (𝓝 T)
-          (𝓝 ‖(T : metricH2 (I := I) (M := M) g) -
-            (T : metricH2 (I := I) (M := M) g)‖) :=
+          (𝓝 ‖(T : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+            (T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖) :=
       hcont.continuousAt
     simpa only [sub_self, norm_zero] using ht
   have hdiff :
@@ -142,13 +146,13 @@ theorem principalOperatorOnBall_continuous
             principalOperatorOnBall (I := I) (M := M) g ρ T)
         (𝓝 T) (𝓝 0) := by
     refine (ContinuousLinearMap.hasBasis_nhds_zero_of_basis
-      (E := rank2H4 (I := I) (M := M) g)
-      (F := rank2H2 (I := I) (M := M) g)
+      (E := TimeDependentH2.rank2H4 (I := I) (M := M) g)
+      (F := TimeDependentH2.rank2H2 (I := I) (M := M) g)
       Metric.nhds_basis_closedBall).tendsto_right_iff.mpr ?_
     rintro ⟨S, ε⟩ ⟨hS, hε⟩
     obtain ⟨r, hr⟩ :=
       (NormedSpace.isVonNBounded_iff'
-        (E := rank2H4 (I := I) (M := M) g) ℝ).mp hS
+        (E := TimeDependentH2.rank2H4 (I := I) (M := M) g) ℝ).mp hS
     let B : ℝ := max r 0
     let D : ℝ := (C : ℝ) * B + 1
     have hB : 0 ≤ B := le_max_right r 0
@@ -165,8 +169,8 @@ theorem principalOperatorOnBall_continuous
         ‖(principalOperatorOnBall (I := I) (M := M) g ρ U -
             principalOperatorOnBall (I := I) (M := M) g ρ T) x‖ ≤
           ((C : ℝ) *
-              ‖(U : metricH2 (I := I) (M := M) g) -
-                (T : metricH2 (I := I) (M := M) g)‖) * B := by
+              ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+                (T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖) * B := by
       exact
         ((principalOperatorOnBall (I := I) (M := M) g ρ U -
           principalOperatorOnBall (I := I) (M := M) g ρ T).le_opNorm x).trans
@@ -174,15 +178,15 @@ theorem principalOperatorOnBall_continuous
             (mul_nonneg C.coe_nonneg (norm_nonneg _)))
     have hstrict :
         ((C : ℝ) *
-            ‖(U : metricH2 (I := I) (M := M) g) -
-              (T : metricH2 (I := I) (M := M) g)‖) * B < ε := by
+            ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+              (T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖) * B < ε := by
       calc
         _ = ((C : ℝ) * B) *
-            ‖(U : metricH2 (I := I) (M := M) g) -
-              (T : metricH2 (I := I) (M := M) g)‖ := by ring
+            ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+              (T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ := by ring
         _ ≤ D *
-            ‖(U : metricH2 (I := I) (M := M) g) -
-              (T : metricH2 (I := I) (M := M) g)‖ := by
+            ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+              (T : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ := by
           apply mul_le_mul_of_nonneg_right
           · dsimp only [D]
             linarith
@@ -205,9 +209,9 @@ theorem principalOperatorOnBall_continuous
 
 def timeDependentPrincipalOperatorH2 (g : SmoothRiemannianMetric I M) {ρ : ℝ}
     (hρ : 0 ≤ ρ) {T : ℝ}
-    (f : timeL2 (metricH2 (I := I) (M := M) g) T) :
-    ℝ → (rank2H4 (I := I) (M := M) g →L[ℝ]
-      rank2H2 (I := I) (M := M) g) :=
+    (f : timeL2 (TimeDependentH2.metricH2 (I := I) (M := M) g) T) :
+    ℝ → (TimeDependentH2.rank2H4 (I := I) (M := M) g →L[ℝ]
+      TimeDependentH2.rank2H2 (I := I) (M := M) g) :=
   fun t => principalOperatorOnBall (I := I) (M := M) g ρ
     (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hρ) f t)
 
@@ -218,9 +222,9 @@ theorem timeDependentPrincipalOperatorH2_aestronglyMeasurable
       ‖principalOperatorOnBall (I := I) (M := M) g ρ U -
           principalOperatorOnBall (I := I) (M := M) g ρ V‖ ≤
         (C : ℝ) *
-          ‖(U : metricH2 (I := I) (M := M) g) -
-            (V : metricH2 (I := I) (M := M) g)‖)
-    {T : ℝ} (f : timeL2 (metricH2 (I := I) (M := M) g) T)
+          ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+            (V : TimeDependentH2.metricH2 (I := I) (M := M) g)‖)
+    {T : ℝ} (f : timeL2 (TimeDependentH2.metricH2 (I := I) (M := M) g) T)
     (hf : ∀ᵐ t ∂timeMeasure T, ‖f t‖ ≤ ρ) :
     AEStronglyMeasurable
       (timeDependentPrincipalOperatorH2 (I := I) (M := M) g hρ f) (timeMeasure T) := by
@@ -234,7 +238,7 @@ theorem timeDependentPrincipalOperatorH2_aestronglyMeasurable
 
 theorem timeDependentPrincipalOperatorH2_ae_eq
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    {T : ℝ} (f : timeL2 (metricH2 (I := I) (M := M) g) T)
+    {T : ℝ} (f : timeL2 (TimeDependentH2.metricH2 (I := I) (M := M) g) T)
     (hf : ∀ᵐ t ∂timeMeasure T, ‖f t‖ ≤ ρ) :
     timeDependentPrincipalOperatorH2 (I := I) (M := M) g hρ f =ᵐ[timeMeasure T]
       fun t => lowRegularityPrincipalOperatorH2 (I := I) (M := M) g (f t) := by
@@ -249,8 +253,8 @@ theorem timeDependentPrincipalOperatorH2_ae_norm_bound
     {C : NNReal}
     (hbound : ∀ U : principalOperatorDomainBall (I := I) (M := M) g ρ,
       ‖principalOperatorOnBall (I := I) (M := M) g ρ U‖ ≤
-        (C : ℝ) * ‖(U : metricH2 (I := I) (M := M) g)‖)
-    {T : ℝ} (f : timeL2 (metricH2 (I := I) (M := M) g) T) :
+        (C : ℝ) * ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g)‖)
+    {T : ℝ} (f : timeL2 (TimeDependentH2.metricH2 (I := I) (M := M) g) T) :
     ∀ᵐ t ∂timeMeasure T,
       ‖timeDependentPrincipalOperatorH2 (I := I) (M := M) g hρ f t‖ ≤ (C : ℝ) * ρ := by
   refine Eventually.of_forall fun t => ?_
@@ -264,7 +268,7 @@ theorem exists_timeDependentPrincipalOperatorH2_bounds
     (g : SmoothRiemannianMetric I M) :
     ∃ (ρ : ℝ) (C : NNReal), 0 < ρ ∧
       ∀ {R : ℝ} (hR : 0 ≤ R), R ≤ ρ →
-        ∀ {T : ℝ} (f : timeL2 (metricH2 (I := I) (M := M) g) T),
+        ∀ {T : ℝ} (f : timeL2 (TimeDependentH2.metricH2 (I := I) (M := M) g) T),
         (∀ᵐ t ∂timeMeasure T, ‖f t‖ ≤ R) →
           AEStronglyMeasurable
               (timeDependentPrincipalOperatorH2 (I := I) (M := M) g hR f)
@@ -284,8 +288,8 @@ theorem exists_timeDependentPrincipalOperatorH2_bounds
         ‖principalOperatorOnBall (I := I) (M := M) g R U -
             principalOperatorOnBall (I := I) (M := M) g R V‖ ≤
           (C : ℝ) *
-            ‖(U : metricH2 (I := I) (M := M) g) -
-              (V : metricH2 (I := I) (M := M) g)‖ := by
+            ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g) -
+              (V : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ := by
     intro U V
     let Uρ : principalOperatorDomainBall (I := I) (M := M) g ρ :=
       ⟨U, U.property.trans hRρ⟩
@@ -295,7 +299,7 @@ theorem exists_timeDependentPrincipalOperatorH2_bounds
   have hboundR :
       ∀ U : principalOperatorDomainBall (I := I) (M := M) g R,
         ‖principalOperatorOnBall (I := I) (M := M) g R U‖ ≤
-          (C : ℝ) * ‖(U : metricH2 (I := I) (M := M) g)‖ := by
+          (C : ℝ) * ‖(U : TimeDependentH2.metricH2 (I := I) (M := M) g)‖ := by
     intro U
     let Uρ : principalOperatorDomainBall (I := I) (M := M) g ρ :=
       ⟨U, U.property.trans hRρ⟩

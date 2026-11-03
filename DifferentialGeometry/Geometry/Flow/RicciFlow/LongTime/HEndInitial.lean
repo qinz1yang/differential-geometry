@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+
+@[expose] public section
 
 set_option autoImplicit false
 

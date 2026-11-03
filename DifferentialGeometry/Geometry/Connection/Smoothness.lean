@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

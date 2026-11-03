@@ -1,11 +1,12 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFactory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.SpatialCanonicalWitnessMonotone
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
 
-open private exists_horn_cutoff_record_of_fineCutNecks_of_le fineCutNecks_of_le
-  hasCanonicalCutoffRecords_of_le exists_compact_volume_debit_of_incoming_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFactory
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFactory
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFactory
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_horn_cutoff_record_of_fineCutNecks_of_le fineCutNecks_of_le hasCanonicalCutoffRecords_of_le exists_compact_volume_debit_of_incoming_eq)
 
 set_option autoImplicit false
 

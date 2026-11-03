@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

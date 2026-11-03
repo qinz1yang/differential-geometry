@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

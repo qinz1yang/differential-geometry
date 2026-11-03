@@ -1,14 +1,18 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import Mathlib.Data.Nat.Nth
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
+
+@[expose] public section
 
 open Set Topology
 

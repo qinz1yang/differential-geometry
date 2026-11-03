@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ParameterSelection.ThresholdModulus
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
+module
+
+public import DifferentialGeometry.Analysis.ParameterSelection.ThresholdModulus
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
+
+@[expose] public section
 
 set_option autoImplicit false
 

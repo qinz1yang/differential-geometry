@@ -1,6 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Lp.SpatialSteklov
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialGraph
-import DifferentialGeometry.Analysis.Sobolev.Tools.SteklovAverage
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.SpatialSteklov
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialGraph
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Analysis.Sobolev.SteklovAverage
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+
+@[expose] public section
 
 noncomputable section
 

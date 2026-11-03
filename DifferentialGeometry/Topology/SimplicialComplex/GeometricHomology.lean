@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationHomeomorphism
-import DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationHomeomorphism
+public import DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 

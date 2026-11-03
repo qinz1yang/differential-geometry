@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ComponentFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidth
-import DifferentialGeometry.Analysis.Calculus.FaceLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

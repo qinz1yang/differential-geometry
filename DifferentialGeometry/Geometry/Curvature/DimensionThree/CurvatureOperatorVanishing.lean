@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

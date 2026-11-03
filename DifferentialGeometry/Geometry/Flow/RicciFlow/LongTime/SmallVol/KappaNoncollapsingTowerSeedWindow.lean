@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallScaleSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingSeedWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallScaleSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingSeedWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

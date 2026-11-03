@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

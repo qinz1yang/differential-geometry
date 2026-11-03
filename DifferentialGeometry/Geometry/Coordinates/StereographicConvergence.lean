@@ -1,6 +1,10 @@
-import Mathlib.Topology.CompactOpen
-import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
-import DifferentialGeometry.Topology.CompactOpen.Conjugation
+module
+
+public import Mathlib.Topology.CompactOpen
+public import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
+public import DifferentialGeometry.Topology.CompactOpen.Conjugation
+
+@[expose] public section
 
 noncomputable section
 

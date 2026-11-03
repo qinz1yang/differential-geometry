@@ -1,12 +1,16 @@
-import Mathlib.Topology.UniformSpace.Completion
-import Mathlib.Topology.Algebra.GroupCompletion
-import Mathlib.Analysis.Normed.Group.Completion
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothScalarPreH1
+module
+
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Topology.Algebra.GroupCompletion
+public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothScalarPreH1
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,36 +39,36 @@ private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev InteriorH1Compl.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 variable [T2Space M] [CompactSpace M]
 
-abbrev H1ComplInterior (g : SmoothRiemannianMetric (I_half n) M) : Type _ :=
+abbrev H1ComplInterior (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M) : Type _ :=
   UniformSpace.Completion (InteriorSmoothScalar g)
 
-noncomputable def smoothToH1ComplInterior (g : SmoothRiemannianMetric (I_half n) M) :
+noncomputable def smoothToH1ComplInterior (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M) :
     InteriorSmoothScalar g →L[ℝ] H1ComplInterior g :=
   UniformSpace.Completion.toComplL
 
 @[simp] lemma smoothToH1ComplInterior_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M)
     (f : InteriorSmoothScalar g) :
     smoothToH1ComplInterior g f = (f : H1ComplInterior g) := rfl
 
 lemma InteriorSmoothScalar.memLp_two
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
-    MemLp f.toFun 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+    {g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M} (f : InteriorSmoothScalar g) :
+    MemLp f.toFun 2 (riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g) := by
   have : IsFiniteMeasureOnCompacts
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I_half n) (M := M) g
+      (riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := InteriorH1Compl.I_half n) (M := M) g
   exact f.smooth.continuous.memLp_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
-noncomputable def smoothToLpLinInterior (g : SmoothRiemannianMetric (I_half n) M) :
+noncomputable def smoothToLpLinInterior (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M) :
     InteriorSmoothScalar g →ₗ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) where
+      Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g) where
   toFun f := f.memLp_two.toLp f.toFun
   map_add' f h := by
     have h_lhs_rfl : (f + h).memLp_two.toLp (f + h).toFun =
@@ -77,25 +81,25 @@ noncomputable def smoothToLpLinInterior (g : SmoothRiemannianMetric (I_half n) M
     rfl
 
 @[simp] lemma smoothToLpLinInterior_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M)
     (f : InteriorSmoothScalar g) :
     smoothToLpLinInterior g f = f.memLp_two.toLp f.toFun := rfl
 
 lemma InteriorSmoothScalar.norm_smoothToLp_sq
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M} (f : InteriorSmoothScalar g) :
     ‖smoothToLpLinInterior g f‖ ^ 2 =
       ∫ x, f.toFun x * f.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+        ∂(riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g) := by
   have h := real_inner_self_eq_norm_sq (smoothToLpLinInterior g f)
   rw [MeasureTheory.L2.inner_def (𝕜 := ℝ)] at h
   have hae : (fun a : M =>
         @inner ℝ _ _
           ((smoothToLpLinInterior g f : Lp ℝ 2 _) a)
           ((smoothToLpLinInterior g f : Lp ℝ 2 _) a)) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g]
+        riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g]
       (fun a : M => f.toFun a * f.toFun a) := by
     have hae_coe : (smoothToLpLinInterior g f : Lp ℝ 2 _) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g] f.toFun :=
+        riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g] f.toFun :=
       MemLp.coeFn_toLp f.memLp_two
     filter_upwards [hae_coe] with a hae_a
     rw [hae_a]
@@ -104,32 +108,32 @@ lemma InteriorSmoothScalar.norm_smoothToLp_sq
   exact h.symm
 
 lemma InteriorSmoothScalar.norm_sq_eq_inner_self
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M} (f : InteriorSmoothScalar g) :
     ‖f‖ ^ 2 = interiorSmoothScalarH1Inner f f := by
   have h := real_inner_self_eq_norm_sq f
   rw [InteriorSmoothScalar.inner_def] at h
   exact h.symm
 
 lemma InteriorSmoothScalar.norm_smoothToLp_sq_le
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M} (f : InteriorSmoothScalar g) :
     ‖smoothToLpLinInterior g f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
   rw [f.norm_smoothToLp_sq, f.norm_sq_eq_inner_self]
   unfold interiorSmoothScalarH1Inner
   have h_grad_nonneg :
       0 ≤ ∫ x, g.inner x ((gradGWithBoundarySection
-              (I := I_half n) g f.smooth f.interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x)
+              (I := InteriorH1Compl.I_half n) g f.smooth f.interior_support :
+            Cₛ^∞⟮InteriorH1Compl.I_half n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (InteriorH1Compl.I_half n) : M → Type _)⟯) x)
             ((gradGWithBoundarySection
-              (I := I_half n) g f.smooth f.interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+              (I := InteriorH1Compl.I_half n) g f.smooth f.interior_support :
+            Cₛ^∞⟮InteriorH1Compl.I_half n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (InteriorH1Compl.I_half n) : M → Type _)⟯) x)
+          ∂(riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g) :=
     f.integral_inner_grad_self_nonneg
   linarith
 
 lemma InteriorSmoothScalar.norm_smoothToLp_le
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M} (f : InteriorSmoothScalar g) :
     ‖smoothToLpLinInterior g f‖ ≤ ‖f‖ := by
   have h_sq := f.norm_smoothToLp_sq_le
   have h_lhs_nn : 0 ≤ ‖smoothToLpLinInterior g f‖ := norm_nonneg _
@@ -137,23 +141,23 @@ lemma InteriorSmoothScalar.norm_smoothToLp_le
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
 
 lemma InteriorSmoothScalar.norm_smoothToLp_le_one_mul
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M} (f : InteriorSmoothScalar g) :
     ‖smoothToLpLinInterior g f‖ ≤ 1 * ‖f‖ := by
   rw [one_mul]; exact f.norm_smoothToLp_le
 
-noncomputable def smoothToLpInterior (g : SmoothRiemannianMetric (I_half n) M) :
+noncomputable def smoothToLpInterior (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M) :
     InteriorSmoothScalar g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g) :=
   (smoothToLpLinInterior g).mkContinuous 1
     (fun f => f.norm_smoothToLp_le_one_mul)
 
 @[simp] lemma smoothToLpInterior_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M)
     (f : InteriorSmoothScalar g) :
     smoothToLpInterior g f = f.memLp_two.toLp f.toFun := rfl
 
 private lemma denseRange_toComplL_interiorSmoothScalar
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M) :
     DenseRange (UniformSpace.Completion.toComplL :
       InteriorSmoothScalar g →L[ℝ] H1ComplInterior g) := by
   rw [show (UniformSpace.Completion.toComplL :
@@ -164,7 +168,7 @@ private lemma denseRange_toComplL_interiorSmoothScalar
   exact UniformSpace.Completion.denseRange_coe
 
 private lemma isUniformInducing_toComplL_interiorSmoothScalar
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M) :
     IsUniformInducing
       (UniformSpace.Completion.toComplL :
         InteriorSmoothScalar g →L[ℝ] H1ComplInterior g) := by
@@ -176,15 +180,15 @@ private lemma isUniformInducing_toComplL_interiorSmoothScalar
   exact UniformSpace.Completion.isUniformInducing_coe (InteriorSmoothScalar g)
 
 noncomputable def H1ComplInteriorToLp
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M) :
     H1ComplInterior g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorH1Compl.I_half n) (M := M) g) :=
   ContinuousLinearMap.extend (smoothToLpInterior g)
     (UniformSpace.Completion.toComplL :
       InteriorSmoothScalar g →L[ℝ] H1ComplInterior g)
 
 lemma H1ComplInteriorToLp_smoothToH1ComplInterior
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (InteriorH1Compl.I_half n) M)
     (f : InteriorSmoothScalar g) :
     H1ComplInteriorToLp g (smoothToH1ComplInterior g f) =
       smoothToLpInterior g f := by

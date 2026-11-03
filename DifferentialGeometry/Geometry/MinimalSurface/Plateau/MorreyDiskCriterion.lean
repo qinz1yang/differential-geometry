@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskSmoothLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskSmoothLipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 noncomputable section
 

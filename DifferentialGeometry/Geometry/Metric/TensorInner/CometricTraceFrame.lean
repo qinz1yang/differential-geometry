@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.Trace
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.LinearAlgebra.Trace
+
+@[expose] public section
 
 noncomputable section
 

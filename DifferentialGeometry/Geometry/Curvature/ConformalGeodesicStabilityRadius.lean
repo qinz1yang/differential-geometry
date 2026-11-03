@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.StabilityRadius
-import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityGE
+module
+
+public import DifferentialGeometry.Analysis.ODE.StabilityRadius
+public import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityGE
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialJacobiJets
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurveJets
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialJacobiJets
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurveJets
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ComplexificationRealPart
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralComplexification
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionPerturbation
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ComplexificationRealPart
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralComplexification
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionPerturbation
+import all DifferentialGeometry.Analysis.InnerProductSpace.Complexification
+
+@[expose] public section
 
 set_option autoImplicit false
 

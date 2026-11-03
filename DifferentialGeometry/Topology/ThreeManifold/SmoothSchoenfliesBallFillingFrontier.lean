@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesRoundSphere
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesRoundSphere
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 open Set Metric

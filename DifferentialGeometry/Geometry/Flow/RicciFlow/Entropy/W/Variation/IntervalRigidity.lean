@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalConstancy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Rigidity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalConstancy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Rigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -49,8 +53,8 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-private local instance : MeasurableSpace M := borel M
+local instance IntervalRigidity.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
+local instance instMeasurableSpaceIntervalRigidity : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem wFunctionalAlong_eq_of_firstVariation_eq_zero_on_Icc

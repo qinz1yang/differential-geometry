@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointAnchorSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomyTwoSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopScalarCeiling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointAnchorSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomyTwoSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +26,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-private local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCF
+local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCF
     (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
   IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
 

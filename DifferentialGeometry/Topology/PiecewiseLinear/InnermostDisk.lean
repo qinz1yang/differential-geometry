@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalInnermostDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalInnermostDisk
+
+@[expose] public section
 
 open Set
 

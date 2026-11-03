@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.CompleteMetricMinimizingCurve
-import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreCurves
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderSphereLength
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.CompleteMetricMinimizingCurve
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreCurves
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderSphereLength
+
+@[expose] public section
 
 set_option autoImplicit false
 

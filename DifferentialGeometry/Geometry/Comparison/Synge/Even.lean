@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Synge.Weinstein
-import DifferentialGeometry.Geometry.Curvature.UniversalCover
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Compact
-import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
-import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
-import DifferentialGeometry.Topology.Manifold.UniversalCoverOrientation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Synge.Weinstein
+public import DifferentialGeometry.Geometry.Curvature.UniversalCover
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Compact
+public import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
+public import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
+public import DifferentialGeometry.Topology.Manifold.UniversalCoverOrientation
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold

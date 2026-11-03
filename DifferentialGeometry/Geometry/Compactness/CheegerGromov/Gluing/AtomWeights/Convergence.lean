@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.QuadraticEvaluation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.QuadraticEvaluation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

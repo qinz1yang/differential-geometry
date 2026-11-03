@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Smoothness
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Smoothness
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

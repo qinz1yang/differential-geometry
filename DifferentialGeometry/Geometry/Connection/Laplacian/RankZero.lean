@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -103,7 +107,7 @@ theorem tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative
     _ = Tensor0SSpace.toTensorRSSpace
         (Tensor0SNabla.tensor0SCovariantDerivative I M s cov A x v) c := rfl
 
-private noncomputable def cov0SAlong
+noncomputable def cov0SAlong
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞]
     {s : ℕ}

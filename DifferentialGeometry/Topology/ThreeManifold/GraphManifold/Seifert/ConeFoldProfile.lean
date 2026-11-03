@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+
+@[expose] public section
 
 set_option autoImplicit false
 

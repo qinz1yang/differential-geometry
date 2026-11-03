@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentStrut
-import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentStrut
+public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
+
+@[expose] public section
 
 set_option autoImplicit false
 

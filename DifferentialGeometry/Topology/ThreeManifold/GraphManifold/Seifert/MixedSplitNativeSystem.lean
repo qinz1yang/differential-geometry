@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNativeSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSystem
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCapped
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNativeSeams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSystem
+
+@[expose] public section
 
 noncomputable section
 open Set Function
@@ -24,10 +25,8 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
 theorem capSeam_zero_of_seam {d : Fin σ.toTorus.pairing.count} (hd : d ≠ j) (τ : Torus) :
     SplitTube.coreMap K (σ.toTorus.seam d (τ, 0)) =
       capSeam D hC ⟨d, hd⟩ ((sideTwist D d true).symm τ, 0) := by
-  rw [capSeam_apply]
-  change _ = SplitTube.coreMap K (σ.toTorus.seam d (sideTwist D d true
-    ((sideTwist D d true).symm τ), δ₂ * 0))
-  rw [Diffeomorph.apply_symm_apply, mul_zero]
+  rw [capSeam_apply, capSeamFun, fixedCapPresentation_seam,
+    Diffeomorph.apply_symm_apply, mul_zero]
 
 theorem exists_capSeam_of_sideCollar {c : Fin σ.toTorus.pairing.count} (hc : c ≠ j) (β : Bool)
     (τ : Torus) : ∃ τ', SplitTube.coreMap K (σ.toTorus.cutMap (σ.toTorus.sideCollar

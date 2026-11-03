@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteClosedCoreTypeApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteJointZeroCompactness
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteClosedCoreTypeApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteJointZeroCompactness
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -283,11 +284,17 @@ theorem finite_model_ball_type_all_scales_withCarrier
           (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) (fun i => g (φ i))
           (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
           hjtexh hjtconv hjtdist hjtcov D' W' hW' hℓ.le hW'B hW'dir hdu'
+        let Dp : PartialDiffeomorph (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N' ∞ :=
+          { toPartialEquiv := D'.toHomeomorph.toPartialEquiv
+            open_source := isOpen_univ
+            open_target := isOpen_univ
+            contMDiffOn_toFun := fun x _ => D'.contMDiffAt.contMDiffWithinAt
+            contMDiffOn_invFun := fun x _ => D'.symm.contMDiffAt.contMDiffWithinAt }
         refine ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimP',
           max R₃ R₄, lt_of_lt_of_le hR₃ (le_max_left _ _), fun R hR => ?_, fun R hRpos hR => ?_⟩
         · filter_upwards [hball R ((le_max_left _ _).trans hR)] with i hi ρ hρ
           obtain ⟨Ψ, hΨs, hΨt⟩ := hi ρ hρ
-          refine ⟨Ψ.trans D'.toPartialDiffeomorph, ?_, ?_⟩
+          refine ⟨Ψ.trans Dp, ?_, ?_⟩
           · rw [PartialDiffeomorph.trans_source, hΨs, (hjtpt i).2, (hjNpt i).2]
             exact inter_eq_left.mpr fun x _ => mem_univ _
           · apply eq_univ_of_forall

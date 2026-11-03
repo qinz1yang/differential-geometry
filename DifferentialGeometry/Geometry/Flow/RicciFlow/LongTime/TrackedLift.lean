@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLoss
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

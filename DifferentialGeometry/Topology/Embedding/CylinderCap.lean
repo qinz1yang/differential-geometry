@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Embedding.Graph
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Analysis.Calculus.SmoothMax
+public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Embedding.Graph
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

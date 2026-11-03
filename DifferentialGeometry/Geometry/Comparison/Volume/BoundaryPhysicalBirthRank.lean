@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Order.Star.Real
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

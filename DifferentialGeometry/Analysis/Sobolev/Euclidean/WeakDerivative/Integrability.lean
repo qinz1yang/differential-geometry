@@ -1,7 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

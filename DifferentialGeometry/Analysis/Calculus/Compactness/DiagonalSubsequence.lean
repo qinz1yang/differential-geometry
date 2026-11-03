@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UniformSpace.Real
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Real
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 set_option autoImplicit false
 

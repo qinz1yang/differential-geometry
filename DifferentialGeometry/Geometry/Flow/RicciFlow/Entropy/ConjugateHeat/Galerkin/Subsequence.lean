@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Energy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Energy
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -30,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance Subsequence.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 open Classical in
 structure IsConjGalerkinSubseq

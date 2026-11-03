@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionProduct
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

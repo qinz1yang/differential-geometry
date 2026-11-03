@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.OpenTarget
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.NormalKernel
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
-import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
+module
+
+public import DifferentialGeometry.Geometry.Connection.OpenTarget
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.NormalKernel
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

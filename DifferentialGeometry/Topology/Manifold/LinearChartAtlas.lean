@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
+module
+
+public import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

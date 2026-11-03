@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
+module
+
+public import DifferentialGeometry.Geometry.Thurston.FlatPrime
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

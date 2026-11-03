@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+module
+
+public import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

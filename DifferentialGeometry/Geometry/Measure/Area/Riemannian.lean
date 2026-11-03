@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.TwoJacobian
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.TwoJacobian
+public import DifferentialGeometry.Geometry.Metric.Scaling
+
+@[expose] public section
 
 noncomputable section
 

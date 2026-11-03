@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.IndexNormal
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
+module
+
+public import Mathlib.GroupTheory.IndexNormal
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
+
+@[expose] public section
 
 set_option autoImplicit false
 

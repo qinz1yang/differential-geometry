@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

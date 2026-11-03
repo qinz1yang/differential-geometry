@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapPoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapPoincareStandard
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
+
+@[expose] public section
 
 noncomputable section
 

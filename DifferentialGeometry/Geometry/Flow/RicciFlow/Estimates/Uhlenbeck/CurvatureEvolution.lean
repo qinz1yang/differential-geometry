@@ -1,12 +1,37 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CurvatureDerivative.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CurvatureDerivative.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
@@ -780,7 +805,7 @@ section KnField
 
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-private noncomputable def knRicT
+noncomputable def knRicT
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -789,7 +814,7 @@ private noncomputable def knRicT
     (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2)
       (S.ricci t) (metricTensorField (I := I) (S.family.metric t)))
 
-private noncomputable def knScalT
+noncomputable def knScalT
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -802,15 +827,15 @@ private noncomputable def knScalT
         (metricTensorField (I := I) (S.family.metric t)))
       (metricTensorField (I := I) (S.family.metric t)))
 
-private def knE1 : Fin (2 + 2) ≃ Fin (2 + 2) := Equiv.swap 1 2
-private def knE2 : Fin (2 + 2) ≃ Fin (2 + 2) := (Equiv.swap (1 : Fin (2 + 2)) 2).trans
+def knE1 : Fin (2 + 2) ≃ Fin (2 + 2) := Equiv.swap 1 2
+def knE2 : Fin (2 + 2) ≃ Fin (2 + 2) := (Equiv.swap (1 : Fin (2 + 2)) 2).trans
     (Equiv.swap 0 1)
-private def knE3 : Fin (2 + 2) ≃ Fin (2 + 2) := (Equiv.swap (2 : Fin (2 + 2)) 3).trans
+def knE3 : Fin (2 + 2) ≃ Fin (2 + 2) := (Equiv.swap (2 : Fin (2 + 2)) 3).trans
     (Equiv.swap 1 3)
-private def knE4 : Fin (2 + 2) ≃ Fin (2 + 2) :=
+def knE4 : Fin (2 + 2) ≃ Fin (2 + 2) :=
   ((Equiv.swap (3 : Fin (2 + 2)) 2).trans (Equiv.swap 1 3)).trans (Equiv.swap 0 1)
 
-private noncomputable def knField
+noncomputable def knField
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
@@ -873,7 +898,7 @@ theorem duNablaRealizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.family.connection t) _ _
 
-private noncomputable def knRicD
+noncomputable def knRicD
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -890,7 +915,7 @@ private noncomputable def knRicD
         (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
           (S.ricci t) 0))
 
-private noncomputable def knScalD
+noncomputable def knScalD
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -911,7 +936,7 @@ private noncomputable def knScalD
             (metricTensorField (I := I) (S.family.metric t)))
           0))
 
-private noncomputable def knFieldD
+noncomputable def knFieldD
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2 + 1) :=
@@ -922,7 +947,7 @@ private noncomputable def knFieldD
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem knTerm2Realizes
+theorem knTerm2Realizes
     [IsManifold I 2 M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
@@ -981,7 +1006,7 @@ private theorem knTerm2Realizes
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem knScal2Realizes
+theorem knScal2Realizes
     [IsManifold I 2 M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
@@ -1167,7 +1192,7 @@ private theorem knField_eq_rm04
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem nablaRm04Kn
+theorem nablaRm04Kn
     [IsManifold I 2 M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (hdim : forall x : M, Module.finrank Real (TangentSpace I x) = 3) :
@@ -1181,7 +1206,7 @@ private theorem nablaRm04Kn
       (((knScalRealizes (I := I) S t knE1).smul (1 / 2 : Real)).add
         ((knScalRealizes (I := I) S t knE2).smul (-(1 / 2) : Real)))
 
-private noncomputable def rm04DerivsKn
+noncomputable def rm04DerivsKn
     [IsManifold I 2 M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (hdim : forall x : M, Module.finrank Real (TangentSpace I x) = 3) :
@@ -1327,7 +1352,7 @@ private theorem traceScalWit
   simp only [leibnizLeftEquiv]
   rw [metricTraceFirstTwoField_product, metricTraceFirstTwoField_product]
 
-private noncomputable def knRicLapT
+noncomputable def knRicLapT
     [IsManifold I 2 M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
@@ -1346,7 +1371,7 @@ private noncomputable def knRicLapT
             (2 + 1) (S.family.connection t) (connSmoothInf (I := I) S t) _)))
       (metricTensorField (I := I) (S.family.metric t)))
 
-private noncomputable def knScalLapT
+noncomputable def knScalLapT
     [IsManifold I 2 M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
@@ -1365,7 +1390,7 @@ private noncomputable def knScalLapT
         (metricTensorField (I := I) (S.family.metric t)))
       (metricTensorField (I := I) (S.family.metric t)))
 
-private noncomputable def lapRm04Kn
+noncomputable def lapRm04Kn
     [IsManifold I 2 M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)

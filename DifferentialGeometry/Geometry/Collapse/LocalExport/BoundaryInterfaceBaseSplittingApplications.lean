@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

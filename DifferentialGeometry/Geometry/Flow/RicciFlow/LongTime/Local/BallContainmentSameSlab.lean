@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

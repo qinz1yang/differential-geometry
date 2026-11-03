@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

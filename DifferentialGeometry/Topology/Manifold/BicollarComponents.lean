@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
-import DifferentialGeometry.Topology.Collar.BicollarComponents
+module
+
+public import DifferentialGeometry.Topology.Collar.BicollarComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

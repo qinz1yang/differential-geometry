@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordModelRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordSplicing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordModelRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordSplicing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+
+@[expose] public section
 
 set_option autoImplicit false
 

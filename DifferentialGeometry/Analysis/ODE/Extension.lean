@@ -1,11 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.IsLUB
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
-import DifferentialGeometry.Analysis.ODE.MaximalSolution
-import DifferentialGeometry.Analysis.ODE.Uniqueness
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.ODE.MaximalSolution
+
+@[expose] public section
 
 noncomputable section
 

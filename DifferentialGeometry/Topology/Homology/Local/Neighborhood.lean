@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
-import DifferentialGeometry.Topology.Homology.Relative.Excision
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
+public import DifferentialGeometry.Topology.Homology.Relative.Excision
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

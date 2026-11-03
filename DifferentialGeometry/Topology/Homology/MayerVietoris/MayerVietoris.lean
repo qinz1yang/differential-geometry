@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
-import DifferentialGeometry.Topology.Homology.Subdivision.SmallSimplices
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.SmallSimplices
+
+@[expose] public section
 
 open CategoryTheory Limits HomologicalComplex
 

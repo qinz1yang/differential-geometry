@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornCollarMatching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornReparametrization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornCollarMatching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornReparametrization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

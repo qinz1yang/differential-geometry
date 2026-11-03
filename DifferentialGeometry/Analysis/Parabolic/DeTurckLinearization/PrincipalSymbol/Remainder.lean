@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.SecondOrder
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.SecondOrder
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

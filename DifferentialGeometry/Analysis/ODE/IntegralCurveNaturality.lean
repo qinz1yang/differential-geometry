@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.ODE.Basic
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.ODE.Basic
+
+@[expose] public section
 
 open scoped Manifold
 

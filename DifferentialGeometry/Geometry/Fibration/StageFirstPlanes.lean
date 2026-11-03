@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.FirstGraphTable
-import DifferentialGeometry.Geometry.Fibration.StageFirstTest
-import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphTable
+public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

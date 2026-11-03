@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
-import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
-import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
+public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
+public import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
+
+@[expose] public section
 
 noncomputable section
 

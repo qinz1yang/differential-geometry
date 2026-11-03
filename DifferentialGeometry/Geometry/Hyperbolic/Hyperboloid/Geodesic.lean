@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ private theorem lorentz_cosh_sinh (x : Hyperboloid E) (v : ℝ × E)
     smul_eq_mul, lorentz_self, ho, ho', hv, Real.cosh_sub]
   ring
 
-private theorem time_cosh_sinh_pos (x : Hyperboloid E) (v : ℝ × E)
+theorem time_cosh_sinh_pos (x : Hyperboloid E) (v : ℝ × E)
     (hv : lorentzForm E v v = 1) (ho : lorentzForm E (x.time, x.space) v = 0)
     (t : ℝ) : 0 < Real.cosh t * x.time + Real.sinh t * v.1 := by
   have hn := norm_snd_sq_le_mul_lorentzForm_self_of_orthogonal (lorentz_self x).le ho

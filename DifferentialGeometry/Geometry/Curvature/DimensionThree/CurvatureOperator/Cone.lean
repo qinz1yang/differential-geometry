@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Analysis.Multilinear.Alternating.ExteriorPower.Simple
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.ExteriorPower.Simple
+
+@[expose] public section
 
 set_option autoImplicit false
 

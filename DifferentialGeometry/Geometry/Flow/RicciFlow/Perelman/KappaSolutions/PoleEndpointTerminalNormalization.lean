@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleReducedLengthTerminalHamiltonJacobi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalMass
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalSoliton
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleReducedLengthTerminalHamiltonJacobi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalMass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalSoliton
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,12 +29,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance : T2Space F.M := F.t2
+local instance PoleEndpointTerminalNormalization.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance PoleEndpointTerminalNormalization.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance instChartedSpacePoleEndpointTerminalNormalization : ChartedSpace H F.M := F.charted
+local instance instIsManifoldPoleEndpointTerminalNormalization : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointTerminalNormalization.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
+local instance PoleEndpointTerminalNormalization.instT2SpaceM_2 : T2Space F.M := F.t2
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth

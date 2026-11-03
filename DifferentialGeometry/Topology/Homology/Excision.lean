@@ -1,7 +1,13 @@
-import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
-import DifferentialGeometry.Topology.Homology.Relative.Map
-import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
-import DifferentialGeometry.Topology.Homology.SmallChains.Union
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
+public import DifferentialGeometry.Topology.Homology.Relative.Map
+public import DifferentialGeometry.Topology.Homology.SmallChains.Union
+public import DifferentialGeometry.Topology.Homology.Algebra.EventualImage
+public import DifferentialGeometry.Topology.Homology.Subdivision.EventualSmallness
+public import DifferentialGeometry.Topology.Homology.Subdivision.SingularSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 

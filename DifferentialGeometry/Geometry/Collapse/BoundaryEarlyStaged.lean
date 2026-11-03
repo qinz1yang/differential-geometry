@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
-import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+
+@[expose] public section
 
 set_option autoImplicit false
 

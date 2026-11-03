@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

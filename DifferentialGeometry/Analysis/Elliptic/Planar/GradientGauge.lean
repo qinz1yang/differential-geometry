@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeContinuous
-import DifferentialGeometry.Analysis.Elliptic.Planar.WeakFirstOrderReduction
+module
+
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeContinuous
+public import DifferentialGeometry.Analysis.Elliptic.Planar.WeakFirstOrderReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

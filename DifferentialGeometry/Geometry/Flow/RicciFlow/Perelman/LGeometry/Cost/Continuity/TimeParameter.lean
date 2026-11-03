@@ -1,7 +1,9 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Integration.Integral.ParametricIntervalContinuity
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
+
+@[expose] public section
 
 set_option autoImplicit false
 

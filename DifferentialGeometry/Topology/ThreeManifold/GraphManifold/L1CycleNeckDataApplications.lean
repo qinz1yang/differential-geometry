@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1CycleNeckData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalFormApplications
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1CycleNeckData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalFormApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

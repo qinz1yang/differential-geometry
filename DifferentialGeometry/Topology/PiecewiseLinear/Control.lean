@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsLocallyFinitePLPieceInOfIsOpen
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellLocallyFiniteCover
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocallyFinite
-import DifferentialGeometry.Topology.PiecewiseLinear.Statements
-import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsLocallyFinitePLPieceInOfIsOpen
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellLocallyFiniteCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.Statements
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover
+
+@[expose] public section
 
 open Set Topology
 

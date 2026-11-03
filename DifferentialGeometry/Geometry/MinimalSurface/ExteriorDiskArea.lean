@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

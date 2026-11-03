@@ -1,10 +1,14 @@
-import Mathlib.Basic.Real.Sign
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Metric.Evaluation
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.VectorField.Product
+module
+
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+public import DifferentialGeometry.Geometry.Metric.Evaluation
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+public import DifferentialGeometry.Geometry.VectorField.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

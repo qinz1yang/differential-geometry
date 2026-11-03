@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Planar.CanonicalRounding
-import DifferentialGeometry.Topology.Planar.PolygonDisk
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+module
+
+public import DifferentialGeometry.Topology.Planar.CanonicalRounding
+public import DifferentialGeometry.Topology.Planar.PolygonDisk
+public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

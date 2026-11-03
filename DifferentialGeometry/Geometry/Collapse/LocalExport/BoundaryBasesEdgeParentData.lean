@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
+
+@[expose] public section
 
 set_option autoImplicit false
 

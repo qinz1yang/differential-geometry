@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
+
+@[expose] public section
 
 noncomputable section
 

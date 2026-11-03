@@ -1,5 +1,15 @@
-import DifferentialGeometry.Topology.VectorField.DiffeomorphPatch
-import DifferentialGeometry.Topology.VectorField.PullbackComposition
+module
+
+public import DifferentialGeometry.Topology.VectorField.DiffeomorphPatch
+public import DifferentialGeometry.Topology.VectorField.PullbackComposition
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Handle.SphereDisk
-import DifferentialGeometry.Topology.SphereSeparation.CylinderSides
+module
+
+public import DifferentialGeometry.Topology.Handle.SphereDisk
+public import DifferentialGeometry.Topology.SphereSeparation.CylinderSides
+
+@[expose] public section
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold

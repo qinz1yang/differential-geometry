@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.GroupTheory.Nilpotent
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.GroupTheory.Nilpotent
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
+
+@[expose] public section
 
 noncomputable section
 

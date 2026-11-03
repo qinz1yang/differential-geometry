@@ -1,5 +1,9 @@
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 open Set
 

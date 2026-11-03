@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphArcBoundaries
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutCellRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphEdgeBoundaries
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphFaceBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphPatchBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphTetrahedronBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphArcBoundaries
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutCellRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphEdgeBoundaries
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphFaceBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphPatchBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphTetrahedronBoundary
+
+@[expose] public section
 
 open Set
 

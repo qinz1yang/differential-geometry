@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.CrossChartBoundStrictMemWkp
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.CrossChartBoundStrictMemWkp
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Volume
+module
+
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Volume
+
+@[expose] public section
 
 set_option autoImplicit false
 

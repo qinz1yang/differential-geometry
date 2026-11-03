@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.NoHandleLoopTheoremDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.NotLoopTheoremDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatch
-import DifferentialGeometry.Topology.PiecewiseLinear.Extension
-import DifferentialGeometry.Topology.PiecewiseLinear.FundamentalGroupBijective
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrame
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.NoHandleLoopTheoremDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.NotLoopTheoremDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatch
+public import DifferentialGeometry.Topology.PiecewiseLinear.Extension
+public import DifferentialGeometry.Topology.PiecewiseLinear.FundamentalGroupBijective
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrame
+
+@[expose] public section
 
 open Set Topology
 

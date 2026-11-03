@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Geometry.Manifold.LocalInvariantProperties
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
-import DifferentialGeometry.Topology.Compactness.UniformInjectivity
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
+public import DifferentialGeometry.Topology.Compactness.UniformInjectivity
+
+@[expose] public section
 
 open Set Topology Metric Filter
 

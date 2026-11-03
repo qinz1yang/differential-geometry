@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryEnergy
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryEnergy
+
+@[expose] public section
 
 section
 

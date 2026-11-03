@@ -1,4 +1,34 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +46,7 @@ section ShiftedAtlas
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
   [IsManifold (𝓡 3) ∞ X]
 
-private def shiftDiffeomorph (a : ℝ) :
+def shiftDiffeomorph (a : ℝ) :
     EuclideanSpace ℝ (Fin 3) ≃ₘ⟮𝓡 3, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3) where
   toEquiv := Equiv.subRight (a • EuclideanSpace.single 0 1)
   contMDiff_toFun := (contDiff_id.sub contDiff_const).contMDiff
@@ -29,16 +59,16 @@ private theorem shiftDiffeomorph_apply_zero (a : ℝ) (v : EuclideanSpace ℝ (F
   simp
 
 omit [IsManifold (𝓡 3) ∞ X] in
-private def shiftedSource (x : X) : Set X :=
+def shiftedSource (x : X) : Set X :=
   (extChartAt (𝓡 3) x).source ∩
     (extChartAt (𝓡 3) x) ⁻¹' {v | extChartAt (𝓡 3) x x 0 - 1 < v 0}
 
 omit [IsManifold (𝓡 3) ∞ X] in
-private theorem isOpen_shiftedSource (x : X) : IsOpen (shiftedSource x) :=
+theorem isOpen_shiftedSource (x : X) : IsOpen (shiftedSource x) :=
   (continuousOn_extChartAt x).isOpen_inter_preimage (isOpen_extChartAt_source x)
     (isOpen_lt continuous_const ((EuclideanSpace.proj (0 : Fin 3)).continuous))
 
-private def shiftedChart (x : X) :
+def shiftedChart (x : X) :
     _root_.PartialDiffeomorph (𝓡 3) (𝓡 3) X (EuclideanSpace ℝ (Fin 3)) ∞ :=
   (DifferentialGeometry.Topology.PartialDiffeomorph.restrict
     (DifferentialGeometry.Topology.PartialDiffeomorph.extendedChart x) (shiftedSource x)
@@ -54,7 +84,7 @@ private theorem shiftedChart_apply_zero (x y : X) :
     shiftedChart x y 0 = extChartAt (𝓡 3) x y 0 - (extChartAt (𝓡 3) x x 0 - 1) :=
   shiftDiffeomorph_apply_zero _ _
 
-private theorem shiftedChart_pos (x : X) {y : X} (hy : y ∈ (shiftedChart x).source) :
+theorem shiftedChart_pos (x : X) {y : X} (hy : y ∈ (shiftedChart x).source) :
     0 < shiftedChart x y 0 := by
   rw [shiftedChart_source] at hy
   rw [shiftedChart_apply_zero]

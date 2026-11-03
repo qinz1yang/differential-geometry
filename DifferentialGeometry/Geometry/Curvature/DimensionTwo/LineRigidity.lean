@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

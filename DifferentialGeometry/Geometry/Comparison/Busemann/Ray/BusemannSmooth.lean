@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannAffinity
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannAffinity
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

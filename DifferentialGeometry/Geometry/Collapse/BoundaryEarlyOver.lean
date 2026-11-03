@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStagedGeneric
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStagedGeneric
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
+
+@[expose] public section
 
 set_option autoImplicit false
 

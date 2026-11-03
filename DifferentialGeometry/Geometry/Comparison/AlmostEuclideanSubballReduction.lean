@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
-import DifferentialGeometry.Analysis.Calculus.UniformRelativeContinuity
-import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
+
+@[expose] public section
 
 set_option autoImplicit false
 

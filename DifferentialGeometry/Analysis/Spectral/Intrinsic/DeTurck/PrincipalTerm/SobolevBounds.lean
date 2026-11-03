@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Convex.LogConvexSequence
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScale
+module
+
+public import DifferentialGeometry.Analysis.Convex.LogConvexSequence
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScale
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_nonneg)

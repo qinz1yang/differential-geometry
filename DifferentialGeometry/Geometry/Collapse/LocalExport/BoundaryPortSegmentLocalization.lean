@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
-import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
+public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

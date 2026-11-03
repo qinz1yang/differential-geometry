@@ -1,15 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Connection.ProductAlongCurveInterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Topology.Covering.AddCircleLift
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
+public import DifferentialGeometry.Geometry.Connection.ProductAlongCurveInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Topology.Covering.AddCircleLift
+public import DifferentialGeometry.Topology.Manifold.AddCircle
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+
+@[expose] public section
 
 noncomputable section
 

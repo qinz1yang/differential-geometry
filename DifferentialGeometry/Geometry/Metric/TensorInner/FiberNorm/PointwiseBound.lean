@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Geometry.TensorField.Norm.Operator
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
+public import DifferentialGeometry.Geometry.TensorField.Norm.Operator
+
+@[expose] public section
 
 noncomputable section
 

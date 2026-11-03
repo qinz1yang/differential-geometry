@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
-import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
+
+@[expose] public section
 
 set_option autoImplicit false
 

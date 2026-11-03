@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
+
+@[expose] public section
 
 open Set Topology
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private noncomputable local instance euclideanDecidableEq : DecidableEq E3 :=
+noncomputable local instance DerivedNeighborhoodRayInterior.euclideanDecidableEq : DecidableEq E3 :=
   fun a b => Classical.propDecidable (a = b)
 
 open Classical in

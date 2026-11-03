@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientVelocity
-import DifferentialGeometry.Analysis.Convex.SupportGradient
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
+public import DifferentialGeometry.Analysis.Convex.SupportGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

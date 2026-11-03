@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedGoodPointBounds
-import DifferentialGeometry.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedGoodPointBounds
+public import DifferentialGeometry.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
-import DifferentialGeometry.Geometry.Exponential.IntrinsicMetricBounds
-import DifferentialGeometry.Geometry.Measure.ParametricLower
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+public import DifferentialGeometry.Geometry.Exponential.IntrinsicMetricBounds
+public import DifferentialGeometry.Geometry.Measure.ParametricLower
+
+@[expose] public section
 
 set_option autoImplicit false
 

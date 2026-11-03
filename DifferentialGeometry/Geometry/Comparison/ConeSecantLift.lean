@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Metric.EuclideanCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

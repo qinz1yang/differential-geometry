@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolumeWide
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlueSeedScale
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolumeWide
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlueSeedScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

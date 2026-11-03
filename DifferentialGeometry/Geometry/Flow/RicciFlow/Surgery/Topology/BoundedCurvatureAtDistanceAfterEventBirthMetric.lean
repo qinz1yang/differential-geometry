@@ -1,8 +1,10 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAfterEvent
-import DifferentialGeometry.Geometry.Metric.ForwardTransfer
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAfterEvent
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAfterEvent
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,8 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private sqrt_two_mul_le_of_le_sqrt_exp_mul from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAfterEvent
+open DifferentialGeometry.RicciFlow.Surgery.Topology (sqrt_two_mul_le_of_le_sqrt_exp_mul)
 
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_of_birth_metric_comparison
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)

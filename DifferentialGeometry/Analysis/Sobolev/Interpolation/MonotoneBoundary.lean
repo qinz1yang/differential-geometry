@@ -1,11 +1,16 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneSpline
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneInterpolation
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneSpline
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneInterpolation
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 

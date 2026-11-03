@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
-import DifferentialGeometry.Geometry.Fibration.StageChainConnectedFibres
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
+public import DifferentialGeometry.Geometry.Fibration.StageChainConnectedFibres
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -134,12 +138,17 @@ theorem slim_param_coord (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
 theorem slimSlabImage_subset_slimBs (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
     C.toChain.slimSlabImage ⊆ C.slimBs := by
   obtain ⟨-, -, hR, -⟩ := C.toChain.slab_image
-  obtain ⟨-, hΔ1, -⟩ := C.toChain.std
   intro w hw
   refine ⟨?_, hR hw⟩
   obtain ⟨p, hp, rfl⟩ := hw
   obtain ⟨i, hi⟩ := mem_iUnion.mp hp
   have hY : p ∈ slimChartDomain P.toLocalChartAtlas i := by
+    have hΔ : 0 < Δ := by
+      have hr : 0 < 10 ^ 6 * Δ * ρ i.1 :=
+        lt_of_le_of_lt dist_nonneg (mem_ball.mp hi.1)
+      have hmul : 0 < 10 ^ 6 * Δ :=
+        (mul_pos_iff_of_pos_right (hρ i.1)).mp hr
+      nlinarith only [hmul]
     refine ⟨?_, by linarith [hi.2]⟩
     have hb : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) := by norm_num
     rw [hb]

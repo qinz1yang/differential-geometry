@@ -1,8 +1,12 @@
-import Mathlib.Data.Set.Pairwise.Chain
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
-import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
-import Mathlib.Order.Zorn
-import Mathlib.Topology.MetricSpace.Cover
+module
+
+public import Mathlib.Data.Set.Pairwise.Chain
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
+public import Mathlib.Order.Zorn
+public import Mathlib.Topology.MetricSpace.Cover
+
+@[expose] public section
 
 open scoped NNReal ENNReal
 

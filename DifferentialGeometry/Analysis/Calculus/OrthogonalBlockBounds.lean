@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Normed.Lp.PiLp
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Normed.Lp.PiLp
+
+@[expose] public section
 
 set_option autoImplicit false
 

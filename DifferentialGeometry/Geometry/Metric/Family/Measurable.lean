@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Manifold.Derivative.Measurable
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Derivative.Measurable
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+
+@[expose] public section
 
 noncomputable section
 

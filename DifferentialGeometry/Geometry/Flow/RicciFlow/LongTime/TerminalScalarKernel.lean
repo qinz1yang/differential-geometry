@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLateCg
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLateCg
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
+
+@[expose] public section
 
 set_option autoImplicit false
 

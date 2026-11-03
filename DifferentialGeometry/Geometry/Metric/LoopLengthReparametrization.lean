@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CurveLengthReparametrization
-import DifferentialGeometry.Geometry.Metric.LoopDistance
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveLengthReparametrization
+public import DifferentialGeometry.Geometry.Metric.LoopDistance
+public import DifferentialGeometry.Topology.LoopSpace.AffineLift
+
+@[expose] public section
 
 noncomputable section
 

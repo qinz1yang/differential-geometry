@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.Busemann
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.Busemann
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

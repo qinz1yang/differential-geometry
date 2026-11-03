@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

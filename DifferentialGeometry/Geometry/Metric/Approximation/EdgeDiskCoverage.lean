@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

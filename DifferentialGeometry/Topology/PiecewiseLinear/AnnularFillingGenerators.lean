@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
-import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
+public import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
+
+@[expose] public section
 
 open Set
 

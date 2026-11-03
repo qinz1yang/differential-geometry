@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

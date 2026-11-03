@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

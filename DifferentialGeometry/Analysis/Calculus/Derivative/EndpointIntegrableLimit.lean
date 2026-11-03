@@ -1,5 +1,10 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import DifferentialGeometry.Topology.UniformConvergence
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

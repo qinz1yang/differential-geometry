@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.VectorField
-import Mathlib.LinearAlgebra.Determinant
+module
+
+public import Mathlib.Analysis.Calculus.VectorField
+public import Mathlib.LinearAlgebra.Determinant
+
+@[expose] public section
 
 open Filter ContinuousLinearMap
 open scoped Topology

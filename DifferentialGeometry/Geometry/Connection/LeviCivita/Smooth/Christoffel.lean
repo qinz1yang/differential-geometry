@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricCoord
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricCoord
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

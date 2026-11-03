@@ -1,10 +1,14 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientClosed
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientLimit
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientClosed
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientLimit
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

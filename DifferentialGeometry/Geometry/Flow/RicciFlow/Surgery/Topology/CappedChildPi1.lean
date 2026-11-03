@@ -1,9 +1,12 @@
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
-import Mathlib.Order.Interval.Set.IsoIoo
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 

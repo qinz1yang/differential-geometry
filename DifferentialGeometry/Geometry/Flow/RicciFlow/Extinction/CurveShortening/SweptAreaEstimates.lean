@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
+
+@[expose] public section
 
 noncomputable section
 

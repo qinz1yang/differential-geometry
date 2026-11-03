@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
-import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Analysis.Calculus.FiniteDimensional
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.Bundled
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

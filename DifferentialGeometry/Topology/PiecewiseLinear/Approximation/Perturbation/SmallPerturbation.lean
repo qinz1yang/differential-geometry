@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

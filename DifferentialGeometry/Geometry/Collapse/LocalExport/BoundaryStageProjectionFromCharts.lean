@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
-import DifferentialGeometry.Geometry.Manifold.SubmersionOfCharts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
+public import DifferentialGeometry.Geometry.Manifold.SubmersionOfCharts
+public import DifferentialGeometry.Geometry.Metric.Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

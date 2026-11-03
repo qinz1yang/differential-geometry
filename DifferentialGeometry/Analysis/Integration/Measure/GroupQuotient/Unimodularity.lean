@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.MeasureTheory.Group.ModularCharacter
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
+module
+
+public import Mathlib.MeasureTheory.Group.ModularCharacter
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
+
+@[expose] public section
 
 noncomputable section
 

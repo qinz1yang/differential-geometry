@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.FunProp
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrder
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic.FunProp
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrder
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

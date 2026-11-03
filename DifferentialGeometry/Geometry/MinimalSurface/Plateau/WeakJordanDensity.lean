@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.SmoothDensity
-import DifferentialGeometry.Geometry.Metric.LoopLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceLiftLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.Lipschitz
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SmoothDensity
+public import DifferentialGeometry.Geometry.Metric.LoopLipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceLiftLipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.Lipschitz
+
+@[expose] public section
 
 section
 

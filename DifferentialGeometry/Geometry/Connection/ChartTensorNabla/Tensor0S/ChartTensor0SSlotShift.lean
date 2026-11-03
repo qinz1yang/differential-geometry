@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 

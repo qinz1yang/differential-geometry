@@ -1,8 +1,12 @@
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

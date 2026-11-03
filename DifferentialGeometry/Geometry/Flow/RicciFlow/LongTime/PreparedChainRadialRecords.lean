@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRadialCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRadialCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

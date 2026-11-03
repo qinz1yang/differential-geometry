@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBackwardFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapVolume
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBackwardFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapVolume
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
@@ -13,10 +16,10 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private local instance : SigmaCompactSpace G.terminalRegularOpen :=
+local instance ParabolicTerminalBallAlternative.instSigmaCompactSpaceSubtypeCarrierStageMemOpensTerminalRegularOpen : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-private local instance (K : Set G.terminalRegularOpen) :
+local instance ParabolicTerminalBallAlternative.instSigmaCompactSpaceSubtypeCarrierStageMemOpensBackwardSurvivorDomainBackwardSurvivorIncomingDomainBackwardSurvivorIncomingFootprint (K : Set G.terminalRegularOpen) :
     SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp

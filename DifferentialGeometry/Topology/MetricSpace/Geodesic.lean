@@ -1,12 +1,16 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.Sequences
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Tactic
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.Sequences
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

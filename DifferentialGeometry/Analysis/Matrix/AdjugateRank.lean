@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.Diagonal
-import Mathlib.Data.Matrix.Block
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.Diagonal
+public import Mathlib.Data.Matrix.Block
+
+@[expose] public section
 
 namespace Matrix
 

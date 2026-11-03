@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+
+@[expose] public section
 
 open Set
 

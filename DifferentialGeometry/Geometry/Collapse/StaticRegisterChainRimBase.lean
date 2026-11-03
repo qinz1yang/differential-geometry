@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
-import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
+
+@[expose] public section
 
 set_option autoImplicit false
 

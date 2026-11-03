@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
-import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
-import DifferentialGeometry.Geometry.Fibration.CircleSlimDerivativeBounds
-import DifferentialGeometry.Geometry.Metric.WholeFiberLevelTypeNu
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
+public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimDerivativeBounds
+public import DifferentialGeometry.Geometry.Metric.WholeFiberLevelTypeNu
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeBound
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Energy
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Energy
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
+
+@[expose] public section
 
 noncomputable section
 

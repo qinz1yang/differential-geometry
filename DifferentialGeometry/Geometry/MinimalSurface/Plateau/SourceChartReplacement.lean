@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
+public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

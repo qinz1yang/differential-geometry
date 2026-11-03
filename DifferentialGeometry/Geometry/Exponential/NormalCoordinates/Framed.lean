@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Frame
+module
+
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Frame
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

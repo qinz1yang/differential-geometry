@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Topology.CompactSetConnectedNeighborhood
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Topology.CompactSetConnectedNeighborhood
+
+@[expose] public section
 
 open Set
 

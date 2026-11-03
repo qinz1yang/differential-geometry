@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Matrix.Order
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

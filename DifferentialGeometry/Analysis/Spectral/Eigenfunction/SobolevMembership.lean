@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+
+@[expose] public section
 
 noncomputable section
 

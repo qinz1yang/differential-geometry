@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedRowsConsequences
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionAllRegisters
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedRowsConsequences
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionAllRegisters
+
+@[expose] public section
 
 set_option autoImplicit false
 

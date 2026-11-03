@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Topology.Connected.PathConnected
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Topology.MetricSpace.PathConnected
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Topology.Connected.PathConnected
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

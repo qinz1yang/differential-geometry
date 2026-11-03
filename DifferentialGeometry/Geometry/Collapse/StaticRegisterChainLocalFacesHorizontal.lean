@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHoriz
-import DifferentialGeometry.Geometry.Collapse.SlimEndFreeCircleFibre
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHoriz
+public import DifferentialGeometry.Geometry.Collapse.SlimEndFreeCircleFibre
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
+
+@[expose] public section
 
 set_option autoImplicit false
 

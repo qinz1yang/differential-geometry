@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkers
-import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkers
+public import DifferentialGeometry.Geometry.Metric.StageMarkersUnrolled
+
+@[expose] public section
 
 set_option autoImplicit false
 

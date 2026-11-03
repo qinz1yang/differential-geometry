@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Collar.Attachment
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CollarStrip
+module
+
+public import DifferentialGeometry.Topology.Collar.Attachment
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CollarStrip
+
+@[expose] public section
 
 open Set Function Manifold Topology
 open scoped ContDiff

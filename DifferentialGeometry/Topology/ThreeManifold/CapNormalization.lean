@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryExtension
-import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryExtension
+public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Half" => Ico (0 : ℝ) (1 / 2)
 
 private local instance capDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance capClosedCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
+local instance CapNormalization.capClosedCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
 private local instance capClosedCellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}

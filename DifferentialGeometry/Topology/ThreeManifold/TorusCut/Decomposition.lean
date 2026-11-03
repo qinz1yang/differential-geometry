@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

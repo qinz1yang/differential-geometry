@@ -1,5 +1,9 @@
-import Mathlib.Basic.ENNReal.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Basic.ENNReal.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 

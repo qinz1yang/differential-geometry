@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Order.DiscreteInvariant
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
+public import DifferentialGeometry.Analysis.Order.DiscreteInvariant
+
+@[expose] public section
 
 set_option autoImplicit false
 

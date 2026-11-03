@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
+
+@[expose] public section
 
 set_option autoImplicit false
 

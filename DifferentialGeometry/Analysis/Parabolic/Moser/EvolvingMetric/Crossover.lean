@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogTail
-import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
-import DifferentialGeometry.Analysis.Integration.Measure.ProductComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogTail
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
+public import DifferentialGeometry.Analysis.Integration.Measure.ProductComparison
+
+@[expose] public section
 
 noncomputable section
 

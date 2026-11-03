@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
-import DifferentialGeometry.Geometry.Boundary.Collar
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

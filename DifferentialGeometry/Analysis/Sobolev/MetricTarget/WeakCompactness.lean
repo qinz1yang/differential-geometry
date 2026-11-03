@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+
+@[expose] public section
 
 section
 

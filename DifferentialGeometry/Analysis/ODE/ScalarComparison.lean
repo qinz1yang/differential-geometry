@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Topology.Instances.EReal.Lemmas
-import DifferentialGeometry.Analysis.Calculus.DiniComparison
-import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+
+@[expose] public section
 
 noncomputable section
 

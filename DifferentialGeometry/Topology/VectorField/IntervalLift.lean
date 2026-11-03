@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
+module
+
+public import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace

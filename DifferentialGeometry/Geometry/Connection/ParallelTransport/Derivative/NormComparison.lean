@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeDifference
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeDifference
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+@[expose] public section
 
 set_option autoImplicit false
 

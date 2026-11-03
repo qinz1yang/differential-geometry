@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Bochner.Integrated
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

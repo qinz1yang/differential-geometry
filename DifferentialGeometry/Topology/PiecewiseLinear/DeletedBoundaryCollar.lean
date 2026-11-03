@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.CollaredCover
+module
+
+public import DifferentialGeometry.Topology.Connected.CollaredCover
+
+@[expose] public section
 
 open Set
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
 variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   {e : B → X} (c : TwoSidedCollar e)
 
-private theorem toFun_notMem_of_base_notMem {G : Set X} (hG : G ⊆ Set.range e)
+theorem toFun_notMem_of_base_notMem {G : Set X} (hG : G ⊆ Set.range e)
     (p : (e ⁻¹' Gᶜ) × ℝ) : c.toFun (p.1.val, p.2) ∉ G := by
   intro hp
   obtain ⟨b, hb⟩ := hG hp

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.FDerivDecomp
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
+public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.FDerivDecomp
+public import DifferentialGeometry.Analysis.Estimates.ProductBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

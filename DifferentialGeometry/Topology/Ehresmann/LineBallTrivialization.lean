@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

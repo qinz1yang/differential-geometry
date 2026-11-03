@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Schauder.Holder.LocalDerivativeLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineCoefficientBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartGradientBound
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartHessianBounds
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Schauder.Holder.LocalDerivativeLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineCoefficientBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartGradientBound
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartHessianBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,10 +32,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointTerminalFirstDerivative.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance PoleEndpointTerminalFirstDerivative.instTopologicalSpace : TopologicalSpace F.M := F.topology
+local instance PoleEndpointTerminalFirstDerivative.instChartedSpace : ChartedSpace H F.M := F.charted
+local instance PoleEndpointTerminalFirstDerivative.instIsManifold : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 

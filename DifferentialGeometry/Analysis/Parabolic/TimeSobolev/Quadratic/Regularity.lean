@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
-import DifferentialGeometry.Analysis.Calculus.Variations.MomentumPrimitive
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Variations.MomentumPrimitive
+
+@[expose] public section
 
 set_option autoImplicit false
 

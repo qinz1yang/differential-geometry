@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudCover
-import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+
+@[expose] public section
 
 set_option autoImplicit false
 

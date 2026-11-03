@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.CriticalNeighborhood
-import DifferentialGeometry.Topology.Morse.ExcellentFamily
-import DifferentialGeometry.Topology.Morse.InteriorRestriction
-import DifferentialGeometry.Topology.Order.FiniteSeparation
+module
+
+public import DifferentialGeometry.Topology.Morse.CriticalNeighborhood
+public import DifferentialGeometry.Topology.Morse.ExcellentFamily
+public import DifferentialGeometry.Topology.Morse.InteriorRestriction
+public import DifferentialGeometry.Topology.Order.FiniteSeparation
+
+@[expose] public section
 
 open Set Filter Function
 open scoped Manifold ContDiff Topology

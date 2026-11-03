@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
+public import DifferentialGeometry.Geometry.Thurston.ScrewLift
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+
+@[expose] public section
 
 set_option autoImplicit false
 

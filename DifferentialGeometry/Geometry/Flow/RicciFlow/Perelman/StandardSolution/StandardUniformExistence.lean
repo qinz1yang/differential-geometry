@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMaximalExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMaximalExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardUniformExistence.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
 
@@ -22,7 +26,7 @@ theorem standard_solution_nonempty : Nonempty StandardSolution := by
 theorem standard_uniform_initial_window :
     ∃ α : ℝ, 0 < α ∧ ∃ K : ℝ, 0 < K ∧
       (∀ S : StandardSolution, ENNReal.ofReal α < S.val.lifetime) ∧
-      ∀ S : StandardSolution, ∀ t ∈ Icc 0 α, ∀ x : E3,
+      ∀ S : StandardSolution, ∀ t ∈ Icc 0 α, ∀ x : StandardUniformExistence.E3,
         Real.sqrt (normSq0S (S.val.metric t) x 4 (metricRm04 (S.val.metric t) x)) ≤ K := by
   obtain ⟨a, ha, τ, hτ, KR, hKR, hrestart⟩ := standard_uniform_closed_restart_extension
   obtain ⟨b, hb, K, hK, hcurv⟩ := standard_uniform_initial_curvature_control

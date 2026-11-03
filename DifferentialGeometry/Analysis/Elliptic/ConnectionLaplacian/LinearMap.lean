@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

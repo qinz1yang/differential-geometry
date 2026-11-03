@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantTimeDerivative
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianTimeDerivative
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantTimeDerivative
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianTimeDerivative
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
+
+@[expose] public section
 
 set_option autoImplicit false
 

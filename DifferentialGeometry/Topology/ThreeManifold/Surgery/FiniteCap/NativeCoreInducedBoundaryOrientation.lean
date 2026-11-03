@@ -1,6 +1,35 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreBoundaryOrientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreBoundaryOrientation
+import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreBoundaryOrientation
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,28 +38,28 @@ open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifo
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev ER := E2 × EuclideanSpace ℝ (Fin 1)
-private abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
-private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev Collar (B : ℝ) := S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : HasSmoothBoundary ER IH IR := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH IR) := show Nonempty E2 from inferInstance
-private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace IH X] [IsManifold IR ∞ X] :
-    ChartedSpace E2 (BoundaryManifold IR X) := BoundaryManifold.chartedSpace (I := IR)
-private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace IH X] [IsManifold IR ∞ X] :
-    IsManifold (𝓡 2) ∞ (BoundaryManifold IR X) := BoundaryManifold.isManifold (I := IR)
-private def b2 : Basis (Fin 2) ℝ E2 := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
-private def i2 : Fin 2 ≃ Fin (Module.finrank ℝ E2) := finCongr (by simp)
-private def i3 : Fin 3 ≃ Fin (Module.finrank ℝ E3) := finCongr (by simp)
-private def iR : Fin 3 ≃ Fin (Module.finrank ℝ ER) := finCongr (by simp [ER, E2])
-private theorem map_reindex (A : E2 ≃ₗ[ℝ] E2) (o : Orientation ℝ E2 (Fin 2)) :
-    Orientation.reindex ℝ E2 i2 (Orientation.map (Fin 2) A o) =
-      tangentOrientationEquiv A (Orientation.reindex ℝ E2 i2 o) := by
+abbrev NativeCoreInducedBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev NativeCoreInducedBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
+abbrev NativeCoreInducedBoundaryOrientation.ER := NativeCoreInducedBoundaryOrientation.E2 × EuclideanSpace ℝ (Fin 1)
+abbrev NativeCoreInducedBoundaryOrientation.IH := ModelProd NativeCoreInducedBoundaryOrientation.E2 (EuclideanHalfSpace 1)
+abbrev NativeCoreInducedBoundaryOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev NativeCoreInducedBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev NativeCoreInducedBoundaryOrientation.S2 := Metric.sphere (0 : NativeCoreInducedBoundaryOrientation.E3) 1
+abbrev NativeCoreInducedBoundaryOrientation.Collar (B : ℝ) := NativeCoreInducedBoundaryOrientation.S2 × Ico (0 : ℝ) B
+private local instance : Fact (Module.finrank ℝ NativeCoreInducedBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
+local instance NativeCoreInducedBoundaryOrientation.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeCoreInducedBoundaryOrientation.ER IH NativeCoreInducedBoundaryOrientation.IR := productHalfSpaceBoundaryModel
+private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeCoreInducedBoundaryOrientation.IR) := show Nonempty NativeCoreInducedBoundaryOrientation.E2 from inferInstance
+local instance NativeCoreInducedBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreInducedBoundaryOrientation.IH X] [IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ X] :
+    ChartedSpace NativeCoreInducedBoundaryOrientation.E2 (BoundaryManifold NativeCoreInducedBoundaryOrientation.IR X) := BoundaryManifold.chartedSpace (I := NativeCoreInducedBoundaryOrientation.IR)
+private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreInducedBoundaryOrientation.IH X] [IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ X] :
+    IsManifold (𝓡 2) ∞ (BoundaryManifold NativeCoreInducedBoundaryOrientation.IR X) := BoundaryManifold.isManifold (I := NativeCoreInducedBoundaryOrientation.IR)
+def NativeCoreInducedBoundaryOrientation.b2 : Basis (Fin 2) ℝ NativeCoreInducedBoundaryOrientation.E2 := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
+def NativeCoreInducedBoundaryOrientation.i2 : Fin 2 ≃ Fin (Module.finrank ℝ NativeCoreInducedBoundaryOrientation.E2) := finCongr (by simp)
+def NativeCoreInducedBoundaryOrientation.i3 : Fin 3 ≃ Fin (Module.finrank ℝ NativeCoreInducedBoundaryOrientation.E3) := finCongr (by simp)
+def iR : Fin 3 ≃ Fin (Module.finrank ℝ NativeCoreInducedBoundaryOrientation.ER) := finCongr (by simp [NativeCoreInducedBoundaryOrientation.ER, NativeCoreInducedBoundaryOrientation.E2])
+private theorem map_reindex (A : NativeCoreInducedBoundaryOrientation.E2 ≃ₗ[ℝ] NativeCoreInducedBoundaryOrientation.E2) (o : Orientation ℝ NativeCoreInducedBoundaryOrientation.E2 (Fin 2)) :
+    Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (Orientation.map (Fin 2) A o) =
+      tangentOrientationEquiv A (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 o) := by
   induction o using Module.Ray.ind
   rfl
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -41,19 +70,19 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph NativeCoreInducedBoundaryOrientation.IC I ∞ (f i))
 
 def nativeCoreFaceDiffeomorph (b : ι × Bool) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
     retainedFace (cuttingCollarWidth (precision b.1)) ≃ₘ⟮𝓡 2, 𝓡 2⟯ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -62,8 +91,8 @@ def nativeCoreFaceDiffeomorph (b : ι × Bool) :
   exact (retainedFaceDiffeomorph hB).symm.trans (nativeCuttingSphereDiffeomorph I hdim hδ f hf hdisj hs b)
 
 theorem nativeCoreFaceDiffeomorph_apply (b : ι × Bool) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
@@ -72,8 +101,8 @@ theorem nativeCoreFaceDiffeomorph_apply (b : ι × Bool) :
     ∀ q : retainedFace (cuttingCollarWidth (precision b.1)),
       (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val.val =
         cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q.val := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -89,11 +118,11 @@ theorem nativeCoreFaceDiffeomorph_apply (b : ι × Bool) :
     ((cuttingCollarMap_zero hδ f (fun i => (hf i).injective) hdisj b ((retainedFaceDiffeomorph hB).symm q)).symm.trans
       (congrArg (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b) hq.symm))
 
-variable {L : ℝ} (hL : 0 < L) (oE : (ι × Bool) → Orientation ℝ E3 (Fin 3))
+variable {L : ℝ} (hL : 0 < L) (oE : (ι × Bool) → Orientation ℝ NativeCoreInducedBoundaryOrientation.E3 (Fin 3))
 
 theorem nativeCoreFaceDiffeomorph_preserves_orientation (b : ι × Bool) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
@@ -103,8 +132,8 @@ theorem nativeCoreFaceDiffeomorph_preserves_orientation (b : ι × Bool) :
       tangentOrientationEquiv ((nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b).mfderivToContinuousLinearEquiv (by simp) q).toLinearEquiv
         ((retainedFaceSmoothOrientation hL hB (oE b)).val q) =
           (nativeCoreBoundarySmoothOrientation I hdim hδ f hf hdisj hs hL oE).val (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -115,13 +144,13 @@ theorem nativeCoreFaceDiffeomorph_preserves_orientation (b : ι × Bool) :
   let ψ := (retainedFaceDiffeomorph hB).symm
   let β := nativeCuttingSphereDiffeomorph I hdim hδ f hf hdisj hs b
   let γ := nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b
-  let A : E2 ≃L[ℝ] E2 := ψ.mfderivToContinuousLinearEquiv (by simp) q
-  let B : E2 ≃L[ℝ] E2 := β.mfderivToContinuousLinearEquiv (by simp) (ψ q)
-  let C : E2 ≃L[ℝ] E2 := γ.mfderivToContinuousLinearEquiv (by simp) q
+  let A : NativeCoreInducedBoundaryOrientation.E2 ≃L[ℝ] NativeCoreInducedBoundaryOrientation.E2 := ψ.mfderivToContinuousLinearEquiv (by simp) q
+  let B : NativeCoreInducedBoundaryOrientation.E2 ≃L[ℝ] NativeCoreInducedBoundaryOrientation.E2 := β.mfderivToContinuousLinearEquiv (by simp) (ψ q)
+  let C : NativeCoreInducedBoundaryOrientation.E2 ≃L[ℝ] NativeCoreInducedBoundaryOrientation.E2 := γ.mfderivToContinuousLinearEquiv (by simp) q
   have he : C = A.trans B := by
     apply ContinuousLinearEquiv.ext
     funext v
-    exact congrArg (fun D : E2 →L[ℝ] E2 => D v)
+    exact congrArg (fun D : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] NativeCoreInducedBoundaryOrientation.E2 => D v)
       (mfderiv_comp q (β.contMDiff.mdifferentiableAt (by simp)) (ψ.contMDiff.mdifferentiableAt (by simp)))
   let O := (retainedFaceSmoothOrientation hL hB (oE b)).val q
   have hA : tangentOrientationEquiv A.toLinearEquiv O =
@@ -139,51 +168,51 @@ theorem nativeCoreFaceDiffeomorph_preserves_orientation (b : ι × Bool) :
       (nativeCoreBoundarySmoothOrientation_apply I hdim hδ f hf hdisj hs hL oE b (ψ q)).symm
 
 def nativeCoreTangentOrientationThree (o : SmoothOrientation I M) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    cutCore f → Orientation ℝ ER (Fin 3) := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  exact fun p => Orientation.reindex ℝ ER iR.symm ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p)
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    cutCore f → Orientation ℝ NativeCoreInducedBoundaryOrientation.ER (Fin 3) := by
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  exact fun p => Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR.symm ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p)
 
 theorem nativeCoreTangentOrientationThree_eq (o : SmoothOrientation I M) (p : cutCore f) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    Orientation.reindex ℝ ER iR (nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o p) =
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR (nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o p) =
       (cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  exact (Orientation.reindex ℝ ER iR).apply_symm_apply _
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  exact (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR).apply_symm_apply _
 
-private def collarDifferential (b : ι × Bool) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+def collarDifferential (b : ι × Bool) :
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
-    Collar (cuttingCollarWidth (precision b.1)) → ER ≃L[ℝ] ER := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1)) → ER ≃L[ℝ] ER := by
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   let := retainedFaceChartedSpace hB
   let := retainedFace_isManifold hB
-  exact differentialEquivOfBijective IR IR (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
+  exact differentialEquivOfBijective NativeCoreInducedBoundaryOrientation.IR NativeCoreInducedBoundaryOrientation.IR (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
     (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b)
-private def faceDifferential (b : ι × Bool) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+def faceDifferential (b : ι × Bool) :
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
-    retainedFace (cuttingCollarWidth (precision b.1)) → E2 ≃L[ℝ] E2 := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    retainedFace (cuttingCollarWidth (precision b.1)) → NativeCoreInducedBoundaryOrientation.E2 ≃L[ℝ] NativeCoreInducedBoundaryOrientation.E2 := by
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -192,16 +221,16 @@ private def faceDifferential (b : ι × Bool) :
   exact fun q => (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b).mfderivToContinuousLinearEquiv (by simp) q
 
 def nativeCoreBoundaryIntrinsicFrame (b : ι × Bool) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
-    retainedFace (cuttingCollarWidth (precision b.1)) → (ℝ × E2) ≃ₗ[ℝ] ER := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    retainedFace (cuttingCollarWidth (precision b.1)) → (ℝ × NativeCoreInducedBoundaryOrientation.E2) ≃ₗ[ℝ] ER := by
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -211,20 +240,20 @@ def nativeCoreBoundaryIntrinsicFrame (b : ι × Bool) :
     ((retainedFaceIntrinsicFrame hL hB q).trans (collarDifferential I hdim hδ f hf hdisj hs b q.val).toLinearEquiv)
 
 private theorem native_face_inclusion_chain (b : ι × Bool) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
     ∀ q : retainedFace (cuttingCollarWidth (precision b.1)),
-      (mfderiv (𝓡 2) IR (boundaryInclusion IR (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val : E2 →L[ℝ] ER).comp
-        (faceDifferential I hdim hδ f hf hdisj hs b q : E2 →L[ℝ] E2) =
-          (collarDifferential I hdim hδ f hf hdisj hs b q.val : ER →L[ℝ] ER).comp
-            (mfderiv (𝓡 2) IR (Subtype.val : retainedFace (cuttingCollarWidth (precision b.1)) → Collar (cuttingCollarWidth (precision b.1))) q) := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+      (mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.IR (boundaryInclusion NativeCoreInducedBoundaryOrientation.IR (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] ER).comp
+        (faceDifferential I hdim hδ f hf hdisj hs b q : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] NativeCoreInducedBoundaryOrientation.E2) =
+          (collarDifferential I hdim hδ f hf hdisj hs b q.val : NativeCoreInducedBoundaryOrientation.ER →L[ℝ] NativeCoreInducedBoundaryOrientation.ER).comp
+            (mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.IR (Subtype.val : retainedFace (cuttingCollarWidth (precision b.1)) → NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1))) q) := by
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -234,49 +263,49 @@ private theorem native_face_inclusion_chain (b : ι × Bool) :
   intro q
   let U := nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b
   let γ := nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b
-  let g : retainedFace (cuttingCollarWidth (precision b.1)) → BoundaryManifold IR (cutCore f) := Subtype.val ∘ γ
-  let j := boundaryInclusion IR (cutCore f)
+  let g : retainedFace (cuttingCollarWidth (precision b.1)) → BoundaryManifold NativeCoreInducedBoundaryOrientation.IR (cutCore f) := Subtype.val ∘ γ
+  let j := boundaryInclusion NativeCoreInducedBoundaryOrientation.IR (cutCore f)
   let κ := cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b
-  let inc : retainedFace (cuttingCollarWidth (precision b.1)) → Collar (cuttingCollarWidth (precision b.1)) := Subtype.val
+  let inc : retainedFace (cuttingCollarWidth (precision b.1)) → NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1)) := Subtype.val
   have hg : ContMDiff (𝓡 2) (𝓡 2) ∞ g :=
     (contMDiff_subtype_val (I := 𝓡 2) (U := U)).comp γ.contMDiff
   have he : j ∘ g = κ ∘ inc := by
     funext z
     exact nativeCoreFaceDiffeomorph_apply I hdim hδ f hf hdisj hs b z
-  let T : (retainedFace (cuttingCollarWidth (precision b.1)) → cutCore f) → (E2 →L[ℝ] ER) :=
-    fun u => mfderiv (𝓡 2) IR u q
-  let DJ : E2 →L[ℝ] ER := mfderiv (𝓡 2) IR j (g q)
-  let DG : E2 →L[ℝ] E2 := mfderiv (𝓡 2) (𝓡 2) g q
-  let DF : E2 →L[ℝ] E2 := faceDifferential I hdim hδ f hf hdisj hs b q
+  let T : (retainedFace (cuttingCollarWidth (precision b.1)) → cutCore f) → (NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] ER) :=
+    fun u => mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.IR u q
+  let DJ : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] ER := mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.IR j (g q)
+  let DG : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] NativeCoreInducedBoundaryOrientation.E2 := mfderiv (𝓡 2) (𝓡 2) g q
+  let DF : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] NativeCoreInducedBoundaryOrientation.E2 := faceDifferential I hdim hδ f hf hdisj hs b q
   have h₁ : T (j ∘ g) = DJ.comp DG := mfderiv_comp q
-    ((boundaryInclusion_contMDiff (I := IR) (M := cutCore f)).mdifferentiableAt (by simp))
+    ((boundaryInclusion_contMDiff (I := NativeCoreInducedBoundaryOrientation.IR) (M := cutCore f)).mdifferentiableAt (by simp))
     (hg.mdifferentiableAt (by simp))
-  have h₂ : T (κ ∘ inc) = (collarDifferential I hdim hδ f hf hdisj hs b q.val : ER →L[ℝ] ER).comp
-      (mfderiv (𝓡 2) IR inc q) := mfderiv_comp q
+  have h₂ : T (κ ∘ inc) = (collarDifferential I hdim hδ f hf hdisj hs b q.val : NativeCoreInducedBoundaryOrientation.ER →L[ℝ] NativeCoreInducedBoundaryOrientation.ER).comp
+      (mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.IR inc q) := mfderiv_comp q
     ((cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b).contMDiff.mdifferentiableAt (by simp))
     ((retainedFaceInclusion_contMDiff hB).mdifferentiableAt (by simp))
   have hD : DG = DF := mfderiv_comp_open_val (𝓡 2) (𝓡 2) U γ γ.contMDiff q
-  exact (congrArg (fun D : E2 →L[ℝ] E2 => DJ.comp D) hD.symm).trans
+  exact (congrArg (fun D : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] NativeCoreInducedBoundaryOrientation.E2 => DJ.comp D) hD.symm).trans
     (h₁.symm.trans ((congrArg T he).trans h₂))
 
 theorem nativeCoreBoundaryIntrinsicFrame_apply (b : ι × Bool) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
-    ∀ q : retainedFace (cuttingCollarWidth (precision b.1)), ∀ t : ℝ, ∀ v : E2,
-      let D : E2 →L[ℝ] ER := mfderiv (𝓡 2) IR (boundaryInclusion IR (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val
-      let K := differentialEquivOfBijective IR IR (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
+    ∀ q : retainedFace (cuttingCollarWidth (precision b.1)), ∀ t : ℝ, ∀ v : NativeCoreInducedBoundaryOrientation.E2,
+      let D : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] ER := mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.IR (boundaryInclusion NativeCoreInducedBoundaryOrientation.IR (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val
+      let K := differentialEquivOfBijective NativeCoreInducedBoundaryOrientation.IR NativeCoreInducedBoundaryOrientation.IR (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
         (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b) q.val
-      let R := differentialEquivOfBijective IR (𝓡 3) (radialCollarOrientationMap L (cuttingCollarWidth (precision b.1)))
+      let R := differentialEquivOfBijective NativeCoreInducedBoundaryOrientation.IR (𝓡 3) (radialCollarOrientationMap L (cuttingCollarWidth (precision b.1)))
         (radialCollarOrientationMap_mfderiv_bijective hL hB) q.val
       nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q (t, v) =
         t • K (R.symm (retainedFaceOutwardNormal (cuttingCollarWidth (precision b.1)) q)) + D v := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -286,12 +315,12 @@ theorem nativeCoreBoundaryIntrinsicFrame_apply (b : ι × Bool) :
   intro q t v
   let A := collarDifferential I hdim hδ f hf hdisj hs b q.val
   let F := faceDifferential I hdim hδ f hf hdisj hs b q
-  let D : E2 →L[ℝ] ER := mfderiv (𝓡 2) IR (boundaryInclusion IR (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val
+  let D : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] ER := mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.IR (boundaryInclusion NativeCoreInducedBoundaryOrientation.IR (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val
   change A (retainedFaceIntrinsicFrame hL hB q (t, F.symm v)) = _
   rw [retainedFaceIntrinsicFrame_apply, map_add, map_smul]
   congr 1
-  have hv := congrArg (fun T : E2 →L[ℝ] ER => T (F.symm v)) (native_face_inclusion_chain I hdim hδ f hf hdisj hs b q)
-  change D (F (F.symm v)) = A (mfderiv (𝓡 2) IR (Subtype.val : retainedFace (cuttingCollarWidth (precision b.1)) → Collar (cuttingCollarWidth (precision b.1))) q (F.symm v)) at hv
+  have hv := congrArg (fun T : NativeCoreInducedBoundaryOrientation.E2 →L[ℝ] ER => T (F.symm v)) (native_face_inclusion_chain I hdim hδ f hf hdisj hs b q)
+  change D (F (F.symm v)) = A (mfderiv (𝓡 2) NativeCoreInducedBoundaryOrientation.IR (Subtype.val : retainedFace (cuttingCollarWidth (precision b.1)) → NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1))) q (F.symm v)) at hv
   rw [F.apply_symm_apply] at hv
   exact hv.symm
 
@@ -300,22 +329,22 @@ private theorem collar_three_push (b : ι × Bool) (o : SmoothOrientation I M)
       let hB := cuttingCollarWidth_pos (hδ b.1)
       letI := halfClosedIntervalChartedSpace hB
       letI := halfClosedInterval_isManifold hB
-      ∀ q : Collar (cuttingCollarWidth (precision b.1)),
-        (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ E3 i3 (oE b))).val q =
+      ∀ q : NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1)),
+        (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E3 i3 (oE b))).val q =
           (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
-    ∀ q : Collar (cuttingCollarWidth (precision b.1)),
+    ∀ q : NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1)),
       Orientation.map (Fin 3) (collarDifferential I hdim hδ f hf hdisj hs b q).toLinearEquiv
         (radialCollarTangentOrientationThree hL hB (oE b) q) =
           nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q) := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -325,16 +354,16 @@ private theorem collar_three_push (b : ι × Bool) (o : SmoothOrientation I M)
   intro q
   let A := collarDifferential I hdim hδ f hf hdisj hs b q
   let oc := radialCollarTangentOrientationThree hL hB (oE b) q
-  have he : Orientation.reindex ℝ ER iR (Orientation.map (Fin 3) A.toLinearEquiv oc) =
-      tangentOrientationEquiv A.toLinearEquiv (Orientation.reindex ℝ ER iR oc) := by
+  have he : Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR (Orientation.map (Fin 3) A.toLinearEquiv oc) =
+      tangentOrientationEquiv A.toLinearEquiv (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR oc) := by
     induction oc using Module.Ray.ind
     rfl
-  apply (Orientation.reindex ℝ ER iR).injective
+  apply (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR).injective
   rw [he, nativeCoreTangentOrientationThree_eq]
-  have hc : Orientation.reindex ℝ ER iR oc = (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q :=
+  have hc : Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR oc = (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q :=
     (radialCollarTangentOrientationThree_eq hL hB (oE b) q).trans (hmatch q)
   rw [hc]
-  exact pullbackSmoothOrientation_pushforward IR IR (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
+  exact pullbackSmoothOrientation_pushforward NativeCoreInducedBoundaryOrientation.IR NativeCoreInducedBoundaryOrientation.IR (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
     (cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b).contMDiff
     (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b) (cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o) q
 
@@ -343,11 +372,11 @@ theorem nativeCoreBoundarySmoothOrientation_induced (b : ι × Bool) (o : Smooth
       let hB := cuttingCollarWidth_pos (hδ b.1)
       letI := halfClosedIntervalChartedSpace hB
       letI := halfClosedInterval_isManifold hB
-      ∀ q : Collar (cuttingCollarWidth (precision b.1)),
-        (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ E3 i3 (oE b))).val q =
+      ∀ q : NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1)),
+        (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E3 i3 (oE b))).val q =
           (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q) :
-    let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let hB := cuttingCollarWidth_pos (hδ b.1)
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
@@ -355,10 +384,10 @@ theorem nativeCoreBoundarySmoothOrientation_induced (b : ι × Bool) (o : Smooth
     letI := retainedFace_isManifold hB
     ∀ q : retainedFace (cuttingCollarWidth (precision b.1)),
       (nativeCoreBoundarySmoothOrientation I hdim hδ f hf hdisj hs hL oE).val (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val =
-        Orientation.reindex ℝ E2 i2 (normalFirstOrientation (nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q) b2
+        Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (normalFirstOrientation (nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q) NativeCoreInducedBoundaryOrientation.b2
           (nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val.val)) := by
-  let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -374,21 +403,21 @@ theorem nativeCoreBoundarySmoothOrientation_induced (b : ι × Bool) (o : Smooth
       Orientation.map (Fin 3) A.toLinearEquiv oc := by
     rw [nativeCoreFaceDiffeomorph_apply]
     exact (collar_three_push I hdim hδ f hf hdisj hs hL oE b o hmatch q.val).symm
-  have hN := normalFirstOrientation_change_boundary (e.trans A.toLinearEquiv) F.symm.toLinearEquiv b2 b2
+  have hN := normalFirstOrientation_change_boundary (e.trans A.toLinearEquiv) F.symm.toLinearEquiv NativeCoreInducedBoundaryOrientation.b2 NativeCoreInducedBoundaryOrientation.b2
     (Orientation.map (Fin 3) A.toLinearEquiv oc)
-  have hA := normalFirstOrientation_map e A.toLinearEquiv b2 oc
+  have hA := normalFirstOrientation_map e A.toLinearEquiv NativeCoreInducedBoundaryOrientation.b2 oc
   have hface : (retainedFaceSmoothOrientation hL hB (oE b)).val q =
-      Orientation.reindex ℝ E2 i2 (normalFirstOrientation e b2 oc) :=
+      Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (normalFirstOrientation e NativeCoreInducedBoundaryOrientation.b2 oc) :=
     retainedFaceSmoothOrientation_induced hL hB (oE b) q
   have hpush := nativeCoreFaceDiffeomorph_preserves_orientation I hdim hδ f hf hdisj hs hL oE b q
   calc
     (nativeCoreBoundarySmoothOrientation I hdim hδ f hf hdisj hs hL oE).val (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val =
         tangentOrientationEquiv F.toLinearEquiv ((retainedFaceSmoothOrientation hL hB (oE b)).val q) := hpush.symm
-    _ = Orientation.reindex ℝ E2 i2 (Orientation.map (Fin 2) F.toLinearEquiv (normalFirstOrientation e b2 oc)) := by
+    _ = Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (Orientation.map (Fin 2) F.toLinearEquiv (normalFirstOrientation e NativeCoreInducedBoundaryOrientation.b2 oc)) := by
       rw [hface]
       exact (map_reindex F.toLinearEquiv _).symm
-    _ = Orientation.reindex ℝ E2 i2 (normalFirstOrientation (nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q) b2
+    _ = Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (normalFirstOrientation (nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q) NativeCoreInducedBoundaryOrientation.b2
           (nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val.val)) := by
       rw [hc]
-      exact congrArg (Orientation.reindex ℝ E2 i2) ((hN.trans (congrArg (Orientation.map (Fin 2) F.toLinearEquiv) hA)).symm)
+      exact congrArg (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2) ((hN.trans (congrArg (Orientation.map (Fin 2) F.toLinearEquiv) hA)).symm)
 end DifferentialGeometry.Topology.ThreeManifold.Surgery

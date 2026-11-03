@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

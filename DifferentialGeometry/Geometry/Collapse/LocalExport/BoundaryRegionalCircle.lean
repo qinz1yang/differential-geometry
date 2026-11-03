@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleAdaptedKernels
+
+@[expose] public section
 
 set_option autoImplicit false
 

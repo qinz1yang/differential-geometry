@@ -1,18 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.Field
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Geometry.Metric.Duality
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -340,7 +333,7 @@ private theorem connectionRiemannCurvatureField_tangentConst_smul_third
   simp
   module
 
-private noncomputable def riemannCurvatureZCLM
+noncomputable def riemannCurvatureZCLM
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -396,7 +389,7 @@ omit [CompleteSpace E] in
           (tangentConstAt (I := I) x X) (tangentConstAt (I := I) x Y)
           (tangentConstAt (I := I) x Z) x) := rfl
 
-private noncomputable def riemannCurvatureYZModel
+noncomputable def riemannCurvatureYZModel
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -469,7 +462,7 @@ private noncomputable def riemannCurvatureYZModel
     simp [vec2]]
   rfl
 
-private noncomputable def riemannCurvatureModel
+noncomputable def riemannCurvatureModel
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
@@ -570,7 +563,7 @@ theorem riemannCurvatureAt_apply_const
         (tangentConstAt (I := I) x Z) x)
   rfl
 
-private noncomputable def tangentFlatCotangentModelCLM
+noncomputable def tangentFlatCotangentModelCLM
     (g : SmoothRiemannianMetric I M) (x : M) :
     E →L[Real] ContinuousMultilinearMap Real (fun _ : Fin 1 => E) Real :=
   LinearMap.toContinuousLinearMap

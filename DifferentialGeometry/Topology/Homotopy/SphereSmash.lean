@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Data.Fin.VecNotation
-import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
-import Mathlib.Topology.Compactification.OnePoint.Sphere
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+
+@[expose] public section
 
 noncomputable section
 open Set Filter
@@ -23,22 +27,22 @@ def smashWedge (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
     [PointedSpace X] [PointedSpace Y] : Set (X × Y) :=
   {p | p.1 = PointedSpace.point ∨ p.2 = PointedSpace.point}
 
-private def smashRel (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+def smashRel (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
     [PointedSpace X] [PointedSpace Y] (a b : X × Y) : Prop :=
   a = b ∨ (a ∈ smashWedge X Y ∧ b ∈ smashWedge X Y)
 
-private theorem smashRel_refl (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+theorem smashRel_refl (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
     [PointedSpace X] [PointedSpace Y] (a : X × Y) : smashRel X Y a a :=
   Or.inl rfl
 
-private theorem smashRel_symm (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+theorem smashRel_symm (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
     [PointedSpace X] [PointedSpace Y] {a b : X × Y} (h : smashRel X Y a b) :
     smashRel X Y b a := by
   rcases h with rfl | h
   · exact Or.inl rfl
   · exact Or.inr ⟨h.2, h.1⟩
 
-private theorem smashRel_trans (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+theorem smashRel_trans (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
     [PointedSpace X] [PointedSpace Y] {a b c : X × Y}
     (hab : smashRel X Y a b) (hbc : smashRel X Y b c) : smashRel X Y a c := by
   rcases hab with rfl | hab
@@ -47,7 +51,7 @@ private theorem smashRel_trans (X Y : Type*) [TopologicalSpace X] [TopologicalSp
   · exact Or.inr hab
   · exact Or.inr ⟨hab.1, hbc.2⟩
 
-private def smashSetoid (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+def smashSetoid (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
     [PointedSpace X] [PointedSpace Y] : Setoid (X × Y) where
   r := smashRel X Y
   iseqv := ⟨smashRel_refl X Y, fun h => smashRel_symm X Y h,
@@ -88,7 +92,7 @@ private theorem continuousAt_pointVal (X : Type*) [TopologicalSpace X] [Inhabite
   rw [OnePoint.continuousAt_coe]
   exact continuousAt_id
 
-private def onePointProdMap : OnePoint A × OnePoint B → OnePoint (A × B) :=
+def onePointProdMap : OnePoint A × OnePoint B → OnePoint (A × B) :=
   fun p => p.1.elim OnePoint.infty (fun a => p.2.elim OnePoint.infty (fun b => ↑(a, b)))
 
 omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] [Inhabited A] [Inhabited B] in
@@ -282,7 +286,7 @@ private theorem eq_pointVal_of_not_mem_wedge {p : OnePoint A × OnePoint B}
     | infty => exact absurd rfl h2
     | coe b => simp [pointVal]
 
-private def onePointSmashToProd : SmashProduct (OnePoint A) (OnePoint B) → OnePoint (A × B) :=
+def onePointSmashToProd : SmashProduct (OnePoint A) (OnePoint B) → OnePoint (A × B) :=
   Quotient.lift onePointProdMap (by
     intro p q hpq
     rcases hpq with rfl | ⟨hp, hq⟩
@@ -290,11 +294,11 @@ private def onePointSmashToProd : SmashProduct (OnePoint A) (OnePoint B) → One
     · rw [onePointProdMap_of_mem_wedge hp, onePointProdMap_of_mem_wedge hq])
 
 omit [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
-private theorem continuous_onePointSmashToProd : Continuous (onePointSmashToProd (A := A) (B := B)) :=
+theorem continuous_onePointSmashToProd : Continuous (onePointSmashToProd (A := A) (B := B)) :=
   continuous_onePointProdMap.quotient_lift _
 
 omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
-private theorem onePointSmashToProd_injective :
+theorem onePointSmashToProd_injective :
     Function.Injective (onePointSmashToProd (A := A) (B := B)) := by
   intro x y hxy
   induction x using Quotient.inductionOn with
@@ -321,7 +325,7 @@ private theorem onePointSmashToProd_injective :
           exact Quotient.sound (Or.inl hpair')
 
 omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] [Inhabited A] [Inhabited B] in
-private theorem onePointSmashToProd_surjective :
+theorem onePointSmashToProd_surjective :
     Function.Surjective (onePointSmashToProd (A := A) (B := B)) := by
   intro z
   induction z using OnePoint.rec with
@@ -342,7 +346,7 @@ variable {X X' Y Y' : Type*} [TopologicalSpace X] [TopologicalSpace X']
   [TopologicalSpace Y] [TopologicalSpace Y']
   [PointedSpace X] [PointedSpace X'] [PointedSpace Y] [PointedSpace Y']
 
-private def smashMap (e : C(X, X')) (f : C(Y, Y'))
+def smashMap (e : C(X, X')) (f : C(Y, Y'))
     (he : e PointedSpace.point = PointedSpace.point)
     (hf : f PointedSpace.point = PointedSpace.point) :
     C(SmashProduct X Y, SmashProduct X' Y') :=
@@ -427,7 +431,7 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private def smashSphereNorth : Sphere 2 :=
+def smashSphereNorth : Sphere 2 :=
   ⟨EuclideanSpace.single 2 1, by
     simp [Sphere, PiLp.norm_single]⟩
 
@@ -469,7 +473,7 @@ def cubeSphereCircleParameter : C(I^(Fin 3), Sphere 2 × Topology.Circle) where
 def smashCubeParameter : C(I^(Fin 3), SphereCircleSmash) :=
   sphereCircleSmashQuotient.comp cubeSphereCircleParameter
 
-private def openCubeCoordinate (t : ℝ) : ℝ := (2 * t - 1) / (t * (1 - t))
+def openCubeCoordinate (t : ℝ) : ℝ := (2 * t - 1) / (t * (1 - t))
 
 def orientedSphereTwoInterior (x : EuclideanSpace ℝ (Fin 2)) : ThreeSpace :=
   let u := openCubeCoordinate (x 0)

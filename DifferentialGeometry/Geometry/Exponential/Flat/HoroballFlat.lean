@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

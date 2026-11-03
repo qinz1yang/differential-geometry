@@ -1,10 +1,82 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Even
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.PUnit
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.LocallyConvex.SeparatingDual
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 open Set Function
@@ -1655,7 +1727,9 @@ def levelKappa (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
 theorem levelKappa_apply (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (κ : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
       (slabSet mobiusHeight 0 2) ∞) (q : Circle × EuclideanHalfSpace 1) :
-    levelKappa σ κ q = κ (σ q.1, q.2) := rfl
+    levelKappa σ κ q = κ (σ q.1, q.2) := by
+  rw [levelKappa]
+  rfl
 
 theorem levelKappa_source (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (κ : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
@@ -1821,11 +1895,11 @@ theorem mobiusSlab_split_quarter :
       (Circle × EuclideanHalfSpace 1) (planarSet.{u} 3) ∞ := fun j =>
     if hj : j = jc then pantsCutCollar e σc
     else pantsCollarOf e (levelKappa (σL j hj) (col (decide (j = 0)))) (hFlev j hj)
-  have hnewc : newcol jc = pantsCutCollar e σc := by simp only [newcol, dif_pos rfl]
+  have hnewc : newcol jc = pantsCutCollar e σc := by simp only [newcol, dite_eq_left rfl]
   have hnewl : ∀ j (hj : j ≠ jc), newcol j =
       pantsCollarOf e (levelKappa (σL j hj) (col (decide (j = 0)))) (hFlev j hj) := by
     intro j hj
-    simp only [newcol, dif_neg hj]
+    simp only [newcol, dite_eq_right hj]
   have hsrc' : ∀ j, (newcol j).source = circleCollarSource := by
     intro j
     by_cases hj : j = jc

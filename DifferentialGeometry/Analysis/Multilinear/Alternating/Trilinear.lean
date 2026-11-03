@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open scoped BigOperators
 

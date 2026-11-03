@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.InverseTimeDerivative
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
+module
+
+public import DifferentialGeometry.Geometry.Metric.InverseTimeDerivative
+public import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

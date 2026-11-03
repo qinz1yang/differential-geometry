@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
-import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
-import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
+public import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.Klein.Metric
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Klein.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 

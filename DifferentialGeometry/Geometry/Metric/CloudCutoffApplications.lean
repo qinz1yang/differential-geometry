@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoffApplications
-import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoffApplications
+public import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

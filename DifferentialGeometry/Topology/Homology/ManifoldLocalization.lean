@@ -1,5 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
+
+@[expose] public section
 
 noncomputable section
 open Set Module

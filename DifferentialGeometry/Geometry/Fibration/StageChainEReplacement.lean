@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
-import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
+public import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
+
+@[expose] public section
 
 noncomputable section
 
@@ -57,7 +59,7 @@ theorem edge_exact_marker (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (ht : P.edge.smoothing q / ρ q < 6 * Δ) :
     blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.toChain.E q) = ρ j.1 := by
-  obtain ⟨-, hΔ, -⟩ := C.toChain.std
+  have hΔ : 0 < Δ := by linarith [abs_nonneg (P.edge.coord j.1 q)]
   have hball : q ∈ ball j.1 (100 * Δ * ρ j.1) :=
     cgpMarkerCutoff_ne_zero P.toLocalChartFamily (by linarith) (.inr (.inr j)) q hζ
   exact C.edge_plateau j hball hη ht

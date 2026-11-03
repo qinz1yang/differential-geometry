@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.FrameRotations
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.MovingFrameTensor
-import DifferentialGeometry.Analysis.InnerProductSpace.QuarterTurnRigidity
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.FrameRotations
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.MovingFrameTensor
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuarterTurnRigidity
+
+@[expose] public section
 
 noncomputable section
 

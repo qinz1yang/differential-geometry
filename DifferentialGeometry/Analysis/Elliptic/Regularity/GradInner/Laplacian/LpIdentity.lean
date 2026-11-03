@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Square
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Square
+import all DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

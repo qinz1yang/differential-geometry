@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.CradleSideLimitThreeFifths
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CradleSideLimitThreeFifths
+
+@[expose] public section
 
 set_option autoImplicit false
 

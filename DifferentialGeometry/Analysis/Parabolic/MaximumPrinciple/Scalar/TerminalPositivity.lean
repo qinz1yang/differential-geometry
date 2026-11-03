@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalCubicBarrier
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalCubicBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

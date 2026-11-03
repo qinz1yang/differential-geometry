@@ -1,6 +1,10 @@
-import Mathlib.Dynamics.Flow
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+@[expose] public section
 
 open Set
 

@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

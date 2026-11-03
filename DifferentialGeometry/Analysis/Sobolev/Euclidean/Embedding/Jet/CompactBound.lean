@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+
+@[expose] public section
 
 noncomputable section
 

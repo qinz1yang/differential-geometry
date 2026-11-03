@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalMinimizer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.Ancient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalMinimizer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.Ancient
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -109,10 +109,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance tailScalarTopology : TopologicalSpace F.M := F.topology
-private local instance tailScalarCharted : ChartedSpace H F.M := F.charted
-private local instance tailScalarSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance tailScalarT2 : T2Space F.M := F.t2
+local instance tailScalarTopology : TopologicalSpace F.M := F.topology
+local instance tailScalarCharted : ChartedSpace H F.M := F.charted
+local instance tailScalarSmooth : IsManifold I ∞ F.M := F.smooth
+local instance tailScalarT2 : T2Space F.M := F.t2
 private local instance tailScalarSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem scalar_le_three_mul_action_div_cube_on_tail_of_ancient

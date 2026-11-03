@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

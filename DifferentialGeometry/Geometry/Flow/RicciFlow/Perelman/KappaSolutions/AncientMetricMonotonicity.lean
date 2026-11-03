@@ -1,7 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -102,7 +115,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-private local instance ancientOrderComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ancientOrderComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -152,9 +165,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
-private local instance metricMonotonicityTopology : TopologicalSpace F.M := F.topology
-private local instance metricMonotonicityCharted : ChartedSpace H F.M := F.charted
-private local instance metricMonotonicitySmooth : IsManifold I ∞ F.M := F.smooth
+local instance metricMonotonicityTopology : TopologicalSpace F.M := F.topology
+local instance metricMonotonicityCharted : ChartedSpace H F.M := F.charted
+local instance metricMonotonicitySmooth : IsManifold I ∞ F.M := F.smooth
 private local instance metricMonotonicityC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance metricMonotonicityT2 : T2Space F.M := F.t2

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmooth
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Double.Rounded.RoundedCollar
-import DifferentialGeometry.Topology.Homotopy.SimplyConnectedUnion
+module
+
+public import DifferentialGeometry.Topology.Double.Rounded.RoundedCollar
+public import DifferentialGeometry.Topology.Homotopy.SimplyConnectedUnion
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Analytic.ChangeOrigin
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Analytic.ChangeOrigin
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Data.Nat.Choose.Sum
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
+
+@[expose] public section
 
 set_option autoImplicit false
 

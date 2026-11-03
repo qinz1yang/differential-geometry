@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryHoledChart
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskFamilies
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryHoledChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskFamilies
+
+@[expose] public section
 
 open Set
 
@@ -24,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
-private def incidentEdges (w : VertexIndex 𝒦 𝒦') :=
+def incidentEdges (w : VertexIndex 𝒦 𝒦') :=
   {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
 
 theorem exists_section34_source_vertex_holed_chart

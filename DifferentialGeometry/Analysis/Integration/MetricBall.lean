@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 noncomputable section
 

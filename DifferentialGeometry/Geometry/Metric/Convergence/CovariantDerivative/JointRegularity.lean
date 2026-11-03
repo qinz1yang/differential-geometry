@@ -1,11 +1,15 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartCurvatureSmoothness
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartCurvatureSmoothness
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

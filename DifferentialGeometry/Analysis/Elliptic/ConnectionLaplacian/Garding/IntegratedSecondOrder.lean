@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedCovariantTensor
-import DifferentialGeometry.Analysis.InnerProductSpace.CauchySchwarz
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedCovariantTensor
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 

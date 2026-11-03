@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Topology.Connected.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+
+@[expose] public section
 
 open Set
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
+
+@[expose] public section
 
 set_option autoImplicit false
 

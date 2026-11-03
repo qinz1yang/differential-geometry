@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Compl
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Compl
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,24 +30,24 @@ private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev InteriorVariational.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 variable [T2Space M] [CompactSpace M]
 
 noncomputable def H1ComplInteriorBilin
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
     H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ :=
   innerSL ℝ
 
 @[simp] lemma H1ComplInteriorBilin_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M)
     (u v : H1ComplInterior g) :
     H1ComplInteriorBilin g u v = ⟪u, v⟫_ℝ := rfl
 
 lemma H1ComplInteriorBilin_isCoercive
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
     IsCoercive (H1ComplInteriorBilin g) := by
   refine ⟨1, zero_lt_one, ?_⟩
   intro u
@@ -54,31 +58,31 @@ lemma H1ComplInteriorBilin_isCoercive
   exact le_refl _
 
 noncomputable def lpFunctionalCLMInterior
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g) →L[ℝ]
       (H1ComplInterior g →L[ℝ] ℝ) :=
   letI : NormedAddCommGroup (H1ComplInterior g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g)) :=
     ContinuousLinearMap.toNormedAddCommGroup
-  let applyL : (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ] ℝ) →L[ℝ]
+  let applyL : (Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g) →L[ℝ] ℝ) →L[ℝ]
       (H1ComplInterior g →L[ℝ]
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) →L[ℝ]
+        Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g)) →L[ℝ]
         (H1ComplInterior g →L[ℝ] ℝ) :=
     ContinuousLinearMap.compL ℝ (H1ComplInterior g)
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) ℝ
+      (Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g)) ℝ
   ((ContinuousLinearMap.flip (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜₃ := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ] ℝ)
+      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g) →L[ℝ] ℝ)
       (F := H1ComplInterior g →L[ℝ]
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+        Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g))
       (G := H1ComplInterior g →L[ℝ] ℝ) applyL) (H1ComplInteriorToLp g) :
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ] ℝ) →L[ℝ]
+      (Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g) →L[ℝ] ℝ) →L[ℝ]
         (H1ComplInterior g →L[ℝ] ℝ)).comp
-    (innerSL ℝ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ] ℝ)
+    (innerSL ℝ : Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g) →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g) →L[ℝ] ℝ)
 
 @[simp] lemma lpFunctionalCLMInterior_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g))
     (v : H1ComplInterior g) :
     lpFunctionalCLMInterior g f v =
       ⟪H1ComplInteriorToLp g v, f⟫_ℝ := by
@@ -88,18 +92,18 @@ noncomputable def lpFunctionalCLMInterior
   exact real_inner_comm (H1ComplInteriorToLp g v) f
 
 noncomputable def H1ComplInteriorLaxMilgramEquiv
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
     H1ComplInterior g ≃L[ℝ] H1ComplInterior g :=
   IsCoercive.continuousLinearEquivOfBilin
     (H1ComplInteriorBilin_isCoercive g)
 
 @[simp] lemma H1ComplInteriorLaxMilgramEquiv_apply
-    (g : SmoothRiemannianMetric (I_half n) M) (u w : H1ComplInterior g) :
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) (u w : H1ComplInterior g) :
     ⟪H1ComplInteriorLaxMilgramEquiv g u, w⟫_ℝ = ⟪u, w⟫_ℝ :=
   IsCoercive.continuousLinearEquivOfBilin_apply _ u w
 
 noncomputable def H1ComplInteriorRieszRepr
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
     (H1ComplInterior g →L[ℝ] ℝ) →L[ℝ] H1ComplInterior g :=
   LinearMap.mkContinuous
     { toFun := fun φ => (InnerProductSpace.toDual ℝ (H1ComplInterior g)).symm φ
@@ -118,7 +122,7 @@ noncomputable def H1ComplInteriorRieszRepr
         ((InnerProductSpace.toDual ℝ (H1ComplInterior g)).symm.norm_map φ))
 
 lemma H1ComplInteriorRieszRepr_inner
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M)
     (φ : H1ComplInterior g →L[ℝ] ℝ) (w : H1ComplInterior g) :
     ⟪H1ComplInteriorRieszRepr g φ, w⟫_ℝ = φ w := by
   change ⟪(InnerProductSpace.toDual ℝ (H1ComplInterior g)).symm φ, w⟫_ℝ = φ w
@@ -126,14 +130,14 @@ lemma H1ComplInteriorRieszRepr_inner
     (x := w) (y := φ)
 
 noncomputable def resolventInterior
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g) →L[ℝ]
       H1ComplInterior g :=
   (H1ComplInteriorRieszRepr g).comp (lpFunctionalCLMInterior g)
 
 theorem resolventInterior_inner_eq_lpFunctional
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorVariational.I_half n) (M := M) g))
     (v : H1ComplInterior g) :
     ⟪resolventInterior g f, v⟫_ℝ =
       ⟪H1ComplInteriorToLp g v, f⟫_ℝ := by

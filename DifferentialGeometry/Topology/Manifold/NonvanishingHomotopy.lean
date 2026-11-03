@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Algebra.SMul
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Topology.Connected.BallComplement
-import DifferentialGeometry.Topology.Manifold.ComplexLogarithm
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Topology.Connected.BallComplement
+public import DifferentialGeometry.Topology.Manifold.ComplexLogarithm
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

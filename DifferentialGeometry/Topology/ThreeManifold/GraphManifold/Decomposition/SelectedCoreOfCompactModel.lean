@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactNonnegativeTypeMetric
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
-import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactNonnegativeTypeMetric
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonBase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

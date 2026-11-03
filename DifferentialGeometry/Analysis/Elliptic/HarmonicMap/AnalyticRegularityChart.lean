@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Analytic.ChristoffelBridge
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
-import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
+
+@[expose] public section
 
 set_option autoImplicit false
 

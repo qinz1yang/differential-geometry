@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Multilinear.Curry
+module
+
+public import DifferentialGeometry.Analysis.Multilinear.Curry
+
+@[expose] public section
 
 noncomputable section
 

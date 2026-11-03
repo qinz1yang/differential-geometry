@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

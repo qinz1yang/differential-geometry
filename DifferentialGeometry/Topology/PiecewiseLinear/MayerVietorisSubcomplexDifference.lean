@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.SmallChains.IntersectionPreimage
-import DifferentialGeometry.Topology.PiecewiseLinear.MayerVietorisSubcomplex
+module
+
+public import DifferentialGeometry.Topology.Homology.SmallChains.IntersectionPreimage
+public import DifferentialGeometry.Topology.PiecewiseLinear.MayerVietorisSubcomplex
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 

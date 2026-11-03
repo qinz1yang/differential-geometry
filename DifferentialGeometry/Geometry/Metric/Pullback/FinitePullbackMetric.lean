@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Bundle.Hom
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

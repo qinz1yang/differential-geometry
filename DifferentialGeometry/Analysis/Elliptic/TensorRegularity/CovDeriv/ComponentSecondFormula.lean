@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
-import DifferentialGeometry.Analysis.Calculus.Coordinates
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
+public import DifferentialGeometry.Analysis.Calculus.Coordinates
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

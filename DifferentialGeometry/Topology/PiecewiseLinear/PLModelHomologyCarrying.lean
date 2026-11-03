@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap

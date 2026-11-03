@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Set
 open scoped Topology

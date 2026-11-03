@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

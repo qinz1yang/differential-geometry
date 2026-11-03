@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

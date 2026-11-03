@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+module
+
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

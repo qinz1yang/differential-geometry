@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Comparison
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Comparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

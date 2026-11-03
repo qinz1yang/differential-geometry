@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjection
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLipschitz
-import DifferentialGeometry.Topology.Connected.FlowLine
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjection
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLipschitz
+public import DifferentialGeometry.Topology.Connected.FlowLine
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

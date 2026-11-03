@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
-import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
-import DifferentialGeometry.Geometry.Metric.EuclideanChart
+module
+
+public import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
+public import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
+public import DifferentialGeometry.Geometry.Metric.EuclideanChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

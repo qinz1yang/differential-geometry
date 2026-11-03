@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Crossover
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.SmallExponentLocalBoundedness
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Crossover
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.SmallExponentLocalBoundedness
+
+@[expose] public section
 
 set_option autoImplicit false
 

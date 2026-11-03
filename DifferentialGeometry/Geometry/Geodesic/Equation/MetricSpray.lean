@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -73,7 +77,7 @@ noncomputable local instance sprayTriFiniteDim
     FiniteDimensional Real (E →L[Real] E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.finiteDimensional
 
-private noncomputable def koszulRieszOp :
+noncomputable def koszulRieszOp :
     (E →L[Real] E →L[Real] E →L[Real] Real) →L[Real]
       (E →L[Real] E →L[Real] E) :=
   (ContinuousLinearMap.compL Real E
@@ -88,14 +92,14 @@ private noncomputable def koszulRieszOp :
       (ContinuousDualEquiv.equiv (E := E)).symm (koszulCov D u v) := by
   simp [koszulRieszOp]
 
-private noncomputable def postBilin :
+noncomputable def postBilin :
     (E →L[Real] E) →L[Real]
       (E →L[Real] E →L[Real] E) →L[Real]
         (E →L[Real] E →L[Real] E) :=
   (ContinuousLinearMap.compL Real E (E →L[Real] E) (E →L[Real] E)).comp
     (ContinuousLinearMap.compL Real E E E)
 
-private noncomputable def gramCLM :
+noncomputable def gramCLM :
     (E →L[Real] E →L[Real] Real) →L[Real] (E →L[Real] E) :=
   ContinuousLinearMap.compL Real E (E →L[Real] Real) E
     (ContinuousDualEquiv.equiv (E := E)).symm.toContinuousLinearMap

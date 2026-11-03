@@ -1,5 +1,9 @@
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
+module
+
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set

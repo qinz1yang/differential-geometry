@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Analytic.Composition
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.DiscreteSubset
+module
+
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Analytic.Composition
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.DiscreteSubset
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

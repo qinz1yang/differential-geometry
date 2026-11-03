@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
-import DifferentialGeometry.Topology.Fiber.Preimage
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
+public import DifferentialGeometry.Topology.Fiber.Preimage
+
+@[expose] public section
 
 set_option autoImplicit false
 

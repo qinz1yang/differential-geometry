@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
+module
+
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
+
+@[expose] public section
 
 set_option autoImplicit false
 

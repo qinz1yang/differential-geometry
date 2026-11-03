@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CompletedHistoryDegree
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CompletedHistoryDegree
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

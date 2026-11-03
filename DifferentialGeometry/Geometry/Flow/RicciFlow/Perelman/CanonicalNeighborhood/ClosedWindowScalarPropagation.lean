@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
-import DifferentialGeometry.Geometry.Metric.GradientPropagation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
+public import DifferentialGeometry.Geometry.Metric.GradientPropagation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

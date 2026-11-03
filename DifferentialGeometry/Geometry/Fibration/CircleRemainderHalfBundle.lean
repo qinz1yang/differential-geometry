@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundle
-import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
-import DifferentialGeometry.Geometry.Fibration.CompactCircleRemainder
-import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
-import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturation
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundle
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+public import DifferentialGeometry.Geometry.Fibration.CompactCircleRemainder
+public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
+public import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturation
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

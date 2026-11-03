@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
-import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
+
+@[expose] public section
 
 set_option autoImplicit false
 

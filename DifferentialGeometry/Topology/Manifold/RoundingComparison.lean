@@ -1,5 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold Topology

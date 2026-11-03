@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTwoFixedOrbits
-import DifferentialGeometry.Geometry.Exponential.Flat.RotationUnitPoles
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTwoFixedOrbits
+public import DifferentialGeometry.Geometry.Exponential.Flat.RotationUnitPoles
+
+@[expose] public section
 
 set_option autoImplicit false
 

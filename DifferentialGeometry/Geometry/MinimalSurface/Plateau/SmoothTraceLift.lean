@@ -1,14 +1,16 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionTraceLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Instances.AddCircle.Defs
-import Mathlib.Topology.Instances.ZMultiples
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionTraceLift
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Instances.AddCircle.Defs
+public import Mathlib.Topology.Instances.ZMultiples
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
+
+@[expose] public section
 
 noncomputable section
 

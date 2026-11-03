@@ -1,5 +1,14 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
+
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,6 +31,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -52,26 +64,27 @@ theorem eventually_continuousOn_poleEndpoint_redLength_on_compact_time_interval
     ∀ᶠ k in atTop, ContinuousOn
       (fun z : P.M × ℝ => redLength ((U).term (phi (co.φ k))).S 0 p
         (Phi.map (co.φ k) z.1) z.2) (J ×ˢ Icc a c) := by
-  obtain ⟨C, _hC, htime⟩ :=
-    exists_eventually_abs_poleEndpoint_redLength_sub_le_on_compact_time_interval
-      F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
-      (c := c) ha hbase
+  have _hcomplete := hR
   obtain ⟨m, hm⟩ := Phi.source_subset hJ
-  filter_upwards [htime,
-    co.strictMono.tendsto_atTop.eventually (eventually_ge_atTop m)] with k htimek hk
+  refine (hbase.and
+    (co.strictMono.tendsto_atTop.eventually (eventually_ge_atTop m))).mono ?_
+  rintro k ⟨_hbasek, hk⟩
   have hmap : ContinuousOn (Phi.map (co.φ k)) J :=
     (Phi.partialDiffeomorph (co.φ k)).contMDiffOn_toFun.continuousOn.mono
       (hm (co.φ k) hk)
-  apply continuousOn_prod_of_continuousOn_lipschitzOnWith'
-    (fun z : P.M × ℝ => redLength ((U).term (phi (co.φ k))).S 0 p
-      (Phi.map (co.φ k) z.1) z.2) (Real.toNNReal C)
-  · intro y hy
-    apply LipschitzOnWith.of_dist_le'
-    intro s hs t ht
-    simpa only [Real.dist_eq] using htimek y hy s hs t ht
-  · intro t ht
-    exact (continuous_redLength_of_ancient ((U).term (phi (co.φ k)))
-      (hancient (phi (co.φ k))) p (ha.trans_le ht.1)).comp_continuousOn hmap
+  have hpair : ContinuousOn
+      (fun z : P.M × ℝ => (z.2, Phi.map (co.φ k) z.1)) (J ×ˢ Icc a c) :=
+    continuousOn_snd.prodMk
+      (hmap.comp continuousOn_fst (fun _ hz => hz.1))
+  have hc := continuousOn_redLength_space_time_of_ancient
+    (E := E) (H := H) (I := I) ((U).term (phi (co.φ k)))
+    (kappa := kappa (phi (co.φ k))) (hancient (phi (co.φ k))) p
+  have hsub : MapsTo (fun z : P.M × ℝ => (z.2, Phi.map (co.φ k) z.1))
+      (J ×ˢ Icc a c) (Ioi 0 ×ˢ univ) :=
+    fun _ hz => ⟨ha.trans_le hz.2.1, mem_univ _⟩
+  apply (hc.comp hpair hsub).congr
+  intro z _
+  rfl
 
 end HalfLineMetricConvergenceData
 

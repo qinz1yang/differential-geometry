@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+import all DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

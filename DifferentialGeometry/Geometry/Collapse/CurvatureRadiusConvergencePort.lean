@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsSectional
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 

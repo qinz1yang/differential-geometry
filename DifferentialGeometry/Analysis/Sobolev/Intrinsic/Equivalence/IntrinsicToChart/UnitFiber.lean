@@ -1,7 +1,14 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+
+@[expose] public section
 
 noncomputable section
 
@@ -55,7 +62,7 @@ private lemma chartTargetUnit_smoothOn (α : M)
   exact congrArg Prod.snd
     ((trivializationAt E (TangentSpace I) α).apply_mk_symm hx v_E)
 
-private lemma g_inner_chartTargetUnit_continuousOn
+lemma g_inner_chartTargetUnit_continuousOn
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (α : M) (i : Fin (Module.finrank ℝ E)) :
     ContinuousOn

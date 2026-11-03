@@ -1,7 +1,11 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 set_option autoImplicit false
 

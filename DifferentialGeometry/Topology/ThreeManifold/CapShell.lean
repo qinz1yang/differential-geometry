@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.CollarReparametrization
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
-import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
+module
+
+public import DifferentialGeometry.Topology.Manifold.CollarReparametrization
+public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +18,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance instFactCapShell : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
@@ -49,7 +51,7 @@ theorem capShellMap_injOn (b : T.Boundary) :
     rwa [← hrad] at heq
   · exact hrad
 
-private theorem norm_cap_radial_lt_one (b : T.Boundary) (q : S2 × ℝ)
+theorem norm_cap_radial_lt_one (b : T.Boundary) (q : S2 × ℝ)
     (hq : q.2 ∈ Ioo (0 : ℝ) 4) :
     ‖(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • (q.2 • (q.1 : E3))‖ < 1 := by
   rw [norm_smul, Real.norm_eq_abs, norm_smul_sphere_of_pos q hq.1]

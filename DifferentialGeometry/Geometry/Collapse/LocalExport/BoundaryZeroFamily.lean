@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryUniformWitnesses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRank
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryUniformWitnesses
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRank
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 

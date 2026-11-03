@@ -1,4 +1,8 @@
-import Mathlib.Topology.Closure
+module
+
+public import Mathlib.Topology.Closure
+
+@[expose] public section
 
 open Set
 

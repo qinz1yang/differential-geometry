@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
-import Mathlib.Algebra.Module.ZLattice.Summable
-import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.SchurComplement
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+public import Mathlib.Algebra.Module.ZLattice.Summable
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 

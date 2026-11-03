@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

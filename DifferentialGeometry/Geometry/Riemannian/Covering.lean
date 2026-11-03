@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
+
+@[expose] public section
 
 set_option autoImplicit false
 

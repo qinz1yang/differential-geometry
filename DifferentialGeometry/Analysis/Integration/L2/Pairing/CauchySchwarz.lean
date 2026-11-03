@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_add_right tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left

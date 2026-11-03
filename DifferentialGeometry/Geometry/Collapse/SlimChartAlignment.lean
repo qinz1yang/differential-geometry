@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximation
-import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximation
+public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

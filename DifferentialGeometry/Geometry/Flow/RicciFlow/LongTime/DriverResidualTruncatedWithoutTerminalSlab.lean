@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuardedConditional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncated
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuardedConditional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncated
+
+@[expose] public section
 
 set_option autoImplicit false
 

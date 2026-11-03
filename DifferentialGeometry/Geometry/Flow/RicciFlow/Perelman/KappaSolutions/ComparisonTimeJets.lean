@@ -1,8 +1,34 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.NhdsWithin
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -37,9 +63,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {N : Type v} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private local instance comparisonTimeSourceC1 : IsManifold ThreeSpaceModel 1 M :=
+local instance comparisonTimeSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance comparisonTimeLimitC1 : IsManifold J 1 N :=
+local instance comparisonTimeLimitC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem comparisonMetric_time_contDiff

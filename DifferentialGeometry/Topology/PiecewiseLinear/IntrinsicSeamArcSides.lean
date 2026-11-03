@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellSeam
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingArcCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellSeam
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingArcCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
+
+@[expose] public section
 
 open Set Topology
 

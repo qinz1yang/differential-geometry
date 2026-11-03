@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
-import DifferentialGeometry.Analysis.Real.StereographicHeight
-import DifferentialGeometry.Topology.Connected.Products
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
+public import DifferentialGeometry.Topology.Connected.Products
+import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

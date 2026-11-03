@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.Manifold.Gluing.ChartFamily
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.Manifold.Gluing.ChartFamily
+
+@[expose] public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

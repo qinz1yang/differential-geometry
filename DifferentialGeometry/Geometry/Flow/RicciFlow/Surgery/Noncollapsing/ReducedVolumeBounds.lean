@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Density
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Density
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

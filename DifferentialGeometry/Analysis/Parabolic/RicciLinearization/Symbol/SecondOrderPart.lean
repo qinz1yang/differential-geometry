@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.Christoffel
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrder
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.Christoffel
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrder
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

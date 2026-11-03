@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,7 +17,7 @@ def kochLammFluxWeight (d k : ℕ) : ℝ :=
   (5 * ((k + 1 : ℕ) : ℝ)) ^ d *
     Real.exp (-(8 : ℝ)⁻¹ * (k : ℝ) ^ 2)
 
-private def kochLammFluxLinWt (d k : ℕ) : ℝ :=
+def kochLammFluxLinWt (d k : ℕ) : ℝ :=
   (5 * ((k + 1 : ℕ) : ℝ)) ^ d *
     Real.exp (-(8 : ℝ)⁻¹ * (k : ℝ))
 

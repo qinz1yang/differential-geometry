@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Connected.LocallyConnected
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Connected.LocallyConnected
+
+@[expose] public section
 
 /-!
 # The parameter disk and its boundary component

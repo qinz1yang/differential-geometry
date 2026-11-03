@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroHomologyMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroHomologyMaps
+
+@[expose] public section
 
 /-! # Actual H0 maps between path-connected spaces are isomorphisms -/
 

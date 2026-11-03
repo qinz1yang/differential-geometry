@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+
+@[expose] public section
 
 namespace EuclideanSpace
 

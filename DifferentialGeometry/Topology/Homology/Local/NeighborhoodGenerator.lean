@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Local.Translation
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Translation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

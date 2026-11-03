@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Topology.Homotopy.Basic
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Topology.Homotopy.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Metric Set

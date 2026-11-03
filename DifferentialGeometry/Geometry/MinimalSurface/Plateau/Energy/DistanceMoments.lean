@@ -1,11 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Lipschitz
-import DifferentialGeometry.Geometry.Measure.Area.DiskExtensionSupport
-import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbe
-import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Lipschitz
+public import DifferentialGeometry.Geometry.Measure.Area.DiskExtensionSupport
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbe
+public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
+
+@[expose] public section
 
 section
 

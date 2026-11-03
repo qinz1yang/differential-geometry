@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Planar.RoundingIsotopy
-import DifferentialGeometry.Topology.Planar.VertexRoundingFrontier
+module
+
+public import DifferentialGeometry.Topology.Planar.RoundingIsotopy
+public import DifferentialGeometry.Topology.Planar.VertexRoundingFrontier
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

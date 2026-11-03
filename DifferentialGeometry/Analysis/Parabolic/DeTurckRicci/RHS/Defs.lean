@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -24,7 +28,7 @@ noncomputable def smoothRiemannianMetricToInfty
     (g : SmoothRiemannianMetric I M) :
     SmoothRiemannianMetric I M := g
 
-private noncomputable def lieDerivMetricLinearMap
+noncomputable def lieDerivMetricLinearMap
     (g : SmoothRiemannianMetric I M)
     (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     TangentSpace I x →ₗ[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=

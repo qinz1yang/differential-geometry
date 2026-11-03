@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleClauses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleModelFacts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTransport
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleClauses
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleModelFacts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTransport
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
+
+@[expose] public section
 
 set_option autoImplicit false
 

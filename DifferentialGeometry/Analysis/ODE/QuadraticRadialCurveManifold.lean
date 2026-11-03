@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
-import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
-import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
+public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 open Set Manifold Filter Metric
 open scoped Manifold ContDiff Topology

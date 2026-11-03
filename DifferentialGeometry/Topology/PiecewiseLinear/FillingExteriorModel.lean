@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorManifoldComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorManifoldComplement
+
+@[expose] public section
 
 open Set Topology
 

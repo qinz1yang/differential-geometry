@@ -1,4 +1,8 @@
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Topology.Separation.Basic
+
+@[expose] public section
 
 open scoped Topology
 

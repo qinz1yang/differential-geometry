@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

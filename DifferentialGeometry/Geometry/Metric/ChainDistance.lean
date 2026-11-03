@@ -1,5 +1,9 @@
-import Mathlib.Basic.ENNReal.BigOperators
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Basic.ENNReal.BigOperators
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

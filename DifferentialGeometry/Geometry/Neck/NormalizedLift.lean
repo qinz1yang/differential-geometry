@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandEstimates
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandEstimates
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+
+@[expose] public section
 
 noncomputable section
 

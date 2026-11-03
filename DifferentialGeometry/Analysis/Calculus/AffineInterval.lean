@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Group.Pointwise.Interval
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Set
 

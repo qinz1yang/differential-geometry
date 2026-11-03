@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
+module
+
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

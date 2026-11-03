@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
-import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Algebra.Order.Chebyshev
+
+@[expose] public section
 
 noncomputable section
 

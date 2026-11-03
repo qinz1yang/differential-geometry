@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Analysis.Calculus.CutoffExtension
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Analysis.Calculus.CutoffExtension
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

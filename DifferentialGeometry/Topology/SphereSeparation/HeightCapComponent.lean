@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.ExtremumIndex
-import DifferentialGeometry.Topology.Morse.QuadraticComponent
-import DifferentialGeometry.Topology.SphereSeparation.HeightNormalForm
+module
+
+public import DifferentialGeometry.Topology.Morse.ExtremumIndex
+public import DifferentialGeometry.Topology.Morse.QuadraticComponent
+public import DifferentialGeometry.Topology.SphereSeparation.HeightNormalForm
+
+@[expose] public section
 
 open Set Metric
 open Manifold

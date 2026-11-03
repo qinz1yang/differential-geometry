@@ -1,5 +1,13 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import DifferentialGeometry.Topology.Homology.SimplicialChain
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+
+@[expose] public section
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Simplicial Opposite
@@ -8,7 +16,7 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 universe u
 variable {k ι : Type u} [Field k] [LinearOrder ι]
 
-private def normalizedChainComplexXIso (K : PreAbstractSimplicialComplex ι) (n : ℕ) :
+def normalizedChainComplexXIso (K : PreAbstractSimplicialComplex ι) (n : ℕ) :
     ((orderedSimplicialSet K).normalizedChainComplex (ModuleCat.of k k)).X n ≅
       ModuleCat.of k (DirectSum ((orderedSimplicialSet K).nonDegenerate n) fun _ => k) := by
   classical

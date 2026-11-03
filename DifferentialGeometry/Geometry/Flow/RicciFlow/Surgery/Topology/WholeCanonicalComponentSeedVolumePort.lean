@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

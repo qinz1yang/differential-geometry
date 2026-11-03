@@ -1,11 +1,15 @@
-import Mathlib.Tactic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import DifferentialGeometry.Analysis.TimeInterval
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

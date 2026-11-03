@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.CircleBaseHalfChart
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.CircleBaseHalfChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

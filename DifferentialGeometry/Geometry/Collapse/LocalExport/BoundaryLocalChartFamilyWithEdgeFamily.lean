@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

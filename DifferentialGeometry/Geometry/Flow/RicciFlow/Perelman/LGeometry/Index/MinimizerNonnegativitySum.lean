@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

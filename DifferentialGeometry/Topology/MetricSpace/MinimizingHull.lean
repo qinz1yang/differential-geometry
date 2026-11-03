@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Completion
-import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.MetricSpace.Completion
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

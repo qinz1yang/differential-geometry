@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyInputs
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseIndexedEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamilySuccessor
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamilySuccessor
+
+@[expose] public section
 
 set_option autoImplicit false
 

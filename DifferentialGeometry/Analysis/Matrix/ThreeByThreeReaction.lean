@@ -1,14 +1,17 @@
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+
+@[expose] public section
 
 set_option autoImplicit false
 

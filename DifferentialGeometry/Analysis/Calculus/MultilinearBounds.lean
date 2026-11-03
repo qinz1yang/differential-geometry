@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

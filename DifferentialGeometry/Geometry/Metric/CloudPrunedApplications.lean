@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Metric.CloudPrunedPlanes
-import DifferentialGeometry.Geometry.Metric.CloudSupportScale
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Metric.CloudPrunedPlanes
+public import DifferentialGeometry.Geometry.Metric.CloudSupportScale
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

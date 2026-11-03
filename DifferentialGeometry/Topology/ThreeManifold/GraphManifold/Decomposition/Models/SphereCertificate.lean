@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereBalls
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereBalls
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,14 +17,14 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def sphereCertificateVertex (k : Fin 2) :
+def sphereCertificateVertex (k : Fin 2) :
     Vertex (NoCuts.carrier standardThreeSphereLift.{u}) :=
   .zero (standardS3HemispherePiece (k == 1)) (.ball (standardS3HemisphereBall (k == 1)))
 
-private def sphereCertificateSide (b : Bool) : Fin 2 :=
+def sphereCertificateSide (b : Bool) : Fin 2 :=
   if b then 0 else 1
 
-private def sphereCertificateFaceKind (f : Fin 2) : FaceKind 0 0 1 :=
+def sphereCertificateFaceKind (f : Fin 2) : FaceKind 0 0 1 :=
   .sphereSeam 0 (f == 0)
 
 def standardSphereCertificate :

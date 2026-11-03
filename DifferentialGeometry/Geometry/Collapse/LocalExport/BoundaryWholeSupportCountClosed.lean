@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+
+@[expose] public section
 
 set_option autoImplicit false
 

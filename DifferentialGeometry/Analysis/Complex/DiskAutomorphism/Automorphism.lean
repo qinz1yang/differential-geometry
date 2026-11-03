@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+module
+
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.VectorBundle.Equiv.Continuity
-import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Equiv.Continuity
+public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
+
+@[expose] public section
 
 noncomputable section
 

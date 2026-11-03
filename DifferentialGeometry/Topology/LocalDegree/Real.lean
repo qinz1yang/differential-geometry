@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import DifferentialGeometry.Topology.LocalDegree.ZeroSphere
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import DifferentialGeometry.Topology.LocalDegree.ZeroSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -42,28 +46,28 @@ protected theorem congr (hfg : EqOn f g (closedBall x R)) : RealIsolatingRadius 
 
 end RealIsolatingRadius
 
-private def radiusSphereMap {f : ℝ → ℝ} {x R : ℝ} (h : RealIsolatingRadius f x R) :
+def Real.radiusSphereMap {f : ℝ → ℝ} {x R : ℝ} (h : RealIsolatingRadius f x R) :
     C(ZeroSphere, ZeroSphere) :=
   sphereMap f x R h.continuousOn h.nonzero ⟨R, h.pos, le_rfl⟩
 
 private theorem radius_degree_eq {f : ℝ → ℝ} {x R S : ℝ}
     (hR : RealIsolatingRadius f x R) (hS : RealIsolatingRadius f x S) :
-    zeroSphereDegree (radiusSphereMap hR) = zeroSphereDegree (radiusSphereMap hS) := by
+    zeroSphereDegree (Real.radiusSphereMap hR) = zeroSphereDegree (Real.radiusSphereMap hS) := by
   let r : ℝ := min R S
   have hr : 0 < r := lt_min hR.pos hS.pos
   have hrR : r ≤ R := min_le_left _ _
   have hrS : r ≤ S := min_le_right _ _
   calc
-    zeroSphereDegree (radiusSphereMap hR) =
+    zeroSphereDegree (Real.radiusSphereMap hR) =
         zeroSphereDegree (sphereMap f x R hR.continuousOn hR.nonzero ⟨r, hr, hrR⟩) :=
       zeroSphereDegree_sphereMap_eq _ _ _ _ _ _ _
     _ = zeroSphereDegree (sphereMap f x S hS.continuousOn hS.nonzero ⟨r, hr, hrS⟩) := by
       congr 1
-    _ = zeroSphereDegree (radiusSphereMap hS) :=
+    _ = zeroSphereDegree (Real.radiusSphereMap hS) :=
       zeroSphereDegree_sphereMap_eq _ _ _ _ _ _ _
 
 def realLocalDegree (f : ℝ → ℝ) (x : ℝ) (h : realIsolatedZero f x) : ℤ :=
-  zeroSphereDegree (radiusSphereMap h.choose_spec)
+  zeroSphereDegree (Real.radiusSphereMap h.choose_spec)
 
 theorem realLocalDegree_eq_sphereDegree {f : ℝ → ℝ} {x : ℝ} (h : realIsolatedZero f x)
     {R : ℝ} (hR : RealIsolatingRadius f x R) (r : Ioc (0 : ℝ) R) :

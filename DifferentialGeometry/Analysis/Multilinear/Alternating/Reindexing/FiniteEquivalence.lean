@@ -2,11 +2,15 @@
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import Mathlib.Algebra.Group.Nat.Defs
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Order.Hom.PowersetCard
-import Mathlib.Order.WellFounded
+module
+
+public import Mathlib.Algebra.Group.Nat.Defs
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Order.Hom.PowersetCard
+public import Mathlib.Order.WellFounded
+
+@[expose] public section
 
 namespace Fin
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Handle.BallTwoDiskExtension
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+module
+
+public import DifferentialGeometry.Topology.Handle.BallTwoDiskExtension
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

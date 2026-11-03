@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ReferenceGeodesicBounds
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ReferenceGeodesicBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

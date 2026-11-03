@@ -1,6 +1,10 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Topology.LoopSpace.AffineLift
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakFormIntegration
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1IntegrationByParts
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakFormIntegration
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1IntegrationByParts
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+
+@[expose] public section
 
 noncomputable section
 

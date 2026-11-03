@@ -3,11 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Topology.LocalAtTarget
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.VanKampen.CellAttachment
-import DifferentialGeometry.Topology.Attachment.MappingCylinder
-import DifferentialGeometry.Topology.Attachment.Homeomorph
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.VanKampen.CellAttachment
+public import DifferentialGeometry.Topology.Attachment.MappingCylinder
+public import DifferentialGeometry.Topology.Attachment.Homeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

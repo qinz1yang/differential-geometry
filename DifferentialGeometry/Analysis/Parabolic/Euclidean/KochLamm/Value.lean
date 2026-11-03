@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Early.Basic
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Summation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Early.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Summation
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set

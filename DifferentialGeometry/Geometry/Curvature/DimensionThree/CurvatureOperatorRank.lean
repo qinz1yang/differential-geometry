@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import DifferentialGeometry.Analysis.Matrix.Rank
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Analysis.Matrix.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

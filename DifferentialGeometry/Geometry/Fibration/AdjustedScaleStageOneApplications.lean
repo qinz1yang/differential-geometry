@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.AdjustedScaleBlendApplications
-import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOne
+module
+
+public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleBlendApplications
+public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOne
+
+@[expose] public section
 
 set_option autoImplicit false
 

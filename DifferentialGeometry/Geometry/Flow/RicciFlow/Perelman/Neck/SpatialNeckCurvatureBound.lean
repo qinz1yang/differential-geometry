@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.HighCurvatureModelWitnesses
-import DifferentialGeometry.Geometry.Neck.SpatialNormalization
-import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
-import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
+public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

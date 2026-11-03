@@ -1,20 +1,19 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.Topology.VectorBundle.FiniteDimensional
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.Dual
-import DifferentialGeometry.Geometry.Bundle.Equiv
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
-import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
-import DifferentialGeometry.Analysis.Multilinear.PredualBasis
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.Topology.VectorBundle.FiniteDimensional
+public import DifferentialGeometry.Geometry.Bundle.Dual
+public import DifferentialGeometry.Geometry.Bundle.Equiv
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
+public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 
@@ -85,7 +84,7 @@ theorem basisElem_eq_tensorOfDualLinearForms {d : ℕ}
     ContinuousMultilinearMap.compContinuousLinearMap_apply,
     ContinuousMultilinearMap.mkPiRing_apply]
 
-private noncomputable def dualMultilinearInverse (r : ℕ)
+noncomputable def dualMultilinearInverse (r : ℕ)
     (Ψ : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜) :
     haveI : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) :=
       continuousMultilinearMap_finiteDimensional r
@@ -381,14 +380,14 @@ noncomputable instance dualBundleSmoothVectorBundle (r : ℕ) :
 
 end smooth
 
-private theorem dualBundleFiber_type_eq (r : ℕ) (x : B) :
+theorem dualBundleFiber_type_eq (r : ℕ) (x : B) :
     (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) =
     (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => E x) 𝕜 →L[𝕜] 𝕜) := by
   unfold Bundle.continuousMultilinearMap
   congr 1
   exact topology_eq (𝕜 := 𝕜) (F := F) (E := E) _ x
 
-private def dualBundleFiber_normedInstances (r : ℕ) (x : B) :
+def dualBundleFiber_normedInstances (r : ℕ) (x : B) :
     Σ' (ng : NormedAddCommGroup
           (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜)),
       @NormedSpace 𝕜

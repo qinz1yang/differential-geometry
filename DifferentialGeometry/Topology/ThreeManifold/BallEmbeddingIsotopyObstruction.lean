@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SupportedIsotopy
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SupportedIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

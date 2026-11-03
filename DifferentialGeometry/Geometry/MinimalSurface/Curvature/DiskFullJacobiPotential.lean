@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
-import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

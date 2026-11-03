@@ -1,12 +1,17 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.MetricSpace.Completion
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.MetricSpace.Completion
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 open Set
 

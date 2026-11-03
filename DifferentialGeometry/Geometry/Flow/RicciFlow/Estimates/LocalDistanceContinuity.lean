@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalDistance
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

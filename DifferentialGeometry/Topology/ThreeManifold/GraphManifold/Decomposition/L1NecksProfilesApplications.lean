@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfiles
-import DifferentialGeometry.Analysis.Calculus.SmoothMonotoneInterpolation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfiles
+public import DifferentialGeometry.Analysis.Calculus.SmoothMonotoneInterpolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

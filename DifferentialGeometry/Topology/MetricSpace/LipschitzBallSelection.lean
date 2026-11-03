@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

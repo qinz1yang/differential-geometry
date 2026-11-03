@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesWithGeometricExports
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryToriRimProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

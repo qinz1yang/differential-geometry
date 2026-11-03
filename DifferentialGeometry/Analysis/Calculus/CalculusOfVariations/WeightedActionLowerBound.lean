@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import DifferentialGeometry.Analysis.Integration.Integral.Comparison
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Analysis.Integration.Integral.Comparison
+
+@[expose] public section
 
 noncomputable section
 

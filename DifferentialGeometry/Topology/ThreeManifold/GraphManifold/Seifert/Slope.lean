@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

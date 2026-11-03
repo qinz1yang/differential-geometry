@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
+
+@[expose] public section
 
 open Set
 

@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.CompactEmbeddingComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRay
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.CompactEmbeddingComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRay
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+
+@[expose] public section
 
 open Set Topology
 

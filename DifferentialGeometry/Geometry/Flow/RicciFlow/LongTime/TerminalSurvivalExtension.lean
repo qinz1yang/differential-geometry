@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowPrefixTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPrefixRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDepthExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabTraceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowPrefixTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPrefixRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabTraceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
+
+@[expose] public section
 
 set_option autoImplicit false
 

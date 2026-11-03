@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Lean.Elab.Tactic.Omega
-import DifferentialGeometry.Analysis.Calculus.RadialReparametrization
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Lean.Elab.Tactic.Omega
+public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization
+
+@[expose] public section
 
 set_option autoImplicit false
 

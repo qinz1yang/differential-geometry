@@ -1,4 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 
@@ -226,14 +240,14 @@ def sum (X Y : ClosedOrientedManifold.{u} n) : ClosedOrientedManifold.{u} n wher
 
 variable {X Y : ClosedOrientedManifold.{u} n}
 
-private noncomputable def sumInlRetract (x : X.Carrier) :
+noncomputable def sumInlRetract (x : X.Carrier) :
     X.Carrier ⊕ Y.Carrier → X.Carrier := Sum.elim id fun _ => x
 
 private theorem continuous_sumInlRetract (x : X.Carrier) :
     Continuous (sumInlRetract (X := X) (Y := Y) x) :=
   continuous_sum_dom.2 ⟨continuous_id, continuous_const⟩
 
-private theorem componentSet_sum_subset_range_inl (x : X.Carrier) :
+theorem componentSet_sum_subset_range_inl (x : X.Carrier) :
     componentSet (sum X Y) (ConnectedComponents.mk (Sum.inl x)) ⊆
       Set.range (@Sum.inl X.Carrier Y.Carrier) := by
   intro z hz
@@ -247,13 +261,13 @@ private theorem componentSet_sum_subset_range_inl (x : X.Carrier) :
     (isClopen_range_inl (X := X.Carrier) (Y := Y.Carrier))
     ⟨Sum.inl x, mem_connectedComponent, ⟨x, rfl⟩⟩ hz1
 
-private theorem sumInlRetract_inl (x : X.Carrier) (z : X.Carrier ⊕ Y.Carrier)
+theorem sumInlRetract_inl (x : X.Carrier) (z : X.Carrier ⊕ Y.Carrier)
     (hz : z ∈ Set.range (@Sum.inl X.Carrier Y.Carrier)) :
     Sum.inl (sumInlRetract (X := X) (Y := Y) x z) = z := by
   obtain ⟨y, rfl⟩ := hz
   rfl
 
-private theorem sumInlRetract_mem (x : X.Carrier)
+theorem sumInlRetract_mem (x : X.Carrier)
     (p : ↥((sum X Y).componentOpen (ConnectedComponents.mk (Sum.inl x)))) :
     sumInlRetract (X := X) (Y := Y) x p.1 ∈ componentSet X (ConnectedComponents.mk x) := by
   have hp : ConnectedComponents.mk p.1 =
@@ -266,7 +280,7 @@ private theorem sumInlRetract_mem (x : X.Carrier)
   have hx0 : sumInlRetract (X := X) (Y := Y) x (Sum.inl x) = x := rfl
   rwa [hx0] at h'
 
-private theorem sumInlRetract_sum_inl_mem (x : X.Carrier)
+theorem sumInlRetract_sum_inl_mem (x : X.Carrier)
     (q : ↥(X.componentOpen (ConnectedComponents.mk x))) :
     (Sum.inl (q : X.Carrier) : X.Carrier ⊕ Y.Carrier) ∈
       componentSet (sum X Y) (ConnectedComponents.mk (Sum.inl x)) := by
@@ -402,14 +416,14 @@ noncomputable def sumComponentInlOrientedDiffeomorph (x : X.Carrier) :
       (X.component (ConnectedComponents.mk x)).toClosedOrientedManifold :=
   ⟨sumComponentInl x, sumComponentInl_preservesOrientation x⟩
 
-private noncomputable def sumInrRetract (y : Y.Carrier) :
+noncomputable def sumInrRetract (y : Y.Carrier) :
     X.Carrier ⊕ Y.Carrier → Y.Carrier := Sum.elim (fun _ => y) id
 
 private theorem continuous_sumInrRetract (y : Y.Carrier) :
     Continuous (sumInrRetract (X := X) (Y := Y) y) :=
   continuous_sum_dom.2 ⟨continuous_const, continuous_id⟩
 
-private theorem componentSet_sum_subset_range_inr (y : Y.Carrier) :
+theorem componentSet_sum_subset_range_inr (y : Y.Carrier) :
     componentSet (sum X Y) (ConnectedComponents.mk (Sum.inr y)) ⊆
       Set.range (@Sum.inr X.Carrier Y.Carrier) := by
   intro z hz
@@ -423,13 +437,13 @@ private theorem componentSet_sum_subset_range_inr (y : Y.Carrier) :
     (isClopen_range_inr (X := X.Carrier) (Y := Y.Carrier))
     ⟨Sum.inr y, mem_connectedComponent, ⟨y, rfl⟩⟩ hz1
 
-private theorem sumInrRetract_inr (y : Y.Carrier) (z : X.Carrier ⊕ Y.Carrier)
+theorem sumInrRetract_inr (y : Y.Carrier) (z : X.Carrier ⊕ Y.Carrier)
     (hz : z ∈ Set.range (@Sum.inr X.Carrier Y.Carrier)) :
     Sum.inr (sumInrRetract (X := X) (Y := Y) y z) = z := by
   obtain ⟨w, rfl⟩ := hz
   rfl
 
-private theorem sumInrRetract_mem (y : Y.Carrier)
+theorem sumInrRetract_mem (y : Y.Carrier)
     (p : ↥((sum X Y).componentOpen (ConnectedComponents.mk (Sum.inr y)))) :
     sumInrRetract (X := X) (Y := Y) y p.1 ∈ componentSet Y (ConnectedComponents.mk y) := by
   have hp : ConnectedComponents.mk p.1 =
@@ -442,7 +456,7 @@ private theorem sumInrRetract_mem (y : Y.Carrier)
   have hy0 : sumInrRetract (X := X) (Y := Y) y (Sum.inr y) = y := rfl
   rwa [hy0] at h'
 
-private theorem sumInrRetract_sum_inr_mem (y : Y.Carrier)
+theorem sumInrRetract_sum_inr_mem (y : Y.Carrier)
     (q : ↥(Y.componentOpen (ConnectedComponents.mk y))) :
     (Sum.inr (q : Y.Carrier) : X.Carrier ⊕ Y.Carrier) ∈
       componentSet (sum X Y) (ConnectedComponents.mk (Sum.inr y)) := by

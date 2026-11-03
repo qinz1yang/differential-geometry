@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
+
+@[expose] public section
 
 noncomputable section
 

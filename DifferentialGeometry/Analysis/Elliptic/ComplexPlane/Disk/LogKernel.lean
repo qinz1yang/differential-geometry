@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Complex.RealDeriv
-import DifferentialGeometry.Analysis.Calculus.LogNorm
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Complex.RealDeriv
+public import DifferentialGeometry.Analysis.Calculus.LogNorm
+
+@[expose] public section
 
 noncomputable section
 

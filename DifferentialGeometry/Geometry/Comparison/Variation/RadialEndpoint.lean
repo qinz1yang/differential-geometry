@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
-import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
-import DifferentialGeometry.Geometry.Comparison.Variation.RadialIndex
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
+public import DifferentialGeometry.Geometry.Comparison.Variation.RadialIndex
+
+@[expose] public section
 
 set_option autoImplicit false
 

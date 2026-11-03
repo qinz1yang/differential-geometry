@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
-import DifferentialGeometry.Topology.Manifold.LinearChartSurjectivity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
+public import DifferentialGeometry.Topology.Manifold.LinearChartSurjectivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

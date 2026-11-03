@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRadialBlend
-import DifferentialGeometry.Analysis.Calculus.DefiningFunction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRadialBlend
+public import DifferentialGeometry.Analysis.Calculus.DefiningFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

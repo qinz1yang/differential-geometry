@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.MetricDerivative
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.MetricDerivative
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+
+@[expose] public section
 
 set_option autoImplicit false
 

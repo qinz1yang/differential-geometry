@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

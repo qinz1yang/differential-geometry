@@ -3,16 +3,52 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap
@@ -22,7 +58,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 private theorem stdTriangleLoop_endpoints : stdTriangleLoop 0 = stdTriangleLoop 1 := by
   norm_num [stdTriangleLoop]
 
-private noncomputable def triangleCircleMap : loopCircle → (Fin 3 → ℝ) :=
+noncomputable def triangleCircleMap : loopCircle → (Fin 3 → ℝ) :=
   AddCircle.liftIco (1 : ℝ) 0 stdTriangleLoop
 
 private theorem triangleCircleMap_coe {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -35,17 +71,17 @@ private theorem triangleCircleMap_coe {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
       stdTriangleLoop_endpoints
   · exact AddCircle.liftIco_coe_apply ⟨ht.1, by simpa using lt_of_le_of_ne ht.2 ht1⟩
 
-private theorem triangleCircleMap_continuous : Continuous triangleCircleMap :=
+theorem triangleCircleMap_continuous : Continuous triangleCircleMap :=
   AddCircle.liftIco_continuous (by simpa using stdTriangleLoop_endpoints)
     (by simpa using continuous_stdTriangleLoop.continuousOn)
 
-private theorem triangleCircleMap_mem (x : loopCircle) :
+theorem triangleCircleMap_mem (x : loopCircle) :
     triangleCircleMap x ∈ stdSimplexBoundary 2 := by
   have hx := (AddCircle.equivIco (1 : ℝ) 0 x).2
   apply stdTriangleLoop_image.subset
   exact ⟨_, ⟨hx.1, by simpa using hx.2.le⟩, rfl⟩
 
-private theorem triangleCircleMap_bijective :
+theorem triangleCircleMap_bijective :
     Function.Bijective (fun x : loopCircle =>
       (⟨triangleCircleMap x, triangleCircleMap_mem x⟩ : stdSimplexBoundary 2)) := by
   refine ⟨?_, ?_⟩

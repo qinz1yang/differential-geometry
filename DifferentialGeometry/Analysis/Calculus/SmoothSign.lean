@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

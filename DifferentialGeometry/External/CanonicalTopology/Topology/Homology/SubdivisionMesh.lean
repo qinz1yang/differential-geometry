@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.MeshBoundary
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.MeshBoundary
+
+@[expose] public section
 
 /-! # Geometric mesh shrinking for the original affine subdivision -/
 

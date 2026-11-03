@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.EndpointDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+public import DifferentialGeometry.Analysis.Calculus.EndpointDerivative
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

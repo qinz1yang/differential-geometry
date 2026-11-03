@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+
+@[expose] public section
 
 noncomputable section
 

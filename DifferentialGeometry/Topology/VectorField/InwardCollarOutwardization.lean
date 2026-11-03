@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.InwardCollarNormalization
+module
+
+public import DifferentialGeometry.Topology.VectorField.InwardCollarNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

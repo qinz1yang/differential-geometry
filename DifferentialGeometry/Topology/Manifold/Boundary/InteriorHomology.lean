@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarInward
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarInward
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
+
+@[expose] public section
 
 open Set Topology TopologicalSpace
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

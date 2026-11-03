@@ -1,15 +1,16 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Complex.StrictRadius
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundaryArc
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TwoMapGermClosure
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchExclusion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseScalarContinuation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskSplice
-import DifferentialGeometry.Topology.Maps.ProperRelationFactor
-import DifferentialGeometry.Topology.Maps.PuncturedCompactFactor
-import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
+module
+
+public import DifferentialGeometry.Analysis.Complex.StrictRadius
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Topology.Order.LiminfSum
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

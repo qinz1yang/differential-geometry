@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,14 +17,12 @@ open scoped Manifold ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-open private RetainedCoreHistory.volume_lower_bound_of_stage_index
-  RetainedCoreHistory.rm_bound_of_stage_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (volume_lower_bound_of_stage_index rm_bound_of_stage_eq)
 
 namespace RetainedCoreHistory
 variable (H : RetainedCoreHistory.{u})
 
-private def incomingBackwardNeck_restrict
+def incomingBackwardNeck_restrict
     (a : Icc (0 : ℝ) H.horizon) {i : Fin (H.restrict a).eventCount}
     {δ r : ℝ} {m : ℕ}
     {neck : NormalizedNeck ((H.restrict a).toHistory.event i).terminal.metric δ m}

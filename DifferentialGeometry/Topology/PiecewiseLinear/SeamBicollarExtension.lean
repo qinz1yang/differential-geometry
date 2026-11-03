@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionGerm
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionGerm
+
+@[expose] public section
 
 open Set
 

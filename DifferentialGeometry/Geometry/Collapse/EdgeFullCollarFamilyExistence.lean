@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

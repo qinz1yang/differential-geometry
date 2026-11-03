@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphEdgeGroup
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
-import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphEdgeGroup
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

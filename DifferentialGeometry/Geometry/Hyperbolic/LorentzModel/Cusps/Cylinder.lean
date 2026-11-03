@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Truncation
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Quotient
-import DifferentialGeometry.Topology.GroupAction.Quotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Truncation
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Quotient
+public import DifferentialGeometry.Topology.GroupAction.Quotient
+
+@[expose] public section
 
 noncomputable section
 

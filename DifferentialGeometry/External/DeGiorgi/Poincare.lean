@@ -1,7 +1,18 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.Common
-import DifferentialGeometry.External.DeGiorgi.WholeSpaceSobolev
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Common
+public import DifferentialGeometry.External.DeGiorgi.WholeSpaceSobolev
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+public import Mathlib.MeasureTheory.Measure.RegularityCompacts
+public import Mathlib.MeasureTheory.Order.Group.Lattice
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 noncomputable section
 

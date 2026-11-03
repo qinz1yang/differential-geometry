@@ -2,11 +2,15 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Order.Ring.Star
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
-import Mathlib.Analysis.Complex.Trigonometric
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
 

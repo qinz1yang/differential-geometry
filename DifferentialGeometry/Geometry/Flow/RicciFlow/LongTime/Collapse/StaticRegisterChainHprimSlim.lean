@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimSlim
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimEndFacePointCriterion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHprim
+
+@[expose] public section
 
 set_option autoImplicit false
 

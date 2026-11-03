@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Basic
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.CauchySchwarz
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Lowering
-import DifferentialGeometry.Analysis.InnerProductSpace.CauchySchwarz
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Lowering
+public import DifferentialGeometry.Analysis.InnerProductSpace.CauchySchwarz
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 

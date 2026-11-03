@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.SubcriticalSmallTime
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.SubcriticalSmallTime
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature

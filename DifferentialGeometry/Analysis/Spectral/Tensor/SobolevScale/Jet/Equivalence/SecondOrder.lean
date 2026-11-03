@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.NormEquivalence
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.NormEquivalence
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
-import DifferentialGeometry.Geometry.Fibration.EdgeSlimComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
+public import DifferentialGeometry.Geometry.Fibration.EdgeSlimComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.JetNormEquivalence
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.JetNormEquivalence
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import Mathlib.Algebra.Order.Star.Real
+public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

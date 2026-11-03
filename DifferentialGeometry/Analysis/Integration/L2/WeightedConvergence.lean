@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import Mathlib.Analysis.Normed.Group.Tannery
+
+@[expose] public section
 
 open Filter
 open scoped Topology

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.Hessian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.Trivial
-import DifferentialGeometry.Analysis.Calculus.CompactInnerProduct
+module
+
+public import DifferentialGeometry.Geometry.Connection.Hessian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.Trivial
+public import DifferentialGeometry.Analysis.Calculus.CompactInnerProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

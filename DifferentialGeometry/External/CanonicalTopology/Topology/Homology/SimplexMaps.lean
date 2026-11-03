@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+
+@[expose] public section
 
 /-! # The original image simplices and coefficient-one chain maps -/
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.HingeModel
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HingeModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

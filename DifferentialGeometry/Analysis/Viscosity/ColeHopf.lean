@@ -1,6 +1,10 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.BigOperators.Field
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Logarithm
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Algebra.BigOperators.Field
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Logarithm
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

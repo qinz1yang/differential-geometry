@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.C1Gluing
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.C1Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

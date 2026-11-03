@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
+
+@[expose] public section
 
 set_option autoImplicit false
 

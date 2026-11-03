@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +16,7 @@ open Bundle Manifold
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff _root_.Topology
 
-private local instance cylinderAxialSphereDimension :
+local instance cylinderAxialSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def cylinderAxialScale (c : ℝ) (hc : c ≠ 0) :

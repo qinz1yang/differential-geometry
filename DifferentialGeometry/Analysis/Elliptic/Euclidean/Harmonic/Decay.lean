@@ -1,10 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicDecay
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicDecay
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory InnerProductSpace

@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
+module
+
+public import DifferentialGeometry.Topology.ConnectedSum.FiniteFundamentalGroup
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+
+@[expose] public section
 
 set_option autoImplicit false
 

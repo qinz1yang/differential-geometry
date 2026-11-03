@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

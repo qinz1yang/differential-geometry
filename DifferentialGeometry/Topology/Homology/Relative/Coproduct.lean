@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Algebra.CokernelCoproduct
-import DifferentialGeometry.Topology.Homology.Coproduct
-import DifferentialGeometry.Topology.Homology.Relative.Map
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.CokernelCoproduct
+public import DifferentialGeometry.Topology.Homology.Coproduct
+public import DifferentialGeometry.Topology.Homology.Relative.Map
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set Topology
 namespace DifferentialGeometry.Homology
 universe u
 variable {ι : Type u} (X : ι → TopCat.{u}) (s : ∀ i, Set (X i))
-private def sigmaSubspaceHomeomorph : (Σ i, s i) ≃ₜ {x : Σ i, X i // x.2 ∈ s x.1} where
+def sigmaSubspaceHomeomorph : (Σ i, s i) ≃ₜ {x : Σ i, X i // x.2 ∈ s x.1} where
   toFun x := ⟨⟨x.1,x.2.val⟩,x.2.property⟩
   invFun x := ⟨x.1.1,⟨x.1.2,x.property⟩⟩
   left_inv _ := rfl
@@ -25,7 +29,7 @@ private def sigmaSubspaceHomeomorph : (Σ i, s i) ≃ₜ {x : Σ i, X i // x.2 �
     exact h.continuous_iff.mpr continuous_subtype_val
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
-private def subspaceSigmaCofan : Cofan (fun i =>
+def subspaceSigmaCofan : Cofan (fun i =>
     ((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).obj (TopCat.of (s i))) :=
   Cofan.mk (((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).obj
     (TopCat.of {x : Σ i, X i | x.2 ∈ s x.1}))
@@ -33,7 +37,7 @@ private def subspaceSigmaCofan : Cofan (fun i =>
       (relativeSubspaceMap (X := X i) (Y := TopCat.of (Σ i, X i)) (TopCat.sigmaι X i) (s := s i)
         (t := {x : Σ i, X i | x.2 ∈ s x.1}) (fun _ hx => hx)))
 
-private def subspaceSigmaCofanIsColimit : IsColimit (subspaceSigmaCofan X s R) := by
+def subspaceSigmaCofanIsColimit : IsColimit (subspaceSigmaCofan X s R) := by
   let e := ((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).mapIso
     (TopCat.isoOfHomeo (X := TopCat.of (Σ i, s i)) (Y := TopCat.of {x : Σ i, X i | x.2 ∈ s x.1}) (sigmaSubspaceHomeomorph X s))
   apply IsColimit.ofIsoColimit (singularChainSigmaCofanIsColimit (fun i => TopCat.of (s i)) R)

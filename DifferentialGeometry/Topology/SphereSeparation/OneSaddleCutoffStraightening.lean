@@ -1,15 +1,19 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.ParabolicCompression
-import DifferentialGeometry.Topology.Compactness.BoundaryCollar
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseReparametrization
-import DifferentialGeometry.Topology.Morse.GraphReplacement
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffGraph
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleGraphNeighborhood
-import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
-import DifferentialGeometry.Topology.PlanarJordan.SaddleCutoffIsotopy
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapGraphNeighborhood
-import DifferentialGeometry.Topology.SphereSeparation.OneSaddleClosingArcFamily
-import DifferentialGeometry.Topology.SphereSeparation.SaddleCutoffCollar
-import DifferentialGeometry.Topology.SphereSeparation.SaddleCutoffRegion
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.ParabolicCompression
+public import DifferentialGeometry.Topology.Compactness.BoundaryCollar
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseReparametrization
+public import DifferentialGeometry.Topology.Morse.GraphReplacement
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffGraph
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleGraphNeighborhood
+public import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
+public import DifferentialGeometry.Topology.PlanarJordan.SaddleCutoffIsotopy
+public import DifferentialGeometry.Topology.SphereSeparation.OneSaddleClosingArcFamily
+public import DifferentialGeometry.Topology.SphereSeparation.SaddleCutoffCollar
+public import DifferentialGeometry.Topology.SphereSeparation.SaddleCutoffRegion
+public import DifferentialGeometry.Topology.Embedding.ParaboloidCap
+
+@[expose] public section
 
 open Set Metric Manifold
 open Schoenflies (Plane IsCutPair)
@@ -1723,31 +1727,31 @@ private theorem saddleBandLevelCurve_subset_height_projection_of_graph
   exact ⟨β (saddleBandLevelCurve s t σ u), congrArg Prod.snd hpoint,
     congrArg Prod.fst hpoint⟩
 
-private abbrev saddleCutoffHalfBand (s h v₀ σ εcut j : ℝ) : Set (ℝ × ℝ) :=
+abbrev saddleCutoffHalfBand (s h v₀ σ εcut j : ℝ) : Set (ℝ × ℝ) :=
   ({z : ℝ × ℝ | |z.1| ≤ 5 * h / 8 ∧ -v₀ ≤ σ * z.2 ∧
   -εcut / 2 ≤ (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 - s ∧
   (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 - s ≤ j})
 
-private noncomputable abbrev saddleCutoffModelMap (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
+noncomputable abbrev saddleCutoffModelMap (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
     (T : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ)) (c s : ℝ) : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
   (fun z : ℝ × ℝ =>
   (B.symm (T (B z, c + (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2)).1,
     (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 - s))
 
-private noncomputable abbrev saddleCutoffSource (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
+noncomputable abbrev saddleCutoffSource (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
     (T : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ)) (G : ℝ → Plane ≃ₘ[ℝ] Plane)
     (c s t₀ r h v₀ σ εcut j : ℝ) : Set (Plane × ℝ) :=
   (((fun q : (ℝ × ℝ) × ℝ => (B q.1, q.2)) '' ((saddleCutoffModelMap B T c s) '' (saddleCutoffHalfBand s h v₀ σ εcut j))) ∪
   (G (c + s + t₀) '' sphere 0 r \ B ''
     (saddleBandLevelCurve s t₀ σ '' Ioo (-(5 * h / 8)) (5 * h / 8))) ×ˢ Icc (-εcut / 2) j)
 
-private noncomputable abbrev saddleCutoffUpperCap (D : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ))
+noncomputable abbrev saddleCutoffUpperCap (D : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ))
     (T : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ)) (G : ℝ → Plane ≃ₘ[ℝ] Plane)
     (c s t₀ r j b m : ℝ) : Set (Plane × ℝ) :=
   ((G (c + s + t₀) '' sphere 0 r) ×ˢ Icc (c + s + j) b ∪
   (D.trans T) '' {q : Plane × ℝ | b ≤ q.2 ∧ q.2 = m - ‖q.1‖ ^ 2 / 2})
 
-private noncomputable abbrev saddleCutoffSurfacePatch (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
+noncomputable abbrev saddleCutoffSurfacePatch (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
     (D : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ)) (T : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ))
     (G : ℝ → Plane ≃ₘ[ℝ] Plane) (c s t₀ r h v₀ σ εcut j b m : ℝ) : Set (Plane × ℝ) :=
   ((fun q : Plane × ℝ => (q.1, c + s + q.2)) '' (saddleCutoffSource B T G c s t₀ r h v₀ σ εcut j) ∪ (saddleCutoffUpperCap D T G c s t₀ r j b m))

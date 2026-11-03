@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Integrability
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Integrability
+
+@[expose] public section
 
 noncomputable section
 

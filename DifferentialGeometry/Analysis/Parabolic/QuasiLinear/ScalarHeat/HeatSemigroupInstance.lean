@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
-import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Continuity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Continuity
+
+@[expose] public section
 
 noncomputable section
 

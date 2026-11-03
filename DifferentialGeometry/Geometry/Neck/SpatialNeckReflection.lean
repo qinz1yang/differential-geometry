@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
-import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
-import DifferentialGeometry.Geometry.Neck.SpatialNeck
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+module
+
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,21 +21,21 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 private local instance reflectionSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private def neckReflectionMap (epsilon : ℝ) (x : spatialNeckBuffer epsilon) :
+def neckReflectionMap (epsilon : ℝ) (x : spatialNeckBuffer epsilon) :
     spatialNeckBuffer epsilon :=
   ⟨cylinderAxialScale (-1) (by norm_num) x.val, by
     obtain ⟨hlo, hhi⟩ := x.property
     change -epsilon⁻¹ - 1 < -1 * x.val.2 ∧ -1 * x.val.2 < epsilon⁻¹ + 1
     constructor <;> linarith⟩
 
-private theorem neckReflectionMap_involutive (epsilon : ℝ) :
+theorem neckReflectionMap_involutive (epsilon : ℝ) :
     Function.Involutive (neckReflectionMap epsilon) := by
   intro x
   apply Subtype.ext
   change (x.val.1, -1 * (-1 * x.val.2)) = x.val
   simp only [neg_one_mul, neg_neg, Prod.mk.eta]
 
-private theorem neckReflectionMap_smooth (epsilon : ℝ) :
+theorem neckReflectionMap_smooth (epsilon : ℝ) :
     ContMDiff SpatialNeckCylinderModel SpatialNeckCylinderModel ∞
       (neckReflectionMap epsilon) := by
   apply (ContMDiff.subtypeVal_comp_iff (spatialNeckBuffer epsilon) _).mp

@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+
+@[expose] public section
 
 noncomputable section
 

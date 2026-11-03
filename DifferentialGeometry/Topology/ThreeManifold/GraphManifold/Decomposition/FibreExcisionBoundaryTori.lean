@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionWithBoundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.TubeExcision
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.TubeExcision
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

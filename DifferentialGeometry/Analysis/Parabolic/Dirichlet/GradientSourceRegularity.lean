@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceExpansion
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceExpansion
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -232,7 +236,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance GradientSourceRegularity.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem exists_local_spatial_weak_jet

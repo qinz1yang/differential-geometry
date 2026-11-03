@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+
+@[expose] public section
 
 set_option autoImplicit false
 

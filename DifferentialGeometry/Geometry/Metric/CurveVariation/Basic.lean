@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Topology.EMetricSpace.Variation
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Topology.EMetricSpace.Variation
+
+@[expose] public section
 
 noncomputable section
 

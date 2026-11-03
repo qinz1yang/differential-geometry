@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
-import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
-import DifferentialGeometry.Geometry.Comparison.UniformImageCube
-import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
+public import DifferentialGeometry.Geometry.Comparison.UniformImageCube
+public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

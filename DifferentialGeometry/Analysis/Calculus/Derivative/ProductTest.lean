@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 theorem HasCompactSupport.comp_prodMk_right
     {T E A : Type*} [TopologicalSpace T] [TopologicalSpace E] [Zero A]

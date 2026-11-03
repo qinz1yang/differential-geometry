@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Topology.Ehresmann.BundleOverArc
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.Ehresmann.BundleOverArc
+
+@[expose] public section
 
 set_option autoImplicit false
 

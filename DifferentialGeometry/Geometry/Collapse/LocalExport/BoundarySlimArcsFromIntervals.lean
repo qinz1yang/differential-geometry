@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFaces
-import DifferentialGeometry.Topology.Manifold.OneManifold.LineCompactOneDomain
-import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFaces
+public import DifferentialGeometry.Topology.Manifold.OneManifold.LineCompactOneDomain
+public import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

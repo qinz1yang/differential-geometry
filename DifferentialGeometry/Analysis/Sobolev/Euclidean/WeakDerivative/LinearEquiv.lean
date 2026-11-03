@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Dynamics.Ergodic.MeasurePreserving
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Dynamics.Ergodic.MeasurePreserving
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+@[expose] public section
 
 noncomputable section
 

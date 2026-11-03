@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import DifferentialGeometry.Analysis.Calculus.HolderTaylor
-import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
+
+@[expose] public section
 
 noncomputable section
 

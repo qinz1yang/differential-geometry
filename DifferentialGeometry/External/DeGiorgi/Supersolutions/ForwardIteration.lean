@@ -1,5 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.ForwardIteration.Iteration
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.ForwardIteration.Iteration
+
+@[expose] public section
 
 /-!
 # Supersolutions Forward Iteration

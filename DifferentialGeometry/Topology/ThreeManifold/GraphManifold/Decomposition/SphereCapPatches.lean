@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapOffBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapSeam
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapOffBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapSeam
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -81,7 +85,7 @@ def sphereCapPatchModel (a : B.SphereCapPatchIndex) :
     | inl i => exact 𝓡∂ 3
     | inr i => exact sphereSignedCollarModel
 
-private theorem sphereCapBallOpen_nonempty : Nonempty sphereCapBallOpen := by
+theorem sphereCapBallOpen_nonempty : Nonempty sphereCapBallOpen := by
   refine ⟨⟨⟨0, by simp⟩, ?_⟩⟩
   change ‖(0 : EuclideanSpace ℝ (Fin 3))‖ < 1
   simp

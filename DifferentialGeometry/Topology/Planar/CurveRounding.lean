@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
-import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
-import DifferentialGeometry.Topology.Planar.InscribedPolygon
-import DifferentialGeometry.Analysis.Calculus.Periodic.ChordSeparation
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
+public import DifferentialGeometry.Topology.Planar.InscribedPolygon
+
+@[expose] public section
 
 open Set
 open scoped ContDiff NNReal

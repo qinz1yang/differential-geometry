@@ -1,9 +1,14 @@
-import Mathlib.Topology.Homotopy.Product
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceEnds
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-import DifferentialGeometry.Topology.Covering.CompactLift
-import DifferentialGeometry.Topology.Covering.DeckMonodromy
+module
+
+public import Mathlib.Topology.Homotopy.Product
+public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
+public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceEnds
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
+public import DifferentialGeometry.Topology.Covering.CompactLift
+public import DifferentialGeometry.Topology.Covering.DeckMonodromy
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 

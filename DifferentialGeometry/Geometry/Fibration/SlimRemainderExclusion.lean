@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
+
+@[expose] public section
 
 noncomputable section
 
@@ -42,8 +43,9 @@ theorem slim_far_of_relint
     (hq : q ∈ M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Msl : Set M₁)) {k : X}
     (hk : k ∈ L.slim.centres) (hd : dist q k < 9 * Δ * ρ k) :
     10 * Δ ≤ |(L.slim.centre k hk).coord q| := by
-  obtain ⟨-, hΔ1, -⟩ := C.toChain.std
   have hrk := hρ k
+  have hΔ0 : 0 < Δ := (mul_pos_iff_of_pos_right hrk).mp (by
+    nlinarith [dist_nonneg (x := q) (y := k)])
   by_contra hlt
   push Not at hlt
   apply hq.2

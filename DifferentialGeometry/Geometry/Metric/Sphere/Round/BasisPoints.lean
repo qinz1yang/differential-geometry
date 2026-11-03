@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +23,7 @@ variable {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)]
       (fun x : sphere (0 : A) 1 => TangentSpace (𝓡 n) x) :=
   ⟨(roundMetric (E := A) (n := n)).toRiemannianMetric⟩
 
-private instance sphereModel_neZero [NeZero n] :
+instance BasisPoints.sphereModel_neZero [NeZero n] :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
   rw [finrank_euclideanSpace_fin]
   infer_instance

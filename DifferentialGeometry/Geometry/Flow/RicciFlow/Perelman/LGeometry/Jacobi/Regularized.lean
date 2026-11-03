@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeDifference
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Transport.BackwardConnection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeDifference
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Transport.BackwardConnection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -1970,7 +1974,7 @@ theorem lRegularizedEnergy_deriv
   dsimp only [q, A, P, N]
   ring
 
-private noncomputable def lCovLast2
+noncomputable def lCovLast2
     {x : M} (B : Tensor0SSpace 2 I x)
     (X : TangentSpace I x) : Module.Dual Real (TangentSpace I x) :=
   cotangentToDual (I := I)
@@ -1986,7 +1990,7 @@ private theorem lCovLast2_apply
   rw [lCovLast2, cotangentToDual_apply, tensor0S_curry_one_apply]
   rfl
 
-private noncomputable def lCovLast3
+noncomputable def lCovLast3
     {x : M} (C : Tensor0SSpace 3 I x)
     (X Y : TangentSpace I x) : Module.Dual Real (TangentSpace I x) :=
   lCovLast2 (I := I)
@@ -2004,7 +2008,7 @@ private theorem lCovLast3_apply
   funext i
   fin_cases i <;> rfl
 
-private noncomputable def lCovLast4
+noncomputable def lCovLast4
     {x : M} (R : Tensor0SSpace 4 I x)
     (X Y Z : TangentSpace I x) : Module.Dual Real (TangentSpace I x) :=
   lCovLast3 (I := I)
@@ -2022,7 +2026,7 @@ private theorem lCovLast4_apply
   funext i
   fin_cases i <;> rfl
 
-private noncomputable def lCovFirst3
+noncomputable def lCovFirst3
     {x : M} (N : Tensor0SSpace 3 I x)
     (A Y : TangentSpace I x) : Module.Dual Real (TangentSpace I x) :=
   lCovLast3 (I := I)
@@ -2091,7 +2095,7 @@ noncomputable def lRegularizedJacobiForce
   metricSharp (I := I) (S.base.metric (T - s ^ 2)) x
     (lRegularizedJacobiCov S T s x Y A P)
 
-private noncomputable def lFix2LM
+noncomputable def lFix2LM
     {x : M} (X : TangentSpace I x) :
     Tensor0SSpace 2 I x →ₗ[Real] Module.Dual Real (TangentSpace I x) :=
   { toFun := fun B ↦ lCovLast2 (I := I) B X
@@ -2106,7 +2110,7 @@ private noncomputable def lFix2LM
         LinearMap.smul_apply, smul_eq_mul]
       simp }
 
-private noncomputable def lFix3LM
+noncomputable def lFix3LM
     {x : M} (X Y : TangentSpace I x) :
     Tensor0SSpace 3 I x →ₗ[Real] Module.Dual Real (TangentSpace I x) :=
   { toFun := fun C ↦ lCovLast3 (I := I) C X Y
@@ -2121,7 +2125,7 @@ private noncomputable def lFix3LM
         LinearMap.smul_apply, smul_eq_mul]
       simp }
 
-private noncomputable def lRegularizedJacobiCovLM
+noncomputable def lRegularizedJacobiCovLM
     (S : SolutionOn (I := I) (M := M) D) (T s : Real) (x : M)
     (A : TangentSpace I x) :
     (TangentSpace I x × TangentSpace I x) →ₗ[Real]

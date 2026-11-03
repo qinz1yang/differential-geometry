@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
+
+@[expose] public section
 
 open Set Topology
 

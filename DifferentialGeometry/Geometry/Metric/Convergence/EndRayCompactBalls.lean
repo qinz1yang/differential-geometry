@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BasepointDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactSubradius
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BasepointDistance
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactSubradius
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +26,7 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance Pullback.instMeasurableSpace_differentialGeometry_2 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_pullback

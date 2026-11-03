@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SphereStabilityRadius
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SphereStabilityRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

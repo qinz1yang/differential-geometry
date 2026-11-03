@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneAffine
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
-import DifferentialGeometry.Analysis.Calculus.Contraction
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneAffine
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
+public import DifferentialGeometry.Analysis.Calculus.Contraction
+
+@[expose] public section
 
 noncomputable section
 

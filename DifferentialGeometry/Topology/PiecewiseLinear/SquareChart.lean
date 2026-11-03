@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.RectangleArcPair
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionPlacementArcs
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.RectangleArcPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionPlacementArcs
+
+@[expose] public section
 
 open Set Topology
 

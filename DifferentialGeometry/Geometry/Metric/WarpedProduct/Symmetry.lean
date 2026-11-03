@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product.VerticalCoefficient
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Product.VerticalCoefficient
+public import DifferentialGeometry.Geometry.Metric.ProductSlice
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+
+@[expose] public section
 
 section
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.FlatPrime
-import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.PrimeOfIrreducible
+module
+
+public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.PrimeOfIrreducible
+
+@[expose] public section
 
 set_option autoImplicit false
 

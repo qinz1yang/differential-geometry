@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

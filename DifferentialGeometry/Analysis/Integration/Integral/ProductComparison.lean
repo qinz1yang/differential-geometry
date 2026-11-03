@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace MeasureTheory
 

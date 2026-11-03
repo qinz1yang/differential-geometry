@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfComparisonAndEventTransport
-import DifferentialGeometry.Geometry.Metric.Family.WindowComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfComparisonAndEventTransport
+public import DifferentialGeometry.Geometry.Metric.Family.WindowComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

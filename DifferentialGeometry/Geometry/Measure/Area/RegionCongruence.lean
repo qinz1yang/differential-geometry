@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Manifold
+
+@[expose] public section
 
 noncomputable section
 

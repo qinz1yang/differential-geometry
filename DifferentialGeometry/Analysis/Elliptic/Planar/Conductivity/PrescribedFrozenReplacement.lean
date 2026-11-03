@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenReplacement
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenReplacement
+
+@[expose] public section
 
 noncomputable section
 

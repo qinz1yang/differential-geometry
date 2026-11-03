@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSourceHeadline
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.CommutatorRegularity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSourceHeadline
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.CommutatorRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

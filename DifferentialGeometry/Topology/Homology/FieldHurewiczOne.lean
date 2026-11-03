@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import DifferentialGeometry.Topology.Homology.FieldCycles
-import DifferentialGeometry.Topology.Homology.PathHomotopy
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import DifferentialGeometry.Topology.Homology.FieldCycles
+public import DifferentialGeometry.Topology.Homology.PathHomotopy
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

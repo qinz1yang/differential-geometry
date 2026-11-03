@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
-import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

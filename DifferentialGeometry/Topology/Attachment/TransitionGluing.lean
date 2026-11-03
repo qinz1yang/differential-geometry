@@ -1,8 +1,18 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.Gluing
-import Mathlib.Topology.Bases
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Bases
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 section
 
@@ -272,7 +282,7 @@ namespace TopCat.GlueData
 variable (D : TopCat.GlueData.{u}) {X : Type v} [TopologicalSpace X]
     (f : ∀ i, D.U i → X)
 
-private def unionMap (z : D.toGlueData.glued) : X :=
+def unionMap (z : D.toGlueData.glued) : X :=
   f (D.ι_jointly_surjective z).choose (D.ι_jointly_surjective z).choose_spec.choose
 
 variable (hrel : ∀ i j x y, f i x = f j y ↔ D.Rel ⟨i, x⟩ ⟨j, y⟩)
@@ -287,7 +297,7 @@ private theorem unionMap_ι (i : D.J) (x : D.U i) :
     (D.ι_jointly_surjective (D.toGlueData.ι i x)).choose_spec.choose_spec
 
 omit [TopologicalSpace X] in
-private theorem range_unionMap : Set.range (D.unionMap f) = ⋃ i, Set.range (f i) := by
+theorem range_unionMap : Set.range (D.unionMap f) = ⋃ i, Set.range (f i) := by
   ext x
   constructor
   · rintro ⟨z, rfl⟩
@@ -299,7 +309,7 @@ private theorem range_unionMap : Set.range (D.unionMap f) = ⋃ i, Set.range (f 
     exact ⟨D.toGlueData.ι i y, D.unionMap_ι f hrel i y⟩
 
 omit [TopologicalSpace X] in
-private theorem unionMap_injective : Function.Injective (D.unionMap f) := by
+theorem unionMap_injective : Function.Injective (D.unionMap f) := by
   intro x y hxy
   obtain ⟨i, x, rfl⟩ := D.ι_jointly_surjective x
   obtain ⟨j, y, rfl⟩ := D.ι_jointly_surjective y
@@ -310,13 +320,13 @@ variable (hf : ∀ i, IsOpenEmbedding (f i))
 
 include hf
 
-private theorem unionMap_continuous : Continuous (D.unionMap f) := by
+theorem unionMap_continuous : Continuous (D.unionMap f) := by
   apply (D.isOpenQuotientMap_sigma_ι).continuous_comp_iff.mp
   apply continuous_sigma
   intro i
   simpa only [Function.comp_apply, D.unionMap_ι f hrel] using (hf i).continuous
 
-private theorem unionMap_isOpenMap : IsOpenMap (D.unionMap f) := by
+theorem unionMap_isOpenMap : IsOpenMap (D.unionMap f) := by
   apply (D.isOpenQuotientMap_sigma_ι).isOpenMap_iff.mpr
   apply isOpenMap_sigma.mpr
   intro i

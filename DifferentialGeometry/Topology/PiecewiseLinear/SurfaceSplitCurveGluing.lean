@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
+
+@[expose] public section
 
 open Set Topology
 

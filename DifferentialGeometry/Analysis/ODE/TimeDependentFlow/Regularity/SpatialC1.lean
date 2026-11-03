@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartLocalPicardRegular
-import DifferentialGeometry.Analysis.ODE.Flow.LipschitzBounds
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartLocalPicardRegular
+public import DifferentialGeometry.Analysis.ODE.Flow.LipschitzBounds
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

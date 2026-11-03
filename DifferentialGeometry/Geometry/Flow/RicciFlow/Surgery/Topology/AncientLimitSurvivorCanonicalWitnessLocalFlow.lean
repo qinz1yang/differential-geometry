@@ -1,8 +1,12 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
-import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
+public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,13 +22,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 open KappaSolutions
 
-open private opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison
-  mfderiv_restrict_open_apply scaleMetric_restrictOpen_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison mfderiv_restrict_open_apply scaleMetric_restrictOpen_eq)
 
 universe u
 
-private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+local instance AncientLimitSurvivorCanonicalWitnessLocalFlow.instSigmaCompactSpaceSubtypeMemOpensOfChartedSpaceThreeSpace {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)

@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleHandles
+module
+
+public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleHandles
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import Mathlib.GroupTheory.Perm.Fin
-import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
-import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
+module
+
+public import Mathlib.GroupTheory.Perm.Fin
+public import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
+
+@[expose] public section
 
 set_option autoImplicit false
 

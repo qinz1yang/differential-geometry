@@ -1,9 +1,48 @@
-import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutSystem
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutSystem
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -220,7 +259,9 @@ def twistedInnerCollar (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
 
 theorem twistedInnerCollar_apply (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (p : Torus × EuclideanHalfSpace 1) :
-    twistedInnerCollar.{u} φ p = torusMonodromyInnerCollar.{u} (φ.symm p.1, p.2) := rfl
+    twistedInnerCollar.{u} φ p = torusMonodromyInnerCollar.{u} (φ.symm p.1, p.2) := by
+  simp [twistedInnerCollar, Diffeomorph.toPartialDiffeomorph, Diffeomorph.coe_prodCongr]
+  rfl
 
 theorem twistedInnerCollar_source (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     (twistedInnerCollar.{u} φ).source = halfCollarSource := by

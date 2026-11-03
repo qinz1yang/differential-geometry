@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.GroupTheory.Perm.Subgroup
-import Mathlib.Order.Hom.PowersetCard
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Curry
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.Order.Hom.PowersetCard
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Curry
+
+@[expose] public section
 
 set_option autoImplicit false
 

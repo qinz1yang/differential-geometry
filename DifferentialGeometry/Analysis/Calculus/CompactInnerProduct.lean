@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
+
+@[expose] public section
 
 noncomputable section
 

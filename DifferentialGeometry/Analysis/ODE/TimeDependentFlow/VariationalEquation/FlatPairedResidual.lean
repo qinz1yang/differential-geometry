@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

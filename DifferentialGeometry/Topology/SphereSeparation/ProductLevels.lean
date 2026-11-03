@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+
+@[expose] public section
 
 noncomputable section
 open Set

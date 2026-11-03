@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Field.Pi
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

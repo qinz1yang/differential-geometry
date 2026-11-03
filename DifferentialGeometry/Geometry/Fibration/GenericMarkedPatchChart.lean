@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
-import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
-import DifferentialGeometry.Topology.FixedPoint.NearIdentityHitsCenter
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
+public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
+public import DifferentialGeometry.Topology.FixedPoint.NearIdentityHitsCenter
+
+@[expose] public section
 
 set_option autoImplicit false
 

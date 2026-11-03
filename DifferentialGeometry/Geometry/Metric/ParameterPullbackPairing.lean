@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
-import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
+public import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,12 @@
-import Mathlib.RepresentationTheory.Character
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThree
-import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
+module
+
+public import Mathlib.RepresentationTheory.Character
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

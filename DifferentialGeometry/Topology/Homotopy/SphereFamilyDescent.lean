@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
-import DifferentialGeometry.Topology.Maps.Proper
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
+
+@[expose] public section
 
 noncomputable section
 

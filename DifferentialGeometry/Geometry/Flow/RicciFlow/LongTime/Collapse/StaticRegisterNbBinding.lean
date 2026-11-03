@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
+
+@[expose] public section
 
 set_option autoImplicit false
 

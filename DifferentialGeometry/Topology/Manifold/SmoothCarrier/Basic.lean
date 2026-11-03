@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

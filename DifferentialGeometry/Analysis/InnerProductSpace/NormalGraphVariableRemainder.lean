@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

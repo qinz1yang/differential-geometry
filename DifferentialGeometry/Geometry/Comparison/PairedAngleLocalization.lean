@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

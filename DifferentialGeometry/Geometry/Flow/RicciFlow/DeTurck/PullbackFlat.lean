@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature

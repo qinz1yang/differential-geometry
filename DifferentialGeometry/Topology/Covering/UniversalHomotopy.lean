@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.UniversalMap
+module
+
+public import DifferentialGeometry.Topology.Covering.UniversalMap
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
-import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
-import DifferentialGeometry.Topology.Covering.LatticeCovector
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
+public import DifferentialGeometry.Topology.Covering.LatticeCovector
+
+@[expose] public section
 
 set_option autoImplicit false
 

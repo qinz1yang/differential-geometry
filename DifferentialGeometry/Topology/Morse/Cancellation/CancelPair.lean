@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelIndexZero
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancelIndexZero
+
+@[expose] public section
 
 open Set Filter
 

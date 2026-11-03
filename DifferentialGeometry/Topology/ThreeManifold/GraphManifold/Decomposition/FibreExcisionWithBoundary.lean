@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.TubeExcision
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.TubeExcision
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -48,14 +50,14 @@ variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
   (PlaneLift.{u} × Circle) C.Carrier ∞)
 variable (hφ : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
 
-private def boundedExcisionSet : Set C.Carrier :=
+def boundedExcisionSet : Set C.Carrier :=
   (φ '' {z : PlaneLift.{u} × Circle | ‖z.1.down‖ < 1})ᶜ
 
-private def boundedRetainedSet : Set C.Carrier :=
+def boundedRetainedSet : Set C.Carrier :=
   (φ '' {z : PlaneLift.{u} × Circle | ‖z.1.down‖ ≤ 1})ᶜ
 
 include hφ in
-private theorem boundedRetained_open : IsOpen (boundedRetainedSet C φ) := by
+theorem boundedRetained_open : IsOpen (boundedRetainedSet C φ) := by
   have hc : IsCompact {z : PlaneLift.{u} × Circle | ‖z.1.down‖ ≤ 1} := by
     have hz : IsCompact {z : PlaneLift.{u} | ‖z.down‖ ≤ 1} := by
       have he : {z : PlaneLift.{u} | ‖z.down‖ ≤ 1} =
@@ -85,7 +87,7 @@ private theorem boundedRetained_subset : boundedRetainedSet C φ ⊆ boundedExci
   change ‖z.1.down‖ < 1 at hz
   exact le_of_lt hz
 
-private def boundedExcisionPoint : boundedExcisionSet C φ := by
+def boundedExcisionPoint : boundedExcisionSet C φ := by
   let p : PlaneLift.{u} × Circle := (ULift.up (2 : ℂ), 1)
   have hp : p ∈ φ.source := hφ (by change ‖(2 : ℂ)‖ ≤ 3; norm_num)
   refine ⟨φ p, ?_⟩
@@ -100,7 +102,7 @@ private def boundedExcisionPoint : boundedExcisionSet C φ := by
   change ‖(2 : ℂ)‖ < 1 at hq
   norm_num at hq
 
-private def boundedRetainedPatch : OpenPartialHomeomorph C.Carrier (boundedExcisionSet C φ) := by
+def boundedRetainedPatch : OpenPartialHomeomorph C.Carrier (boundedExcisionSet C φ) := by
   classical
   exact {
   toFun x := if hx : x ∈ boundedExcisionSet C φ then ⟨x, hx⟩ else boundedExcisionPoint C φ hφ
@@ -139,18 +141,18 @@ private theorem boundedRetainedPatch_apply (x : C.Carrier) (hx : x ∈ boundedRe
     else boundedExcisionPoint C φ hφ).val = x
   rw [dite_eq_left (boundedRetained_subset C φ hx)]
 
-private def twicePlane : PlaneLift.{u} ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ PlaneLift.{u} :=
+def twicePlane : PlaneLift.{u} ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ PlaneLift.{u} :=
   (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).symm.trans
     (((ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℂ)
       (Units.mk0 (2 : ℝ) (by norm_num))).toDiffeomorph).trans
         (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ))
 
-private def boundedTwiceTube :
+def boundedTwiceTube :
     (PlaneLift.{u} × Circle) ≃ₘ⟮(𝓘(ℝ, ℂ).prod (𝓡 1)),
       (𝓘(ℝ, ℂ).prod (𝓡 1))⟯ (PlaneLift.{u} × Circle) :=
   twicePlane.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)
 
-private def annulusAmbient :
+def annulusAmbient :
     PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
       (PlaneLift.{u} × Circle) C.Carrier ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
@@ -175,7 +177,7 @@ private theorem annulusAmbient_source :
     linarith
 
 include hφ in
-private theorem annulusAmbient_membership (z : PlaneLift.{u} × Circle)
+theorem annulusAmbient_membership (z : PlaneLift.{u} × Circle)
     (hz : z ∈ (annulusAmbient C φ).source) :
     z ∈ productSet 2 ↔ annulusAmbient C φ z ∈ boundedExcisionSet C φ := by
   have hzsmall := hz
@@ -212,7 +214,7 @@ private theorem annulusAmbient_membership (z : PlaneLift.{u} × Circle)
   · intro h
     constructor <;> linarith
 
-private def annulusPatch :
+def annulusPatch :
     OpenPartialHomeomorph (productSet.{u} 2) (boundedExcisionSet C φ) :=
   OpenPartialHomeomorph.restrictSubtypes (annulusAmbient C φ).toOpenPartialHomeomorph
     (productSet.{u} 2) (boundedExcisionSet C φ)
@@ -263,30 +265,30 @@ private theorem boundedExcision_cover (x : boundedExcisionSet C φ) :
     change x.val ∈ (annulusAmbient C φ).target
     exact hpoint ▸ (annulusAmbient C φ).map_source hw
 
-private abbrev boundedExcisionPatchCarrier : Bool → Type u
+abbrev boundedExcisionPatchCarrier : Bool → Type u
   | false => C.Carrier
   | true => productSet.{u} 2
 
-private abbrev boundedExcisionPatchSpace : Bool → Type
+abbrev boundedExcisionPatchSpace : Bool → Type
   | false => C.kind.Space
   | true => EuclideanHalfSpace 3
 
 @[instance_reducible]
-private instance boundedExcisionPatchTopology (a : Bool) :
+instance boundedExcisionPatchTopology (a : Bool) :
     TopologicalSpace (boundedExcisionPatchCarrier C a) := by
   cases a <;> dsimp [boundedExcisionPatchCarrier] <;> infer_instance
 
 @[instance_reducible]
-private instance boundedExcisionPatchSpaceTopology (a : Bool) :
+instance boundedExcisionPatchSpaceTopology (a : Bool) :
     TopologicalSpace (boundedExcisionPatchSpace C a) := by
   cases a <;> dsimp [boundedExcisionPatchSpace] <;> infer_instance
 
 @[instance_reducible]
-private instance boundedExcisionPatchCharts (a : Bool) :
+instance boundedExcisionPatchCharts (a : Bool) :
     ChartedSpace (boundedExcisionPatchSpace C a) (boundedExcisionPatchCarrier C a) := by
   cases a <;> dsimp [boundedExcisionPatchCarrier, boundedExcisionPatchSpace] <;> infer_instance
 
-private abbrev boundedExcisionPatchModel (a : Bool) :
+abbrev boundedExcisionPatchModel (a : Bool) :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) (boundedExcisionPatchSpace C a) := by
   cases a
   · exact C.model
@@ -296,7 +298,7 @@ private instance boundedExcisionPatchSmooth (a : Bool) :
     IsManifold (boundedExcisionPatchModel C a) ∞ (boundedExcisionPatchCarrier C a) := by
   cases a <;> dsimp [boundedExcisionPatchModel, boundedExcisionPatchCarrier] <;> infer_instance
 
-private def boundedExcisionPatch : (a : Bool) →
+def boundedExcisionPatch : (a : Bool) →
     OpenPartialHomeomorph (boundedExcisionPatchCarrier C a) (boundedExcisionSet C φ)
   | false => boundedRetainedPatch C φ hφ
   | true => annulusPatch C φ hφ
@@ -353,7 +355,7 @@ private def boundedExcisionHalfChart {M : Type u} [TopologicalSpace M]
   contMDiffOn_toFun := contMDiffOn_chart
   contMDiffOn_invFun := contMDiffOn_chart_symm
 
-private theorem exists_boundedExcisionAtlas :
+theorem exists_boundedExcisionAtlas :
     ∃ A : ChartedSpace (EuclideanHalfSpace 3) (boundedExcisionSet C φ), letI := A
       IsManifold (𝓡∂ 3) ∞ (boundedExcisionSet C φ) ∧ ∀ a : Bool,
         ContMDiffOn (boundedExcisionPatchModel C a) (𝓡∂ 3) ∞
@@ -372,15 +374,15 @@ private theorem exists_boundedExcisionAtlas :
     · exact ⟨boundedExcisionHalfChart x, mem_chart_source (EuclideanHalfSpace 3) x⟩
 
 @[instance_reducible]
-private def boundedExcisionCharts : ChartedSpace (EuclideanHalfSpace 3) (boundedExcisionSet C φ) :=
+def boundedExcisionCharts : ChartedSpace (EuclideanHalfSpace 3) (boundedExcisionSet C φ) :=
   Classical.choose (exists_boundedExcisionAtlas C φ hφ)
 
-private theorem boundedExcisionSmooth :
+theorem boundedExcisionSmooth :
     letI := boundedExcisionCharts C φ hφ
     IsManifold (𝓡∂ 3) ∞ (boundedExcisionSet C φ) :=
   (Classical.choose_spec (exists_boundedExcisionAtlas C φ hφ)).1
 
-private def boundedExcisionPD (a : Bool) :
+def boundedExcisionPD (a : Bool) :
     letI := boundedExcisionCharts C φ hφ
     PartialDiffeomorph (boundedExcisionPatchModel C a) (𝓡∂ 3)
       (boundedExcisionPatchCarrier C a) (boundedExcisionSet C φ) ∞ := by
@@ -389,7 +391,7 @@ private def boundedExcisionPD (a : Bool) :
     contMDiffOn_toFun := (Classical.choose_spec (exists_boundedExcisionAtlas C φ hφ)).2 a |>.1
     contMDiffOn_invFun := (Classical.choose_spec (exists_boundedExcisionAtlas C φ hφ)).2 a |>.2 }
 
-private theorem boundedExcisionVal_smooth :
+theorem boundedExcisionVal_smooth :
     letI := boundedExcisionCharts C φ hφ
     ContMDiff (𝓡∂ 3) (C.model) ∞
       (Subtype.val : boundedExcisionSet C φ → C.Carrier) := by
@@ -435,7 +437,7 @@ private theorem boundedExcisionNative_mfderiv (a : Bool) (p : boundedExcisionPat
       exact (hd.mfderivToContinuousLinearEquiv (by simp)).bijective
     exact he.comp hb
 
-private theorem boundedExcisionVal_mfderiv (x : boundedExcisionSet C φ) :
+theorem boundedExcisionVal_mfderiv (x : boundedExcisionSet C φ) :
     letI := boundedExcisionCharts C φ hφ
     Bijective (mfderiv (𝓡∂ 3) (C.model)
       (Subtype.val : boundedExcisionSet C φ → C.Carrier) x) := by
@@ -468,7 +470,7 @@ private theorem boundedExcisionVal_mfderiv (x : boundedExcisionSet C φ) :
   exact he ▸ h
 
 include hφ in
-private theorem boundedExcision_compact : IsCompact (boundedExcisionSet C φ) := by
+theorem boundedExcision_compact : IsCompact (boundedExcisionSet C φ) := by
   have hs : {z : PlaneLift.{u} × Circle | ‖z.1.down‖ < 1} ⊆ φ.source := by
     intro z hz
     apply hφ
@@ -890,7 +892,7 @@ theorem fibreExcisionBoundaryRetained_inclusion (x : C.Carrier)
     fibreExcisionBoundaryInclusion C φ hφ (fibreExcisionBoundaryRetained C φ hφ x) = x :=
   boundedRetainedPatch_apply C φ hφ x hx
 
-private def boundedTorusInv : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where
+def boundedTorusInv : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where
   toFun t := (t.1⁻¹, t.2)
   invFun t := (t.1⁻¹, t.2)
   left_inv t := by simp
@@ -898,7 +900,7 @@ private def boundedTorusInv : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus whe
   contMDiff_toFun := ((contMDiff_inv (𝓡 1) ∞).comp contMDiff_fst).prodMk contMDiff_snd
   contMDiff_invFun := ((contMDiff_inv (𝓡 1) ∞).comp contMDiff_fst).prodMk contMDiff_snd
 
-private def boundedCollarInv :
+def boundedCollarInv :
     (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
       (Torus × EuclideanHalfSpace 1) :=
   boundedTorusInv.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)

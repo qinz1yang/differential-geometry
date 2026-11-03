@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Collar.Rescaling
-import DifferentialGeometry.Topology.Order.IntervalPush
+module
+
+public import DifferentialGeometry.Topology.Collar.Rescaling
+public import DifferentialGeometry.Topology.Order.IntervalPush
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

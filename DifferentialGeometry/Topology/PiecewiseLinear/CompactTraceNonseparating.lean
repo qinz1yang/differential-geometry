@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactSeparatingOperations
-import DifferentialGeometry.Topology.Connected.FiniteUnion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSeparatingOperations
+
+@[expose] public section
 
 open Set Topology
 

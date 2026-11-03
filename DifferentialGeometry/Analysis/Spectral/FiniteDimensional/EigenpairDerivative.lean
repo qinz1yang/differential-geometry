@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.BilinearEigenpairDerivative
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.BilinearEigenpairDerivative
+
+@[expose] public section
 
 noncomputable section
 open scoped InnerProductSpace

@@ -1,20 +1,23 @@
 /-
 Authors: Yuan Liao, Jack McCarthy
 -/
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.Contraction
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.Tactic.Cases
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Curry
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Flip
-import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Flip
+public import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 open scoped Topology TensorProduct
 

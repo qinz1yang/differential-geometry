@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

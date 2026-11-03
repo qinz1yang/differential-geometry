@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NormStabilityRadiusBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NormStabilityRadiusBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

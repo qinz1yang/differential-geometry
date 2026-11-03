@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RegularCut
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RegularCut
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,24 +23,24 @@ local instance edgeCircleOriginalCharts :
       (UnitDisc.{0} × Circle) :=
   prodChartedSpace (EuclideanHalfSpace 2) UnitDisc (EuclideanSpace ℝ (Fin 1)) Circle
 
-private def edgeCircleIndex : Fin standardRegularSystem.count := ⟨0, by decide⟩
+def edgeCircleIndex : Fin standardRegularSystem.count := ⟨0, by decide⟩
 
-private def edgeCircleTheta : (UnitDisc.{0} × Circle) ≃ₘ⟮
+def edgeCircleTheta : (UnitDisc.{0} × Circle) ≃ₘ⟮
     (𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯ (standardRegularPiece edgeCircleIndex).Piece :=
   productCarrierEmbeddedPieces.theta edgeCircleIndex
 
-private abbrev edgeCircleEmbedding : PieceEmbedding (NoCuts.carrier sphereTwoTimesCircleLift) :=
+abbrev edgeCircleEmbedding : PieceEmbedding (NoCuts.carrier sphereTwoTimesCircleLift) :=
   { standardRegularPiece edgeCircleIndex with
     injective := (productCarrierHemisphere_injective true).comp edgeCircleTheta.symm.injective }
 
-private def edgeCircleProjection (q : edgeCircleEmbedding.Piece) : Circle :=
+def edgeCircleProjection (q : edgeCircleEmbedding.Piece) : Circle :=
   (edgeCircleTheta.symm q).2
 
-private theorem edgeCircleProjection_smooth :
+theorem edgeCircleProjection_smooth :
     ContMDiff (𝓡∂ 3) (𝓡 1) ∞ edgeCircleProjection :=
   contMDiff_snd.comp edgeCircleTheta.symm.contMDiff
 
-private theorem edgeCircleProjection_onto (q : edgeCircleEmbedding.Piece) :
+theorem edgeCircleProjection_onto (q : edgeCircleEmbedding.Piece) :
     Surjective (mfderiv (𝓡∂ 3) (𝓡 1) edgeCircleProjection q) := by
   obtain ⟨e, he⟩ := edgeCircleTheta.symm.isInvertible_mfderiv (x := q) (by simp)
   have h : Bijective (mfderiv (𝓡∂ 3) ((𝓡∂ 2).prod (𝓡 1)) edgeCircleTheta.symm q) := by
@@ -51,21 +55,21 @@ private theorem edgeCircleProjection_onto (q : edgeCircleEmbedding.Piece) :
   obtain ⟨w, hw⟩ := h.surjective (0, v)
   exact ⟨w, congrArg Prod.snd hw⟩
 
-private def edgeCircleRotation (q : edgeCircleEmbedding.Piece) (t : ℝ) :
+def edgeCircleRotation (q : edgeCircleEmbedding.Piece) (t : ℝ) :
     edgeCircleEmbedding.Piece :=
   edgeCircleTheta ((edgeCircleTheta.symm q).1, Circle.exp t * (edgeCircleTheta.symm q).2)
 
-private theorem edgeCircleRotation_smooth (q : edgeCircleEmbedding.Piece) :
+theorem edgeCircleRotation_smooth (q : edgeCircleEmbedding.Piece) :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 3) ∞ (edgeCircleRotation q) :=
   edgeCircleTheta.contMDiff.comp
     (contMDiff_const.prodMk (contMDiff_circleExp.mul contMDiff_const))
 
-private theorem edgeCircleRotation_zero (q : edgeCircleEmbedding.Piece) :
+theorem edgeCircleRotation_zero (q : edgeCircleEmbedding.Piece) :
     edgeCircleRotation q 0 = q := by
   simpa only [edgeCircleRotation, Circle.exp_zero, one_mul] using
     edgeCircleTheta.apply_symm_apply q
 
-private theorem edgeCircleRotation_boundary (q : edgeCircleEmbedding.Piece)
+theorem edgeCircleRotation_boundary (q : edgeCircleEmbedding.Piece)
     (hq : (𝓡∂ 3).IsBoundaryPoint q) (t : ℝ) :
     (𝓡∂ 3).IsBoundaryPoint (edgeCircleRotation q t) := by
   have hb := ((edgeCircleTheta.symm.isLocalDiffeomorph q).isBoundaryPoint_iff
@@ -82,7 +86,7 @@ private theorem edgeCircleRotation_boundary (q : edgeCircleEmbedding.Piece)
   simp only [mem_univ, and_true] at hb ⊢
   exact hb
 
-private theorem edgeCircleRotation_derivative (q : edgeCircleEmbedding.Piece) :
+theorem edgeCircleRotation_derivative (q : edgeCircleEmbedding.Piece) :
     mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (edgeCircleProjection ∘ edgeCircleRotation q) 0 ≠ 0 := by
   have heq : edgeCircleProjection ∘ edgeCircleRotation q =
       fun t : ℝ => Circle.exp t * (edgeCircleTheta.symm q).2 := by
@@ -97,10 +101,10 @@ private theorem edgeCircleRotation_derivative (q : edgeCircleEmbedding.Piece) :
     (edgeCircleTheta.symm q).2).map_zero
   exact (mul_ne_zero Complex.I_ne_zero (Circle.coe_ne_zero _)) (h.symm.trans hz)
 
-private def edgeCircleFibre (x : ClosedCell 2) : edgeCircleEmbedding.Piece :=
+def edgeCircleFibre (x : ClosedCell 2) : edgeCircleEmbedding.Piece :=
   edgeCircleTheta (unitDiscClosedCell.{0}.symm x, 1)
 
-private theorem edgeCircleFibre_embedding :
+theorem edgeCircleFibre_embedding :
     IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 3) ∞ edgeCircleFibre := by
   have hf : IsSmoothEmbedding (𝓡∂ 2) ((𝓡∂ 2).prod (𝓡 1)) ∞
       (fun x : ClosedCell 2 => (unitDiscClosedCell.{0}.symm x, (1 : Circle))) :=
@@ -131,7 +135,7 @@ private theorem edgeCircleFibre_embedding :
           edgeCircleTheta.symm.contMDiff }
   exact hs.diffeomorph_comp D
 
-private theorem edgeCircleFibre_range :
+theorem edgeCircleFibre_range :
     range edgeCircleFibre = edgeCircleProjection ⁻¹' {1} := by
   ext q
   constructor

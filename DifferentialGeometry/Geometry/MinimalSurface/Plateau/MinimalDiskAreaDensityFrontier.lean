@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskAreaDensity
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskAreaDensity
+
+@[expose] public section
 
 noncomputable section
 

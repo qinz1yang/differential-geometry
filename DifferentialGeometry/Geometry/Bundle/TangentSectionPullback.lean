@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+module
+
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
+
+@[expose] public section
 
 open Set Function Topology Filter Manifold WithLp
 open scoped ContDiff

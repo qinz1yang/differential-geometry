@@ -1,8 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNormBound
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNormBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

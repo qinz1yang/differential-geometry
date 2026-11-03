@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Closure
-import Mathlib.Basic.Finite.Defs
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Closure
+public import Mathlib.Basic.Finite.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

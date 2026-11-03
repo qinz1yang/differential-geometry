@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedQuotient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
+
+@[expose] public section
 
 set_option autoImplicit false
 

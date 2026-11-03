@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

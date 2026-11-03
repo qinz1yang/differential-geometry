@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
-import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
+public import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
+
+@[expose] public section
 
 set_option autoImplicit false
 

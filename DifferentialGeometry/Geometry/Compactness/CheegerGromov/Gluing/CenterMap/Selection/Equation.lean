@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Construction.Branch
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.StrictDistance.NormalCoordinates
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.HatWeights
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Construction.Branch
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.StrictDistance.NormalCoordinates
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.HatWeights
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

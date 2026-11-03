@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
-import DifferentialGeometry.Topology.Manifold.TransportedCarrier
-import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

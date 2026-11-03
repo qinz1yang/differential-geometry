@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphModel
-import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphModel
+public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
+public import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,15 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalRawFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientedQuotient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
-import DifferentialGeometry.Topology.Attachment.AdjunctionSpace
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalRawFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientedQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
+public import DifferentialGeometry.Topology.Attachment.AdjunctionSpace
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -48,7 +53,7 @@ theorem rawBoundarySumComponents_right :
     (singleComponents C (connectedSpace_pieceInterior_top C))
     (singleComponents D (connectedSpace_pieceInterior_top D)) ⟨0, Nat.one_pos⟩).trans image_univ
 
-private def rawBoundaryOpenDiffeomorph {A S : CompactCarrier.{u}}
+def rawBoundaryOpenDiffeomorph {A S : CompactCarrier.{u}}
     (e : PartialDiffeomorph A.model S.model A.Carrier S.Carrier ∞)
     (U : Opens S.Carrier) (hs : e.source = univ) (ht : e.target = U) :
     A.Carrier ≃ₘ⟮A.model, S.model⟯ U where

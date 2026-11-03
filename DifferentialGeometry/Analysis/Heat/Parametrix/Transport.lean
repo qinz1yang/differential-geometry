@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.Coefficient
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianTransport
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.Coefficient
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianTransport
+
+@[expose] public section
 
 noncomputable section
 

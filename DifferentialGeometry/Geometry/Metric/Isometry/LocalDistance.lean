@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

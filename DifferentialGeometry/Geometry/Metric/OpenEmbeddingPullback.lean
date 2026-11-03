@@ -1,9 +1,11 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+
+@[expose] public section
 
 noncomputable section
 open Set Function DifferentialGeometry

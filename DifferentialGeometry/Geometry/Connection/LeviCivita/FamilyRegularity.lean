@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

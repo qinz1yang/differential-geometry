@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Topology.PartitionOfUnity.CompactSupport
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Topology.PartitionOfUnity.CompactSupport
+
+@[expose] public section
 
 noncomputable section
 

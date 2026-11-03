@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalScrew
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalScrew
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Euclidean
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,13 +25,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance coefficientDualGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
+local instance coefficientDualGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
-private local instance coefficientDualSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
+local instance coefficientDualSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
-private local instance coefficientBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance coefficientBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
-private local instance coefficientBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance coefficientBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 private theorem mapCPConvergence_smul_fixed

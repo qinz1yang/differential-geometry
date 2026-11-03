@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 

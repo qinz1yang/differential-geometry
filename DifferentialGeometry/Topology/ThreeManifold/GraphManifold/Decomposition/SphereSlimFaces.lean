@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GraphManifoldPieces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GraphManifoldPieces
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundarySurfaceEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

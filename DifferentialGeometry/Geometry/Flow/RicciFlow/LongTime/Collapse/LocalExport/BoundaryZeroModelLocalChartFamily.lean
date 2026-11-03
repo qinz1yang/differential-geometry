@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBindingB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransport
-import DifferentialGeometry.Geometry.Collapse.BoundaryLocalChartFamilyConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalBindingB
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalBindingB
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrict
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

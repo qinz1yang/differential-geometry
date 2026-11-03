@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamCorrection
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionComposition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamCorrection
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionComposition
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.OuterChain
-import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
+module
+
+public import DifferentialGeometry.External.Schoenflies.OuterChain
+public import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
+
+@[expose] public section
 
 /-!
 # `thm:polygonal-crosscut` at the level of sets, and the geometric half of the outer-chain descent

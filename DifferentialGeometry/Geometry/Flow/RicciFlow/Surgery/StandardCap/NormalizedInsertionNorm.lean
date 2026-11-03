@@ -1,5 +1,47 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
-import DifferentialGeometry.Geometry.Neck.InsertionInput
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
+public import DifferentialGeometry.Geometry.Neck.InsertionInput
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,8 +50,8 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev NormalizedInsertionNorm.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : Fact (Module.finrank ℝ NormalizedInsertionNorm.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_normalizedDatum_insertedMetric_ball_error_bound
     (A : ℝ) (hA : 0 < A) (D : ℝ) (hD : 0 ≤ D) (m : ℕ) :
@@ -20,7 +62,7 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_bound
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M)
         (d : normalizedDatum g x₀ δ k),
-        metricDerivENormSupOn {x : insertionBall δ⁻¹ | ‖(x : E3)‖ ≤ transitionEnd + D} m
+        metricDerivENormSupOn {x : insertionBall δ⁻¹ | ‖(x : NormalizedInsertionNorm.E3)‖ ≤ transitionEnd + D} m
           (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
           (metric.restrictOpen (insertionBall δ⁻¹)) (metric.restrictOpen (insertionBall δ⁻¹)) <
           ENNReal.ofReal (C * (δ + Real.sqrt δ)) := by
@@ -29,8 +71,8 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_bound
   intro δ hAB hDB k hmk E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
   have hin : metricDerivENormSupOn
       {q : openCylinder δ⁻¹ | q.val.2 ∈ Icc (-2 * A) D} m d.controlledMetric
-      ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
-      ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) < ENNReal.ofReal δ :=
+      ((roundCylinderMetric (E := NormalizedInsertionNorm.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
+      ((roundCylinderMetric (E := NormalizedInsertionNorm.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) < ENNReal.ofReal δ :=
     (metricDerivENormSupOn_mono (subset_univ _) hmk _ _ _).trans_lt d.controlledMetric_error_lt
   have habs : |1 - Real.sqrt δ - 1| = Real.sqrt δ := by
     rw [sub_sub_cancel_left, abs_neg, abs_of_nonneg (Real.sqrt_nonneg _)]
@@ -81,7 +123,7 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_lt
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
-        metricDerivENormSupOn {x : insertionBall δ⁻¹ | ‖(x : E3)‖ ≤ transitionEnd + D} m
+        metricDerivENormSupOn {x : insertionBall δ⁻¹ | ‖(x : NormalizedInsertionNorm.E3)‖ ≤ transitionEnd + D} m
           (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
           (metric.restrictOpen (insertionBall δ⁻¹)) (metric.restrictOpen (insertionBall δ⁻¹)) <
           ENNReal.ofReal ε := by

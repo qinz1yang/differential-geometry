@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
-import DifferentialGeometry.Geometry.Metric.ScaleComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
+public import DifferentialGeometry.Geometry.Metric.ScaleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.SlimRank
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SlimRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

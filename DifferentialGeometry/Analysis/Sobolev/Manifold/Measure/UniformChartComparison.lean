@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance UniformChartComparison.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in

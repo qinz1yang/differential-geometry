@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.Homotopy.Equiv
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.Homotopy.Equiv
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +17,7 @@ universe u
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private def puncturedSpaceRadialProjection : C(({0}ᶜ : Set E), Metric.sphere (0 : E) 1) where
+def puncturedSpaceRadialProjection : C(({0}ᶜ : Set E), Metric.sphere (0 : E) 1) where
   toFun x := ⟨NormedSpace.normalize x.1, by
     rw [mem_sphere_zero_iff_norm]
     exact NormedSpace.norm_normalize x.2⟩
@@ -22,7 +26,7 @@ private def puncturedSpaceRadialProjection : C(({0}ᶜ : Set E), Metric.sphere (
     exact ((continuous_norm.comp continuous_subtype_val).inv₀
       (fun x ↦ norm_ne_zero_iff.mpr x.2)).smul continuous_subtype_val
 
-private def sphereInclusionPuncturedSpace : C(Metric.sphere (0 : E) 1, ({0}ᶜ : Set E)) where
+def sphereInclusionPuncturedSpace : C(Metric.sphere (0 : E) 1, ({0}ᶜ : Set E)) where
   toFun x := ⟨x.1, by
     intro hx
     have hnorm : ‖(x.1 : E)‖ = 1 := by
@@ -49,7 +53,7 @@ private theorem radialHomotopyCoefficient_pos (t : unitInterval) (x : ({0}ᶜ : 
     exact add_pos_of_pos_of_nonneg
       (mul_pos (sub_pos.mpr htlt) (inv_pos.mpr hnorm)) t.2.1
 
-private def puncturedSpaceRadialHomotopy :
+def puncturedSpaceRadialHomotopy :
     ContinuousMap.Homotopy
       (sphereInclusionPuncturedSpace.comp puncturedSpaceRadialProjection)
       (ContinuousMap.id ({0}ᶜ : Set E)) where

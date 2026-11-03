@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.MetricLocality
-import DifferentialGeometry.Geometry.Measure.BallMetricLocality
-import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
-import DifferentialGeometry.Geometry.Neck.BallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadiusExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadiusExtension
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

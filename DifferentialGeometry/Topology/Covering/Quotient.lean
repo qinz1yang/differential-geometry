@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Torsion
-import Mathlib.Topology.Covering.Quotient
+module
+
+public import Mathlib.GroupTheory.Torsion
+public import Mathlib.Topology.Covering.Quotient
+
+@[expose] public section
 
 namespace MulAction
 

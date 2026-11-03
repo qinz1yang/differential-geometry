@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimChoice
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsOfRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimChoiceApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCompactSlimChoiceWithCuspFront
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCompactSlimChoiceWithCuspFront
+
+@[expose] public section
 
 set_option autoImplicit false
 

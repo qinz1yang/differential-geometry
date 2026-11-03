@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPairModel
-import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeBicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPairModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeBicollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+
+@[expose] public section
 
 open Set
 

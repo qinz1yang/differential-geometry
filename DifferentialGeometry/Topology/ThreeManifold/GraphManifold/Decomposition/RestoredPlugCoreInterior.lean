@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCapAvoidance
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MarkedRestorationOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugCoreCollarTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredPlugPunctures
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCapAvoidance
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MarkedRestorationOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugCoreCollarTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredPlugPunctures
+
+@[expose] public section
 
 set_option autoImplicit false
 

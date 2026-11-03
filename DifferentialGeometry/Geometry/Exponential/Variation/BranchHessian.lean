@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointShape
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointShape
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

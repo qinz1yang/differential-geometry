@@ -1,7 +1,11 @@
-import Mathlib.Topology.EMetricSpace.Basic
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Topology.EMetricSpace.Basic
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRestart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRestart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
+
+@[expose] public section
 
 set_option autoImplicit false
 

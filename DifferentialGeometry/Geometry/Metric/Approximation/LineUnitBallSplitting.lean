@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
-import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
-import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
-import DifferentialGeometry.Geometry.Metric.Approximation.OppositeLineLifts
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
-import DifferentialGeometry.Geometry.Metric.Approximation.UniformLongStrainerSplitting
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
+public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
+public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeLineLifts
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+public import DifferentialGeometry.Geometry.Metric.Approximation.UniformLongStrainerSplitting
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

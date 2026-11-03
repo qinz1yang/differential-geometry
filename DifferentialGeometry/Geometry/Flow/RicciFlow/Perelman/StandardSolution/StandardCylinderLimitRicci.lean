@@ -1,7 +1,30 @@
-import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureOperator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureOperator
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,37 +36,37 @@ open scoped Manifold ContDiff BigOperators Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCylinderLimitRicci.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.ricciTensor_nonnegative
     (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain)
-    (q : E3) (v : TangentSpace (𝓡 3) q) :
+    (q : StandardCylinderLimitRicci.E3) (v : TangentSpace (𝓡 3) q) :
     0 ≤ ricciTensor (S.metric t) q v v := by
   have hcurv := S.curvatureOperator_nonnegative t ht q
   exact ricciTensor_nonnegative_of_curvatureOperator_nonnegative (S.metric t) q hcurv v
 
 section Maps
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → E3}
+  {S : ℕ → StandardSolution} {x : ℕ → StandardCylinderLimitRicci.E3}
   {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
-private local instance : TopologicalSpace P.M := P.topology
-private local instance : ChartedSpace E3 P.M := P.charted
-private local instance : T2Space P.M := P.t2
-private local instance : IsManifold (𝓡 3) ∞ P.M := P.smooth
+local instance StandardCylinderLimitRicci.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
+local instance StandardCylinderLimitRicci.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace StandardCylinderLimitRicci.E3 P.M := P.charted
+local instance StandardCylinderLimitRicci.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
+local instance instIsManifoldStandardCylinderLimitRicci : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
 
 variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
 
 private local instance (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace StandardCylinderLimitRicci.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
 private local instance (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 private local instance (j : ℕ) : TopologicalSpace (TargetDomain Φ j) := targetDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (TargetDomain Φ j) := targetDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace StandardCylinderLimitRicci.E3 (TargetDomain Φ j) := targetDomCharted Φ j
 private local instance (j : ℕ) : T2Space (TargetDomain Φ j) := targetDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (TargetDomain Φ j) := targetDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=

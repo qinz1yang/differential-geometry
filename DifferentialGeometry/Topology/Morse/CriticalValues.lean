@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Module.Cardinality
-import DifferentialGeometry.Topology.Morse.Existence
+module
+
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import DifferentialGeometry.Topology.Morse.Existence
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff

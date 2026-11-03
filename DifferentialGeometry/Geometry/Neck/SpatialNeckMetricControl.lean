@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.SpatialNeck
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

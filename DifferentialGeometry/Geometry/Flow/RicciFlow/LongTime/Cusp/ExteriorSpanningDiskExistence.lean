@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ConfinedExteriorSpanningDisk
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.ConfinedExteriorSpanningDisk
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

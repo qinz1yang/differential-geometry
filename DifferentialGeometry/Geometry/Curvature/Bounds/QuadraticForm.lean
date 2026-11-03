@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open Set
 

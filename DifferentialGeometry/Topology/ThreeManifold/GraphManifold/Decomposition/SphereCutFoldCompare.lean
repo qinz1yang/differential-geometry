@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFoldFactor
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumSphereCollarRegularity
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFoldFactor
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumSphereCollarRegularity
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

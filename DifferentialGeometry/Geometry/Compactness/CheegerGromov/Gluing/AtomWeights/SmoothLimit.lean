@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Convergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Transition.MetricLimit
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Convergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Transition.MetricLimit
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

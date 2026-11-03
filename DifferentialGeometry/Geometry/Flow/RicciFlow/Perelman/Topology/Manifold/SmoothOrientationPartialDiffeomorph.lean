@@ -1,9 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
+
+@[expose] public section
 
 noncomputable section
 

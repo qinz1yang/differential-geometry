@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixStageBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixTerminalContradiction
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
-import DifferentialGeometry.Analysis.Calculus.Subsequence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixStageBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedCapWindowAbsence
-import DifferentialGeometry.Analysis.Estimates.FilterBounds
-import DifferentialGeometry.Analysis.Estimates.ProfileBounds
-import DifferentialGeometry.Analysis.Estimates.WindowBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedCapWindowAbsence
+public import DifferentialGeometry.Analysis.Estimates.FilterBounds
+public import DifferentialGeometry.Analysis.Estimates.ProfileBounds
+public import DifferentialGeometry.Analysis.Estimates.WindowBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

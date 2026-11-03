@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.AffineComposition
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.AffineComposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Affine
+
+@[expose] public section
 
 noncomputable section
 

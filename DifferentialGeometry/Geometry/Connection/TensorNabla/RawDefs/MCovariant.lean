@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

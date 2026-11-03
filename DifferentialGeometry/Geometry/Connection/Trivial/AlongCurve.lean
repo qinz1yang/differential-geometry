@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurve
-import DifferentialGeometry.Geometry.Connection.Trivial
+module
+
+public import DifferentialGeometry.Geometry.Connection.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.Trivial
+
+@[expose] public section
 
 noncomputable section
 

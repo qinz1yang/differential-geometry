@@ -1,10 +1,16 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
-import DifferentialGeometry.Analysis.Integration.ParametricIntegral
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
+public import DifferentialGeometry.Analysis.Integration.ParametricIntegral
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

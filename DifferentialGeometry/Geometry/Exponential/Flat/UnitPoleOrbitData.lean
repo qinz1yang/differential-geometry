@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FiniteOrbitCounts
-import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleStabilizers
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.FiniteOrbitCounts
+public import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleStabilizers
+
+@[expose] public section
 
 set_option autoImplicit false
 

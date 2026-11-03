@@ -1,5 +1,9 @@
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Embedding
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

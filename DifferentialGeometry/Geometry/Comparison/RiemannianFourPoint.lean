@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

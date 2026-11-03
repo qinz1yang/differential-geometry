@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdgeB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdgeB
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

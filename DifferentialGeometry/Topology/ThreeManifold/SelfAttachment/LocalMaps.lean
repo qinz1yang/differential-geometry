@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +12,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev LocalMaps.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace LocalMaps.E3 M] [T2Space M]
   (c d : BallChart 3 (𝓡 3) M)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
@@ -89,9 +93,9 @@ theorem local_maps_cover (q : SelfAttachment.Quotient c d hcd a) :
         · left
           exact ⟨⟨x.val, not_or.mpr ⟨hc, hd⟩⟩, rfl⟩
 
-variable [ChartedSpace E3 (SelfAttachment.Quotient c d hcd a)]
+variable [ChartedSpace LocalMaps.E3 (SelfAttachment.Quotient c d hcd a)]
 
-variable {P : Type*} [TopologicalSpace P] [ChartedSpace E3 P]
+variable {P : Type*} [TopologicalSpace P] [ChartedSpace LocalMaps.E3 P]
 
 theorem isLocalDiffeomorph_of_comp_local_maps
     (hcl : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (coreInteriorInclusion c d hcd a))

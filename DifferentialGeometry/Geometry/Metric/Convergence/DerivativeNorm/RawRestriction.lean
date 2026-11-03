@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

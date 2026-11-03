@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryOrbit
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Margulis
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Nilpotent
-import DifferentialGeometry.Topology.Algebra.Group.FiniteOrbit
-import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.Nilpotent
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryOrbit
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Margulis
+public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.Nilpotent
+
+@[expose] public section
 
 noncomputable section
 

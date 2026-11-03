@@ -1,10 +1,14 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.LocalExtr
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.Order.Real
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.LocalExtr
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.Order.Real
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

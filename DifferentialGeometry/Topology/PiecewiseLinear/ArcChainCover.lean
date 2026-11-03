@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+
+@[expose] public section
 
 open Set Metric
 

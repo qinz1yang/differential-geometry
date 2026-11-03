@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.TwoRayConeData
+module
+
+public import DifferentialGeometry.Geometry.Metric.TwoRayConeData
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingOutsideDensity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingOutsideDensity
+
+@[expose] public section
 
 open Set Topology
 

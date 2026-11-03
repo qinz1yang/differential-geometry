@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -96,8 +100,7 @@ theorem prefixAt_stageMetric_activeStage (k : Fin (H.eventCount + 1))
     rw [ObservedHistory.stageMetric_castSucc_apply]
     rfl
 
-open private rm_bound_of_stage_eq volume_lower_bound_of_stage_index from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (rm_bound_of_stage_eq volume_lower_bound_of_stage_index)
 
 theorem noncollapsedBefore_prefixAt (k : Fin (H.eventCount + 1)) {κ ρ t : ℝ}
     (h : H.NoncollapsedBefore κ ρ t) (ht : H.time k ≤ t) :

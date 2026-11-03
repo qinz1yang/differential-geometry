@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessHoleFilling
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.HoleFilling
+
+@[expose] public section
 
 set_option autoImplicit false
 

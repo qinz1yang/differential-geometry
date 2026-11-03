@@ -1,6 +1,16 @@
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralChart
-import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralChart
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinder
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +29,7 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "S3" => Metric.sphere (0 : E4) 1
 local notation "CM" => SpatialNeckCylinderModel
 
-private local instance dihedralSumFinrankThree : Fact (Module.finrank ℝ E3 = 2 + 1) :=
+local instance dihedralSumFinrankThree : Fact (Module.finrank ℝ E3 = 2 + 1) :=
   ⟨by simp⟩
 
 universe u

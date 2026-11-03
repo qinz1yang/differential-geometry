@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.EuclideanCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

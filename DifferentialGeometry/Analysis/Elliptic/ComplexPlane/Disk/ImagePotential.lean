@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
+
+@[expose] public section
 
 noncomputable section
 

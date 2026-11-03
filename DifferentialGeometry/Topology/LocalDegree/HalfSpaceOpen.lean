@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocalDegree.HalfSpace
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.HalfSpace
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped Topology

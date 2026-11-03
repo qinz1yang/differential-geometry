@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Regression
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdgeBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Regression
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdgeBase
+import all Mathlib.Geometry.Manifold.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

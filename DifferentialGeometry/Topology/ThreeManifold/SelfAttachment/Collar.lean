@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -105,18 +109,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hdisj : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
 
-private def lowerCore (p : CollarDomain) : c.DoublePunctured d :=
+def lowerCore (p : CollarDomain) : c.DoublePunctured d :=
   c.firstRadialMap d hdisj p.1 (max 1 (1 - p.2.val))
     ⟨le_max_left _ _, max_le (by norm_num) (by linarith [p.2.2.1])⟩
 
-private def upperCore (p : CollarDomain) : c.DoublePunctured d :=
+def upperCore (p : CollarDomain) : c.DoublePunctured d :=
   c.secondRadialMap d hdisj (a p.1) (max 1 (1 + p.2.val))
     ⟨le_max_left _ _, max_le (by norm_num) (by linarith [p.2.2.2])⟩
 
-private def lowerBand (p : CollarDomain) : Band (n := 3) :=
+def lowerBand (p : CollarDomain) : Band (n := 3) :=
   (p.1, ⟨max 0 p.2.val, le_max_left _ _, max_le (by norm_num) (by linarith [p.2.2.2])⟩)
 
-private def upperBand (p : CollarDomain) : Band (n := 3) :=
+def upperBand (p : CollarDomain) : Band (n := 3) :=
   (p.1, ⟨min 1 (1 + p.2.val), le_min (by norm_num) (by linarith [p.2.2.1]), min_le_left _ _⟩)
 
 def lowerCollar (p : CollarDomain) : SelfAttachment.Quotient c d hdisj a :=

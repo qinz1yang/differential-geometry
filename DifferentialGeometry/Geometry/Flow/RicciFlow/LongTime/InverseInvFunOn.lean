@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
+
+@[expose] public section
 
 set_option autoImplicit false
 

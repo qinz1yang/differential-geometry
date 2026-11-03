@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+
+@[expose] public section
 
 noncomputable section
 

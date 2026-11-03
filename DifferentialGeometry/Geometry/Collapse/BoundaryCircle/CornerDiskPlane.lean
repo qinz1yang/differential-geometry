@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-import DifferentialGeometry.Topology.Ehresmann.SlicePlaneProperties
-import DifferentialGeometry.Geometry.Submanifold.ProductChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Topology.Ehresmann.SlicePlaneProperties
+
+@[expose] public section
 
 set_option autoImplicit false
 

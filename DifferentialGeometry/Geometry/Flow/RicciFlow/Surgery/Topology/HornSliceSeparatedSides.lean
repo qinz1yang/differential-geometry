@@ -1,6 +1,10 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationFrontierScalar
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationFrontierScalar
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornCentralSphereSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,8 +20,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-open private horn_sides_of_complementPair from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornCentralSphereSeparation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (horn_sides_of_complementPair)
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s} :
     SigmaCompactSpace G.terminalRegularOpen :=

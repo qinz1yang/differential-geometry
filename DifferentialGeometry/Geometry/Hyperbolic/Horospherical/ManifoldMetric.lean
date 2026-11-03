@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+module
+
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,9 +23,9 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "V₃" => Fin 3 → ℝ
 local notation "V₄" => Fin 4 → ℝ
 
-private def timeProjection : V₄ →L[ℝ] ℝ := ContinuousLinearMap.proj 0
+def timeProjection : V₄ →L[ℝ] ℝ := ContinuousLinearMap.proj 0
 
-private def spaceProjection : V₄ →L[ℝ] E₃ :=
+def spaceProjection : V₄ →L[ℝ] E₃ :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi
       ![ContinuousLinearMap.proj 1, ContinuousLinearMap.proj 2,

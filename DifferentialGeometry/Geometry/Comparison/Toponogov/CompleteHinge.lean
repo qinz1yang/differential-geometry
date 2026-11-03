@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
+
+@[expose] public section
 
 set_option autoImplicit false
 

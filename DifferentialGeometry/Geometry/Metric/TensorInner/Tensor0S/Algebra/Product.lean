@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+
+@[expose] public section
 
 set_option autoImplicit false
 

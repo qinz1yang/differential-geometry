@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

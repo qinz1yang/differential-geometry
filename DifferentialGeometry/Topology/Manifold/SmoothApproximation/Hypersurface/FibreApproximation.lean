@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

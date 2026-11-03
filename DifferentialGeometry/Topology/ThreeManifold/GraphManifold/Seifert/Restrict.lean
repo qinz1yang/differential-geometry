@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

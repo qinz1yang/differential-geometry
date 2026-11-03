@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private abbrev proj (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
+abbrev proj (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 def coordinateShiftLinear (k : CoordinateModel) (a b : ModelCoordinates) :

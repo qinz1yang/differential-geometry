@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.TwoPieceSplicing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierKineticAction
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.TwoPieceSplicing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierKineticAction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +24,7 @@ variable {E H M : Type*}
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance CarrierActionJoin.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem integral_fin_partition
     {m : ℕ} (t : Fin (m + 1) → ℝ) (f : ℝ → ℝ)

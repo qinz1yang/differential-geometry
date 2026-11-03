@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FinitePullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FinitePullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.UniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndProfile
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndProfile
+
+@[expose] public section
 
 set_option autoImplicit false
 

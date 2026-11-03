@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletForms
-import DifferentialGeometry.Analysis.Integration.MeasureComparison
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletForms
+public import DifferentialGeometry.Analysis.Integration.MeasureComparison
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+
+@[expose] public section
 
 noncomputable section
 

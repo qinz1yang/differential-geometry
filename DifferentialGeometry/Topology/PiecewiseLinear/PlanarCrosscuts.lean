@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.CrosscutExitSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrosscutExitSides
+
+@[expose] public section
 
 open Set Topology
 

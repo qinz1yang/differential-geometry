@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Telescoping
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Telescoping
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+
+@[expose] public section
 
 set_option autoImplicit false
 

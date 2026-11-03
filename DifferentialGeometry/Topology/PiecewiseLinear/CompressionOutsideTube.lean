@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutside
-import DifferentialGeometry.Topology.PiecewiseLinear.ThroughTube
-import Mathlib.Topology.Constructions
-import DifferentialGeometry.Topology.Frontier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutside
+public import DifferentialGeometry.Topology.PiecewiseLinear.ThroughTube
+public import Mathlib.Topology.Constructions
+
+@[expose] public section
 
 open Set Topology Metric
 

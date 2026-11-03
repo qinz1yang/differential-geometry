@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -40,7 +44,7 @@ theorem codRestr_contMDiffAt
 def nestedOpen {U V : Opens M} : Opens U :=
   ⟨Subtype.val ⁻¹' (V : Set M), V.isOpen.preimage continuous_subtype_val⟩
 
-private def flatNestedEquiv {U V : Opens M} (hVU : V ≤ U) :
+def flatNestedEquiv {U V : Opens M} (hVU : V ≤ U) :
     V ≃ nestedOpen (M := M) (U := U) (V := V) where
   toFun x := ⟨⟨x.1, hVU x.2⟩, x.2⟩
   invFun y := ⟨y.1.1, y.2⟩

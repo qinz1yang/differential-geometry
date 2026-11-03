@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarExtension
-import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
-import DifferentialGeometry.Geometry.Metric.Distance.Boundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialNeckCurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
+public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialNeckCurvatureBound
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

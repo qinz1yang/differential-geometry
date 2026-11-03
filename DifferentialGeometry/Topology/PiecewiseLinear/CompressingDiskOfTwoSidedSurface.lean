@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.OrientableLoopTheorem
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.OrientableLoopTheorem
+
+@[expose] public section
 
 open Set Topology
 

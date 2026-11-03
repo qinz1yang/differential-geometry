@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Hs.Defs
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Hs.Defs
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Antilipschitz
-import DifferentialGeometry.Geometry.Metric.CompactSourceNeighborhood
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactBilipschitz
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+module
+
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import DifferentialGeometry.Geometry.Metric.CompactSourceNeighborhood
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactBilipschitz
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

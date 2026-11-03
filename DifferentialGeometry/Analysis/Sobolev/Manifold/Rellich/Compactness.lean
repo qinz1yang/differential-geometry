@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+
+@[expose] public section
 
 noncomputable section
 
@@ -88,7 +91,7 @@ private lemma toEuclidean_image_tsupport_pou_compact_subset_target
   rintro y ⟨z, hz, rfl⟩
   exact ⟨z, hsub hz, rfl⟩
 
-private noncomputable def chartCompact (α : M) :
+noncomputable def chartCompact (α : M) :
     Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
   toEuclidean ''
     ((extChartAt I α) ''
@@ -96,16 +99,16 @@ private noncomputable def chartCompact (α : M) :
         : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
 
 omit [I.Boundaryless] in
-private lemma chartCompact_isCompact (α : M) :
+lemma chartCompact_isCompact (α : M) :
     IsCompact (chartCompact (I := I) (M := M) α) :=
   (toEuclidean_image_tsupport_pou_compact_subset_target (I := I) (M := M) α).1
 
 omit [I.Boundaryless] in
-private lemma chartCompact_subset_chartTargetEuclid (α : M) :
+lemma chartCompact_subset_chartTargetEuclid (α : M) :
     chartCompact (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
   (toEuclidean_image_tsupport_pou_compact_subset_target (I := I) (M := M) α).2
 
-private noncomputable def chartThickeningRadius (α : M) : ℝ :=
+noncomputable def chartThickeningRadius (α : M) : ℝ :=
   ((chartCompact_isCompact (I := I) (M := M) α).exists_thickening_subset_open
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (chartCompact_subset_chartTargetEuclid (I := I) (M := M) α)).choose
@@ -124,7 +127,7 @@ private lemma chartThickeningRadius_subset (α : M) :
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (chartCompact_subset_chartTargetEuclid (I := I) (M := M) α)).choose_spec.2
 
-private noncomputable def chartNeighborhood (α : M) :
+noncomputable def chartNeighborhood (α : M) :
     Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
   Metric.thickening (chartThickeningRadius (I := I) (M := M) α)
     (chartCompact (I := I) (M := M) α)

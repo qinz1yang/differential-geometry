@@ -1,9 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.Geometry
 
-private local instance chordSphereDimension :
+local instance chordSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

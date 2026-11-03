@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
+
+@[expose] public section
 
 set_option autoImplicit false
 

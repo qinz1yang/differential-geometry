@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TwoRayConeData
-import DifferentialGeometry.Topology.MetricSpace.IsometryEquiv
+module
+
+public import DifferentialGeometry.Geometry.Metric.TwoRayConeData
+public import DifferentialGeometry.Topology.MetricSpace.IsometryEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 

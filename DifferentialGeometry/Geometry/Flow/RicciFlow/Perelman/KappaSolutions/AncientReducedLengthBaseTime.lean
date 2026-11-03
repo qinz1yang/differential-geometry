@@ -1,9 +1,10 @@
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostBaseTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
 
-set_option autoImplicit false
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostBaseTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
+
+@[expose] public section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
@@ -42,7 +43,7 @@ theorem exists_redLength_base_time_bounds_of_ancient
     rw [heq] at h
     change lCost F.S T p q tau / (2 * Real.sqrt tau) - tau * C * (T - R) ≤
       lCost F.S R p q tau / (2 * Real.sqrt tau)
-    linarith only [h]
+    exact sub_le_iff_le_add.mpr h
   · have h := div_le_div_of_nonneg_right (hhi hRT hT htau p q) hd.le
     simpa only [redLength, mul_div_assoc] using h
 

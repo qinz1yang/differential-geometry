@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Operator.GradientEstimate
-import DifferentialGeometry.Analysis.Calculus.NoCrossing
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Operator.GradientEstimate
+
+@[expose] public section
 
 set_option autoImplicit false
 

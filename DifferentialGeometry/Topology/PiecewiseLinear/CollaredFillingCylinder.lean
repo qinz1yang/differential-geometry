@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingRibbonTraces
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderExpanded
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingRibbonTraces
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderExpanded
+
+@[expose] public section
 
 open Set Topology
 

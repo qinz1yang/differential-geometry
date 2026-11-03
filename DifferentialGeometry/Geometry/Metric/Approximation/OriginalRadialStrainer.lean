@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCompactness
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

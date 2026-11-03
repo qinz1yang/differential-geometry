@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Multilinear
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Multilinear
+public import Mathlib.Analysis.Calculus.Deriv.Add
+
+@[expose] public section
 
 noncomputable section
 

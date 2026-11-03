@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

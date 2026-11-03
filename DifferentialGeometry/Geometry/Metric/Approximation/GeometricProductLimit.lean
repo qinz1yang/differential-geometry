@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.FactorSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.FactorSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
+
+@[expose] public section
 
 set_option autoImplicit false
 

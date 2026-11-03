@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+
+@[expose] public section
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set

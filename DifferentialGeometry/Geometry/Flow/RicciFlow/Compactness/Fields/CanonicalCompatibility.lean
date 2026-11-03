@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CovariantLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowEquivalence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.Compatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CovariantLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Existence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowEquivalence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.Compatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

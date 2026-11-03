@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
-import DifferentialGeometry.Topology.Handle.HalfBallInversion
-import DifferentialGeometry.Topology.Handle.HalfBallShear
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
+public import DifferentialGeometry.Topology.Handle.HalfBallInversion
+public import DifferentialGeometry.Topology.Handle.HalfBallShear
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Topology

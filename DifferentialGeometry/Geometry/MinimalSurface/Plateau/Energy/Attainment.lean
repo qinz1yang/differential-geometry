@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryRecovery
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressConvergence
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryRecovery
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressConvergence
+
+@[expose] public section
 
 noncomputable section
 

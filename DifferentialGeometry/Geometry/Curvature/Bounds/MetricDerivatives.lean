@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.DifferenceJets
-import DifferentialGeometry.Geometry.Connection.MixedDerivativeBounds
-import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceDerivatives
-import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+module
+
+public import DifferentialGeometry.Geometry.Connection.DifferenceJets
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceDerivatives
+public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance MetricDerivatives.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem finite_bound (A : ℕ → ℝ) (hA : ∀ s, 0 ≤ A s) (j : ℕ) :
     ∃ a > 0, ∀ s ≤ j, A s ≤ a := by

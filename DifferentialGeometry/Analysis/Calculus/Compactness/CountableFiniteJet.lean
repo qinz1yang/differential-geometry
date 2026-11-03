@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteJet
-import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteJet
+public import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

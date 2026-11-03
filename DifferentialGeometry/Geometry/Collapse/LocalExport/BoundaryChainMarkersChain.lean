@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersNear
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainApproximation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersNear
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

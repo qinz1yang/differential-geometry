@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Hessian
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LaplacianBound
-import DifferentialGeometry.Geometry.Metric.OrthonormalBasis
-import DifferentialGeometry.Geometry.Operator.Laplacian.Trace
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Hessian
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Trace
+
+@[expose] public section
 
 set_option autoImplicit false
 

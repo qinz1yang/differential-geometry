@@ -1,7 +1,12 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+import all DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -122,7 +127,7 @@ section Spray
 namespace Bundle.ContMDiffRiemannianMetric
 
 open DifferentialGeometry.MetricKoszul (metricSpray metricSpray_const_smul_of_isCoercive)
-open private pullbackCoefficients from DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+open Bundle.ContMDiffRiemannianMetric (pullbackCoefficients)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
+local instance tensorRSRiemannianNormedAddCommGroup_local
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology

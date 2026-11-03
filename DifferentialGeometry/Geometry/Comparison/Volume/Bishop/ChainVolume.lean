@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolumeChainRev
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolumeChainRev
+
+@[expose] public section
 
 set_option autoImplicit false
 

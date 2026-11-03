@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
-import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
-import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
+public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+
+@[expose] public section
 
 noncomputable section
 

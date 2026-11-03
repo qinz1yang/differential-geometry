@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

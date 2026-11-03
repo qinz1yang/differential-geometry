@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Fibration.StageMeanSharedRowApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.ParameterPullbackPairing
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Metric.ParameterPullbackPairing
+
+@[expose] public section
 
 noncomputable section
 

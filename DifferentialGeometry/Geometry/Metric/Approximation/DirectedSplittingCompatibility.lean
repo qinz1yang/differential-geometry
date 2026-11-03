@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

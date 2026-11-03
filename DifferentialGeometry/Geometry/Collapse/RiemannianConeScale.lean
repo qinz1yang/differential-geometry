@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.BoundedConeScale
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedConeScale
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

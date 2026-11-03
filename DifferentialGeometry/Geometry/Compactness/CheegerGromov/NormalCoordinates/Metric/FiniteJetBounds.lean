@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicSmoothness
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicSmoothness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,11 +31,11 @@ variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-private local instance finiteJetFormNormedAdd :
+local instance finiteJetFormNormedAdd :
     NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance finiteJetFormNormedSpace :
+local instance finiteJetFormNormedSpace :
     NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 

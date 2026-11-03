@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliModel
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrants
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrants
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+
+@[expose] public section
 
 open Set
 

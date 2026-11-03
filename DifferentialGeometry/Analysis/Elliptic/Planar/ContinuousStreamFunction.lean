@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Calculus.DifferentialForms.PlanarPoincare
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

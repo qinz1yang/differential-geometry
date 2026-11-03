@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

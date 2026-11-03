@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

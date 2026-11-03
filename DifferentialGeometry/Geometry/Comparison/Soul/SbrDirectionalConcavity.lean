@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 

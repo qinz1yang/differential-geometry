@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
-import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
-import DifferentialGeometry.Geometry.Collapse.BoundaryEdgePlaneModelExistence
-import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgePlaneModelExistence
+public import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

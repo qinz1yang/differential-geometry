@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietoris
+module
+
+public import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietoris
+
+@[expose] public section
 
 noncomputable section
 

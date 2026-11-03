@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.Submersion
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,7 @@ section
 
 variable {X A B : Type*} [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B]
 
-private def subsetSliceChart (s : Set X) (x₀ : s) (e : OpenPartialHomeomorph X (A × B))
+def subsetSliceChart (s : Set X) (x₀ : s) (e : OpenPartialHomeomorph X (A × B))
     (a : A) (hs : ∀ x ∈ e.source, x ∈ s ↔ (e x).1 = a) :
     OpenPartialHomeomorph s B := by
   classical
@@ -76,7 +80,7 @@ variable {H A K : Type*}
   [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup K] [NormedSpace ℝ K]
 
-private def subsetSlice (s : Set H) (e : s → OpenPartialHomeomorph H (A × K))
+def subsetSlice (s : Set H) (e : s → OpenPartialHomeomorph H (A × K))
     (a : s → A) (hs : ∀ x : s, ∀ y ∈ (e x).source, y ∈ s ↔ (e x y).1 = a x)
     (x : s) : OpenPartialHomeomorph s K :=
   subsetSliceChart s x (e x) (a x) (hs x)

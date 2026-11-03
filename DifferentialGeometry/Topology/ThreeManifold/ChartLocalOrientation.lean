@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.PositiveAffineNormalization
-import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+module
+
+public import DifferentialGeometry.Topology.Homology.PositiveAffineNormalization
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
+
+@[expose] public section
 
 noncomputable section
 

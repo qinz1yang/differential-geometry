@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem exists_basis_eq_smoothOrthoFrame
+theorem exists_basis_eq_smoothOrthoFrame
     (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x),
       ∀ i, basis i = smoothOrthoFrame (I := I) g x i x := by

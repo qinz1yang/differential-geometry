@@ -1,6 +1,10 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inverse
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter Topology

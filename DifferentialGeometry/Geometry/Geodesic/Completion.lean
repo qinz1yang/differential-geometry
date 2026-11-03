@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.Completion
+module
+
+public import Mathlib.Topology.MetricSpace.Completion
+
+@[expose] public section
 
 noncomputable section
 

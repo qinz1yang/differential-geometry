@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
-import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
+public import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -133,7 +137,7 @@ private theorem chartPushedRaw_eqOn_covDerivComponentEuclid_uniform
   exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
     (I := I) (M := M) g r s T₀ α k (b := b) hb_good
 
-private def packageAsCcExp
+def packageAsCcExp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
                 fun b : M => TensorRSSpace r s I b⟯) :

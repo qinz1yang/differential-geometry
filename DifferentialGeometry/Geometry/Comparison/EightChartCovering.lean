@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
-import DifferentialGeometry.Topology.MetricSpace.RadialChartNet
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+public import DifferentialGeometry.Topology.MetricSpace.RadialChartNet
+import all DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

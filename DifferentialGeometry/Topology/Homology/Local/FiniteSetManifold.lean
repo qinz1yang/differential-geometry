@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.FiniteSetEuler
-import DifferentialGeometry.Topology.Homology.Local.Graded
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.FiniteSetEuler
+public import DifferentialGeometry.Topology.Homology.Local.Graded
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

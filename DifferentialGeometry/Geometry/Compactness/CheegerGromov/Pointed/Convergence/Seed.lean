@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Volume
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ThickLimitSeedLocalBall
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CurvatureBounds
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Volume
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ThickLimitSeedLocalBall
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CurvatureBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

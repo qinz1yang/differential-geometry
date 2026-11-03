@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopDefiningFamily
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopPositiveGeometry
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopDefiningFamily
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopPositiveGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

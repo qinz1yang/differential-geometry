@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCompatibility
-import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientRegularity
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCompatibility
+public import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientRegularity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Analysis.ODE.Flow.ExitTime
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+public import DifferentialGeometry.Analysis.ODE.Flow.ExitTime
+
+@[expose] public section
 
 set_option autoImplicit false
 

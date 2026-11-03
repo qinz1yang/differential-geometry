@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

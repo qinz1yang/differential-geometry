@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCoreBase
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCoreBase
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def corePlaneDefining (z : EuclideanSpace ℝ (Fin 2)) : ℝ := 1 / 8 - ‖z‖ ^ 2
+def corePlaneDefining (z : EuclideanSpace ℝ (Fin 2)) : ℝ := 1 / 8 - ‖z‖ ^ 2
 
 private theorem corePlane_regular {z : EuclideanSpace ℝ (Fin 2)}
     (hz : corePlaneDefining z = 0) : fderiv ℝ corePlaneDefining z ≠ 0 := by

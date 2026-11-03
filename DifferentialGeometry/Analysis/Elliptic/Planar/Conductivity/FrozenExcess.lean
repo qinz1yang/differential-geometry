@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
-import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradientDecayTransfer
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
+public import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradientDecayTransfer
+
+@[expose] public section
 
 noncomputable section
 

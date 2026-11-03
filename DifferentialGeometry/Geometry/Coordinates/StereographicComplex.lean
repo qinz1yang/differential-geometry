@@ -1,5 +1,9 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Geometry.Coordinates.Stereographic
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Geometry.Coordinates.Stereographic
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ def sphereNorthPole : Metric.sphere (0 : E3) 1 :=
 
 theorem sphereNorthPole_coe : (sphereNorthPole : E3) = EuclideanSpace.single 0 1 := rfl
 
-private theorem norm_sphereNorthPole : ‖(sphereNorthPole : E3)‖ = 1 := by
+theorem norm_sphereNorthPole : ‖(sphereNorthPole : E3)‖ = 1 := by
   simp [sphereNorthPole, EuclideanSpace.single]
 
 private theorem northPole_inner (x : E3) : inner ℝ (sphereNorthPole : E3) x = x 0 := by

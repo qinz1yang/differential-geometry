@@ -3,15 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Order.Filter.Finite
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
-import DifferentialGeometry.Topology.PiecewiseLinear.DisjointGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+module
+
+public import Mathlib.Order.Filter.Finite
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

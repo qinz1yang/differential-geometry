@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
-import DifferentialGeometry.Topology.Homology.HurewiczNullhomotopyCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNonvacuity
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+public import DifferentialGeometry.Topology.Homology.HurewiczNullhomotopyCriterion
+public import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
+public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNonvacuity
+
+@[expose] public section
 
 noncomputable section
 

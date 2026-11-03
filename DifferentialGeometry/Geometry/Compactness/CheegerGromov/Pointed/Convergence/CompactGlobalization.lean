@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

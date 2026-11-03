@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
+
+@[expose] public section
 
 set_option autoImplicit false
 

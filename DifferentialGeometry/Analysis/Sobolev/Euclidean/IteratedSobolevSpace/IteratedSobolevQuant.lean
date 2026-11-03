@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Estimates.WeightedSums
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+module
+
+public import DifferentialGeometry.Analysis.Estimates.WeightedSums
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+
+@[expose] public section
 
 noncomputable section
 

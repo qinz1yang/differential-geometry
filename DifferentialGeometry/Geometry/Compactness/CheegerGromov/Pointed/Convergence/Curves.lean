@@ -1,11 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
-import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Comparison.MinimizingRayBlowup
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+public import DifferentialGeometry.Geometry.Geodesic.Ray
+public import DifferentialGeometry.Geometry.Comparison.MinimizingRayBlowup
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
+
+@[expose] public section
 
 noncomputable section
 

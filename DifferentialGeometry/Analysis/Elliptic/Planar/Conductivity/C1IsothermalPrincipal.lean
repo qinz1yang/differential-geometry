@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1PrincipalChart
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalSolution
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.RescaledPrincipalChart
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1PrincipalChart
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalSolution
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.RescaledPrincipalChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

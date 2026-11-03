@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Sobolev
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Sobolev
+
+@[expose] public section
 
 noncomputable section
 

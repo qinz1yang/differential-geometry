@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
+
+@[expose] public section
 
 set_option autoImplicit false
 

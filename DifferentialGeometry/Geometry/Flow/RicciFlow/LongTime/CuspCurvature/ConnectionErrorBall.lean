@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.BallPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionError
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.BallPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionError
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

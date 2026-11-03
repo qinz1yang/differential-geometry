@@ -1,5 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinction
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 

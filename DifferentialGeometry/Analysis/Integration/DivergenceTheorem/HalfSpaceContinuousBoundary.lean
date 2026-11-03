@@ -1,13 +1,17 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Topology.Piecewise
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

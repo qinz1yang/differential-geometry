@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Simplex
-import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Simplex
+public import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

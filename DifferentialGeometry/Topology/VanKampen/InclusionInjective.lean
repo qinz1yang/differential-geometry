@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoComponentVanKampen
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoComponentVanKampen
+
+@[expose] public section
 
 set_option autoImplicit false
 

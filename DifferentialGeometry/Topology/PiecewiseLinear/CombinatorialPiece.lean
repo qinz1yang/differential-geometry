@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+
+@[expose] public section
 
 open Set
 

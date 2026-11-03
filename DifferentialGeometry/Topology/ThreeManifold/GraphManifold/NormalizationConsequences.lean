@@ -1,19 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructure
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereInstances
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereSummand
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereInstances
+
+@[expose] public section
 
 set_option autoImplicit false
 

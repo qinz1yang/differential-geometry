@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import DifferentialGeometry.Analysis.Integration.LpNorm
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+
+@[expose] public section
 
 noncomputable section
 

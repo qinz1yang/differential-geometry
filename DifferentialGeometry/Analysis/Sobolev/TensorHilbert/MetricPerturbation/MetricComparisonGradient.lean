@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
+
+@[expose] public section
 
 noncomputable section
 

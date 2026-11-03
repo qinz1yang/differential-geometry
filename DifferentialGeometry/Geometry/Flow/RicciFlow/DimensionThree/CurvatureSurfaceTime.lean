@@ -1,10 +1,15 @@
-import Mathlib.Analysis.Convex.Topology
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLineFamily
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLineFamily
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LocalProduct
+
+@[expose] public section
 
 noncomputable section
 

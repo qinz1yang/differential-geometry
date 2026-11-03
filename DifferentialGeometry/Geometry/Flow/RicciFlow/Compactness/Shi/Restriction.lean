@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

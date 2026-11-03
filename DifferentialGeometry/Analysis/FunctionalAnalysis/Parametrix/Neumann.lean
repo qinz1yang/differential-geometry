@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Linear
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+
+@[expose] public section
 
 noncomputable section
 

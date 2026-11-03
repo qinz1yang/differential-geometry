@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionNaturality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallChains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionNaturality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallChains
+
+@[expose] public section
 
 /-! # Subdivision and its homotopy preserve the same original carriers -/
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
-import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

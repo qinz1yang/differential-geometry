@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
-import DifferentialGeometry.Topology.Compactness.TimeInterval
-import DifferentialGeometry.Topology.Compactness.PeriodicImage
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
+public import DifferentialGeometry.Topology.Compactness.TimeInterval
+
+@[expose] public section
 
 open Set
 

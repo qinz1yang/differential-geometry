@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CofaceSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CofaceSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
+
+@[expose] public section
 
 open Set Topology Metric
 

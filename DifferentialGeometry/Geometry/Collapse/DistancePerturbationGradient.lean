@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
-import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassificationApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectionalCarrier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectionalCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

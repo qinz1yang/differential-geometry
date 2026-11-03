@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
-import Mathlib.Basic.ENNReal.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
+public import Mathlib.Basic.ENNReal.Basic
+
+@[expose] public section
 
 noncomputable section
 

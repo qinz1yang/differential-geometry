@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
-import DifferentialGeometry.Topology.Homology.Relative.Map
-import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
-import DifferentialGeometry.Topology.Homology.SmallChains.Union
-import Mathlib.Algebra.Homology.QuasiIso
-import DifferentialGeometry.Topology.Homology.Excision
+module
+
+public import Mathlib.Algebra.Homology.QuasiIso
+public import DifferentialGeometry.Topology.Homology.Excision
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

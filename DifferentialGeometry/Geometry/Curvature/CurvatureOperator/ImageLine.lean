@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.EndomorphismNaturality
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ParallelImage
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ParallelImage
+
+@[expose] public section
 
 set_option autoImplicit false
 

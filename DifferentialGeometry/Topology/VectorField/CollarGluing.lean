@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.CollarNormalization
+module
+
+public import DifferentialGeometry.Topology.VectorField.CollarNormalization
+
+@[expose] public section
 
 open Bundle Set
 open scoped Manifold ContDiff Topology

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.StageSmooth
-import DifferentialGeometry.Geometry.Fibration.StageStepApplications
-import DifferentialGeometry.Geometry.Metric.CloudManifold
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageSmooth
+public import DifferentialGeometry.Geometry.Fibration.StageStepApplications
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPerturbation
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
-import DifferentialGeometry.Geometry.Metric.UniformTensorConvergence
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
+public import DifferentialGeometry.Geometry.Metric.UniformTensorConvergence
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ namespace DifferentialGeometry.Analysis.RoundCylindricalProfile
 open Metric Filter
 open scoped ContDiff Topology
 
-private def radiusBump : ContDiffBump (0 : ℝ) :=
+def radiusBump : ContDiffBump (0 : ℝ) :=
   ⟨1, 2, by norm_num, by norm_num⟩
 
 def roundRadius (r : ℝ) : ℝ :=
@@ -55,7 +59,7 @@ theorem bumpRadius_eq_cylinderRadius_of_le_dist {r : ℝ} (hr : 2 ≤ dist r 0) 
   rw [bumpRadius_eq_roundRadius_of_dist_le (by simp)]
   simp [roundRadius]
 
-private def transitionWidth : ℝ := 2 * (Real.pi - 1)
+def transitionWidth : ℝ := 2 * (Real.pi - 1)
 
 private theorem transitionWidth_pos : 0 < transitionWidth := by
   unfold transitionWidth

@@ -1,5 +1,10 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.ClosedCover
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.ClosedCover
+public import Mathlib.Data.Fintype.Option
+
+@[expose] public section
 
 open Set
 

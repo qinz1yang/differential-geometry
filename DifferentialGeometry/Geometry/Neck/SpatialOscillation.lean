@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarMetricControl
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.Oscillation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarMetricControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.Oscillation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

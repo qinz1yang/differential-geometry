@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.GeodesicAcceleration
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.DerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.GeodesicAcceleration
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.DerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+
+@[expose] public section
 
 set_option autoImplicit false
 

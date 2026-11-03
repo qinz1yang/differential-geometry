@@ -1,8 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Hyperbolic.Distance
-import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
-import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
-import DifferentialGeometry.Analysis.Calculus.LogGrowth
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Distance
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
+public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
+public import DifferentialGeometry.Analysis.Calculus.LogGrowth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

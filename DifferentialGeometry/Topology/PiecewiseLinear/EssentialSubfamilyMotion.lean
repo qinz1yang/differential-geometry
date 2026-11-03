@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSubfamilyDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSubfamilyDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+
+@[expose] public section
 
 open Set Topology
 

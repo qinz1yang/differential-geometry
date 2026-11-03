@@ -1,5 +1,9 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.UniformSpace.Cauchy
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.UniformSpace.Cauchy
+
+@[expose] public section
 
 set_option autoImplicit false
 

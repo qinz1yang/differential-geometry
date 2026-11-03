@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchAreaR5
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetLocalFactorR5
-import DifferentialGeometry.Topology.LocallyFinite.DiscreteSet
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchAreaR5
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetLocalFactorR5
+public import DifferentialGeometry.Topology.LocallyFinite.DiscreteSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

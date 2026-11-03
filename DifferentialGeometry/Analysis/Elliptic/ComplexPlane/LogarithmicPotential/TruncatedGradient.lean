@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ open scoped Topology ContDiff Interval RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-private def logGradient (z : ℂ) : ℂ →L[ℝ] ℝ :=
+def logGradient (z : ℂ) : ℂ →L[ℝ] ℝ :=
   (‖z‖ ^ 2)⁻¹ • innerSL ℝ z
 
 private theorem norm_logGradient (z : ℂ) : ‖logGradient z‖ = ‖z‖⁻¹ := by

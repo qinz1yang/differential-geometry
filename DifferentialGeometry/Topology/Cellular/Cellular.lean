@@ -1,6 +1,11 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

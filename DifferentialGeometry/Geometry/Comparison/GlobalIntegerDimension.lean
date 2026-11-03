@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

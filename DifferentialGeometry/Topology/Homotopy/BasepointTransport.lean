@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Homotopy.TransportComposition
-import DifferentialGeometry.Topology.Homotopy.TransportContinuity
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Homotopy.TransportComposition
+public import DifferentialGeometry.Topology.Homotopy.TransportContinuity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedFromQuarterBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedFromQuarterBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

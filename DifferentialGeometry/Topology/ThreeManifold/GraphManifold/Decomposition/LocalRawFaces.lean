@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalRawRefinement
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationPorts
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalRawRefinement
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationPorts
+
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -178,7 +182,6 @@ def rawFacesShrinkOwnedSide {W : CompactCarrier.{u}} (T : TorusPresentation W)
     T.OwnedSide i ≃ (T.shrink hδ hδ1).OwnedSide i :=
   Equiv.subtypeEquivRight fun s => by
     rw [T.shrink_sidePiece hδ hδ1]
-    exact Iff.rfl
 
 private theorem rawFacesLocal_collar {C : CompactCarrier.{u}} (R : RawGraphPresentation C)
     (ψ : Fin R.externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))

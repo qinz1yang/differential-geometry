@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.Order.Interval.Set.Disjoint
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.Order.Interval.Set.Disjoint
+
+@[expose] public section
 
 open Set
 open scoped ENNReal

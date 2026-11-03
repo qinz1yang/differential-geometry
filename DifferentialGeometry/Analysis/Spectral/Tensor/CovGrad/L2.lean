@@ -1,8 +1,12 @@
-import Mathlib.Topology.UniformSpace.Completion
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+module
+
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 
@@ -133,7 +137,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
         SmoothCcTensor g r (s + 1)) : TensorL2 r (s + 1) g) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private lemma covGradL2Lin_norm_le
+lemma covGradL2Lin_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensorH1 g r s) :
     ‖covGradL2Lin (I := I) (M := M) g r s w‖ ≤ 1 * ‖w‖ := by

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set MeasureTheory

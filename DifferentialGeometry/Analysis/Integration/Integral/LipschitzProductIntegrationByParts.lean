@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Analysis.Integration.Integral.Prod
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Analysis.Integration.Integral.Prod
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped Topology NNReal

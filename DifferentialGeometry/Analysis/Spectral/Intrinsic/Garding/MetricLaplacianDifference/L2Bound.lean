@@ -1,4 +1,26 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.TimeDependence
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.TimeDependence
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -33,7 +55,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private noncomputable def scalarL2ToH0
+noncomputable def L2Bound.scalarL2ToH0
     (g : SmoothRiemannianMetric I M) :
     TensorL2 0 0 g →ₗᵢ[Real]
       TensorHs (I := I) (M := M) g 0 0 0 :=
@@ -47,7 +69,7 @@ noncomputable def lapDiff
     (T : D.RegularTime) (s : Real) :
     TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
       TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0 :=
-  (scalarL2ToH0 (I := I) (M := M)
+  (L2Bound.scalarL2ToH0 (I := I) (M := M)
     (g_fam (T : Real))).toContinuousLinearMap.comp
       (lapDiffL2 (I := I) (M := M) g_fam T s)
 
@@ -70,7 +92,7 @@ theorem lapDiff_norm_eq_lapDiffL2
     ‖lapDiff (I := I) (M := M) g_fam T s‖ =
       ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ := by
   unfold lapDiff
-  exact (scalarL2ToH0 (I := I) (M := M)
+  exact (L2Bound.scalarL2ToH0 (I := I) (M := M)
     (g_fam (T : Real))).norm_toContinuousLinearMap_comp
 
 theorem lapDiff_continuousOn_of_lapDiffL2
@@ -83,7 +105,7 @@ theorem lapDiff_continuousOn_of_lapDiffL2
       (fun s : Real => lapDiff (I := I) (M := M) g_fam T s) S := by
   change ContinuousOn
     (fun s : Real =>
-      (scalarL2ToH0 (I := I) (M := M)
+      (L2Bound.scalarL2ToH0 (I := I) (M := M)
         (g_fam (T : Real))).toContinuousLinearMap.comp
           (lapDiffL2 (I := I) (M := M) g_fam T s)) S
   let post :
@@ -95,7 +117,7 @@ theorem lapDiff_continuousOn_of_lapDiffL2
       (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2)
       (TensorL2 0 0 (g_fam (T : Real)))
       (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0))
-      (scalarL2ToH0 (I := I) (M := M)
+      (L2Bound.scalarL2ToH0 (I := I) (M := M)
         (g_fam (T : Real))).toContinuousLinearMap
   exact post.continuous.comp_continuousOn hcont
 

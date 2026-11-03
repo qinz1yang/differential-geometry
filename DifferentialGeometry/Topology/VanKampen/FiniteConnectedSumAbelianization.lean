@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.ConnectedSumAbelianization
+module
+
+public import DifferentialGeometry.Topology.VanKampen.ConnectedSumAbelianization
+
+@[expose] public section
 
 set_option autoImplicit false
 

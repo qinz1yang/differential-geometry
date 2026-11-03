@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.ClosedBallComplement
-import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
-import DifferentialGeometry.Topology.Homotopy.SimplyConnected
+module
+
+public import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
+public import DifferentialGeometry.Topology.Homotopy.SimplyConnected
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteBoundaryExhaustion
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteLocalModel
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteBoundaryExhaustion
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteLocalModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+
+@[expose] public section
 
 open Set Topology
 

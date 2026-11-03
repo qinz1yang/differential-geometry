@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Connected.Basic
+
+@[expose] public section
 
 section
 

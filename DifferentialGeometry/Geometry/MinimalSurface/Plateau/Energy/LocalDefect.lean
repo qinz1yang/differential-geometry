@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartFilling
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartFilling
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
+
+@[expose] public section
 
 section
 

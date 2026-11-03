@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Morse.CriticalPoint
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Morse.CriticalPoint
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

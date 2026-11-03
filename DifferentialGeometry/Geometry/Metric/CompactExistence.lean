@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

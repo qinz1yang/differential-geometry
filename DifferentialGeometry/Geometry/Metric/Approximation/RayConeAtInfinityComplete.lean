@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeChain
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RawFaceNeighborhood
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RawFaceNeighborhood
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

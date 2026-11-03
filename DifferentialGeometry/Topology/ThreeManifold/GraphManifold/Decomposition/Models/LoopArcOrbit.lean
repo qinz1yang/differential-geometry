@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallLatitude
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallLatitude
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +20,7 @@ theorem loopBallArcHeight_bounds (t : Set.Icc (0 : ℝ) 1) :
   unfold loopBallArcHeight
   constructor <;> linarith [ht.1, ht.2]
 
-private def arcPlaneRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
+def arcPlaneRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
   Real.sqrt (1 - loopBallArcHeight t ^ 2)
 
 private theorem arcPlaneRadius_pos (t : Set.Icc (0 : ℝ) 1) : 0 < arcPlaneRadius t := by

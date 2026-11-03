@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
-import DifferentialGeometry.Geometry.Curvature.TensorPowerAction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
+public import DifferentialGeometry.Geometry.Curvature.TensorPowerAction
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

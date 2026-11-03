@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

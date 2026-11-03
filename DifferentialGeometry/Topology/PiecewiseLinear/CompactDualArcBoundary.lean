@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualEdgeEndpoints
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTriangleEndpoints
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualEdgeEndpoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTriangleEndpoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
+
+@[expose] public section
 
 open Set Topology
 

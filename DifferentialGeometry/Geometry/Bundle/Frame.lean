@@ -2,8 +2,12 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.BumpFunction
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.BumpFunction
+
+@[expose] public section
 
 open scoped Manifold Topology ContDiff
 open Bundle Filter

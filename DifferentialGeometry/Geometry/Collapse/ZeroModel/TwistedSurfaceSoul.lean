@@ -1,6 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PrescribedVelocityHomotopy
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.VectorBundle.ZeroSection
+
+@[expose] public section
 
 set_option autoImplicit false
 

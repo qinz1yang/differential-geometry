@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Basic
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Naturality
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Basic
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Naturality
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+
+@[expose] public section
 
 set_option autoImplicit false
 

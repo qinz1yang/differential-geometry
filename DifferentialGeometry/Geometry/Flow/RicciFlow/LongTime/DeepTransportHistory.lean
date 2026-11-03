@@ -1,8 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecordHypFar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecordHypFar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,11 +31,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private castStageMap castStageMap_smooth crossing_transport metric_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+open DifferentialGeometry.RicciFlow.Surgery.Topology (castStageMap)
 
-open private RetainedCoreHistory.incomingBackwardNeckOfPrefix from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (incomingBackwardNeckOfPrefix)
 
 def IncomingBackwardNeckDeep.ofInitialEmbedding
     {H J : ObservedHistory.{u}} (hcount : H.eventCount ≤ J.eventCount)
@@ -32,6 +48,45 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
     {N' : NormalizedNeck (J.event (i.castLE hcount)).terminal.metric δ k}
     (hneck : HEq N' N) (D : IncomingBackwardNeckDeep H i N r θ) :
     IncomingBackwardNeckDeep J (i.castLE hcount) N' r θ := by
+  have castStageMap_smooth_deep {P Q : OrientedThreeStage.{u}} (h : P = Q)
+      {δ₀ : ℝ} (f : C(neckBuffer δ₀, P.Carrier))
+      (hf : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ f) :
+      IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (castStageMap h f) := by
+    cases h
+    exact hf
+  have crossing_transport_deep
+      {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+      (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
+      {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+      (hE : HEq E F) {δ₀ : ℝ}
+      (f : C(neckBuffer δ₀, P.Carrier)) (g : C(neckBuffer δ₀, Q.Carrier))
+      (hf : ∀ x, E.RegularCrossing (f x) (g x)) :
+      ∀ x, F.RegularCrossing (castStageMap hP f x) (castStageMap hQ g x) := by
+    cases hP
+    cases hQ
+    cases ha
+    cases hs
+    cases eq_of_heq hE
+    exact hf
+  have metric_transport_deep
+      {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+      (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
+      {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+      (hE : HEq E F) {δ₀ : ℝ}
+      (f : C(neckBuffer δ₀, P.Carrier)) (t : ℝ) (x : neckBuffer δ₀)
+      (V W : TangentSpace NeckCylinderModel x) :
+      (F.incoming.flow.base.metric t).inner (castStageMap hP f x)
+        (mfderiv NeckCylinderModel ThreeModel (castStageMap hP f) x V)
+        (mfderiv NeckCylinderModel ThreeModel (castStageMap hP f) x W) =
+      (E.incoming.flow.base.metric t).inner (f x)
+        (mfderiv NeckCylinderModel ThreeModel f x V)
+        (mfderiv NeckCylinderModel ThreeModel f x W) := by
+    cases hP
+    cases hQ
+    cases ha
+    cases hs
+    cases eq_of_heq hE
+    rfl
   let old (j : Fin J.eventCount) (hj : j.val ≤ i.val) : Fin H.eventCount :=
     ⟨j.val, lt_of_le_of_lt hj i.isLt⟩
   have htimeSucc (j : Fin H.eventCount) :
@@ -52,7 +107,7 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
     one_le_depth := D.one_le_depth
     deep_left_nonneg := by rw [htimeSucc]; exact D.deep_left_nonneg
     deepChart := deepChart
-    deepChart_smooth := fun j hj ha => castStageMap_smooth _ _ (D.deepChart_smooth _ _ _)
+    deepChart_smooth := fun j hj ha => castStageMap_smooth_deep _ _ (D.deepChart_smooth _ _ _)
     deepChart_eq := ?_
     deep_crossing := ?_
     deep_metric_on_slab := ?_
@@ -75,7 +130,7 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
       rw [htimeSucc] at hn
       have ht : J.time ⟨j.val + 1 + 1, by omega⟩ = H.time next₀.succ := htime next₀.succ
       exact ht ▸ hn
-    exact crossing_transport (hstage j₀.castSucc).symm (hstage j₀.succ).symm
+    exact crossing_transport_deep (hstage j₀.castSucc).symm (hstage j₀.succ).symm
       (htime j₀.castSucc).symm (htime j₀.succ).symm (hevent j₀).symm
       (D.deepChart j₀ hj.le ha₀)
       (D.deepChart next₀ (by change j.val + 1 ≤ i.val; omega) hn₀)
@@ -96,7 +151,7 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
       (mfderiv NeckCylinderModel ThreeModel
         (castStageMap (hstage j₀.castSucc).symm (D.deepChart j₀ hj ha₀)) x W)
     rw [show J.time (i.castLE hcount).succ = H.time i.succ from htime i.succ]
-    have hmetric := metric_transport (hstage j₀.castSucc).symm (hstage j₀.succ).symm
+    have hmetric := metric_transport_deep (hstage j₀.castSucc).symm (hstage j₀.succ).symm
       (htime j₀.castSucc).symm (htime j₀.succ).symm (hevent j₀).symm (D.deepChart j₀ hj ha₀)
       (H.time i.succ + r ^ 2 * v) x V W
     exact (D.deep_metric_on_slab j₀ hj ha₀ v hv hlo₀ hhi₀ x V W).trans

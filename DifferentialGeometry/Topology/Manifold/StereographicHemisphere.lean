@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Embedding.SphericalCap
+module
+
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Embedding.SphericalCap
+
+@[expose] public section
 
 open scoped Pointwise
 open EuclideanGeometry (sphericalCap sphericalCapHeight sphericalCap_neg_one_image_closedBall)

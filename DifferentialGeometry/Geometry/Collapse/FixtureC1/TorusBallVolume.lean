@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

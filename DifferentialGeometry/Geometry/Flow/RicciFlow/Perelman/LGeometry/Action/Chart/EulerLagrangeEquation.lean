@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.ForceRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Christoffel
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
-import DifferentialGeometry.Geometry.Geodesic.PhaseField
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.ForceRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Christoffel
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
+public import DifferentialGeometry.Geometry.Geodesic.PhaseField
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+
+@[expose] public section
 
 set_option autoImplicit false
 

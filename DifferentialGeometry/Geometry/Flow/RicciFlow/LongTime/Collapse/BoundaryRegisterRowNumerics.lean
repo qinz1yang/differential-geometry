@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

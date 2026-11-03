@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram.Perturbation
-import DifferentialGeometry.Analysis.Calculus.ProductPerturbation
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram.Perturbation
+public import DifferentialGeometry.Analysis.Calculus.ProductPerturbation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

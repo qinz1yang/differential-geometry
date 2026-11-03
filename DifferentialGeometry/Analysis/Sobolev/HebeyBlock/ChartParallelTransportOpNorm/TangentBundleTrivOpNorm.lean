@@ -1,17 +1,20 @@
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.ContinuousRiemannianMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.VectorBundle.Trivialization.OpNorm
+module
+
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.VectorBundle.Trivialization.OpNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+
+@[expose] public section
 
 noncomputable section
 

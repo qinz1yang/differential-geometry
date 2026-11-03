@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.Finite
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.Finite
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +29,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-private def heatParametrixLocalDomain
+def heatParametrixLocalDomain
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) : Set M :=
   B.dom ∩ ((normalChartAt g p).source ∩

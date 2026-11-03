@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -141,7 +145,7 @@ private theorem norm_le_one_of_mem_closedBall (v : ThreeBall) : ‖(v : ThreeSpa
   have h : dist (v : ThreeSpace) 0 ≤ 1 := Metric.mem_closedBall.mp v.2
   rwa [dist_eq_norm, sub_zero] at h
 
-private theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ ThreeBall := by
+theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ ThreeBall := by
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
   exact h
 
@@ -215,7 +219,7 @@ private theorem isOpen_core_upper : IsOpen {z : cylinderTubeSystem.core | 1 ≤ 
   rw [hset]
   exact isClosed_core_lower.isOpen_compl
 
-private def lowerPoint (z : TubeDomain) : ThreeBall :=
+def lowerPoint (z : TubeDomain) : ThreeBall :=
   ⟨(-(z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
     mem_threeBall_of_norm_le (by
       rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
@@ -223,7 +227,7 @@ private def lowerPoint (z : TubeDomain) : ThreeBall :=
       rw [abs_div, abs_neg, abs_two]
       linarith)⟩
 
-private def upperPoint (z : TubeDomain) : ThreeBall :=
+def upperPoint (z : TubeDomain) : ThreeBall :=
   ⟨((z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
     mem_threeBall_of_norm_le (by
       rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
@@ -231,7 +235,7 @@ private def upperPoint (z : TubeDomain) : ThreeBall :=
       rw [abs_div, abs_two]
       linarith)⟩
 
-private def coreInclusionMap (z : cylinderTubeSystem.core) : ThreeBall ⊕ ThreeBall :=
+def coreInclusionMap (z : cylinderTubeSystem.core) : ThreeBall ⊕ ThreeBall :=
   if (z.1.2 : ℝ) ≤ -1 then Sum.inl (lowerPoint z.1) else Sum.inr (upperPoint z.1)
 
 private theorem coreInclusionMap_lower {z : cylinderTubeSystem.core}
@@ -252,7 +256,7 @@ private theorem continuous_upperPoint :
   Continuous.subtype_mk (f := fun z : cylinderTubeSystem.core => ((z.1.2 : ℝ) / 2) • (z.1.1 : ThreeSpace))
     (by fun_prop) _
 
-private theorem continuous_coreInclusionMap : Continuous coreInclusionMap := by
+theorem continuous_coreInclusionMap : Continuous coreInclusionMap := by
   rw [continuous_iff_continuousAt]
   intro z
   by_cases h : (z.1.2 : ℝ) ≤ -1
@@ -344,18 +348,18 @@ private theorem injective_coreInclusionMap : Injective coreInclusionMap := by
       exact absurd h Sum.inr_ne_inl
     · exact coreInclusionMap_injective_upper z w hz hw hzw
 
-private theorem isEmbedding_coreInclusionMap : Topology.IsEmbedding coreInclusionMap := by
+theorem isEmbedding_coreInclusionMap : Topology.IsEmbedding coreInclusionMap := by
   have : CompactSpace ↥(cylinderTubeSystem.core) := isCompact_iff_compactSpace.mp isCompact_core
   exact (continuous_coreInclusionMap.isClosedEmbedding injective_coreInclusionMap).isEmbedding
 
-private def halfPoint (y : ThreeBall) : ThreeBall :=
+def halfPoint (y : ThreeBall) : ThreeBall :=
   ⟨(1/2 : ℝ) • (y : ThreeSpace),
     mem_threeBall_of_norm_le (by
       rw [norm_smul]
       norm_num
       linarith [norm_le_one_of_mem_closedBall y])⟩
 
-private theorem continuous_halfPoint : Continuous halfPoint :=
+theorem continuous_halfPoint : Continuous halfPoint :=
   Continuous.subtype_mk (f := fun y : ThreeBall => (1/2 : ℝ) • (y : ThreeSpace)) (by fun_prop) _
 
 private theorem injective_halfPoint : Injective halfPoint := by
@@ -370,7 +374,7 @@ private theorem injective_halfPoint : Injective halfPoint := by
 private theorem isEmbedding_halfPoint : Topology.IsEmbedding halfPoint :=
   (continuous_halfPoint.isClosedEmbedding injective_halfPoint).isEmbedding
 
-private def capMap (side : Bool) : C(ThreeBall, ThreeBall ⊕ ThreeBall) :=
+def capMap (side : Bool) : C(ThreeBall, ThreeBall ⊕ ThreeBall) :=
   match side with
   | false => ⟨fun y => Sum.inl (halfPoint y), continuous_inl.comp continuous_halfPoint⟩
   | true => ⟨fun y => Sum.inr (halfPoint y), continuous_inr.comp continuous_halfPoint⟩
@@ -381,7 +385,7 @@ private theorem capMap_false_apply (y : ThreeBall) :
 private theorem capMap_true_apply (y : ThreeBall) :
     capMap true y = Sum.inr (halfPoint y) := rfl
 
-private theorem isEmbedding_capMap (side : Bool) : Topology.IsEmbedding (capMap side) := by
+theorem isEmbedding_capMap (side : Bool) : Topology.IsEmbedding (capMap side) := by
   cases side
   · change Topology.IsEmbedding (fun y : ThreeBall => Sum.inl (halfPoint y))
     exact (Topology.IsEmbedding.inl (X := ThreeBall) (Y := ThreeBall)).comp isEmbedding_halfPoint

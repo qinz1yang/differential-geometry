@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import Mathlib.Order.Monotone.Basic
-import DifferentialGeometry.Topology.Order.DiagonalExtraction
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+public import Mathlib.Order.Monotone.Basic
+public import DifferentialGeometry.Topology.Order.DiagonalExtraction
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,10 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
-import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
-import DifferentialGeometry.Analysis.ODE.Flow.CutoffInterval
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
+public import DifferentialGeometry.Analysis.ODE.Flow.CutoffInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
+module
+
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.RampAngle
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Topology.Morse.CriticalPoints
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+
+@[expose] public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

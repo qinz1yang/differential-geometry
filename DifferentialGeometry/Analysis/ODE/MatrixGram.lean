@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.LinearAlgebra.Matrix.Basis
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.LinearAlgebra.Matrix.Basis
+public import Mathlib.Topology.Instances.Matrix
+
+@[expose] public section
 
 set_option autoImplicit false
 

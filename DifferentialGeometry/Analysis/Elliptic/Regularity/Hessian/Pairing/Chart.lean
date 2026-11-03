@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

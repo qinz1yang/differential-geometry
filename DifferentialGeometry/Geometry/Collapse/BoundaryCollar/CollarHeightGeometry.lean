@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
-import DifferentialGeometry.Geometry.Metric.ParameterDerivative
+module
+
+public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
+public import DifferentialGeometry.Geometry.Metric.ParameterDerivative
+
+@[expose] public section
 
 noncomputable section
 

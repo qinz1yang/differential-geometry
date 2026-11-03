@@ -1,10 +1,14 @@
-import Mathlib.Basic.Real.Sign
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+module
+
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +24,7 @@ section Param
 
 variable [AddCommGroup E] [Module ℝ E]
 
-private noncomputable def tetraLinear (q : Fin 4 → E) : ThreeSpace →ₗ[ℝ] E :=
+noncomputable def tetraLinear (q : Fin 4 → E) : ThreeSpace →ₗ[ℝ] E :=
   ∑ i : Fin 3, (EuclideanSpace.proj i : ThreeSpace →L[ℝ] ℝ).toLinearMap.smulRight
     (q i.succ - q 0)
 

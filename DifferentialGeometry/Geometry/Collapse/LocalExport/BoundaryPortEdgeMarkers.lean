@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
+public import DifferentialGeometry.Geometry.Fibration.EdgeCloud
+
+@[expose] public section
 
 set_option autoImplicit false
 

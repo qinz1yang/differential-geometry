@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.EulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.Morse.EulerCharacteristic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

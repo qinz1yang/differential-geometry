@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentModelPatchBallPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldGood
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelSlack
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentModelPatchBallPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldGood
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelSlack
+
+@[expose] public section
 
 set_option autoImplicit false
 

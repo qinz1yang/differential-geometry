@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MFDerivSurjectivity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MFDerivSurjectivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

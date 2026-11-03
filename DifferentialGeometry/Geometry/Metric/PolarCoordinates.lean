@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.RadialField
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.RadialField
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,9 +67,9 @@ theorem euclideanPolarMap_ne_zero {q : sphere (0 : E) 1 × ℝ} (hq : 0 < q.2) :
   rw [euclideanPolarMap_norm_of_pos hq]
   exact hq.ne'
 
-private def polarTargetOpen : Opens E := ⟨{0}ᶜ, isOpen_compl_singleton⟩
+def polarTargetOpen : Opens E := ⟨{0}ᶜ, isOpen_compl_singleton⟩
 
-private def polarBack (x : polarTargetOpen (E := E)) : sphere (0 : E) 1 × ℝ :=
+def polarBack (x : polarTargetOpen (E := E)) : sphere (0 : E) 1 × ℝ :=
   let q := homeomorphUnitSphereProd E x
   (q.1, q.2.1)
 
@@ -110,11 +113,11 @@ private theorem polarBack_right (x : polarTargetOpen (E := E)) :
     euclideanPolarMap (polarBack x) = (x : E) := by
   exact congrArg Subtype.val ((homeomorphUnitSphereProd E).symm_apply_apply x)
 
-private noncomputable def polarDefault [Nontrivial E] : sphere (0 : E) 1 × ℝ :=
+noncomputable def polarDefault [Nontrivial E] : sphere (0 : E) 1 × ℝ :=
   (Classical.choice (NormedSpace.sphere_nonempty_rclike ℝ
     (E := E) (r := (1 : ℝ)) zero_le_one), 0)
 
-private noncomputable def polarInverse [Nontrivial E] (x : E) : sphere (0 : E) 1 × ℝ := by
+noncomputable def polarInverse [Nontrivial E] (x : E) : sphere (0 : E) 1 × ℝ := by
   classical
   exact if hx : x ≠ 0 then polarBack ⟨x, hx⟩ else polarDefault
 

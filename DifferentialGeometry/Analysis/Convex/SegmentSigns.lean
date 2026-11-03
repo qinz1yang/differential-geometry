@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Convex.Segment
+module
+
+public import Mathlib.Analysis.Convex.Segment
+
+@[expose] public section
 
 open Set
 

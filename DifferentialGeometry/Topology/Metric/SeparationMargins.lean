@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LensImages
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSeparationScales
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LensImages
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSeparationScales
+
+@[expose] public section
 
 open Set
 

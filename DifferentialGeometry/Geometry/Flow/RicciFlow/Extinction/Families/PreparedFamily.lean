@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonArea
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonHomotopy
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonArea
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonHomotopy
+
+@[expose] public section
 
 noncomputable section
 

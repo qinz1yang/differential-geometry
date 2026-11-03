@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.Euclidean
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.Euclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 

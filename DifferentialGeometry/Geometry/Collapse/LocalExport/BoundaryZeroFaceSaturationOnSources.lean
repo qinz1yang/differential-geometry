@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,19 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkDirections
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelConvexification
-import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskBallNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskBallNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

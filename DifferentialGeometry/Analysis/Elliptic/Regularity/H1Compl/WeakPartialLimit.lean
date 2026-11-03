@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientLipschitzBound
-import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientLipschitzBound
+
+@[expose] public section
 
 noncomputable section
 

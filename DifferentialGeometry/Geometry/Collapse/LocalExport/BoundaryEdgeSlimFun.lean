@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
-import DifferentialGeometry.Topology.Proper.SignedFunction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+public import DifferentialGeometry.Topology.Proper.SignedFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.TubeLevel
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialQuotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.TubeLevel
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialQuotient
+
+@[expose] public section
 
 noncomputable section
 
@@ -118,7 +122,7 @@ open HyperbolicBoundary (poBoundaryMulAction)
 
 variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1))
 
-private local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction (by omega) Γ
+local instance TubeLevel.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction (by omega) Γ
 
 local notation "Q" => MulAction.orbitRel.Quotient Γ (HUpper (m + 1))
 local notation "q" => Quotient.mk (MulAction.orbitRel Γ (HUpper (m + 1)))

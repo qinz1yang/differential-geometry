@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Topology.VectorBundle.Negation
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+public import DifferentialGeometry.Topology.VectorBundle.Negation
+
+@[expose] public section
 
 set_option autoImplicit false
 

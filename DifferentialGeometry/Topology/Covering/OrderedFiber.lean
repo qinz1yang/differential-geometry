@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Covering.FiniteOrderedFiber
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Covering.FiniteOrderedFiber
+
+@[expose] public section
 
 noncomputable section
 open Set Function

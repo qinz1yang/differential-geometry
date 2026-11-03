@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.DeformationReduction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.DeformationReduction
+
+@[expose] public section
 
 noncomputable section
 

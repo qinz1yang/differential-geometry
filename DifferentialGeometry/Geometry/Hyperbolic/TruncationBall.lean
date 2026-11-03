@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
-import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.CuspVolume
-import DifferentialGeometry.Geometry.Metric.VolumeGrowth
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

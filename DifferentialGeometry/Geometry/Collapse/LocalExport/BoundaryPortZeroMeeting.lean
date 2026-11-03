@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
-import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
+public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
+
+@[expose] public section
 
 set_option autoImplicit false
 

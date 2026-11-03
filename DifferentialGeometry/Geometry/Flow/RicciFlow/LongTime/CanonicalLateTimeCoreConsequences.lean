@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSpatialCanonicalControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreNormalizedPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGoodWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSpatialCanonicalControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreNormalizedPrefix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGoodWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

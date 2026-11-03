@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Analysis.Calculus.Stepanov
-import DifferentialGeometry.Analysis.Normed.LinearMap
-import DifferentialGeometry.Topology.MetricSpace.Distortion
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Calculus.Stepanov
+public import DifferentialGeometry.Analysis.Normed.LinearMap
+public import DifferentialGeometry.Topology.MetricSpace.Distortion
+
+@[expose] public section
 
 noncomputable section
 

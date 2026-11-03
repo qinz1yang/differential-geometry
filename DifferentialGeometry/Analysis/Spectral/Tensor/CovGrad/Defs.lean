@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
-import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
-import DifferentialGeometry.Geometry.Connection.CovariantDerivative.CompactSupport
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
+public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivative.CompactSupport
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -34,7 +38,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private noncomputable def covGradGradSection
+noncomputable def covGradGradSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) :
     Π x : M, TangentSpace I x →L[ℝ] TensorRSSpace r s I x :=
@@ -56,7 +60,7 @@ private lemma covGradGradSection_apply
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma covGradGradSection_contMDiff
+lemma covGradGradSection_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r s ℝ E)) ∞
@@ -77,7 +81,7 @@ private lemma covGradGradSection_contMDiff
   rw [← contMDiffOn_univ]
   exact hop
 
-private noncomputable def covGradSmoothSection
+noncomputable def covGradSmoothSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) :=
   letI : NormedAddCommGroup (TensorRSModel r (s + 1) ℝ E) :=
@@ -149,7 +153,7 @@ private lemma covGradSmoothSection_toModel_eq_zero_off_tsupport
   rw [covGradSmoothSection_apply, hgrad_zero, map_zero, TensorRSSpace.toModel_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma covGradSmoothSection_hasCompactSupport
+lemma covGradSmoothSection_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) :
     HasCompactSupport

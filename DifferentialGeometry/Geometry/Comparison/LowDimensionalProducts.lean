@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
-import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
-import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
+public import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
+public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
+
+@[expose] public section
 
 set_option autoImplicit false
 

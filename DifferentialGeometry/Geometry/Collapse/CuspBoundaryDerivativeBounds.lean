@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteDerivativeBounds
-import DifferentialGeometry.Geometry.Collapse.CuspidalCutBallLocalization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteDerivativeBounds
+public import DifferentialGeometry.Geometry.Collapse.CuspidalCutBallLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

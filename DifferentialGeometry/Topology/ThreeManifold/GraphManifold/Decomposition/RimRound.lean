@@ -1,6 +1,13 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

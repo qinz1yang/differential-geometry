@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

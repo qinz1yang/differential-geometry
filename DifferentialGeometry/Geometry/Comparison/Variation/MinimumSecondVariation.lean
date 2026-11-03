@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicEndpoints
-import DifferentialGeometry.Geometry.Comparison.Variation.TwistedEnergy
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicEndpoints
+public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedEnergy
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

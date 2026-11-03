@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
+
+@[expose] public section
 
 noncomputable section
 

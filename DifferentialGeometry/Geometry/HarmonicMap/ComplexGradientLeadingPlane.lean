@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientConformality
-import DifferentialGeometry.Analysis.Calculus.Invertible
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientConformality
+public import DifferentialGeometry.Analysis.Calculus.Invertible
+
+@[expose] public section
 
 set_option autoImplicit false
 

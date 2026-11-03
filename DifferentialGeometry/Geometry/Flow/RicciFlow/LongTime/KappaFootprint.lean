@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistortion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintMargin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFreshWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintMargin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFreshWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

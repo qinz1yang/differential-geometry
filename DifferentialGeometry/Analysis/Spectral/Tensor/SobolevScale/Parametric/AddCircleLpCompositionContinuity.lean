@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleContinuousComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleContinuousComposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
+
+@[expose] public section
 
 noncomputable section
 

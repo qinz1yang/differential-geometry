@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
+
+@[expose] public section
 
 noncomputable section
 

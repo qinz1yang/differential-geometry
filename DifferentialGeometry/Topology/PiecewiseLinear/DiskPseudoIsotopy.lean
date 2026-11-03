@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+
+@[expose] public section
 
 open Set
 

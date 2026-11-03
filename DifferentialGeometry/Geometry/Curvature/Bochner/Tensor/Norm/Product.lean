@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Decomposition
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerLeibniz
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.BochnerIdentity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.BochnerIdentity
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

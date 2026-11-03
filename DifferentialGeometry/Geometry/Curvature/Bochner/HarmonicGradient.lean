@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

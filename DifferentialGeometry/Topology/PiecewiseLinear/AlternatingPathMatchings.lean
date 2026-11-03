@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingBandAdjacency
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingBandAdjacency
+
+@[expose] public section
 
 namespace Fin
 

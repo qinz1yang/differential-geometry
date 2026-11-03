@@ -1,7 +1,49 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedRange
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Perturbation
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivativeLift
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedRange
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Perturbation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivativeLift
+import all DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivativeLift
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.MeasureTheory.Function.LpSpace.Complete
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.ProperAction.Basic
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.Instances.ZMultiples
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,16 +56,16 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private abbrev HsPi (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+abbrev HsPi (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (ι : Type*) (n : ℕ) := PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))
 
-private def inclusionPi
+def inclusionPi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n m : ℕ} (h : n ≤ m) : HsPi g ι m →L[ℝ] HsPi g ι n :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0) (by exact_mod_cast h))
 
-private def derivativePi
+def derivativePi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n m : ℕ) : HsPi g ι (n + m) →L[ℝ] HsPi g ι n :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι => iteratedParameterDerivativeHs g n m)
@@ -36,7 +78,7 @@ private theorem inclusionPi_injective
   intro i
   exact tensorHsInclusion_injective (by exact_mod_cast h) (congrArg (fun z => z i) hxy)
 
-private theorem derivativePi_comp_inclusionPi
+theorem derivativePi_comp_inclusionPi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n m : ℕ) :
     (derivativePi (ι := ι) g (n + 1) m).comp

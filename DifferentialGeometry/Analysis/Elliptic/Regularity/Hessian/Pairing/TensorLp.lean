@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakHessian
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakHessian
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
+import all DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakHessian
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -453,7 +458,7 @@ noncomputable def chartTensorPairingLocalLp
       chartTensorPairingLocal (I := I) (M := M) (u_h := u_h) g α φ :=
   MemLp.coeFn_toLp _
 
-private noncomputable def chartTensorPairingLocalMExt
+noncomputable def chartTensorPairingLocalMExt
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (x : M) : ℝ :=

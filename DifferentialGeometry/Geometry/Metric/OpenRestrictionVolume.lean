@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.Topology.Compactness.Lindelof
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
+module
+
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.Topology.Compactness.Lindelof
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,9 +26,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance openRestrictionVolumeModelMeasurable : MeasurableSpace E := borel E
 private local instance openRestrictionVolumeModelBorel : BorelSpace E := ⟨rfl⟩
-private local instance openRestrictionVolumeMeasurable : MeasurableSpace M := borel M
+local instance openRestrictionVolumeMeasurable : MeasurableSpace M := borel M
 private local instance openRestrictionVolumeBorel : BorelSpace M := ⟨rfl⟩
-private local instance openRestrictionVolumeSubtypeMeasurable (U : Opens M) :
+local instance openRestrictionVolumeSubtypeMeasurable (U : Opens M) :
     MeasurableSpace U := borel U
 private local instance openRestrictionVolumeSubtypeBorel (U : Opens M) :
     BorelSpace U := ⟨rfl⟩

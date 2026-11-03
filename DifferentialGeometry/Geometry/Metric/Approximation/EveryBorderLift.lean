@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgePoint
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgePoint
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

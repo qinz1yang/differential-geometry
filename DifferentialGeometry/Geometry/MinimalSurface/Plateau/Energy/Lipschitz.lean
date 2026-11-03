@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
+
+@[expose] public section
 
 noncomputable section
 

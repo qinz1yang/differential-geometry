@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,11 +13,11 @@ variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimension
   {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
   {g : A → B} {S : Set A} {n : ℕ∞ω}
 
-private def coordinates (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
+def coordinates (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :=
   (exists_coordinates_finrank hn hs hg x.property.1 (hr x x.property.1 x.property.2)).choose
 
-private theorem coordinates_spec (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
+theorem coordinates_spec (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
     x.val ∈ (coordinates hn hs hg hr x).source ∧
       (coordinates hn hs hg hr x).source ⊆ S ∧

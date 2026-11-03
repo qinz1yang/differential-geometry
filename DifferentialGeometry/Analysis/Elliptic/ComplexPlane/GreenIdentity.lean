@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.PolarDivergence
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.PolarDivergence
+
+@[expose] public section
 
 noncomputable section
 

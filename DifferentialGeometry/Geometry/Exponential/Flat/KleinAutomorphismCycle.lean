@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic
+module
+
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

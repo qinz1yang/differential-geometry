@@ -1,5 +1,9 @@
-import Mathlib.Topology.Maps.Basic
-import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+module
+
+public import Mathlib.Topology.Maps.Basic
+public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

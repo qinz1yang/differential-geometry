@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

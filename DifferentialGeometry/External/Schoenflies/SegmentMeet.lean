@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.PolyPath
+module
+
+public import DifferentialGeometry.External.Schoenflies.PolyPath
+
+@[expose] public section
 
 /-!
 # How two segments meet

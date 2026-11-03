@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Topology.PartitionOfUnity
-import DifferentialGeometry.Topology.Order.LiminfSum
-import DifferentialGeometry.Topology.PartitionOfUnity.FiniteSum
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Topology.PartitionOfUnity
+public import DifferentialGeometry.Topology.Order.LiminfSum
+public import DifferentialGeometry.Topology.PartitionOfUnity.FiniteSum
+
+@[expose] public section
 
 section
 

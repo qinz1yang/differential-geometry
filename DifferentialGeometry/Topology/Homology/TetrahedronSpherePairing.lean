@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.ConeThreeSpherePairing
-import DifferentialGeometry.Topology.Simplex.TetrahedronSphereCollapse
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeThreeSpherePairing
+public import DifferentialGeometry.Topology.Simplex.TetrahedronSphereCollapse
+
+@[expose] public section
 
 noncomputable section
 

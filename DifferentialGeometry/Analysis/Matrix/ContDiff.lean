@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Linter.Style
-import DifferentialGeometry.Analysis.Matrix.SmoothInverse
+module
+
+public import Mathlib.Tactic.Linter.Style
+public import DifferentialGeometry.Analysis.Matrix.SmoothInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

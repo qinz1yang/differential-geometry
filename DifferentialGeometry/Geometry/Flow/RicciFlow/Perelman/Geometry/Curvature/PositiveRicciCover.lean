@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.SphericalCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Hamilton
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SphericalCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Hamilton
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 open Manifold
 open scoped ContDiff

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
-import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
+public import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
+
+@[expose] public section
 
 set_option autoImplicit false
 

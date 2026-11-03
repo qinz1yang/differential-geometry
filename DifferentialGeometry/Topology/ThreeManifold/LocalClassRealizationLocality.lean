@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
-import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
-import DifferentialGeometry.Topology.Homology.LocalizationTransport
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
+public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
+public import DifferentialGeometry.Topology.Homology.LocalizationTransport
+
+@[expose] public section
 
 noncomputable section
 

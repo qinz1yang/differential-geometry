@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

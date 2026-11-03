@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 open scoped Topology
 

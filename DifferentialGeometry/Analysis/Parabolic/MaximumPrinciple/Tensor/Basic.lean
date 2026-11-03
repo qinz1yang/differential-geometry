@@ -1,16 +1,20 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

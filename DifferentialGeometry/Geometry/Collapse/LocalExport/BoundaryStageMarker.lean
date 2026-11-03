@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContribution
-import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityChain
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContribution
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

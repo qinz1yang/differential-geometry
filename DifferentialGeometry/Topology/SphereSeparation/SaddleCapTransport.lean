@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.CriticalSeparation
-import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleTransport
-import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularLevel.CriticalSeparation
+public import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleTransport
+public import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped ContDiff

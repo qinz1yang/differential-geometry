@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.SequentialGluing
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
+module
+
+public import DifferentialGeometry.Topology.Attachment.SequentialGluing
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
+
+@[expose] public section
 
 noncomputable section
 

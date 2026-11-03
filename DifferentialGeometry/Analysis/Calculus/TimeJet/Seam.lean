@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
-import DifferentialGeometry.Analysis.Calculus.TimeJet.JetPDE
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.JetPDE
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
+
+@[expose] public section
 
 section
 

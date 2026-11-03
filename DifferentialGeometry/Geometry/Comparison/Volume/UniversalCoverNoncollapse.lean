@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Distance
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Distance
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,9 +35,9 @@ private local instance universalCoverNoncollapseLiftMeasurable :
     MeasurableSpace (UniversalCover M) := borel (UniversalCover M)
 private local instance universalCoverNoncollapseLiftBorel :
     BorelSpace (UniversalCover M) := ⟨rfl⟩
-private local instance universalCoverNoncollapseC1 : IsManifold I 1 M :=
+local instance universalCoverNoncollapseC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance universalCoverNoncollapseLiftC1 :
+local instance universalCoverNoncollapseLiftC1 :
     IsManifold I 1 (UniversalCover M) := IsManifold.of_le (n := ∞) (by decide)
 
 omit [T2Space M] [ConnectedSpace M] [LocallyPathConnectedSpace M]

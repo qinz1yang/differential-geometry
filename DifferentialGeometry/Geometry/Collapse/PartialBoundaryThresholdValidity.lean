@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
+
+@[expose] public section
 
 set_option autoImplicit false
 

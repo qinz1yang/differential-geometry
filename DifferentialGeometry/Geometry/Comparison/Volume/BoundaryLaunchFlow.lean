@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorLift
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

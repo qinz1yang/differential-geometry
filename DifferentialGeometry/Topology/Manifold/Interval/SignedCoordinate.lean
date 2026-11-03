@@ -1,8 +1,33 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import DifferentialGeometry.Topology.Manifold.Interval.Interior
-import DifferentialGeometry.Topology.Manifold.Interval.StripHeight
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Topology.Manifold.Interval.Interior
+public import DifferentialGeometry.Topology.Manifold.Interval.StripHeight
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Add
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

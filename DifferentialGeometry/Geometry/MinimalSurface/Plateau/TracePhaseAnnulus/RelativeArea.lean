@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
-import DifferentialGeometry.Topology.LoopSpace.RadialProfile
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
+public import DifferentialGeometry.Topology.LoopSpace.RadialProfile
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

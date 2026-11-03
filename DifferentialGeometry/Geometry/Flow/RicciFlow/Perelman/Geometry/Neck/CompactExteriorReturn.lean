@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFreshBand
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarComponent
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFreshBand
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarComponent
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

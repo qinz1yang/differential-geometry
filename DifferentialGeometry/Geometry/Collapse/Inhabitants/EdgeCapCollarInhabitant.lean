@@ -1,94 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointJets
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleApplications
-import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleFamily
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapGeodesic
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRankOne
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
-import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
-import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
-import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackHom
-import DifferentialGeometry.Geometry.Connection.ModelNorm
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
-import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
-import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
-import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
-import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Ehresmann.FaceTransport
-import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
-import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
-import DifferentialGeometry.Topology.Manifold.AffineBallTransport
-import DifferentialGeometry.Topology.Manifold.BallChartModelIsotopy
-import DifferentialGeometry.Topology.Manifold.BallChartStraightening
-import DifferentialGeometry.Topology.Manifold.CollarFamily
-import DifferentialGeometry.Topology.Manifold.ModelChange.ContinuousLinearEquiv
-import DifferentialGeometry.Topology.Manifold.RegularZero.Tangent
-import DifferentialGeometry.Topology.Manifold.RelativeCollar
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
-import DifferentialGeometry.Topology.Morse.HalfSpaceModel
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.Linearization
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapDistance
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSlab
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSurface
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeDiskCoverage
-import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Geometry.Neck.CapProfile
-import DifferentialGeometry.Topology.Manifold.ModelTransport
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapGeodesic
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRankOne
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
+public import Mathlib.Analysis.AperiodicOrder.Delone.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -430,13 +351,13 @@ theorem capChartJ_eq_actualJ : capChartJ = actualJ := by
   funext x
   rfl
 
-private def rayParametersCLM : E2 →L[ℝ] ℝ × ℝ :=
+def rayParametersCLM : E2 →L[ℝ] ℝ × ℝ :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).toContinuousLinearMap.comp
     planeReferenceIsometry.symm.toContinuousLinearMap
 
 def rayParameters (z : E2) : ℝ × ℝ := rayParametersCLM z
 
-private def rayCoordinatesCLM (θ : AddCircle (1 : ℝ)) : E2 →L[ℝ] ℝ × E2 :=
+def rayCoordinatesCLM (θ : AddCircle (1 : ℝ)) : E2 →L[ℝ] ℝ × E2 :=
   ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod
     ((ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight
       (capExampleEpsilon⁻¹ • (capAngle θ).val))).comp rayParametersCLM
@@ -1067,9 +988,10 @@ noncomputable def capExampleEdgeProductModel :
     simpa [physicalProductIsometry, Diffeomorph.symm_apply_apply] using h.symm
   · intro p v w
     exact capThree_physical_product capExampleEpsilon capExampleEpsilon_pos p v w
-  · rw [capExampleEdgeChart_center_eq]
-    change capProductCoordinates (0, 0) = capExampleAxis 0
-    rfl
+  · exact by
+      rw [capExampleEdgeChart_center_eq]
+      change capProductCoordinates (0, 0) = capExampleAxis 0
+      rfl
   · intro y hy hc hH
     let p : ℝ × E2 := capProductCoordinates.symm y
     have hcoord : |p.1| < 5 * capExampleDelta := by
@@ -1097,10 +1019,12 @@ noncomputable def capExampleEdgeProductModel :
         _ < 5 * capExampleDelta := by
           linarith [capExampleDelta_height_error, EdgeCapSlab.delta_pos]
     refine ⟨p, hcoord, hsurface, ?_, ?_⟩
-    · change capProductTheta p ∈ (Set.univ : Set E3)
-      exact Set.mem_univ _
-    · change capProductCoordinates (capProductCoordinates.symm y) = y
-      exact capProductCoordinates.apply_symm_apply y
+    · exact by
+        change capProductTheta p ∈ (Set.univ : Set E3)
+        exact Set.mem_univ _
+    · exact by
+        change capProductCoordinates (capProductCoordinates.symm y) = y
+        exact capProductCoordinates.apply_symm_apply y
 
 noncomputable def capExampleEdgeDiskChart :
     @EdgeDiskCollarModel E3 capExampleMetricSpace (chartedSpaceSelf E3)

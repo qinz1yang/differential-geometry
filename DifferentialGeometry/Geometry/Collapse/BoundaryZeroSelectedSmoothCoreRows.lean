@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCornersConstruction
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
+
+@[expose] public section
 
 set_option autoImplicit false
 

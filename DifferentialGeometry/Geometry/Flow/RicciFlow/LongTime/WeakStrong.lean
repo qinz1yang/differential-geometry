@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageContinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

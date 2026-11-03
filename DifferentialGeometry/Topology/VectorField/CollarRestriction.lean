@@ -1,10 +1,24 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Compactness.Strip
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.FiniteZeros
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
-import DifferentialGeometry.Topology.VectorField.PullbackRestriction
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Compactness.Strip
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+public import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
+public import DifferentialGeometry.Topology.VectorField.FiniteZeros
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+public import DifferentialGeometry.Topology.VectorField.PullbackRestriction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

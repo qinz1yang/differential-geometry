@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.VariationalEquation
-import DifferentialGeometry.Topology.MetricSpace.ClosedBallTime
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.VariationalEquation
+public import DifferentialGeometry.Topology.MetricSpace.ClosedBallTime
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,7 @@ private lemma restrict_center_local
     exact ⟨L, fun t ht => (hL t ht).mono hsub⟩
 
 omit [CompleteSpace E] in
-private lemma restrict_center_of_norm_le_local
+lemma restrict_center_of_norm_le_local
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     {x₁ : E} {r' : ℝ≥0}
     (hd : dist x₁ x₀ + (r' : ℝ) ≤ (r : ℝ)) :

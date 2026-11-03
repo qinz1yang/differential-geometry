@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.BoundaryAnchors
+module
+
+public import DifferentialGeometry.External.Schoenflies.BoundaryAnchors
+
+@[expose] public section
 
 /-!
 # The Jordan–Schönflies theorem

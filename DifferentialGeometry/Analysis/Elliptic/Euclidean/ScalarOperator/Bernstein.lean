@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Tactic.LinearCombination
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Gradient
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Tactic.LinearCombination
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Gradient
+
+@[expose] public section
 
 section
 

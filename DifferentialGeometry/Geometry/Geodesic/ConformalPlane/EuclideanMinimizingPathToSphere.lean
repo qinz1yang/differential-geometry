@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathToSphere
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathToSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

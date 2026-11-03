@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDistanceContraction
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDistanceContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

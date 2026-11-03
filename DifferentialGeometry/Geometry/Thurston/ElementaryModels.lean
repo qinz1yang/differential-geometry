@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetricDescent
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+module
+
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetricDescent
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry

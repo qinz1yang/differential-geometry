@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalStarConvex
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
-import Mathlib.Tactic.Abel
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalStarConvex
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ private theorem closedBall_complement_subset_point_complement {r : ℝ} (hr : 0 
     (closedBall (0 : E) r)ᶜ ⊆ ({0}ᶜ : Set E) :=
   compl_subset_compl.mpr (singleton_subset_iff.mpr (mem_closedBall_self hr))
 
-private def integralClosedBallToLocalHomologyIso (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
+def integralClosedBallToLocalHomologyIso (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
     integralRelativeHomology n ((closedBall (0 : E) r)ᶜ) ≅ integralLocalHomology n (0 : E) :=
   integralBoundedStarConvexLocalHomologyIso n (mem_closedBall_self hr)
     ((convex_closedBall (0 : E) r).starConvex (mem_closedBall_self hr)) isBounded_closedBall
@@ -36,7 +40,7 @@ namespace DifferentialGeometry.Topology
 
 variable {E : Type u} [NormedAddCommGroup E]
 
-private theorem closedBall_shift_complement_mapsTo (c : E) (r : ℝ) :
+theorem closedBall_shift_complement_mapsTo (c : E) (r : ℝ) :
     MapsTo (Homeomorph.subRight c) ((closedBall c r)ᶜ) ((closedBall (0 : E) r)ᶜ) := by
   intro x hx hball
   change x - c ∈ closedBall (0 : E) r at hball
@@ -44,21 +48,21 @@ private theorem closedBall_shift_complement_mapsTo (c : E) (r : ℝ) :
   apply hx
   simpa only [mem_closedBall, dist_eq_norm] using hball
 
-private theorem closedBall_shift_symm_complement_mapsTo (c : E) (r : ℝ) :
+theorem closedBall_shift_symm_complement_mapsTo (c : E) (r : ℝ) :
     MapsTo (Homeomorph.subRight c).symm ((closedBall (0 : E) r)ᶜ) ((closedBall c r)ᶜ) := by
   intro x hx hball
   change x + c ∈ closedBall c r at hball
   apply hx
   simpa only [mem_closedBall, dist_eq_norm, add_sub_cancel_right, sub_zero] using hball
 
-private def integralClosedBallTranslateIso (n : ℕ) (c : E) (r : ℝ) :
+def integralClosedBallTranslateIso (n : ℕ) (c : E) (r : ℝ) :
     integralRelativeHomology n ((closedBall c r)ᶜ) ≅
       integralRelativeHomology n ((closedBall (0 : E) r)ᶜ) :=
   integralRelativeHomologyHomeomorphIso n (Homeomorph.subRight c)
     ((closedBall c r)ᶜ) ((closedBall (0 : E) r)ᶜ)
     (closedBall_shift_complement_mapsTo c r) (closedBall_shift_symm_complement_mapsTo c r)
 
-private def integralLocalTranslateToZeroIso (n : ℕ) (c : E) :
+def integralLocalTranslateToZeroIso (n : ℕ) (c : E) :
     integralLocalHomology n c ≅ integralLocalHomology n (0 : E) :=
   integralRelativeHomologyHomeomorphIso n (Homeomorph.subRight c) ({c}ᶜ) ({0}ᶜ)
     (fun _ hx => sub_ne_zero.mpr hx)
@@ -132,14 +136,14 @@ namespace DifferentialGeometry.Topology
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℝ E] in
-private theorem closedBall_complement_subset_point_complement_at
+theorem closedBall_complement_subset_point_complement_at
     {c y : E} {r : ℝ} (hy : y ∈ closedBall c r) :
     (closedBall c r)ᶜ ⊆ ({y}ᶜ : Set E) := by
   intro x hx h
   exact hx (h.symm ▸ hy)
 
 omit [NormedSpace ℝ E] in
-private theorem point_complement_center_translation_mapsTo (c y : E) :
+theorem point_complement_center_translation_mapsTo (c y : E) :
     MapsTo (Homeomorph.addRight (c - y)) ({y}ᶜ : Set E) ({c}ᶜ : Set E) := by
   intro x hx h
   apply hx

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCapMetricLimit
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCapMetricLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,14 +14,14 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral
 open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
+abbrev StandardInitialExistence.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardInitialExistence.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev StandardInitialExistence.S3 := Metric.sphere (0 : StandardInitialExistence.E4) 1
 
-private theorem cap_ricciNorm_bound [IsManifold (𝓡 3) ∞ S3]
+private theorem cap_ricciNorm_bound [IsManifold (𝓡 3) ∞ StandardInitialExistence.S3]
     (τ : ℝ) (hτ : 0 ≤ τ)
-    (S : SolutionOn (I := 𝓡 3) (M := S3) (RealTimeInterval.closed 0 τ hτ))
-    (t : ℝ) (y : S3) (B : ℝ)
+    (S : SolutionOn (I := 𝓡 3) (M := StandardInitialExistence.S3) (RealTimeInterval.closed 0 τ hτ))
+    (t : ℝ) (y : StandardInitialExistence.S3) (B : ℝ)
     (hR : Real.sqrt (normSq0S (S.base.metric t) y 4 (nablaKRm04Field S t 0 y)) ≤ B) :
     ricciNorm S t y ≤ 81 * B ^ 2 := by
   have hRsq := (Real.sqrt_le_iff.mp hR).2
@@ -29,16 +33,16 @@ private theorem cap_ricciNorm_bound [IsManifold (𝓡 3) ∞ S3]
   exact hh.trans (mul_le_mul_of_nonneg_left hRsq (by norm_num))
 
 theorem exists_uniform_bounded_complete_cap_limit :
-    ∃ τ : ℝ, 0 < τ ∧ ∃ K : ℝ, 0 ≤ K ∧ ∀ _north : S3,
-    ∃ g : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
+    ∃ τ : ℝ, 0 < τ ∧ ∃ K : ℝ, 0 ≤ K ∧ ∀ _north : StandardInitialExistence.S3,
+    ∃ g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardInitialExistence.E3,
       g 0 = metric ∧ (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (g t)) ∧
-      (∀ (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+      (∀ (x₀ : StandardInitialExistence.E3) (i j : Fin (Module.finrank ℝ StandardInitialExistence.E3)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-          (Icc 0 τ ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-      (∀ t ∈ Ioo 0 τ, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+          (fun p : ℝ × StandardInitialExistence.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+          (Icc 0 τ ×ˢ (trivializationAt StandardInitialExistence.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+      (∀ t ∈ Ioo 0 τ, ∀ (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x),
         HasDerivAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) t) ∧
-      ∀ t ∈ Icc 0 τ, ∀ x : E3,
+      ∀ t ∈ Icc 0 τ, ∀ x : StandardInitialExistence.E3,
         Real.sqrt (normSq0S (g t) x 4 (metricRm04 (g t) x)) ≤ K := by
   obtain ⟨τ, hτ, B, hB, hdata⟩ := exists_complete_closed_cap_limit_data
   refine ⟨τ, hτ, 567 * B 0, mul_nonneg (by norm_num) (hB 0), ?_⟩
@@ -46,7 +50,7 @@ theorem exists_uniform_bounded_complete_cap_limit :
   obtain ⟨S, hS, _, _, _, _, hRm, bf, hsrc, htgt, cLow, hcLow, co,
     hbound, hcovTail, hzero, hc, hg, hpde, _⟩ := hdata north
   refine ⟨co.gInf, hzero, hc, hg, hpde, ?_⟩
-  have hRicSeq (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : S3) :=
+  have hRicSeq (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : StandardInitialExistence.S3) :=
     cap_ricciNorm_bound τ hτ.le (S j) t y (B 0)
       (hRm 0 j 0 0 (by norm_num) t ht y)
   intro t ht x
@@ -59,26 +63,26 @@ theorem exists_uniform_bounded_complete_cap_limit :
     apply Real.sqrt_le_iff.mpr
     exact ⟨mul_nonneg (by norm_num) (hB 0), by nlinarith only [hRic]⟩
   have hthree := sqrt_normSq_metricRm04_le_ricci_three (co.gInf t) x
-    (by change Module.finrank ℝ E3 = 3; exact finrank_euclideanSpace_fin)
+    (by change Module.finrank ℝ StandardInitialExistence.E3 = 3; exact finrank_euclideanSpace_fin)
   linarith only [hthree, hsqrt]
 
 private theorem equation_through_initial (τ : ℝ) (hτ : 0 < τ)
-    (g : ℝ → SmoothRiemannianMetric (𝓡 3) E3)
-    (hgram : ∀ (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+    (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardInitialExistence.E3)
+    (hgram : ∀ (x₀ : StandardInitialExistence.E3) (i j : Fin (Module.finrank ℝ StandardInitialExistence.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-        (Icc 0 τ ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) x₀).baseSet))
-    (hRF : ∀ t ∈ Ioo 0 τ, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+        (fun p : ℝ × StandardInitialExistence.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (Icc 0 τ ×ˢ (trivializationAt StandardInitialExistence.E3 (TangentSpace (𝓡 3)) x₀).baseSet))
+    (hRF : ∀ t ∈ Ioo 0 τ, ∀ (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) t) :
-    ∀ t ∈ Ico 0 τ, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+    ∀ t ∈ Ico 0 τ, ∀ (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Ici 0) t := by
   have hjoint := fun x₀ i j => (hgram x₀ i j).mono (prod_mono Ico_subset_Icc_self subset_rfl)
-  have hg (x : E3) (v w : TangentSpace (𝓡 3) x) :
+  have hg (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x) :
       ContinuousOn (fun t => (g t).inner x v w) (Ico 0 τ) := by
     exact (tensor0SEvalCLM (I := 𝓡 3) (vec2 v w)).continuous.comp_continuousOn
       (metricCovDeriv_contDiffOn_time g (Ico 0 τ) hjoint metric 0 x).continuousOn
   have hRicField := ricciCont_of_joint g (Ico 0 τ) (uniqueDiffOn_Ico 0 τ) hjoint
-  have hRic (x : E3) (v w : TangentSpace (𝓡 3) x) :
+  have hRic (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x) :
       ContinuousOn (fun t => ricciTensor (g t) x v w) (Ico 0 τ) := by
     rw [continuousOn_iff_continuous_domRestrict]
     change Continuous (fun t : Ico 0 τ => ricciTensor (g t.val) x v w)
@@ -94,10 +98,10 @@ private theorem equation_through_initial (τ : ℝ) (hτ : 0 < τ)
   · exact (hRF t ⟨lt_of_le_of_ne ht.1 (Ne.symm ht0), ht.2⟩ x v w).hasDerivWithinAt
 
 theorem exists_uniform_partial_standard_solution :
-    ∃ τ : ℝ, 0 < τ ∧ ∃ K : ℝ, 0 ≤ K ∧ ∀ _north : S3,
+    ∃ τ : ℝ, 0 < τ ∧ ∃ K : ℝ, 0 ≤ K ∧ ∀ _north : StandardInitialExistence.S3,
       ∃ S : PartialStandardSolution, S.lifetime = ENNReal.ofReal τ ∧
         (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (S.metric t)) ∧
-        ∀ t ∈ Icc 0 τ, ∀ x : E3,
+        ∀ t ∈ Icc 0 τ, ∀ x : StandardInitialExistence.E3,
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K := by
   obtain ⟨τ, hτ, K, hK, hlimits⟩ := exists_uniform_bounded_complete_cap_limit
   refine ⟨τ, hτ, K, hK, ?_⟩

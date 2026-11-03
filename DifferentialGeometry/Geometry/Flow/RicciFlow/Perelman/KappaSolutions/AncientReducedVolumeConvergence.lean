@@ -1,11 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.SandwichConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientGaussianIntegrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityGaussian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityMeasurability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.SandwichConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientGaussianIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityGaussian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityMeasurability
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -26,11 +27,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance terminalVolumeLimitTopology : TopologicalSpace F.M := F.topology
-private local instance terminalVolumeLimitCharted : ChartedSpace H F.M := F.charted
-private local instance terminalVolumeLimitSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance terminalVolumeLimitT2 : T2Space F.M := F.t2
-private local instance terminalVolumeLimitSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance terminalVolumeLimitTopology : TopologicalSpace F.M := F.topology
+local instance AncientReducedVolumeConvergence.terminalVolumeLimitCharted : ChartedSpace H F.M := F.charted
+local instance AncientReducedVolumeConvergence.terminalVolumeLimitSmooth : IsManifold I ∞ F.M := F.smooth
+local instance terminalVolumeLimitT2 : T2Space F.M := F.t2
+local instance terminalVolumeLimitSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance terminalVolumeLimitMeasurable : MeasurableSpace F.M := borel F.M
 private local instance terminalVolumeLimitBorel : BorelSpace F.M := ⟨rfl⟩
 

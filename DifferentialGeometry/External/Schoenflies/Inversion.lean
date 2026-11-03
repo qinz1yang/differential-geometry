@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Accessible
-import DifferentialGeometry.External.Schoenflies.Jordan
-import Mathlib.Geometry.Euclidean.Inversion.Basic
+module
+
+public import DifferentialGeometry.External.Schoenflies.Accessible
+public import DifferentialGeometry.External.Schoenflies.Jordan
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+
+@[expose] public section
 
 /-!
 # Inversion in the unit circle, and the density of strongly accessible points

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance FiniteJetCongruence.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem metricCovariantDerivative_eq_of_coordinate_one_jet
     (g : SmoothRiemannianMetric I M) (s : ℕ)

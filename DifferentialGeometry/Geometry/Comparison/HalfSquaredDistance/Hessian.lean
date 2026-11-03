@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

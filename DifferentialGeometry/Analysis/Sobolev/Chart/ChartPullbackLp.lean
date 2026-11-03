@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,9 +22,9 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 private local instance : MeasurableSpace E := borel _
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel _
+local instance ChartPullbackLp.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance ChartPullbackLp.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
 
 theorem measurable_chartPullback (α : M) {f : EuStd → ℝ} (hf : Measurable f) :

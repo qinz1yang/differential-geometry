@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFiveDomains
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFiveDomains
+
+@[expose] public section
 
 set_option autoImplicit false
 

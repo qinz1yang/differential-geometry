@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
-import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
+public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

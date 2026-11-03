@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
-import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
-import DifferentialGeometry.Geometry.Comparison.VariablePairedRank
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
+public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
+public import DifferentialGeometry.Geometry.Comparison.VariablePairedRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

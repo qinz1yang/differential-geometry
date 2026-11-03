@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.Convex.Function
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Convex.Function
+
+@[expose] public section
 
 noncomputable section
 

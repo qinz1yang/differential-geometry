@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
-import DifferentialGeometry.External.Schoenflies.Plane
+module
+
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import DifferentialGeometry.Analysis.Calculus.SmoothMax
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
+public import DifferentialGeometry.External.Schoenflies.Plane
+
+@[expose] public section
 
 namespace Schoenflies
 

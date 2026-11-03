@@ -1,5 +1,9 @@
-import Mathlib.Topology.ContinuousOn
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
+module
+
+public import Mathlib.Topology.ContinuousOn
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

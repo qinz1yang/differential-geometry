@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalSurgeryPath
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathInit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathStep
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalSurgeryPath
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathInit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathStep
+
+@[expose] public section
 
 set_option autoImplicit false
 

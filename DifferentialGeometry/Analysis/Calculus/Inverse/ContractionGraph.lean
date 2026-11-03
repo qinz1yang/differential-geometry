@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmallNormalGraphDerivative
-import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
+module
+
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmallNormalGraphDerivative
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

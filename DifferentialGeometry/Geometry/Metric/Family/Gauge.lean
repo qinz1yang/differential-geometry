@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
-import DifferentialGeometry.Geometry.Metric.Duality
-import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
+
+@[expose] public section
 
 set_option autoImplicit false
 

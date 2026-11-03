@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
-import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
+public import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,22 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +45,7 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance instMeasurableSpaceDiffeomorphVolume : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 private def diffeomorphPartialOne (Φ : M ≃ₘ⟮I, I⟯ N) :
@@ -230,7 +245,7 @@ theorem measurePreserving_riemannianVolume_pullback
   exact ⟨Φ.continuous.measurable,
     riemannianVolumeMeasure_map_pullback (I := I) g Φ⟩
 
-private local instance opensMeasurableSpace (U : Opens M) :
+local instance opensMeasurableSpace (U : Opens M) :
     MeasurableSpace U := borel U
 
 private local instance opensBorelSpace (U : Opens M) : BorelSpace U :=

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReorderedApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReorderedApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
-import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+module
+
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus

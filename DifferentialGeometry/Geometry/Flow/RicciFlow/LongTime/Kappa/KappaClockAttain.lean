@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizingGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
+public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizingGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

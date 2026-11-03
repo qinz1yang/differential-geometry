@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
-import DifferentialGeometry.Geometry.Curvature.SectionalBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
+public import DifferentialGeometry.Geometry.Curvature.SectionalBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
+
+@[expose] public section
 
 set_option autoImplicit false
 

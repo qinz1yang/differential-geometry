@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Near
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Scale
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Bounds
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Near
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Scale
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Bounds
+
+@[expose] public section
 
 noncomputable section
 

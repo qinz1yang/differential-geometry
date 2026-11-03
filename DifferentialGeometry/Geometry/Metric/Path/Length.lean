@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Topology.Manifold.Path.Regularity
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Topology.Manifold.Path.Regularity
+
+@[expose] public section
 
 noncomputable section
 

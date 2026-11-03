@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
+
+@[expose] public section
 
 noncomputable section
 

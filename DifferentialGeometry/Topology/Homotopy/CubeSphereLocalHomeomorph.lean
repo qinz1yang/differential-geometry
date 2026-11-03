@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
-import DifferentialGeometry.Topology.Homotopy.OpenCollapseLocalHomeomorph
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
+public import DifferentialGeometry.Topology.Homotopy.OpenCollapseLocalHomeomorph
+
+@[expose] public section
 
 noncomputable section
 

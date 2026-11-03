@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
-import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
+public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusBallVolume
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
-import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
-import DifferentialGeometry.Geometry.Collapse.VolumeScaleWindow
-import DifferentialGeometry.Geometry.Collapse.SmallVolumeScaleRegister
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusBallVolume
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
+public import DifferentialGeometry.Geometry.Collapse.VolumeScaleWindow
+public import DifferentialGeometry.Geometry.Collapse.SmallVolumeScaleRegister
+
+@[expose] public section
 
 set_option autoImplicit false
 

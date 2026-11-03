@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreSeparatedWidth
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreAmbient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibre
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillRaw
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreSeparatedWidth
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibre
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillRaw
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -100,8 +102,8 @@ theorem exists_rawFibreExcision
   have hseam (j : Fin G.pairing.count) (p : Torus × ℝ) (hp : p ∈ signedCollarSource) :
       η (R.seam (Fin.cast hpR.symm j) p) = G.seam j (p.1, δ * p.2) := by
     change η (G.fibreRetainedSeam L O_L hδ j p) = G.seam j (p.1, δ * p.2)
-    exact G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
-      hO_Ls η hO_L j p hp
+    exact (G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
+      hO_Ls η hO_L j p hp).trans (shrinkSignedCollar_apply hδ (G.seam j) p)
   have hexternal (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
       η (R.external.collar (Fin.cast heR.symm (0 : Fin 1)) p) =
         G.transportRegularFibreTube φ h3 hI

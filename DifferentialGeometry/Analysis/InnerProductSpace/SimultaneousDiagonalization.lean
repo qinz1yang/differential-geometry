@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+
+@[expose] public section
 
 noncomputable section
 

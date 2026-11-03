@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
+import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

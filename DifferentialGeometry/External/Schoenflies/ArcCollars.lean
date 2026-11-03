@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Concatenate
-import DifferentialGeometry.External.Schoenflies.CrosscutAtMostTwo
-import DifferentialGeometry.External.Schoenflies.StripLocal
+module
+
+public import DifferentialGeometry.External.Schoenflies.Concatenate
+public import DifferentialGeometry.External.Schoenflies.CrosscutAtMostTwo
+public import DifferentialGeometry.External.Schoenflies.StripLocal
+
+@[expose] public section
 
 /-!
 # Two-sided collars along a simple polygonal arc

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Clopen
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Finset.Card
+module
+
+public import Mathlib.Topology.Clopen
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 set_option autoImplicit false
 

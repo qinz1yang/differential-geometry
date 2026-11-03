@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
-import DifferentialGeometry.Topology.Ends.CylindricalCore
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
+public import DifferentialGeometry.Topology.Ends.CylindricalCore
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.BallNaturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.BallPullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Transported
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.BallNaturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.BallPullback
+public import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Transported
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

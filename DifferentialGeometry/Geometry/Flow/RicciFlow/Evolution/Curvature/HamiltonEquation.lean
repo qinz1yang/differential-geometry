@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

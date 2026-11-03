@@ -1,8 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
-import DifferentialGeometry.Topology.Connected.Clopen
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
+public import DifferentialGeometry.Topology.Connected.Clopen
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

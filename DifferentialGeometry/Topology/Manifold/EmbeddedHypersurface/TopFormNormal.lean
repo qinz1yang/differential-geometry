@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Analysis.Multilinear.Alternating.NormalCovector
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.NormalCovector
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
+
+@[expose] public section
 
 open Set Bundle Module DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
@@ -17,15 +21,15 @@ variable {m : ℕ} {H G S M : Type*}
   (I : ModelWithCorners ℝ (MorseModel m) H)
   (J : ModelWithCorners ℝ (MorseModel (m + 1)) G)
 
-private local instance sourceNormed (s : S) : NormedAddCommGroup (TangentSpace I s) :=
+local instance sourceNormed (s : S) : NormedAddCommGroup (TangentSpace I s) :=
   inferInstanceAs (NormedAddCommGroup (MorseModel m))
-private local instance sourceNormedSpace (s : S) : NormedSpace ℝ (TangentSpace I s) :=
+local instance sourceNormedSpace (s : S) : NormedSpace ℝ (TangentSpace I s) :=
   inferInstanceAs (NormedSpace ℝ (MorseModel m))
-private local instance sourceFinite (s : S) : FiniteDimensional ℝ (TangentSpace I s) :=
+local instance sourceFinite (s : S) : FiniteDimensional ℝ (TangentSpace I s) :=
   inferInstanceAs (FiniteDimensional ℝ (MorseModel m))
-private local instance ambientNormed (y : M) : NormedAddCommGroup (TangentSpace J y) :=
+local instance ambientNormed (y : M) : NormedAddCommGroup (TangentSpace J y) :=
   inferInstanceAs (NormedAddCommGroup (MorseModel (m + 1)))
-private local instance ambientNormedSpace (y : M) : NormedSpace ℝ (TangentSpace J y) :=
+local instance ambientNormedSpace (y : M) : NormedSpace ℝ (TangentSpace J y) :=
   inferInstanceAs (NormedSpace ℝ (MorseModel (m + 1)))
 
 variable (e : S → M)

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.EuclideanDisk.CountablePunctures
-import DifferentialGeometry.Geometry.HarmonicMap.CountableCriticalValues
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+module
+
+public import DifferentialGeometry.Geometry.EuclideanDisk.CountablePunctures
+public import DifferentialGeometry.Geometry.HarmonicMap.CountableCriticalValues
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

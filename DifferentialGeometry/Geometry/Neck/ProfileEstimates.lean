@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.CapProfile
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+module
+
+public import DifferentialGeometry.Geometry.Neck.CapProfile
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+
+@[expose] public section
 
 noncomputable section
 

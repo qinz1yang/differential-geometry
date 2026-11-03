@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+@[expose] public section
 
 noncomputable section
 

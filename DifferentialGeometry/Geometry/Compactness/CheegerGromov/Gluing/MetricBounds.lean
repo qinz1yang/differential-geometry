@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ChartBounds
-import DifferentialGeometry.Analysis.Calculus.Compactness.BoundedOnBall
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ChartBounds
+public import DifferentialGeometry.Analysis.Calculus.Compactness.BoundedOnBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

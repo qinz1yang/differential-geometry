@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

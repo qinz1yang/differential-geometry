@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

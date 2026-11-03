@@ -1,6 +1,34 @@
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Quaternion
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -191,7 +219,7 @@ theorem alpha_pow_n (n : ℕ) [NeZero n] :
     simpa using Quaternion.coeComplex_coe (-1 : ℝ)
   exact hpow.trans hlast
 
-private def jValue_X127 : QH := ⟨0, 0, 1, 0⟩
+def jValue_X127 : QH := ⟨0, 0, 1, 0⟩
 
 def jUnit : UQ :=
   ⟨jValue_X127, by
@@ -341,7 +369,7 @@ def hom (n : ℕ) [NeZero n] : QuaternionGroup n →* UQ where
           rw [← characterQ_add, ← characterQ_add]
         _ = characterQ n (n + k - i) := by congr 2; abel
 
-private instance instHomRangeFinite_X127 (n : ℕ) [NeZero n] :
+instance instHomRangeFinite_X127 (n : ℕ) [NeZero n] :
     Finite (hom n).range :=
   Finite.of_surjective (hom n).rangeRestrict (hom n).rangeRestrict_surjective
 

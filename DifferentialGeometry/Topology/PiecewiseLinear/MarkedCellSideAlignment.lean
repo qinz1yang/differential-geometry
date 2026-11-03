@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellPageImages
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellReflection
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellPageImages
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellReflection
+
+@[expose] public section
 
 open Set Topology
 

@@ -5,20 +5,14 @@ Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.MultiKroneckerDelta
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Curry
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.Domain
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.Permutation
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Derivative
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Placement
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Split
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.PredualBasis
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Defs
+module
+
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Derivative
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Placement
+public import DifferentialGeometry.Geometry.TensorField.Product.Defs
+
+@[expose] public section
 
 noncomputable section
 

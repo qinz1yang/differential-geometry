@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
-import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+public import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+
+@[expose] public section
 
 noncomputable section
 

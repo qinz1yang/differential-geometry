@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,9 +14,9 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private def euclideanBilinear : E →L[ℝ] E →L[ℝ] ℝ := innerSL ℝ
+def euclideanBilinear : E →L[ℝ] E →L[ℝ] ℝ := innerSL ℝ
 
-private def coordinateBilinear (x : E) : E →L[ℝ] E →L[ℝ] ℝ :=
+def coordinateBilinear (x : E) : E →L[ℝ] E →L[ℝ] ℝ :=
   euclideanBilinear - (1 + ‖x‖ ^ 2)⁻¹ • (innerSL ℝ x).smulRight (innerSL ℝ x)
 
 private theorem coordinateBilinear_apply (x v w : E) :
@@ -21,7 +25,7 @@ private theorem coordinateBilinear_apply (x v w : E) :
   rw [div_eq_mul_inv]
   ring
 
-private theorem coordinateBilinear_symm (x v w : E) :
+theorem coordinateBilinear_symm (x v w : E) :
     coordinateBilinear x v w = coordinateBilinear x w v := by
   rw [coordinateBilinear_apply, coordinateBilinear_apply, real_inner_comm v w,
     mul_comm (inner ℝ x v) (inner ℝ x w)]
@@ -34,12 +38,12 @@ private theorem coordinateBilinear_lower (x v : E) :
   rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
   nlinarith
 
-private theorem coordinateBilinear_pos (x v : E) (hv : v ≠ 0) :
+theorem coordinateBilinear_pos (x v : E) (hv : v ≠ 0) :
     0 < coordinateBilinear x v v :=
   lt_of_lt_of_le (div_pos (sq_pos_of_pos (norm_pos_iff.mpr hv)) (by positivity))
     (coordinateBilinear_lower x v)
 
-private theorem coordinateBilinear_bounded (x : E) :
+theorem coordinateBilinear_bounded (x : E) :
     Bornology.IsVonNBounded ℝ {v : E | coordinateBilinear x v v < 1} := by
   rw [NormedSpace.isVonNBounded_iff']
   refine ⟨Real.sqrt (1 + ‖x‖ ^ 2), fun v hv => ?_⟩
@@ -58,11 +62,11 @@ private theorem contDiff_coordinateBilinear : ContDiff ℝ ∞ (coordinateBiline
     (contDiff_const.add (contDiff_norm_sq ℝ)).inv fun x => by positivity
   exact contDiff_const.sub (hd.smul hr)
 
-private def metricInner (x : Hyperboloid E) :
+def metricInner (x : Hyperboloid E) :
     TangentSpace 𝓘(ℝ, E) x →L[ℝ] TangentSpace 𝓘(ℝ, E) x →L[ℝ] ℝ :=
   coordinateBilinear (E := E) x.space
 
-private theorem coordinateBilinear_section_contMDiff :
+theorem coordinateBilinear_section_contMDiff :
     ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun x : Hyperboloid E => Bundle.TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun y : Hyperboloid E =>

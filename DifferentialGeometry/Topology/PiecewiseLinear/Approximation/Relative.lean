@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+module
+
+public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

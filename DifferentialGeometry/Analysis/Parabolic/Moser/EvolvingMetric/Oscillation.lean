@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingCaccioppoli
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
-import DifferentialGeometry.Analysis.Integration.Measure.ParametricAverage
-import DifferentialGeometry.Analysis.Integration.Measure.WeightedL2
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingCaccioppoli
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
+public import DifferentialGeometry.Analysis.Integration.Measure.ParametricAverage
+public import DifferentialGeometry.Analysis.Integration.Measure.WeightedL2
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ThickLimitApproximation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ThickLimitApproximation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+
+@[expose] public section
 
 set_option autoImplicit false
 

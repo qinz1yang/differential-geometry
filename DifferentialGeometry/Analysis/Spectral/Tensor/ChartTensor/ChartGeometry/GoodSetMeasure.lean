@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -22,8 +26,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance instMeasurableSpaceGoodSetMeasure : MeasurableSpace E := borel E
+local instance instBorelSpaceGoodSetMeasure : BorelSpace E := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 

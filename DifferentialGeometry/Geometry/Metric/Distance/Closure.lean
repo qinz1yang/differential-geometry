@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.FiberBundle.Separation
-import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
+module
+
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Topology.FiberBundle.Separation
+public import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

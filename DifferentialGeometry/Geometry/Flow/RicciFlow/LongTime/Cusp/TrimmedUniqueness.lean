@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedUniquenessR5
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedUniquenessR5
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

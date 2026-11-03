@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
-import DifferentialGeometry.Analysis.InnerProductSpace.OperatorPerturbation
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
+public import DifferentialGeometry.Analysis.InnerProductSpace.OperatorPerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 

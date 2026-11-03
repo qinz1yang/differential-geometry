@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedLensPreservation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedLensPreservation
+
+@[expose] public section
 
 open Set Topology
 

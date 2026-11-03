@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.TriangleBoundaryDegree
+module
+
+public import DifferentialGeometry.Topology.Homology.TriangleBoundaryDegree
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 

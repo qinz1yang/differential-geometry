@@ -1,8 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Data.Fintype.Lattice
-import Mathlib.Data.Fintype.Option
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Data.Fintype.Lattice
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

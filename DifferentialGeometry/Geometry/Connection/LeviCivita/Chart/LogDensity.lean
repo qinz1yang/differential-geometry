@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

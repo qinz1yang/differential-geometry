@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

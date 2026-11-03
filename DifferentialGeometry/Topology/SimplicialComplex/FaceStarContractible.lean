@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialComplex.FaceStar
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Homology.EulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceStar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

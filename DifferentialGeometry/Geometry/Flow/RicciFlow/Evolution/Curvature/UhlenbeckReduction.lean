@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
+
+@[expose] public section
 
 set_option autoImplicit false
 

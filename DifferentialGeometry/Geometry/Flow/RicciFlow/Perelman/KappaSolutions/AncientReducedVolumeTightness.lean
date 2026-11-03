@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,11 +28,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
+local instance AncientReducedVolumeTightness.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientReducedVolumeTightness.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance AncientReducedVolumeTightness.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
+local instance AncientReducedVolumeTightness.instT2SpaceM : T2Space F.M := F.t2
+local instance AncientReducedVolumeTightness.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 

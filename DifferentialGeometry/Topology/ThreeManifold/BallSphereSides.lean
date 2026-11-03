@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
+module
+
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,35 +14,35 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by norm_num [Module.finrank_fin_fun]⟩
-private abbrev S2 := sphere (0 : E3) 1
+abbrev BallSphereSides.E3 := EuclideanSpace ℝ (Fin 3)
+private instance : Fact (Module.finrank ℝ BallSphereSides.E3 = 2 + 1) := ⟨by norm_num [Module.finrank_fin_fun]⟩
+private abbrev S2 := sphere (0 : BallSphereSides.E3) 1
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace BallSphereSides.E3 M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [PreconnectedSpace M]
 
 theorem eq_ball_or_complement_of_connected_sphere_frontier
-    (G : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 M ∞)
-    (hG : closedBall (0 : E3) 1 ⊆ G.source)
+    (G : PartialDiffeomorph (𝓡 3) (𝓡 3) BallSphereSides.E3 M ∞)
+    (hG : closedBall (0 : BallSphereSides.E3) 1 ⊆ G.source)
     {C : Set M} (hC : IsOpen C) (hconn : IsConnected C)
-    (hfront : frontier C = G '' sphere (0 : E3) 1) :
-    C = G '' ball (0 : E3) 1 ∨ C = (G '' closedBall (0 : E3) 1)ᶜ := by
-  let K := G '' closedBall (0 : E3) 1
+    (hfront : frontier C = G '' sphere (0 : BallSphereSides.E3) 1) :
+    C = G '' ball (0 : BallSphereSides.E3) 1 ∨ C = (G '' closedBall (0 : BallSphereSides.E3) 1)ᶜ := by
+  let K := G '' closedBall (0 : BallSphereSides.E3) 1
   have hK : IsCompact K := (isCompact_closedBall _ _).image_of_continuousOn
     (G.contMDiffOn_toFun.continuousOn.mono hG)
-  have hKi : interior K = G '' ball (0 : E3) 1 := by
+  have hKi : interior K = G '' ball (0 : BallSphereSides.E3) 1 := by
     have hh := G.toOpenPartialHomeomorph.image_interior_of_subset_source hG
-    change G '' interior (closedBall (0 : E3) 1) = interior K at hh
+    change G '' interior (closedBall (0 : BallSphereSides.E3) 1) = interior K at hh
     rw [interior_closedBall _ one_ne_zero] at hh
     exact hh.symm
-  have hKf : frontier K = G '' sphere (0 : E3) 1 := by
-    have hh := G.image_frontier_of_isCompact (isCompact_closedBall (0 : E3) 1) hG
+  have hKf : frontier K = G '' sphere (0 : BallSphereSides.E3) 1 := by
+    have hh := G.image_frontier_of_isCompact (isCompact_closedBall (0 : BallSphereSides.E3) 1) hG
     rw [frontier_closedBall _ one_ne_zero] at hh
     exact hh.symm
   let e : S2 → M := G ∘ Subtype.val
   have he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e :=
     DifferentialGeometry.Topology.isSmoothEmbedding_comp_partialDiffeomorph G
-      (isSmoothEmbedding_coe_sphere (E := E3) (n := 2))
+      (isSmoothEmbedding_coe_sphere (E := BallSphereSides.E3) (n := 2))
       (by rw [Subtype.range_val]; exact sphere_subset_closedBall.trans hG)
   have hfr : frontier K = range e := by rw [hKf, range_comp, Subtype.range_val]
   have hi : (interior K).Nonempty := by

@@ -1,9 +1,13 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.Ring.Defs
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (dualTensorFrameRS

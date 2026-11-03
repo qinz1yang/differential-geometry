@@ -1,21 +1,22 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.LinearAlgebra.Complex.Determinant
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
-import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskDivergence
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParameterMetricDerivative
-import DifferentialGeometry.Topology.Order.Interval
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+public import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskDivergence
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParameterMetricDerivative
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 noncomputable section
 

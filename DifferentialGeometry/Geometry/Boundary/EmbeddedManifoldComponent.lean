@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-import Mathlib.Tactic
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

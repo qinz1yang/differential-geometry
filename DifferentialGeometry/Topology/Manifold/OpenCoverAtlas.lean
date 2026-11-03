@@ -1,5 +1,17 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold
@@ -49,12 +61,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hcover : ∀ x : X, ∃ i, x ∈ (e i).target)
   (hinterior : ∀ i p, p ∈ (e i).source → (J i).IsInteriorPoint p)
 
-private def coverCoordinate (p : Σ i, N i) : PartialDiffeomorph (J p.1) 𝓘(ℝ, E) (N p.1) E ∞ :=
+def coverCoordinate (p : Σ i, N i) : PartialDiffeomorph (J p.1) 𝓘(ℝ, E) (N p.1) E ∞ :=
   let d : Diffeomorph 𝓘(ℝ, F p.1) 𝓘(ℝ, E) (F p.1) E ∞ :=
     ⟨(L p.1).toEquiv, (L p.1).contDiff.contMDiff, (L p.1).symm.contDiff.contMDiff⟩
   (interiorChart (J p.1) ∞ p.2).trans d.toPartialDiffeomorph
 
-private def coverChart (p : Σ i, N i) : OpenPartialHomeomorph X E :=
+def coverChart (p : Σ i, N i) : OpenPartialHomeomorph X E :=
   (e p.1).symm.trans (coverCoordinate F H N J L p).toOpenPartialHomeomorph
 
 @[reducible]

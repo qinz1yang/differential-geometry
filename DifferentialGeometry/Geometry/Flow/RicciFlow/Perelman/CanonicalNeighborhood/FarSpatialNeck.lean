@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangleDistortion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardSpatialNeck
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangleDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardSpatialNeck
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

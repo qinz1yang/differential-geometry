@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
-import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
-import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
+public import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
+public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideSolid
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideSolid
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -220,7 +224,9 @@ theorem boundedPlugSideBallMap_cover_tube (t : Bool) (z : SphereTwo) {s : ℝ}
             (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
             (E.boundedSplitTubeMap h hlin (z, sgnR t * s))) := by
   let r := boundedPlugCapProfileDiffeomorph.symm s
-  have hr : boundedPlugCapProfile r = s := boundedPlugCapProfileDiffeomorph.apply_symm_apply s
+  have hr : boundedPlugCapProfile r = s := by
+    simpa only [boundedPlugCapProfileDiffeomorph_apply] using
+      boundedPlugCapProfileDiffeomorph.apply_symm_apply s
   have hr1 : 1 < r := by
     by_contra hn
     have hh := boundedPlugCapProfile_strictMono.monotone (le_of_not_gt hn)

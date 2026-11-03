@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ClawIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.TetraEdges
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClawIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.TetraEdges
+
+@[expose] public section
 
 open Set
 

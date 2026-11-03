@@ -1,9 +1,13 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+module
+
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+
+@[expose] public section
 
 namespace DifferentialGeometry.Tensor.Multilinear
 

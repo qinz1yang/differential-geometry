@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Collar.CarrierInteriorPush
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
+module
+
+public import DifferentialGeometry.Topology.Manifold.Collar.CarrierInteriorPush
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
+
+@[expose] public section
 
 set_option autoImplicit false
 

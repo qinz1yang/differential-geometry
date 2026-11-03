@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Handle.BallPairComparison
-import DifferentialGeometry.Topology.Handle.RoundedHalfBallDisk
+module
+
+public import DifferentialGeometry.Topology.Handle.BallPairComparison
+public import DifferentialGeometry.Topology.Handle.RoundedHalfBallDisk
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -1,6 +1,12 @@
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Homeomorph.Quotient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapQuotientIdentification
+module
+
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Homeomorph.Quotient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapQuotientIdentification
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +19,7 @@ variable (δ : ℝ) (ζ a : Sphere 2 ≃ₜ Sphere 2) (B : ThreeBall ≃ₜ Thre
   (hboundary : ∀ y, B (sphereToThreeBall y) = sphereToThreeBall (a y))
 
 include hboundary in
-private theorem staticCapGluingRel_reparametrize_iff
+theorem staticCapGluingRel_reparametrize_iff
     (x y : neckRetainedCollar δ ⊕ ThreeBall) :
     staticCapGluingRel δ (a.trans ζ) x y ↔
       staticCapGluingRel δ ζ

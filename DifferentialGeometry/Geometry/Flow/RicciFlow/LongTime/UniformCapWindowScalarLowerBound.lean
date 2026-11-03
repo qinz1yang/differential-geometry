@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowAgeBoundLate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowAgeBoundLate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

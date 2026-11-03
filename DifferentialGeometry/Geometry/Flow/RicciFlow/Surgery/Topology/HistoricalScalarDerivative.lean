@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
-import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckScalarTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorCurvature
-import DifferentialGeometry.Topology.Order.FiniteMonotone
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckScalarTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorCurvature
+public import DifferentialGeometry.Topology.Order.FiniteMonotone
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

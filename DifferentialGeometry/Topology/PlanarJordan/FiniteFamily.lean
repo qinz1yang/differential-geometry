@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.Schoenflies.Plane
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import Mathlib.Topology.Instances.AddCircle.Real
+
+@[expose] public section
 
 open Set
 

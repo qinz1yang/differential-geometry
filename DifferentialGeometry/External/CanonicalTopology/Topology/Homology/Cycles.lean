@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
+
+@[expose] public section
 
 /-! # Concrete cycles and boundaries of the original singular complex -/
 

@@ -1,11 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.SlotSwapPairingCalculus
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.IteratedCovGradJetBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.ConnectionLaplacian
-import DifferentialGeometry.Analysis.Estimates.WindowSums
-import DifferentialGeometry.Analysis.InnerProductSpace.SelfAdjoint
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.IteratedCovGradJetBounds
+public import DifferentialGeometry.Analysis.Estimates.WindowSums
+public import DifferentialGeometry.Analysis.InnerProductSpace.SelfAdjoint
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral

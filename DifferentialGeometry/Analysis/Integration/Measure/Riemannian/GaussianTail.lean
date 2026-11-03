@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Estimates.GaussianTail
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.GaussianTail
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+
+@[expose] public section
 
 section
 

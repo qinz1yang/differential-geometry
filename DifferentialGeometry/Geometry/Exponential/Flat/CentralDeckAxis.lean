@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Subgroup.Center
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+module
+
+public import Mathlib.GroupTheory.Subgroup.Center
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

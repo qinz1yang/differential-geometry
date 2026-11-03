@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurveHom
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Piecewise
+module
+
+public import DifferentialGeometry.Geometry.Connection.AlongCurveHom
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Piecewise
+
+@[expose] public section
 
 set_option autoImplicit false
 

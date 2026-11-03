@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 open DifferentialGeometry.Geometry.Curvature

@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

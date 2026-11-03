@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
-import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
+public import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+public import DifferentialGeometry.Geometry.Metric.Quotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

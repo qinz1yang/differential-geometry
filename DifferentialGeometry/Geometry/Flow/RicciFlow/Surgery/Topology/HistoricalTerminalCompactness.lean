@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalConeExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryTerminalVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Limits.LocalConeExclusion
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckInjectivity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryTerminalVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Limits.LocalConeExclusion
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold Filter
@@ -194,7 +195,7 @@ theorem exists_historical_footprint_terminal_metric_limit
     rw [← hclosed n (a/8) ha8_pos.le ha8_lt]
     exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
 
-private local instance (H : RetainedCoreHistory.{u}) {s : ℝ}
+local instance HistoricalTerminalCompactness.instSigmaCompactSpaceSubtypeCarrierStageToHistoryLastEventCountMemOpensBackwardSurvivorDomainBackwardSurvivorIncomingDomainBackwardSurvivorIncomingFootprint (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen) :
     SigmaCompactSpace (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)

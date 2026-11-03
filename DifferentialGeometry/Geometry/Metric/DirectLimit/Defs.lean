@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.DirectLimit.Manifold
+module
+
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Topology.DirectLimit.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

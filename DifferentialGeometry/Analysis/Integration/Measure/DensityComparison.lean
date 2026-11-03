@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 noncomputable section
 

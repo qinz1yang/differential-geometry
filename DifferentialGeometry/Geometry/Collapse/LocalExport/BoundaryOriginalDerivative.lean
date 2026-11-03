@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LipschitzDerivativeBound
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGlobalDerivativeBound
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LipschitzDerivativeBound
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGlobalDerivativeBound
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.General
-import DifferentialGeometry.Geometry.Connection.Trivial
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+public import DifferentialGeometry.Geometry.Connection.Trivial
+
+@[expose] public section
 
 noncomputable section
 

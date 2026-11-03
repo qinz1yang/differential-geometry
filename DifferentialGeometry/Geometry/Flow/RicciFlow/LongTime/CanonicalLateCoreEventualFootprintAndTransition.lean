@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreFromNormalizedScalar
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreFromNormalizedScalar
+
+@[expose] public section
 
 set_option autoImplicit false
 

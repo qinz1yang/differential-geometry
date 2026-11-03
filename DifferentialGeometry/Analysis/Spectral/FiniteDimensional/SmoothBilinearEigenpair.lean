@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.BilinearEigenpairDerivative
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.BilinearEigenpairDerivative
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

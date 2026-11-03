@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

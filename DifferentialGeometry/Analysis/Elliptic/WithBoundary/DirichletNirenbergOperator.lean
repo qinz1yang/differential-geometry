@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolevNorm
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergTest
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.NormBounds
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolevNorm
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergTest
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.NormBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,13 +28,13 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletNirenbergOperator.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
-private def nirenbergTest
+def nirenbergTest
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -54,7 +58,7 @@ private theorem nirenbergTest_coeFn
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))) :=
   (exists_h1ComplDirichlet_nirenbergTestFunction (n := n) (M := M) q α hΩ hΩc hΩs u hη hηc k h hηs).choose_spec.1
 
-private theorem nirenbergTest_add
+theorem nirenbergTest_add
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
   (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
   (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -88,7 +92,7 @@ private theorem nirenbergTest_add
   simp only [chartPullback]
   split_ifs <;> simp
 
-private theorem nirenbergTest_smul
+theorem nirenbergTest_smul
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
   (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
   (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -118,7 +122,7 @@ private theorem nirenbergTest_smul
   simp only [chartPullback]
   split_ifs <;> simp
 
-private def nirenbergTestLinear
+def nirenbergTestLinear
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
   (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
   (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -130,7 +134,7 @@ private def nirenbergTestLinear
   map_add' := nirenbergTest_add q α hΩ hΩc hΩs hη hηc k h hηs
   map_smul' := nirenbergTest_smul q α hΩ hΩc hΩs hη hηc k h hηs
 
-private theorem exists_norm_nirenbergTest_le
+theorem exists_norm_nirenbergTest_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.ScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+module
+
+public import DifferentialGeometry.Analysis.ODE.ScalarComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+
+@[expose] public section
 
 noncomputable section
 

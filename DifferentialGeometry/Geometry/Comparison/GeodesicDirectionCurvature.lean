@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
-import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
+public import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

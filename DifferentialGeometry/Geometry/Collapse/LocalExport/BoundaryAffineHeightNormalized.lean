@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

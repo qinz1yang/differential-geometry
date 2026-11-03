@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Basic
-import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Basic
+public import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
+
+@[expose] public section
 
 noncomputable section
 

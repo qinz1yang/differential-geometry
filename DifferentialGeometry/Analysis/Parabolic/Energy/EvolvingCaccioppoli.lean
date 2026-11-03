@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
-import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingMass
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
+public import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingMass
+
+@[expose] public section
 
 noncomputable section
 

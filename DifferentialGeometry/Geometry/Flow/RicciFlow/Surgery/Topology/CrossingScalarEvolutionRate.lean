@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.ScalarLaplacianRicciTerms
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCrossingJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabStartSliceBounds
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.DerivRight
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ScalarLaplacianRicciTerms
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCrossingJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabStartSliceBounds
+public import DifferentialGeometry.Analysis.Calculus.DerivRight
+
+@[expose] public section
 
 set_option autoImplicit false
 

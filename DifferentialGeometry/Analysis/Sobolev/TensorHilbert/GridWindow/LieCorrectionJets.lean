@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.Expansion
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GrowthBounds
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.Expansion
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

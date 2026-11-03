@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

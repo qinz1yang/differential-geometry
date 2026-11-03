@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,12 +21,12 @@ namespace timeH1
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
 omit [CompleteSpace X] in
-private theorem rampUp_smooth (T : ℝ) (z : X) :
+theorem rampUp_smooth (T : ℝ) (z : X) :
     ContDiffOn ℝ 1 (fun t : ℝ ↦ (t / T) • z) (Icc (0 : ℝ) T) :=
   ((contDiff_id.div_const T).smul_const z).contDiffOn
 
 omit [CompleteSpace X] in
-private theorem rampDown_smooth (T : ℝ) (z : X) :
+theorem rampDown_smooth (T : ℝ) (z : X) :
     ContDiffOn ℝ 1 (fun t : ℝ ↦ ((T - t) / T) • z) (Icc (0 : ℝ) T) :=
   (((contDiff_const.sub contDiff_id).div_const T).smul_const z).contDiffOn
 

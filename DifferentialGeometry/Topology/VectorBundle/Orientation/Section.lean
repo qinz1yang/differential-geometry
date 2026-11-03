@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Basic
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Cover
-import DifferentialGeometry.Topology.Covering.Sections
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Basic
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Cover
+public import DifferentialGeometry.Topology.Covering.Sections
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle
@@ -13,7 +17,7 @@ variable {B F J : Type*} [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpac
   [FiniteDimensional ℝ F]
 
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ F (Fin n)) := ⟨rfl⟩
+local instance instDiscreteTopologySection : DiscreteTopology (Orientation ℝ F (Fin n)) := ⟨rfl⟩
 
 theorem orientationCore_localTriv (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (i : J) (x : B) (hx : x ∈ Z.baseSet i)

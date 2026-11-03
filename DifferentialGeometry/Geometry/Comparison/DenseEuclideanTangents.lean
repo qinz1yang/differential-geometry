@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.DenseAngularFrames
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentFrame
-import DifferentialGeometry.Geometry.Comparison.GlobalTangentDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DenseAngularFrames
+public import DifferentialGeometry.Geometry.Comparison.GlobalTangentDimension
+public import DifferentialGeometry.Geometry.Comparison.TangentCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

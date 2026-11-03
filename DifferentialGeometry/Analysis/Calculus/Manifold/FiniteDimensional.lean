@@ -1,7 +1,11 @@
-import Mathlib.Data.ENat.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Data.ENat.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

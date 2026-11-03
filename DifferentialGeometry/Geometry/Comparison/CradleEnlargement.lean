@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.CradleIteration
-import DifferentialGeometry.Geometry.Comparison.GeometricCradleStep
-import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
+
+@[expose] public section
 
 set_option autoImplicit false
 

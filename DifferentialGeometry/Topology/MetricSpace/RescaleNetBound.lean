@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Lp.PiLp
-import DifferentialGeometry.Analysis.Convex.HyperbolicSine
+module
+
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import DifferentialGeometry.Analysis.Convex.HyperbolicSine
+
+@[expose] public section
 
 set_option autoImplicit false
 

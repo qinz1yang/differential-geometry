@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.CurvatureLevel
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.LocallyFiniteGluing
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.CurvatureLevel
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.LocallyFiniteGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

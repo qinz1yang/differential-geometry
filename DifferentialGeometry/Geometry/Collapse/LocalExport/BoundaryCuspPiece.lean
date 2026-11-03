@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.Normed.Module.Complemented
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

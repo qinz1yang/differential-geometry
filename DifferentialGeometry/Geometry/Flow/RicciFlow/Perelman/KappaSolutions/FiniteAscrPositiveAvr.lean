@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarDecay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -59,7 +63,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance finiteAscrMeasurable : MeasurableSpace M := borel M
 private local instance finiteAscrBorel : BorelSpace M := ⟨rfl⟩
-private local instance finiteAscrC1 : IsManifold I 1 M :=
+local instance finiteAscrC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 section Distance

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Line
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalPointedMetricControl
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Line
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalPointedMetricControl
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

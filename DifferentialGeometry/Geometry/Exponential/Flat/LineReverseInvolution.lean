@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

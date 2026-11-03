@@ -1,5 +1,9 @@
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+
+@[expose] public section
 
 noncomputable section
 

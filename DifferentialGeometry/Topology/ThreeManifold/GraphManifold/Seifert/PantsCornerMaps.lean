@@ -1,8 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
-import Mathlib.Analysis.InnerProductSpace.NormDet
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 

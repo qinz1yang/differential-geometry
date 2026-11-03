@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Count
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Embedding
-import DifferentialGeometry.Topology.Ends.Cylindrical
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Count
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Embedding
+public import DifferentialGeometry.Topology.Ends.Cylindrical
+
+@[expose] public section
 
 noncomputable section
 

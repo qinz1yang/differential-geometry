@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
+
+@[expose] public section
 
 noncomputable section
 

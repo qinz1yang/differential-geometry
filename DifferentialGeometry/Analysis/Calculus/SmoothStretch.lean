@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,17 +1,21 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
-import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
-import DifferentialGeometry.Topology.GraphBandChart
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.Manifold.TransverseGraph
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
+public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
+public import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
+public import DifferentialGeometry.Topology.GraphBandChart
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.Manifold.TransverseGraph
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

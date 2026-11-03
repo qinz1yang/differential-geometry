@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSlices
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSlices
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreInclusionRestriction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreInclusionRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

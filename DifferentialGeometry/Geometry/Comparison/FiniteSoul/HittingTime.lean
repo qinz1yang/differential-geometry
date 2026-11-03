@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Algebra.Order.Field
-import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
-import DifferentialGeometry.Topology.Flow.FlowBand
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Algebra.Order.Field
+public import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
+public import DifferentialGeometry.Topology.Flow.FlowBand
+
+@[expose] public section
 
 set_option autoImplicit false
 

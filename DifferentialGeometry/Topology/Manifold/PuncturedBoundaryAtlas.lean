@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BallBoundaryCoordinates
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallBoundaryCoordinates
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+
+@[expose] public section
 
 noncomputable section
 

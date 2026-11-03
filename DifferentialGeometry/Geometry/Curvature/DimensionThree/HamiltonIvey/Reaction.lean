@@ -1,12 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-import DifferentialGeometry.Analysis.Convex.SupportFunction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
-import DifferentialGeometry.Analysis.Convex.SupportFunctionDerivative
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.SectionalReactionInequalities
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
+public import DifferentialGeometry.Analysis.Convex.SupportFunctionDerivative
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.SectionalReactionInequalities
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -2548,7 +2551,7 @@ private lemma hamiltonIveyBarrier_lt_scalarLower_at_E
   unfold scalarSectionalLowerBarrier3
   exact hconv
 
-private lemma exists_kink_point
+lemma exists_kink_point
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) :
     ∃ X : ℝ, K * Real.exp 2 / (1 + 2 * K * τ) < X ∧
       hamiltonIveyBarrier K τ X = scalarSectionalLowerBarrier3 K τ := by
@@ -2585,7 +2588,7 @@ private lemma exists_kink_point
     exact (ne_of_lt hElt) this
   exact lt_of_le_of_ne hXge (Ne.symm hXne)
 
-private noncomputable def hamiltonIveyKinkPoint {K : ℝ} (hK : 0 < K) (τ : ℝ) : ℝ :=
+noncomputable def hamiltonIveyKinkPoint {K : ℝ} (hK : 0 < K) (τ : ℝ) : ℝ :=
   if hτ : 0 ≤ τ then Classical.choose (exists_kink_point hK hτ) else 0
 
 private lemma hamiltonIveyKinkPoint_spec

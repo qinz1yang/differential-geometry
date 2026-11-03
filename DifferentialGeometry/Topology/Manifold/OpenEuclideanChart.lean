@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+
+@[expose] public section
 
 noncomputable section
 

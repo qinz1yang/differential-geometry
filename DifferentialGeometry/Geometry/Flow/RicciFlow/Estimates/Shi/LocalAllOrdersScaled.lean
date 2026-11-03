@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrders
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrders
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

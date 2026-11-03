@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import DifferentialGeometry.Topology.SphereSeparation.GlobalNormalAdjugate
-import DifferentialGeometry.Topology.SphereSeparation.NormalizeDerivative
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.RadialExtension
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Topology.SphereSeparation.GlobalNormalAdjugate
+public import DifferentialGeometry.Topology.SphereSeparation.NormalizeDerivative
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.RadialExtension
+
+@[expose] public section
 
 open Function Set
 open scoped ContDiff Manifold Topology Matrix.Norms.Elementwise

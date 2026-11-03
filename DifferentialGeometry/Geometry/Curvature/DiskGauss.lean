@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
-import DifferentialGeometry.Geometry.Curvature.SectionalContraction
-import DifferentialGeometry.Geometry.Metric.OrthogonalPlaneNormal
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalSecondPartial
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBochner
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+public import DifferentialGeometry.Geometry.Curvature.SectionalContraction
+public import DifferentialGeometry.Geometry.Metric.OrthogonalPlaneNormal
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalSecondPartial
+public import DifferentialGeometry.Geometry.Operator.Bochner
+
+@[expose] public section
 
 noncomputable section
 

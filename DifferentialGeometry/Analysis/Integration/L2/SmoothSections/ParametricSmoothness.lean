@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+
+@[expose] public section
 
 noncomputable section
 

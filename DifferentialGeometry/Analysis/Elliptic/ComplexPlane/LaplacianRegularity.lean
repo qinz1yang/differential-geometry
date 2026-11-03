@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 noncomputable section
 

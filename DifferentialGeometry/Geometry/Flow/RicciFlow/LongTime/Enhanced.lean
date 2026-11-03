@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+
+@[expose] public section
 
 set_option autoImplicit false
 

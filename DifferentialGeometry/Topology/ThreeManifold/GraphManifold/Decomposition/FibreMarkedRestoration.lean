@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularFibreRestoration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularFibreRestoration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -55,7 +59,7 @@ variable (hr1 : ReversesBoundaryOrientation (withBoundarySum K S hK hS)
   (boundaryPortLeftCollar K S hK hS Γ)
   (fun p => boundaryPortRightCollar K S hK hS E 0 (ψ p.1, p.2)))
 
-private abbrev markedModelPairing :=
+abbrev markedModelPairing :=
   boundaryPortPairing (regularFibreRestorationSolid O) K rfl hK
     (regularFibreRestorationBoundary O) Γ (Diffeomorph.refl torusModel Torus ∞) hr0
 
@@ -283,7 +287,8 @@ def markedSolidBoundary : BoundaryTori S 1 :=
 
 omit [Nonempty S.Carrier] in
 theorem markedSolidBoundary_collar (p : Torus × EuclideanHalfSpace 1) :
-    (markedSolidBoundary S g ψ).collar 0 p = g (solidCollar 1 (ψ.symm p.1, p.2)) := rfl
+    (markedSolidBoundary S g ψ).collar 0 p = g (solidCollar 1 (ψ.symm p.1, p.2)) := by
+  rfl
 
 omit [Nonempty S.Carrier] in
 theorem markedSolidBoundary_zero (t : Torus) :

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
-import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
+public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
+
+@[expose] public section
 
 noncomputable section
 

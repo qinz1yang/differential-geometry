@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterScalarBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterScalarBound
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

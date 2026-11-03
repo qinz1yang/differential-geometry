@@ -1,5 +1,9 @@
-import Mathlib.Dynamics.Flow
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+module
+
+public import Mathlib.Dynamics.Flow
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+
+@[expose] public section
 
 set_option autoImplicit false
 

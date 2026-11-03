@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Complex.RemovableSingularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetPartnerR5
-import DifferentialGeometry.Topology.LocallyFinite.DiscreteSet
+module
+
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetPartnerR5
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

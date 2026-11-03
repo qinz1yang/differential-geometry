@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
-import DifferentialGeometry.Analysis.Multilinear.Contraction.Curvature
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import DifferentialGeometry.Analysis.Multilinear.Contraction.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
+
+@[expose] public section
 
 noncomputable section
 

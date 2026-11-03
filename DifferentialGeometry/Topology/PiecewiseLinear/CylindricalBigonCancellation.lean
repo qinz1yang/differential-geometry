@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonSideDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleSubfamily
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFibers
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBigonSlide
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleSubfamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFibers
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBigonSlide
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCrosscuts
+
+@[expose] public section
 
 open Set Topology
 

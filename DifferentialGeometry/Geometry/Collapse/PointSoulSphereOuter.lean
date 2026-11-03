@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

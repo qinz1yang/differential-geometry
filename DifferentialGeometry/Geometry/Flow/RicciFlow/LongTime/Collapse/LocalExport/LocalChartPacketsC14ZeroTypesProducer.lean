@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCappedZeroModelInstances
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroSublevelTypes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroSublevelTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

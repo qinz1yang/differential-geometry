@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
-import DifferentialGeometry.Geometry.Metric.FiniteGluing
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
+public import DifferentialGeometry.Geometry.Metric.FiniteGluing
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

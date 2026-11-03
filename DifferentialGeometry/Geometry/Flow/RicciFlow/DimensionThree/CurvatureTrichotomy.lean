@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CompleteTrichotomy
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureSurface
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CompleteTrichotomy
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureSurface
+
+@[expose] public section
 
 set_option autoImplicit false
 

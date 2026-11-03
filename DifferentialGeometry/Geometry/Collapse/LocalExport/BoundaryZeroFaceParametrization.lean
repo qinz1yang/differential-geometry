@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelFaceStandard
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDerivativeBounds
-import DifferentialGeometry.Topology.Embedding.CrossModelPartial
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelFaceStandard
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDerivativeBounds
+public import DifferentialGeometry.Topology.Embedding.CrossModelPartial
+import all Mathlib.Geometry.Manifold.Immersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

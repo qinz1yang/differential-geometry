@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Matrix.Order
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

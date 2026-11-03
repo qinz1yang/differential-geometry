@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
-import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
+public import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
+
+@[expose] public section
 
 section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.DerivativeNorm
-import DifferentialGeometry.Geometry.Metric.ConformalFactor
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.DerivativeNorm
+public import DifferentialGeometry.Geometry.Metric.ConformalFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

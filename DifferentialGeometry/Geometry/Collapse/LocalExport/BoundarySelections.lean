@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
-import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
-import DifferentialGeometry.Geometry.Metric.LipschitzScaleMultiplicity
-import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

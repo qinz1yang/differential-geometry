@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerBicollar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerBicollar
+
+@[expose] public section
 
 open Set
 

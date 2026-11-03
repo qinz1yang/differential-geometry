@@ -1,6 +1,11 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.Constructions
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Topology.Constructions
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 open scoped Pointwise
 

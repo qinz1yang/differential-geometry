@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

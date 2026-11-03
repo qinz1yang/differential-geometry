@@ -1,19 +1,56 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ProductModel
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
-import DifferentialGeometry.Geometry.Measure.Product
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ProductModel
+public import DifferentialGeometry.Geometry.Measure.Product
+public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.MeasureTheory.Group.Arithmetic
+import all Mathlib.MeasureTheory.Measure.AEMeasurable
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Noetherian.Basic
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -165,9 +202,9 @@ section
 
 variable [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N]
 
-private local instance upstreamRiemannianProductMeasurable : MeasurableSpace M := borel M
+local instance upstreamRiemannianProductMeasurable : MeasurableSpace M := borel M
 private local instance upstreamRiemannianProductBorel : BorelSpace M := ⟨rfl⟩
-private local instance productFactorMeasurable : MeasurableSpace N := borel N
+local instance productFactorMeasurable : MeasurableSpace N := borel N
 private local instance productFactorBorel : BorelSpace N := ⟨rfl⟩
 private local instance productSecondModelMeasurable : MeasurableSpace E₂ := borel E₂
 private local instance productSecondModelBorel : BorelSpace E₂ := ⟨rfl⟩
@@ -176,7 +213,7 @@ private local instance upstreamRiemannianProductModelMeasurable : MeasurableSpac
 private local instance upstreamRiemannianProductModelBorel : BorelSpace (E × E₂) := ⟨rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] [T2Space N] in
-private theorem productBorelEq (J : ModelWithCorners ℝ E₂ H₂) :
+theorem productBorelEq (J : ModelWithCorners ℝ E₂ H₂) :
     @Prod.instMeasurableSpace M N (borel M) (borel N) = borel (M × N) := by
   let := J.secondCountableTopology
   let := ChartedSpace.secondCountable_of_sigmaCompact H₂ N

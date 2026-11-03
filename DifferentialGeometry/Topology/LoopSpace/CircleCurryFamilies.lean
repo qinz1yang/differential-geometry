@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homotopy.CubePathExtension
-import DifferentialGeometry.Topology.LoopSpace.CircleCurry
-import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubePathExtension
+public import DifferentialGeometry.Topology.LoopSpace.CircleCurry
+public import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakProduct
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

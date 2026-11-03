@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantTimeDerivative
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianTimeDerivative
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantCalculus
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

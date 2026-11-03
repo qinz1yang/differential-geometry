@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
-import DifferentialGeometry.Topology.CompactSetConnectedNeighborhood
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Connected.SublevelNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
+public import DifferentialGeometry.Topology.Connected.SublevelNeighborhood
+
+@[expose] public section
 
 noncomputable section
 

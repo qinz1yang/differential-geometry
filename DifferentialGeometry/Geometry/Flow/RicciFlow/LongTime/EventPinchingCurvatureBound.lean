@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingDriverGate
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.LinearCeiling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingDriverGate
+public import DifferentialGeometry.Analysis.Calculus.LinearCeiling
+
+@[expose] public section
 
 set_option autoImplicit false
 

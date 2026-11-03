@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

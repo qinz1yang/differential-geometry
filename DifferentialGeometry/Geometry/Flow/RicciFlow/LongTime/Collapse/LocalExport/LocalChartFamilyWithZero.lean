@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyWithZero
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyWithZero
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRecordScale
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRecordScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

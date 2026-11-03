@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterNeighborhoodBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterNeighborhoodBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

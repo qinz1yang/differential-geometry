@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopyObstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.AmbientIsotopy
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopyObstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.AmbientIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

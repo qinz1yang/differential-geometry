@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Operator.Basic
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

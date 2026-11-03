@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciTimeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMixedBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.RicciTimeBounds
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMixedBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.RicciTimeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,12 +19,12 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardClosedRicciLipschitz.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem uniformStandardLifetime_ricci_lipschitz_closed
     (τ : ℝ) (hτ : 0 < τ) (hlt : ENNReal.ofReal τ < uniformStandardLifetime) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ S : StandardSolution,
-      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (x : StandardClosedRicciLipschitz.E3) (v w : TangentSpace (𝓡 3) x),
         |ricciTensor (S.val.metric s) x v w - ricciTensor (S.val.metric t) x v w| ≤
           L * Real.sqrt ((S.val.metric 0).inner x v v) *
             Real.sqrt ((S.val.metric 0).inner x w w) * |s - t| := by
@@ -54,12 +57,12 @@ theorem uniformStandardLifetime_ricci_lipschitz_closed
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → E3}
+  {S : ℕ → StandardSolution} {x : ℕ → StandardClosedRicciLipschitz.E3}
   {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
 private local instance : TopologicalSpace P.M := P.topology
-private local instance : ChartedSpace E3 P.M := P.charted
+private local instance : ChartedSpace StandardClosedRicciLipschitz.E3 P.M := P.charted
 private local instance : T2Space P.M := P.t2
 private local instance : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
@@ -67,13 +70,13 @@ private local instance : SigmaCompactSpace P.M := P.sigmaCompact
 variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
 
 private local instance (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
 private local instance (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 private local instance (j : ℕ) : TopologicalSpace (TargetDomain Φ j) := targetDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (TargetDomain Φ j) := targetDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace StandardClosedRicciLipschitz.E3 (TargetDomain Φ j) := targetDomCharted Φ j
 private local instance (j : ℕ) : T2Space (TargetDomain Φ j) := targetDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (TargetDomain Φ j) := targetDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
@@ -83,7 +86,7 @@ private theorem source_ricci_lipschitz_of_original
     (hinit : ∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
     (L : ℝ)
     (hL : ∀ U : StandardSolution,
-      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (y : E3) (v w : TangentSpace (𝓡 3) y),
+      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (y : StandardClosedRicciLipschitz.E3) (v w : TangentSpace (𝓡 3) y),
         |ricciTensor (U.val.metric s) y v w - ricciTensor (U.val.metric t) y v w| ≤
           L * Real.sqrt ((U.val.metric 0).inner y v v) *
             Real.sqrt ((U.val.metric 0).inner y w w) * |s - t|)
@@ -122,19 +125,19 @@ end Maps
 theorem standard_closed_source_ricci_lipschitz
     (τ : ℝ) (hτ : 0 < τ) (hlt : ENNReal.ofReal τ < uniformStandardLifetime) :
     ∃ L : ℝ, 0 ≤ L ∧
-      ∀ (S : ℕ → StandardSolution) (x : ℕ → E3)
+      ∀ (S : ℕ → StandardSolution) (x : ℕ → StandardClosedRicciLipschitz.E3)
         (P : PointedRiemannianManifold (𝓡 3)) (φ : ℕ → ℕ)
         (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
         (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ),
         (∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j) →
         letI : TopologicalSpace P.M := P.topology
-        letI : ChartedSpace E3 P.M := P.charted
+        letI : ChartedSpace StandardClosedRicciLipschitz.E3 P.M := P.charted
         letI : T2Space P.M := P.t2
         letI : IsManifold (𝓡 3) ∞ P.M := P.smooth
         letI : SigmaCompactSpace P.M := P.sigmaCompact
         ∀ j : ℕ,
           letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-          letI : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+          letI : ChartedSpace StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
           letI : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
           letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
           letI : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
@@ -148,13 +151,13 @@ theorem standard_closed_source_ricci_lipschitz
   refine ⟨L, hL, ?_⟩
   intro S x P φ Φ hsrc htgt hinit
   let : TopologicalSpace P.M := P.topology
-  let : ChartedSpace E3 P.M := P.charted
+  let : ChartedSpace StandardClosedRicciLipschitz.E3 P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold (𝓡 3) ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   intro j
   let : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-  let : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+  let : ChartedSpace StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
   let : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
   let : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
   let : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)

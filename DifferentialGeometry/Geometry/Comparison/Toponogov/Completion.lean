@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Convex.Closure
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Geodesic.EquationGerm
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
-import DifferentialGeometry.Geometry.Metric.Distance.Completion
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import DifferentialGeometry.Analysis.Convex.Closure
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
+public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
+public import DifferentialGeometry.Geometry.Metric.Distance.Completion
+public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

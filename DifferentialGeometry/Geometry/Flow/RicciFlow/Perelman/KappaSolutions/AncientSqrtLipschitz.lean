@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.SqrtSupport
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.SqrtSupport
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -115,9 +116,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance topology : TopologicalSpace F.M := F.topology
-private local instance charted : ChartedSpace H F.M := F.charted
-private local instance smooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientSqrtLipschitz.topology : TopologicalSpace F.M := F.topology
+local instance AncientSqrtLipschitz.charted : ChartedSpace H F.M := F.charted
+local instance AncientSqrtLipschitz.smooth : IsManifold I ∞ F.M := F.smooth
 private local instance t2 : T2Space F.M := F.t2
 private local instance sigma : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -201,8 +202,35 @@ theorem scalar_le_on_past_of_rescaled_distance_le
   have hterminal := (le_div_iff₀ htau).mp
     (scalar_le_three_mul_redLength_div_of_ancient F hF p x htau)
   have hlength := redLength_le_of_rescaled_distance_le F hF p q x htau hD hbase hdist
-  have hmon := ancientKappa_scalar_monotoneOn F hF x
-    (hs.trans (neg_nonpos.mpr htau.le)) (neg_nonpos.mpr htau.le) hs
+  have hmon : F.S.scalar s x ≤ F.S.scalar (-tau) x := by
+    let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+    let _ : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
+    let _ : NeZero (Module.finrank ℝ E) := by
+      obtain ⟨t, _ht, y, hy⟩ := hF.notFlat
+      exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+        (F.S.base.metric t) y (by norm_num : 0 < 4) _ hy⟩
+    have hcomplete : ∀ t ∈ ancientTimeInterval.regular,
+        RiemannianMetricComplete (I := I) (F.S.base.metric t) :=
+      fun t ht ↦ ⟨hF.complete t (ancientTimeInterval.regular_subset ht)⟩
+    obtain ⟨K, hK⟩ := hF.exists_rmNormSq_le
+    have hcurv : ∀ a b : ℝ, Icc a b ⊆ ancientTimeInterval.regular →
+        ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ y : F.M,
+          Tensor0SBundle.normSq0S (I := I) (F.S.base.metric t) y 4
+            (F.S.base.rm04 t y) ≤ C := by
+      intro a b hab
+      exact ⟨K, fun t ht y ↦ hK t (ancientTimeInterval.regular_subset (hab ht)) y⟩
+    have hR : ∀ t ∈ ancientTimeInterval.regular, ∀ y : F.M,
+        metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) y ∈
+          algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
+      intro t ht y
+      apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
+        (I := I) (F.S.base.metric t) y).mpr
+      intro n c v w
+      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+        hF.nonnegativeCurvatureOperator t (ancientTimeInterval.regular_subset ht) y n c v w
+    exact hamilton_ancient_scalar_two_time F.S F.isSolution hcomplete hcurv hR hs
+      (fun r hr ↦ by
+        simpa only [hF.regular_eq, mem_Iio] using hr.trans_lt (neg_lt_zero.mpr htau)) x
   nlinarith
 
 theorem rmNorm_le_on_past_of_rescaled_distance_le

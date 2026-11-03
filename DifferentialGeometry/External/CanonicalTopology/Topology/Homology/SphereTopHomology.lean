@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
+
+@[expose] public section
 
 /-! # Original top-dimensional integral sphere homology -/
 

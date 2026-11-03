@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.BallL2
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.OffCentreFibreCore
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.BallL2
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.OffCentreFibreCore
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -30,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
+local instance ManifoldC0.tensorRSRiemannianNormedAddCommGroup_local
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology

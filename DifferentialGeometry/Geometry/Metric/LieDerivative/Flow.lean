@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Flow
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
-import DifferentialGeometry.Geometry.Comparison.Variation.Variation
-import DifferentialGeometry.Geometry.Flow.Metric
+module
+
+public import DifferentialGeometry.Geometry.Flow.Metric
+import all DifferentialGeometry.Geometry.Flow.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,8 +26,7 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.RicciFlow.DeTurck
 
-open private spatial_pushforward_chartCoord_contMDiffAt from
-  DifferentialGeometry.Geometry.Flow.Metric
+open DifferentialGeometry.Geometry (spatial_pushforward_chartCoord_contMDiffAt)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

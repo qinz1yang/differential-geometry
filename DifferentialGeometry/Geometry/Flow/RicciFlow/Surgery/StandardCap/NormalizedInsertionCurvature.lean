@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
-import DifferentialGeometry.Geometry.Curvature.PositiveStability
-import DifferentialGeometry.Geometry.Curvature.SectionalOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
-import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
+public import DifferentialGeometry.Geometry.Curvature.PositiveStability
+public import DifferentialGeometry.Geometry.Curvature.SectionalOperator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,8 +17,8 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvatur
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev NormalizedInsertionCurvature.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : Fact (Module.finrank ℝ NormalizedInsertionCurvature.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA : 0 < A) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
@@ -24,7 +28,7 @@ theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA :
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k)
-          (x : insertionBall δ⁻¹), ‖(x : E3)‖ ≤ conformalRadius (-A) →
+          (x : insertionBall δ⁻¹), ‖(x : NormalizedInsertionCurvature.E3)‖ ≤ conformalRadius (-A) →
           let out : SmoothRiemannianMetric (𝓡 3) (insertionBall δ⁻¹) :=
             insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
           (∀ u v : TangentSpace (𝓡 3) x,
@@ -32,9 +36,9 @@ theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA :
               0 < sectionalCurvature out x u v) ∧ 0 < metricScalarAt out x := by
   have hr : conformalRadius (-A) < transitionEnd := by
     simpa only [conformalRadius_zero] using strictMono_conformalRadius (neg_neg_of_pos hA)
-  have hK : IsCompact {x : E3 | ‖x‖ ≤ conformalRadius (-A)} := by
-    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : E3) (conformalRadius (-A))
-  have hpos : ∀ x ∈ {x : E3 | ‖x‖ ≤ conformalRadius (-A)},
+  have hK : IsCompact {x : NormalizedInsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)} := by
+    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : NormalizedInsertionCurvature.E3) (conformalRadius (-A))
+  have hpos : ∀ x ∈ {x : NormalizedInsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)},
       ∀ u v : TangentSpace (𝓡 3) x,
       metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2 ≠ 0 →
         0 < sectionalCurvature metric x u v := by
@@ -53,11 +57,11 @@ theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA :
   have hs := hstable (insertionBall δ⁻¹)
     (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric) ?_ x hx
   · exact ⟨hs, metricScalarAt_pos_of_sectionalCurvature_pos _ x (by simp) hs⟩
-  · apply (metricDerivENormSupOn_mono (K := {y : insertionBall δ⁻¹ | ‖(y : E3)‖ ≤ conformalRadius (-A)})
-      (fun y hy => (show ‖(y : E3)‖ ≤ conformalRadius (-A) from hy).trans (by simpa using hr.le))
+  · apply (metricDerivENormSupOn_mono (K := {y : insertionBall δ⁻¹ | ‖(y : NormalizedInsertionCurvature.E3)‖ ≤ conformalRadius (-A)})
+      (fun y hy => (show ‖(y : NormalizedInsertionCurvature.E3)‖ ≤ conformalRadius (-A) from hy).trans (by simpa using hr.le))
       (le_refl 2) _ _ _).trans_lt hsmall
 
-private theorem core_HamiltonIvey_of_positive {U : Opens E3}
+private theorem core_HamiltonIvey_of_positive {U : Opens NormalizedInsertionCurvature.E3}
     (out : SmoothRiemannianMetric (𝓡 3) U) (x : U)
     (hs : ∀ u v : TangentSpace (𝓡 3) x,
       out.inner x u u * out.inner x v v - out.inner x u v ^ 2 ≠ 0 →
@@ -68,7 +72,7 @@ private theorem core_HamiltonIvey_of_positive {U : Opens E3}
           2 * leastCurvatureOperatorEigenvalueAt out x (metricAlgebraicCurvatureTensorAt out x)) ∈
             fixedHamiltonIveyRegion a ∧ L ≤ metricScalarAt out x := by
   obtain ⟨B, hB⟩ := exists_orthonormalBasisAt (I := 𝓡 3) out x
-    (show Module.finrank ℝ E3 = 3 by simp)
+    (show Module.finrank ℝ NormalizedInsertionCurvature.E3 = 3 by simp)
   have hν : 0 ≤ leastCurvatureOperatorEigenvalueAt out x (metricAlgebraicCurvatureTensorAt out x) :=
     leastCurvatureOperatorEigenvalueAt_nonneg_of_sectionalCurvature_nonneg (I := 𝓡 3) out x B hB
       (fun u v hv => (hs u v hv).le)
@@ -84,7 +88,7 @@ theorem exists_normalizedDatum_insertedMetric_core_HamiltonIvey (A : ℝ) (hA : 
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k)
-          (x : insertionBall δ⁻¹), ‖(x : E3)‖ ≤ conformalRadius (-A) →
+          (x : insertionBall δ⁻¹), ‖(x : NormalizedInsertionCurvature.E3)‖ ≤ conformalRadius (-A) →
           let out : SmoothRiemannianMetric (𝓡 3) (insertionBall δ⁻¹) :=
             insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
           0 ≤ leastCurvatureOperatorEigenvalueAt out x (metricAlgebraicCurvatureTensorAt out x) ∧

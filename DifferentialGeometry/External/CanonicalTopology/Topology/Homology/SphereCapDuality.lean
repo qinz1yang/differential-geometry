@@ -1,11 +1,15 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Algebra.Module.Pairing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereCohomologyVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapContractibleCover
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePairOne
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalLocalCapDuality
-import Mathlib.Algebra.Group.Int.Units
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Algebra.Module.Pairing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereCohomologyVanishing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapContractibleCover
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePairOne
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalLocalCapDuality
+public import Mathlib.Algebra.Group.Int.Units
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 universe u v w
 

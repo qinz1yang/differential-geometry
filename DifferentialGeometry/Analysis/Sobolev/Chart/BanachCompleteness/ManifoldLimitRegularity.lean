@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.BanachManifold
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.BanachManifold
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
+
+@[expose] public section
 
 noncomputable section
 

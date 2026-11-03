@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundleHpreserving
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
+public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundleHpreserving
+
+@[expose] public section
 
 set_option autoImplicit false
 

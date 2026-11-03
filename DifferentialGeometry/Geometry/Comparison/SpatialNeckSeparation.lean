@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Manifold.Background
-import Mathlib.Topology.VectorBundle.Riemannian
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
+public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

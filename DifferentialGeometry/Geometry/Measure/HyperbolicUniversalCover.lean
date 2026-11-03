@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
-import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
-import DifferentialGeometry.Geometry.Measure.UniversalCover
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
+public import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
+public import DifferentialGeometry.Geometry.Measure.UniversalCover
+
+@[expose] public section
 
 open scoped Manifold ContDiff Bundle
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)

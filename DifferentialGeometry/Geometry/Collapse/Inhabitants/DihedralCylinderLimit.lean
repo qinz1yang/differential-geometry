@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
-import DifferentialGeometry.Geometry.Metric.LocalIsometryBall
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
+public import DifferentialGeometry.Geometry.Metric.LocalIsometryBall
+import all DifferentialGeometry.Geometry.Metric.DistancePullback
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
@@ -198,7 +203,7 @@ theorem dihedralCylinder_ball_image (ε L s r : ℝ) (hε : 0 < ε) (hL : 0 < L)
   obtain ⟨jm, hjm, hsrc, htgt, hfun, hn, hmetric, hballs⟩ :=
     exists_dihedralCylinderPointedMetricChart ε L hε hL s hs hsL A
   have hcpt : IsCompact (riemannianClosedBallOf gM n (2 * r)) := by
-    haveI : SigmaCompactSpace sphereCylinderRechart :=
+    have : SigmaCompactSpace sphereCylinderRechart :=
       sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
     exact isCompact_riemannianClosedBallOf
       (dihedralRechartedMetric_complete ε (1 / 2) hε (by norm_num)) n (2 * r)

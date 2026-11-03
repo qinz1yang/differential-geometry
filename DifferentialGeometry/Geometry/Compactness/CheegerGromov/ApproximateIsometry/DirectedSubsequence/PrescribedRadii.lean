@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PointedBallImage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.PrescribedRadii
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chain
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PointedBallImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.PrescribedRadii
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

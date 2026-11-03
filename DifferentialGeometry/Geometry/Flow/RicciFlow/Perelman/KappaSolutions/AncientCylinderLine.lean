@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
-import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
-import DifferentialGeometry.Geometry.Metric.Cylinder.Line
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
+public import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
+public import DifferentialGeometry.Geometry.Metric.Cylinder.Line
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +23,7 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance lineCylinderSphereDimension :
+local instance lineCylinderSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance lineCylinderSpherePathConnected : PathConnectedSpace SphereTwo := by
   exact isPathConnected_iff_pathConnectedSpace.mp

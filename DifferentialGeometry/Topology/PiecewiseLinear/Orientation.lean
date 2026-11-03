@@ -3,17 +3,81 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Data.Fin.SuccPredOrder
-import Mathlib.Data.Prod.Lex
-import Mathlib.Data.Sum.Order
-import DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
-import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
-import DifferentialGeometry.Topology.Homology.SimplicialChain
-import DifferentialGeometry.Topology.Order.LinearOrderAmalgam
+module
+
+public import Mathlib.Data.Fin.SuccPredOrder
+public import Mathlib.Data.Prod.Lex
+public import Mathlib.Data.Sum.Order
+public import DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+public import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
+public import DifferentialGeometry.Topology.Homology.SimplicialChain
+public import DifferentialGeometry.Topology.Order.LinearOrderAmalgam
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Nat.Even
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.Units.Fintype
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Int
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Int
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Units
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.Finset.Lattice.Basic
+import all Mathlib.Data.Finset.SDiff
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Embedding
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Int.Basic
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Prod.Lex
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Data.ZMod.IntUnitsPower
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Interval.Finset.Fin
+import all Mathlib.Order.Interval.Finset.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+
+@[expose] public section
 
 open Set
 
@@ -2949,7 +3013,7 @@ theorem boundaryComplex_simplexComplex_std (n : ℕ)
       (hspace.symm ▸ B.convexHull_subset_space hs
         (openSimplex_subset_convexHull s hx))
 
-private noncomputable def classicalConeComplex {E : Type*}
+noncomputable def classicalConeComplex {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {p : E}
     {L : Geometry.SimplicialComplex ℝ E} (h : IsConeBase p L) :
     Geometry.SimplicialComplex ℝ E :=
@@ -4197,7 +4261,7 @@ theorem glueEmbed₂_not_mem_glued₁_of_not_mem
   have hzero : glueHeight E E (glueEmbed₂ A id v) = 0 := le_antisymm hle hge
   exact hvA ((glueHeight_glueEmbed₂_eq_zero_iff (E := E) A id v).mp hzero)
 
-private theorem isGlueIso_redecide
+theorem isGlueIso_redecide
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {K : Geometry.SimplicialComplex ℝ X} {L : Geometry.SimplicialComplex ℝ Y}
@@ -5644,7 +5708,7 @@ private theorem orderEmbOfFin_erase_apply
   rw [hcycle]
   exact congrFun heq i |>.symm
 
-private noncomputable def orderPositionOfCard
+noncomputable def orderPositionOfCard
     (r : LinearOrder E) (s : Finset E) {N : ℕ} (h : s.card = N)
     (v : E) (hv : v ∈ s) : Fin N := by
   let _ := r
@@ -7737,7 +7801,7 @@ theorem IsSubdivision.exists_face_card_eq_convexHull_subset
   exact ⟨s, hs.1, by omega, hs.2⟩
 
 open Classical in
-private theorem exists_orientationSign_on_subdivision_face
+theorem exists_orientationSign_on_subdivision_face
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {K K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces] {n : ℕ}
     (hK' : IsCombinatorialManifoldWithBoundary (n + 1) K')

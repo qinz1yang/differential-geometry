@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.Prod
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 

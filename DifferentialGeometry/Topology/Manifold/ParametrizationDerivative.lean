@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Defs
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Topology.PartialHomeomorph.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Topology.PartialHomeomorph.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

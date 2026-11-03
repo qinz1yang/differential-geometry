@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 

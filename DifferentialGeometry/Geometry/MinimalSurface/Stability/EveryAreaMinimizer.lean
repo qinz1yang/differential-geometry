@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
-import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.ExteriorCompetitors
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+public import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.ExteriorCompetitors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

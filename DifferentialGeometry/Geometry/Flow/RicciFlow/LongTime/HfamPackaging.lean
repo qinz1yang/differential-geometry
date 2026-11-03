@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegular
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegular
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
-import DifferentialGeometry.Topology.Surface.Recognition.DiskCollarGluing
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskCollarGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

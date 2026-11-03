@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+
+@[expose] public section
 
 open Set
 

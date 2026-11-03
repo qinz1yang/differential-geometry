@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

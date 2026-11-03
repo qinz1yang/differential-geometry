@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Construction.ChartSolution
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.Support
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.StageRoot
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Map
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Construction.ChartSolution
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.Support
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.StageRoot
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Map
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

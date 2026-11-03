@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceMaximumPrinciple
-import DifferentialGeometry.Topology.PlanarJordan.DiskAlternatingCross
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceMaximumPrinciple
+public import DifferentialGeometry.Topology.PlanarJordan.DiskAlternatingCross
+
+@[expose] public section
 
 section
 

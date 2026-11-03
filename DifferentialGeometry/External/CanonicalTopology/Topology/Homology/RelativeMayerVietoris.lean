@@ -1,8 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import Mathlib.Algebra.Homology.HomologicalComplexBiprod
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeVanishing
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeVanishing
+
+@[expose] public section
 
 noncomputable section
 

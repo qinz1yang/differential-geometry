@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+
+@[expose] public section
 
 noncomputable section
 

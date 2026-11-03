@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

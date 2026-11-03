@@ -1,6 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

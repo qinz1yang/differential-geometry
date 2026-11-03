@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicJetPoleValues
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJet
+
+@[expose] public section
 
 set_option autoImplicit false
 

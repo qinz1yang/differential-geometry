@@ -1,10 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
-import DifferentialGeometry.Topology.Diffeomorph.FiniteProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PeriodicCover
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Diffeomorph.FiniteProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PeriodicCover
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

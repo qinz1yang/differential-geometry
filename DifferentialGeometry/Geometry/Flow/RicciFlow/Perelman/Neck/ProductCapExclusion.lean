@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.ProductGraphPerturbation
-import DifferentialGeometry.Geometry.Neck.SectionCurvature
-import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

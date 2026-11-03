@@ -2,7 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
+
+@[expose] public section
 
 noncomputable section
 

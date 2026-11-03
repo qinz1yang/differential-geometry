@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.ThinBoundaryPreimage
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

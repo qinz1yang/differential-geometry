@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+module
+
+public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology

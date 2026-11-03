@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.LocalRealization
-import DifferentialGeometry.Geometry.TensorField.BilinearForm.HalfSpaceExtension
-import DifferentialGeometry.Geometry.TensorField.BilinearForm.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Metric.LocalRealization
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.HalfSpaceExtension
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

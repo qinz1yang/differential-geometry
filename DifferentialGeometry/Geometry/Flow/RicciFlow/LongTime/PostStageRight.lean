@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSmooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

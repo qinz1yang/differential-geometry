@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.OneMinusConnectionLaplacianNormContinuity
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.OneMinusConnectionLaplacianNormContinuity
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs

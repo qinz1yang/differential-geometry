@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

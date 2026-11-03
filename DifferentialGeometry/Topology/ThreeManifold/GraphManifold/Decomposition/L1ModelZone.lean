@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelProfile
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelRadial
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelProfile
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelRadial
+
+@[expose] public section
 
 set_option autoImplicit false
 

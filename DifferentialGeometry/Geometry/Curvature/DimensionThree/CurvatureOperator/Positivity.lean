@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Cone
-import DifferentialGeometry.Analysis.Multilinear.Alternating.ExteriorPower.Simple
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Cone
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,11 +21,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance threePositivityC1 : IsManifold I 1 M :=
+local instance threePositivityC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-private local instance threePositivityC2 : IsManifold I 2 M :=
+local instance threePositivityC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-private local instance threePositivityC3 : IsManifold I 3 M :=
+local instance threePositivityC3 : IsManifold I 3 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 omit [CompleteSpace E] in

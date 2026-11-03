@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -70,7 +74,7 @@ private local instance ambientNormed (s : S) : NormedAddCommGroup (TangentSpace 
   inferInstanceAs (NormedAddCommGroup (MorseModel (m + 1)))
 private local instance ambientNormedSpace (s : S) : NormedSpace ℝ (TangentSpace J (e s)) :=
   inferInstanceAs (NormedSpace ℝ (MorseModel (m + 1)))
-private local instance ambientFinite (s : S) : FiniteDimensional ℝ (TangentSpace J (e s)) :=
+local instance ambientFinite (s : S) : FiniteDimensional ℝ (TangentSpace J (e s)) :=
   inferInstanceAs (FiniteDimensional ℝ (MorseModel (m + 1)))
 
 omit [IsManifold J 1 M] in

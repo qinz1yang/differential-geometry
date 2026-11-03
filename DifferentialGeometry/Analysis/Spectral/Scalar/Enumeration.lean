@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
-import DifferentialGeometry.Analysis.Spectral.DiscreteSpectrum
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+public import DifferentialGeometry.Analysis.Spectral.DiscreteSpectrum
+
+@[expose] public section
 
 noncomputable section
 

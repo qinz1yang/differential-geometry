@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
-import DifferentialGeometry.Topology.GroupAction.Quotient
-import DifferentialGeometry.Topology.GroupAction.Saturation
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+public import DifferentialGeometry.Topology.GroupAction.Quotient
+public import DifferentialGeometry.Topology.GroupAction.Saturation
+
+@[expose] public section
 
 open scoped Pointwise
 

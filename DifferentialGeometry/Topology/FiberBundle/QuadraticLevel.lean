@@ -1,4 +1,13 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.GDelta.MetrizableSpace
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Topology.VectorBundle.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

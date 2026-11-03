@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+
+@[expose] public section
 
 noncomputable section
 

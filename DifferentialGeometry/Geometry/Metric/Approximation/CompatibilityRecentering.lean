@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
-import DifferentialGeometry.Geometry.Metric.Approximation.NormalizedSplittingRecentering
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+public import DifferentialGeometry.Geometry.Metric.Approximation.NormalizedSplittingRecentering
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
-import DifferentialGeometry.Geometry.Collapse.SlimEndCircleFibre
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
+
+@[expose] public section
 
 set_option autoImplicit false
 

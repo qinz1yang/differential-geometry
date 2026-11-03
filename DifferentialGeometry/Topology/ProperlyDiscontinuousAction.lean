@@ -1,4 +1,8 @@
-import Mathlib.Topology.Algebra.ConstMulAction
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

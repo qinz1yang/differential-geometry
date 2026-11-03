@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

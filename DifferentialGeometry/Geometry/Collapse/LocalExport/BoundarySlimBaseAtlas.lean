@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasOfImmersion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasOfImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

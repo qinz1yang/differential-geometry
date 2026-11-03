@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureNormFromScalarBound
-import DifferentialGeometry.Topology.Manifold.Background
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureNormFromScalarBound
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

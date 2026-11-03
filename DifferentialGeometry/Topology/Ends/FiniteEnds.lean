@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Data.Fin.SuccPred
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Data.Fin.SuccPred
+
+@[expose] public section
 
 set_option autoImplicit false
 

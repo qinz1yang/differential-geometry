@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
-import DifferentialGeometry.Geometry.Collapse.BoundaryRestrictedCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

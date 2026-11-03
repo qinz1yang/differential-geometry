@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainAdjustment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainAdjustment
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
+
+@[expose] public section
 
 set_option autoImplicit false
 

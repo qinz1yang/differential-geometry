@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GronwallStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedRestrict
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GronwallStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedRestrict
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
+
+@[expose] public section
 
 set_option autoImplicit false
 

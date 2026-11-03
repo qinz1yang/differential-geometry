@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParametricAreaCalculus
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalGeodesicFamily
-import DifferentialGeometry.Analysis.Calculus.Variation.ParametricIntegral
+module
+
+public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalGeodesicFamily
+public import DifferentialGeometry.Analysis.Calculus.Variation.ParametricIntegral
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

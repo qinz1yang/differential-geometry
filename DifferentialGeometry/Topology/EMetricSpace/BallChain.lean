@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Topology.EMetricSpace.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Topology.EMetricSpace.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

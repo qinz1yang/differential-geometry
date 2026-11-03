@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

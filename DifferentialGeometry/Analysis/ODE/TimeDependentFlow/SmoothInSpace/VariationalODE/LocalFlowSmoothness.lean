@@ -1,8 +1,12 @@
-import Mathlib.Analysis.ODE.PicardLindelof
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+module
+
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

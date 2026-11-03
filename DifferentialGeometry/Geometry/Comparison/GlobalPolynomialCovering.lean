@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalCovering
-import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
-import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
+public import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Hessian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
+
+public import DifferentialGeometry.Geometry.Connection.Hessian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
-import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
+public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

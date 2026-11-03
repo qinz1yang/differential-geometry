@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.FactorBallImage
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.FactorBallImage
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ section
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PairedBallLoop.E3 := EuclideanSpace ℝ (Fin 3)
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
   (endpoint : E → Bool → V)
@@ -23,10 +27,10 @@ def loopSecondChart : OrientedBallChart (N (endpoint s false)).toClosedOrientedM
 
 theorem disjoint_loop_charts
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : E3) 2)) :
-    Disjoint ((chart s false).chart '' closedBall (0 : E3) 2)
-      ((loopSecondChart N endpoint chart s hloop).chart '' closedBall (0 : E3) 2) := by
+      Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallLoop.E3) 2)
+        (flagMap N endpoint chart q '' closedBall (0 : PairedBallLoop.E3) 2)) :
+    Disjoint ((chart s false).chart '' closedBall (0 : PairedBallLoop.E3) 2)
+      ((loopSecondChart N endpoint chart s hloop).chart '' closedBall (0 : PairedBallLoop.E3) 2) := by
   apply pairwise_disjoint_incidenceChart_image N endpoint chart (endpoint s false) hdisj
     (i := ⟨(s, false), rfl⟩) (j := ⟨(s, true), hloop⟩)
   intro h
@@ -35,12 +39,12 @@ theorem disjoint_loop_charts
 
 theorem remainingIncidenceChart_avoids_incidence
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+      Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallLoop.E3) 2)
+        (flagMap N endpoint chart q '' closedBall (0 : PairedBallLoop.E3) 2))
     (v : V) (p : {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = v})
-    (t : Bool) (ht : endpoint s t = v) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
+    (t : Bool) (ht : endpoint s t = v) (x : PairedBallLoop.E3) (hx : x ∈ closedBall (0 : PairedBallLoop.E3) 2) :
     (remainingIncidenceChart N endpoint chart s v p).chart x ∉
-      (incidenceChart N endpoint chart v ⟨(s, t), ht⟩).chart '' closedBall (0 : E3) 2 := by
+      (incidenceChart N endpoint chart v ⟨(s, t), ht⟩).chart '' closedBall (0 : PairedBallLoop.E3) 2 := by
   intro hm
   apply disjoint_left.mp (pairwise_disjoint_incidenceChart_image N endpoint chart v hdisj
     (i := ⟨p.val, p.property.2⟩) (j := ⟨(s, t), ht⟩) ?_) ⟨x, hx, rfl⟩ hm
@@ -48,11 +52,11 @@ theorem remainingIncidenceChart_avoids_incidence
   exact p.property.1 (congrArg (fun q => q.val.1) h)
 
 theorem loop_holes_iff (x : (N (endpoint s false)).Carrier) :
-    Sigma.mk (endpoint s false) x ∈ ⋃ p, flagMap N endpoint chart p '' ball (0 : E3) 1 ↔
-      (x ∈ (chart s false).chart '' ball (0 : E3) 1 ∨
-        x ∈ (loopSecondChart N endpoint chart s hloop).chart '' ball (0 : E3) 1) ∨
+    Sigma.mk (endpoint s false) x ∈ ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallLoop.E3) 1 ↔
+      (x ∈ (chart s false).chart '' ball (0 : PairedBallLoop.E3) 1 ∨
+        x ∈ (loopSecondChart N endpoint chart s hloop).chart '' ball (0 : PairedBallLoop.E3) 1) ∨
       x ∈ ⋃ p, (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart ''
-        ball (0 : E3) 1 := by
+        ball (0 : PairedBallLoop.E3) 1 := by
   have hinj : Function.Injective (fun x : (N (endpoint s false)).Carrier =>
       (⟨endpoint s false, x⟩ : Σ v, (N v).Carrier)) := by
     intro x y h
@@ -91,7 +95,7 @@ def loopPuncturedFactorHomeomorph :
       {x : (chart s false).toBallChart.DoublePunctured
         (loopSecondChart N endpoint chart s hloop).toBallChart //
         x.val ∉ ⋃ p, (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart ''
-          ball (0 : E3) 1} where
+          ball (0 : PairedBallLoop.E3) 1} where
   toFun x := ⟨⟨x.val, fun h => x.property
       ((loop_holes_iff N endpoint chart s hloop x.val).mpr (Or.inl h))⟩,
     fun h => x.property ((loop_holes_iff N endpoint chart s hloop x.val).mpr (Or.inr h))⟩
@@ -123,19 +127,19 @@ variable {V : Type v} {E : Type w}
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (s : E) (hloop : endpoint s true = endpoint s false)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallLoop.E3) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : PairedBallLoop.E3) 2))
 
-private theorem boundary_cast_sigma (e : E) (t : Bool) (v : V)
-    (hv : endpoint e t = v) (z : sphere (0 : E3) 1) :
+theorem boundary_cast_sigma (e : E) (t : Bool) (v : V)
+    (hv : endpoint e t = v) (z : sphere (0 : PairedBallLoop.E3) 1) :
     (⟨v, hv ▸ boundaryPoint N endpoint chart hdisj e t z⟩ :
       Σ v, PuncturedFactor N endpoint chart v) =
       ⟨endpoint e t, boundaryPoint N endpoint chart hdisj e t z⟩ := by
   subst v
   rfl
 
-private theorem boundary_cast_chart (e : E) (t : Bool) (v : V)
-    (hv : endpoint e t = v) (z : sphere (0 : E3) 1) :
+theorem boundary_cast_chart (e : E) (t : Bool) (v : V)
+    (hv : endpoint e t = v) (z : sphere (0 : PairedBallLoop.E3) 1) :
     (hv ▸ boundaryPoint N endpoint chart hdisj e t z).val =
       (incidenceChart N endpoint chart v ⟨(e, t), hv⟩).chart z := by
   subst v
@@ -146,7 +150,7 @@ def loopSeamQuotientHomeomorph (a : BoundaryAttachment) :
       Quot (fun x y : {x : (chart s false).toBallChart.DoublePunctured
           (loopSecondChart N endpoint chart s hloop).toBallChart //
           x.val ∉ ⋃ p, (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart ''
-            ball (0 : E3) 1} =>
+            ball (0 : PairedBallLoop.E3) 1} =>
           SelfAttachment.directRel (chart s false).toBallChart
             (loopSecondChart N endpoint chart s hloop).toBallChart
             (disjoint_loop_charts N endpoint chart s hloop hdisj) a.val.toHomeomorph x.val y.val) ⊕
@@ -158,19 +162,19 @@ def loopSeamQuotientHomeomorph (a : BoundaryAttachment) :
   let hd := disjoint_loop_charts N endpoint chart s hloop hdisj
   let EL := loopPuncturedFactorHomeomorph N endpoint chart s hloop
   let B := boundaryPoint N endpoint chart hdisj s false
-  let D : sphere (0 : E3) 1 → X i := fun z =>
+  let D : sphere (0 : PairedBallLoop.E3) 1 → X i := fun z =>
     (show PuncturedFactor N endpoint chart (endpoint s false) from
       hloop ▸ boundaryPoint N endpoint chart hdisj s true (a.val z))
   let r : X i → X i → Prop := fun x y =>
     ∃ z, (x = B z ∧ y = D z) ∨ (y = B z ∧ x = D z)
-  have hBD (z : sphere (0 : E3) 1) : (EL (B z)).val = p.firstBoundaryMap q.toBallChart hd z := rfl
-  have hDD (z : sphere (0 : E3) 1) :
+  have hBD (z : sphere (0 : PairedBallLoop.E3) 1) : (EL (B z)).val = p.firstBoundaryMap q.toBallChart hd z := rfl
+  have hDD (z : sphere (0 : PairedBallLoop.E3) 1) :
       (EL (D z)).val = p.secondBoundaryMap q.toBallChart hd (a.val z) := by
     apply Subtype.ext
     exact boundary_cast_chart N endpoint chart hdisj s true i hloop (a.val z)
   have hρ (x y : Σ v, X v) : seamRel N endpoint chart hdisj s a x y ↔
       ∃ u v, r u v ∧ (⟨i, u⟩ : Σ v, X v) = x ∧ (⟨i, v⟩ : Σ v, X v) = y := by
-    have hD (z : sphere (0 : E3) 1) :
+    have hD (z : sphere (0 : PairedBallLoop.E3) 1) :
         (⟨i, D z⟩ : Σ v, X v) =
           ⟨endpoint s true, boundaryPoint N endpoint chart hdisj s true (a.val z)⟩ :=
       boundary_cast_sigma N endpoint chart hdisj s true i hloop (a.val z)
@@ -233,8 +237,8 @@ variable {V : Type v} {E : Type w}
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (s : E) (hloop : endpoint s true = endpoint s false)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallLoop.E3) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : PairedBallLoop.E3) 2))
 
 theorem exists_loop_seam_homeomorph :
     let p := chart s false
@@ -248,15 +252,15 @@ theorem exists_loop_seam_homeomorph :
     ∃ b : {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false} →
       OrientedBallChart
         (connectedSum (N (endpoint s false)) sphereTwoTimesCircleLift).toClosedOrientedManifold,
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
+      (∀ i x, x ∈ closedBall (0 : PairedBallLoop.E3) 2 →
         ∃ hx : (e i).chart x ∈ (p.chart '' ball 0 1 ∪ q.chart '' ball 0 1)ᶜ,
           (b i).chart x = F.val (SelfAttachment.coreInclusion p.toBallChart q.toBallChart hd
             boundaryAttachment.val.toHomeomorph ⟨(e i).chart x, hx⟩)) ∧
-      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : E3) 2)
-        ((b j).chart '' closedBall (0 : E3) 2)) ∧
+      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : PairedBallLoop.E3) 2)
+        ((b j).chart '' closedBall (0 : PairedBallLoop.E3) 2)) ∧
       ∃ H : Quot (seamRel N endpoint chart hdisj s boundaryAttachment) ≃ₜ
         {y : (connectedSum (N (endpoint s false)) sphereTwoTimesCircleLift).Carrier //
-          y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1} ⊕
+          y ∉ ⋃ i, (b i).chart '' ball (0 : PairedBallLoop.E3) 1} ⊕
         (Σ v : {v // v ≠ endpoint s false}, PuncturedFactor N endpoint chart v.val),
         (∀ x : PuncturedFactor N endpoint chart (endpoint s false),
           ∃ y, H (Quot.mk _ ⟨endpoint s false, x⟩) = Sum.inl y ∧
@@ -266,7 +270,7 @@ theorem exists_loop_seam_homeomorph :
         (∀ (v : {v // v ≠ endpoint s false}) (x : PuncturedFactor N endpoint chart v.val),
           H (Quot.mk _ ⟨v.val, x⟩) = Sum.inr ⟨v, x⟩) ∧
         (∀ (i : {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false})
-          (z : sphere (0 : E3) 1),
+          (z : sphere (0 : PairedBallLoop.E3) 1),
           ∃ y, H (Quot.mk _ ⟨endpoint i.val.1 i.val.2,
             boundaryPoint N endpoint chart hdisj i.val.1 i.val.2 z⟩) = Sum.inl y ∧
               y.val = (b i).chart z) := by
@@ -275,12 +279,12 @@ theorem exists_loop_seam_homeomorph :
   let q := loopSecondChart N endpoint chart s hloop
   let hd := disjoint_loop_charts N endpoint chart s hloop hdisj
   let e := remainingIncidenceChart N endpoint chart s (endpoint s false)
-  have hep (i) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
-      (e i).chart x ∉ p.chart '' closedBall (0 : E3) 2 :=
+  have hep (i) (x : PairedBallLoop.E3) (hx : x ∈ closedBall (0 : PairedBallLoop.E3) 2) :
+      (e i).chart x ∉ p.chart '' closedBall (0 : PairedBallLoop.E3) 2 :=
     remainingIncidenceChart_avoids_incidence N endpoint chart s hdisj
       (endpoint s false) i false rfl x hx
-  have heq (i) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
-      (e i).chart x ∉ q.chart '' closedBall (0 : E3) 2 :=
+  have heq (i) (x : PairedBallLoop.E3) (hx : x ∈ closedBall (0 : PairedBallLoop.E3) 2) :
+      (e i).chart x ∉ q.chart '' closedBall (0 : PairedBallLoop.E3) 2 :=
     remainingIncidenceChart_avoids_incidence N endpoint chart s hdisj
       (endpoint s false) i true hloop x hx
   obtain ⟨S, F, b, hb, hbd, H₀, hH₀, hHchart⟩ :=
@@ -318,7 +322,7 @@ theorem exists_loop_seam_homeomorph :
     have hx' : x'.val.val = (e i).chart z := hxVal
     have hp : (e i).chart z ∈ (p.chart '' ball 0 1 ∪ q.chart '' ball 0 1)ᶜ :=
       hxVal ▸ x'.val.property
-    have hu : (e i).chart z ∉ ⋃ j, (e j).chart '' ball (0 : E3) 1 := hxVal ▸ x'.property
+    have hu : (e i).chart z ∉ ⋃ j, (e j).chart '' ball (0 : PairedBallLoop.E3) 1 := hxVal ▸ x'.property
     refine ⟨H₀ (Quot.mk _ x'), ?_, ?_⟩
     · exact (congrArg (fun w => H (Quot.mk _ w)) hxSigma).symm.trans (hfirst x)
     · have heq' : x' = ⟨⟨(e i).chart z, hp⟩, hu⟩ := Subtype.ext (Subtype.ext hx')
@@ -342,21 +346,21 @@ variable {V : Type v} {E : Type w}
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (s : E)
 
-private abbrev RemainingVertex := {v // v ≠ endpoint s false}
-private abbrev RemainingFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false}
+abbrev PairedBallLoop.RemainingVertex := {v // v ≠ endpoint s false}
+abbrev RemainingFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false}
 
-def loopFactor : Option (RemainingVertex endpoint s) → ConnectedClosedOrientedManifold.{u} 3
+def loopFactor : Option (PairedBallLoop.RemainingVertex endpoint s) → ConnectedClosedOrientedManifold.{u} 3
   | none => connectedSum (N (endpoint s false)) sphereTwoTimesCircleLift
   | some v => N v.val
 
-def loopVertex (v : V) : Option (RemainingVertex endpoint s) := by
+def loopVertex (v : V) : Option (PairedBallLoop.RemainingVertex endpoint s) := by
   classical
   exact if hi : v = endpoint s false then none else some ⟨v, hi⟩
 
 @[simp] theorem loopVertex_selected : loopVertex endpoint s (endpoint s false) = none := by
   simp [loopVertex]
 
-@[simp] theorem loopVertex_remaining (v : RemainingVertex endpoint s) :
+@[simp] theorem loopVertex_remaining (v : PairedBallLoop.RemainingVertex endpoint s) :
     loopVertex endpoint s v.val = some v := by
   simp [loopVertex, v.property]
 
@@ -382,7 +386,7 @@ theorem loopFlag_fst
 theorem loopFlag_flagMap_selected
     (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
-    (e : {e // e ≠ s}) (t : Bool) (hi : endpoint e.val t = endpoint s false) (x : E3) :
+    (e : {e // e ≠ s}) (t : Bool) (hi : endpoint e.val t = endpoint s false) (x : PairedBallLoop.E3) :
     flagMap (loopFactor N endpoint s)
       (fun e t => (loopFlag N endpoint chart s b e t).fst)
       (fun e t => (loopFlag N endpoint chart s b e t).snd) (e, t) x =
@@ -398,7 +402,7 @@ theorem loopFlag_flagMap_selected
 theorem loopFlag_flagMap_remaining
     (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
-    (e : {e // e ≠ s}) (t : Bool) (hi : endpoint e.val t ≠ endpoint s false) (x : E3) :
+    (e : {e // e ≠ s}) (t : Bool) (hi : endpoint e.val t ≠ endpoint s false) (x : PairedBallLoop.E3) :
     flagMap (loopFactor N endpoint s)
       (fun e t => (loopFlag N endpoint chart s b e t).fst)
       (fun e t => (loopFlag N endpoint chart s b e t).snd) (e, t) x =
@@ -416,17 +420,17 @@ theorem pairwise_disjoint_loopFlag_image
     (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
-    (hb : Pairwise fun p q => Disjoint ((b p).chart '' closedBall (0 : E3) 2)
-      ((b q).chart '' closedBall (0 : E3) 2)) :
+      Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallLoop.E3) 2)
+        (flagMap N endpoint chart q '' closedBall (0 : PairedBallLoop.E3) 2))
+    (hb : Pairwise fun p q => Disjoint ((b p).chart '' closedBall (0 : PairedBallLoop.E3) 2)
+      ((b q).chart '' closedBall (0 : PairedBallLoop.E3) 2)) :
     Pairwise fun p q : {e // e ≠ s} × Bool =>
       Disjoint (flagMap (loopFactor N endpoint s)
         (fun e t => (loopFlag N endpoint chart s b e t).fst)
-        (fun e t => (loopFlag N endpoint chart s b e t).snd) p '' closedBall (0 : E3) 2)
+        (fun e t => (loopFlag N endpoint chart s b e t).snd) p '' closedBall (0 : PairedBallLoop.E3) 2)
       (flagMap (loopFactor N endpoint s)
         (fun e t => (loopFlag N endpoint chart s b e t).fst)
-        (fun e t => (loopFlag N endpoint chart s b e t).snd) q '' closedBall (0 : E3) 2) := by
+        (fun e t => (loopFlag N endpoint chart s b e t).snd) q '' closedBall (0 : PairedBallLoop.E3) 2) := by
   classical
   let O := {e // e ≠ s} × Bool
   let original : O → E × Bool := fun p => (p.1.val, p.2)
@@ -441,7 +445,7 @@ theorem pairwise_disjoint_loopFlag_image
     fun q => match q with
       | ⟨none, x⟩ => Sum.inl x
       | ⟨some v, x⟩ => Sum.inr ⟨v.val, x⟩
-  have hclass (p : O) (x : E3) :
+  have hclass (p : O) (x : PairedBallLoop.E3) :
       (∃ j : RemainingFlag endpoint s, j.val = original p ∧ P (F p x) = Sum.inl ((b j).chart x)) ∨
       P (F p x) = Sum.inr (flagMap N endpoint chart (original p) x) := by
     by_cases hi : endpoint p.1.val p.2 = endpoint s false
@@ -467,7 +471,7 @@ theorem pairwise_disjoint_loopFlag_image
 theorem loopFlag_holes_none
     (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
-    (S : Set E3) :
+    (S : Set PairedBallLoop.E3) :
     (fun x : (loopFactor N endpoint s none).Carrier =>
       (⟨none, x⟩ : Σ v, (loopFactor N endpoint s v).Carrier)) ⁻¹'
       (⋃ p, flagMap (loopFactor N endpoint s)
@@ -502,7 +506,7 @@ theorem loopFlag_holes_none
       (congrArg (fun x : (loopFactor N endpoint s none).Carrier =>
         (⟨none, x⟩ : Σ v, (loopFactor N endpoint s v).Carrier)) hyx)
 
-private theorem loop_sigma_some_eq (v v' : RemainingVertex endpoint s)
+private theorem loop_sigma_some_eq (v v' : PairedBallLoop.RemainingVertex endpoint s)
     (x : (N v.val).Carrier) (y : (N v'.val).Carrier)
     (h : (⟨v.val, x⟩ : Σ v, (N v).Carrier) = ⟨v'.val, y⟩) :
     (⟨some v, x⟩ : Σ v, (loopFactor N endpoint s v).Carrier) = ⟨some v', y⟩ := by
@@ -518,7 +522,7 @@ private theorem loop_sigma_some_eq (v v' : RemainingVertex endpoint s)
 theorem loopFlag_holes_some
     (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
-    (hloop : endpoint s true = endpoint s false) (v : RemainingVertex endpoint s) (S : Set E3) :
+    (hloop : endpoint s true = endpoint s false) (v : PairedBallLoop.RemainingVertex endpoint s) (S : Set PairedBallLoop.E3) :
     (fun x : (N v.val).Carrier =>
       (⟨some v, x⟩ : Σ v, (loopFactor N endpoint s v).Carrier)) ⁻¹'
       (⋃ p, flagMap (loopFactor N endpoint s)
@@ -569,14 +573,14 @@ def loopPuncturedFactorHomeomorphSplit
     (Σ v, PuncturedFactor (loopFactor N endpoint s)
       (fun e t => (loopFlag N endpoint chart s b e t).fst)
       (fun e t => (loopFlag N endpoint chart s b e t).snd) v) ≃ₜ
-      {q : (loopFactor N endpoint s none).Carrier // q ∉ ⋃ p, (b p).chart '' ball (0 : E3) 1} ⊕
-      (Σ v : RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val) := by
+      {q : (loopFactor N endpoint s none).Carrier // q ∉ ⋃ p, (b p).chart '' ball (0 : PairedBallLoop.E3) 1} ⊕
+      (Σ v : PairedBallLoop.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val) := by
   let N' := loopFactor N endpoint s
   let ep' := fun e t => (loopFlag N endpoint chart s b e t).fst
   let ch' := fun e t => (loopFlag N endpoint chart s b e t).snd
   let X := PuncturedFactor N' ep' ch'
-  let Y : Option (RemainingVertex endpoint s) → Type u := fun v => match v with
-    | none => {q : (N' none).Carrier // q ∉ ⋃ p, (b p).chart '' ball (0 : E3) 1}
+  let Y : Option (PairedBallLoop.RemainingVertex endpoint s) → Type u := fun v => match v with
+    | none => {q : (N' none).Carrier // q ∉ ⋃ p, (b p).chart '' ball (0 : PairedBallLoop.E3) 1}
     | some v => PuncturedFactor N endpoint chart v.val
   letI : ∀ v, TopologicalSpace (Y v) := fun v => by cases v <;> dsimp [Y] <;> infer_instance
   let h : ∀ v, X v ≃ₜ Y v := fun v => by
@@ -611,8 +615,8 @@ private def loopSplitVal
     (b : RemainingFlag endpoint s →
       OrientedBallChart (loopFactor N endpoint s none).toClosedOrientedManifold) :
     ({x : (loopFactor N endpoint s none).Carrier //
-        x ∉ ⋃ p, (b p).chart '' ball (0 : E3) 1} ⊕
-      (Σ v : RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val)) →
+        x ∉ ⋃ p, (b p).chart '' ball (0 : PairedBallLoop.E3) 1} ⊕
+      (Σ v : PairedBallLoop.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val)) →
         (loopFactor N endpoint s none).Carrier ⊕ (Σ v, (N v).Carrier) :=
   Sum.elim (fun x => Sum.inl x.val) (fun p => Sum.inr ⟨p.fst.val, p.snd.val⟩)
 
@@ -657,8 +661,8 @@ private theorem loopPuncturedFactorHomeomorphSplit_val
 
 variable (hloop : endpoint s true = endpoint s false)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallLoop.E3) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : PairedBallLoop.E3) 2))
 
 theorem exists_loop_homeomorph :
     let p := chart s false
@@ -672,17 +676,17 @@ theorem exists_loop_homeomorph :
     ∃ b : {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false} →
       OrientedBallChart
         (connectedSum (N (endpoint s false)) sphereTwoTimesCircleLift).toClosedOrientedManifold,
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
+      (∀ i x, x ∈ closedBall (0 : PairedBallLoop.E3) 2 →
         ∃ hx : (e i).chart x ∈ (p.chart '' ball 0 1 ∪ q.chart '' ball 0 1)ᶜ,
           (b i).chart x = F.val (SelfAttachment.coreInclusion p.toBallChart q.toBallChart hd
             boundaryAttachment.val.toHomeomorph ⟨(e i).chart x, hx⟩)) ∧
       ∃ hb : Pairwise fun p q =>
         Disjoint (flagMap (loopFactor N endpoint s)
           (fun e t => (loopFlag N endpoint chart s b e t).fst)
-          (fun e t => (loopFlag N endpoint chart s b e t).snd) p '' closedBall (0 : E3) 2)
+          (fun e t => (loopFlag N endpoint chart s b e t).snd) p '' closedBall (0 : PairedBallLoop.E3) 2)
         (flagMap (loopFactor N endpoint s)
           (fun e t => (loopFlag N endpoint chart s b e t).fst)
-          (fun e t => (loopFlag N endpoint chart s b e t).snd) q '' closedBall (0 : E3) 2),
+          (fun e t => (loopFlag N endpoint chart s b e t).snd) q '' closedBall (0 : PairedBallLoop.E3) 2),
         ∃ H : Quot (seamRel N endpoint chart hdisj s boundaryAttachment) ≃ₜ
           (Σ v, PuncturedFactor (loopFactor N endpoint s)
             (fun e t => (loopFlag N endpoint chart s b e t).fst)
@@ -696,7 +700,7 @@ theorem exists_loop_homeomorph :
           (∀ (v : {v // v ≠ endpoint s false}) (x : PuncturedFactor N endpoint chart v.val),
             loopPuncturedFactorHomeomorphSplit N endpoint chart s b hloop
               (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩) ∧
-          ∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : E3) 1),
+          ∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : PairedBallLoop.E3) 1),
             H (Quot.mk _ ⟨endpoint e.val t, boundaryPoint N endpoint chart hdisj e.val t z⟩) =
               ⟨(loopFlag N endpoint chart s b e t).fst,
                 boundaryPoint (loopFactor N endpoint s)
@@ -749,8 +753,8 @@ variable {V : Type v} {E : Type w}
     OrientedBallChart (N (endpoint e t)).toClosedOrientedManifold)
   (s : E) (hloop : endpoint s true = endpoint s false)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallLoop.E3) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : PairedBallLoop.E3) 2))
   (attachment : E → BoundaryAttachment) (hs : attachment s = boundaryAttachment)
 
 private theorem map_loopSeamRel_iff
@@ -759,11 +763,11 @@ private theorem map_loopSeamRel_iff
     (chart' : (e : {e // e ≠ s}) → (t : Bool) →
       OrientedBallChart (N' (endpoint' e t)).toClosedOrientedManifold)
     (hdisj' : Pairwise fun p q =>
-      Disjoint (flagMap N' endpoint' chart' p '' closedBall (0 : E3) 2)
-        (flagMap N' endpoint' chart' q '' closedBall (0 : E3) 2))
+      Disjoint (flagMap N' endpoint' chart' p '' closedBall (0 : PairedBallLoop.E3) 2)
+        (flagMap N' endpoint' chart' q '' closedBall (0 : PairedBallLoop.E3) 2))
     (F : (Σ v, PuncturedFactor N endpoint chart v) →
       (Σ v, PuncturedFactor N' endpoint' chart' v))
-    (hF : ∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : E3) 1),
+    (hF : ∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : PairedBallLoop.E3) 1),
       F ⟨endpoint e.val t, boundaryPoint N endpoint chart hdisj e.val t z⟩ =
         ⟨endpoint' e t, boundaryPoint N' endpoint' chart' hdisj' e t z⟩)
     (e : {e // e ≠ s}) (x y : Σ v, PuncturedFactor N' endpoint' chart' v) :
@@ -794,17 +798,17 @@ theorem exists_quotient_homeomorph_loop :
     ∃ b : {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false} →
       OrientedBallChart
         (connectedSum (N (endpoint s false)) sphereTwoTimesCircleLift).toClosedOrientedManifold,
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
+      (∀ i x, x ∈ closedBall (0 : PairedBallLoop.E3) 2 →
         ∃ hx : (e i).chart x ∈ (p.chart '' ball 0 1 ∪ q.chart '' ball 0 1)ᶜ,
           (b i).chart x = F.val (SelfAttachment.coreInclusion p.toBallChart q.toBallChart hd
             boundaryAttachment.val.toHomeomorph ⟨(e i).chart x, hx⟩)) ∧
       ∃ hb : Pairwise fun p q =>
         Disjoint (flagMap (loopFactor N endpoint s)
           (fun e t => (loopFlag N endpoint chart s b e t).fst)
-          (fun e t => (loopFlag N endpoint chart s b e t).snd) p '' closedBall (0 : E3) 2)
+          (fun e t => (loopFlag N endpoint chart s b e t).snd) p '' closedBall (0 : PairedBallLoop.E3) 2)
         (flagMap (loopFactor N endpoint s)
           (fun e t => (loopFlag N endpoint chart s b e t).fst)
-          (fun e t => (loopFlag N endpoint chart s b e t).snd) q '' closedBall (0 : E3) 2),
+          (fun e t => (loopFlag N endpoint chart s b e t).snd) q '' closedBall (0 : PairedBallLoop.E3) 2),
         ∃ H : Quot (seamRel N endpoint chart hdisj s (attachment s)) ≃ₜ
           (Σ v, PuncturedFactor (loopFactor N endpoint s)
             (fun e t => (loopFlag N endpoint chart s b e t).fst)
@@ -818,7 +822,7 @@ theorem exists_quotient_homeomorph_loop :
           (∀ (v : {v // v ≠ endpoint s false}) (x : PuncturedFactor N endpoint chart v.val),
             loopPuncturedFactorHomeomorphSplit N endpoint chart s b hloop
               (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩) ∧
-          (∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : E3) 1),
+          (∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : PairedBallLoop.E3) 1),
             H (Quot.mk _ ⟨endpoint e.val t, boundaryPoint N endpoint chart hdisj e.val t z⟩) =
               ⟨(loopFlag N endpoint chart s b e t).fst,
                 boundaryPoint (loopFactor N endpoint s)
@@ -840,7 +844,7 @@ theorem exists_quotient_homeomorph_loop :
   have heq (x y) : seamRel N endpoint chart hdisj s (attachment s) x y ↔
       seamRel N endpoint chart hdisj s boundaryAttachment x y := by rw [hs]
   let H := (Homeomorph.Quot.congrRight heq).trans H₀
-  have hH : ∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : E3) 1),
+  have hH : ∀ (e : {e // e ≠ s}) (t : Bool) (z : sphere (0 : PairedBallLoop.E3) 1),
       H (Quot.mk _ ⟨endpoint e.val t, boundaryPoint N endpoint chart hdisj e.val t z⟩) =
         ⟨endpoint' e t, boundaryPoint N' endpoint' chart' hb' e t z⟩ := by
     exact hH₀

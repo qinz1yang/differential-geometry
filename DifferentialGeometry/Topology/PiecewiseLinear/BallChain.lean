@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
+
+@[expose] public section
 
 open Set
 

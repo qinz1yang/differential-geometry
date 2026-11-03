@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.HalfLine.Immersion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Manifold.HalfLine.Immersion
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ open ProjectiveOrthogonalGroup (PO)
 open Hyperbolic (HUpper)
 open CuspCrossSections (endStabilizer)
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
+local instance SmoothEmbedding.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
@@ -46,10 +50,10 @@ local notation "J∂" => ModelWithCorners.prod T (𝓡∂ 1)
 private local instance : ProperlyDiscontinuousSMul Γ (HUpper (2 + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) Γ hΓ
 
-private local instance : IsCancelSMul P (HUpper (2 + 1)) :=
+local instance SmoothEmbedding.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (2 + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2) (show P ≤ Γ from inf_le_left)
 
-private local instance : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
+local instance SmoothEmbedding.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
 theorem isSmoothEmbedding_horoballCylinderMap_at_depth
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

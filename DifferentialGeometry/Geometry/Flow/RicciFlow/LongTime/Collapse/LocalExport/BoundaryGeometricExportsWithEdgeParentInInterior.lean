@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentBases
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorParent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryEdgeParentBases
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryEdgeParentBases
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.Corners
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimChoice
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,12 @@
-import Mathlib.Topology.LocallyConstant.Basic
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+
+@[expose] public section
 
 noncomputable section
 

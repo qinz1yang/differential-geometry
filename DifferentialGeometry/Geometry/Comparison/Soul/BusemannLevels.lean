@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.Slope
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+module
+
+public import Mathlib.Analysis.Convex.Slope
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +22,7 @@ section Metric
 
 variable {X : Type*} [MetricSpace X]
 
-private def rayValues (p x : X) : Set ℝ :=
+def rayValues (p x : X) : Set ℝ :=
   {a | a = 0 ∨ ∃ c : ℝ≥0 → X, Isometry c ∧ c 0 = p ∧ busemann c x = a}
 
 private theorem rayValues_nonempty (p x : X) : (rayValues p x).Nonempty := ⟨0, Or.inl rfl⟩

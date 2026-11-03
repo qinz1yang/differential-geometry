@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Contracting
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -32,8 +36,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 variable {a T : ℝ}
-private abbrev Ha (a : ℝ) := TensorHs (I := I) (M := M) g r s a
-private abbrev ET (a T : ℝ) :=
+abbrev Ha (a : ℝ) := TensorHs (I := I) (M := M) g r s a
+abbrev ET (a T : ℝ) :=
   MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T
 noncomputable def massForce
     (B : ℝ → Ha (I := I) (M := M) (g := g) (r := r) (s := s) a →L[ℝ]

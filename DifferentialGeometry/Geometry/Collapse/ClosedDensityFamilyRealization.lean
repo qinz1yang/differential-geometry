@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

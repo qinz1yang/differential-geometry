@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMotionExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.RawBigonSlide
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMotionExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.RawBigonSlide
+
+@[expose] public section
 
 open Set
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTowerNonempty
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTowerNonempty
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

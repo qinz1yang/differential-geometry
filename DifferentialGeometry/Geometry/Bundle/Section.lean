@@ -1,11 +1,15 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import DifferentialGeometry.Geometry.Bundle.Equiv
-import DifferentialGeometry.Geometry.Bundle.Frame
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import DifferentialGeometry.Geometry.Bundle.Equiv
+public import DifferentialGeometry.Geometry.Bundle.Frame
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 open Bundle

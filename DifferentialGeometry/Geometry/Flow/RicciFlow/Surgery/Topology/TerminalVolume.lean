@@ -1,13 +1,14 @@
-import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtype
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
-import DifferentialGeometry.Geometry.Measure.BallComparison
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.ConvergenceBallCapture
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtype
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
+public import DifferentialGeometry.Geometry.Measure.BallComparison
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+public import DifferentialGeometry.Geometry.Metric.ConvergenceBallCapture
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +27,7 @@ private local instance : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 private local instance : MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-private local instance : SigmaCompactSpace G.terminalRegularOpen :=
+local instance TerminalVolume.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
@@ -98,7 +99,7 @@ private local instance : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 private local instance : MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-private local instance : SigmaCompactSpace G.terminalRegularOpen :=
+local instance instSigmaCompactSpaceTerminalVolume : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
@@ -210,7 +211,7 @@ private local instance {P : OrientedThreeStage.{u}} {t₀ s : ℝ}
   borel G.terminalRegularOpen
 private local instance {P : OrientedThreeStage.{u}} {t₀ s : ℝ}
     (G : P.IncomingSlab t₀ s) : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-private local instance {P : OrientedThreeStage.{u}} {t₀ s : ℝ}
+local instance {P : OrientedThreeStage.{u}} {t₀ s : ℝ}
     (G : P.IncomingSlab t₀ s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

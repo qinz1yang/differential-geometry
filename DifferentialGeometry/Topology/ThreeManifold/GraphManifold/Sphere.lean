@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

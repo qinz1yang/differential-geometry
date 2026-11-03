@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
-import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
-import DifferentialGeometry.Geometry.Metric.Isometry.LocalDistance
-import DifferentialGeometry.Geometry.Metric.LocalDistanceCompatibility
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
+public import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
+public import DifferentialGeometry.Geometry.Metric.Isometry.LocalDistance
+public import DifferentialGeometry.Geometry.Metric.LocalDistanceCompatibility
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -115,9 +119,9 @@ variable {α ι E F H X : Type*} {l : Filter ι} [l.NeBot]
   [∀ i, IsManifold I ∞ (M i)]
   [MetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
 
-private abbrev atlasDistanceBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+abbrev atlasDistanceBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
-private abbrev atlasDistanceBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+abbrev atlasDistanceBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 attribute [local instance] atlasDistanceBilinearGroup atlasDistanceBilinearSpace
 

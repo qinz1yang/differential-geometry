@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainHorizontalDisks
-import DifferentialGeometry.Geometry.Fibration.StageChainPieces
-import DifferentialGeometry.Geometry.Fibration.ZeroSlimEdgePieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainHorizontalDisks
+public import DifferentialGeometry.Geometry.Fibration.StageChainPieces
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

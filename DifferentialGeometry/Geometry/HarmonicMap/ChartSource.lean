@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
-import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
+public import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

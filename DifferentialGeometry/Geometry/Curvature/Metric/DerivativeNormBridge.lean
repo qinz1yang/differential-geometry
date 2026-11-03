@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

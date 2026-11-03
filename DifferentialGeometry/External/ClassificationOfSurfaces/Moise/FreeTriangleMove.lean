@@ -3,8 +3,12 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.ThinKiteMove
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.ThinKiteMove
+
+@[expose] public section
 
 /-!
 # The supported move at a free triangle

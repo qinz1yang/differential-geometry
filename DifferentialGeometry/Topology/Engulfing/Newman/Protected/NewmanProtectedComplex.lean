@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

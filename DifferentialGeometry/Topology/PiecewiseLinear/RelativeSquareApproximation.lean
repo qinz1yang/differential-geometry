@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismHomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.MetricRicciDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.MetricRicciDifference
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

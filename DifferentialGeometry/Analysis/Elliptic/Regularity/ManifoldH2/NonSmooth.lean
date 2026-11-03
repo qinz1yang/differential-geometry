@@ -1,10 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.Smooth
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Cellular.CellularLocalization
-import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiber
+module
+
+public import DifferentialGeometry.Topology.Cellular.CellularLocalization
+public import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiber
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

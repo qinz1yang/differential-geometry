@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

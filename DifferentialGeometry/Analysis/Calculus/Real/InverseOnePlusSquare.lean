@@ -1,4 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 noncomputable section
 

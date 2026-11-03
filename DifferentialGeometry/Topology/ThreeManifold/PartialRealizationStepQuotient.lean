@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationBlockCount
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationSeam
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationBlockCount
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationSeam
+
+@[expose] public section
 
 noncomputable section
 

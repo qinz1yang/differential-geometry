@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimThreeBounded
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PreliminaryCompactness
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimThreeBounded
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PreliminaryCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +30,7 @@ attribute [local instance] terminalTrichotomyInhabited
   terminalTrichotomyLocallyPathConnected
   terminalTrichotomySemilocallySimplyConnected
 
-private local instance fixedKappaCompactnessC1 {D : RealTimeInterval}
+local instance fixedKappaCompactnessC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (I := ThreeSpaceModel) (M := F.M) (n := ∞) (by decide)
 

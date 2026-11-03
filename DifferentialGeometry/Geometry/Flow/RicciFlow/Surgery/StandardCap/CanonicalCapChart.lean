@@ -1,6 +1,29 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalRetainedMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalRetainedMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,10 +37,10 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance : ChartedSpace (EuclideanHalfSpace 3)
+local instance instChartedSpaceCanonicalCapChart : ChartedSpace (EuclideanHalfSpace 3)
     {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
   closedBallChartedSpace StandardCap.transitionEnd_pos
-private local instance : IsManifold (𝓡∂ 3) ∞
+local instance instIsManifoldClosedBallThreeSpace : IsManifold (𝓡∂ 3) ∞
     {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
   closedBall_isManifold StandardCap.transitionEnd_pos
 
@@ -75,15 +98,15 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : ChartedSpace (EuclideanHalfSpace 3)
-    {x : E3 // ‖x‖ ≤ transitionEnd} := closedBallChartedSpace transitionEnd_pos
+abbrev CanonicalCapChart.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : Fact (Module.finrank ℝ CanonicalCapChart.E3 = 2 + 1) := ⟨by simp⟩
+local instance instChartedSpaceCanonicalCapChartE3 : ChartedSpace (EuclideanHalfSpace 3)
+    {x : CanonicalCapChart.E3 // ‖x‖ ≤ transitionEnd} := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞
-    {x : E3 // ‖x‖ ≤ transitionEnd} := closedBall_isManifold transitionEnd_pos
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+    {x : CanonicalCapChart.E3 // ‖x‖ ≤ transitionEnd} := closedBall_isManifold transitionEnd_pos
+local instance CanonicalCapChart.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace CanonicalCapChart.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+private local instance CanonicalCapChart.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -139,7 +162,7 @@ end DifferentialGeometry.RicciFlow.StandardCap
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance : ChartedSpace (EuclideanHalfSpace 3)
+local instance instChartedSpaceCanonicalCapChart2 : ChartedSpace (EuclideanHalfSpace 3)
     {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
   closedBallChartedSpace StandardCap.transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞
@@ -166,13 +189,13 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private abbrev E3Ball := EuclideanSpace ℝ (Fin 3)
+abbrev E3Ball := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ E3Ball = 2 + 1) := ⟨by simp⟩
-private local instance : ChartedSpace (EuclideanHalfSpace 3)
+local instance instChartedSpaceCanonicalCapChartBall : ChartedSpace (EuclideanHalfSpace 3)
     {x : E3Ball // ‖x‖ ≤ transitionEnd} := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞
     {x : E3Ball // ‖x‖ ≤ transitionEnd} := closedBall_isManifold transitionEnd_pos
-private local instance quotientBallChartedSpace {B : ℝ} {hB : 0 < B} :
+local instance quotientBallChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace E3Ball (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance quotientBallIsManifold {B : ℝ} {hB : 0 < B} :

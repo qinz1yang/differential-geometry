@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Order.Floor
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

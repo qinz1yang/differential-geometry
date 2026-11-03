@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

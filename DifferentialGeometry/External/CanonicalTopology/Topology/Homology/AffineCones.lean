@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineChains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineChains
+
+@[expose] public section
 
 /-! # Linear cones on actual affine singular chains -/
 

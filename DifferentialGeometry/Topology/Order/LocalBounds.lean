@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Algebra.Order.Field.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Algebra.Order.Field.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,17 @@
-import DifferentialGeometry.Topology.Homeomorph.Sigma
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.Sigma
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.Homeomorph.Sigma
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.Manifold.Sigma
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
+
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
@@ -70,9 +78,14 @@ def sigmaCongrRightDiffeomorph (D : ∀ i, Diffeomorph I I (X i) (Y i) ∞) :
     exact DifferentialGeometry.isLocalDiffeomorph_comp (isLocalDiffeomorph_sigmaMk (M := Y) i) (D i).isLocalDiffeomorph
   exact hf.diffeomorphOfBijective (Equiv.sigmaCongrRight fun i => (D i).toEquiv).bijective
 
-@[simp] theorem sigmaCongrRightDiffeomorph_apply
+private theorem sigmaCongrRightDiffeomorph_apply_aux
     (D : ∀ i, Diffeomorph I I (X i) (Y i) ∞) (i : ι) (x : X i) :
     sigmaCongrRightDiffeomorph D ⟨i, x⟩ = ⟨i, D i x⟩ := rfl
+
+@[simp] theorem sigmaCongrRightDiffeomorph_apply
+    (D : ∀ i, Diffeomorph I I (X i) (Y i) ∞) (i : ι) (x : X i) :
+    sigmaCongrRightDiffeomorph D ⟨i, x⟩ = ⟨i, D i x⟩ :=
+  sigmaCongrRightDiffeomorph_apply_aux D i x
 
 variable {V : Type v} (Z : Option V → Type u)
   [∀ i, TopologicalSpace (Z i)] [∀ i, ChartedSpace H (Z i)] [∀ i, IsManifold I ∞ (Z i)]
@@ -90,7 +103,11 @@ def sigmaOptionDiffeomorph : Diffeomorph I I (Σ i, Z i) (Z none ⊕ (Σ i, Z (s
         (isLocalDiffeomorph_sigmaMk (I := I) (M := fun j => Z (some j)) v)
   exact hf.diffeomorphOfBijective (Homeomorph.sigmaOption Z).bijective
 
-@[simp] theorem sigmaOptionDiffeomorph_apply (x : Σ i, Z i) :
+private theorem sigmaOptionDiffeomorph_apply_aux (x : Σ i, Z i) :
     sigmaOptionDiffeomorph (I := I) Z x = Homeomorph.sigmaOption Z x := rfl
+
+@[simp] theorem sigmaOptionDiffeomorph_apply (x : Σ i, Z i) :
+    sigmaOptionDiffeomorph (I := I) Z x = Homeomorph.sigmaOption Z x :=
+  sigmaOptionDiffeomorph_apply_aux (I := I) Z x
 
 end DifferentialGeometry.Topology

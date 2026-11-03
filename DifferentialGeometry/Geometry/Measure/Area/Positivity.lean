@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Complex.Module
-import Mathlib.MeasureTheory.Measure.OpenPos
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
+module
+
+public import Mathlib.LinearAlgebra.Complex.Module
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Geometry.Measure.Area.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

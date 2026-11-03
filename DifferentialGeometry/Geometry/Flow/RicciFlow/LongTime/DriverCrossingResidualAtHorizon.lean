@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalDepthExtensionAndCrossingResidual
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalDepthExtensionAndCrossingResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

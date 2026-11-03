@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
-import DifferentialGeometry.Analysis.Sobolev.Solutions.WeakSolution
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
+public import DifferentialGeometry.Analysis.Sobolev.Solutions.WeakSolution
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+
+@[expose] public section
 
 noncomputable section
 

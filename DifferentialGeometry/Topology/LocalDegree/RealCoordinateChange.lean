@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Topology.LocalDegree.Real
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Topology.LocalDegree.Real
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Metric Set

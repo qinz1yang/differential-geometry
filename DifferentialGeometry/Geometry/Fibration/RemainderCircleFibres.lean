@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
+
+@[expose] public section
 
 set_option autoImplicit false
 

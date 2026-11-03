@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 open Set Filter
 open scoped ENNReal NNReal Topology

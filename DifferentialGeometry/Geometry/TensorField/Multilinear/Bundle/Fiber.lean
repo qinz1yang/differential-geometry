@@ -1,7 +1,11 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

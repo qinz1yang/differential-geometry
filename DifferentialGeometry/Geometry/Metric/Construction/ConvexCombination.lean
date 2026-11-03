@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -17,7 +19,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 namespace Geometry
 
-private def convexCombForm (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ) (x : M) :
+def convexCombForm (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   χ x • g₁.inner x + (1 - χ x) • g₂.inner x
 
@@ -29,13 +31,13 @@ private lemma convexCombForm_apply (g₁ g₂ : SmoothRiemannianMetric I M) (χ 
   simp [convexCombForm, add_apply, smul_apply]
 
 omit [FiniteDimensional ℝ E] in
-private lemma convexCombForm_symm (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)
+lemma convexCombForm_symm (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)
     (x : M) (v w : TangentSpace I x) :
     convexCombForm (I := I) g₁ g₂ χ x v w = convexCombForm (I := I) g₁ g₂ χ x w v := by
   rw [convexCombForm_apply, convexCombForm_apply, g₁.symm x v w, g₂.symm x v w]
 
 omit [FiniteDimensional ℝ E] in
-private lemma convexCombForm_pos (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)
+lemma convexCombForm_pos (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)
     (hχ01 : ∀ x, χ x ∈ Set.Icc (0 : ℝ) 1)
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
     0 < convexCombForm (I := I) g₁ g₂ χ x v v := by
@@ -54,7 +56,7 @@ private lemma convexCombForm_pos (g₁ g₂ : SmoothRiemannianMetric I M) (χ : 
     rw [hb1]
     simpa using h2
 
-private lemma convexCombForm_coeff_contMDiffOn (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)
+lemma convexCombForm_coeff_contMDiffOn (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)
     (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ) (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun x => convexCombForm (I := I) g₁ g₂ χ x

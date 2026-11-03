@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
+
+@[expose] public section
 
 open Set
 

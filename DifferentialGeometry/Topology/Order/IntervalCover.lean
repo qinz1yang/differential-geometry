@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Field.GeomSum
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Field.GeomSum
+
+@[expose] public section
 
 set_option autoImplicit false
 

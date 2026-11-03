@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.CylinderCap
-import DifferentialGeometry.Topology.Morse.CriticalPoints
+module
+
+public import DifferentialGeometry.Topology.Embedding.CylinderCap
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

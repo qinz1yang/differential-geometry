@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Order.Filter.AtTopBot.Tendsto
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Order.Filter.AtTopBot.Tendsto
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

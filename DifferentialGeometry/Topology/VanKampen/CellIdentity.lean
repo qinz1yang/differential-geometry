@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Topology.Homotopy.Product
-import DifferentialGeometry.Topology.VanKampen.Evaluation
-import DifferentialGeometry.Topology.VanKampen.HomotopyGrid
+module
+
+public import Mathlib.Topology.Homotopy.Product
+public import DifferentialGeometry.Topology.VanKampen.Evaluation
+public import DifferentialGeometry.Topology.VanKampen.HomotopyGrid
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
+
+@[expose] public section
 
 open Set Topology
 

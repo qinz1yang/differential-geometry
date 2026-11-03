@@ -1,9 +1,13 @@
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Calculus.ContDiff.Operations
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernelCompactness
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
-import DifferentialGeometry.Geometry.Metric.ConeDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernelCompactness
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
+public import DifferentialGeometry.Geometry.Metric.ConeDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

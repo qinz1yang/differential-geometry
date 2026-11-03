@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
+
+@[expose] public section
 
 set_option autoImplicit false
 

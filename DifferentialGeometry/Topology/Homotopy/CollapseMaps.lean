@@ -1,6 +1,9 @@
-import Mathlib.Topology.CompactOpen
-import DifferentialGeometry.Topology.Homotopy.OpenCollapse
-import DifferentialGeometry.Topology.Maps.Proper
+module
+
+public import Mathlib.Topology.CompactOpen
+public import DifferentialGeometry.Topology.Homotopy.OpenCollapse
+
+@[expose] public section
 
 noncomputable section
 

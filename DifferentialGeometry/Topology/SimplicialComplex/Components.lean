@@ -1,6 +1,10 @@
-import Mathlib.Data.Prod.Lex
-import Mathlib.Data.Sum.Order
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+module
+
+public import Mathlib.Data.Prod.Lex
+public import Mathlib.Data.Sum.Order
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

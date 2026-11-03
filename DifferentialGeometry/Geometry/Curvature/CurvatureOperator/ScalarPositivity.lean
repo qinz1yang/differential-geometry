@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Trace
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+module
+
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Trace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

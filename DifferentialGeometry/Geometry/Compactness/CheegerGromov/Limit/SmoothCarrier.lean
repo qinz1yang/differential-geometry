@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCompactness
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCompactness
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

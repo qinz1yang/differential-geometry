@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,7 @@ open Set Metric
 
 namespace DifferentialGeometry.MetricGeometry
 
-private def rankTwoPair (j : Fin 2) :
+def rankTwoPair (j : Fin 2) :
     EuclideanSpace ℝ (Fin 2) ≃ᵢ WithLp 2 (ℝ × ℝ) where
   toFun x := WithLp.toLp 2 (x j, x j.rev)
   invFun x := WithLp.toLp 2 (fun i => if i = j then x.fst else x.snd)

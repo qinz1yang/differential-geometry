@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientWeightedDensityTail
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientWeightedDensityTail
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,18 +22,18 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance uniformWeightedTailTopology
+local instance uniformWeightedTailTopology
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     TopologicalSpace F.M := F.topology
-private local instance uniformWeightedTailCharted
+local instance uniformWeightedTailCharted
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     ChartedSpace H F.M := F.charted
-private local instance uniformWeightedTailSmooth
+local instance uniformWeightedTailSmooth
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     IsManifold I ∞ F.M := F.smooth
-private local instance uniformWeightedTailT2
+local instance uniformWeightedTailT2
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : T2Space F.M := F.t2
-private local instance uniformWeightedTailSigma
+local instance uniformWeightedTailSigma
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) :
     SigmaCompactSpace F.M := F.sigmaCompact
 private local instance uniformWeightedTailMeasurable

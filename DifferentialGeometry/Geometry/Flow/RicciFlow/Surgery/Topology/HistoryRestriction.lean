@@ -1,7 +1,10 @@
-import Mathlib.Data.Finset.Max
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Data.Finset.Max
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -127,7 +130,7 @@ def stageMetric (j : Fin (H.eventCount + 1)) : ℝ → (H.stage j).Metric :=
     else fun _ => H.initialMetric (Fin.last H.eventCount))
     (fun i => (H.event i).incoming.flow.base.metric) j
 
-private def closedPrefixOnStage (t : Icc (0 : ℝ) H.horizon)
+def closedPrefixOnStage (t : Icc (0 : ℝ) H.horizon)
     (k : Fin (H.eventCount + 1)) :
     H.time k < t.1 →
       (∀ i : Fin H.eventCount, k = i.castSucc → t.1 < H.time i.succ) →

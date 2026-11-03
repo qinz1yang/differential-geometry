@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuration
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuration
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle

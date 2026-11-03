@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRawAlignment
-import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRawAlignment
+public import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
+
+@[expose] public section
 
 set_option autoImplicit false
 

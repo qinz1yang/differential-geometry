@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.SymmetricRaiseEndomorphism
-import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.Symmetrization
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.SymmetricRaiseEndomorphism
+public import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.Symmetrization
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+
+@[expose] public section
 
 noncomputable section
 

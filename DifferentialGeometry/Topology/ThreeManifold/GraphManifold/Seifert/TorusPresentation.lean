@@ -1,5 +1,36 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -412,7 +443,7 @@ theorem ofPiece_externalCount (G : TorusPresentation W) (i : Fin G.components.co
 theorem ofPiece_external (G : TorusPresentation W) (i : Fin G.components.count) :
     (G.ofPiece i).external = G.pieceBoundaryTori i := rfl
 
-private def openImageDiffeomorph {W W' : CompactCarrier.{u}}
+def openImageDiffeomorph {W W' : CompactCarrier.{u}}
     (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) (U : TopologicalSpace.Opens W.Carrier) :
     U ≃ₘ⟮W.model, W'.model⟯
       (⟨e '' U, e.toHomeomorph.isOpenMap _ U.isOpen⟩ : TopologicalSpace.Opens W'.Carrier) where
@@ -477,9 +508,18 @@ def transport {W W' : CompactCarrier.{u}}
   seam_source i := by
     change (G.seam i).source ∩ (G.seam i) ⁻¹' Set.univ = signedCollarSource
     simpa using G.seam_source i
-  seam_zero i t := congrArg e (G.seam_zero i t)
-  seam_positive i t s hs h := congrArg e (G.seam_positive i t s hs h)
-  seam_negative i t s hs h := congrArg e (G.seam_negative i t s hs h)
+  seam_zero i t := by
+    rw [PartialDiffeomorph.trans_toPartialEquiv]
+    simp only [Homeomorph.trans_apply, Diffeomorph.coe_toHomeomorph]
+    exact congrArg e (G.seam_zero i t)
+  seam_positive i t s hs h := by
+    rw [PartialDiffeomorph.trans_toPartialEquiv]
+    simp only [Homeomorph.trans_apply, Diffeomorph.coe_toHomeomorph]
+    exact congrArg e (G.seam_positive i t s hs h)
+  seam_negative i t s hs h := by
+    rw [PartialDiffeomorph.trans_toPartialEquiv]
+    simp only [Homeomorph.trans_apply, Diffeomorph.coe_toHomeomorph]
+    exact congrArg e (G.seam_negative i t s hs h)
   seam_interior := by
     intro i x hx
     have hi : e.symm x ∈ (G.seam i).target := hx.2
@@ -497,7 +537,13 @@ def transport {W W' : CompactCarrier.{u}}
       simp only [Set.mem_univ, true_and]
     rw [ht, ht]
     exact (G.seam_disjoint hij).preimage _
-  marked_collar i p hp := congrArg e (G.marked_collar i p hp)
+  marked_collar i p hp := by
+    change (G.reconstruction.trans e.toHomeomorph)
+        (G.pairing.quotientMap ((G.cutExternal.collar i).toPartialEquiv p)) =
+      ((G.external.collar i).trans e.toPartialDiffeomorph).toPartialEquiv p
+    rw [PartialDiffeomorph.trans_toPartialEquiv]
+    simp only [Homeomorph.trans_apply, Diffeomorph.coe_toHomeomorph]
+    exact congrArg e (G.marked_collar i p hp)
   external_seam_disjoint := by
     intro i j
     change Disjoint ((G.external.collar i).trans e.toPartialDiffeomorph).target

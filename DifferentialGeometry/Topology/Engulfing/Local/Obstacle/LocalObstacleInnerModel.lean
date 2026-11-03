@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerPreparation
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanLocalSaturation
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerPreparation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanLocalSaturation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,4 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.DyadicScale
+module
+
+public import DifferentialGeometry.Analysis.Calculus.DyadicScale
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+
+@[expose] public section
 
 set_option autoImplicit false
 

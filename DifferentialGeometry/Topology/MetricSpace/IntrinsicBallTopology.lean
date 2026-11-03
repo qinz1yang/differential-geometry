@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBall
-import DifferentialGeometry.Topology.MetricSpace.LocalMetricTopology
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBall
+public import DifferentialGeometry.Topology.MetricSpace.LocalMetricTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 

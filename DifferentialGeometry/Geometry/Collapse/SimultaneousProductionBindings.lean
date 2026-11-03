@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.AnnularDirections
-import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
-import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
+public import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

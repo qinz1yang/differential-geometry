@@ -1,7 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
-import DifferentialGeometry.Geometry.Curvature.Curve
-import DifferentialGeometry.Geometry.Metric.Pullback.CurveNaturality
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.CurveNaturality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

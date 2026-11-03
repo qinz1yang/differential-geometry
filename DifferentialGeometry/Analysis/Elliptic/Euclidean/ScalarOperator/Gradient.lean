@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
+
+@[expose] public section
 
 section
 

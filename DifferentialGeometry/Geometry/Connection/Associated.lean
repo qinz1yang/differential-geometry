@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.Bundle.Associated.Smooth
-import DifferentialGeometry.Geometry.Bundle.Equiv
-import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Geometry.Connection.Principal
-import DifferentialGeometry.Topology.GroupAction.Module
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Bundle.Associated.Smooth
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Connection.Principal
+public import DifferentialGeometry.Topology.GroupAction.Module
+
+@[expose] public section
 
 noncomputable section
 

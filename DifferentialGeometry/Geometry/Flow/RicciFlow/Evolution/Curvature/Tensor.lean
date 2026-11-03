@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Multilinear
-import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
-import DifferentialGeometry.Geometry.Curvature.RicciAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ThreeQuadratic
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Multilinear
+public import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
+public import DifferentialGeometry.Geometry.Curvature.RicciAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ThreeQuadratic
+
+@[expose] public section
 
 noncomputable section
 

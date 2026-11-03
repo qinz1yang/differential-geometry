@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalInvertibility
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Image
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalInvertibility
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Image
+
+@[expose] public section
 
 section
 

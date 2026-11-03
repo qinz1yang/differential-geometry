@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondScaleSelection
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondScaleSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

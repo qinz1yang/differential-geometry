@@ -6,12 +6,16 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.AccessibleJoin
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.External.Schoenflies.Inversion
-import DifferentialGeometry.External.Schoenflies.ModelCurve
-import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
-import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+module
+
+public import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.External.Schoenflies.Inversion
+public import DifferentialGeometry.External.Schoenflies.ModelCurve
+public import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
+public import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+
+@[expose] public section
 
 /-!
 # `lem:skeleton-crosscuts`: a crosscut inside one stage of the skeleton

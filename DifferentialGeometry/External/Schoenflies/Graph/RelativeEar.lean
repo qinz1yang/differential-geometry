@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.Component
-import DifferentialGeometry.External.Schoenflies.Graph.Ear
-import DifferentialGeometry.External.Schoenflies.Graph.Tree
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.Component
+public import DifferentialGeometry.External.Schoenflies.Graph.Ear
+public import DifferentialGeometry.External.Schoenflies.Graph.Tree
+
+@[expose] public section
 
 /-!
 # The relative ear decomposition

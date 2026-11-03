@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
-import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

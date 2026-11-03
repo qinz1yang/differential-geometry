@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

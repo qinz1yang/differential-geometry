@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSource
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSource
+
+@[expose] public section
 
 noncomputable section
 

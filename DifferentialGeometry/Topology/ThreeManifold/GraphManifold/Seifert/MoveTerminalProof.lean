@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierSphereGeneral
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierSphereGeneral
+
+@[expose] public section
 
 set_option autoImplicit false
 

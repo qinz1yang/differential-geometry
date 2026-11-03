@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Analysis.Estimates.UniformScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.Estimates.UniformScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

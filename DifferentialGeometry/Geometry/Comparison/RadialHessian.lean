@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceIndex
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
-import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

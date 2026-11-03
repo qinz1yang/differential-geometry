@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolumeApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SeedVolumeScaling
-import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
-import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolumeApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SeedVolumeScaling
+public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

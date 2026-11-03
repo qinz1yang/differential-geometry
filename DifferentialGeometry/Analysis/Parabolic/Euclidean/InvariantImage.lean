@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Composition
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.RetractionResidual
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Composition
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.RetractionResidual
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
+
+@[expose] public section
 
 open Set
 open scoped ContDiff

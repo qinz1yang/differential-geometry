@@ -1,4 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+
+@[expose] public section
 
 noncomputable section
 

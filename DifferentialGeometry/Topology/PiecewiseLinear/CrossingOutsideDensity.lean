@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideConnectivity
+
+@[expose] public section
 
 open Set Topology
 

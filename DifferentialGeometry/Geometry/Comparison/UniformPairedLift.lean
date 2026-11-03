@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Comparison.UniformPairedPerturbation
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Comparison.UniformPairedPerturbation
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
+
+@[expose] public section
 
 set_option autoImplicit false
 

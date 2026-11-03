@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import DifferentialGeometry.Geometry.Curvature.MetricDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+module
+
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+
+@[expose] public section
 
 set_option autoImplicit false
 

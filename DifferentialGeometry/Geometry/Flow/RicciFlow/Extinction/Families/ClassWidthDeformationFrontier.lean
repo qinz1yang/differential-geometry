@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.EssentialClass
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.EssentialClass
+
+@[expose] public section
 
 noncomputable section
 

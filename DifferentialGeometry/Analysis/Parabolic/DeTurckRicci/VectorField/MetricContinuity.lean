@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

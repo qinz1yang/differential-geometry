@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import DifferentialGeometry.Topology.Homology.Relative.Excision
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import DifferentialGeometry.Topology.Homology.Relative.Excision
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

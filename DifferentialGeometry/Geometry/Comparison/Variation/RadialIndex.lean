@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+
+@[expose] public section
 
 noncomputable section
 

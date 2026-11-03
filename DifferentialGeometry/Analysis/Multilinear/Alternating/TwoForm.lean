@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,7 +12,7 @@ namespace AlternatingTwoForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-private def oneFormToCLM : (V [⋀^Fin 1]→L[ℝ] ℝ) ≃ₗᵢ[ℝ] (V →L[ℝ] ℝ) :=
+def oneFormToCLM : (V [⋀^Fin 1]→L[ℝ] ℝ) ≃ₗᵢ[ℝ] (V →L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.ofSubsingletonLIE (𝕜 := ℝ) (E := V) (F := ℝ)
     (ι := Fin 1) (0 : Fin 1)).symm
 

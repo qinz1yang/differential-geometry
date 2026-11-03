@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.BilinearForm
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.BilinearForm
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

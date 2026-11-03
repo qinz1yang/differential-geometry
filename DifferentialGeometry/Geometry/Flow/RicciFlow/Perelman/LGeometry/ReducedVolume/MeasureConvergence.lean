@@ -1,8 +1,29 @@
-import Mathlib.Topology.ContinuousMap.CompactlySupported
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
-import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.SourceIntegralConvergence
+module
+
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
+public import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.SourceIntegralConvergence
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -61,27 +82,27 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite
   {X : PointedFlowSeq.{u, uE, uH} (I := I)}
   {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {subseq : ℕ → ℕ}
 
-private local instance : TopologicalSpace L.M := L.topology
-private local instance : ChartedSpace H L.M := L.charted
-private local instance : T2Space L.M := L.t2
-private local instance : IsManifold I ∞ L.M := L.smooth
-private local instance : SigmaCompactSpace L.M := L.sigmaCompact
+local instance MeasureConvergence.instTopologicalSpaceM : TopologicalSpace L.M := L.topology
+local instance MeasureConvergence.instChartedSpaceM : ChartedSpace H L.M := L.charted
+local instance MeasureConvergence.instT2SpaceM : T2Space L.M := L.t2
+local instance MeasureConvergence.instIsManifoldRealSomeENatTopM : IsManifold I ∞ L.M := L.smooth
+local instance MeasureConvergence.instSigmaCompactSpaceM : SigmaCompactSpace L.M := L.sigmaCompact
 private local instance : MeasurableSpace L.M := borel L.M
 private local instance : BorelSpace L.M := ⟨rfl⟩
-private local instance : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
-private local instance : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
-private local instance : T2Space (L.atTime 0).M := (L.atTime 0).t2
-private local instance : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
-private local instance : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
-private local instance : MeasurableSpace (L.atTime 0).M := borel (L.atTime 0).M
+local instance instTopologicalSpaceMeasureConvergence : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+local instance instChartedSpaceMeasureConvergence : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+local instance instT2SpaceMeasureConvergence : T2Space (L.atTime 0).M := (L.atTime 0).t2
+local instance instIsManifoldMeasureConvergence : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+local instance instSigmaCompactSpaceMeasureConvergence : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
+local instance MeasureConvergence.instMeasurableSpaceMeasureConvergence : MeasurableSpace (L.atTime 0).M := borel (L.atTime 0).M
 private local instance : BorelSpace (L.atTime 0).M := ⟨rfl⟩
 
-private local instance (k : ℕ) : TopologicalSpace (X.term k).M := (X.term k).topology
+local instance MeasureConvergence.instTopologicalSpaceTerm (k : ℕ) : TopologicalSpace (X.term k).M := (X.term k).topology
 private local instance (k : ℕ) : ChartedSpace H (X.term k).M := (X.term k).charted
-private local instance (k : ℕ) : T2Space (X.term k).M := (X.term k).t2
+local instance MeasureConvergence.instT2SpaceTerm (k : ℕ) : T2Space (X.term k).M := (X.term k).t2
 private local instance (k : ℕ) : IsManifold I ∞ (X.term k).M := (X.term k).smooth
-private local instance (k : ℕ) : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
-private local instance (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
+local instance MeasureConvergence.instSigmaCompactSpaceTerm (k : ℕ) : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
+local instance MeasureConvergence.instMeasurableSpaceTerm (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
 private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩

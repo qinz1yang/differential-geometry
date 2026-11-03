@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-import DifferentialGeometry.Geometry.Thurston.SphericalProductDeckGroups
-import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
-import DifferentialGeometry.Topology.Homotopy.BasepointGroup
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+public import DifferentialGeometry.Topology.Homotopy.BasepointGroup
+
+@[expose] public section
 
 noncomputable section
 

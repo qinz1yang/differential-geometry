@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTailExistence
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyWeakEdgeDensitySelection
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyWeakEdgeDensitySelection
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
+
+@[expose] public section
 
 set_option autoImplicit false
 

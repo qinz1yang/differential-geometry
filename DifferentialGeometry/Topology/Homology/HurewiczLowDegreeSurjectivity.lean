@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereGenerator
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
-import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
-import DifferentialGeometry.Topology.Homology.Hurewicz
+module
+
+public import DifferentialGeometry.Topology.Homology.Hurewicz
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -54,7 +58,7 @@ private theorem contMDiff_matrix_mulVecLin
     Pi.smul_apply, smul_eq_mul]
   exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 
-private theorem contMDiff_matrix_hom_section
+theorem contMDiff_matrix_hom_section
     (hA : ∀ i j : Fin d, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => A x i j)) :
     ContMDiff I (I.prod 𝓘(ℝ, (Fin d → ℝ) →L[ℝ] (Fin d → ℝ))) ∞
       (fun x => TotalSpace.mk' ((Fin d → ℝ) →L[ℝ] (Fin d → ℝ))

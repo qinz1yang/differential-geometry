@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
-import DifferentialGeometry.Geometry.Comparison.EndpointEnlargement
-import DifferentialGeometry.Topology.MetricSpace.BudgetAlmostMinimum
-import DifferentialGeometry.Topology.MetricSpace.IsometricBufferSegment
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Comparison.RefinedBudgetInteriorComparison
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Comparison.RefinedBudgetInteriorComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortTimeTerminalWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortTimeTerminalWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

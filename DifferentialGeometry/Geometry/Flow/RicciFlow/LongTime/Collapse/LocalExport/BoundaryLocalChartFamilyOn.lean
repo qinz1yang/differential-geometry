@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroCoresWithCircleCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

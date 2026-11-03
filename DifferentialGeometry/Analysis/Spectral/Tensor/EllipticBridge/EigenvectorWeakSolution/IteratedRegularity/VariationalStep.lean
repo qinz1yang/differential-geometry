@@ -1,5 +1,43 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.Support
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.VariationalData
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.Support
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.VariationalData
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.MeasureTheory.OuterMeasure.Defs
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -351,6 +389,103 @@ private lemma integrable_triple_helper
   rw [h_reassoc] at full_int
   exact full_int.restrict
 
+omit [CompleteSpace E] in
+private theorem eigenvectorChartIteratedStepNumerator_ae_zero_off_chartPouKernel
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (i : TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (dirs : Fin m → Fin (Module.finrank ℝ E)) (f : EuclN → ℝ)
+    (l : Fin (Module.finrank ℝ E))
+    (h_fChartEffective_ae_zero_off_K :
+      f =ᵐ[(volume : Measure EuclN).restrict
+        (chartTargetEuclid (I := I) (M := M) α \
+          chartPouKernel (I := I) (M := M) α)] (fun _ : EuclN => (0 : ℝ))) :
+    ∀ᵐ y ∂((volume : Measure EuclN).restrict
+        (chartTargetEuclid (I := I) (M := M) α \
+          chartPouKernel (I := I) (M := M) α)),
+      eigenvectorChartIteratedStepNumerator (I := I) (M := M)
+        g r s i α P₀ m dirs f l y = 0 := by
+  classical
+  let Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
+  let Kα : Set EuclN := chartPouKernel (I := I) (M := M) α
+  have h_M_m_ae :
+      eigenvectorChartIteratedPartial (I := I) (M := M)
+        g r s i α P₀ m dirs
+        =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
+        (fun _ : EuclN => (0 : ℝ)) := by
+    have h := eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
+      (I := I) (M := M) g r s i α P₀ m dirs
+    exact h
+  have h_M_m1_ae : ∀ idx : Fin (m + 1) → Fin (Module.finrank ℝ E),
+      eigenvectorChartIteratedPartial (I := I) (M := M)
+        g r s i α P₀ (m + 1) idx
+        =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
+        (fun _ : EuclN => (0 : ℝ)) := fun idx =>
+    eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
+      (I := I) (M := M) g r s i α P₀ (m + 1) idx
+  have h_fChartEffective_wp_ae :
+      chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l f Ω
+        =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
+        (fun _ : EuclN => (0 : ℝ)) :=
+    chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
+      (I := I) (M := M) α h_fChartEffective_ae_zero_off_K l
+  have h_numer_ae_zero :
+      ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
+        eigenvectorChartIteratedStepNumerator (I := I) (M := M)
+          g r s i α P₀ m dirs f l y = 0 := by
+    have h_M_m1_each : ∀ a : Fin (Module.finrank ℝ E),
+        ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
+          eigenvectorChartIteratedPartial (I := I) (M := M)
+            g r s i α P₀ (m + 1) (Fin.cons a dirs) y = 0 :=
+      fun a => h_M_m1_ae (Fin.cons a dirs)
+    have h_M_m1_wp_each : ∀ a b : Fin (Module.finrank ℝ E),
+        ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+            (eigenvectorChartIteratedPartial (I := I) (M := M)
+              g r s i α P₀ (m + 1) (Fin.cons a dirs)) Ω y = 0 :=
+      fun a b =>
+        chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
+          (I := I) (M := M) α (h_M_m1_ae (Fin.cons a dirs)) b
+    have h_M_m1_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
+        ∀ a : Fin (Module.finrank ℝ E),
+          eigenvectorChartIteratedPartial (I := I) (M := M)
+            g r s i α P₀ (m + 1) (Fin.cons a dirs) y = 0 := by
+      rw [ae_all_iff]; exact h_M_m1_each
+    have h_M_m1_wp_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
+        ∀ a b : Fin (Module.finrank ℝ E),
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+            (eigenvectorChartIteratedPartial (I := I) (M := M)
+              g r s i α P₀ (m + 1) (Fin.cons a dirs)) Ω y = 0 := by
+      rw [ae_all_iff]; intro a; rw [ae_all_iff]; exact h_M_m1_wp_each a
+    filter_upwards [h_M_m_ae, h_M_m1_all, h_M_m1_wp_all,
+      h_fChartEffective_ae_zero_off_K, h_fChartEffective_wp_ae] with y h_M_m_y h_M_m1_y
+      h_M_m1_wp_y h_fE_y h_fE_wp_y
+    unfold eigenvectorChartIteratedStepNumerator
+    have h_A_zero :
+        (∑ a : Fin (Module.finrank ℝ E),
+          ∑ b : Fin (Module.finrank ℝ E),
+            (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b l) y)
+                (EuclideanSpace.single b 1) *
+              eigenvectorChartIteratedPartial (I := I) (M := M)
+                g r s i α P₀ (m + 1) (Fin.cons a dirs) y) = 0 := by
+      refine Finset.sum_eq_zero ?_; intro a _
+      refine Finset.sum_eq_zero ?_; intro _ _
+      rw [h_M_m1_y a, mul_zero]
+    have h_B_zero :
+        (∑ a : Fin (Module.finrank ℝ E),
+          ∑ b : Fin (Module.finrank ℝ E),
+            weightedInvGramDerivOnEuclid (I := I) g α a b l y *
+              chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+                (eigenvectorChartIteratedPartial (I := I) (M := M)
+                  g r s i α P₀ (m + 1) (Fin.cons a dirs))
+                (chartTargetEuclid (I := I) (M := M) α) y) = 0 := by
+      refine Finset.sum_eq_zero ?_; intro a _
+      refine Finset.sum_eq_zero ?_; intro b _
+      rw [h_M_m1_wp_y a b, mul_zero]
+    rw [h_A_zero, h_B_zero, h_M_m_y, h_fE_y, h_fE_wp_y]
+    simp only [mul_zero, add_zero, sub_zero]
+  exact h_numer_ae_zero
+
 noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -388,10 +523,10 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
     (by
       classical
       intro ψ hψ_smooth hψ_cs hψ_support
-      set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+      let Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
       have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
       have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-      set Kα : Set EuclN := chartPouKernel (I := I) (M := M) α with hKα_def
+      let Kα : Set EuclN := chartPouKernel (I := I) (M := M) α
       have hKα_compact : IsCompact Kα :=
         chartPouKernel_isCompact (I := I) (M := M) α
       have hKα_meas : MeasurableSet Kα :=
@@ -400,8 +535,8 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
         chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
       have hΩ_diff_Kα_open : IsOpen (Ω \ Kα) := hΩ_open.sdiff hKα_compact.isClosed
       have hΩ_diff_Kα_meas : MeasurableSet (Ω \ Kα) := hΩ_diff_Kα_open.measurableSet
-      set ψ_l : EuclN → ℝ := fun y =>
-        (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψ_l_def
+      let ψ_l : EuclN → ℝ := fun y =>
+        (fderiv ℝ ψ y) (EuclideanSpace.single l 1)
       have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
         contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
       have hψ_l_cs : HasCompactSupport ψ_l :=
@@ -410,7 +545,7 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
         (tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
       have h_level_m :=
         D_m.m_diff_variational_identity ψ_l hψ_l_smooth hψ_l_cs hψ_l_support
-      set A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+      let A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
         fun a j =>
           ∫ y in Ω,
             (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a j l) y)
@@ -418,31 +553,31 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
               eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ (m + 1) (Fin.cons a D_m.directions) y *
               ψ y
-            ∂(volume : Measure EuclN) with hA_pair_def
-      set B_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+            ∂(volume : Measure EuclN)
+      let B_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
         fun a j =>
           ∫ y in Ω,
             weightedInvGramDerivOnEuclid (I := I) g α a j l y *
               eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ (m + 2) (Fin.cons a (Fin.snoc D_m.directions j)) y *
               ψ y
-            ∂(volume : Measure EuclN) with hB_pair_def
-      set PR_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+            ∂(volume : Measure EuclN)
+      let PR_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
         fun a j =>
           ∫ y in Ω,
             weightedInvGramOnEuclid (I := I) g α a j y *
               eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ (m + 2) (Fin.cons a (Fin.snoc D_m.directions l)) y *
               (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-            ∂(volume : Measure EuclN) with hPR_pair_def
-      set INT_LHS_m_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+            ∂(volume : Measure EuclN)
+      let INT_LHS_m_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
         fun a j =>
           ∫ y in Ω,
             weightedInvGramOnEuclid (I := I) g α a j y *
               eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ (m + 1) (Fin.cons a D_m.directions) y *
               (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)
-            ∂(volume : Measure EuclN) with hINT_LHS_m_pair_def
+            ∂(volume : Measure EuclN)
       have h_principal_pair : ∀ a j : Fin (Module.finrank ℝ E),
           INT_LHS_m_pair a j = A_pair a j + B_pair a j - PR_pair a j := by
         intro a j
@@ -460,9 +595,8 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
                   (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
                 ∂(volume : Measure EuclN))
               + PR_pair a j) := h_pp
-        rw [h_pp', h_inner]
-        ring
-      set K : Set EuclN := tsupport ψ with hK_def
+        rw [h_pp', h_inner, neg_add, neg_neg, sub_eq_add_neg]
+      let K : Set EuclN := tsupport ψ
       have hK_compact : IsCompact K := hψ_cs
       have hK_meas : MeasurableSet K := (isClosed_tsupport ψ).measurableSet
       have hK_in : K ⊆ Ω := hψ_support
@@ -611,7 +745,7 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
           (h_aij_cont a j)
           (h_M_m2_int (Fin.cons a (Fin.snoc D_m.directions l)))
           (hψ_partial_cont j) (hψ_partial_support j)
-      set INT_LHS_principal_m_l : ℝ :=
+      let INT_LHS_principal_m_l : ℝ :=
         ∫ y in Ω,
           (∑ a : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
@@ -619,17 +753,17 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
                 eigenvectorChartIteratedPartial (I := I) (M := M)
                   g r s i α P₀ (m + 1) (Fin.cons a D_m.directions) y *
                 (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1))
-          ∂(volume : Measure EuclN) with hINT_LHS_principal_m_l_def
-      set INT_LHS_mass_m_l : ℝ :=
+          ∂(volume : Measure EuclN)
+      let INT_LHS_mass_m_l : ℝ :=
         ∫ y in Ω,
           densityOnEuclid (I := I) g α y *
             eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ m D_m.directions y * ψ_l y
-          ∂(volume : Measure EuclN) with hINT_LHS_mass_m_l_def
-      set INT_RHS_m_l : ℝ :=
+          ∂(volume : Measure EuclN)
+      let INT_RHS_m_l : ℝ :=
         ∫ y in Ω,
           densityOnEuclid (I := I) g α y * D_m.diffChartForcing y * ψ_l y
-          ∂(volume : Measure EuclN) with hINT_RHS_m_l_def
+          ∂(volume : Measure EuclN)
       have h_level_m' :
           INT_LHS_principal_m_l + INT_LHS_mass_m_l = INT_RHS_m_l := h_level_m
       have h_swap_LHS_principal :
@@ -654,37 +788,18 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
               refine Finset.sum_congr rfl ?_; intro a _
               refine Finset.sum_congr rfl ?_; intro j _
               exact h_principal_pair a j
-          _ = ∑ a, ∑ j, (A_pair a j + (B_pair a j + (-(PR_pair a j)))) := by
-              refine Finset.sum_congr rfl ?_; intro a _
-              refine Finset.sum_congr rfl ?_; intro j _
-              ring
-          _ = ∑ a, (∑ j, A_pair a j) + ∑ a, (∑ j, (B_pair a j + (-(PR_pair a j)))) := by
-              rw [← Finset.sum_add_distrib]
-              refine Finset.sum_congr rfl ?_; intro a _
-              exact Finset.sum_add_distrib
-          _ = (∑ a, ∑ j, A_pair a j) +
-              ((∑ a, ∑ j, B_pair a j) + ∑ a, ∑ j, -(PR_pair a j)) := by
-              congr 1
-              rw [show (fun a => ∑ j, (B_pair a j + (-(PR_pair a j)))) =
-                  (fun a => (∑ j, B_pair a j) + (∑ j, -(PR_pair a j))) by
-                funext a; exact Finset.sum_add_distrib]
-              exact Finset.sum_add_distrib
-          _ = (∑ a, ∑ j, A_pair a j) + (∑ a, ∑ j, B_pair a j) -
-              (∑ a, ∑ j, PR_pair a j) := by
-              simp_rw [Finset.sum_neg_distrib (s :=
-                (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
-              ring
-      set N_C : ℝ :=
+          _ = _ := by simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+      let N_C : ℝ :=
         ∫ y in Ω, densityDerivOnEuclid (I := I) g α l y *
           eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m D_m.directions y * ψ y
-          ∂(volume : Measure EuclN) with hN_C_def
-      set N_mass_new : ℝ :=
+          ∂(volume : Measure EuclN)
+      let N_mass_new : ℝ :=
         ∫ y in Ω,
           densityOnEuclid (I := I) g α y *
           eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ (m + 1) (Fin.snoc D_m.directions l) y * ψ y
-          ∂(volume : Measure EuclN) with hN_mass_new_def
+          ∂(volume : Measure EuclN)
       have h_mass_ibp : INT_LHS_mass_m_l = -(N_C + N_mass_new) := by
         have hb := ibp_mass_unconditional (I := I) (M := M) g r s i α P₀ m D_m.directions
           h_chart_H_m_plus_1 l hψ_smooth hψ_cs hψ_support
@@ -695,14 +810,14 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
             ∂(volume : Measure EuclN)) = _
         rw [hb]
         rfl
-      set N_D : ℝ :=
+      let N_D : ℝ :=
         ∫ y in Ω, densityDerivOnEuclid (I := I) g α l y *
           D_m.diffChartForcing y * ψ y
-          ∂(volume : Measure EuclN) with hN_D_def
-      set N_E : ℝ :=
+          ∂(volume : Measure EuclN)
+      let N_E : ℝ :=
         ∫ y in Ω, densityOnEuclid (I := I) g α y *
           chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D_m.diffChartForcing Ω y * ψ y
-          ∂(volume : Measure EuclN) with hN_E_def
+          ∂(volume : Measure EuclN)
       have h_rhs_ibp : INT_RHS_m_l = -(N_D + N_E) := by
         have hb := ibp_density_fChartEffectivePrev (I := I) (M := M) g α
           h_fChartEffective_memW1p l hψ_smooth hψ_cs hψ_support
@@ -716,14 +831,14 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
             (-N_C) + N_D + N_E := by
         have h := h_level_m'
         rw [h_swap_LHS_principal, h_sum_principal, h_mass_ibp, h_rhs_ibp] at h
-        linarith
-      set I_step_RHS : ℝ :=
+        linarith only [h]
+      let I_step_RHS : ℝ :=
         ∫ y in Ω,
           densityOnEuclid (I := I) g α y *
             eigenvectorChartIteratedStep (I := I) (M := M)
               g r s i α P₀ m D_m.directions D_m.diffChartForcing l y * ψ y
-          ∂(volume : Measure EuclN) with hI_step_RHS_def
-      set LHS_principal_new : ℝ :=
+          ∂(volume : Measure EuclN)
+      let LHS_principal_new : ℝ :=
         ∫ y in Ω,
           (∑ a : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
@@ -731,7 +846,7 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
                 eigenvectorChartIteratedPartial (I := I) (M := M)
                   g r s i α P₀ (m + 2) (Fin.cons a (Fin.snoc D_m.directions l)) y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-          ∂(volume : Measure EuclN) with hLHS_principal_new_def
+          ∂(volume : Measure EuclN)
       have h_LHS_principal_new_eq : LHS_principal_new = ∑ a, ∑ j, PR_pair a j := by
         change (∫ y in Ω,
             (∑ a : Fin (Module.finrank ℝ E),
@@ -745,89 +860,13 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
           (integrable_finsetSum _ (fun j _ => h_int_PR_pair a j)))]
         refine Finset.sum_congr rfl ?_; intro a _
         rw [integral_finsetSum _ (fun j _ => h_int_PR_pair a j)]
-      have h_M_m_ae :
-          eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ m D_m.directions
-            =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
-            (fun _ : EuclN => (0 : ℝ)) := by
-        have h := eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
-          (I := I) (M := M) g r s i α P₀ m D_m.directions
-        exact h
-      have h_M_m1_ae : ∀ idx : Fin (m + 1) → Fin (Module.finrank ℝ E),
-          eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ (m + 1) idx
-            =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
-            (fun _ : EuclN => (0 : ℝ)) := fun idx =>
-        eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
-          (I := I) (M := M) g r s i α P₀ (m + 1) idx
-      have h_M_m2_ae : ∀ idx : Fin (m + 2) → Fin (Module.finrank ℝ E),
-          eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ (m + 2) idx
-            =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
-            (fun _ : EuclN => (0 : ℝ)) := fun idx =>
-        eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
-          (I := I) (M := M) g r s i α P₀ (m + 2) idx
-      have h_fChartEffective_wp_ae :
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D_m.diffChartForcing Ω
-            =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
-            (fun _ : EuclN => (0 : ℝ)) :=
-        chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
-          (I := I) (M := M) α h_fChartEffective_ae_zero_off_K l
       have h_numer_ae_zero :
           ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
             eigenvectorChartIteratedStepNumerator (I := I) (M := M)
-              g r s i α P₀ m D_m.directions D_m.diffChartForcing l y = 0 := by
-        have h_M_m1_each : ∀ a : Fin (Module.finrank ℝ E),
-            ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
-              eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) (Fin.cons a D_m.directions) y = 0 :=
-          fun a => h_M_m1_ae (Fin.cons a D_m.directions)
-        have h_M_m1_wp_each : ∀ a b : Fin (Module.finrank ℝ E),
-            ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
-              chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ (m + 1) (Fin.cons a D_m.directions)) Ω y = 0 :=
-          fun a b =>
-            chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
-              (I := I) (M := M) α (h_M_m1_ae (Fin.cons a D_m.directions)) b
-        have h_M_m1_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
-            ∀ a : Fin (Module.finrank ℝ E),
-              eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) (Fin.cons a D_m.directions) y = 0 := by
-          rw [ae_all_iff]; exact h_M_m1_each
-        have h_M_m1_wp_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ Kα)),
-            ∀ a b : Fin (Module.finrank ℝ E),
-              chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ (m + 1) (Fin.cons a D_m.directions)) Ω y = 0 := by
-          rw [ae_all_iff]; intro a; rw [ae_all_iff]; exact h_M_m1_wp_each a
-        filter_upwards [h_M_m_ae, h_M_m1_all, h_M_m1_wp_all,
-          h_fChartEffective_ae_zero_off_K, h_fChartEffective_wp_ae] with y h_M_m_y h_M_m1_y
-          h_M_m1_wp_y h_fE_y h_fE_wp_y
-        unfold eigenvectorChartIteratedStepNumerator
-        have h_A_zero :
-            (∑ a : Fin (Module.finrank ℝ E),
-              ∑ b : Fin (Module.finrank ℝ E),
-                (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b l) y)
-                    (EuclideanSpace.single b 1) *
-                  eigenvectorChartIteratedPartial (I := I) (M := M)
-                    g r s i α P₀ (m + 1) (Fin.cons a D_m.directions) y) = 0 := by
-          refine Finset.sum_eq_zero ?_; intro a _
-          refine Finset.sum_eq_zero ?_; intro _ _
-          rw [h_M_m1_y a]; ring
-        have h_B_zero :
-            (∑ a : Fin (Module.finrank ℝ E),
-              ∑ b : Fin (Module.finrank ℝ E),
-                weightedInvGramDerivOnEuclid (I := I) g α a b l y *
-                  chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                    (eigenvectorChartIteratedPartial (I := I) (M := M)
-                      g r s i α P₀ (m + 1) (Fin.cons a D_m.directions))
-                    (chartTargetEuclid (I := I) (M := M) α) y) = 0 := by
-          refine Finset.sum_eq_zero ?_; intro a _
-          refine Finset.sum_eq_zero ?_; intro b _
-          rw [h_M_m1_wp_y a b]; ring
-        rw [h_A_zero, h_B_zero, h_M_m_y, h_fE_y, h_fE_wp_y]
-        ring
+              g r s i α P₀ m D_m.directions D_m.diffChartForcing l y = 0 :=
+        eigenvectorChartIteratedStepNumerator_ae_zero_off_chartPouKernel
+          (I := I) (M := M) g r s i α P₀ m D_m.directions D_m.diffChartForcing l
+          h_fChartEffective_ae_zero_off_K
       have h_step_RHS_eq_indicator :
           I_step_RHS =
           ∫ y in Ω,
@@ -898,45 +937,55 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
           ((volume : Measure EuclN).restrict Ω) :=
         integrable_triple_helper (α := α) hK_compact hK_meas hK_in
           h_dens_cont h_fChartEffective_wp_int hψ_cont hψ_support_K
+      have h_partial_cons_snoc (a b : Fin (Module.finrank ℝ E)) :
+          eigenvectorChartIteratedPartial (I := I) (M := M)
+              g r s i α P₀ (m + 2) (Fin.cons a (Fin.snoc D_m.directions b)) =
+            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+              (eigenvectorChartIteratedPartial (I := I) (M := M)
+                g r s i α P₀ (m + 1) (Fin.cons a D_m.directions)) Ω := by
+        rw [← snoc_cons_eq_cons_snoc a D_m.directions b,
+          eigenvectorChartIteratedPartial_succ]
+        simp only [Fin.snoc_last, Fin.init_snoc]
+        rfl
       have h_numer_decomp :
           (∫ y in Ω,
             eigenvectorChartIteratedStepNumerator (I := I) (M := M)
               g r s i α P₀ m D_m.directions D_m.diffChartForcing l y * ψ y
             ∂(volume : Measure EuclN)) =
           (∑ a, ∑ j, A_pair a j) + (∑ a, ∑ j, B_pair a j) - N_C + N_D + N_E := by
-        set f_A : EuclN → ℝ := fun y => ∑ a : Fin (Module.finrank ℝ E),
+        let f_A : EuclN → ℝ := fun y => ∑ a : Fin (Module.finrank ℝ E),
           ∑ b : Fin (Module.finrank ℝ E),
             (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b l) y)
               (EuclideanSpace.single b 1) *
             eigenvectorChartIteratedPartial (I := I) (M := M)
               g r s i α P₀ (m + 1) (Fin.cons a D_m.directions) y * ψ y
-            with hf_A_def
-        set f_B : EuclN → ℝ := fun y => ∑ a : Fin (Module.finrank ℝ E),
+        let f_B : EuclN → ℝ := fun y => ∑ a : Fin (Module.finrank ℝ E),
           ∑ b : Fin (Module.finrank ℝ E),
             weightedInvGramDerivOnEuclid (I := I) g α a b l y *
             chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
               (eigenvectorChartIteratedPartial (I := I) (M := M)
                 g r s i α P₀ (m + 1) (Fin.cons a D_m.directions))
-              (chartTargetEuclid (I := I) (M := M) α) y * ψ y with hf_B_def
-        set f_C : EuclN → ℝ := fun y =>
+              (chartTargetEuclid (I := I) (M := M) α) y * ψ y
+        let f_C : EuclN → ℝ := fun y =>
           - (densityDerivOnEuclid (I := I) g α l y *
             eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ m D_m.directions y * ψ y) with hf_C_def
-        set f_D : EuclN → ℝ := fun y =>
+              g r s i α P₀ m D_m.directions y * ψ y)
+        let f_D : EuclN → ℝ := fun y =>
           densityDerivOnEuclid (I := I) g α l y *
-            D_m.diffChartForcing y * ψ y with hf_D_def
-        set f_E : EuclN → ℝ := fun y =>
+            D_m.diffChartForcing y * ψ y
+        let f_E : EuclN → ℝ := fun y =>
           densityOnEuclid (I := I) g α y *
             chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D_m.diffChartForcing Ω y *
-            ψ y with hf_E_def
+            ψ y
         have h_integrand_eq : ∀ y : EuclN,
             eigenvectorChartIteratedStepNumerator (I := I) (M := M)
               g r s i α P₀ m D_m.directions D_m.diffChartForcing l y * ψ y =
             f_A y + f_B y + f_C y + f_D y + f_E y := by
           intro y
           unfold eigenvectorChartIteratedStepNumerator
-          simp only [add_mul, sub_mul, Finset.sum_mul]
-          ring
+          simp only [f_A, f_B, f_C, f_D, f_E, add_mul,
+            Finset.sum_mul, sub_eq_add_neg, neg_mul]
+          rfl
         rw [setIntegral_congr_fun hΩ_meas (fun y _ => h_integrand_eq y)]
         have h_int_B_pair_wp : ∀ a b,
             Integrable (fun y =>
@@ -946,17 +995,7 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
                   g r s i α P₀ (m + 1) (Fin.cons a D_m.directions))
                 (chartTargetEuclid (I := I) (M := M) α) y * ψ y)
               ((volume : Measure EuclN).restrict Ω) := fun a b =>
-          integrable_triple_helper (α := α) hK_compact hK_meas hK_in
-            (h_daij_cont a b)
-            (by
-              have h_g := chosenWeakPartialOrZero_memLp_volume_uncond
-                (Ω := Ω) b
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ (m + 1) (Fin.cons a D_m.directions))
-              have h_g_K := h_g.restrict K
-              rw [h_restrict_K_eq] at h_g_K
-              exact h_g_K.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2))
-            hψ_cont hψ_support_K
+          by simpa only [h_partial_cons_snoc a b] using h_int_B_pair a b
         have hint_A : Integrable f_A ((volume : Measure EuclN).restrict Ω) :=
           integrable_finsetSum _ (fun a _ =>
             integrable_finsetSum _ (fun b _ => h_int_A_pair a b))
@@ -1009,37 +1048,9 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
           refine Finset.sum_congr rfl ?_; intro a _
           rw [integral_finsetSum _ (fun b _ => h_int_B_pair_wp a b)]
           refine Finset.sum_congr rfl ?_; intro b _
-          have h_eq :
-              eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ (m + 2) (Fin.cons a (Fin.snoc D_m.directions b)) =
-                chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                  (eigenvectorChartIteratedPartial (I := I) (M := M)
-                    g r s i α P₀ (m + 1) (Fin.cons a D_m.directions))
-                  (chartTargetEuclid (I := I) (M := M) α) := by
-            rw [eigenvectorChartIteratedPartial_succ]
-            have h_last : (Fin.cons a (Fin.snoc D_m.directions b) :
-                Fin (m + 2) → Fin (Module.finrank ℝ E)) (Fin.last (m + 1)) = b := by
-              have h_cs :
-                  (Fin.cons a (Fin.snoc D_m.directions b) :
-                    Fin (m + 2) → Fin (Module.finrank ℝ E)) =
-                  Fin.snoc (Fin.cons a D_m.directions) b :=
-                (snoc_cons_eq_cons_snoc (β := Fin (Module.finrank ℝ E))
-                  a D_m.directions b).symm
-              rw [h_cs]; simp
-            have h_initial : Fin.init (Fin.cons a (Fin.snoc D_m.directions b) :
-                Fin (m + 2) → Fin (Module.finrank ℝ E)) =
-                Fin.cons a D_m.directions := by
-              have h_cs :
-                  (Fin.cons a (Fin.snoc D_m.directions b) :
-                    Fin (m + 2) → Fin (Module.finrank ℝ E)) =
-                  Fin.snoc (Fin.cons a D_m.directions) b :=
-                (snoc_cons_eq_cons_snoc (β := Fin (Module.finrank ℝ E))
-                  a D_m.directions b).symm
-              rw [h_cs]; simp
-            rw [h_last, h_initial]
-          rw [hB_pair_def]
+          dsimp only [B_pair]
           refine setIntegral_congr_fun hΩ_meas (fun y _ => ?_)
-          rw [h_eq]
+          rw [h_partial_cons_snoc a b]
         have h_int_f_C : (∫ y in Ω, f_C y ∂(volume : Measure EuclN)) = -N_C := by
           change (∫ y in Ω,
               - (densityDerivOnEuclid (I := I) g α l y *
@@ -1050,10 +1061,10 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
         have h_int_f_D : (∫ y in Ω, f_D y ∂(volume : Measure EuclN)) = N_D := rfl
         have h_int_f_E : (∫ y in Ω, f_E y ∂(volume : Measure EuclN)) = N_E := rfl
         rw [h_int_f_A, h_int_f_B, h_int_f_C, h_int_f_D, h_int_f_E]
-        ring
+        rfl
       change LHS_principal_new + N_mass_new = I_step_RHS
       rw [h_LHS_principal_new_eq, h_step_RHS_eq_num, h_numer_decomp]
-      linarith)
+      exact h_combine)
 
 end TensorSpectral
 end Parabolic

@@ -1,5 +1,9 @@
-import Mathlib.RepresentationTheory.Continuous.Basic
-import DifferentialGeometry.Topology.FiberBundle.Associated.FiberBundle
+module
+
+public import Mathlib.RepresentationTheory.Continuous.Basic
+public import DifferentialGeometry.Topology.FiberBundle.Associated.FiberBundle
+
+@[expose] public section
 
 noncomputable section
 

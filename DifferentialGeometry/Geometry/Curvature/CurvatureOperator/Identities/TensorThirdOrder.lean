@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

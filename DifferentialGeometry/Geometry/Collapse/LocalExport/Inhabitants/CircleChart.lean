@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -48,7 +53,7 @@ theorem circleModel_rank (x : CircleModel) :
   rw [mfderiv_fst]
   exact fun v => ⟨(v, 0), rfl⟩
 
-private theorem circleModel_fst_smooth :
+theorem circleModel_fst_smooth :
     ContMDiff circleModelCorners 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞
       (Prod.fst : CircleModel → EuclideanSpace ℝ (Fin 2)) := contMDiff_fst
 

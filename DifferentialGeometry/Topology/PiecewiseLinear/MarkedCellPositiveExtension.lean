@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellPairBoundaryOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSpherePositiveExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellPairBoundaryOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSpherePositiveExtension
+
+@[expose] public section
 
 open Set
 

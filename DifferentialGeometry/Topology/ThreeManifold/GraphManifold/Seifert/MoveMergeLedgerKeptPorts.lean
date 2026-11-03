@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
 
-set_option backward.isDefEq.respectTransparency false
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +14,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private def keptPortsKeptRecastDiffeomorph
+def keptPortsKeptRecastDiffeomorph
     (C : CompactCarrier.{u}) (k : CarrierModel) (h : C.kind = k) :
     C.Carrier ≃ₘ⟮C.model, (recastCarrier C k h).model⟯ (recastCarrier C k h).Carrier := by
   subst k
@@ -26,7 +26,7 @@ private theorem keptPortsKeptRecastDiffeomorph_apply
   subst k
   rfl
 
-private def keptPortsKeptComponentIndexDiffeomorph (C : CompactCarrier.{u}) (A : C.Components)
+def keptPortsKeptComponentIndexDiffeomorph (C : CompactCarrier.{u}) (A : C.Components)
     {i j : Fin A.count} (h : i = j) :
     (componentCarrier C A i).Carrier ≃ₘ⟮(componentCarrier C A i).model,
       (componentCarrier C A j).model⟯ (componentCarrier C A j).Carrier := by
@@ -49,7 +49,7 @@ variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (hconn : IsConnected ((T.restrictAlongCarrier S K hK hext).interior :
     Set (T.restrictAlongPairing S K hK).QuotientSpace))
 
-private def keptPortsContractAlongKeptGeometryDiffeomorph (j : Fin Sᶜ.card)
+def keptPortsContractAlongKeptGeometryDiffeomorph (j : Fin Sᶜ.card)
     (a : Fin Sᶜ.card ⊕ Unit) (ha : a = Sum.inl j) :
     (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)).Carrier ≃ₘ⟮
       (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)).model,
@@ -60,11 +60,11 @@ private def keptPortsContractAlongKeptGeometryDiffeomorph (j : Fin Sᶜ.card)
   exact keptPortsKeptRecastDiffeomorph
     (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)) .withBoundary hk
 
-private theorem keptPortsIndex_inverse_castSucc (j : Fin Sᶜ.card) :
+theorem keptPortsIndex_inverse_castSucc (j : Fin Sᶜ.card) :
     (T.alongGeometryIndexEquiv S).symm j.castSucc = Sum.inl j :=
   (T.alongGeometryIndexEquiv S).symm_apply_eq.mpr rfl
 
-private def keptPortsContractAlongKeptNativeDiffeomorph (j : Fin Sᶜ.card) :
+def keptPortsContractAlongKeptNativeDiffeomorph (j : Fin Sᶜ.card) :
     (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)).Carrier ≃ₘ⟮
       (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)).model,
       CarrierModel.withBoundary.model⟯
@@ -75,7 +75,7 @@ private def keptPortsContractAlongKeptNativeDiffeomorph (j : Fin Sᶜ.card) :
     ((T.alongGeometryIndexEquiv S).symm j.castSucc)
     (T.keptPortsIndex_inverse_castSucc S j)
 
-private def keptPortsContractAlongKeptAtDiffeomorph (j : Fin Sᶜ.card) :
+def keptPortsContractAlongKeptAtDiffeomorph (j : Fin Sᶜ.card) :
     (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)).Carrier ≃ₘ⟮
       (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)).model,
       (componentCarrier (T.contractAlong S K hK hext hk hconn).cutCarrier
@@ -86,7 +86,7 @@ private def keptPortsContractAlongKeptAtDiffeomorph (j : Fin Sᶜ.card) :
     ((T.alongCutSystem S K hK hext hk
       (T.restrictAlong_hconn_complement S K hK hext hconn)).pieceDiffeomorph j.castSucc)
 
-private def keptPortsDiffeomorph {i : Fin T.components.count} (hi : i ∉ S) :
+def keptPortsDiffeomorph {i : Fin T.components.count} (hi : i ∉ S) :
     (componentCarrier T.cutCarrier T.components i).Carrier ≃ₘ⟮
       (componentCarrier T.cutCarrier T.components i).model,
       (componentCarrier (T.contractAlong S K hK hext hk hconn).cutCarrier
@@ -104,7 +104,7 @@ private theorem keptPortsDiffeomorph_eq {i : Fin T.components.count} (hi : i ∉
     T.keptPortsDiffeomorph S K hK hext hk hconn hi =
       T.contractAlongKeptDiffeomorph S K hK hext hk hconn hi := rfl
 
-private def keptPortsOwnedIndexEquiv {i j : Fin T.components.count} (h : i = j) :
+def keptPortsOwnedIndexEquiv {i j : Fin T.components.count} (h : i = j) :
     T.OwnedSide i ≃ T.OwnedSide j := by
   subst j
   exact Equiv.refl _
@@ -122,7 +122,7 @@ private theorem keptPortsOwnedIndexEquiv_val {i j : Fin T.components.count} (h :
   subst j
   rfl
 
-private def keptPortsGeometryPortEquiv (j : Fin Sᶜ.card) (a : Fin Sᶜ.card ⊕ Unit)
+def keptPortsGeometryPortEquiv (j : Fin Sᶜ.card) (a : Fin Sᶜ.card ⊕ Unit)
     (ha : a = Sum.inl j) :
     T.OwnedSide (T.subIndex Sᶜ j) ≃
       Fin ((T.alongPieceGeometry S K hK hext hk
@@ -152,14 +152,14 @@ private theorem keptPortsGeometryDiffeomorph_collar (j : Fin Sᶜ.card)
   change recastPD (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j))
     .withBoundary hk ((T.pieceBoundaryTori (T.subIndex Sᶜ j)).collar
       (Fintype.equivFin _ s)) p = _
-  rw [recastPD_apply]
+  erw [recastPD_apply]
   change T.pieceCollar (T.subIndex Sᶜ j) ((Fintype.equivFin _).symm
     (Fintype.equivFin _ s)) p = keptPortsKeptRecastDiffeomorph
       (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)) .withBoundary hk
       (T.pieceCollar (T.subIndex Sᶜ j) s p)
-  rw [Equiv.symm_apply_apply, keptPortsKeptRecastDiffeomorph_apply]
+  erw [Equiv.symm_apply_apply, keptPortsKeptRecastDiffeomorph_apply]
 
-private def keptPortsAtOwnedSideEquiv (j : Fin Sᶜ.card) :
+def keptPortsAtOwnedSideEquiv (j : Fin Sᶜ.card) :
     T.OwnedSide (T.subIndex Sᶜ j) ≃
       (T.contractAlong S K hK hext hk hconn).OwnedSide j.castSucc :=
   (T.keptPortsGeometryPortEquiv S K hK hext hk hconn j
@@ -178,12 +178,16 @@ private theorem keptPortsAtOwnedSideEquiv_collar (j : Fin Sᶜ.card)
   let A := T.alongCutSystem S K hK hext hk
     (T.restrictAlong_hconn_complement S K hK hext hconn)
   apply Subtype.ext
-  rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
+  erw [TorusPresentation.pieceCollar_apply _ _ _ hp]
   change A.toTorusPresentation.sideCollar (A.port j.castSucc
     (T.keptPortsGeometryPortEquiv S K hK hext hk hconn j
       ((T.alongGeometryIndexEquiv S).symm j.castSucc)
       (T.keptPortsIndex_inverse_castSucc S j) s)).val p = _
-  rw [A.sideCollar_eq, A.sideOf_port, A.sideCollar_apply]
+  erw [A.sideCollar_eq, A.sideOf_port, A.sideCollar_apply]
+  change _ = (A.pieceDiffeomorph j.castSucc
+    (T.keptPortsContractAlongKeptNativeDiffeomorph S K hK hext hk hconn j
+      (T.pieceCollar (T.subIndex Sᶜ j) s p))).val
+  erw [A.pieceDiffeomorph_apply]
   exact congrArg (fun q => (⟨j.castSucc, q⟩ : A.Cut))
     (T.keptPortsGeometryDiffeomorph_collar S K hK hext hk hconn j _ _ s p)
 
@@ -201,7 +205,7 @@ private theorem keptPortsAtOwnedSideEquiv_label (j : Fin Sᶜ.card)
     (T.keptPortsGeometryPortEquiv S K hK hext hk hconn j
       ((T.alongGeometryIndexEquiv S).symm j.castSucc)
       (T.keptPortsIndex_inverse_castSucc S j) s)).val = _
-  rw [A.sideOf_port]
+  erw [A.sideOf_port]
   change (⟨j.castSucc, T.keptPortsGeometryPortEquiv S K hK hext hk hconn j
     ((T.alongGeometryIndexEquiv S).symm j.castSucc)
     (T.keptPortsIndex_inverse_castSucc S j) s⟩ :

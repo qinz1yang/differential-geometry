@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
-import DifferentialGeometry.Geometry.Metric.Approximation.CommonSourceControl
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductLimitEvaluation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
+public import DifferentialGeometry.Geometry.Metric.Approximation.CommonSourceControl
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductLimitEvaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 

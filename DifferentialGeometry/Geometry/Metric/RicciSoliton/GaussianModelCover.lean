@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

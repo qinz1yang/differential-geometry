@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

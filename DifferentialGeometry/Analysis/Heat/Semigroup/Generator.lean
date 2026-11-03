@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.Lift
+module
+
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.Lift
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

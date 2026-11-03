@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.FirstGraphCentre
-import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphCentre
+public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.HeightComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+module
+
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,10 +26,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance pointedScalarModelComplete : CompleteSpace E :=
+local instance pointedScalarModelComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
-private local instance pointedScalarManifoldOne {P : Type*} [TopologicalSpace P]
+local instance pointedScalarManifoldOne {P : Type*} [TopologicalSpace P]
     [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
   IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
 
@@ -33,17 +37,17 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance pointedScalarLimitTopology : TopologicalSpace L.M := L.topology
-private local instance pointedScalarLimitCharted : ChartedSpace H L.M := L.charted
-private local instance pointedScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance pointedScalarLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedScalarLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance pointedScalarLimitT2 : T2Space L.M := L.t2
 private local instance pointedScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-private local instance pointedScalarApproxTopology (k : ℕ) :
+local instance pointedScalarApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-private local instance pointedScalarApproxCharted (k : ℕ) :
+local instance pointedScalarApproxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-private local instance pointedScalarApproxSmooth (k : ℕ) :
+local instance pointedScalarApproxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
 private local instance pointedScalarApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
 private local instance pointedScalarApproxSigma (k : ℕ) :
@@ -409,7 +413,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance pointedCompactScalarManifoldOne {P : Type*} [TopologicalSpace P]
+local instance pointedCompactScalarManifoldOne {P : Type*} [TopologicalSpace P]
     [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
   IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
 
@@ -417,17 +421,17 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance pointedCompactScalarLimitTopology : TopologicalSpace L.M := L.topology
-private local instance pointedCompactScalarLimitCharted : ChartedSpace H L.M := L.charted
-private local instance pointedCompactScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance pointedCompactScalarLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedCompactScalarLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedCompactScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance pointedCompactScalarLimitT2 : T2Space L.M := L.t2
 private local instance pointedCompactScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-private local instance pointedCompactScalarApproxTopology (k : ℕ) :
+local instance pointedCompactScalarApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-private local instance pointedCompactScalarApproxCharted (k : ℕ) :
+local instance pointedCompactScalarApproxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-private local instance pointedCompactScalarApproxSmooth (k : ℕ) :
+local instance pointedCompactScalarApproxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
 private local instance pointedCompactScalarApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
 private local instance pointedCompactScalarApproxSigma (k : ℕ) :

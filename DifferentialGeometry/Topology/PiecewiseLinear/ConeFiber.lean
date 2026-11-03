@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+
+@[expose] public section
 
 noncomputable section
 

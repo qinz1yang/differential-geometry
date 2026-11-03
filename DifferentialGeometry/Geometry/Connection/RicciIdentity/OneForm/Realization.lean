@@ -1,12 +1,13 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.CurvatureAction
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.RankOneTwo
-import DifferentialGeometry.Geometry.Curvature.Sections.Connection
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Analysis.Multilinear.SlotAlgebra
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.CurvatureAction
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Analysis.Multilinear.SlotAlgebra
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

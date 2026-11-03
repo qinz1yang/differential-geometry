@@ -1,15 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Geometry.Connection.HomBundle.General
-import DifferentialGeometry.Geometry.Connection.Pullback
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.Trivial
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleCurry
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+public import DifferentialGeometry.Geometry.Connection.Pullback
+public import DifferentialGeometry.Geometry.Connection.Trivial
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleCurry
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-private theorem contMDiff_curry_zero :
+theorem contMDiff_curry_zero :
     ContMDiff (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => F) ℝ))
       (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun p : TotalSpace (ContinuousMultilinearMap ℝ (fun _ : Fin 0 => F) ℝ)
@@ -45,7 +42,7 @@ private theorem contMDiff_uncurry_zero :
             (Bundle.continuousMultilinearMap ℝ 0 F V))) :=
   ContMDiff.multilinear_bundle_uncurry_zero contMDiff_id
 
-private theorem contMDiff_curry_succ (k : ℕ) :
+theorem contMDiff_curry_succ (k : ℕ) :
     ContMDiff (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => F) ℝ))
       (I.prod 𝓘(ℝ, F →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)) ∞
       (fun p : TotalSpace (ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => F) ℝ)

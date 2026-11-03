@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,10 +24,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [LocallyPathConnectedSpace N]
   [SemilocallySimplyConnectedSpace N] [Inhabited N]
 
-private local instance terminalProductBaseC1 : IsManifold I 1 N :=
+local instance terminalProductBaseC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance terminalProductCoverC1 : IsManifold I 1 (UniversalCover N) :=
+local instance terminalProductCoverC1 : IsManifold I 1 (UniversalCover N) :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem metricScalarAt_lifted_native
@@ -57,7 +61,7 @@ section SurfaceProduct
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
   [IsManifold (𝓡 2) ∞ M] [T2Space M]
 
-private local instance terminalProductSurfaceC1 : IsManifold (𝓡 2) 1 M :=
+local instance terminalProductSurfaceC1 : IsManifold (𝓡 2) 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem universalCover_product_scalar_eq

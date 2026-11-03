@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Lp.EuclideanColumns
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Integration.Lp.EuclideanColumns
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+
+@[expose] public section
 
 noncomputable section
 

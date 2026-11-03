@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.Covering.SmoothLift
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

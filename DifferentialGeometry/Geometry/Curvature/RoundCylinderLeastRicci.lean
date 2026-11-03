@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.LeastRicciDirection
-import DifferentialGeometry.Geometry.Curvature.RoundCylinderRicciGap
+module
+
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciDirection
+public import DifferentialGeometry.Geometry.Curvature.RoundCylinderRicciGap
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

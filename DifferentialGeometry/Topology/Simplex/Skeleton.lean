@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.SupportFace
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.SupportFace
+
+@[expose] public section
 
 noncomputable section
 

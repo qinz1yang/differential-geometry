@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
-import DifferentialGeometry.Geometry.Comparison.Volume.Family.EarlySlabVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarCutoff
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
+public import DifferentialGeometry.Geometry.Comparison.Volume.Family.EarlySlabVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarCutoff
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
@@ -33,7 +36,7 @@ variable [IsManifold I 1 M]
 variable [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance ScalarNoncollapse.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -87,8 +90,8 @@ theorem scalar_noncollapse_of_lowerW
         fun x => metricScalarAt (I := I) (M := M) (S.base.metric (t : Real)) x := by
       funext x
       rfl
-    rw [flowW, SolutionOn.family_metric, SolutionOn.scalar, hscalar]
-    exact hwupper
+    simpa only [flowW, SolutionOn.family_metric (I := I) S,
+      SolutionOn.scalar_eq S, hscalar] using hwupper
   have hlog :
       L - scalarCollapseWConst (Module.finrank Real E) - 1 ≤
         Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) := by

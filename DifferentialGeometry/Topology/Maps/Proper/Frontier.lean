@@ -1,4 +1,8 @@
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

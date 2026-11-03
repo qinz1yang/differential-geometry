@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.SelfAdjointEvolution
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.SelfAdjointEvolution
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+
+@[expose] public section
 
 set_option autoImplicit false
 

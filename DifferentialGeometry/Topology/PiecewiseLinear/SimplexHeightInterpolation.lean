@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Simplex.Coordinates
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 open Set
 

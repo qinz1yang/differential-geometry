@@ -1,5 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

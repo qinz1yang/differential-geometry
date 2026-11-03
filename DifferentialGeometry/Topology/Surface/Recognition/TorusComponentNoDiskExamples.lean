@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDisk
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
+
+@[expose] public section
 
 open Set Topology
 

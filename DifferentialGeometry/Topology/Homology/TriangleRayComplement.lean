@@ -1,7 +1,10 @@
-import Mathlib.Topology.Clopen
-import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.Topology.Homotopy.RayComplement
-import DifferentialGeometry.Topology.Homology.SphereModels.RayComplement
+module
+
+public import Mathlib.Topology.Clopen
+public import DifferentialGeometry.Topology.Homology.LiftedSphere
+public import DifferentialGeometry.Topology.Homology.SphereModels.RayComplement
+
+@[expose] public section
 
 noncomputable section
 
@@ -155,7 +158,7 @@ theorem puncturedPlaneRayOverlap_coordinate_ne
   · exact x.property ⟨x.val.val.val.down 0, hp, he⟩
   · exact x.val.property ⟨x.val.val.val.down 0, hn, he⟩
 
-private theorem continuous_decide_lt_of_ne {X : Type*} [TopologicalSpace X]
+theorem continuous_decide_lt_of_ne {X : Type*} [TopologicalSpace X]
     {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g) (hne : ∀ x, f x ≠ g x) :
     Continuous (fun x => decide (f x < g x)) := by
   rw [continuous_bool_rng true]

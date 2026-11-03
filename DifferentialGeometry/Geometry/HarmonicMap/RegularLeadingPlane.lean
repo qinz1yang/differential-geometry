@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

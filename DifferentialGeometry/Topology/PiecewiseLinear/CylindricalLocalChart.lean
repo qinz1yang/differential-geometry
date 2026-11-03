@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+
+@[expose] public section
 
 open Set
 

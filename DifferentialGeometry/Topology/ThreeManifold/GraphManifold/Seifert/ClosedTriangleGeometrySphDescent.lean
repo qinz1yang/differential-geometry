@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalScrew
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
-import DifferentialGeometry.Geometry.Thurston.Spherical.HopfDescent
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
+public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfDescent
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

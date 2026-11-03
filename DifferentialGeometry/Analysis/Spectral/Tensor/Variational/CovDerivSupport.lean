@@ -1,10 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.ContinuousOn
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
-import DifferentialGeometry.Geometry.Connection.CovariantDerivativeSupport
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.ContinuousOn
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeSupport
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise_zero_left)

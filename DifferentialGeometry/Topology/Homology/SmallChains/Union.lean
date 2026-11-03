@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import DifferentialGeometry.Topology.Homology.Algebra.PushoutExact
-import DifferentialGeometry.Topology.Homology.SmallChains.Subspace
-import DifferentialGeometry.Topology.SimplicialSet.UnionChains
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Topology.Homology.Algebra.PushoutExact
+public import DifferentialGeometry.Topology.Homology.SmallChains.Subspace
+public import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicTopology

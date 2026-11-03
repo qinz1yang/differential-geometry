@@ -3,16 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Topology.Instances.ENat
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
+
+@[expose] public section
 
 open Set Topology
 

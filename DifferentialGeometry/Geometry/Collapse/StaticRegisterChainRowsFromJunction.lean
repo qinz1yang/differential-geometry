@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCorners
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromExits
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff Manifold

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+
+@[expose] public section
 
 set_option autoImplicit false
 

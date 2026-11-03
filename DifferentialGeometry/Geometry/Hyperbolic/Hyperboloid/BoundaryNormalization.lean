@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IdealTriangle
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.MorseLine
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IdealTriangle
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.MorseLine
+
+@[expose] public section
 
 noncomputable section
 

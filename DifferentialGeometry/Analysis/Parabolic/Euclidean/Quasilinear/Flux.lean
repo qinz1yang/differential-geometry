@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
-import DifferentialGeometry.Analysis.Estimates.Bilinear
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
+public import DifferentialGeometry.Analysis.Estimates.Bilinear
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Interpolation
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Interpolation
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

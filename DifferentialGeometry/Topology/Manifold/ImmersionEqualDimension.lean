@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

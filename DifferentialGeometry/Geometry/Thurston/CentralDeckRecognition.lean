@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
-import DifferentialGeometry.Geometry.Thurston.InvariantAxisRecognition
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
+public import DifferentialGeometry.Geometry.Thurston.InvariantAxisRecognition
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

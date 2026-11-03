@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Homeomorph
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.IsotopyExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.IsotopyExtension
+
+@[expose] public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

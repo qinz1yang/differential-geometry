@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+
+@[expose] public section
 
 open Set Function Filter Manifold Topology
 open scoped ContDiff

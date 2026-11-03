@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrame
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

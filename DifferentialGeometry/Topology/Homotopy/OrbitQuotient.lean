@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.Basic
-import DifferentialGeometry.Topology.GroupAction.Quotient
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import DifferentialGeometry.Topology.GroupAction.Quotient
+
+@[expose] public section
 
 namespace ContinuousMap
 

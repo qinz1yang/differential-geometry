@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
+
+@[expose] public section
 
 set_option autoImplicit false
 

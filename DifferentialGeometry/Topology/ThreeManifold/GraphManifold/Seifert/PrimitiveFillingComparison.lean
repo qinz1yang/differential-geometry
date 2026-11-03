@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalencePieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingConnected
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingGerms
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalencePieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingConnected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingGerms
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

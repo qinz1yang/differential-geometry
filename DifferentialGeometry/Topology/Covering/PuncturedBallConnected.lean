@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.PuncturedConnected
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.PuncturedConnected
+
+@[expose] public section
 
 noncomputable section
 

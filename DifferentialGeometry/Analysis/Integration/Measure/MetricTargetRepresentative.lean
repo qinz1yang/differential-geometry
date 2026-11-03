@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.DistanceContinuity
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.DistanceContinuity
+
+@[expose] public section
 
 section
 

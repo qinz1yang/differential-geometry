@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardTimeExtension
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonGluing
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardTimeExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

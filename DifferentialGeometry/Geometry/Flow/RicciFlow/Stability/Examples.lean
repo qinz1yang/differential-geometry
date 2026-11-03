@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Local
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Local
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

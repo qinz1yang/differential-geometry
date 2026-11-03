@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.ConeSpherePairing
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeSpherePairing
+
+@[expose] public section
 
 noncomputable section
 

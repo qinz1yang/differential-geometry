@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.ClosedPoincareHopf
-import DifferentialGeometry.Topology.VectorField.RelativePoincareHopf
+module
+
+public import DifferentialGeometry.Topology.VectorField.ClosedPoincareHopf
+public import DifferentialGeometry.Topology.VectorField.RelativePoincareHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

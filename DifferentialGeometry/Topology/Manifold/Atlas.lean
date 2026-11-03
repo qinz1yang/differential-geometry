@@ -1,4 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff

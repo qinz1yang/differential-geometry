@@ -1,5 +1,9 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

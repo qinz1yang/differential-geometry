@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+
+@[expose] public section
 
 noncomputable section
 

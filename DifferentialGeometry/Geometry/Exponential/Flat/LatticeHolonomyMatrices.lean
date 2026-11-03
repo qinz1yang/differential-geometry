@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.GroupTheory.OrderOfElement
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import DifferentialGeometry.Geometry.Affine.Crystallographic.LatticeMatrices
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.GroupTheory.OrderOfElement
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.LatticeMatrices
+
+@[expose] public section
 
 set_option autoImplicit false
 

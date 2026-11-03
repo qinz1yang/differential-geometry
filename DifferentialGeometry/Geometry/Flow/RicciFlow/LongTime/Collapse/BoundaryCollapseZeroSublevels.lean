@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelConstruction
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsCollarAndLocalChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsCollarAndLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

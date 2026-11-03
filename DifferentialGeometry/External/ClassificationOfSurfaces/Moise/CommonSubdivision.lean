@@ -3,7 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
+
+@[expose] public section
 
 /-!
 # Common subdivisions of finite plane triangle meshes

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampLengthEvolution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampLengthEvolution
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,11 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 

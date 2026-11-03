@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.ConnectedExhaustion
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Exhaustion
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

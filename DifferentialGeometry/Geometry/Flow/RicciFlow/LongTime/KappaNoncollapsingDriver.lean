@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

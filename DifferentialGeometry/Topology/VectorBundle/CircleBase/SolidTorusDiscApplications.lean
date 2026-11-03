@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDisc
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDisc
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+public import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTable
-import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistenceFromCirclePlane
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTable
+public import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistenceFromCirclePlane
+
+@[expose] public section
 
 set_option autoImplicit false
 

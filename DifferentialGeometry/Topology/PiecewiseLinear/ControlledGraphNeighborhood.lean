@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphCutFrame
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPLHomeomorphApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubeCircleRemoval
-import DifferentialGeometry.Topology.PiecewiseLinear.DeletedBalls
-import DifferentialGeometry.Topology.PiecewiseLinear.EdgeMatchingLeaf
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingPackage
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexPreparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphCutFrame
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPLHomeomorphApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubeCircleRemoval
+public import DifferentialGeometry.Topology.PiecewiseLinear.DeletedBalls
+public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeMatchingLeaf
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingPackage
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexPreparation
+
+@[expose] public section
 
 open Set Topology
 

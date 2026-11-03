@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarAreaInfimum
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenSubmanifoldTransport
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarAreaInfimum
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenSubmanifoldTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

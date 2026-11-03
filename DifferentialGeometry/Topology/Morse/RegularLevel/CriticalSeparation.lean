@@ -1,8 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import DifferentialGeometry.Topology.Order.FiniteSeparation
-import DifferentialGeometry.Topology.Connected.FiniteSeparation
-import DifferentialGeometry.Topology.Order.RegularLevelSeparation
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+public import DifferentialGeometry.Topology.Connected.FiniteSeparation
+public import DifferentialGeometry.Topology.Order.RegularLevelSeparation
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff

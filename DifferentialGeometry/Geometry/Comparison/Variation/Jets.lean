@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
-import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

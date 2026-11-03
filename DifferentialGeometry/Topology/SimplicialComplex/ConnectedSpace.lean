@@ -1,6 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+
+@[expose] public section
 
 open Set Topology
 

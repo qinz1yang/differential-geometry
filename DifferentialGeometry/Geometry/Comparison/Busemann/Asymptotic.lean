@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

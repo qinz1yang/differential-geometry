@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesPatch
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesSign
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesPatch
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesSign
+
+@[expose] public section
 
 set_option autoImplicit false
 

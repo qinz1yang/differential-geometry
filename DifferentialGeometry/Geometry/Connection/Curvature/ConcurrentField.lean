@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

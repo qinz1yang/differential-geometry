@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.SymmetricRaiseEndomorphism
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.SecondOrderSobolevBound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+module
+
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.SymmetricRaiseEndomorphism
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.SecondOrderSobolevBound
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq)
@@ -34,23 +38,23 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
+abbrev H2.metricH2 (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
-private abbrev rank4H2 (g : SmoothRiemannianMetric I M) :=
+abbrev H2.rank4H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
 
-private abbrev rank4End (g : SmoothRiemannianMetric I M) :=
-  rank4H2 (I := I) (M := M) g →L[ℝ] rank4H2 (I := I) (M := M) g
+abbrev H2.rank4End (g : SmoothRiemannianMetric I M) :=
+  H2.rank4H2 (I := I) (M := M) g →L[ℝ] H2.rank4H2 (I := I) (M := M) g
 
-private local instance rank4EndNorm
+local instance rank4EndNorm
     (g : SmoothRiemannianMetric I M) :
-    NormedAddCommGroup (rank4End (I := I) (M := M) g) :=
+    NormedAddCommGroup (H2.rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance rank4EndSpace
+local instance rank4EndSpace
     (g : SmoothRiemannianMetric I M) :
-    NormedSpace ℝ (rank4End (I := I) (M := M) g) :=
+    NormedSpace ℝ (H2.rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedSpace
 
 def metricPerturbationCoefficientH2
@@ -322,10 +326,10 @@ private theorem perturbCc_bound
       dsimp only [A, C]
       ring
 
-private noncomputable def perturbCcLin
+noncomputable def perturbCcLin
     (g : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 0 2 →ₗ[ℝ]
-      rank4End (I := I) (M := M) g where
+      H2.rank4End (I := I) (M := M) g where
   toFun := fun T =>
     appHs (I := I) (M := M) g 4 4 2
       (metricPerturbationCoefficientH2 (I := I) (M := M) g T)
@@ -343,8 +347,8 @@ private noncomputable def perturbCcLin
 
 noncomputable def metricPerturbationOperatorH2
     (g : SmoothRiemannianMetric I M) :
-    metricH2 (I := I) (M := M) g →L[ℝ]
-      rank4End (I := I) (M := M) g :=
+    H2.metricH2 (I := I) (M := M) g →L[ℝ]
+      H2.rank4End (I := I) (M := M) g :=
   LinearMap.extendOfNorm (σ₁₂ := RingHom.id ℝ)
     (perturbCcLin (I := I) (M := M) g)
       (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
@@ -372,7 +376,7 @@ theorem metricPerturbationOperatorH2_norm_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : metricH2 (I := I) (M := M) g,
+      ∀ T : H2.metricH2 (I := I) (M := M) g,
         ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨C, hC, hbound⟩ :=
     perturbCc_bound (I := I) (M := M) hDim g

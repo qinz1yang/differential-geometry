@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.RadialEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneBoundary
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.RadialEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneBoundary
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
+
+@[expose] public section
 
 section
 

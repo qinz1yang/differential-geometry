@@ -1,15 +1,19 @@
-import Mathlib.Algebra.Category.Grp.Basic
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+module
+
+public import Mathlib.Algebra.Category.Grp.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.CubePathExtension
-import DifferentialGeometry.Topology.Homotopy.CubePrismDeformation
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubePathExtension
+public import DifferentialGeometry.Topology.Homotopy.CubePrismDeformation
+
+@[expose] public section
 
 noncomputable section
 

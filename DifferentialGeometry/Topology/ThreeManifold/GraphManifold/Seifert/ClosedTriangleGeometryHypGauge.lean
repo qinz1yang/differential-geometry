@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
-import DifferentialGeometry.Analysis.Complex.Cayley
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
+public import DifferentialGeometry.Analysis.Complex.Cayley
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+
+@[expose] public section
 
 set_option autoImplicit false
 

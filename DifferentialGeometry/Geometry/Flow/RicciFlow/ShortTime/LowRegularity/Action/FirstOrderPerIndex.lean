@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrderPerIndex
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.SecondOrderAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
+
+@[expose] public section
 
 noncomputable section
 

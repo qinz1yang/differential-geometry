@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Analysis.Calculus.NoCrossing
-import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Calculus.NoCrossing
+public import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

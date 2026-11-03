@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Geometry.Neck.ChartAxis
-import DifferentialGeometry.Geometry.Neck.InwardCurve
-import DifferentialGeometry.Geometry.Neck.LeastRicciField
-import DifferentialGeometry.Topology.Manifold.ProductChartGraph
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Neck.ChartAxis
+public import DifferentialGeometry.Geometry.Neck.InwardCurve
+public import DifferentialGeometry.Geometry.Neck.LeastRicciField
+public import DifferentialGeometry.Topology.Manifold.ProductChartGraph
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

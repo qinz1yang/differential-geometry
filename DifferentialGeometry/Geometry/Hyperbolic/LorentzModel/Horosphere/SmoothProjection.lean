@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,14 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.External.DeGiorgi.Poincare
-import DifferentialGeometry.External.DeGiorgi.BallExtension
-import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
-import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
+public import DifferentialGeometry.External.DeGiorgi.Poincare
+public import DifferentialGeometry.External.DeGiorgi.BallExtension
+public import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
+public import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+
+@[expose] public section
 
 /-!
 # Chapter 02: Sobolev-Poincare On The Unit Ball
@@ -40,7 +44,7 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 /-! ## Constants -/
 
 /-- Intermediate constant for the extension gradient bound. -/
-private noncomputable def C_extensionGrad (d : ℕ) (p : ℝ) : ℝ≥0∞ :=
+noncomputable def C_extensionGrad (d : ℕ) (p : ℝ) : ℝ≥0∞ :=
   1 + CUnitBallExtensionGrad d p * (ENNReal.ofReal (CPoincVal d) + 1)
 
 /-- The Sobolev-Poincare constant on the unit ball. -/

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.Conjugate
-import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold

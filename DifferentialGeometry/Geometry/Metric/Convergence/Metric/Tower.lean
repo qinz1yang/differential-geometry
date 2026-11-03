@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

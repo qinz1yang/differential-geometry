@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.Euclidean
-import DifferentialGeometry.Topology.Homology.Local.NeighborhoodReduced
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Euclidean
+public import DifferentialGeometry.Topology.Homology.Local.NeighborhoodReduced
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ universe u
 variable (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
   (x : E)
 
-private def puncturedTranslationHomeomorph : ({x}ᶜ : Set E) ≃ₜ ({0}ᶜ : Set E) :=
+def puncturedTranslationHomeomorph : ({x}ᶜ : Set E) ≃ₜ ({0}ᶜ : Set E) :=
   (Homeomorph.subRight x).subtype (fun y => by
     change y ≠ x ↔ y - x ≠ 0
     exact sub_ne_zero.symm)

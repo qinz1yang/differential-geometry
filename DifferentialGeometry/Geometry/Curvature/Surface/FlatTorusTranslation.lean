@@ -1,8 +1,46 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
+public import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
+public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
+public import Mathlib.Analysis.InnerProductSpace.OfNorm
+public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Convex.Uniform
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

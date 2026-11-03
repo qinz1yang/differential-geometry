@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCommutation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCommutation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
+
+@[expose] public section
 
 noncomputable section
 

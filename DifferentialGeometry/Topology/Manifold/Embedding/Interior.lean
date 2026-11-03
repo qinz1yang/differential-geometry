@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.Manifold.InteriorImage
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInteriorImage
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
+module
+
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.InteriorImage
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInteriorImage
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
+
+@[expose] public section
 
 noncomputable section
 

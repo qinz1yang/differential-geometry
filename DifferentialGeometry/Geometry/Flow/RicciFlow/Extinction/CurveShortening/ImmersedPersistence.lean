@@ -1,19 +1,20 @@
-import Mathlib.Algebra.Field.Periodic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistenceFrontier
-import DifferentialGeometry.Topology.Compactness.TimeInterval
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.VectorBundle.ZeroSection
-import DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
+module
+
+public import Mathlib.Algebra.Field.Periodic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistenceFrontier
+public import DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
+import all DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-open private isOpen_setOf_tangentBundle_snd_ne_zero from
-  DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
+open DifferentialGeometry.Geometry (isOpen_setOf_tangentBundle_snd_ne_zero)
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 

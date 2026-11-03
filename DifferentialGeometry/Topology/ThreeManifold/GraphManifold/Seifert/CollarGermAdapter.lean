@@ -1,7 +1,60 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Topology.Order.Interval
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -144,10 +197,16 @@ def shrinkHalfCollar (hδ : 0 < δ)
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
     ((halfShrink hδ).toPartialDiffeomorph.trans c) {p | p.2.1 0 < 1} isOpen_collarSource
 
-theorem shrinkHalfCollar_apply (hδ : 0 < δ)
+private theorem shrinkHalfCollar_apply_aux (hδ : 0 < δ)
     (c : PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞)
     (p : X × EuclideanHalfSpace 1) :
     shrinkHalfCollar hδ c p = c (p.1, halfSpaceScale hδ p.2) := rfl
+
+theorem shrinkHalfCollar_apply (hδ : 0 < δ)
+    (c : PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞)
+    (p : X × EuclideanHalfSpace 1) :
+    shrinkHalfCollar hδ c p = c (p.1, halfSpaceScale hδ p.2) :=
+  shrinkHalfCollar_apply_aux hδ c p
 
 theorem shrinkHalfCollar_source (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     {c : PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞}
@@ -184,9 +243,14 @@ def shrinkSignedCollar (hδ : 0 < δ) (c : PartialDiffeomorph signedCollarModel 
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
     ((signedShrink hδ).toPartialDiffeomorph.trans c) signedCollarSource DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
 
-theorem shrinkSignedCollar_apply (hδ : 0 < δ)
+private theorem shrinkSignedCollar_apply_aux (hδ : 0 < δ)
     (c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞) (p : Torus × ℝ) :
     shrinkSignedCollar hδ c p = c (p.1, δ * p.2) := rfl
+
+theorem shrinkSignedCollar_apply (hδ : 0 < δ)
+    (c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞) (p : Torus × ℝ) :
+    shrinkSignedCollar hδ c p = c (p.1, δ * p.2) :=
+  shrinkSignedCollar_apply_aux hδ c p
 
 theorem shrinkSignedCollar_source (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     {c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞}
@@ -221,9 +285,14 @@ def torusReparam (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞ :=
   (φ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)).toPartialDiffeomorph.trans c
 
-theorem torusReparam_apply (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
+private theorem torusReparam_apply_aux (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (c : PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞)
     (p : Torus × EuclideanHalfSpace 1) : torusReparam φ c p = c (φ p.1, p.2) := rfl
+
+theorem torusReparam_apply (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
+    (c : PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞)
+    (p : Torus × EuclideanHalfSpace 1) : torusReparam φ c p = c (φ p.1, p.2) :=
+  torusReparam_apply_aux φ c p
 
 theorem torusReparam_source (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     {c : PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞}
@@ -537,8 +606,12 @@ namespace BoundaryTori
 
 variable {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 
-theorem shrink_collar_apply (i : Fin n) (p : Torus × EuclideanHalfSpace 1) :
+private theorem shrink_collar_apply_aux (i : Fin n) (p : Torus × EuclideanHalfSpace 1) :
     (B.shrink hδ hδ1).collar i p = B.collar i (p.1, halfSpaceScale hδ p.2) := rfl
+
+theorem shrink_collar_apply (i : Fin n) (p : Torus × EuclideanHalfSpace 1) :
+    (B.shrink hδ hδ1).collar i p = B.collar i (p.1, halfSpaceScale hδ p.2) :=
+  shrink_collar_apply_aux B hδ hδ1 i p
 
 theorem shrink_torusMap (i : Fin n) : (B.shrink hδ hδ1).torusMap i = B.torusMap i := by
   funext t
@@ -576,7 +649,7 @@ theorem TorusPairing.mdifferentiableAt_matchedRight {C : CompactCarrier.{u}} (P 
     (((P.matching i).contMDiff.prodMap contMDiff_id).mdifferentiableAt (by simp)
       (x := (t, halfZero)))
 
-def TorusPairing.shrink {C : CompactCarrier.{u}} (P : TorusPairing C)
+@[reducible] def TorusPairing.shrink {C : CompactCarrier.{u}} (P : TorusPairing C)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) : TorusPairing C where
   count := P.count
   gluing := P.gluing
@@ -596,8 +669,26 @@ def TorusPairing.shrink {C : CompactCarrier.{u}} (P : TorusPairing C)
     change P.rightCollar i (t, halfSpaceScale hδ halfZero) = _
     rw [halfSpaceScale_halfZero]
     exact P.right_zero i t
-  reversing i := reversesBoundaryOrientation_comp (P.reversing i) (halfShrink hδ) id
-    (halfShrink_zero hδ) (P.mdifferentiableAt_leftCollar i) (P.mdifferentiableAt_matchedRight i)
+  reversing i := by
+    have hl : (↑(shrinkHalfCollar hδ (P.leftCollar i)).toPartialEquiv :
+        Torus × EuclideanHalfSpace 1 → C.Carrier) =
+        P.leftCollar i ∘ halfShrink (IX := torusModel) hδ := by
+      funext p
+      rw [Function.comp_apply, shrinkHalfCollar_apply, halfShrink_apply]
+    have hr : (fun p : Torus × EuclideanHalfSpace 1 =>
+        (↑(shrinkHalfCollar hδ (P.rightCollar i)).toPartialEquiv :
+          Torus × EuclideanHalfSpace 1 → C.Carrier) ((P.matching i) p.1, p.2)) =
+        (fun p : Torus × EuclideanHalfSpace 1 =>
+          (↑(P.rightCollar i).toPartialEquiv : Torus × EuclideanHalfSpace 1 → C.Carrier)
+            ((P.matching i) p.1, p.2)) ∘
+          halfShrink (IX := torusModel) hδ := by
+      funext p
+      rw [Function.comp_apply, shrinkHalfCollar_apply, halfShrink_apply]
+    have h := reversesBoundaryOrientation_comp (P.reversing i)
+      (halfShrink (IX := torusModel) hδ) id
+      (halfShrink_zero hδ) (P.mdifferentiableAt_leftCollar i)
+      (P.mdifferentiableAt_matchedRight i)
+    rwa [← hl, ← hr] at h
 
 theorem TorusPairing.shrink_matching {C : CompactCarrier.{u}}
     (P : TorusPairing C) (hδ : 0 < δ) (hδ1 : δ ≤ 1) : (P.shrink hδ hδ1).matching = P.matching :=
@@ -611,13 +702,21 @@ def BoundaryTori.reparam {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C 
     (φ : Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)) : BoundaryTori C n where
   collar i := torusReparam (φ i) (B.collar i)
   source_eq i := torusReparam_source (φ i) (B.source_eq i)
-  boundary_zero i t := B.boundary_zero i (φ i t)
+  boundary_zero i t := by
+    rw [torusReparam_apply]
+    exact B.boundary_zero i (φ i t)
   disjoint _ _ hij := (B.disjoint hij).mono (torusReparam_target_subset _ _)
     (torusReparam_target_subset _ _)
 
-theorem BoundaryTori.reparam_torusMap {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n)
+private theorem BoundaryTori.reparam_torusMap_aux {C : CompactCarrier.{u}} {n : ℕ}
+    (B : BoundaryTori C n)
     (φ : Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)) (i : Fin n) :
     (B.reparam φ).torusMap i = B.torusMap i ∘ φ i := rfl
+
+theorem BoundaryTori.reparam_torusMap {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n)
+    (φ : Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)) (i : Fin n) :
+    (B.reparam φ).torusMap i = B.torusMap i ∘ φ i :=
+  BoundaryTori.reparam_torusMap_aux B φ i
 
 theorem BoundaryTori.reparam_image {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n)
     (φ : Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)) : (B.reparam φ).image = B.image := by
@@ -626,7 +725,7 @@ theorem BoundaryTori.reparam_image {C : CompactCarrier.{u}} {n : ℕ} (B : Bound
   rw [B.reparam_torusMap φ i]
   exact (φ i).surjective.range_comp _
 
-def TorusPairing.reparam {C : CompactCarrier.{u}} (P : TorusPairing C)
+@[reducible] def TorusPairing.reparam {C : CompactCarrier.{u}} (P : TorusPairing C)
     (ψL ψR : Fin P.count → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)) : TorusPairing C where
   count := P.count
   gluing := P.gluing
@@ -642,8 +741,12 @@ def TorusPairing.reparam {C : CompactCarrier.{u}} (P : TorusPairing C)
   rightCollar k := torusReparam (ψR k) (P.rightCollar k)
   left_source k := torusReparam_source (ψL k) (P.left_source k)
   right_source k := torusReparam_source (ψR k) (P.right_source k)
-  left_zero k t := P.left_zero k (ψL k t)
-  right_zero k t := P.right_zero k (ψR k t)
+  left_zero k t := by
+    rw [torusReparam_apply, Homeomorph.trans_apply]
+    exact P.left_zero k (ψL k t)
+  right_zero k t := by
+    rw [torusReparam_apply, Homeomorph.trans_apply]
+    exact P.right_zero k (ψR k t)
   reversing k := by
     have hfun : (fun p : Torus × EuclideanHalfSpace 1 => P.rightCollar k
         (ψR k ((ψR k).symm (P.matching k (ψL k p.1))), p.2)) =
@@ -677,7 +780,7 @@ namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}}
 
-def shrink (T : TorusPresentation W) (hδ : 0 < δ) (hδ1 : δ ≤ 1) : TorusPresentation W where
+@[reducible] def shrink (T : TorusPresentation W) (hδ : 0 < δ) (hδ1 : δ ≤ 1) : TorusPresentation W where
   cutCarrier := T.cutCarrier
   components := T.components
   pairing := T.pairing.shrink hδ hδ1
@@ -723,7 +826,9 @@ def shrink (T : TorusPresentation W) (hδ : 0 < δ) (hδ1 : δ ≤ 1) : TorusPre
   seam_interior i := (shrinkSignedCollar_target_subset hδ _).trans (T.seam_interior i)
   seam_disjoint _ _ hij := (T.seam_disjoint hij).mono (shrinkSignedCollar_target_subset hδ _)
     (shrinkSignedCollar_target_subset hδ _)
-  marked_collar i p hp := T.marked_collar i _ (halfSpaceScale_mem hδ hδ1 hp)
+  marked_collar i p hp := by
+    rw [BoundaryTori.shrink_collar_apply, BoundaryTori.shrink_collar_apply]
+    exact T.marked_collar i _ (halfSpaceScale_mem hδ hδ1 hp)
   external_seam_disjoint i j := (T.external_seam_disjoint i j).mono
     (shrinkHalfCollar_target_subset hδ _) (shrinkSignedCollar_target_subset hδ _)
   leftPiece := T.leftPiece
@@ -799,18 +904,36 @@ def shrinkPiece (T : TorusPresentation W) (i : Fin T.components.count) {k : ℕ}
     (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hcollar : ∀ j p, p ∈ halfCollarSource → p.2.val 0 < δ →
       T.pieceCollar i (port j) p = Θ (B.collar j (p.1.1, p.2), p.1.2)) :
-    ProductFibredPiece (T.shrink hδ hδ1) i k where
-  base := B.shrink hδ hδ1
-  port := port.trans (Equiv.subtypeEquivRight fun s => by
-    rw [shrink_sidePiece]
-    exact Iff.rfl)
-  trivialization := Θ
-  collar_eq j p hp := Subtype.ext
-    ((TorusPresentation.pieceCollar_apply _ _ _ hp).trans
-      ((congrArg (fun c => c p) (shrink_sideCollar T hδ hδ1 (port j).val)).trans
-        ((TorusPresentation.pieceCollar_apply T i (port j)
-          (halfSpaceScale_mem hδ hδ1 hp)).symm.trans (congrArg Subtype.val
-            (hcollar j _ (halfSpaceScale_mem hδ hδ1 hp) (halfSpaceScale_lt hδ hp))))))
+    ProductFibredPiece (T.shrink hδ hδ1) i k := by
+  let i' : Fin (T.shrink hδ hδ1).components.count := i
+  let port' : Fin k ≃ (T.shrink hδ hδ1).OwnedSide i' :=
+    port.trans (Equiv.subtypeEquivRight
+      (p := fun s : T.Side => T.sidePiece s = i)
+      (q := fun s : T.Side => (T.shrink hδ hδ1).sidePiece s = i)
+      (fun s => by
+        rw [shrink_sidePiece]))
+  have hstruct : ProductFibredPiece (T.shrink hδ hδ1) i' k := by
+    refine { base := B.shrink hδ hδ1, port := port', trivialization := Θ, collar_eq := ?_ }
+    intro j p hp
+    apply Subtype.ext
+    have hpiece : (((T.shrink hδ hδ1).pieceCollar i' (port' j) p :
+        (T.shrink hδ hδ1).components.piece i') : T.cutCarrier.Carrier) =
+        ((T.shrink hδ hδ1).sideCollar (port' j).val p) :=
+      TorusPresentation.pieceCollar_apply (T.shrink hδ hδ1) i' (port' j) hp
+    rw [hpiece]
+    rw [shrink_sideCollar]
+    rw [shrinkHalfCollar_apply]
+    rw [show (port' j).val = (port j).val from rfl]
+    rw [← TorusPresentation.pieceCollar_apply T i (port j)
+      (p := (p.1, halfSpaceScale hδ p.2)) (halfSpaceScale_mem hδ hδ1 hp)]
+    rw [show (B.shrink hδ hδ1).collar j (p.1.1, p.2) =
+        B.collar j (p.1.1, halfSpaceScale hδ p.2) from by
+      change shrinkHalfCollar hδ (B.collar j) (p.1.1, p.2) = _
+      rw [shrinkHalfCollar_apply]]
+    exact congrArg Subtype.val (hcollar j (p.1, halfSpaceScale hδ p.2)
+      (halfSpaceScale_mem hδ hδ1 hp) (halfSpaceScale_lt hδ hp))
+  exact hstruct
+
 
 def recollar (T : TorusPresentation W) (kind : Fin T.components.count → ℕ)
     (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)) (base : ∀ i, PlanarBase.{u} (kind i))
@@ -924,10 +1047,16 @@ def trivCollar (b : PartialDiffeomorph circleCollarModel (SurfaceModel.model S.k
     ((DifferentialGeometry.Topology.PartialDiffeomorph.prod b
       (Diffeomorph.refl (𝓡 1) Circle ∞).toPartialDiffeomorph).trans Θ.toPartialDiffeomorph)
 
-theorem trivCollar_apply (b : PartialDiffeomorph circleCollarModel
+private theorem trivCollar_apply_aux (b : PartialDiffeomorph circleCollarModel
       (SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
     (Θ : (S.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N)
     (p : Torus × EuclideanHalfSpace 1) : trivCollar b Θ p = Θ (b (p.1.1, p.2), p.1.2) := rfl
+
+theorem trivCollar_apply (b : PartialDiffeomorph circleCollarModel
+      (SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
+    (Θ : (S.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N)
+    (p : Torus × EuclideanHalfSpace 1) : trivCollar b Θ p = Θ (b (p.1.1, p.2), p.1.2) :=
+  trivCollar_apply_aux b Θ p
 
 theorem trivCollar_source {b : PartialDiffeomorph circleCollarModel
       (SurfaceModel.model S.kind) (Circle × EuclideanHalfSpace 1) S.Carrier ∞}
@@ -1003,10 +1132,16 @@ variable (T : TorusPresentation W) (i : Fin T.components.count) {k : ℕ} (B : P
   (h₀ : ∀ j (t : Torus), T.pieceCollar i (port j) (ψ j t, halfZero) =
     Θ (B.collar j (t.1, halfZero), t.2))
 
-theorem trivBoundaryTori_collar_apply (r : Fin (Fintype.card (T.OwnedSide i)))
+private theorem trivBoundaryTori_collar_apply_aux (r : Fin (Fintype.card (T.OwnedSide i)))
     (p : Torus × EuclideanHalfSpace 1) :
     (T.trivBoundaryTori i B port ψ Θ h₀).collar r p =
       Θ (B.collar (port.symm ((Fintype.equivFin _).symm r)) (p.1.1, p.2), p.1.2) := rfl
+
+theorem trivBoundaryTori_collar_apply (r : Fin (Fintype.card (T.OwnedSide i)))
+    (p : Torus × EuclideanHalfSpace 1) :
+    (T.trivBoundaryTori i B port ψ Θ h₀).collar r p =
+      Θ (B.collar (port.symm ((Fintype.equivFin _).symm r)) (p.1.1, p.2), p.1.2) :=
+  trivBoundaryTori_collar_apply_aux T i B port ψ Θ h₀ r p
 
 theorem trivBoundaryTori_collar_zero (r : Fin (Fintype.card (T.OwnedSide i))) (t : Torus) :
     (T.trivBoundaryTori i B port ψ Θ h₀).collar r (t, halfZero) =
@@ -1179,18 +1314,32 @@ def reparam (T : TorusPresentation W) (ψ : T.Side → (Torus ≃ₘ⟮torusMode
   interior_map := T.interior_map
   seam k := signedReparam (ψ (.inl k)) (T.seam k)
   seam_source k := signedReparam_source _ (T.seam_source k)
-  seam_zero k t := T.seam_zero k (ψ (.inl k) t)
+  seam_zero k t := by
+    change T.seam (k : Fin T.pairing.count) ((ψ (.inl k)) t, 0) =
+      T.reconstruction (T.pairing.quotientMap
+        (T.pairing.leftParam (k : Fin T.pairing.count) ((ψ (.inl k)) t)))
+    rw [T.seam_zero]
   seam_positive k t s hs h1 := by
     change T.seam k (ψ (.inl k) t, s) = T.reconstruction (T.pairing.quotientMap
       (T.pairing.rightCollar k (ψ (.inr (.inl k)) ((ψ (.inr (.inl k))).symm
         (T.pairing.matching k (ψ (.inl k) t))), halfSpacePoint s hs)))
     rw [Diffeomorph.apply_symm_apply]
     exact T.seam_positive k _ s hs h1
-  seam_negative k t s hs h1 := T.seam_negative k (ψ (.inl k) t) s hs h1
+  seam_negative k t s hs h1 := by
+    change T.seam (k : Fin T.pairing.count) ((ψ (.inl k)) t, s) =
+      T.reconstruction (T.pairing.quotientMap
+        ((T.pairing.leftCollar (k : Fin T.pairing.count))
+          ((ψ (.inl k)) t, halfSpacePoint (-s) (neg_nonneg.mpr hs))))
+    rw [T.seam_negative k ((ψ (.inl k)) t) s hs h1]
   seam_interior k := (signedReparam_target_subset _ _).trans (T.seam_interior k)
   seam_disjoint _ _ hij := (T.seam_disjoint hij).mono (signedReparam_target_subset _ _)
     (signedReparam_target_subset _ _)
-  marked_collar i p hp := T.marked_collar i _ hp
+  marked_collar i p hp := by
+    change T.reconstruction (T.pairing.quotientMap
+        ((torusReparam (ψ (.inr (.inr i))) (T.cutExternal.collar i)) p)) =
+      (torusReparam (ψ (.inr (.inr i))) (T.external.collar i)) p
+    rw [torusReparam_apply, torusReparam_apply]
+    exact T.marked_collar i _ hp
   external_seam_disjoint i j := (T.external_seam_disjoint i j).mono
     (torusReparam_target_subset _ _) (signedReparam_target_subset _ _)
   leftPiece := T.leftPiece
@@ -1211,9 +1360,14 @@ theorem reparam_matching (k : Fin T.pairing.count) : (T.reparam ψ).pairing.matc
 
 theorem reparam_externalCount : (T.reparam ψ).externalCount = T.externalCount := rfl
 
-theorem reparam_external_collar_apply (i : Fin T.externalCount)
+private theorem reparam_external_collar_apply_aux (i : Fin T.externalCount)
     (p : Torus × EuclideanHalfSpace 1) :
     (T.reparam ψ).external.collar i p = T.external.collar i (ψ (.inr (.inr i)) p.1, p.2) := rfl
+
+theorem reparam_external_collar_apply (i : Fin T.externalCount)
+    (p : Torus × EuclideanHalfSpace 1) :
+    (T.reparam ψ).external.collar i p = T.external.collar i (ψ (.inr (.inr i)) p.1, p.2) :=
+  reparam_external_collar_apply_aux T ψ i p
 
 theorem reparam_sideCollar :
     ∀ s : T.Side, (T.reparam ψ).sideCollar s = torusReparam (ψ s) (T.sideCollar s)
@@ -1246,12 +1400,21 @@ def recollarReparam (kind : Fin T.components.count → ℕ)
         triv i ((base i).collar j (p.1.1, p.2), p.1.2)) :
     ElementaryPresentation W :=
   (T.reparam ψ).recollar kind hkind base (fun i => (port i).trans (T.reparamOwnedSide ψ i)) triv
-    hδ hδ1 fun i j p hp hlt => Subtype.ext
-      ((TorusPresentation.pieceCollar_apply _ _ _ hp).trans
-        ((congrArg (fun c => c p) (reparam_sideCollar T ψ (port i j).val)).trans
-          ((TorusPresentation.pieceCollar_apply T i (port i j)
-            (p := (ψ (port i j).val p.1, p.2)) hp).symm.trans
-              (congrArg Subtype.val (hcollar i j p hp hlt)))))
+    hδ hδ1 fun i j p hp hlt => by
+      apply Subtype.ext
+      have hpiece : (((T.reparam ψ).pieceCollar i
+          ((port i).trans (T.reparamOwnedSide ψ i) j) p :
+            (T.reparam ψ).components.piece i) : (T.reparam ψ).cutCarrier.Carrier) =
+          ((T.reparam ψ).sideCollar
+            (((port i).trans (T.reparamOwnedSide ψ i) j).val) p) :=
+        TorusPresentation.pieceCollar_apply (T.reparam ψ) i _ hp
+      rw [hpiece]
+      change ((T.reparam ψ).sideCollar ((port i j).val) p : T.cutCarrier.Carrier) = _
+      rw [reparam_sideCollar]
+      rw [torusReparam_apply]
+      rw [← TorusPresentation.pieceCollar_apply T i (port i j)
+        (p := (ψ (port i j).val p.1, p.2)) hp]
+      exact congrArg Subtype.val (hcollar i j p hp hlt)
 
 theorem recollarReparam_toTorus (kind : Fin T.components.count → ℕ)
     (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)) (base : ∀ i, PlanarBase.{u} (kind i))

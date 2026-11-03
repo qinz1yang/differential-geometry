@@ -1,11 +1,12 @@
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.PathLifting
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Exponential.RadialPath
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
-import DifferentialGeometry.Topology.Covering.FiberMonotonicity
+module
+
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Topology.Covering.FiberMonotonicity
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+
+@[expose] public section
 
 noncomputable section
 

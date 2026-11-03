@@ -1,19 +1,23 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
-import DifferentialGeometry.Topology.Double.PositiveTransition
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
+public import DifferentialGeometry.Topology.Double.PositiveTransition
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +28,7 @@ open scoped ContDiff Topology Manifold
 
 namespace DifferentialGeometry.Topology.Collar
 
-private def prodSwapPartialDiffeomorph {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] :
+def prodSwapPartialDiffeomorph {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] :
     PartialDiffeomorph (𝓘(ℝ, F).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × F) (F × ℝ)
       (ℝ × F) ∞ where
   toFun := Prod.swap
@@ -54,7 +58,7 @@ private def prodSwapPartialDiffeomorph {F : Type*} [NormedAddCommGroup F] [Norme
     · rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
       exact contMDiff_fst.contMDiffOn
 
-private def partialDiffeomorphOfOpenPartialHomeomorph
+def partialDiffeomorphOfOpenPartialHomeomorph
     {E₁ H₁ M₁ E₂ H₂ M₂ : Type*}
     [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [TopologicalSpace H₁]
     [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
@@ -128,7 +132,7 @@ variable {M E H F G : Type*}
     {z | |doubleHeight B r hr z| < a}}
   {b : B}
 
-private def seamPartialDiffeomorph
+def seamPartialDiffeomorph
     (r : C(M, ℝ)) (hr : ∀ b : B, r b.val = 0)
     (hz : ∀ x, r x = 0 → x ∈ B) (hn : ∀ x, 0 ≤ r x)
     (c : C(B × Icc (0 : ℝ) a, M))
@@ -145,7 +149,7 @@ private def seamPartialDiffeomorph
     (by rw [doubleSeamPatch_source]; exact hseam)
     (by rw [doubleSeamPatch_target]; exact hseamsymm)
 
-private def chartPairPartialDiffeomorph (b : B) :
+def chartPairPartialDiffeomorph (b : B) :
     PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, F).prod 𝓘(ℝ, ℝ)) (B × ℝ)
       (F × ℝ) ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.prod

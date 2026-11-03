@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
-import DifferentialGeometry.Geometry.Metric.ConeAnnulus
-import DifferentialGeometry.Topology.MetricSpace.ContinuousDistance
-import DifferentialGeometry.Geometry.Metric.ConeDistanceTriangle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
+public import DifferentialGeometry.Geometry.Metric.ConeAnnulus
+public import DifferentialGeometry.Topology.MetricSpace.ContinuousDistance
+public import DifferentialGeometry.Geometry.Metric.ConeDistanceTriangle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -28,7 +32,7 @@ private theorem coneDistance_triangle_of_approximation
   dsimp only
   exact Metric.coneDistance_triangle ha.le hb.le hc.le
 
-private theorem coneDistance_triangle_on_completed_directions
+theorem coneDistance_triangle_on_completed_directions
     (C : PuncturedConeApproximation q r) {a b c : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     let _ := C.angles.metricSpace

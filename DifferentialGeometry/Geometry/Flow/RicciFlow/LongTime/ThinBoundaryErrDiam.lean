@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridge
-import DifferentialGeometry.Geometry.Collapse.ThinBoundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
-import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelDiam
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridge
+public import DifferentialGeometry.Geometry.Collapse.ThinBoundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
+public import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelDiam
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

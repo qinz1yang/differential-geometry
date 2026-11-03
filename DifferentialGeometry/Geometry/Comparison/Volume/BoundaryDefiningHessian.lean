@@ -1,8 +1,12 @@
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianCorrection
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianCorrection
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
+
+@[expose] public section
 
 set_option autoImplicit false
 

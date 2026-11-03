@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.OrthonormalComponents
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.OrthonormalComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

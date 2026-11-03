@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.ArzelaAscoli
-import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
-import DifferentialGeometry.Analysis.Integration.Jensen
-import DifferentialGeometry.Analysis.Integration.Lp.Convergence
-import DifferentialGeometry.Analysis.Integration.Lp.FrechetKolmogorov
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Convergence
+public import DifferentialGeometry.Analysis.Integration.Lp.FrechetKolmogorov
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 noncomputable section
 

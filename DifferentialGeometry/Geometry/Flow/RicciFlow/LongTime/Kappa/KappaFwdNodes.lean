@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

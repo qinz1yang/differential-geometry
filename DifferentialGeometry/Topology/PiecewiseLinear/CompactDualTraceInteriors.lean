@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTetraBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraceIncidence
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTetraBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraceIncidence
+
+@[expose] public section
 
 open Set Topology
 

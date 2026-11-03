@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

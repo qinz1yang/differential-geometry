@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
-import DifferentialGeometry.Topology.LocalDegree.SphereDegree
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
+public import DifferentialGeometry.Topology.LocalDegree.SphereDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Metric Set
@@ -17,7 +21,7 @@ theorem euclideanSphereDegree_sphereMap_eq
       euclideanSphereDegree (sphereMap f x R hf hz r₁) :=
   euclideanSphereDegree_eq_of_homotopy (sphereMapHomotopy f x R hf hz r₀ r₁)
 
-private def radiusSphereMap
+def Euclidean.radiusSphereMap
     {f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {x : EuclideanSpace ℝ (Fin (d + 1))} {R : ℝ} (h : IsolatingRadius f x R) :
     C(EuclideanSphere d, EuclideanSphere d) :=
@@ -27,24 +31,24 @@ private theorem radius_degree_eq
     {f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {x : EuclideanSpace ℝ (Fin (d + 1))} {R S : ℝ}
     (hR : IsolatingRadius f x R) (hS : IsolatingRadius f x S) :
-    euclideanSphereDegree (radiusSphereMap hR) = euclideanSphereDegree (radiusSphereMap hS) := by
+    euclideanSphereDegree (Euclidean.radiusSphereMap hR) = euclideanSphereDegree (Euclidean.radiusSphereMap hS) := by
   let r : ℝ := min R S
   have hr : 0 < r := lt_min hR.pos hS.pos
   have hrR : r ≤ R := min_le_left _ _
   have hrS : r ≤ S := min_le_right _ _
   calc
-    euclideanSphereDegree (radiusSphereMap hR) =
+    euclideanSphereDegree (Euclidean.radiusSphereMap hR) =
         euclideanSphereDegree (sphereMap f x R hR.continuousOn hR.nonzero ⟨r, hr, hrR⟩) :=
       euclideanSphereDegree_sphereMap_eq _ _ _ _ _ _ _
     _ = euclideanSphereDegree (sphereMap f x S hS.continuousOn hS.nonzero ⟨r, hr, hrS⟩) := by
       congr 1
-    _ = euclideanSphereDegree (radiusSphereMap hS) :=
+    _ = euclideanSphereDegree (Euclidean.radiusSphereMap hS) :=
       euclideanSphereDegree_sphereMap_eq _ _ _ _ _ _ _
 
 def euclideanLocalDegree
     (f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))
     (x : EuclideanSpace ℝ (Fin (d + 1))) (h : isolatedZero f x) : ℤ :=
-  euclideanSphereDegree (radiusSphereMap h.choose_spec)
+  euclideanSphereDegree (Euclidean.radiusSphereMap h.choose_spec)
 
 theorem euclideanLocalDegree_eq_sphereDegree
     {f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}

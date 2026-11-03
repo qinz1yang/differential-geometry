@@ -1,9 +1,15 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
-import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
-import DifferentialGeometry.Geometry.Thurston.CyclicCovector
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
+public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
+public import DifferentialGeometry.Geometry.Thurston.CyclicCovector
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 

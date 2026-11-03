@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTensorEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeDual
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTensorEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeDual
+import all Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 noncomputable section
 

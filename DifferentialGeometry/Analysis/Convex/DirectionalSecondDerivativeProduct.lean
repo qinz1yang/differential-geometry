@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Convex.DirectionalLocalIntegrability
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Convex.DirectionalLocalIntegrability
+
+@[expose] public section
 
 noncomputable section
 

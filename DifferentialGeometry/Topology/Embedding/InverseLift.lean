@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Topology.Embedding.Lift
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Topology.Embedding.Lift
+
+@[expose] public section
 
 set_option autoImplicit false
 

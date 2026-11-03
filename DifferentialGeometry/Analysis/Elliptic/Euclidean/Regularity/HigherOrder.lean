@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Differentiation
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SecondOrder
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Restriction
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Differentiation
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SecondOrder
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Restriction
+
+@[expose] public section
 
 noncomputable section
 

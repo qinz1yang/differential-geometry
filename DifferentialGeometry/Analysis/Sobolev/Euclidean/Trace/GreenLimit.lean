@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Integration.Integral.LipschitzGreen
-import DifferentialGeometry.Analysis.Integration.L2Convergence
+module
+
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzGreen
+public import DifferentialGeometry.Analysis.Integration.L2Convergence
+
+@[expose] public section
 
 noncomputable section
 

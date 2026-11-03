@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+
+@[expose] public section
 
 set_option autoImplicit false
 

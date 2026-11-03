@@ -2,13 +2,17 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Topology.Algebra.Star.Unitary
-import DifferentialGeometry.Analysis.NormedRing.CommutatorContraction
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
-import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import DifferentialGeometry.Analysis.NormedRing.CommutatorContraction
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
+public import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
+
+@[expose] public section
 
 noncomputable section
 

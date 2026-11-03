@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

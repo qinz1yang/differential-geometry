@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCutBaseDomain
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwoKernels
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeCutBaseDomain
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwoKernels
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
-import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
+public import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

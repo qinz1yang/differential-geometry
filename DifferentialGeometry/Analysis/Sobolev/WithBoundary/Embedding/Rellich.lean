@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
-import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
-import DifferentialGeometry.Topology.Sequences.Diagonal
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
+public import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+public import DifferentialGeometry.Topology.Sequences.Diagonal
+import all DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BoundaryIsotopy
-import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopy
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
+
+@[expose] public section
 
 noncomputable section
 

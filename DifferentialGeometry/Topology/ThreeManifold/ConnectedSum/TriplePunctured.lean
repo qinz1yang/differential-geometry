@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,10 +12,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.BallChart
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev TriplePunctured.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev TriplePunctured.S2 := Metric.sphere (0 : TriplePunctured.E3) 1
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] (e c d : BallChart 3 (𝓡 3) M)
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace TriplePunctured.E3 M] (e c d : BallChart 3 (𝓡 3) M)
 
 abbrev TriplePunctured := {x : M // x ∉ e.chart '' Metric.ball 0 1 ∧
   x ∉ c.chart '' Metric.ball 0 1 ∧ x ∉ d.chart '' Metric.ball 0 1}
@@ -52,15 +56,15 @@ variable (hec : Disjoint (e.chart '' Metric.closedBall 0 2) (c.chart '' Metric.c
   (hed : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
 
-def tripleBoundaryFirst (z : S2) : e.TriplePunctured c d :=
+def tripleBoundaryFirst (z : TriplePunctured.S2) : e.TriplePunctured c d :=
   ⟨e.chart z, (e.boundaryMap z).property, chart_sphere_not_mem_other_ball e c hec z,
     chart_sphere_not_mem_other_ball e d hed z⟩
 
-def tripleBoundarySecond (z : S2) : e.TriplePunctured c d :=
+def tripleBoundarySecond (z : TriplePunctured.S2) : e.TriplePunctured c d :=
   ⟨c.chart z, chart_sphere_not_mem_other_ball c e hec.symm z, (c.boundaryMap z).property,
     chart_sphere_not_mem_other_ball c d hcd z⟩
 
-def tripleBoundaryThird (z : S2) : e.TriplePunctured c d :=
+def tripleBoundaryThird (z : TriplePunctured.S2) : e.TriplePunctured c d :=
   ⟨d.chart z, chart_sphere_not_mem_other_ball d e hed.symm z,
     chart_sphere_not_mem_other_ball d c hcd.symm z, (d.boundaryMap z).property⟩
 
@@ -76,13 +80,13 @@ theorem continuous_tripleBoundaryThird : Continuous (tripleBoundaryThird e c d h
   (d.chart.contMDiffOn_toFun.continuousOn.comp_continuous continuous_subtype_val
     (fun z => d.sphere_subset_source z.property)).subtype_mk _
 
-theorem tripleToFirst_boundaryFirst (z : S2) :
+theorem tripleToFirst_boundaryFirst (z : TriplePunctured.S2) :
     tripleToFirst e c d (tripleBoundaryFirst e c d hec hed z) = e.boundaryMap z := rfl
 
-theorem tripleToPair_boundarySecond (z : S2) :
+theorem tripleToPair_boundarySecond (z : TriplePunctured.S2) :
     tripleToPair e c d (tripleBoundarySecond e c d hec hcd z) = c.firstBoundaryMap d hcd z := rfl
 
-theorem tripleToPair_boundaryThird (z : S2) :
+theorem tripleToPair_boundaryThird (z : TriplePunctured.S2) :
     tripleToPair e c d (tripleBoundaryThird e c d hed hcd z) = c.secondBoundaryMap d hcd z := rfl
 
 end DifferentialGeometry.Topology.BallChart

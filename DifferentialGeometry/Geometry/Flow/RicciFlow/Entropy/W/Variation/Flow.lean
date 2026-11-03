@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
+public import DifferentialGeometry.Geometry.Metric.Variation.GradientNorm
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -34,7 +37,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance Flow.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [SigmaCompactSpace M] in
 theorem revGram_smooth
@@ -99,7 +102,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance instCompleteSpaceFlow : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [SigmaCompactSpace M] in
 theorem revTrace_eq
@@ -181,7 +184,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance instCompleteSpaceFlow2 : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [SigmaCompactSpace M] in
 theorem revScalar_time

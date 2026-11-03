@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,7 +17,7 @@ variable {d : ℕ} {Z : Type*} [MeasurableSpace Z] {μ : Measure Z} [SFinite μ]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "ν" => μ.prod (volume : Measure E)
 
-private local instance : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
+local instance DifferenceQuotientProductCutoff.instMeasurableSpaceEuclideanSpaceRealFin_differentialGeometry : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
 
 private theorem memLp_spatial_diffQuot {w : Z × E → ℝ} (hw : MemLp w 2 ν)
     (k : Fin d) (h : ℝ) :

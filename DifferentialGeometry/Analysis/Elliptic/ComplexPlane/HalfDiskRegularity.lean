@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryRegularity
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryRegularity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Metric InnerProductSpace

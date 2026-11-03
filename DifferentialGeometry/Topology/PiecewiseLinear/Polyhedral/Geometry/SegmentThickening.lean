@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

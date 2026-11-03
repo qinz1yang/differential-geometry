@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InteriorSublevel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseBundleApplications
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InteriorSublevel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseBundleApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

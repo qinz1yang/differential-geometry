@@ -1,8 +1,12 @@
-import Mathlib.Topology.Defs.Induced
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Handle.Defs
+module
+
+public import Mathlib.Topology.Defs.Induced
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Handle.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 

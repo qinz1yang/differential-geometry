@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Boundary.Distance
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Distance
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Distance
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Distance
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

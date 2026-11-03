@@ -1,6 +1,34 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -239,17 +267,17 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
   (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance retainedNormalizationTopology : TopologicalSpace F.M := F.topology
-private local instance retainedNormalizationCharted : ChartedSpace H F.M := F.charted
-private local instance retainedNormalizationSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance retainedNormalizationC1 : IsManifold I 1 F.M :=
+local instance retainedNormalizationTopology : TopologicalSpace F.M := F.topology
+local instance retainedNormalizationCharted : ChartedSpace H F.M := F.charted
+local instance retainedNormalizationSmooth : IsManifold I ∞ F.M := F.smooth
+local instance retainedNormalizationC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance retainedNormalizationSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance retainedNormalizationT2 : T2Space F.M := F.t2
+local instance retainedNormalizationT2 : T2Space F.M := F.t2
 private local instance retainedNormalizationTangentT2 : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
-private local instance retainedEventComplete : CompleteSpace E :=
+local instance retainedEventComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 theorem isAncientKappaSolution_curvatureNormalizedFlow_of_rmNormSq_ne_zero

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPinching
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPinching
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

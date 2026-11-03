@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalLocal
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalLocal
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Topology.ContinuousMap.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 

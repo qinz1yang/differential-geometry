@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainInhabitant
-import DifferentialGeometry.Geometry.Fibration.StageChainRowReordered
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainInhabitant
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowReordered
+public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

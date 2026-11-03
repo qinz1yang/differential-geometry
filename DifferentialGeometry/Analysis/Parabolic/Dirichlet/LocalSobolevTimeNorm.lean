@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+
+@[expose] public section
 
 noncomputable section
 

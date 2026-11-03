@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
+module
+
+public import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private noncomputable def moduleCatIsoAddEquivOfIso {A B : ModuleCat.{u} ℤ} (e : A ≅ B) :
+noncomputable def moduleCatIsoAddEquivOfIso {A B : ModuleCat.{u} ℤ} (e : A ≅ B) :
     A ≃+ B where
   toFun := fun x => e.hom x
   invFun := fun y => e.inv y

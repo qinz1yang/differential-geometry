@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCompatibility
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapPatchCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCompatibility
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapPatchCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

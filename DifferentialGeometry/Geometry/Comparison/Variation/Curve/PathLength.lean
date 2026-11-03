@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
+
+@[expose] public section
 
 noncomputable section
 

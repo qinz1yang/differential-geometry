@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskTraceDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialGenerator
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskTraceDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialGenerator
+
+@[expose] public section
 
 open Set Topology
 

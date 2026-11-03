@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridian
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridianBarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostSubdisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridian
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridianBarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostSubdisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+
+@[expose] public section
 
 open Set
 

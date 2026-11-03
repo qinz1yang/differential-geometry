@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.VolumeInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsDefect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCompactness
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.VolumeInjectivity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsDefect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

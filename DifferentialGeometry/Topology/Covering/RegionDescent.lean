@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Topology.Covering.DeckGroup
+module
+
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+
+@[expose] public section
 
 section
 

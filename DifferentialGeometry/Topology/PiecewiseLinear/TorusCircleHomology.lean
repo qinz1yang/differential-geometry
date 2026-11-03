@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
+
+@[expose] public section
 
 open Set Topology
 

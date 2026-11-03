@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Curve
-import DifferentialGeometry.External.Schoenflies.Concatenate
-import DifferentialGeometry.External.Schoenflies.Topology
+module
+
+public import DifferentialGeometry.External.Schoenflies.Curve
+public import DifferentialGeometry.External.Schoenflies.Concatenate
+public import DifferentialGeometry.External.Schoenflies.Topology
+
+@[expose] public section
 
 /-!
 # Separating curves, absorption, and the two cells of a crosscut

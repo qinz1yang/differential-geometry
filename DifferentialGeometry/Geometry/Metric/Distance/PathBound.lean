@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import Mathlib.Topology.Order.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

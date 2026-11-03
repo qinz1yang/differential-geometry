@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Analysis.TimeInterval
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+@[expose] public section
 
 noncomputable section
 

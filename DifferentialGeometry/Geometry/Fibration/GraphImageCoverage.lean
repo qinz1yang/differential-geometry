@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
+module
+
+public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
+
+@[expose] public section
 
 set_option autoImplicit false
 

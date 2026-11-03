@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.ScalarGradient
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ScalarGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+module
+
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 

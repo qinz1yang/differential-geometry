@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometryDispatch
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.UnionGeometryDispatch
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.UnionGeometryDispatch
+
+@[expose] public section
 
 set_option autoImplicit false
 

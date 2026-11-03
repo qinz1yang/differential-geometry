@@ -1,12 +1,16 @@
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Analysis.Complex.CircleRotation
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Oscillation
+module
+
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
+public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
+public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Oscillation
+
+@[expose] public section
 
 noncomputable section
 

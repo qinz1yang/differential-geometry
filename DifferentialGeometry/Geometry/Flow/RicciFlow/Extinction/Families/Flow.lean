@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductLengthEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedAreaBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAnnulus
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedGlobalFlow
-import DifferentialGeometry.Geometry.Metric.Product.ProjectionLength
-import DifferentialGeometry.Topology.Covering.AddCircleLift
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductLengthEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedAreaBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAnnulus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedGlobalFlow
+public import DifferentialGeometry.Geometry.Metric.Product.ProjectionLength
+
+@[expose] public section
 
 noncomputable section
 
@@ -56,13 +59,13 @@ theorem rfs_prepared_family_flow (B : RicciBackground (I := I) (M := Q) D a b)
       prepared (fun p z => congrArg Prod.fst ((hsol p).2.2.2 z))
   exact ⟨solutions, projected, hcont, hsol, hproj, hstart, hsmooth', hclass⟩
 
-private def rampThetabar (B₀ C L₀ Θ₀ a b : ℝ) : ℝ :=
+def rampThetabar (B₀ C L₀ Θ₀ a b : ℝ) : ℝ :=
   (Θ₀ + L₀) * Real.exp ((C + B₀) * (b - a))
 
-private def rampAbar (B₀ C L₀ Θ₀ A a b : ℝ) : ℝ :=
+def rampAbar (B₀ C L₀ Θ₀ A a b : ℝ) : ℝ :=
   Real.exp (2 * B₀ * (b - a)) * (A + (b - a) * rampThetabar B₀ C L₀ Θ₀ a b)
 
-private def rampCup (B₀ C L₀ Θ₀ A a b : ℝ) : ℝ :=
+def rampCup (B₀ C L₀ Θ₀ A a b : ℝ) : ℝ :=
   Real.exp (2 * B₀ * (b - a)) * (2 * B₀ * rampAbar B₀ C L₀ Θ₀ A a b +
     rampThetabar B₀ C L₀ Θ₀ a b)
 

@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Handle.Manifold
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Handle.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,10 +13,10 @@ open DifferentialGeometry.Topology.Handle
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private def intervalOpen (a b : ℝ) : TopologicalSpace.Opens (Icc a b) :=
+def intervalOpen (a b : ℝ) : TopologicalSpace.Opens (Icc a b) :=
   ⟨{p | p.val < b}, isOpen_lt continuous_subtype_val continuous_const⟩
 
-private def intervalHomeomorph (a b : ℝ) : Ico a b ≃ₜ intervalOpen a b where
+def intervalHomeomorph (a b : ℝ) : Ico a b ≃ₜ intervalOpen a b where
   toFun p := ⟨⟨p.val, p.property.1, p.property.2.le⟩, p.property.2⟩
   invFun p := ⟨p.val.val, p.val.property.1, p.property⟩
   left_inv _ := rfl

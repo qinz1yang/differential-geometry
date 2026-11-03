@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.PrunedPlaneComparison
+module
+
+public import DifferentialGeometry.Geometry.Fibration.PrunedPlaneComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

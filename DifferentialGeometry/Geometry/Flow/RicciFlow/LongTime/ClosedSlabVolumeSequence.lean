@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {b s : ℝ} (A : P.ClosedSlab b s) :
+local instance ClosedSlabVolumeSequence.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpenRestrictIncoming {P : OrientedThreeStage.{u}} {b s : ℝ} (A : P.ClosedSlab b s) :
     SigmaCompactSpace (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel

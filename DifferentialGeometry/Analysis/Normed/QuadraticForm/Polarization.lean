@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Data.Fin.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 

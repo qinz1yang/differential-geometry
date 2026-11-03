@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Data.Finset.Lattice.Fold
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
-import DifferentialGeometry.Topology.Compactness.FiniteSubcover
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Data.Finset.Lattice.Fold
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
+
+@[expose] public section
 
 noncomputable section
 open Set Function Filter Bundle

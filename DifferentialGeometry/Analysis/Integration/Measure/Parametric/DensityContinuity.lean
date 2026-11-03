@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Instances.Matrix
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
+
+@[expose] public section
 
 noncomputable section
 

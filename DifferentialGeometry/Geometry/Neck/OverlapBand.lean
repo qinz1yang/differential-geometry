@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Affine.Interval
-import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
-import DifferentialGeometry.Topology.OrderedCollar
+module
+
+public import DifferentialGeometry.Geometry.Affine.Interval
+public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
+public import DifferentialGeometry.Topology.OrderedCollar
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

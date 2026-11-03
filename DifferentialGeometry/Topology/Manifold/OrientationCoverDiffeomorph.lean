@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.CoveringDiffeomorph
-import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
+module
+
+public import DifferentialGeometry.Topology.Manifold.CoveringDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold

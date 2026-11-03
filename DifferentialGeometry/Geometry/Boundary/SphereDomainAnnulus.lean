@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.ChartAnnulus
-import DifferentialGeometry.Topology.Manifold.PuncturedSphereChart
+module
+
+public import DifferentialGeometry.Geometry.Boundary.ChartAnnulus
+public import DifferentialGeometry.Topology.Manifold.PuncturedSphereChart
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Topology Manifold

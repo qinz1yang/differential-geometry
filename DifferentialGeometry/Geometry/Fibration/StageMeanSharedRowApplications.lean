@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
-import DifferentialGeometry.Geometry.Fibration.StageMeanShared
-import DifferentialGeometry.Geometry.Fibration.SharedAdjustmentModulus
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
+public import DifferentialGeometry.Geometry.Fibration.SharedAdjustmentModulus
+
+@[expose] public section
 
 set_option autoImplicit false
 

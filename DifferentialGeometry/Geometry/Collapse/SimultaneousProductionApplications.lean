@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
-import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
-import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
+public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
+public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
+
+@[expose] public section
 
 set_option autoImplicit false
 

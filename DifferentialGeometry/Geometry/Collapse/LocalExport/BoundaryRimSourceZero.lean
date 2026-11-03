@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirectionsSingleton
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirectionsSingleton
+
+@[expose] public section
 
 set_option autoImplicit false
 

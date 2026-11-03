@@ -1,8 +1,12 @@
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Homeomorph.Quotient
-import Mathlib.Topology.Maps.Basic
+module
+
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Homeomorph.Quotient
+public import Mathlib.Topology.Maps.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

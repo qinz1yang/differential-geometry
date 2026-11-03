@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.IsometricGeodesicRepresentative
-import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
+module
+
+public import DifferentialGeometry.Geometry.Metric.IsometricGeodesicRepresentative
+public import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

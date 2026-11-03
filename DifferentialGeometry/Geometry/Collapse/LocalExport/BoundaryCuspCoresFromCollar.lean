@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbedding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspDefiningFunction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriOfPieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbedding
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspDefiningFunction
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiece
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriOfPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

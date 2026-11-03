@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyEdgeKernels
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.Torsion
+module
+
+public import Mathlib.GroupTheory.Torsion
+
+@[expose] public section
 
 namespace DifferentialGeometry.Algebra.Group
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
-import DifferentialGeometry.Geometry.Coordinates.Saddle
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
+public import DifferentialGeometry.Geometry.Coordinates.Saddle
+
+@[expose] public section
 
 set_option autoImplicit false
 

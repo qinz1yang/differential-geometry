@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Analytic.GaussianMollifier
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Analytic.GaussianMollifier
+
+@[expose] public section
 
 set_option autoImplicit false
 

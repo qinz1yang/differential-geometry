@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowBounds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsExistence
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowBoundsApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 

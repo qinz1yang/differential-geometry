@@ -3,20 +3,23 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainPseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalDescentSequence
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerExists
-import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCollarFamily
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPositionBallPseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.InitialSurfaceSeparates
-import DifferentialGeometry.Topology.PiecewiseLinear.ReducedDiskPseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.ThreeSurfaces
-import DifferentialGeometry.Topology.PiecewiseLinear.Annuli
-import DifferentialGeometry.Topology.PiecewiseLinear.Separation
-import DifferentialGeometry.Topology.PiecewiseLinear.Torus
-import DifferentialGeometry.Topology.PiecewiseLinear.RevolvedTorusConfiguration
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatesOfLocallyEventuallyEq
-import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainPseudoCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalDescentSequence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerExists
+public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCollarFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPositionBallPseudoCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.InitialSurfaceSeparates
+public import DifferentialGeometry.Topology.PiecewiseLinear.ReducedDiskPseudoCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeSurfaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.Annuli
+public import DifferentialGeometry.Topology.PiecewiseLinear.Separation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Torus
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatesOfLocallyEventuallyEq
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
+
+@[expose] public section
 
 open Set Topology
 

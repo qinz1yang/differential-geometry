@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ReparametrizationExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SobolevExistence
-import DifferentialGeometry.Geometry.Metric.Family.AddCircle
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ReparametrizationExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SobolevExistence
+public import DifferentialGeometry.Geometry.Metric.Family.AddCircle
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarRelativeDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarRelativeDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
+
+@[expose] public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

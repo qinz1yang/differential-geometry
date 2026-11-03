@@ -1,9 +1,13 @@
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.MulAction
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import Mathlib.GroupTheory.OrderOfElement
-import DifferentialGeometry.Geometry.Metric.Isometry.Covering
+module
+
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.GroupTheory.OrderOfElement
+public import DifferentialGeometry.Geometry.Metric.Isometry.Covering
+
+@[expose] public section
 
 set_option autoImplicit false
 

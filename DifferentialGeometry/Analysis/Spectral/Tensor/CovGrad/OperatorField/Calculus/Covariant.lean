@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.EvaluationLeibniz
-import DifferentialGeometry.Geometry.Connection.HomBundle.General
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.OrderZero
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection.Realization

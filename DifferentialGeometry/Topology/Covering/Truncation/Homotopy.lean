@@ -1,7 +1,11 @@
-import Mathlib.Topology.Path
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Subpath
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
+module
+
+public import Mathlib.Topology.Path
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Subpath
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
+
+@[expose] public section
 
 noncomputable section
 

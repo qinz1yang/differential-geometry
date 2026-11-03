@@ -1,5 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FinitePreparedMetricOverlap
-import DifferentialGeometry.Geometry.Metric.FamilyGluing
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FinitePreparedMetricOverlap
+public import DifferentialGeometry.Geometry.Metric.FamilyGluing
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,8 +23,8 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev GluedE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev GluedIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev GluedE3 := EuclideanSpace ℝ (Fin 3)
+abbrev GluedIC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -27,14 +43,14 @@ local notation "GluedOld" => finiteRetainedInteriorOpens transitionEnd_pos hδ f
 local notation "GluedB" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
 local notation "GluedPatch" b => finiteCapRestrictedNeighborhood transitionEnd_pos hδ f hf hdisj b (r b)
 
-private def gluingDomain (i : Option GluedB) : Opens GluedQ := by
+def gluingDomain (i : Option GluedB) : Opens GluedQ := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   exact match i with
   | none => GluedOld
   | some b => GluedPatch b.val
 
 omit [IsManifold I ∞ M] in
-private theorem gluingDomain_subset_retained (i : Option GluedB) :
+theorem gluingDomain_subset_retained (i : Option GluedB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     gluingDomain I hδ f hf hdisj R r i ≤ GluedRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -44,7 +60,7 @@ private theorem gluingDomain_subset_retained (i : Option GluedB) :
 
 include hr in
 omit [IsManifold I ∞ M] in
-private theorem gluingDomain_cover :
+theorem gluingDomain_cover :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     ∀ x : GluedRet, ∃ i : Option GluedB, x.val ∈ gluingDomain I hδ f hf hdisj R r i := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -70,7 +86,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 variable (hfit : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, r b.val ≤ cuttingCollarWidth (precision b.val.1))
 variable (hstatic : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, r b.val ≤ (δ' b)⁻¹)
 
-private def localMetrics :
+def localMetrics :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace GluedE3 GluedQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ GluedQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -85,7 +101,7 @@ private def localMetrics :
   | some b => exact finiteCapWitnessMetric I Fact.out hδ f hf hdisj hs (d b) (w b) b.val (r b.val) (hfit b) (hstatic b)
 
 include hOriginal hmap hside in
-private theorem localMetrics_compatible :
+theorem localMetrics_compatible :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace GluedE3 GluedQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ GluedQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs

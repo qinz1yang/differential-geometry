@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.Card
-import Mathlib.Order.Zorn
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.Order.Zorn
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Analysis.Normed.Module.Normalize
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Analysis.Normed.Module.Normalize
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
+
+@[expose] public section
 
 noncomputable section
 

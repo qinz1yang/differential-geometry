@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeInwardMotion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeInwardMotion
+
+@[expose] public section
 
 open Set Topology
 

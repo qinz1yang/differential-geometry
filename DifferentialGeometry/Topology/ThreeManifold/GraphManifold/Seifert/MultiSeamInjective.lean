@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoComponentVanKampen
-import DifferentialGeometry.Topology.VanKampen.InclusionInjective
+module
+
+public import DifferentialGeometry.Topology.VanKampen.InclusionInjective
+public import Mathlib.CategoryTheory.EffectiveEpi.Comp
+public import Mathlib.CategoryTheory.ExtremalEpi
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -683,7 +688,7 @@ def pieceLevel (s : G.Side) (c : ℝ) (hc : 0 ≤ c ∧ c < 1) :
       ((G.sideCollar s).map_source' (G.halfPoint_mem_source s t hc))⟩,
     (G.sideLevel s c hc).continuous.subtype_mk _⟩
 
-private theorem mul_mem_unit {c : ℝ} (hc : 0 ≤ c ∧ c < 1) (τ : unitInterval) :
+theorem mul_mem_unit {c : ℝ} (hc : 0 ≤ c ∧ c < 1) (τ : unitInterval) :
     0 ≤ (1 - (τ : ℝ)) * c ∧ (1 - (τ : ℝ)) * c < 1 := by
   have h0 := τ.2.1
   have h1 := τ.2.2

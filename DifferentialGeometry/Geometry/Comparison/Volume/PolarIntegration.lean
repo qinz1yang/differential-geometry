@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,8 +32,8 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance PolarIntegration.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance PolarIntegration.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

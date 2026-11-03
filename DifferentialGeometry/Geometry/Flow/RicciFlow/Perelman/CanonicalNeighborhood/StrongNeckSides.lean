@@ -1,10 +1,14 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannDiameter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckWitnessConversion
-import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannLevel
-import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannDiameter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckWitnessConversion
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannLevel
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
+import all DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -66,8 +70,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology NNReal
 
-open private side_data_of_oriented
-  from DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness (side_data_of_oriented)
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Affine
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
-import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Affine
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
+public import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

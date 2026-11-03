@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.Manifold.ULift
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Manifold.SphereOrientation
+public import DifferentialGeometry.Topology.Manifold.ULift
+
+@[expose] public section
 
 noncomputable section
 

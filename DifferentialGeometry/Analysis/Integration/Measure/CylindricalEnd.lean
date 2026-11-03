@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+
+@[expose] public section
 
 open Set Filter MeasureTheory
 open scoped Topology ENNReal

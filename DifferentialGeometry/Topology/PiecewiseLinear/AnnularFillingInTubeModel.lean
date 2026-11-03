@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.EmptyAnnularRegion
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.EmptyAnnularRegion
+public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
+
+@[expose] public section
 
 open Set
 

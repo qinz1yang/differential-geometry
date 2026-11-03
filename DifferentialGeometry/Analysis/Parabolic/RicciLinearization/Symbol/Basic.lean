@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Formula
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Formula
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

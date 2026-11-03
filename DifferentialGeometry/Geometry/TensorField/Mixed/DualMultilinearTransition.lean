@@ -1,22 +1,20 @@
 
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.Contraction
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.Tactic.Cases
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Multilinear.Mixed.DualFiber
-import DifferentialGeometry.Geometry.TensorField.Mixed.Field
-import DifferentialGeometry.Analysis.Multilinear.Mixed.Naturality
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
-import DifferentialGeometry.Geometry.TensorField.Product.Section
+module
+
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.TensorField.Product.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Tensor.Mixed
 

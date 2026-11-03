@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
-import DifferentialGeometry.Analysis.Calculus.InverseFunction.QuantitativeInjectivity
-import DifferentialGeometry.Topology.Manifold.Immersion.Convergence
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
+public import DifferentialGeometry.Topology.Manifold.Immersion.Convergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

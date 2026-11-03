@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
-import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
+public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

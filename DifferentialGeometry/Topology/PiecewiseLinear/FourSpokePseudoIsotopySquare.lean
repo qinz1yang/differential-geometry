@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
-import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokePseudoIsotopy
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokePseudoIsotopy
+
+@[expose] public section
 
 open Set
 

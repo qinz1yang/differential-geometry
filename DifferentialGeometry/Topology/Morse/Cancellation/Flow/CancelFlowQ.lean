@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
-import DifferentialGeometry.Analysis.ODE.Linear
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
+public import DifferentialGeometry.Analysis.ODE.Linear
+
+@[expose] public section
 
 open Set Filter
 

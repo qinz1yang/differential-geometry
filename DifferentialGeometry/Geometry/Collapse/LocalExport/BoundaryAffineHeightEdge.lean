@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
-import DifferentialGeometry.Geometry.Fibration.RawAlignment
-import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+public import DifferentialGeometry.Geometry.Fibration.RawAlignment
+public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+
+@[expose] public section
 
 set_option autoImplicit false
 

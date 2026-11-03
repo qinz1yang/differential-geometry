@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
-import DifferentialGeometry.Geometry.Operator.HessianComposition
-import DifferentialGeometry.Geometry.Operator.ParallelPotential
+module
+
+public import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
+public import DifferentialGeometry.Geometry.Operator.HessianComposition
+public import DifferentialGeometry.Geometry.Operator.ParallelPotential
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,11 +18,11 @@ namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ConformalOperatorIncrement.E3 := EuclideanSpace ℝ (Fin 3)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
 theorem sq_mvfderiv_bivectorNormal_eq_normalize
-    (u : M → ℝ) (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : E3) :
+    (u : M → ℝ) (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : ConformalOperatorIncrement.E3) :
     (mvfderiv I u x (bivectorNormalAt x B c)) ^ 2 =
       ‖bivectorDifferentialAt u x B‖ ^ 2 *
         ⟪NormedSpace.normalize (bivectorDifferentialAt u x B), c⟫_ℝ ^ 2 := by
@@ -62,7 +66,7 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment
     (h : SmoothRiemannianMetric I M) (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (x : M)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt h x B)
-    (c : E3) :
+    (c : ConformalOperatorIncrement.E3) :
     let q := bivectorDifferentialAt u x B
     let N := bivectorNormalAt x B c
     let t := Real.exp (-(2 * f (u x)))
@@ -100,7 +104,7 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment_lower
     (hunit : g.inner x (gradFun g u x) (gradFun g u x) = 1)
     (hparallel : ∀ v w : TangentSpace I x, hessFun g u x v w = 0)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt h x B)
-    (c : E3) :
+    (c : ConformalOperatorIncrement.E3) :
     let q := bivectorDifferentialAt u x B
     let v := NormedSpace.normalize q
     let s := ‖q‖ ^ 2

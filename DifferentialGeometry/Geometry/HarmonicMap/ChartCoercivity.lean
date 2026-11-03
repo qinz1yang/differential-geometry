@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Analysis.Convex.CoordinateBox
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
-import DifferentialGeometry.Geometry.Metric.Pullback.Chart
-import DifferentialGeometry.Geometry.Metric.Pullback.AffineCoefficients
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Convex.CoordinateBox
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
+public import DifferentialGeometry.Geometry.Metric.Pullback.AffineCoefficients
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

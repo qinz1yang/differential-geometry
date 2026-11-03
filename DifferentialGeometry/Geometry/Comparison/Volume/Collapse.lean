@@ -1,7 +1,10 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeRatioLimit
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeRatioLimit
+
+@[expose] public section
 
 noncomputable section
 

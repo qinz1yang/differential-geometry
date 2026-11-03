@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
+module
+
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

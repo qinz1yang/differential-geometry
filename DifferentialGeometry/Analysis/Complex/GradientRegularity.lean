@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Analysis.Complex.SquareRoot
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Analysis.Complex.SquareRoot
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+
+@[expose] public section
 
 noncomputable section
 open Set Filter InnerProductSpace

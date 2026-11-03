@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+module
 
-set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Data.List.Sort
+
+@[expose] public section
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -362,7 +365,7 @@ def selectedLocal_presentation (hS : S.Nonempty) :
     quotient_oriented := T.selectedLocal_quotient_oriented S K hK hext
     interiorImage := T.selectedLocal_interiorImage S K hK hext
     interiorDiffeomorph := T.selectedLocal_interiorDiffeomorph S K hK hext
-    interior_map := fun x => rfl
+    interior_map := fun x => by rfl
     seam := fun j => T.selectedLocal_seam S K hK hext (T.alongSeam K j).property
     seam_source := fun j => T.selectedLocal_seam_source S K hK hext
       (T.alongSeam K j).property
@@ -386,6 +389,7 @@ def selectedLocal_presentation (hS : S.Nonempty) :
     ext q
     exact T.restrictAlong_isBoundaryPoint_iff S K hK hext q
   · intro j t
+    change Fin K.card at j
     apply T.selectedLocal_seam_eq_quotient S K hK hext (T.alongSeam K j).property
       (show (t, (0 : ℝ)) ∈ signedCollarSource by constructor <;> norm_num)
     change T.cutMap (T.pairing.leftParam
@@ -393,6 +397,7 @@ def selectedLocal_presentation (hS : S.Nonempty) :
     rw [T.keptSeam_alongKeptIndex S K hK]
     exact (T.seam_zero (T.alongSeam K j).val t).symm
   · intro j t a ha h1
+    change Fin K.card at j
     apply T.selectedLocal_seam_eq_quotient S K hK hext (T.alongSeam K j).property
       (show (t, a) ∈ signedCollarSource by exact ⟨by linarith, h1⟩)
     change T.cutMap (((T.restrictPairing S).rightCollar
@@ -408,6 +413,7 @@ def selectedLocal_presentation (hS : S.Nonempty) :
     rw [T.keptSeam_alongKeptIndex S K hK]
     exact (T.seam_positive (T.alongSeam K j).val t a ha h1).symm
   · intro j t a ha h1
+    change Fin K.card at j
     apply T.selectedLocal_seam_eq_quotient S K hK hext (T.alongSeam K j).property
       (show (t, a) ∈ signedCollarSource by exact ⟨h1, by linarith⟩)
     change T.cutMap (((T.restrictPairing S).leftCollar
@@ -1381,8 +1387,8 @@ theorem selfSeamRegionSides_bijective :
     · exact a'.elim0
     · exact a.elim0
     · exact a.elim0
-  · simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_sigma,
-      Fintype.card_fin, Fintype.card_bool, selfSeamRegionTorusCount]
+  · rw [Fintype.card_sum, Fintype.card_prod, Fintype.card_sigma]
+    simp only [Fintype.card_fin, Fintype.card_bool]
     change 1 * 2 + 0 = ∑ i : Fin 1, Fintype.card (E.toTorus.AlongBoundarySide
       (E.selfSeamSet c j) (E.selfSeamSelected j))
     simp [E.selfSeamBoundarySide_card hj hc3 hl hr]
@@ -1558,8 +1564,12 @@ theorem selfSeamOnePieceDiffeomorph_collar
           (E.selfSeamOneIndex hj hc3 hl hr) r) p := by
   let A := E.selfSeamOneCutSystem hj hc3 hl hr
   apply Subtype.ext
-  rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
-  rw [A.sideCollar_eq, A.sideOf_port, A.sideCollar_apply]
+  rw [TorusPresentation.pieceCollar_apply A.toTorusPresentation
+    (E.selfSeamOneIndex hj hc3 hl hr)
+    (A.port (E.selfSeamOneIndex hj hc3 hl hr) r) hp]
+  rw [A.sideCollar_eq (A.port (E.selfSeamOneIndex hj hc3 hl hr) r).val,
+    A.sideOf_port (E.selfSeamOneIndex hj hc3 hl hr) r,
+    A.sideCollar_apply ⟨E.selfSeamOneIndex hj hc3 hl hr, r⟩ p]
   rfl
 
 def selfSeamOnePieceBlock {d : SeifertData}

@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Analysis.Matrix.PosDef
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+
+@[expose] public section
 
 noncomputable section
 open Bundle Set

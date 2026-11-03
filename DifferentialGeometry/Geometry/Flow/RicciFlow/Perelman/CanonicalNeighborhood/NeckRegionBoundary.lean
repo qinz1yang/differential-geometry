@@ -1,8 +1,11 @@
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Order.DenselyOrdered
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Order.DenselyOrdered
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

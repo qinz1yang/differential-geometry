@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingRibbonAnnuli
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingRibbonAnnuli
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+
+@[expose] public section
 
 open Set
 

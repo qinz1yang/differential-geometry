@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

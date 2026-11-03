@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

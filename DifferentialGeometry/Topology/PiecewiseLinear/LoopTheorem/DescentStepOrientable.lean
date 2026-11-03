@@ -3,15 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryNeighborhoodRealization
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCap
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromReading
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromTube
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseOfCut
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryTubeOfDouble
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOne
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchDisjointDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellReading
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryNeighborhoodRealization
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCap
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromReading
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromTube
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseOfCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryTubeOfDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchDisjointDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellReading
+
+@[expose] public section
 
 open Set Topology
 

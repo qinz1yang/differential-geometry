@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Order.Interval.Set.Infinite
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Order.Interval.Set.Infinite
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+
+@[expose] public section
 
 set_option autoImplicit false
 

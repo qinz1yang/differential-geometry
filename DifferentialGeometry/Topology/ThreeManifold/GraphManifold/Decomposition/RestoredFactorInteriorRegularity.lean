@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredTorusFactorRegularity
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredTorusFactorRegularity
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

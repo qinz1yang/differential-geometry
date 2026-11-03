@@ -1,6 +1,10 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

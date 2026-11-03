@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Topology.Connected.Basic
-import DifferentialGeometry.Topology.PiecewiseLinear.Groupoid
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.Groupoid
+
+@[expose] public section
 
 open Set Topology
 

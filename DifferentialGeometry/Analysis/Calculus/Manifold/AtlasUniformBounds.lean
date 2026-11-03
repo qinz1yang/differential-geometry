@@ -1,7 +1,11 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.Normed.Group.Real
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.Normed.Group.Real
+
+@[expose] public section
 
 open scoped BigOperators
 

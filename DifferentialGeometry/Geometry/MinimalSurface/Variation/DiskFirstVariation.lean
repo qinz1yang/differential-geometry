@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyIntegral
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyDensity
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyIntegral
+
+@[expose] public section
 
 noncomputable section
 

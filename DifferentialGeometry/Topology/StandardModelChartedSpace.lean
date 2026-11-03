@@ -1,9 +1,14 @@
-import DifferentialGeometry.Topology.StandardModel
+module
+
+public import DifferentialGeometry.Topology.StandardModel
+import all DifferentialGeometry.Topology.StandardModel
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff
 
-open private standardCharts standard_diffeo standard_mfld from DifferentialGeometry.Topology.StandardModel
+open DifferentialGeometry.Geometry.Topology (standardCharts standard_diffeo standard_mfld)
 
 namespace DifferentialGeometry.Geometry.Topology
 

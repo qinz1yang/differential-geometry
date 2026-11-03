@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.StdSimplex
-import DifferentialGeometry.Topology.Simplex.Coordinates
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

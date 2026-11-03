@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Normed.Group.Completeness
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
+module
+
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Normed.Group.Completeness
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
+
+@[expose] public section
 
 noncomputable section
 

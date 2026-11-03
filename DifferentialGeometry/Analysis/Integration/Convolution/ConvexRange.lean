@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.Integration.Measure.BoundedDensity
+module
+
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Integration.Measure.BoundedDensity
+
+@[expose] public section
 
 section
 

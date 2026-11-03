@@ -1,9 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Analysis.Convex.HyperbolicSine
-import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
-import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
-import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Analysis.Convex.HyperbolicSine
+public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
+public import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

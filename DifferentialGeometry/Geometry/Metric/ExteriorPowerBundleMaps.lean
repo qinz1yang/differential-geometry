@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
-import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+
+@[expose] public section
 
 noncomputable section
 

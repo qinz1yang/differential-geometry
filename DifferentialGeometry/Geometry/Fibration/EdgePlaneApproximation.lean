@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
-import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
+public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+
+@[expose] public section
 
 set_option autoImplicit false
 

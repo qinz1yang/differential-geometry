@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import Mathlib.Topology.MetricSpace.IsometricSMul
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -241,7 +245,7 @@ theorem zero_isRiemannianManifold_inducedMetric
     (zero_ambient_edist_le_induced_riemannianEDist g hr hnorm e z w)
     (zero_induced_riemannianEDist_le_ambient_edist g hr hnorm e z w)⟩
 
-private noncomputable def shiftProduct (c : F) :
+noncomputable def shiftProduct (c : F) :
     WithLp 2 (F × Y) ≃ᵢ WithLp 2 (F × Y) where
   toFun p := toLp 2 (p.fst - c, p.snd)
   invFun p := toLp 2 (p.fst + c, p.snd)

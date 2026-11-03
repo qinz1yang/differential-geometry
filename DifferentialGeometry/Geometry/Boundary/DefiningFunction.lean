@@ -1,7 +1,11 @@
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Module.Connected
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter

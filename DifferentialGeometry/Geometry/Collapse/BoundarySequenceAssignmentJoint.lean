@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOver
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOver
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarLinearCompletion
+
+@[expose] public section
 
 set_option autoImplicit false
 

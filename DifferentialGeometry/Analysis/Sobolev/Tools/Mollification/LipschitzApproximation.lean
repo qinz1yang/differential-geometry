@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Holder
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Holder
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.WeakDerivative
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Metric.SourceTangent
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+public import DifferentialGeometry.Geometry.Metric.SourceTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

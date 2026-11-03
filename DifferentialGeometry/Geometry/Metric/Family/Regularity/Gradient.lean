@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
+
+@[expose] public section
 
 noncomputable section
 

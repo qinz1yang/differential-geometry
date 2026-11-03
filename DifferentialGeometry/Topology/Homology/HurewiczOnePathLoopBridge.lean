@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
-import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryFilling
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+public import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+public import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
+public import DifferentialGeometry.Topology.VanKampen.Representative
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Sym.Sym2
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Topology.Covering.Quotient
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Sym.Sym2
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Topology.Covering.Quotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.BilinearFormBounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.BilinearFormBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiberTransport
-import DifferentialGeometry.Topology.Schoenflies.CollaredSphereMap
-import DifferentialGeometry.Topology.Sphere.SphereHemispheres
+module
+
+public import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiberTransport
+public import DifferentialGeometry.Topology.Schoenflies.CollaredSphereMap
+public import DifferentialGeometry.Topology.Sphere.SphereHemispheres
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

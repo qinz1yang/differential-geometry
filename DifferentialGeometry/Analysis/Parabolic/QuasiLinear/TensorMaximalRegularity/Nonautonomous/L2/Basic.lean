@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.ZeroCrossTerm
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.ZeroCrossTerm
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
+
+@[expose] public section
 
 noncomputable section
 

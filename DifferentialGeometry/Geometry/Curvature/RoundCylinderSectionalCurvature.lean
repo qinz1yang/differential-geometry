@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -60,7 +64,7 @@ theorem metricScalarAt_roundCylinder_pos
 
 section Countermodel
 
-private local instance factFinrankEuclideanSpaceThree :
+local instance factFinrankEuclideanSpaceThree :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem metricScalarAt_roundCylinderModel_pos

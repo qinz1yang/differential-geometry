@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 

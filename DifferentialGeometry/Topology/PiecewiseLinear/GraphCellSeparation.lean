@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutFamily
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphMarkedPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualFaceRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetRecognitionOfTiling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphMarkedPoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualFaceRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetRecognitionOfTiling
+
+@[expose] public section
 
 open Set Function Topology
 

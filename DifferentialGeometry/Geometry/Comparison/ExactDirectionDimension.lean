@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.GlobalTangentDimension
-import DifferentialGeometry.Geometry.Metric.ConeHausdorffDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GlobalTangentDimension
+public import DifferentialGeometry.Geometry.Metric.ConeHausdorffDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

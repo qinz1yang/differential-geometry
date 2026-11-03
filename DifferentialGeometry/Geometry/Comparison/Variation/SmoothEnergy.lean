@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Topology.Manifold.SmoothInterval
-import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+public import DifferentialGeometry.Topology.Manifold.SmoothInterval
+public import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
+
+@[expose] public section
 
 noncomputable section
 

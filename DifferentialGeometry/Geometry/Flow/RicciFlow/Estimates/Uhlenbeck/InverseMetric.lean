@@ -1,11 +1,15 @@
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.ODE.ExistUnique
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.ODE.ExistUnique
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

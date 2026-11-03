@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.CompactSmoothChart
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+public import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.CompactSmoothChart
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ theorem mem_chartUnionOpens {E : Type*} [TopologicalSpace E] {ι : Type*}
   change x ∈ ⋃ a, (χ a).source ↔ ∃ a, x ∈ (χ a).source
   exact Set.mem_iUnion
 
-private theorem chartUnion_mem_source {E : Type*} [TopologicalSpace E] {ι : Type*}
+theorem chartUnion_mem_source {E : Type*} [TopologicalSpace E] {ι : Type*}
     (χ : ι → OpenPartialHomeomorph E E) (hne : Nonempty (chartUnionOpens χ))
     (z : chartUnionOpens χ) : ∃ a, z ∈ ((χ a).subtypeRestr hne).source := by
   obtain ⟨a, ha⟩ := mem_chartUnionOpens.mp z.2

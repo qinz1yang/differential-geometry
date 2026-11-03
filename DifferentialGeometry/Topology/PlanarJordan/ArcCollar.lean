@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
-import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
+public import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
+
+@[expose] public section
 
 open Set Topology
 

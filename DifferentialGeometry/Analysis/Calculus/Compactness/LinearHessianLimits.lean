@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LinearSystemBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LinearSystemBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,17 +16,17 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-private local instance derivativeNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] F) :=
+local instance derivativeNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] F) :=
   inferInstance
 
-private local instance derivativeNormedSpace : NormedSpace ℝ (E →L[ℝ] F) :=
+local instance derivativeNormedSpace : NormedSpace ℝ (E →L[ℝ] F) :=
   inferInstance
 
-private local instance hessianNormedAddCommGroup :
+local instance hessianNormedAddCommGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) :=
   inferInstance
 
-private local instance hessianNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) :=
+local instance hessianNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) :=
   inferInstance
 
 theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc_of_hessian_eq

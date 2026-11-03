@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionCovariant
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionCovariant
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
+
+@[expose] public section
 
 noncomputable section
 

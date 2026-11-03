@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.LinearSquare
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
-import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.LinearSquare
+public import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
+public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold Module

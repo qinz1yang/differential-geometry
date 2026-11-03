@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Metrizable.Urysohn
-import Mathlib.Topology.Metrizable.Uniformity
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Metrizable.Urysohn
+public import Mathlib.Topology.Metrizable.Uniformity
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

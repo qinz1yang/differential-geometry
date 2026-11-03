@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyLocalComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamily
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

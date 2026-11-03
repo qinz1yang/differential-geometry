@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EqualRadiusStrainerConfiguration
-import DifferentialGeometry.Geometry.Metric.Approximation.ExactRadiusLifts
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EqualRadiusStrainerConfiguration
+public import DifferentialGeometry.Geometry.Metric.Approximation.ExactRadiusLifts
+
+@[expose] public section
 
 set_option autoImplicit false
 

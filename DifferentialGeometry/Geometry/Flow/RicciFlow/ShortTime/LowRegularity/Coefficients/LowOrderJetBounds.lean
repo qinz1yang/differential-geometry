@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.LieCorrectionJets
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.InsertionDifferenceWindow
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.CapWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SelfBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.LieCorrectionJets
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.InsertionDifferenceWindow
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.CapWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SelfBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -186,6 +191,7 @@ theorem selfLow_split_bg
           lieCorrectionZeroVectorBundle (I := I) (M := M) g gm +
           lieCorrectionZeroMixedConnection (I := I) (M := M) g gm g_bg +
           lieCorrectionZeroRiemann (I := I) (M := M) g gm := by
+  change RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M) g g_bg T hδ hδZ s = _
   rw [selfLow_good (I := I) (M := M) g g_bg T hT hδ_lt hδ hδZ hs]
   dsimp only
   have h := tail_base_split (I := I) (M := M) g
@@ -245,6 +251,7 @@ theorem selfLow_split
         deTurckLieEndoTermField (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g := by
     rw [← h]; abel
+  change RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M) g g T hδ hδZ s = _
   rw [selfLow_good (I := I) (M := M) g g T hT hδ_lt hδ hδZ hs]
   simp only [deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm, h']
   abel
@@ -400,6 +407,7 @@ theorem selfLow_jet
           (capAdd (I := I) (M := M) g P e1 e2) e3) e4) e5
     refine capCongr (I := I) (M := M) g P ?_ hsum
     rw [selfLow_split (I := I) (M := M) g T hT hδ_lt hδg hδZ hs, hPeq]
+    rfl
   have hq : ∀ q : ℕ, ‖iteratedCovGrad (I := I) g 2 2 q
         (pathIntegrand (I := I) (M := M) g g T hδg hδZ s)‖ ^ 2 ≤
       KS q * (∑ k ∈ Finset.range (q + 1), Kint k) *
@@ -1062,6 +1070,7 @@ theorem selfLowJetQBackground
     rw [selfLow_split_bg (I := I) (M := M) g g_bg T hT hδ_lt hδg hδZ hs, hPeq]
     dsimp only [L, X]
     simp only [hgm_def, add_assoc]
+    rfl
   rw [hrw]
   have j5 := covariantJetNormSq_add_le (I := I) (M := M) g i
     (((((-2 : ℝ) • symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P + L) + X) +

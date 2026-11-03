@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

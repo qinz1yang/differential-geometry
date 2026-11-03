@@ -1,12 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfile
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
-import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
-import DifferentialGeometry.Analysis.Calculus.RadialMapDerivative
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfile
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
+public import DifferentialGeometry.Analysis.Calculus.RadialMapDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

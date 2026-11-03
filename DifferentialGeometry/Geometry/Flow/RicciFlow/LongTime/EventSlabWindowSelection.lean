@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateMain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

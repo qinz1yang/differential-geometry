@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

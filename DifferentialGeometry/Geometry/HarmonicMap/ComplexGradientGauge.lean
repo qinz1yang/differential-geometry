@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

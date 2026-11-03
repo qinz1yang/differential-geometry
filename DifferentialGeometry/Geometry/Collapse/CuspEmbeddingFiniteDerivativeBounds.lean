@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
-import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalDerivatives
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
-import DifferentialGeometry.Geometry.Hyperbolic.CuspWarpedCurvature
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
+public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalDerivatives
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspWarpedCurvature
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,15 +24,15 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-local instance cuspPickCircleHausdorff : T2Space Circle := inferInstance
+local instance CuspEmbeddingFiniteDerivativeBounds.cuspPickCircleHausdorff : T2Space Circle := inferInstance
 
-local instance cuspPickTorusHausdorff : T2Space Topology.Torus :=
+local instance CuspEmbeddingFiniteDerivativeBounds.cuspPickTorusHausdorff : T2Space Topology.Torus :=
   inferInstanceAs (T2Space (Circle × Circle))
 
-local instance cuspPickHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
+local instance CuspEmbeddingFiniteDerivativeBounds.cuspPickHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
   inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
 
-local instance cuspPickHalfSpaceProdHausdorff : T2Space CuspHalfSpace :=
+local instance CuspEmbeddingFiniteDerivativeBounds.cuspPickHalfSpaceProdHausdorff : T2Space CuspHalfSpace :=
   inferInstanceAs (T2Space (Topology.Torus × EuclideanHalfSpace 1))
 
 universe u

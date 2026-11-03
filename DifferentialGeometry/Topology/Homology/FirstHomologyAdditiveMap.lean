@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.ContinuousMap.Algebra
-import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
+module
+
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
+
+@[expose] public section
 
 open scoped ContinuousMap
 

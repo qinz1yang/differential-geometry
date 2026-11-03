@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

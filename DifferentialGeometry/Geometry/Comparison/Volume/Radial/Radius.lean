@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiScaling
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiScaling
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

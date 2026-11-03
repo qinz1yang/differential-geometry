@@ -1,5 +1,26 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterDisc
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterDisc
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +34,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-private local instance : ChartedSpace (EuclideanHalfSpace 2)
+local instance instChartedSpaceMoveSplitCappedCollarAdapter : ChartedSpace (EuclideanHalfSpace 2)
     (discPlanarBase.{u} 1).surface.Carrier :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 2) discSet.{u})
 
@@ -63,8 +84,9 @@ def sideData_of_collarGerm (G : E.SideDataGerm h K a) {δ₂ : ℝ}
       image := fun t q => G.image t (P q)
       boundary_of_eq := ?_ }
   · intro t q
-    have hbP : Function.Bijective (mfderiv I I P q) :=
-      (P.mfderivToContinuousLinearEquiv (by simp) q).bijective
+    have hbP : Function.Bijective (mfderiv I I P q) := by
+      rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe P (by simp)]
+      exact (P.mfderivToContinuousLinearEquiv (by simp) q).bijective
     change Function.Bijective (mfderiv I (𝓡 3) (G.solid t ∘ P) q)
     rw [mfderiv_comp q ((G.smooth t).mdifferentiableAt (by simp))
       (P.contMDiff.mdifferentiableAt (by simp))]

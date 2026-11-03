@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
 
-private local instance pullbackSprayDual : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance pullbackSprayDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 theorem contDiffOn_metricSpray_chartCoeff {r : ℕ∞} (hr : 1 ≤ r)

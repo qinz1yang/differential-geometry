@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEPbrZ
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEPbrZ
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+
+@[expose] public section
 
 set_option autoImplicit false
 

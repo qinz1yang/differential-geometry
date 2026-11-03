@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Order.Interval.Set.Infinite
-import DifferentialGeometry.Topology.Order.FiniteIntervalCover
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Order.Interval.Set.Infinite
+public import DifferentialGeometry.Topology.Order.FiniteIntervalCover
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

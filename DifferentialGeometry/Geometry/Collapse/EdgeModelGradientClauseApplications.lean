@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClause
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClause
+
+@[expose] public section
 
 set_option autoImplicit false
 

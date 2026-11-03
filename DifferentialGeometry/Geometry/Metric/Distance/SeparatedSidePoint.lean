@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
-import DifferentialGeometry.Topology.MetricSpace.SeparatedSide
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+public import DifferentialGeometry.Topology.MetricSpace.SeparatedSide
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

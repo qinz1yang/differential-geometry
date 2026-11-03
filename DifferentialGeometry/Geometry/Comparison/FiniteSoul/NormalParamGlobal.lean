@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamFrame
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

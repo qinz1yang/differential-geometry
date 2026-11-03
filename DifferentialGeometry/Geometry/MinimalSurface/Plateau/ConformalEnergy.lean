@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
+public import DifferentialGeometry.Geometry.Measure.Area.Manifold
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+@[expose] public section
 
 noncomputable section
 

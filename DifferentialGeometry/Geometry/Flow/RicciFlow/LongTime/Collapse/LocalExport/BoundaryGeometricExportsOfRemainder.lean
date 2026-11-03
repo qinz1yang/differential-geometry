@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.Corners
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePartitionOfRowsWithoutCircleBaseCorners
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderFacePartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsWithCircleBaseCorners
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsWithCircleBaseCorners
+
+@[expose] public section
 
 set_option autoImplicit false
 

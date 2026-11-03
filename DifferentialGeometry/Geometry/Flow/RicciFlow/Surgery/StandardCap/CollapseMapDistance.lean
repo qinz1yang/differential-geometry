@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
-import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,16 +12,16 @@ open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CollapseMapDistance.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CollapseMapDistance.IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance CollapseMapDistance.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ CollapseMapDistance.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem collapseMap_riemannianCurveLength_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (g : SmoothRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (hlower : ∀ q : DifferentialGeometry.Geometry.Neck.openCylinder B, ∀ v : TangentSpace IC q,
-      η * (roundCylinderMetric (E := E3) (n := 2)).inner q.val v v ≤ g.inner q v v)
+    (g : SmoothRiemannianMetric CollapseMapDistance.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (hlower : ∀ q : DifferentialGeometry.Geometry.Neck.openCylinder B, ∀ v : TangentSpace CollapseMapDistance.IC q,
+      η * (roundCylinderMetric (E := CollapseMapDistance.E3) (n := 2)).inner q.val v v ≤ g.inner q v v)
     (γ : ℝ → DifferentialGeometry.Geometry.Neck.openCylinder B) (a b : ℝ)
     (hγ : ContinuousOn γ (Icc a b)) :
     DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength
@@ -32,9 +36,9 @@ theorem collapseMap_riemannianCurveLength_le_of_cylinder_lower {A B η : ℝ}
 
 theorem collapseMap_riemannianEDistOf_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (g : SmoothRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (hlower : ∀ q : DifferentialGeometry.Geometry.Neck.openCylinder B, ∀ v : TangentSpace IC q,
-      η * (roundCylinderMetric (E := E3) (n := 2)).inner q.val v v ≤ g.inner q v v) :
+    (g : SmoothRiemannianMetric CollapseMapDistance.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (hlower : ∀ q : DifferentialGeometry.Geometry.Neck.openCylinder B, ∀ v : TangentSpace CollapseMapDistance.IC q,
+      η * (roundCylinderMetric (E := CollapseMapDistance.E3) (n := 2)).inner q.val v v ≤ g.inner q v v) :
     ∀ x y : DifferentialGeometry.Geometry.Neck.openCylinder B,
       riemannianEDistOf (insertedMetric hA hAB hη g) (collapseMap hA hAB x)
           (collapseMap hA hAB y) ≤

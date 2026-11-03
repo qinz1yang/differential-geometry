@@ -1,10 +1,13 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Topology.Instances.Int
-import Mathlib.Analysis.Complex.Convex
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDisk
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Planar.SeamChart
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Topology.Instances.Int
+public import Mathlib.Analysis.Complex.Convex
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDisk
+public import DifferentialGeometry.Topology.Planar.SeamChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

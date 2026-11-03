@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
+module
+
+public import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
+
+@[expose] public section
 
 set_option autoImplicit false
 

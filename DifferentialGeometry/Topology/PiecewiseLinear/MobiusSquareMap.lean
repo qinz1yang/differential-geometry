@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusSquare
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAffine
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusSquare
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAffine
+
+@[expose] public section
 
 open Set
 

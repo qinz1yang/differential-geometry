@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
-import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.Geometry.Operator
@@ -195,7 +198,7 @@ theorem norm_smoothScalarMulFun_le
   simpa only [smoothMulH1ComplConst] using h
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma norm_smoothScalarMulLin_le
+lemma norm_smoothScalarMulLin_le
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     ‖smoothScalarMulLin (I := I) (M := M) g φ v‖ ≤
       smoothMulH1ComplConst (I := I) (M := M) g φ * ‖v‖ :=
@@ -214,7 +217,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     smoothScalarMul (I := I) (M := M) g φ v =
       smoothScalarMulFun (I := I) (M := M) g φ v := rfl
 
-private noncomputable def smoothMulH1ComplOnSmooth
+noncomputable def smoothMulH1ComplOnSmooth
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
     SmoothScalar g →L[ℝ] H1Compl g :=
   (smoothToH1Compl (I := I) (M := M) g).comp

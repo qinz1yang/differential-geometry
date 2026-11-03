@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -54,7 +58,7 @@ protected theorem EuclidAEEq.trans
     {u v w : EuclidWkp (d := d) k p hp Ω}
     (huv : EuclidAEEq u v) (hvw : EuclidAEEq v w) : EuclidAEEq u w :=
   Filter.EventuallyEq.trans huv hvw
-private theorem eadd_rel
+theorem eadd_rel
     {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     {u₁ u₂ v₁ v₂ : EuclidWkp (d := d) k p hp Ω}
@@ -63,7 +67,7 @@ private theorem eadd_rel
   filter_upwards [hu, hv] with x hux hvx
   change u₁.1 x + v₁.1 x = u₂.1 x + v₂.1 x
   rw [hux, hvx]
-private theorem eneg_rel
+theorem eneg_rel
     {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     {u v : EuclidWkp (d := d) k p hp Ω}
@@ -71,7 +75,7 @@ private theorem eneg_rel
   filter_upwards [h] with x hx
   change -u.1 x = -v.1 x
   rw [hx]
-private theorem esmul_rel
+theorem esmul_rel
     {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (c : ℝ) {u v : EuclidWkp (d := d) k p hp Ω}
@@ -156,7 +160,7 @@ theorem emk_erep
     emk (d := d) k p hp Ω (erep (d := d) k p hp Ω a) = a :=
   Quotient.out_eq a
 
-private theorem eadd_zero
+theorem eadd_zero
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (a : EuclidWkpQ (d := d) k p hp Ω) :
@@ -167,7 +171,7 @@ private theorem eadd_zero
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) u
   rw [add_zero]
 
-private theorem ezero_add
+theorem ezero_add
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (a : EuclidWkpQ (d := d) k p hp Ω) :
@@ -178,7 +182,7 @@ private theorem ezero_add
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) u
   rw [zero_add]
 
-private theorem eadd_assoc
+theorem eadd_assoc
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (a b c : EuclidWkpQ (d := d) k p hp Ω) :
@@ -190,7 +194,7 @@ private theorem eadd_assoc
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) (u + (v + w))
   rw [add_assoc]
 
-private theorem eadd_comm
+theorem eadd_comm
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (a b : EuclidWkpQ (d := d) k p hp Ω) :
@@ -201,7 +205,7 @@ private theorem eadd_comm
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) (v + u)
   rw [add_comm]
 
-private theorem eneg_add_self
+theorem eneg_add_self
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (a : EuclidWkpQ (d := d) k p hp Ω) :
@@ -212,7 +216,7 @@ private theorem eneg_add_self
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) 0
   rw [neg_add_cancel]
 
-private theorem esub_add_neg
+theorem esub_add_neg
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (a b : EuclidWkpQ (d := d) k p hp Ω) :
@@ -223,7 +227,7 @@ private theorem esub_add_neg
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) (u + -v)
   rw [sub_eq_add_neg]
 
-private theorem eone_smul
+theorem eone_smul
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (u : EuclidWkpQ (d := d) k p hp Ω) : esmul k p hp Ω 1 u = u := by
@@ -233,7 +237,7 @@ private theorem eone_smul
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) v
   rw [one_smul]
 
-private theorem emul_smul
+theorem emul_smul
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (a b : ℝ) (u : EuclidWkpQ (d := d) k p hp Ω) :
@@ -244,7 +248,7 @@ private theorem emul_smul
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) (a • b • v)
   rw [mul_smul]
 
-private theorem esmul_zero
+theorem esmul_zero
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)] (c : ℝ) :
     esmul k p hp Ω c (ezero k p hp Ω) = ezero k p hp Ω := by
@@ -253,7 +257,7 @@ private theorem esmul_zero
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) 0
   rw [smul_zero]
 
-private theorem esmul_add
+theorem esmul_add
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)] (c : ℝ)
     (u v : EuclidWkpQ (d := d) k p hp Ω) :
@@ -265,7 +269,7 @@ private theorem esmul_add
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) (c • f + c • h)
   rw [smul_add]
 
-private theorem eadd_smul
+theorem eadd_smul
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)] (a b : ℝ)
     (u : EuclidWkpQ (d := d) k p hp Ω) :
@@ -277,7 +281,7 @@ private theorem eadd_smul
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) (a • f + b • f)
   rw [add_smul]
 
-private theorem ezero_smul
+theorem ezero_smul
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (u : EuclidWkpQ (d := d) k p hp Ω) :
@@ -287,17 +291,17 @@ private theorem ezero_smul
   change Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) (0 • f) =
     Quotient.mk (euclidWkpSetoid (d := d) k p hp Ω) 0
   rw [zero_smul]
-@[reducible] private noncomputable instance ewkpZero
+@[reducible] noncomputable instance ewkpZero
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     Zero (EuclidWkpQ (d := d) k p hp Ω) :=
   ⟨ezero k p hp Ω⟩
-@[reducible] private noncomputable instance ewkpAdd
+@[reducible] noncomputable instance ewkpAdd
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     Add (EuclidWkpQ (d := d) k p hp Ω) :=
   ⟨eadd k p hp Ω⟩
-@[reducible] private noncomputable instance ewkpNeg
+@[reducible] noncomputable instance ewkpNeg
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     Neg (EuclidWkpQ (d := d) k p hp Ω) :=
@@ -323,12 +327,12 @@ private theorem ezero_smul
   sub_eq_add_neg := esub_add_neg k hp
   nsmul := nsmulRec
   zsmul := zsmulRec
-@[reducible] private noncomputable instance ewkpAddGroupInst
+@[reducible] noncomputable instance ewkpAddGroupInst
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     AddCommGroup (EuclidWkpQ (d := d) k p hp Ω) :=
   ewkpAddGroup (d := d) k p hp Ω
-@[reducible] private noncomputable def ewkpModule
+@[reducible] noncomputable def ewkpModule
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     @Module ℝ (EuclidWkpQ (d := d) k p hp Ω)
@@ -340,7 +344,7 @@ private theorem ezero_smul
   smul_add := esmul_add k hp
   add_smul := eadd_smul k hp
   zero_smul := ezero_smul k hp
-@[reducible] private noncomputable instance ewkpModuleInst
+@[reducible] noncomputable instance ewkpModuleInst
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     Module ℝ (EuclidWkpQ (d := d) k p hp Ω) :=
@@ -411,7 +415,7 @@ private theorem enorm_eq_zero
     have hae : EuclidAEEq u 0 := Quotient.exact h
     exact (wkpNorm_congr_ae (d := d) hp Fact.out hae).trans
       (wkpNorm_zero_fun_zero (d := d) hp Fact.out)
-@[reducible] private noncomputable def ewkpNormInst
+@[reducible] noncomputable def ewkpNormInst
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     Norm (EuclidWkpQ (d := d) k p hp Ω) where
@@ -421,7 +425,7 @@ private theorem enorm_eq_zero
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     Norm (EuclidWkpQ (d := d) k p hp Ω) :=
   ewkpNormInst (d := d) k p hp Ω
-private theorem ewkpCore
+theorem ewkpCore
     (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)] :
     @NormedSpace.Core ℝ (EuclidWkpQ (d := d) k p hp Ω)

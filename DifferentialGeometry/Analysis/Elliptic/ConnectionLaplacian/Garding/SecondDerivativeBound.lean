@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.FirstDerivativeBound
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.CauchySchwarz
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.FirstDerivativeBound
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 

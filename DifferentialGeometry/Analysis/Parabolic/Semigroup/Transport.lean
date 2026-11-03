@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Composition
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Composition
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

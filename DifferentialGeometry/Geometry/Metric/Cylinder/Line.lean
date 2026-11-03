@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Topology.Covering.Line
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+public import DifferentialGeometry.Topology.Covering.Line
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric
-import DifferentialGeometry.Geometry.Metric.LipschitzCurves
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+module
+
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+
+@[expose] public section
 
 section
 

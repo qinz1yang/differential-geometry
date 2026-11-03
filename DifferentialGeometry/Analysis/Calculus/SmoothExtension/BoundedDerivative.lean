@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+
+@[expose] public section
 
 section
 

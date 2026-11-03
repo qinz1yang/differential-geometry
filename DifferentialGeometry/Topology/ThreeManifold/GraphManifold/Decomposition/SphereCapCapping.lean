@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapImmersions
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCarrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapImmersions
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,14 +25,14 @@ local instance sphereCapCappingBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCe
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 
-private theorem sphereCapCoreOpen_of_interior {x : C.Carrier}
+theorem sphereCapCoreOpen_of_interior {x : C.Carrier}
     (hx : C.model.IsInteriorPoint x) : x ∈ B.sphereCapCoreOpen := by
   intro hs
   obtain ⟨i, z, hz⟩ := mem_iUnion.mp hs
   have hb : C.model.IsBoundaryPoint x := hz ▸ B.sphere_zero_boundary i z
   exact (C.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp hx hb
 
-private theorem sphereCapReparameterizedCap_range (i : Fin B.sphereCount) :
+theorem sphereCapReparameterizedCap_range (i : Fin B.sphereCount) :
     range (B.sphereCapReparameterizedCap i) = range (B.sphereCapBall i) :=
   (B.sphereCapOrientationData.reparameterization i).surjective.range_comp (B.sphereCapBall i)
 

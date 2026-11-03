@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.MetricSpace.CompactChart
-import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
-import DifferentialGeometry.Topology.MetricSpace.LipschitzHomeomorph
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CompactChart
+public import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzHomeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

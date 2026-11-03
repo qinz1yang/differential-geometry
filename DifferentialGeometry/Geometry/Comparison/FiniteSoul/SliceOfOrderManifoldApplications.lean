@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

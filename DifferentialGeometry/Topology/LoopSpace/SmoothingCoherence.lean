@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularSmoothing
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.RegularSmoothing
+
+@[expose] public section
 
 noncomputable section
 

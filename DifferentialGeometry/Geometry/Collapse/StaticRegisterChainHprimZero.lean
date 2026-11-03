@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
-import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
+public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
+
+@[expose] public section
 
 set_option autoImplicit false
 

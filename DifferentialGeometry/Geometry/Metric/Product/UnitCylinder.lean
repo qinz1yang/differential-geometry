@@ -1,9 +1,13 @@
-import Mathlib.Order.Interval.Set.ProjIcc
-import DifferentialGeometry.Geometry.Neck.SpatialNeck
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereShortConnector
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
-import DifferentialGeometry.Geometry.Metric.Product.DiameterConnector
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+module
+
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereShortConnector
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
+public import DifferentialGeometry.Geometry.Metric.Product.DiameterConnector
+public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

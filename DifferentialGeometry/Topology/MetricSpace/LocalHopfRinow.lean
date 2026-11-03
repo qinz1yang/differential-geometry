@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.CompactMinimizingCurve
-import DifferentialGeometry.Topology.MetricSpace.HopfRinow
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CompactMinimizingCurve
+public import DifferentialGeometry.Topology.MetricSpace.HopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 

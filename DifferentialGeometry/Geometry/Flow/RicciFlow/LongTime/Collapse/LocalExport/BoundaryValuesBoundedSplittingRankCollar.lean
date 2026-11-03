@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarCoordinateBound
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueEstimates
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueCollarEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryValuesBoundedSplittingRank
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarCoordinateBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryValuesBoundedSplittingRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

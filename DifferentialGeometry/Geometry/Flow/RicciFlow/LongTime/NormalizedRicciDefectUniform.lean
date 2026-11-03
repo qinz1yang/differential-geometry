@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Order.SequenceThreshold
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
+public import DifferentialGeometry.Topology.Order.SequenceThreshold
+
+@[expose] public section
 
 set_option autoImplicit false
 

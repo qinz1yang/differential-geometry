@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
-import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
-import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

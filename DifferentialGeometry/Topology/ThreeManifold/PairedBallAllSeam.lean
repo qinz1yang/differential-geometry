@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

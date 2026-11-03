@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
@@ -34,26 +38,26 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance : IsManifold I 1 M := inferInstance
-private local instance : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
-private local instance : Module ℝ E := inferInstance
-private local instance : AddCommMonoid E := inferInstance
-private local instance : AddCommGroup E := inferInstance
-private local instance : SeminormedAddCommGroup E := inferInstance
-private local instance : NormedSpace ℝ E := inferInstance
+local instance CovariantDerivative.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := inferInstance
+local instance instTopologicalSpaceCovariantDerivative : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+local instance instModuleCovariantDerivative : Module ℝ E := inferInstance
+local instance instAddCommMonoidCovariantDerivative : AddCommMonoid E := inferInstance
+local instance instAddCommGroupCovariantDerivative : AddCommGroup E := inferInstance
+local instance instSeminormedAddCommGroupCovariantDerivative : SeminormedAddCommGroup E := inferInstance
+local instance instNormedSpaceCovariantDerivative : NormedSpace ℝ E := inferInstance
 
-private local instance (x : M) : TopologicalSpace (TangentSpace I x) := inferInstance
-private local instance (x : M) : AddCommGroup (TangentSpace I x) := instAddCommGroupTangentSpace I x
-private local instance (x : M) : NormedAddCommGroup (TangentSpace I x) := tangentSpaceNormedAddCommGroup x
-private local instance (x : M) : Module ℝ (TangentSpace I x) := instModuleTangentSpace I x
+local instance instTopologicalSpaceCovariantDerivativeFib (x : M) : TopologicalSpace (TangentSpace I x) := inferInstance
+local instance instAddCommGroupCovariantDerivativeFib (x : M) : AddCommGroup (TangentSpace I x) := instAddCommGroupTangentSpace I x
+local instance instNormedAddCommGroupCovariantDerivative (x : M) : NormedAddCommGroup (TangentSpace I x) := tangentSpaceNormedAddCommGroup x
+local instance instModuleCovariantDerivativeFib (x : M) : Module ℝ (TangentSpace I x) := instModuleTangentSpace I x
 private local instance (x : M) : NormedSpace ℝ (TangentSpace I x) := tangentSpaceNormedSpace x
-private local instance (s : ℕ) (x : M) : TopologicalSpace (Tensor0SSpace s I x) :=
+local instance instTopologicalSpaceCovariantDerivative2 (s : ℕ) (x : M) : TopologicalSpace (Tensor0SSpace s I x) :=
   tensor0SSpaceTopologicalSpace s x
-private local instance (s : ℕ) (x : M) : AddCommGroup (Tensor0SSpace s I x) :=
+local instance instAddCommGroupCovariantDerivative2 (s : ℕ) (x : M) : AddCommGroup (Tensor0SSpace s I x) :=
   tensor0SSpaceAddCommGroup s x
-private local instance (s : ℕ) (x : M) : NormedAddCommGroup (Tensor0SSpace s I x) :=
+local instance instNormedAddCommGroupCovariantDerivative2 (s : ℕ) (x : M) : NormedAddCommGroup (Tensor0SSpace s I x) :=
   tensor0SSpaceNormedAddCommGroup s x
-private local instance (s : ℕ) (x : M) : Module ℝ (Tensor0SSpace s I x) :=
+local instance instModuleCovariantDerivative2 (s : ℕ) (x : M) : Module ℝ (Tensor0SSpace s I x) :=
   tensor0SSpaceModule s x
 private local instance (s : ℕ) (x : M) : NormedSpace ℝ (Tensor0SSpace s I x) :=
   tensor0SSpaceNormedSpace s x
@@ -185,7 +189,6 @@ theorem nablaRicciEndo_contMDiff
     TotalSpace.mk' E x (nablaRicciEndo (I := I) g X x (Y x))
   congr 1
 
-set_option backward.isDefEq.respectTransparency false in
 def nablaRicSlotOpFib (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (s : ℕ) (x : M) :
     Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x :=
@@ -205,7 +208,6 @@ def nablaRicSlotOpFib (g : SmoothRiemannianMetric I M)
           map_smul (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm]
         rfl }
 
-set_option backward.isDefEq.respectTransparency false in
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -219,7 +221,6 @@ omit [SigmaCompactSpace M] in
   rw [nablaRicSlotOpFib, LinearMap.coe_toContinuousLinearMap']
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -241,7 +242,6 @@ lemma nablaRicSlotOpFib_apply_eval (g : SmoothRiemannianMetric I M)
   rw [hcurry]
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 omit [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRicSlotOpFib_contMDiff (g : SmoothRiemannianMetric I M)
@@ -286,7 +286,6 @@ theorem nablaRicSlotOpFib_contMDiff (g : SmoothRiemannianMetric I M)
     (fun x : M => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
       (nablaRicciEndo (I := I) g X x)) hG
 
-set_option backward.isDefEq.respectTransparency false in
 def nablaRicSlotOpField (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (s : ℕ) :
     SmoothCcTensor g (s + 1) (s + 1) where
@@ -296,7 +295,6 @@ def nablaRicSlotOpField (g : SmoothRiemannianMetric I M)
       contMDiff_toFun := nablaRicSlotOpFib_contMDiff (I := I) (M := M) g X s }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 @[simp] lemma nablaRicSlotOpField_toSection (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (s : ℕ) (x : M) :
@@ -324,7 +322,6 @@ omit [SigmaCompactSpace M] in
       (nablaRicSlotOpField (I := I) (M := M) g X s) (covGrad (I := I) (M := M) g 0 s S) x]
 
 omit [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
 theorem nablaRicTraceSection_apply_leadingSlot
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (s : ℕ) (S : SmoothCcTensor g 0 s)
@@ -431,7 +428,6 @@ theorem leviCivita_covDeriv_ricEndoRaisedFib (g : SmoothRiemannianMetric I M)
   rw [hsplit, ← hWx]
   linarith [hcomp', hnabla', hcorr, hraise]
 
-set_option backward.isDefEq.respectTransparency false in
 omit [SigmaCompactSpace M] in
 private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
@@ -534,7 +530,6 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
   rw [hEndo, map_add]
   rw [← add_assoc, add_sub_cancel_right, add_sub_cancel_left]
 
-set_option backward.isDefEq.respectTransparency false in
 omit [SigmaCompactSpace M] in
 theorem tensorCovDerivAt_ricSlotOpField_eq_nablaRicSlotOpFib
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -553,7 +548,6 @@ theorem tensorCovDerivAt_ricSlotOpField_eq_nablaRicSlotOpFib
   exact ricSlotOp_core_curry_reading (I := I) (M := M) g s X x D v0
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covGrad_ricTraceSection_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g 0 s) :
@@ -568,7 +562,6 @@ theorem covGrad_ricTraceSection_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S)
 
 omit [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
 theorem tensorCovDerivAt_ricTraceSection_eq_nablaRicTrace_add
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

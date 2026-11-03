@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Normed.Affine.Isometry
-import DifferentialGeometry.Topology.GroupAction.SphereOrthogonalFixedPoint
+module
+
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import DifferentialGeometry.Topology.GroupAction.SphereOrthogonalFixedPoint
+public import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

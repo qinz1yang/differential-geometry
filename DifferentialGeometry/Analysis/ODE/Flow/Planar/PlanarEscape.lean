@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarTransverseNonreturn
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.TrappedPlanarOrbit
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarTransverseNonreturn
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TrappedPlanarOrbit
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff

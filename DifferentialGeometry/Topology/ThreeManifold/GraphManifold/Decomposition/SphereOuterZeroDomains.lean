@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereOuterCore
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ZeroDomainsOfExits
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereOuterCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ZeroDomainsOfExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

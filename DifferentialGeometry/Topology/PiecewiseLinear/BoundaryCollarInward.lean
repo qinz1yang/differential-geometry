@@ -3,10 +3,37 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap
@@ -16,7 +43,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
 variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   {e : B → X} (c : TwoSidedCollar e)
 
-private noncomputable def inwardValue (K : Set X) (q : unitInterval × K) : X := by
+noncomputable def inwardValue (K : Set X) (q : unitInterval × K) : X := by
   classical
   exact if hx : q.2.val ∈ c.range then
     let p := c.homeomorphRange.symm ⟨q.2.val, hx⟩
@@ -43,7 +70,7 @@ private theorem inwardValue_eq_of_outside_strip {K : Set X}
     exact hp
   · rfl
 
-private theorem continuous_inwardValue [CompactSpace B] [T2Space X] {K : Set X}
+theorem continuous_inwardValue [CompactSpace B] [T2Space X] {K : Set X}
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0) :
     Continuous (c.inwardValue K) := by
   let D := c.toFun '' (univ ×ˢ Icc (-1 : ℝ) 0)
@@ -91,7 +118,7 @@ private theorem toFun_mem_interior_of_neg {K : Set X}
   have h := c.isOpenEmbedding_toFun.injective ((c.zero_eq b).trans hb)
   exact (ne_of_lt hp) (congrArg Prod.snd h).symm
 
-private theorem inwardValue_mem_interior_or_eq {K : Set X}
+theorem inwardValue_mem_interior_or_eq {K : Set X}
     (hfront : frontier K ⊆ Set.range e)
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0) (q : unitInterval × K) :
     c.inwardValue K q ∈ interior K ∨ c.inwardValue K q = q.2.val := by
@@ -113,7 +140,7 @@ private theorem inwardValue_mem_interior_or_eq {K : Set X}
       exact hp
   · exact Or.inr rfl
 
-private theorem inwardValue_one_mem_interior {K : Set X}
+theorem inwardValue_one_mem_interior {K : Set X}
     (hfront : frontier K ⊆ Set.range e)
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0) (x : K) :
     c.inwardValue K (1, x) ∈ interior K := by
@@ -129,7 +156,7 @@ private theorem inwardValue_one_mem_interior {K : Set X}
     obtain ⟨b, hb⟩ := hfront ⟨subset_closure x.property, hi⟩
     exact hx ⟨(b, 0), (c.zero_eq b).trans hb⟩
 
-private theorem inwardValue_zero (K : Set X) (x : K) :
+theorem inwardValue_zero (K : Set X) (x : K) :
     c.inwardValue K (0, x) = x.val := by
   classical
   unfold inwardValue

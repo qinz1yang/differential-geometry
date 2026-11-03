@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.EuclideanHalfSpace
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
-import DifferentialGeometry.Analysis.Integration.Measure.Boundary
-import DifferentialGeometry.Analysis.Integration.Measure.SurfaceFlux
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.EuclideanHalfSpace
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
+public import DifferentialGeometry.Analysis.Integration.Measure.Boundary
+public import DifferentialGeometry.Analysis.Integration.Measure.SurfaceFlux
+
+@[expose] public section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff
@@ -17,8 +21,8 @@ variable {n : Nat} {M : Type*} [TopologicalSpace M]
 local notation "J" => modelWithCornersEuclideanHalfSpace (n + 1)
 local notation "V" => EuclideanSpace Real (Fin (n + 1))
 
-private local instance : MeasurableSpace V := borel _
-private local instance : BorelSpace V := ⟨rfl⟩
+local instance instMeasurableSpaceChartLocalFlux : MeasurableSpace V := borel _
+local instance instBorelSpaceChartLocalFlux : BorelSpace V := ⟨rfl⟩
 
 theorem integral_chartDensity_mul_localDivergenceWithin_add_tangentSectionAction_eq_face
     (g : SmoothRiemannianMetric J M) (alpha : M)

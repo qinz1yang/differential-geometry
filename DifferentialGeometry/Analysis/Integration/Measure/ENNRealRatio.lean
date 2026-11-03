@@ -1,9 +1,13 @@
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Basic.ENNReal.Inv
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

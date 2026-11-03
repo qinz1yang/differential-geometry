@@ -1,6 +1,10 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Topology.Order.LeftRightNhds
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Topology.Order.LeftRightNhds
+
+@[expose] public section
 
 set_option autoImplicit false
 

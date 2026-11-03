@@ -1,12 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalHarnack
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.NonnegativeCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalHarnack
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.NonnegativeCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+import all Mathlib.Analysis.InnerProductSpace.ExteriorPower
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +22,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
-private instance roundSphereShrinkFlowFinrank :
+instance roundSphereShrinkFlowFinrank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 abbrev RoundSphereShrinkSpace := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
@@ -37,11 +39,11 @@ abbrev roundSphereShrinkFlowMetric : SmoothRiemannianMetric (𝓡 3) RoundSphere
 abbrev roundSphereShrinkFlowPotential : C^∞⟮𝓡 3, RoundSphereShrinkSpace; ℝ⟯ :=
   Geometry.roundSphereShrinkerPotential (A := EuclideanSpace ℝ (Fin 4)) (n := 3)
 
-private abbrev roundSphereShrinkFlowComplete :
+abbrev roundSphereShrinkFlowComplete :
     RiemannianMetricComplete (I := 𝓡 3) roundSphereShrinkFlowMetric :=
   Geometry.roundSphereShrinkerMetric_complete (A := EuclideanSpace ℝ (Fin 4)) (n := 3) (by decide)
 
-private abbrev roundSphereShrinkFlowSoliton :
+abbrev roundSphereShrinkFlowSoliton :
     Geometry.gradientRicciSoliton (I := 𝓡 3) roundSphereShrinkFlowMetric
       roundSphereShrinkFlowPotential 1 :=
   Geometry.gradientRicciSoliton_roundSphere (A := EuclideanSpace ℝ (Fin 4)) (n := 3) (by decide)

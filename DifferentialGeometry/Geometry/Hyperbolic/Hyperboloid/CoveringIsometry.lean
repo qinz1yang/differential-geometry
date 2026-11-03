@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Lipschitz
-import DifferentialGeometry.Topology.Covering.Isometry
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.Covering.Isometry
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
+
+@[expose] public section
 
 noncomputable section
 

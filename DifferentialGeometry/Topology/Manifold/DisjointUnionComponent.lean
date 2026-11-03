@@ -1,6 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.Manifold.DisjointUnion
-import DifferentialGeometry.Topology.Manifold.SigmaComponent
+module
+
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.Manifold.DisjointUnion
+public import DifferentialGeometry.Topology.Manifold.SigmaComponent
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -75,9 +88,10 @@ theorem closedOrientedUnionComponent_apply (i : ι) (x : (M i).Carrier)
         (fun j => (M j).Carrier) i x) : Diffeomorph (𝓡 3) (𝓡 3) A B ∞) y).val =
           (⟨i, y.val⟩ : (closedOrientedUnion M).Carrier) := by
     intro A B ha hb y
-    subst A
-    subst B
-    rfl
+    cases ha
+    cases hb
+    exact sigmaComponentDiffeomorph_apply (I := 𝓡 3)
+      (M := fun j => (M j).Carrier) i x y
   exact htransport _ _
     (TopologicalSpace.Opens.ext ((M i).componentSet_mk x))
     (TopologicalSpace.Opens.ext ((closedOrientedUnion M).componentSet_mk

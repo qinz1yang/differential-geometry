@@ -1,7 +1,13 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
-import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardAngle
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardAngle
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+import all DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
+import all DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,11 +18,8 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff Topology NNReal
 
-open private side_data_of_oriented
-  from DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
-open private spatialNeckLineHomeomorph spatialNeckLine_center spatialNeckLine_negative_iff
-  spatialNeckLine_positive_iff
-  from DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness (side_data_of_oriented)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (spatialNeckLineHomeomorph spatialNeckLine_center spatialNeckLine_negative_iff spatialNeckLine_positive_iff)
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

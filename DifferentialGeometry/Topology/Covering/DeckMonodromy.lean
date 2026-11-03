@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Homotopy.Product
-import DifferentialGeometry.Topology.Covering.CoveringMap
-import DifferentialGeometry.Topology.Covering.DeckGroup
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Homotopy.Product
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -90,7 +93,7 @@ noncomputable def collarMap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace
     {φ : Y × Ioo (0 : ℝ) 1 → X} (hφ : IsOpenEmbedding φ) (s₀ : Ioo (0 : ℝ) 1) : C(Y, X) :=
   ⟨fun y => φ (y, s₀), hφ.continuous.comp (continuous_id.prodMk continuous_const)⟩
 
-private noncomputable def fundamentalGroupEquivDeck (hp : IsCoveringMap p)
+noncomputable def fundamentalGroupEquivDeck (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) {x : X} (e : p ⁻¹' {x}) :
     FundamentalGroup X x ≃* coveringDeckGroup p :=
   ((isQuotientCoveringMap_coveringDeckGroup hp hsurj).fundamentalGroupEquiv e).trans

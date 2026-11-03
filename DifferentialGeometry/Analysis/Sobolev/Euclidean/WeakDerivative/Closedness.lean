@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+
+@[expose] public section
 
 noncomputable section
 

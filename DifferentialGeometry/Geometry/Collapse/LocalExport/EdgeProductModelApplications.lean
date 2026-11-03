@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

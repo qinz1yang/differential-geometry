@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+module
+
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

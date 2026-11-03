@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.Nesting
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.Nesting
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.SphereSeparation.SphereSides
 

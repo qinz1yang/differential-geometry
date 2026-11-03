@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
-import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
+public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreVolume
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

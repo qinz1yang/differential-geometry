@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CircleStageGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageGeometry
-import DifferentialGeometry.Geometry.Collapse.CircleStageProjection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleStageProjection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

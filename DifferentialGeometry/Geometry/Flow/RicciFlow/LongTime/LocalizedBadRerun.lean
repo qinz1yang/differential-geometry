@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedBadSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedBadSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

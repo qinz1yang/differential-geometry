@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,8 +14,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private CutoffFields CutoffFields.transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+open DifferentialGeometry.RicciFlow.Surgery.Topology (CutoffFields)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.CutoffFields (transport)
 
 private theorem transport_nominalRadius_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}

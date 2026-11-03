@@ -1,5 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallCaptureHGI
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallCaptureHGI
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

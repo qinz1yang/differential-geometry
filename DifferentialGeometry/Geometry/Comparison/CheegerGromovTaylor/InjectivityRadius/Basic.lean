@@ -1,14 +1,68 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Fiber.Iteration
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.HomotopyLift
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
-import DifferentialGeometry.Analysis.Integration.Measure.ENNRealRatio
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Fiber.Iteration
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.HomotopyLift
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
+public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+public import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
+public import DifferentialGeometry.Analysis.Integration.Measure.ENNRealRatio
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.Nontrivial.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,8 +92,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance InjectivityRadiusBasic.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance InjectivityRadiusBasic.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

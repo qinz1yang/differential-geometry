@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.GeodesicInterpolation
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
-import DifferentialGeometry.Topology.MetricSpace.Geodesic
+module
+
+public import DifferentialGeometry.Geometry.Metric.GeodesicInterpolation
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
+public import DifferentialGeometry.Topology.MetricSpace.Geodesic
+
+@[expose] public section
 
 noncomputable section
 

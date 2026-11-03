@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

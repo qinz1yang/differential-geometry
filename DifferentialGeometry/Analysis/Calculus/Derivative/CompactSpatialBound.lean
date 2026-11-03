@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
+
+@[expose] public section
 
 noncomputable section
 

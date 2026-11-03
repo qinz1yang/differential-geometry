@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Integration.Convolution.Bilinear
-import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDerivative
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Integration.Convolution.Bilinear
+public import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

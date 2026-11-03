@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-private instance instContMDiffMetricCov (g : SmoothRiemannianMetric I M) :
+instance MetricPairing.instContMDiffMetricCov (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
   CovariantDerivative.contMDiffCovariantDerivativeOn_univ_iff.mp
     (metricCov_smooth (I := I) g isOpen_univ)

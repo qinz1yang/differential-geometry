@@ -1,9 +1,13 @@
 
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,8 +24,8 @@ open Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance instE : MeasurableSpace E := borel E
-private local instance instEB : BorelSpace E := ⟨rfl⟩
+local instance instE : MeasurableSpace E := borel E
+local instance instEB : BorelSpace E := ⟨rfl⟩
 
 noncomputable def finrankProdRealEquiv :
     Fin (Module.finrank ℝ (E × ℝ)) ≃ Fin (Module.finrank ℝ E) ⊕ Fin (Module.finrank ℝ ℝ) :=

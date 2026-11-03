@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
+
+@[expose] public section
 
 set_option autoImplicit false
 

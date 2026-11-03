@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionReconstruction
-import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationManifoldThree
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionReconstruction
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationManifoldThree
+
+@[expose] public section
 
 set_option autoImplicit false
 

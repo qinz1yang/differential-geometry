@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
-import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+public import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

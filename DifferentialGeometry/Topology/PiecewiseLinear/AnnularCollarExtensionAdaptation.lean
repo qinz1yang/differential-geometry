@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Topology
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+
+@[expose] public section
 
 open Set Metric
 open scoped Topology Manifold ContDiff

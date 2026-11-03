@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

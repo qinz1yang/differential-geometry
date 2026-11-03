@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

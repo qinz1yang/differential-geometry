@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
-import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
+public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

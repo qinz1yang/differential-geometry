@@ -1,8 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Analysis.Sobolev.Manifold.DirectionalDerivative
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.DirectionalDerivative
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev DirichletDirectionalDerivative.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -37,39 +38,39 @@ open DifferentialGeometry.Geometry.Operator.WithBoundary
 open DifferentialGeometry.Integral.Measure
 
 noncomputable def dirichletDirectionalDerivativeSmooth
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (DirichletDirectionalDerivative.I_half n) M)
+    (Y : Cₛ^∞⟮DirichletDirectionalDerivative.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletDirectionalDerivative.I_half n) : M → Type _)⟯)
     (v : SmoothScalarDirichlet q) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
+    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletDirectionalDerivative.I_half n) (M := M) q) :=
   DifferentialGeometry.Analysis.Sobolev.directionalDerivativeSmooth q Y v
 
 theorem dirichletDirectionalDerivativeSmooth_coeFn
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (DirichletDirectionalDerivative.I_half n) M)
+    (Y : Cₛ^∞⟮DirichletDirectionalDerivative.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletDirectionalDerivative.I_half n) : M → Type _)⟯)
     (v : SmoothScalarDirichlet q) :
     (dirichletDirectionalDerivativeSmooth q Y v : M → ℝ) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) q]
+        riemannianVolumeMeasure (I := DirichletDirectionalDerivative.I_half n) (M := M) q]
       fun x : M => q.inner x (Y x)
-        ((gradGWithBoundarySection (I := I_half n) q
+        ((gradGWithBoundarySection (I := DirichletDirectionalDerivative.I_half n) q
           v.smooth v.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x) :=
+          Cₛ^∞⟮DirichletDirectionalDerivative.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (DirichletDirectionalDerivative.I_half n) : M → Type _)⟯) x) :=
   DifferentialGeometry.Analysis.Sobolev.directionalDerivativeSmooth_coeFn q Y v
 
 noncomputable def dirichletDirectionalDerivativeCLM
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
+    (q : SmoothRiemannianMetric (DirichletDirectionalDerivative.I_half n) M)
+    (Y : Cₛ^∞⟮DirichletDirectionalDerivative.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletDirectionalDerivative.I_half n) : M → Type _)⟯) :
     H1ComplDirichlet q →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletDirectionalDerivative.I_half n) (M := M) q) :=
   DifferentialGeometry.Analysis.Sobolev.directionalDerivativeCLM q Y
 
 theorem dirichletDirectionalDerivativeCLM_smoothToH1ComplDirichlet
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (DirichletDirectionalDerivative.I_half n) M)
+    (Y : Cₛ^∞⟮DirichletDirectionalDerivative.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletDirectionalDerivative.I_half n) : M → Type _)⟯)
     (v : SmoothScalarDirichlet q) :
     dirichletDirectionalDerivativeCLM q Y
         (smoothToH1ComplDirichlet q v) =
@@ -77,9 +78,9 @@ theorem dirichletDirectionalDerivativeCLM_smoothToH1ComplDirichlet
   DifferentialGeometry.Analysis.Sobolev.directionalDerivativeCLM_smoothToH1ComplDirichlet q Y v
 
 theorem norm_dirichletDirectionalDerivativeCLM_le
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (DirichletDirectionalDerivative.I_half n) M)
+    (Y : Cₛ^∞⟮DirichletDirectionalDerivative.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletDirectionalDerivative.I_half n) : M → Type _)⟯)
     {B : ℝ} (hB : 0 ≤ B)
     (hY : ∀ x : M, q.inner x (Y x) (Y x) ≤ B) :
     ‖dirichletDirectionalDerivativeCLM q Y‖ ≤ Real.sqrt B :=

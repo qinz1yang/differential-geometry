@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Basic.Real.Sign
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Classes
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Basic.Real.Sign
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Classes
+
+@[expose] public section
 
 noncomputable section
 open scoped Topology

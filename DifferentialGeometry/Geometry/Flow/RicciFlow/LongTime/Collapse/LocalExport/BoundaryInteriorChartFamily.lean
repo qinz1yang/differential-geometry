@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegionalFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegionalBindingApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

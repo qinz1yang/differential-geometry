@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
+module
+
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,26 +14,26 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev LocalMapsTransport.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
-  [TopologicalSpace N] [ChartedSpace E3 N] [T2Space N]
+variable {M N : Type*} [TopologicalSpace M] [ChartedSpace LocalMapsTransport.E3 M] [T2Space M]
+  [TopologicalSpace N] [ChartedSpace LocalMapsTransport.E3 N] [T2Space N]
   (c d : BallChart 3 (𝓡 3) M) (c' d' : BallChart 3 (𝓡 3) N)
   (F : Diffeomorph (𝓡 3) (𝓡 3) M N ∞)
-  (hc : ∀ x ∈ Metric.closedBall (0 : E3) 2, F (c.chart x) = c'.chart x)
-  (hd : ∀ x ∈ Metric.closedBall (0 : E3) 2, F (d.chart x) = d'.chart x)
+  (hc : ∀ x ∈ Metric.closedBall (0 : LocalMapsTransport.E3) 2, F (c.chart x) = c'.chart x)
+  (hd : ∀ x ∈ Metric.closedBall (0 : LocalMapsTransport.E3) 2, F (d.chart x) = d'.chart x)
 
 omit [T2Space M] [T2Space N] in
 private theorem chart_image_closedBall_one_eq
     (e : BallChart 3 (𝓡 3) M) (e' : BallChart 3 (𝓡 3) N)
-    (he : ∀ x ∈ Metric.closedBall (0 : E3) 2, F (e.chart x) = e'.chart x) :
+    (he : ∀ x ∈ Metric.closedBall (0 : LocalMapsTransport.E3) 2, F (e.chart x) = e'.chart x) :
     F '' (e.chart '' Metric.closedBall 0 1) = e'.chart '' Metric.closedBall 0 1 := by
   rw [Set.image_image]
   exact Set.image_congr (fun x hx => he x
     (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx))
 
 include hc hd in
-private theorem mem_coreInterior_iff : ∀ x : M,
+theorem mem_coreInterior_iff : ∀ x : M,
     x ∈ coreInterior c d ↔ F x ∈ coreInterior c' d' := by
   intro x
   have himg : F '' (c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1) =
@@ -82,7 +86,7 @@ theorem homeomorphOfChartTransport_bandInterior
         (bandInteriorInclusion c d hcd a x) =
       bandInteriorInclusion c' d' hcd' a x := rfl
 
-variable [ChartedSpace E3 (SelfAttachment.Quotient c' d' hcd' a)]
+variable [ChartedSpace LocalMapsTransport.E3 (SelfAttachment.Quotient c' d' hcd' a)]
   [IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c' d' hcd' a)]
 
 theorem local_maps_of_chart_transport
@@ -93,7 +97,7 @@ theorem local_maps_of_chart_transport
       (lowerCollar c' d' hcd' a) (collarZero z))
     (hupper : ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (upperCollar c' d' hcd' a) (collarZero z)) :
-    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3)
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := LocalMapsTransport.E3)
       (homeomorphOfChartTransport c d c' d' hcd hcd' F.toHomeomorph hc hd a)
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (coreInteriorInclusion c d hcd a) ∧
       IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
@@ -103,7 +107,7 @@ theorem local_maps_of_chart_transport
       ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
         (upperCollar c d hcd a) (collarZero z) := by
   let Hq := homeomorphOfChartTransport c d c' d' hcd hcd' F.toHomeomorph hc hd a
-  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) Hq
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := LocalMapsTransport.E3) Hq
   let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
     (I := 𝓡 3) (n := ∞) Hq
   let C := coreInteriorDiffeomorphOfChartTransport c d c' d' F hc hd

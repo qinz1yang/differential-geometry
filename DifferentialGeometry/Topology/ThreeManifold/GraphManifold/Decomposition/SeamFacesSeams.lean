@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesParams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.EndSliceEmbedding
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.EndSliceEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

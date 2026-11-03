@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+
+@[expose] public section
 
 set_option autoImplicit false
 

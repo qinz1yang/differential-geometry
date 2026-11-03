@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCrossing
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCrossing
+
+@[expose] public section
 
 set_option autoImplicit false
 

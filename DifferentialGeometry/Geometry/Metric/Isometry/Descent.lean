@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.Isometry
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+
+@[expose] public section
 
 namespace IsometryEquiv
 

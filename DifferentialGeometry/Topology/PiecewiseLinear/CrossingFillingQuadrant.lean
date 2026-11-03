@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCharts
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCharts
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceShrinker
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceShrinker
+
+@[expose] public section
 
 set_option autoImplicit false
 

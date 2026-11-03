@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

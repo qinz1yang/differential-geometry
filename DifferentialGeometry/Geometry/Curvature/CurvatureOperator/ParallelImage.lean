@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.EndomorphismNaturality
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.EndomorphismNaturality
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
+
+@[expose] public section
 
 noncomputable section
 

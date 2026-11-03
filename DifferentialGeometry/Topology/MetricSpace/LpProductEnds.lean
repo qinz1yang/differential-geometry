@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Topology.MetricSpace.ProductEnds
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Topology.MetricSpace.ProductEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

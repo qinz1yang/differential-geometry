@@ -1,6 +1,10 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
-import DifferentialGeometry.Analysis.Asymptotics.ENNRealComparison
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
+public import DifferentialGeometry.Analysis.Asymptotics.ENNRealComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

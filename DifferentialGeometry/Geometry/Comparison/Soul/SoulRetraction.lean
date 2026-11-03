@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.VectorBundle.Homotopy
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

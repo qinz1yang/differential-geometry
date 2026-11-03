@@ -1,9 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -33,18 +36,18 @@ private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev InteriorSmoothScalarPreH1.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-structure InteriorSmoothScalar (g : SmoothRiemannianMetric (I_half n) M) where
+structure InteriorSmoothScalar (g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M) where
   toFun : M → ℝ
-  smooth : ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞ toFun
-  interior_support : tsupport toFun ⊆ (I_half n).interior M
+  smooth : ContMDiff (InteriorSmoothScalarPreH1.I_half n) 𝓘(ℝ, ℝ) ∞ toFun
+  interior_support : tsupport toFun ⊆ (InteriorSmoothScalarPreH1.I_half n).interior M
 
 namespace InteriorSmoothScalar
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
 
 @[ext] theorem ext {f h : InteriorSmoothScalar g} (hfh : f.toFun = h.toFun) : f = h := by
   cases f; cases h; congr
@@ -189,84 +192,84 @@ variable [T2Space M] [CompactSpace M]
 omit [CompactSpace M] in
 omit [T2Space M] in
 lemma InteriorSmoothScalar.continuous_inner_grad
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f h : InteriorSmoothScalar g) :
     Continuous (fun x : M =>
       g.inner x ((gradGWithBoundarySection
-            (I := I_half n) g f.smooth f.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
+            (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
         ((gradGWithBoundarySection
-            (I := I_half n) g h.smooth h.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)) :=
-  TangentBundle.continuous_g_inner_of_smooth_sections (I := I_half n) g
-    (gradGWithBoundarySection (I := I_half n) g f.smooth f.interior_support)
-    (gradGWithBoundarySection (I := I_half n) g h.smooth h.interior_support)
+            (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)) :=
+  TangentBundle.continuous_g_inner_of_smooth_sections (I := InteriorSmoothScalarPreH1.I_half n) g
+    (gradGWithBoundarySection (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support)
+    (gradGWithBoundarySection (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support)
 
 omit [T2Space M] [CompactSpace M] in
 protected lemma InteriorSmoothScalar.continuous_mul
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f h : InteriorSmoothScalar g) :
     Continuous (fun x : M => f.toFun x * h.toFun x) :=
   f.smooth.continuous.mul h.smooth.continuous
 
 lemma InteriorSmoothScalar.integrable_mul
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f h : InteriorSmoothScalar g) :
     Integrable (fun x : M => f.toFun x * h.toFun x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I_half n) (M := M) g
+      (riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g) := by
+  have : IsFiniteMeasure (riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g
   exact (f.continuous_mul h).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 lemma InteriorSmoothScalar.integrable_inner_grad
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f h : InteriorSmoothScalar g) :
     Integrable (fun x : M =>
         g.inner x ((gradGWithBoundarySection
-              (I := I_half n) g f.smooth f.interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x)
+              (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+            Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
           ((gradGWithBoundarySection
-              (I := I_half n) g h.smooth h.interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x))
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I_half n) (M := M) g
+              (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+            Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x))
+      (riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g) := by
+  have : IsFiniteMeasure (riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g
   exact (f.continuous_inner_grad h).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 def interiorSmoothScalarH1Inner
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (f h : InteriorSmoothScalar g) : ℝ :=
   (∫ x, f.toFun x * h.toFun x
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
+      ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) +
   (∫ x, g.inner x ((gradGWithBoundarySection
-            (I := I_half n) g f.smooth f.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
+            (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
         ((gradGWithBoundarySection
-            (I := I_half n) g h.smooth h.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g))
+            (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
+      ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g))
 
 lemma interiorSmoothScalarH1Inner_def
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f h : InteriorSmoothScalar g) :
     interiorSmoothScalarH1Inner f h =
       (∫ x, f.toFun x * h.toFun x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
+          ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) +
       (∫ x, g.inner x ((gradGWithBoundarySection
-                (I := I_half n) g f.smooth f.interior_support :
-              Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-                (TangentSpace (I_half n) : M → Type _)⟯) x)
+                (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+              Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+                (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
             ((gradGWithBoundarySection
-                (I := I_half n) g h.smooth h.interior_support :
-              Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-                (TangentSpace (I_half n) : M → Type _)⟯) x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := rfl
+                (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+              Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+                (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
+          ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) := rfl
 
 lemma interiorSmoothScalarH1Inner_symm
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f h : InteriorSmoothScalar g) :
     interiorSmoothScalarH1Inner f h = interiorSmoothScalarH1Inner h f := by
   unfold interiorSmoothScalarH1Inner
   congr 1
@@ -277,39 +280,39 @@ lemma interiorSmoothScalarH1Inner_symm
     exact g.symm x _ _
 
 lemma InteriorSmoothScalar.integral_mul_self_nonneg
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f : InteriorSmoothScalar g) :
     0 ≤ ∫ x, f.toFun x * f.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+        ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g) := by
   refine integral_nonneg ?_
   intro x
   exact mul_self_nonneg _
 
 omit [T2Space M] [CompactSpace M] in
 lemma SmoothRiemannianMetric_inner_self_nonneg
-    (g : SmoothRiemannianMetric (I_half n) M) (x : M)
-    (v : TangentSpace (I_half n) x) :
+    (g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M) (x : M)
+    (v : TangentSpace (InteriorSmoothScalarPreH1.I_half n) x) :
     0 ≤ g.inner x v v := by
   by_cases hv : v = 0
   · subst hv; simp [map_zero]
   · exact (g.pos x v hv).le
 
 lemma InteriorSmoothScalar.integral_inner_grad_self_nonneg
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f : InteriorSmoothScalar g) :
     0 ≤ ∫ x, g.inner x ((gradGWithBoundarySection
-            (I := I_half n) g f.smooth f.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
+            (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
           ((gradGWithBoundarySection
-            (I := I_half n) g f.smooth f.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+            (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
+        ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g) := by
   refine integral_nonneg ?_
   intro x
   exact SmoothRiemannianMetric_inner_self_nonneg g x _
 
 lemma interiorSmoothScalarH1Inner_nonneg
-    {g : SmoothRiemannianMetric (I_half n) M} (f : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f : InteriorSmoothScalar g) :
     0 ≤ interiorSmoothScalarH1Inner f f := by
   unfold interiorSmoothScalarH1Inner
   exact add_nonneg f.integral_mul_self_nonneg f.integral_inner_grad_self_nonneg
@@ -317,49 +320,49 @@ lemma interiorSmoothScalarH1Inner_nonneg
 omit [CompactSpace M] in
 omit [T2Space M] in
 @[simp] lemma InteriorSmoothScalar.grad_g_with_boundary_section_apply
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (f : InteriorSmoothScalar g) (x : M) :
     (gradGWithBoundarySection
-        (I := I_half n) g f.smooth f.interior_support :
-      Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-        (TangentSpace (I_half n) : M → Type _)⟯) x =
-      gradFun (I := I_half n) g f.toFun x := rfl
+        (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+      Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+        (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x =
+      gradFun (I := InteriorSmoothScalarPreH1.I_half n) g f.toFun x := rfl
 
 omit [CompactSpace M] in
 omit [T2Space M] in
 lemma InteriorSmoothScalar.grad_g_with_boundary_section_add_apply
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (f₁ f₂ : InteriorSmoothScalar g) (x : M) :
     (gradGWithBoundarySection
-        (I := I_half n) g (f₁ + f₂).smooth (f₁ + f₂).interior_support :
-      Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-        (TangentSpace (I_half n) : M → Type _)⟯) x =
+        (I := InteriorSmoothScalarPreH1.I_half n) g (f₁ + f₂).smooth (f₁ + f₂).interior_support :
+      Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+        (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x =
       ((gradGWithBoundarySection
-            (I := I_half n) g f₁.smooth f₁.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x) +
+            (I := InteriorSmoothScalarPreH1.I_half n) g f₁.smooth f₁.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x) +
       ((gradGWithBoundarySection
-            (I := I_half n) g f₂.smooth f₂.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x) := by
+            (I := InteriorSmoothScalarPreH1.I_half n) g f₂.smooth f₂.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x) := by
   rw [InteriorSmoothScalar.grad_g_with_boundary_section_apply,
     InteriorSmoothScalar.grad_g_with_boundary_section_apply,
     InteriorSmoothScalar.grad_g_with_boundary_section_apply]
   have hfun : (f₁ + f₂).toFun = f₁.toFun + f₂.toFun := rfl
   rw [hfun]
-  exact gradFun_add (I := I_half n) g
+  exact gradFun_add (I := InteriorSmoothScalarPreH1.I_half n) g
     (f₁.smooth.mdifferentiable (by simp) x)
     (f₂.smooth.mdifferentiable (by simp) x)
 
 lemma interiorSmoothScalar_integral_mul_add_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (f₁ f₂ h : InteriorSmoothScalar g) :
     (∫ x, (f₁ + f₂).toFun x * h.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) =
+        ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) =
       (∫ x, f₁.toFun x * h.toFun x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
+          ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) +
       (∫ x, f₂.toFun x * h.toFun x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+          ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) := by
   have hpt : ∀ x : M, (f₁ + f₂).toFun x * h.toFun x =
       f₁.toFun x * h.toFun x + f₂.toFun x * h.toFun x := by
     intro x
@@ -371,96 +374,96 @@ lemma interiorSmoothScalar_integral_mul_add_left
   exact integral_add (f₁.integrable_mul h) (f₂.integrable_mul h)
 
 lemma interiorSmoothScalar_integral_inner_grad_add_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (f₁ f₂ h : InteriorSmoothScalar g) :
     (∫ x, g.inner x ((gradGWithBoundarySection
-              (I := I_half n) g (f₁ + f₂).smooth (f₁ + f₂).interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x)
+              (I := InteriorSmoothScalarPreH1.I_half n) g (f₁ + f₂).smooth (f₁ + f₂).interior_support :
+            Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
           ((gradGWithBoundarySection
-              (I := I_half n) g h.smooth h.interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) =
+              (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+            Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
+        ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) =
       (∫ x, g.inner x ((gradGWithBoundarySection
-                (I := I_half n) g f₁.smooth f₁.interior_support :
-              Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-                (TangentSpace (I_half n) : M → Type _)⟯) x)
+                (I := InteriorSmoothScalarPreH1.I_half n) g f₁.smooth f₁.interior_support :
+              Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+                (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
             ((gradGWithBoundarySection
-                (I := I_half n) g h.smooth h.interior_support :
-              Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-                (TangentSpace (I_half n) : M → Type _)⟯) x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
+                (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+              Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+                (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
+          ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) +
       (∫ x, g.inner x ((gradGWithBoundarySection
-                (I := I_half n) g f₂.smooth f₂.interior_support :
-              Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-                (TangentSpace (I_half n) : M → Type _)⟯) x)
+                (I := InteriorSmoothScalarPreH1.I_half n) g f₂.smooth f₂.interior_support :
+              Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+                (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
             ((gradGWithBoundarySection
-                (I := I_half n) g h.smooth h.interior_support :
-              Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-                (TangentSpace (I_half n) : M → Type _)⟯) x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+                (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+              Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+                (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
+          ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) := by
   have hpt : ∀ x : M, g.inner x
       ((gradGWithBoundarySection
-          (I := I_half n) g (f₁ + f₂).smooth (f₁ + f₂).interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x)
+          (I := InteriorSmoothScalarPreH1.I_half n) g (f₁ + f₂).smooth (f₁ + f₂).interior_support :
+        Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
       ((gradGWithBoundarySection
-          (I := I_half n) g h.smooth h.interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x) =
+          (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+        Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x) =
       g.inner x
         ((gradGWithBoundarySection
-            (I := I_half n) g f₁.smooth f₁.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
+            (I := InteriorSmoothScalarPreH1.I_half n) g f₁.smooth f₁.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
         ((gradGWithBoundarySection
-            (I := I_half n) g h.smooth h.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x) +
+            (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x) +
       g.inner x
         ((gradGWithBoundarySection
-            (I := I_half n) g f₂.smooth f₂.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
+            (I := InteriorSmoothScalarPreH1.I_half n) g f₂.smooth f₂.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
         ((gradGWithBoundarySection
-            (I := I_half n) g h.smooth h.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x) := by
+            (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x) := by
     intro x
     rw [InteriorSmoothScalar.grad_g_with_boundary_section_add_apply f₁ f₂ x]
     rw [map_add, add_apply]
   rw [show (fun x : M => g.inner x
       ((gradGWithBoundarySection
-          (I := I_half n) g (f₁ + f₂).smooth (f₁ + f₂).interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x)
+          (I := InteriorSmoothScalarPreH1.I_half n) g (f₁ + f₂).smooth (f₁ + f₂).interior_support :
+        Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
       ((gradGWithBoundarySection
-          (I := I_half n) g h.smooth h.interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x)) =
+          (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+        Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)) =
       (fun x : M => g.inner x
         ((gradGWithBoundarySection
-            (I := I_half n) g f₁.smooth f₁.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
+            (I := InteriorSmoothScalarPreH1.I_half n) g f₁.smooth f₁.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
         ((gradGWithBoundarySection
-            (I := I_half n) g h.smooth h.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x) +
+            (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x) +
       g.inner x
         ((gradGWithBoundarySection
-            (I := I_half n) g f₂.smooth f₂.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
+            (I := InteriorSmoothScalarPreH1.I_half n) g f₂.smooth f₂.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
         ((gradGWithBoundarySection
-            (I := I_half n) g h.smooth h.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)) from funext hpt]
+            (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)) from funext hpt]
   exact integral_add (f₁.integrable_inner_grad h) (f₂.integrable_inner_grad h)
 
 lemma interiorSmoothScalarH1Inner_add_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (f₁ f₂ h : InteriorSmoothScalar g) :
     interiorSmoothScalarH1Inner (f₁ + f₂) h =
       interiorSmoothScalarH1Inner f₁ h + interiorSmoothScalarH1Inner f₂ h := by
@@ -472,48 +475,48 @@ lemma interiorSmoothScalarH1Inner_add_left
 omit [CompactSpace M] in
 omit [T2Space M] in
 lemma InteriorSmoothScalar.grad_g_with_boundary_section_smul_apply
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (c : ℝ) (f : InteriorSmoothScalar g) (x : M) :
     (gradGWithBoundarySection
-        (I := I_half n) g (c • f).smooth (c • f).interior_support :
-      Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-        (TangentSpace (I_half n) : M → Type _)⟯) x =
+        (I := InteriorSmoothScalarPreH1.I_half n) g (c • f).smooth (c • f).interior_support :
+      Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+        (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x =
       c • ((gradGWithBoundarySection
-        (I := I_half n) g f.smooth f.interior_support :
-      Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-        (TangentSpace (I_half n) : M → Type _)⟯) x) := by
+        (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+      Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+        (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x) := by
   rw [InteriorSmoothScalar.grad_g_with_boundary_section_apply,
     InteriorSmoothScalar.grad_g_with_boundary_section_apply]
-  apply metricFlatLinear_injective (I := I_half n) g x
+  apply metricFlatLinear_injective (I := InteriorSmoothScalarPreH1.I_half n) g x
   ext v
-  change g.inner x (gradFun (I := I_half n) g (c • f.toFun) x) v =
-    g.inner x (c • gradFun (I := I_half n) g f.toFun x) v
-  rw [inner_gradFun (I := I_half n) g (c • f.toFun) x v]
-  rw [show g.inner x (c • gradFun (I := I_half n) g f.toFun x) v =
-      c * g.inner x (gradFun (I := I_half n) g f.toFun x) v from ?_]
+  change g.inner x (gradFun (I := InteriorSmoothScalarPreH1.I_half n) g (c • f.toFun) x) v =
+    g.inner x (c • gradFun (I := InteriorSmoothScalarPreH1.I_half n) g f.toFun x) v
+  rw [inner_gradFun (I := InteriorSmoothScalarPreH1.I_half n) g (c • f.toFun) x v]
+  rw [show g.inner x (c • gradFun (I := InteriorSmoothScalarPreH1.I_half n) g f.toFun x) v =
+      c * g.inner x (gradFun (I := InteriorSmoothScalarPreH1.I_half n) g f.toFun x) v from ?_]
   swap
   · rw [map_smul, smul_apply, smul_eq_mul]
-  rw [inner_gradFun (I := I_half n) g f.toFun x v]
-  set d_f : TangentSpace (I_half n) x →L[ℝ] ℝ := mfderiv (I_half n) 𝓘(ℝ, ℝ) f.toFun x
+  rw [inner_gradFun (I := InteriorSmoothScalarPreH1.I_half n) g f.toFun x v]
+  set d_f : TangentSpace (InteriorSmoothScalarPreH1.I_half n) x →L[ℝ] ℝ := mfderiv (InteriorSmoothScalarPreH1.I_half n) 𝓘(ℝ, ℝ) f.toFun x
     with hd_f_def
-  have hHaf : HasMFDerivAt (I_half n) 𝓘(ℝ, ℝ) f.toFun x d_f := by
+  have hHaf : HasMFDerivAt (InteriorSmoothScalarPreH1.I_half n) 𝓘(ℝ, ℝ) f.toFun x d_f := by
     rw [hd_f_def]
     exact (f.smooth.mdifferentiable (by simp) x).hasMFDerivAt
-  have hHa_smul : HasMFDerivAt (I_half n) 𝓘(ℝ, ℝ) (c • f.toFun) x (c • d_f) :=
+  have hHa_smul : HasMFDerivAt (InteriorSmoothScalarPreH1.I_half n) 𝓘(ℝ, ℝ) (c • f.toFun) x (c • d_f) :=
     hHaf.const_smul c
-  have hd_smul : mfderiv (I_half n) 𝓘(ℝ, ℝ) (c • f.toFun) x = c • d_f :=
+  have hd_smul : mfderiv (InteriorSmoothScalarPreH1.I_half n) 𝓘(ℝ, ℝ) (c • f.toFun) x = c • d_f :=
     hHa_smul.mfderiv
   rw [hd_smul]
   change (c • d_f) v = c * d_f v
   rw [smul_apply, smul_eq_mul]
 
 lemma interiorSmoothScalar_integral_mul_smul_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (c : ℝ) (f h : InteriorSmoothScalar g) :
     (∫ x, (c • f).toFun x * h.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) =
+        ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) =
       c * (∫ x, f.toFun x * h.toFun x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+          ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) := by
   have hpt : (fun x : M => (c • f).toFun x * h.toFun x) =
       (fun x : M => c * (f.toFun x * h.toFun x)) := by
     funext x; rw [InteriorSmoothScalar.toFun_smul_apply]; ring
@@ -521,51 +524,51 @@ lemma interiorSmoothScalar_integral_mul_smul_left
   rw [integral_const_mul]
 
 lemma interiorSmoothScalar_integral_inner_grad_smul_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (c : ℝ) (f h : InteriorSmoothScalar g) :
     (∫ x, g.inner x ((gradGWithBoundarySection
-              (I := I_half n) g (c • f).smooth (c • f).interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x)
+              (I := InteriorSmoothScalarPreH1.I_half n) g (c • f).smooth (c • f).interior_support :
+            Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
           ((gradGWithBoundarySection
-              (I := I_half n) g h.smooth h.interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) =
+              (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+            Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
+        ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) =
       c * (∫ x, g.inner x ((gradGWithBoundarySection
-                (I := I_half n) g f.smooth f.interior_support :
-              Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-                (TangentSpace (I_half n) : M → Type _)⟯) x)
+                (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+              Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+                (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
             ((gradGWithBoundarySection
-                (I := I_half n) g h.smooth h.interior_support :
-              Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-                (TangentSpace (I_half n) : M → Type _)⟯) x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+                (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+              Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+                (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
+          ∂(riemannianVolumeMeasure (I := InteriorSmoothScalarPreH1.I_half n) (M := M) g)) := by
   have hpt : (fun x : M => g.inner x
       ((gradGWithBoundarySection
-          (I := I_half n) g (c • f).smooth (c • f).interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x)
+          (I := InteriorSmoothScalarPreH1.I_half n) g (c • f).smooth (c • f).interior_support :
+        Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
       ((gradGWithBoundarySection
-          (I := I_half n) g h.smooth h.interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x)) =
+          (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+        Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)) =
       (fun x : M => c * g.inner x
         ((gradGWithBoundarySection
-            (I := I_half n) g f.smooth f.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
+            (I := InteriorSmoothScalarPreH1.I_half n) g f.smooth f.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)
         ((gradGWithBoundarySection
-            (I := I_half n) g h.smooth h.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)) := by
+            (I := InteriorSmoothScalarPreH1.I_half n) g h.smooth h.interior_support :
+          Cₛ^∞⟮InteriorSmoothScalarPreH1.I_half n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (InteriorSmoothScalarPreH1.I_half n) : M → Type _)⟯) x)) := by
     funext x
     rw [InteriorSmoothScalar.grad_g_with_boundary_section_smul_apply c f x]
     rw [map_smul, smul_apply, smul_eq_mul]
   rw [hpt, integral_const_mul]
 
 lemma interiorSmoothScalarH1Inner_smul_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M}
     (c : ℝ) (f h : InteriorSmoothScalar g) :
     interiorSmoothScalarH1Inner (c • f) h =
       c * interiorSmoothScalarH1Inner f h := by
@@ -575,7 +578,7 @@ lemma interiorSmoothScalarH1Inner_smul_left
   ring
 
 noncomputable instance instPreInnerProductSpaceCoreInteriorSmoothScalar
-    {g : SmoothRiemannianMetric (I_half n) M} :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} :
     PreInnerProductSpace.Core ℝ (InteriorSmoothScalar g) where
   inner f h := interiorSmoothScalarH1Inner f h
   conj_inner_symm f h := by
@@ -595,17 +598,17 @@ noncomputable instance instPreInnerProductSpaceCoreInteriorSmoothScalar
     exact interiorSmoothScalarH1Inner_smul_left c f h
 
 noncomputable instance instSeminormedAddCommGroupInteriorSmoothScalar
-    {g : SmoothRiemannianMetric (I_half n) M} :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} :
     SeminormedAddCommGroup (InteriorSmoothScalar g) :=
   InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
 
 noncomputable instance instInnerProductSpaceInteriorSmoothScalar
-    {g : SmoothRiemannianMetric (I_half n) M} :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} :
     InnerProductSpace ℝ (InteriorSmoothScalar g) :=
   InnerProductSpace.ofCore _
 
 @[simp] lemma InteriorSmoothScalar.inner_def
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSmoothScalarPreH1.I_half n) M} (f h : InteriorSmoothScalar g) :
     @inner ℝ _ _ f h = interiorSmoothScalarH1Inner f h := rfl
 
 end WithBoundary

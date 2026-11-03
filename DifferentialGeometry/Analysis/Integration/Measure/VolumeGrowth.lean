@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
-import Mathlib.Topology.EMetricSpace.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import Mathlib.Topology.EMetricSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

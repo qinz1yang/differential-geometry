@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.CrosscutCells
-import DifferentialGeometry.External.Schoenflies.CrosscutAtMostTwo
-import DifferentialGeometry.External.Schoenflies.TwoArcs
+module
+
+public import DifferentialGeometry.External.Schoenflies.CrosscutCells
+public import DifferentialGeometry.External.Schoenflies.CrosscutAtMostTwo
+public import DifferentialGeometry.External.Schoenflies.TwoArcs
+
+@[expose] public section
 
 /-!
 # The crosscut theorem for a general Jordan curve

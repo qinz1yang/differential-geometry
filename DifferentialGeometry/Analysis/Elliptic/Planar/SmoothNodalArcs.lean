@@ -1,15 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Order.Filter.Finite
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
-import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactor
-import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorJets
-import DifferentialGeometry.Analysis.Elliptic.Planar.HarmonicAngularMonomial
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
-import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorJets
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
+public import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

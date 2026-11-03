@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
-import DifferentialGeometry.Topology.Ehresmann.Interval
-import DifferentialGeometry.Topology.Embedding.CrossModelInstances
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProductEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
+public import DifferentialGeometry.Topology.Ehresmann.Interval
+public import DifferentialGeometry.Topology.Embedding.CrossModelInstances
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProductEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

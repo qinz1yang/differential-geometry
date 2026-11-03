@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

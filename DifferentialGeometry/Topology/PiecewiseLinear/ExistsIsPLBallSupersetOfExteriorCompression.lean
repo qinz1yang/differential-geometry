@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Torus
-import DifferentialGeometry.Topology.Homology.FundamentalGroupRank
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Torus
+public import DifferentialGeometry.Topology.Homology.FundamentalGroupRank
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
+
+@[expose] public section
 
 open Set Topology
 

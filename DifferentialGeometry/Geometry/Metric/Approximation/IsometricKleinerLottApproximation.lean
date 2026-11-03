@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

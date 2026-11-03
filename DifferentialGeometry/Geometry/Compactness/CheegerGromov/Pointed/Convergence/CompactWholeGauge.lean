@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BoundedGeometryCanonical
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.FixedDomain
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ForwardDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricSeq
-import DifferentialGeometry.Geometry.Metric.Convergence.Locality
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
-import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BoundedGeometryCanonical
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.FixedDomain
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricSeq
+public import DifferentialGeometry.Geometry.Metric.Convergence.Locality
+public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
+
+@[expose] public section
 
 set_option autoImplicit false
 

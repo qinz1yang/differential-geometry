@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.Finite.Powerset
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Affine.MazurUlam
+module
+
+public import Mathlib.Data.Set.Finite.Powerset
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+
+@[expose] public section
 
 set_option autoImplicit false
 

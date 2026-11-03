@@ -1,7 +1,11 @@
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+
+@[expose] public section
 
 noncomputable section
 

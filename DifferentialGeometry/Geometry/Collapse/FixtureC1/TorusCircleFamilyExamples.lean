@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleExamples
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleExamples
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

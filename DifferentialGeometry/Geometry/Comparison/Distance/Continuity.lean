@@ -1,17 +1,21 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.PathBound
-import DifferentialGeometry.Topology.Metric.CompactUniformity
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.PathBound
+public import DifferentialGeometry.Topology.Metric.CompactUniformity
+
+@[expose] public section
 
 open Set Function Filter Bundle Manifold Metric MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal NNReal Uniformity

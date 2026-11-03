@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderSaturated
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCertificate
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithRimInterior
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithRimInterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

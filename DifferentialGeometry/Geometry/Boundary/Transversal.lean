@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

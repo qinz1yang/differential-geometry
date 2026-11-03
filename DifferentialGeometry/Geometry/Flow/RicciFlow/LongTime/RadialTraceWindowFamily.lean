@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTraceWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTraceWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

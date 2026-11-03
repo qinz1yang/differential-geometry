@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+
+@[expose] public section
 
 set_option autoImplicit false
 

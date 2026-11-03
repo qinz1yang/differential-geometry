@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Geometry.Neck.PointwiseMetric
-import DifferentialGeometry.Geometry.Neck.ScalarControl
+module
+
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+public import DifferentialGeometry.Geometry.Neck.PointwiseMetric
+public import DifferentialGeometry.Geometry.Neck.ScalarControl
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,10 +14,10 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped ENNReal Manifold ContDiff
 universe u v w
 namespace DifferentialGeometry.Geometry.Neck
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev PointwiseRecentering.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev S2 := Metric.sphere (0 : PointwiseRecentering.E3) 1
+abbrev PointwiseRecentering.IC := (𝓡 2).prod 𝓘(ℝ)
+local instance PointwiseRecentering.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ PointwiseRecentering.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem scaled_error_lt_of_abs_sub_one_le {η c : ℝ} (hη : 0 < η)
     (hsmall : η ≤ 1 / 40000) (he : |c - 1| ≤ 4323 * η) :
@@ -33,29 +37,29 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [T2Space M] in
-private theorem pointwise_original_local {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff IC I ∞ Φ) (hm : ∀ x, Injective (mfderiv IC I Φ x)) :
-    IsLocalDiffeomorph IC I ∞ Φ :=
+theorem pointwise_original_local {L : ℝ} (Φ : openCylinder L → M)
+    (hΦ : ContMDiff PointwiseRecentering.IC I ∞ Φ) (hm : ∀ x, Injective (mfderiv PointwiseRecentering.IC I Φ x)) :
+    IsLocalDiffeomorph PointwiseRecentering.IC I ∞ Φ :=
   isLocalDiffeomorph_of_injective_mfderiv Φ hΦ hm (by
     rw [show Module.finrank ℝ E = 3 from Fact.out]
     simp)
 
 variable {L B d η : ℝ} {k : ℕ}
   (g : SmoothRiemannianMetric I M) (Φ : openCylinder L → M)
-  (hΦ : ContMDiff IC I ∞ Φ) (hinj : Injective Φ)
-  (hm : ∀ x, Injective (mfderiv IC I Φ x))
+  (hΦ : ContMDiff PointwiseRecentering.IC I ∞ Φ) (hinj : Injective Φ)
+  (hm : ∀ x, Injective (mfderiv PointwiseRecentering.IC I Φ x))
   (q : ℝ) (hq : 0 < q) (hk : 2 ≤ k)
   (hη : 0 < η) (hηsmall : η ≤ 1 / 40000)
   (herr : metricDerivENormSupOn {x : openCylinder L | x.val.2 ∈ Icc (-B) B} k
     (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
       (pointwise_original_local Φ hΦ hm) hinj)
-    ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder L))
-    ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder L)) < ENNReal.ofReal η)
+    ((roundCylinderMetric (E := PointwiseRecentering.E3) (n := 2)).restrictOpen (openCylinder L))
+    ((roundCylinderMetric (E := PointwiseRecentering.E3) (n := 2)).restrictOpen (openCylinder L)) < ENNReal.ofReal η)
   (p : openCylinder L) (hd : 0 < d) (hd1 : d < 1)
   (hfit : |p.val.2| + d⁻¹ + 1 ≤ B) (hBL : B < L) (hηd : 20000 * η < d)
 
 include hΦ hinj hm hq hk hηsmall herr hd hfit in
-private theorem pointwise_scalar_ratio_bound :
+theorem pointwise_scalar_ratio_bound :
     |metricScalarAt g (Φ p) / q - 1| ≤ 4323 * η := by
   apply abs_scalar_ratio_sub_one_le_of_cylinder_pullback_enorm_lt
     (openCylinder L) g Φ (pointwise_original_local Φ hΦ hm) hinj q hq
@@ -64,7 +68,7 @@ private theorem pointwise_scalar_ratio_bound :
   have hi := inv_pos.mpr hd
   constructor <;> linarith only [hfit, hi, neg_abs_le p.val.2, le_abs_self p.val.2]
 
-def pointwiseNormalizedDatum (e : E3 ≃ₗᵢ[ℝ] E3)
+def pointwiseNormalizedDatum (e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] PointwiseRecentering.E3)
     (he : sphereDiffeo (n := 2) e spherePoint = p.val.1) :
     normalizedDatum g (Φ p) d k := by
   have hratio := pointwise_scalar_ratio_bound g Φ hΦ hinj hm q hq hk hηsmall herr p hd hfit
@@ -93,12 +97,12 @@ def pointwiseNormalizedDatum (e : E3 ≃ₗᵢ[ℝ] E3)
       retainedSide := true }
   convert pointwiseChart_center Φ e p.val.1 he p.val.2 hd hfit hBL using 1
 
-theorem pointwiseNormalizedDatum_map (e : E3 ≃ₗᵢ[ℝ] E3)
+theorem pointwiseNormalizedDatum_map (e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] PointwiseRecentering.E3)
     (he : sphereDiffeo (n := 2) e spherePoint = p.val.1) :
     (pointwiseNormalizedDatum g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hd1
       hfit hBL hηd e he).map = pointwiseChart Φ e p.val.2 hfit hBL := rfl
 
-theorem pointwiseNormalizedDatum_retainedSide (e : E3 ≃ₗᵢ[ℝ] E3)
+theorem pointwiseNormalizedDatum_retainedSide (e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] PointwiseRecentering.E3)
     (he : sphereDiffeo (n := 2) e spherePoint = p.val.1) :
     (pointwiseNormalizedDatum g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hd1
       hfit hBL hηd e he).retainedSide = true := rfl
@@ -113,7 +117,7 @@ end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance PointwiseRecentering.instFactEqNatFinrankRealE3HAddOfNat_1 : Fact (Module.finrank ℝ PointwiseRecentering.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_pointwise_recentering :
     ∃ c ηpt : ℝ, 4 ≤ c ∧ 0 < ηpt ∧
@@ -122,18 +126,18 @@ theorem exists_pointwise_recentering :
         (H : Type v) [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
         (M : Type w) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         (L B : ℝ) (g : SmoothRiemannianMetric I M) (Φ : openCylinder L → M)
-        (hΦ : ContMDiff IC I ∞ Φ) (hinj : Injective Φ)
-        (hm : ∀ x, Injective (mfderiv IC I Φ x)) (q : ℝ) (hq : 0 < q)
+        (hΦ : ContMDiff PointwiseRecentering.IC I ∞ Φ) (hinj : Injective Φ)
+        (hm : ∀ x, Injective (mfderiv PointwiseRecentering.IC I Φ x)) (q : ℝ) (hq : 0 < q)
         (k : ℕ), 2 ≤ k → ∀ η : ℝ, 0 < η → η ≤ ηpt →
         metricDerivENormSupOn {x : openCylinder L | x.val.2 ∈ Icc (-B) B} k
           (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
             (pointwise_original_local Φ hΦ hm) hinj)
-          ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder L))
-          ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder L)) <
+          ((roundCylinderMetric (E := PointwiseRecentering.E3) (n := 2)).restrictOpen (openCylinder L))
+          ((roundCylinderMetric (E := PointwiseRecentering.E3) (n := 2)).restrictOpen (openCylinder L)) <
             ENNReal.ofReal η →
         ∀ (p : openCylinder L) (d : ℝ), 0 < d → d < 1 →
         ∀ (hfit : |p.val.2| + d⁻¹ + 1 ≤ B) (hBL : B < L), c * η < d →
-          ∃ e : E3 ≃ₗᵢ[ℝ] E3, LinearMap.det e.toLinearMap = 1 ∧
+          ∃ e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] PointwiseRecentering.E3, LinearMap.det e.toLinearMap = 1 ∧
             sphereDiffeo (n := 2) e spherePoint = p.val.1 ∧
             ∃ D : normalizedDatum g (Φ p) d k,
               D.map = pointwiseChart Φ e p.val.2 hfit hBL ∧ D.retainedSide = true ∧

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingChartsSurface
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCirclePages
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalBicollarSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingChartsSurface
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingCirclePages
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalBicollarSides
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +29,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletNirenbergTest.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_h1ComplDirichlet_nirenbergTestFunction

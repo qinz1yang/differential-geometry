@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.FlatCap
-import DifferentialGeometry.Topology.Embedding.FlatCapRounding
-import DifferentialGeometry.Topology.SphereSeparation.CornerRounding
-import DifferentialGeometry.Topology.SphereSeparation.Transport
+module
+
+public import DifferentialGeometry.Topology.Embedding.FlatCap
+public import DifferentialGeometry.Topology.Embedding.FlatCapRounding
+public import DifferentialGeometry.Topology.SphereSeparation.CornerRounding
+public import DifferentialGeometry.Topology.SphereSeparation.Transport
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

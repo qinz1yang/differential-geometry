@@ -1,13 +1,13 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Geometry.Measure.Area.NormalSecondIntegral
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskStationarity
-import DifferentialGeometry.Geometry.MinimalSurface.Stability.EveryAreaMinimizer
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.CompactSectionExtension
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.JacobiPotential
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Geometry.Measure.Area.NormalSecondIntegral
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskStationarity
+public import DifferentialGeometry.Geometry.MinimalSurface.Stability.EveryAreaMinimizer
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.JacobiPotential
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -462,7 +462,7 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-private local instance : SigmaCompactSpace D := by infer_instance
+local instance instSigmaCompactSpaceAttainerStability : SigmaCompactSpace D := by infer_instance
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -642,7 +642,7 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-private local instance : SigmaCompactSpace D := by infer_instance
+local instance instSigmaCompactSpaceAttainerStability2 : SigmaCompactSpace D := by infer_instance
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]

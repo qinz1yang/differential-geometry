@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 set_option autoImplicit false
 

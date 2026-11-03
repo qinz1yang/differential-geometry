@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Filter

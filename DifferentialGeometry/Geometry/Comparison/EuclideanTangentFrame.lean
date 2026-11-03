@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
-import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
-import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
-import DifferentialGeometry.Geometry.Metric.TangentCone
-import DifferentialGeometry.Geometry.Comparison.TangentCone
+module
+
+public import DifferentialGeometry.Geometry.Metric.TangentCone
+public import DifferentialGeometry.Geometry.Comparison.TangentCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
+
+@[expose] public section
 
 set_option autoImplicit false
 

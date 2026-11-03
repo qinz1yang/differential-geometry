@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Homeomorph.AffinePeriodicCompression
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.Plane
-import DifferentialGeometry.Topology.Homeomorph.AngularCompression
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.AngularCompression
+
+@[expose] public section
 
 section
 

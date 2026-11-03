@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
-import DifferentialGeometry.Geometry.Collapse.Klein.Defs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
+public import DifferentialGeometry.Geometry.Collapse.Klein.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

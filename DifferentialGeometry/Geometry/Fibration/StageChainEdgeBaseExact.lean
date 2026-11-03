@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSlimCharts
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInterior
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConvention
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSlimCharts
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInterior
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConvention
+
+@[expose] public section
 
 set_option autoImplicit false
 

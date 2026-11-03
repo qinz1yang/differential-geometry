@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBallPair
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBallPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHalfDepth
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHalfDepth
+
+@[expose] public section
 
 set_option autoImplicit false
 

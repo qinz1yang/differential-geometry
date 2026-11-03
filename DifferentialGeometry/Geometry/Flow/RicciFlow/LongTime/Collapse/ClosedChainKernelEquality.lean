@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-import DifferentialGeometry.Geometry.Fibration.StageChainBasesKernel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainBasesKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainBasesKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

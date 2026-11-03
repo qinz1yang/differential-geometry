@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudLocalNearestSubmersions
-import DifferentialGeometry.Topology.Manifold.NearestSubmersionGluing
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudLocalNearestSubmersions
+public import DifferentialGeometry.Topology.Manifold.NearestSubmersionGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

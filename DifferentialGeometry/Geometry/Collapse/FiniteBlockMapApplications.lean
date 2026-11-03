@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

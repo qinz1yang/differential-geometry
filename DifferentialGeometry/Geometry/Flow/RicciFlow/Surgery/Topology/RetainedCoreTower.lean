@@ -1,6 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreCompatibleExtinctionTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmptyHistory
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreCompatibleExtinctionTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmptyHistory
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +36,7 @@ def retainedCoreOpens (X : SmoothCutCapTransition P Q D N) :
 
 end SmoothCutCapTransition
 
-private theorem isManifold_opens {M : Type u} [TopologicalSpace M]
+theorem isManifold_opens {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
     (U : TopologicalSpace.Opens M) : IsManifold (𝓡∂ 3) ∞ (↥U) :=
   inferInstance
@@ -268,7 +283,7 @@ theorem toHistory_emptyExtension (H : RetainedCoreHistory.{u})
 
 end RetainedCoreHistory
 
-private def initialIdentificationAtZero (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+def initialIdentificationAtZero (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) : InitialIdentification P g (RetainedCoreHistory.atZero P g).toHistory where
   map := Diffeomorph.refl ThreeModel
     ((RetainedCoreHistory.atZero P g).toHistory.stage 0).Carrier ∞

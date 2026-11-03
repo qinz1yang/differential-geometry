@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ConnectedCompactFactor
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConnectedCompactFactor
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

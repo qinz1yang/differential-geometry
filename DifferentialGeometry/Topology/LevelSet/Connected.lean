@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Complex.CoveringMap
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 section
 

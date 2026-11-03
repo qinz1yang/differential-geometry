@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitDistance
-import DifferentialGeometry.Analysis.ODE.FirstExit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

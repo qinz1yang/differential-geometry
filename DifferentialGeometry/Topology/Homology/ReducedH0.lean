@@ -1,6 +1,10 @@
-import Mathlib.Algebra.DirectSum.Finsupp
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.Dimension.Localization
+module
+
+public import Mathlib.Algebra.DirectSum.Finsupp
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.Dimension.Localization
+
+@[expose] public section
 
 set_option autoImplicit false
 

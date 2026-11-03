@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
+public import DifferentialGeometry.Topology.LoopSpace.RegularTopology
+
+@[expose] public section
 
 noncomputable section
 

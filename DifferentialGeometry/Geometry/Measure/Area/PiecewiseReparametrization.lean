@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.Decomposition
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Decomposition
+public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

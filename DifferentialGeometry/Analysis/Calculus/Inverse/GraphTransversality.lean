@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Prod
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

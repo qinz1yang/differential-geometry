@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentFillingCollarTraces
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingCollarRibbonTraces
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentFillingCollarTraces
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCollarRibbonTraces
+
+@[expose] public section
 
 open Set Topology
 

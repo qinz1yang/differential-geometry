@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.AdjacentSegments
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.StrictChartPartition
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.AdjacentSegments
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.StrictChartPartition
+
+@[expose] public section
 
 set_option autoImplicit false
 

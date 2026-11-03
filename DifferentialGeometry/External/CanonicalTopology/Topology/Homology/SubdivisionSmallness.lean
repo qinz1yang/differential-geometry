@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.FineAffineImages
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.UniversalSubdivisionIteration
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.FineAffineImages
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.UniversalSubdivisionIteration
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+
+@[expose] public section
 
 /-! # Actual singular chains become small for every open cover -/
 

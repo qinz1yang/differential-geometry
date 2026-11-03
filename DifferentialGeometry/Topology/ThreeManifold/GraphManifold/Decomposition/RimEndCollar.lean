@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Slice
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+
+@[expose] public section
 
 set_option autoImplicit false
 

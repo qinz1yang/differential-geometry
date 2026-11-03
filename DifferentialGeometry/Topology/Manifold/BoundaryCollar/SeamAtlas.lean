@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Collar.Attachment
-import DifferentialGeometry.Topology.Manifold.Collar.SeamDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.Collar.Attachment
+public import DifferentialGeometry.Topology.Manifold.Collar.SeamDiffeomorph
+
+@[expose] public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.ClosedSegmentNeighborhood
-import DifferentialGeometry.Topology.MetricSpace.SegmentExteriorDistance
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.SegmentExteriorDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

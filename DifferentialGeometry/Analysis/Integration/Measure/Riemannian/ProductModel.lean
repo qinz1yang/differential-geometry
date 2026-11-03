@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,10 +19,10 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-private local instance instE : MeasurableSpace E := borel E
-private local instance instEB : BorelSpace E := ⟨rfl⟩
-private local instance instF : MeasurableSpace F := borel F
-private local instance instFB : BorelSpace F := ⟨rfl⟩
+private local instance instMeasurableSpaceProductModelE : MeasurableSpace E := borel E
+private local instance instBorelSpaceProductModelE : BorelSpace E := ⟨rfl⟩
+local instance instF : MeasurableSpace F := borel F
+local instance instFB : BorelSpace F := ⟨rfl⟩
 
 noncomputable def finrankProdEquiv :
     Fin (Module.finrank ℝ (E × F)) ≃ Fin (Module.finrank ℝ E) ⊕ Fin (Module.finrank ℝ F) :=

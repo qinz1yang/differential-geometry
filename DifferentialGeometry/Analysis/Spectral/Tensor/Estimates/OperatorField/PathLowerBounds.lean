@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldApplicationSobolevBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSobolevEstimates
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldApplicationSobolevBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSobolevEstimates
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral

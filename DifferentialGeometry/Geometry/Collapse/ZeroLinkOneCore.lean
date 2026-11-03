@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereOuterZeroDomains
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereOuterZeroDomains
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -153,10 +157,10 @@ section Mobius
 
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private local instance mobiusBundleSet_connected_FXR : ConnectedSpace mobiusBundleSet.{0} :=
+local instance mobiusBundleSet_connected_FXR : ConnectedSpace mobiusBundleSet.{0} :=
   mobiusBundleCarrier_connectedSpace.{0}
 
-private local instance mobiusBundleSet_compact_FXR : CompactSpace mobiusBundleSet.{0} :=
+local instance mobiusBundleSet_compact_FXR : CompactSpace mobiusBundleSet.{0} :=
   isCompact_iff_compactSpace.mp
     (isClosed_le contMDiff_mobiusBundleFunction.continuous continuous_const).isCompact
 

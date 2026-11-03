@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
-import DifferentialGeometry.Topology.Manifold.LocalZeroSetManifold
-import DifferentialGeometry.Topology.Maps.RelativeZeroSet
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
+public import DifferentialGeometry.Topology.Manifold.LocalZeroSetManifold
+public import DifferentialGeometry.Topology.Maps.RelativeZeroSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

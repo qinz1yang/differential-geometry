@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import DifferentialGeometry.Analysis.Parabolic.Nemytskii
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped ENNReal NNReal

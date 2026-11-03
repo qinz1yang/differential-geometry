@@ -1,42 +1,68 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.CauchyCriterion
-import DifferentialGeometry.Topology.Manifold.StereographicChart
-import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Examples
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Local
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Estimates
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.CauchyCriterion
+public import DifferentialGeometry.Topology.Manifold.StereographicChart
+public import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
+public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Estimates
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Filter.AtTopBot.Archimedean
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -83,21 +109,21 @@ theorem localStabilityCauchyConclusion_of_limitFlowConclusion
   rw [hsymm] at h2
   linarith
 
-private abbrev SphereShrinkAmbient := EuclideanSpace ℝ (Fin 4)
+abbrev SphereShrinkAmbient := EuclideanSpace ℝ (Fin 4)
 
-private abbrev SphereShrinkSpace := Metric.sphere (0 : SphereShrinkAmbient) 1
+abbrev SphereShrinkSpace := Metric.sphere (0 : SphereShrinkAmbient) 1
 
-private local instance : Fact (Module.finrank ℝ SphereShrinkAmbient = 3 + 1) := ⟨by simp⟩
+local instance instFactTimeInterval : Fact (Module.finrank ℝ SphereShrinkAmbient = 3 + 1) := ⟨by simp⟩
 
-private def roundSphereShrinkScale (t : ℝ) : ℝ := if t < 1 / 4 then 1 - 4 * t else 3 / 4
+def roundSphereShrinkScale (t : ℝ) : ℝ := if t < 1 / 4 then 1 - 4 * t else 3 / 4
 
-private theorem roundSphereShrinkScale_pos (t : ℝ) : 0 < roundSphereShrinkScale t := by
+theorem roundSphereShrinkScale_pos (t : ℝ) : 0 < roundSphereShrinkScale t := by
   unfold roundSphereShrinkScale
   split_ifs with ht
   · linarith
   · norm_num
 
-private noncomputable def roundSphereShrinkMetric (t : ℝ) :
+noncomputable def roundSphereShrinkMetric (t : ℝ) :
     SmoothRiemannianMetric (𝓡 3) SphereShrinkSpace :=
   scaleMetric (roundSphereShrinkScale t) (roundSphereShrinkScale_pos t)
     (roundMetric (E := SphereShrinkAmbient) (n := 3))
@@ -180,30 +206,30 @@ private theorem roundSphereShrinkMetric_jointGram (x₀ : SphereShrinkSpace)
   simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
   exact roundSphereShrinkMetric_interpolate hp.1.2 p.2 _ _
 
-private def roundSphereShrinkSolutionOn :
+def roundSphereShrinkSolutionOn :
     SolutionOn (I := 𝓡 3) (M := SphereShrinkSpace)
       (RealTimeInterval.closedOpen (0 : ℝ) (1 / 4) (by norm_num)) where
   base := { metric := roundSphereShrinkMetric }
 
-private theorem roundSphereShrinkSolutionOn_isSolutionOn :
+theorem roundSphereShrinkSolutionOn_isSolutionOn :
     IsSolutionOn (roundSphereShrinkSolutionOn) := by
   apply solutionOn_of_joint (by norm_num : (0 : ℝ) < 1 / 4) roundSphereShrinkMetric
     roundSphereShrinkMetric_jointGram
   intro t ht x v w
   exact (roundSphereShrinkMetric_hasDerivAt ht.2 x v w).hasDerivWithinAt
 
-private noncomputable def counterSphereNorth : SphereShrinkSpace :=
+noncomputable def counterSphereNorth : SphereShrinkSpace :=
   ⟨EuclideanSpace.single 0 (1 : ℝ), by simp⟩
 
-private noncomputable def counterStereographic :
+noncomputable def counterStereographic :
     (EuclideanSpace ℝ (Fin 3)) ≃ₘ⟮𝓡 3, 𝓡 3⟯
       ↥(Topology.Manifold.stereographicImage counterSphereNorth) :=
   Topology.Manifold.stereographicDiffeomorph counterSphereNorth
 
-private def counterShrinkInterval : RealTimeInterval :=
+def counterShrinkInterval : RealTimeInterval :=
   RealTimeInterval.closedOpen (0 : ℝ) (1 / 4) (by norm_num)
 
-private noncomputable def counterPunctureSolution :
+noncomputable def counterPunctureSolution :
     SolutionOn (I := 𝓡 3) (M := ↥(Topology.Manifold.stereographicImage counterSphereNorth))
       counterShrinkInterval := by
   haveI : SigmaCompactSpace ↥(Topology.Manifold.stereographicImage counterSphereNorth) :=
@@ -223,7 +249,7 @@ private theorem counterPunctureSolution_isSolutionOn :
     roundSphereShrinkSolutionOn_isSolutionOn
     (Topology.Manifold.stereographicImage counterSphereNorth)
 
-private noncomputable def counterGlobalSolution :
+noncomputable def counterGlobalSolution :
     SolutionOn (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) counterShrinkInterval :=
   solutionOnPullback counterPunctureSolution counterStereographic
 
@@ -290,7 +316,7 @@ private theorem counterBallSolution_isSolutionOn (i : ℕ) :
       (counterInterval_carrier_subset i) (counterInterval_regular_subset i))
     (ModelBall (counterBallRadius i))
 
-private theorem exists_roundSphereShrink_curvatureBound :
+theorem exists_roundSphereShrink_curvatureBound :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Set.Icc (1 / 16 : ℝ) (1 / 8), ∀ x : SphereShrinkSpace,
       Tensor0SBundle.normSq0S (I := 𝓡 3) (M := SphereShrinkSpace)
         (roundSphereShrinkSolutionOn.base.metric t) x 4
@@ -304,7 +330,7 @@ private theorem exists_roundSphereShrink_curvatureBound :
   exact ⟨C, hC, fun t ht x => by
     simpa only [SolutionOn.family_metric] using hbound t ht x⟩
 
-private noncomputable def counterCurvatureConstant : ℝ :=
+noncomputable def counterCurvatureConstant : ℝ :=
   Classical.choose exists_roundSphereShrink_curvatureBound + 2
 
 private theorem counterCurvatureConstant_ge_bound :

@@ -1,11 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Estimates.ExponentialTail
-import DifferentialGeometry.Analysis.Integration.Measure.Estimates.LevelSetDecay
-import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialRescaling
-import DifferentialGeometry.Analysis.Integration.Measure.Estimates.MomentCrossover
-import DifferentialGeometry.Analysis.Integration.Measure.TimeRescaling
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.LevelSetDecay
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialRescaling
+public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.MomentCrossover
+public import DifferentialGeometry.Analysis.Integration.Measure.TimeRescaling
+
+@[expose] public section
 
 noncomputable section
 

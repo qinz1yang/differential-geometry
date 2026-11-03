@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

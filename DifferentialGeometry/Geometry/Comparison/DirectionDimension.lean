@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.TangentPolynomialNets
-import DifferentialGeometry.Geometry.Metric.ConeAngularCovering
+module
+
+public import DifferentialGeometry.Geometry.Comparison.TangentPolynomialNets
+public import DifferentialGeometry.Geometry.Metric.ConeAngularCovering
+
+@[expose] public section
 
 set_option autoImplicit false
 

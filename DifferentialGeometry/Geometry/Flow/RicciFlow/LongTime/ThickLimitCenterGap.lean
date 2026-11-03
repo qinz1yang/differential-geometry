@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterDeficit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterEinstein
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Convergence.UniformComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterDeficit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterEinstein
+public import DifferentialGeometry.Geometry.Metric.Convergence.UniformComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -197,7 +200,7 @@ variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 variable {P : OrientedThreeStage.{u}} {g₀ : P.Metric}
 
-private local instance measV_O7 : MeasurableSpace V := borel V
+local instance measV_O7 : MeasurableSpace V := borel V
 private local instance borelV_O7 : BorelSpace V := ⟨rfl⟩
 
 theorem scalar_lower_limit (g : ℝ → SmoothRiemannianMetric ThreeModel V)

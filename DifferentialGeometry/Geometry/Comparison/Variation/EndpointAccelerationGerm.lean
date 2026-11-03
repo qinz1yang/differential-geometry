@@ -1,5 +1,9 @@
-import Mathlib.Analysis.ODE.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+module
+
+public import Mathlib.Analysis.ODE.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+
+@[expose] public section
 
 open Filter
 open scoped Manifold ContDiff Topology

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

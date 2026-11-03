@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicOrientation
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeApplications
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicOrientation
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

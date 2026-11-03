@@ -2,8 +2,12 @@
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Analysis.TensorProduct.Fiber
-import DifferentialGeometry.Geometry.TensorField.Product.Pretrivialization
+module
+
+public import DifferentialGeometry.Analysis.TensorProduct.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Product.Pretrivialization
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Product
 

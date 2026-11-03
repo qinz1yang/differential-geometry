@@ -1,5 +1,10 @@
-import Mathlib.Tactic.FunProp
-import DifferentialGeometry.Geometry.Thurston.Atlas
+module
+
+public import Mathlib.Tactic.FunProp
+public import DifferentialGeometry.Geometry.Thurston.Atlas
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,28 +13,28 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
+abbrev CoordinateMetrics.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 def coordinateCoframeForm (k : CoordinateModel) (p : ModelCoordinates) :
     Fin 3 → ModelCoordinates →L[ℝ] ℝ :=
   match k with
-  | .hyperbolic => ![Real.exp (-p 2) • coord 0, Real.exp (-p 2) • coord 1, coord 2]
-  | .hyperbolicProduct => ![Real.exp (-p 1) • coord 0, coord 1, coord 2]
-  | .universalSL2 => ![Real.exp (-p 1) • coord 0, coord 1,
-      coord 2 + Real.exp (-p 1) • coord 0]
-  | .nil => ![coord 0, coord 1, coord 2 - p 0 • coord 1]
-  | .sol => ![Real.exp (p 2) • coord 0, Real.exp (-p 2) • coord 1, coord 2]
+  | .hyperbolic => ![Real.exp (-p 2) • CoordinateMetrics.coord 0, Real.exp (-p 2) • CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
+  | .hyperbolicProduct => ![Real.exp (-p 1) • CoordinateMetrics.coord 0, CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
+  | .universalSL2 => ![Real.exp (-p 1) • CoordinateMetrics.coord 0, CoordinateMetrics.coord 1,
+      CoordinateMetrics.coord 2 + Real.exp (-p 1) • CoordinateMetrics.coord 0]
+  | .nil => ![CoordinateMetrics.coord 0, CoordinateMetrics.coord 1, CoordinateMetrics.coord 2 - p 0 • CoordinateMetrics.coord 1]
+  | .sol => ![Real.exp (p 2) • CoordinateMetrics.coord 0, Real.exp (-p 2) • CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
 
 @[simp] theorem coordinateCoframeForm_apply (k : CoordinateModel)
     (p v : ModelCoordinates) (i : Fin 3) :
     coordinateCoframeForm k p i v = coordinateCoframe k p v i := by
-  cases k <;> fin_cases i <;> simp [coordinateCoframeForm, coordinateCoframe, coord]
+  cases k <;> fin_cases i <;> simp [coordinateCoframeForm, coordinateCoframe, CoordinateMetrics.coord]
 
 theorem coordinateCoframeForm_contDiff (k : CoordinateModel) (i : Fin 3) :
     ContDiff ℝ ∞ (fun p : ModelCoordinates => coordinateCoframeForm k p i) := by
   have hc (j : Fin 3) : ContDiff ℝ ∞ (fun p : ModelCoordinates => p j) :=
-    (coord j).contDiff
+    (CoordinateMetrics.coord j).contDiff
   cases k <;> fin_cases i <;> dsimp [coordinateCoframeForm] <;> fun_prop
 
 def coordinateBilinear (k : CoordinateModel) (p : ModelCoordinates) :

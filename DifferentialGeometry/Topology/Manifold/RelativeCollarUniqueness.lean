@@ -1,12 +1,16 @@
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

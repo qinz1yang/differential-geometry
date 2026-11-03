@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrCorayDirection
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientVelocity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrCorayDirection
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientVelocity
+
+@[expose] public section
 
 set_option autoImplicit false
 

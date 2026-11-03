@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

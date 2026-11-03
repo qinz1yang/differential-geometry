@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+
+@[expose] public section
 
 set_option autoImplicit false
 

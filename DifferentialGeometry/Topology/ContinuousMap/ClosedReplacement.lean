@@ -1,4 +1,8 @@
-import Mathlib.Topology.Piecewise
+module
+
+public import Mathlib.Topology.Piecewise
+
+@[expose] public section
 
 open Set
 

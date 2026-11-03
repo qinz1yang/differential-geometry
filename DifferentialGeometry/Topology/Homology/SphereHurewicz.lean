@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.Topology.Homotopy.SphereNaturality
+module
+
+public import DifferentialGeometry.Topology.Homology.LiftedSphere
+public import DifferentialGeometry.Topology.Homotopy.SphereNaturality
+
+@[expose] public section
 
 noncomputable section
 

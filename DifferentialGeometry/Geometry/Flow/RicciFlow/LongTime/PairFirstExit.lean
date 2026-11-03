@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapCrossingRecord
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PairDistanceWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRicci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapCrossingRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PairDistanceWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRicci
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
+
+@[expose] public section
 
 set_option autoImplicit false
 

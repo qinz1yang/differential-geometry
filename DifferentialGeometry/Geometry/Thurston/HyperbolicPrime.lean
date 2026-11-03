@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Thurston.FlatPrime
-import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+module
+
+public import DifferentialGeometry.Geometry.Thurston.FlatPrime
+public import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
+public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
+
+@[expose] public section
 
 set_option autoImplicit false
 

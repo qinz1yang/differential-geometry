@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
-import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
+module
+
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ChristoffelLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

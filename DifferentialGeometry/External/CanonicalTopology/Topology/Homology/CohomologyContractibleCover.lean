@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCohomologyVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCohomologyVanishing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.FiniteDimension
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
-import DifferentialGeometry.Geometry.Metric.Family.TimeDerivative
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+module
+
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimension
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
+public import DifferentialGeometry.Geometry.Metric.Family.TimeDerivative
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Metric.Variation.GradientNorm
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev EnergyVariation.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -32,35 +39,35 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def dirichletEnergyVariation
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M) (t : ℝ)
+    {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (EnergyVariation.I_half n) M) (t : ℝ)
     (u v : SmoothScalarDirichlet q) : ℝ :=
   ∫ x, -deriv (fun s => (g s).inner x) t
-      (gradientFun (I := I_half n) (g t) u.toFun x)
-      (gradientFun (I := I_half n) (g t) v.toFun x) +
-    (1 / 2 : ℝ) * traceTimeDerivMetric (I := I_half n) g t x *
+      (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x)
+      (gradientFun (I := EnergyVariation.I_half n) (g t) v.toFun x) +
+    (1 / 2 : ℝ) * traceTimeDerivMetric (I := EnergyVariation.I_half n) g t x *
       (g t).inner x
-        (gradientFun (I := I_half n) (g t) u.toFun x)
-        (gradientFun (I := I_half n) (g t) v.toFun x)
-    ∂(riemannianVolumeMeasure (I := I_half n) (M := M) (g t))
+        (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x)
+        (gradientFun (I := EnergyVariation.I_half n) (g t) v.toFun x)
+    ∂(riemannianVolumeMeasure (I := EnergyVariation.I_half n) (M := M) (g t))
 
 private theorem deriv_gradient_inner_self
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := EnergyVariation.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := EnergyVariation.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (u : SmoothScalarDirichlet q) (x : M) :
     deriv (fun s => (G.metric s).inner x
-      (gradientFun (I := I_half n) (G.metric s) u.toFun x)
-      (gradientFun (I := I_half n) (G.metric s) u.toFun x)) t =
+      (gradientFun (I := EnergyVariation.I_half n) (G.metric s) u.toFun x)
+      (gradientFun (I := EnergyVariation.I_half n) (G.metric s) u.toFun x)) t =
       -deriv (fun s => (G.metric s).inner x) t
-        (gradientFun (I := I_half n) (G.metric t) u.toFun x)
-        (gradientFun (I := I_half n) (G.metric t) u.toFun x) := by
-  let Q : Tensor0SSpace 2 (I_half n) x :=
+        (gradientFun (I := EnergyVariation.I_half n) (G.metric t) u.toFun x)
+        (gradientFun (I := EnergyVariation.I_half n) (G.metric t) u.toFun x) := by
+  let Q : Tensor0SSpace 2 (EnergyVariation.I_half n) x :=
     (- (1 / 2 : ℝ)) •
       (((continuousMultilinearCurryFin1 ℝ (EuclideanSpace ℝ (Fin n)) ℝ).symm.toContinuousLinearMap).comp
         (deriv (fun s => (G.metric s).inner x) t)).uncurryLeft
-  have hmetric (v w : TangentSpace (I_half n) x) :
+  have hmetric (v w : TangentSpace (EnergyVariation.I_half n) x) :
       HasDerivAt (fun s => (G.metric s).inner x v w)
         (-2 * Q (fun i : Fin 2 => if i = 0 then v else w)) t := by
     change HasDerivAt (fun s => (G.metric s).inner x v w)
@@ -68,69 +75,69 @@ private theorem deriv_gradient_inner_self
     rw [← mul_assoc (-2 : ℝ) (-(1 / 2 : ℝ)),
       show (-2 : ℝ) * (-(1 / 2 : ℝ)) = 1 by norm_num, one_mul]
     exact hG.hasDerivAt_inner ht x v w
-  have hdf (v : TangentSpace (I_half n) x) :
-      HasDerivAt (fun _ : ℝ => mvfderiv (I := I_half n) u.toFun x v)
-        (mvfderiv (I := I_half n) (fun _ : M => (0 : ℝ)) x v) t := by
+  have hdf (v : TangentSpace (EnergyVariation.I_half n) x) :
+      HasDerivAt (fun _ : ℝ => mvfderiv (I := EnergyVariation.I_half n) u.toFun x v)
+        (mvfderiv (I := EnergyVariation.I_half n) (fun _ : M => (0 : ℝ)) x v) t := by
     rw [mvfderiv_const, zero_apply]
-    exact hasDerivAt_const t (mvfderiv (I := I_half n) u.toFun x v)
-  have hd := Geometry.hasDerivAt_normGradSq (I := I_half n) G.metric
+    exact hasDerivAt_const t (mvfderiv (I := EnergyVariation.I_half n) u.toFun x v)
+  have hd := Geometry.hasDerivAt_normGradSq (I := EnergyVariation.I_half n) G.metric
     (fun _ x => u.toFun x) (fun _ => 0) Q hmetric hdf
   rw [hd.deriv, gradientFun_const, map_zero, zero_apply, mul_zero, add_zero]
   change 2 * (- (1 / 2 : ℝ) *
     deriv (fun s => (G.metric s).inner x) t
-      (gradientFun (I := I_half n) (G.metric t) u.toFun x)
-      (gradientFun (I := I_half n) (G.metric t) u.toFun x)) = _
+      (gradientFun (I := EnergyVariation.I_half n) (G.metric t) u.toFun x)
+      (gradientFun (I := EnergyVariation.I_half n) (G.metric t) u.toFun x)) = _
   rw [← mul_assoc (2 : ℝ) (-(1 / 2 : ℝ)),
     show (2 : ℝ) * (-(1 / 2 : ℝ)) = -1 by norm_num, neg_one_mul]
 
 theorem hasDerivAt_dirichletEnergy_self
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := EnergyVariation.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := EnergyVariation.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (u : SmoothScalarDirichlet q) :
     HasDerivAt (fun s => dirichletEnergy (G.metric s) u u)
       (dirichletEnergyVariation G.metric t u u) t := by
   have hgram := fun α i j => hG.chartGramMatrix_contDiffOn (Set.Subset.rfl) α i j
-  have hu : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+  have hu : ContMDiffOn (𝓘(ℝ, ℝ).prod (EnergyVariation.I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u.toFun p.2) (D.regular ×ˢ (univ : Set M)) :=
     (u.smooth.comp contMDiff_snd).contMDiffOn
-  have hgrad := gradSq_joint (I := I_half n) G.metric D.regular_isOpen hgram
+  have hgrad := gradSq_joint (I := EnergyVariation.I_half n) G.metric D.regular_isOpen hgram
     (fun _ x => u.toFun x) hu
-  have hfirst := first_var_joint (I := I_half n) (M := M)
+  have hfirst := first_var_joint (I := EnergyVariation.I_half n) (M := M)
     (f := fun s x => (G.metric s).inner x
-      (gradientFun (I := I_half n) (G.metric s) u.toFun x)
-      (gradientFun (I := I_half n) (G.metric s) u.toFun x))
+      (gradientFun (I := EnergyVariation.I_half n) (G.metric s) u.toFun x)
+      (gradientFun (I := EnergyVariation.I_half n) (G.metric s) u.toFun x))
     D.regular_isOpen ht hgram hgrad
   change HasDerivAt (fun s => dirichletEnergy (G.metric s) u u) _ t at hfirst
   refine hfirst.congr_deriv ?_
   exact integral_congr_ae (Filter.Eventually.of_forall fun x =>
     congrArg (fun a : ℝ => a +
-      (1 / 2 : ℝ) * traceTimeDerivMetric (I := I_half n) G.metric t x *
+      (1 / 2 : ℝ) * traceTimeDerivMetric (I := EnergyVariation.I_half n) G.metric t x *
         (G.metric t).inner x
-          (gradientFun (I := I_half n) (G.metric t) u.toFun x)
-          (gradientFun (I := I_half n) (G.metric t) u.toFun x))
+          (gradientFun (I := EnergyVariation.I_half n) (G.metric t) u.toFun x)
+          (gradientFun (I := EnergyVariation.I_half n) (G.metric t) u.toFun x))
       (deriv_gradient_inner_self hG ht u x))
 
 theorem abs_dirichletEnergyVariation_self_le
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M) (t C B : ℝ)
-    (hmetric : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (EnergyVariation.I_half n) M) (t C B : ℝ)
+    (hmetric : ∀ x : M, ∀ v : TangentSpace (EnergyVariation.I_half n) x,
       |deriv (fun s => (g s).inner x) t v v| ≤ C * (g t).inner x v v)
-    (htrace : ∀ x : M, |traceTimeDerivMetric (I := I_half n) g t x| ≤ B)
+    (htrace : ∀ x : M, |traceTimeDerivMetric (I := EnergyVariation.I_half n) g t x| ≤ B)
     (u : SmoothScalarDirichlet q) :
     |dirichletEnergyVariation g t u u| ≤ (C + (1 / 2) * B) * dirichletEnergy (g t) u u := by
   let e : M → ℝ := fun x => (g t).inner x
-    (gradientFun (I := I_half n) (g t) u.toFun x)
-    (gradientFun (I := I_half n) (g t) u.toFun x)
+    (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x)
+    (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x)
   have hint : Integrable (fun x => (C + (1 / 2) * B) * e x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) (g t)) :=
+      (riemannianVolumeMeasure (I := EnergyVariation.I_half n) (M := M) (g t)) :=
     (dirichletEnergy_integrable (g t) u u).const_mul _
   have hb := norm_integral_le_of_norm_le hint (f := fun x =>
     -deriv (fun s => (g s).inner x) t
-      (gradientFun (I := I_half n) (g t) u.toFun x)
-      (gradientFun (I := I_half n) (g t) u.toFun x) +
-    (1 / 2 : ℝ) * traceTimeDerivMetric (I := I_half n) g t x * e x) ?_
+      (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x)
+      (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x) +
+    (1 / 2 : ℝ) * traceTimeDerivMetric (I := EnergyVariation.I_half n) g t x * e x) ?_
   · rw [Real.norm_eq_abs, integral_const_mul] at hb
     exact hb
   · filter_upwards [] with x
@@ -138,15 +145,15 @@ theorem abs_dirichletEnergyVariation_self_le
     rw [Real.norm_eq_abs]
     calc
       _ ≤ |deriv (fun s => (g s).inner x) t
-          (gradientFun (I := I_half n) (g t) u.toFun x)
-          (gradientFun (I := I_half n) (g t) u.toFun x)| +
-          (1 / 2) * |traceTimeDerivMetric (I := I_half n) g t x| * e x := by
+          (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x)
+          (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x)| +
+          (1 / 2) * |traceTimeDerivMetric (I := EnergyVariation.I_half n) g t x| * e x := by
         simpa only [abs_neg, abs_mul, abs_of_nonneg hpos,
           abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)] using abs_add_le
           (-deriv (fun s => (g s).inner x) t
-            (gradientFun (I := I_half n) (g t) u.toFun x)
-            (gradientFun (I := I_half n) (g t) u.toFun x))
-          ((1 / 2) * traceTimeDerivMetric (I := I_half n) g t x * e x)
+            (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x)
+            (gradientFun (I := EnergyVariation.I_half n) (g t) u.toFun x))
+          ((1 / 2) * traceTimeDerivMetric (I := EnergyVariation.I_half n) g t x * e x)
       _ ≤ C * e x + (1 / 2) * B * e x := by
         gcongr
         · exact hmetric x _
@@ -154,10 +161,10 @@ theorem abs_dirichletEnergyVariation_self_le
       _ = _ := by ring
 
 theorem exists_dirichletEnergyVariation_bound
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := EnergyVariation.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := EnergyVariation.I_half n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hreg : K ⊆ D.regular) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ K, ∀ u : SmoothScalarDirichlet q,
       |dirichletEnergyVariation G.metric t u u| ≤ C * dirichletEnergy (G.metric t) u u := by
@@ -191,10 +198,10 @@ local instance bilinearNormedSpace : NormedSpace ℝ (V →L[ℝ] V →L[ℝ] �
   ContinuousLinearMap.toNormedSpace
 
 theorem differentiableAt_dirichletFinEnergy
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := EnergyVariation.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := EnergyVariation.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (J : V →ₗ[ℝ] SmoothScalarDirichlet q) :
     DifferentiableAt ℝ (fun s => dirichletFinEnergy (G.metric s) J) t := by
   apply differentiableAt_clm_apply.mpr
@@ -214,10 +221,10 @@ theorem differentiableAt_dirichletFinEnergy
   ring
 
 theorem hasDerivWithinAt_dirichletFinEnergy
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := EnergyVariation.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := EnergyVariation.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
     {γ : ℝ → V} {v : V} {S : Set ℝ} (hγ : HasDerivWithinAt γ v S t) :
     HasDerivWithinAt
@@ -243,13 +250,13 @@ theorem hasDerivWithinAt_dirichletFinEnergy
   ring
 
 theorem hasDerivWithinAt_dirichletGalerkin_energy
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := EnergyVariation.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := EnergyVariation.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
-    (X : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) (a : ℝ)
+    (X : Cₛ^∞⟮EnergyVariation.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (EnergyVariation.I_half n) : M → Type _)⟯) (a : ℝ)
     {γ : ℝ → V} {v : V} {S : Set ℝ} (hγ : HasDerivWithinAt γ v S t)
     (hweak : dirichletFinMass (G.metric t) J v =
       dirichletFinWeakForm (G.metric t) X a J (γ t)) :

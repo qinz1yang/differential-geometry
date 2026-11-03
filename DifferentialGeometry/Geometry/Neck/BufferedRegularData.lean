@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.RegularEndpoints
-import DifferentialGeometry.Geometry.Neck.ScaledPatch
-import DifferentialGeometry.Topology.PartitionOfUnity.Locality
+module
+
+public import DifferentialGeometry.Geometry.Neck.RegularEndpoints
+public import DifferentialGeometry.Geometry.Neck.ScaledPatch
+public import DifferentialGeometry.Topology.PartitionOfUnity.Locality
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

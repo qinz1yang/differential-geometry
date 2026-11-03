@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

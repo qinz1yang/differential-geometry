@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraph
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortHeightComparison
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroConstantComparison
-import DifferentialGeometry.Geometry.Fibration.FirstGraph
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraph
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortHeightComparison
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
+
+@[expose] public section
 
 set_option autoImplicit false
 

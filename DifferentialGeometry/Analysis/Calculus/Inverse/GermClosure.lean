@@ -1,5 +1,9 @@
-import Mathlib.Topology.Instances.Complex
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+module
+
+public import Mathlib.Topology.Instances.Complex
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

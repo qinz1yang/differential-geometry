@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+
+@[expose] public section
 
 open Set
 

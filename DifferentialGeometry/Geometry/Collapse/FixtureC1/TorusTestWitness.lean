@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusGeodesic
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusGeodesic
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

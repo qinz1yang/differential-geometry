@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
-import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
+public import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -31,7 +35,7 @@ private local instance crossModelNoncollapseMeasurableN : MeasurableSpace N := b
 private local instance crossModelNoncollapseBorelN : BorelSpace N := ⟨rfl⟩
 private local instance crossModelNoncollapseC1M : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance crossModelNoncollapseC1N : IsManifold J 1 N :=
+local instance crossModelNoncollapseC1N : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem tensor_noncollapsed_pullbackMetricCross

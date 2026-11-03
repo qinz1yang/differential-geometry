@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringT1
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringT1
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

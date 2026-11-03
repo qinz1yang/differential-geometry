@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessMargins
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
 
-open private distance_lower_of_radial distance_upper_of_radial radial_neck_image_eq from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessMargins
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow (distance_lower_of_radial distance_upper_of_radial radial_neck_image_eq)
 
 set_option autoImplicit false
 

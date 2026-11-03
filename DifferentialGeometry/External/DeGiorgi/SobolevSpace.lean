@@ -1,8 +1,12 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositivePartPrelude
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositivePartPrelude
+
+@[expose] public section
 
 /-!
 # Chapter 02: Sobolev Infrastructure

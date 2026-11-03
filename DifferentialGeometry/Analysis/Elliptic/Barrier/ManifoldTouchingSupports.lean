@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Analysis.Elliptic.Barrier.TouchingSupportsDifferentiability
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.TouchingSupportsDifferentiability
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

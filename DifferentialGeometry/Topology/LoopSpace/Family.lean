@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.ProperSpace.Real
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.ProperSpace.Real
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 

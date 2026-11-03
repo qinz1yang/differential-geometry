@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.EnergyDecay
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HarmonicComparison
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.EnergyDecay
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HarmonicComparison
+
+@[expose] public section
 
 section
 

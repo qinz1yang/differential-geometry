@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixSeedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRecords
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixSeedVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRecords
+
+@[expose] public section
 
 set_option autoImplicit false
 

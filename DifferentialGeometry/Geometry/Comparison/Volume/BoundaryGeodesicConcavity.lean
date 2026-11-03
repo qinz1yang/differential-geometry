@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.Deriv
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicContact
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicContact
+
+@[expose] public section
 
 set_option autoImplicit false
 

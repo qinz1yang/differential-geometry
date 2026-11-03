@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
+
+@[expose] public section
 
 set_option autoImplicit false
 

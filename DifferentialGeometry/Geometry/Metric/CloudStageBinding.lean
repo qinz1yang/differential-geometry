@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CloudContributorLocality
-import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
-import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudContributorLocality
+public import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
+public import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

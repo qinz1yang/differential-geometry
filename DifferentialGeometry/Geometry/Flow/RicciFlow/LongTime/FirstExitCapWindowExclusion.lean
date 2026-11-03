@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
-import DifferentialGeometry.Analysis.Calculus.OrderInequalities
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
+public import DifferentialGeometry.Analysis.Calculus.OrderInequalities
+
+@[expose] public section
 
 set_option autoImplicit false
 

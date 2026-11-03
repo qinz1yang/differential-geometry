@@ -1,11 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermBounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.RaisedGrid
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Algebra
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SlotInsertion
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.L2Envelope
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SlotInsertion
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq
@@ -721,7 +719,7 @@ lemma connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero (g₀
   rw [connectionDifferencePairing_apply]
   rfl
 
-private def bilinearSlotInsertionCoefficientReindexPermFour : Equiv.Perm (Fin 4) :=
+def bilinearSlotInsertionCoefficientReindexPermFour : Equiv.Perm (Fin 4) :=
   ⟨fun i => (![2, 0, 1, 3] : Fin 4 → Fin 4) i,
    fun i => (![1, 2, 0, 3] : Fin 4 → Fin 4) i,
    by decide, by decide⟩
@@ -1042,7 +1040,7 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_sub_l2
     (connectionDifferenceSection (I := I) g₁ g₀ - connectionDifferenceSection (I := I) g₂ g₀)
     hA j x
 
-private noncomputable def palatiniKernelCLM (gA gB : SmoothRiemannianMetric I M) (x : M) :
+noncomputable def palatiniKernelCLM (gA gB : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
@@ -1072,7 +1070,7 @@ private lemma palatiniKernelCLM_apply (gA gB : SmoothRiemannianMetric I M) (x : 
   rw [palatiniKernelCLM, LinearMap.coe_toContinuousLinearMap']
   rfl
 
-private noncomputable def palatiniFixLoweredCovec (g₀ gA gB : SmoothRiemannianMetric I M) (x : M) :
+noncomputable def palatiniFixLoweredCovec (g₀ gA gB : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 4 I x :=
   letI : NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x) :=
     ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ)
@@ -1142,7 +1140,7 @@ private lemma palatiniFixLoweredCovec_apply (g₀ gA gB : SmoothRiemannianMetric
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private theorem palatiniFixLoweredCovec_section_contMDiff (g₀ gA gB : SmoothRiemannianMetric I M) :
+theorem palatiniFixLoweredCovec_section_contMDiff (g₀ gA gB : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
         (E := fun z : M => Tensor0SSpace 4 I z) x
@@ -1177,13 +1175,13 @@ private theorem palatiniFixLoweredCovec_section_contMDiff (g₀ gA gB : SmoothRi
   rw [palatiniFixLoweredCovec_apply]
   rw [hframeEq 0, hframeEq 1, hframeEq 2, hframeEq 3]
 
-private def palatiniFixLoweredField (g₀ gA gB : SmoothRiemannianMetric I M) :
+def palatiniFixLoweredField (g₀ gA gB : SmoothRiemannianMetric I M) :
     Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 4 :=
   letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
   ⟨fun x => palatiniFixLoweredCovec (I := I) g₀ gA gB x,
     palatiniFixLoweredCovec_section_contMDiff (I := I) (M := M) g₀ gA gB⟩
 
-private def palatiniFixLoweredCc (g₀ gA gB : SmoothRiemannianMetric I M) :
+def palatiniFixLoweredCc (g₀ gA gB : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 0 4 where
   toSection :=
     MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
@@ -1397,17 +1395,17 @@ private lemma connectionDifferenceCovDerivOp_sub_eq
     rw [map_sub, sub_apply]]
   abel
 
-private def palatiniSigma2 : Equiv.Perm (Fin 4) :=
+def palatiniSigma2 : Equiv.Perm (Fin 4) :=
   ⟨fun i => (![2, 3, 1, 0] : Fin 4 → Fin 4) i,
    fun i => (![3, 2, 0, 1] : Fin 4 → Fin 4) i,
    by decide, by decide⟩
 
-private def palatiniSigma3 : Equiv.Perm (Fin 4) :=
+def palatiniSigma3 : Equiv.Perm (Fin 4) :=
   ⟨fun i => (![2, 1, 3, 0] : Fin 4 → Fin 4) i,
    fun i => (![3, 1, 0, 2] : Fin 4 → Fin 4) i,
    by decide, by decide⟩
 
-private def palatiniSigma4 : Equiv.Perm (Fin 4) :=
+def palatiniSigma4 : Equiv.Perm (Fin 4) :=
   ⟨fun i => (![3, 1, 2, 0] : Fin 4 → Fin 4) i,
    fun i => (![3, 1, 2, 0] : Fin 4 → Fin 4) i,
    by decide, by decide⟩

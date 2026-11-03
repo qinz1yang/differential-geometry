@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

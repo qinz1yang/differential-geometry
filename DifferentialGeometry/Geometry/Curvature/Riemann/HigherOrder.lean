@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

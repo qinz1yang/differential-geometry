@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCoresEmpty
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCoresEmpty
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
+
+@[expose] public section
 
 set_option autoImplicit false
 

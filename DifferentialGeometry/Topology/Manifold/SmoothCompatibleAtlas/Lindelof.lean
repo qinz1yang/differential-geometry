@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Topology.Compactness.Lindelof
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Countable
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Topology.Compactness.Lindelof
+public import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Countable
+
+@[expose] public section
 
 set_option autoImplicit false
 

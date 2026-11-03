@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenBoundaryIntegral
-import DifferentialGeometry.Geometry.Boundary.SecondFundamentalForm
-import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenBoundaryIntegral
+public import DifferentialGeometry.Geometry.Boundary.SecondFundamentalForm
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -37,168 +41,168 @@ private local instance instMeasurableSpaceModel :
 private local instance instBorelSpaceModel :
     @BorelSpace (EuclideanSpace ℝ (Fin n)) _ (borel _) := ⟨rfl⟩
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev Reilly.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 variable [T2Space M] [CompactSpace M]
 
 theorem reilly_identity_of_bochner_green_boundary_decomposition
-    (g : SmoothRiemannianMetric (I_half n) M)
-    {f : M → ℝ} (hf : ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞ f)
+    (g : SmoothRiemannianMetric (Reilly.I_half n) M)
+    {f : M → ℝ} (hf : ContMDiff (Reilly.I_half n) 𝓘(ℝ, ℝ) ∞ f)
     (h_normGradSq_smooth :
-      ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞
-        (normGradSqFun (I := I_half n) g f))
+      ContMDiff (Reilly.I_half n) 𝓘(ℝ, ℝ) ∞
+        (normGradSqFun (I := Reilly.I_half n) g f))
     (νChart : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
     (bdryGrad :
-      BoundaryManifold (I_half n) M →
+      BoundaryManifold (Reilly.I_half n) M →
         HasSmoothBoundary.boundaryE
           (E := EuclideanSpace ℝ (Fin n)) (H := EuclideanHalfSpace n)
-          (I := I_half n))
-    (bdryLap : BoundaryManifold (I_half n) M → ℝ)
-    (boundaryNormalDeriv : BoundaryManifold (I_half n) M → ℝ)
+          (I := Reilly.I_half n))
+    (bdryLap : BoundaryManifold (Reilly.I_half n) M → ℝ)
+    (boundaryNormalDeriv : BoundaryManifold (Reilly.I_half n) M → ℝ)
     (h_bochner : ∀ x : M,
       ΔGClassical (M := M) (n := n) g h_normGradSq_smooth x =
-        2 * frobeniusSqFun (I := I_half n) (M := M)
-              (hessFun (I := I_half n) g f) x +
-          2 * ricciFun (I := I_half n) g x
-                (gradFun (I := I_half n) g f x)
-                (gradFun (I := I_half n) g f x) +
+        2 * frobeniusSqFun (I := Reilly.I_half n) (M := M)
+              (hessFun (I := Reilly.I_half n) g f) x +
+          2 * ricciFun (I := Reilly.I_half n) g x
+                (gradFun (I := Reilly.I_half n) g f x)
+                (gradFun (I := Reilly.I_half n) g f x) +
           2 * g.inner x
-                (gradFun (I := I_half n) g f x)
-                (gradFun (I := I_half n) g
+                (gradFun (I := Reilly.I_half n) g f x)
+                (gradFun (I := Reilly.I_half n) g
                   (ΔGClassical (M := M) (n := n) g hf) x))
     (h_div_thm_normGradSq :
       ∫ x, ΔGClassical (M := M) (n := n) g h_normGradSq_smooth x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) =
-        ∫ x : BoundaryManifold (I_half n) M,
+          ∂(riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g) =
+        ∫ x : BoundaryManifold (Reilly.I_half n) M,
           g.inner x.val
-            (outwardNormal (I := I_half n) (M := M) g x :
+            (outwardNormal (I := Reilly.I_half n) (M := M) g x :
               TangentSpace _ x.val)
-            (gradFun (I := I_half n) g
-              (normGradSqFun (I := I_half n) g f) x.val)
-          ∂(surfaceMeasure (I := I_half n) (M := M) g))
+            (gradFun (I := Reilly.I_half n) g
+              (normGradSqFun (I := Reilly.I_half n) g f) x.val)
+          ∂(surfaceMeasure (I := Reilly.I_half n) (M := M) g))
     (h_green_lap :
       ∫ x, (ΔGClassical (M := M) (n := n) g hf x)^2
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) +
+          ∂(riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g) +
         ∫ x, g.inner x
-              (gradFun (I := I_half n) g
+              (gradFun (I := Reilly.I_half n) g
                 (ΔGClassical (M := M) (n := n) g hf) x)
-              (gradFun (I := I_half n) g f x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) =
-        ∫ x : BoundaryManifold (I_half n) M,
+              (gradFun (I := Reilly.I_half n) g f x)
+          ∂(riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g) =
+        ∫ x : BoundaryManifold (Reilly.I_half n) M,
           (ΔGClassical (M := M) (n := n) g hf) x.val *
             g.inner x.val
-              (outwardNormal (I := I_half n) (M := M) g x :
+              (outwardNormal (I := Reilly.I_half n) (M := M) g x :
                 TangentSpace _ x.val)
-              (gradFun (I := I_half n) g f x.val)
-          ∂(surfaceMeasure (I := I_half n) (M := M) g))
+              (gradFun (I := Reilly.I_half n) g f x.val)
+          ∂(surfaceMeasure (I := Reilly.I_half n) (M := M) g))
     (h_normalDeriv :
-      ∀ x : BoundaryManifold (I_half n) M,
+      ∀ x : BoundaryManifold (Reilly.I_half n) M,
         boundaryNormalDeriv x =
           g.inner x.val
-            (outwardNormal (I := I_half n) (M := M) g x :
+            (outwardNormal (I := Reilly.I_half n) (M := M) g x :
               TangentSpace _ x.val)
-            (gradFun (I := I_half n) g f x.val))
+            (gradFun (I := Reilly.I_half n) g f x.val))
     (h_codazzi_boundary :
-      ∫ x : BoundaryManifold (I_half n) M,
+      ∫ x : BoundaryManifold (Reilly.I_half n) M,
         g.inner x.val
-          (outwardNormal (I := I_half n) (M := M) g x :
+          (outwardNormal (I := Reilly.I_half n) (M := M) g x :
             TangentSpace _ x.val)
-          (gradFun (I := I_half n) g
-            (normGradSqFun (I := I_half n) g f) x.val)
-        ∂(surfaceMeasure (I := I_half n) (M := M) g) =
-      2 * (∫ x : BoundaryManifold (I_half n) M,
+          (gradFun (I := Reilly.I_half n) g
+            (normGradSqFun (I := Reilly.I_half n) g f) x.val)
+        ∂(surfaceMeasure (I := Reilly.I_half n) (M := M) g) =
+      2 * (∫ x : BoundaryManifold (Reilly.I_half n) M,
               (ΔGClassical (M := M) (n := n) g hf) x.val *
                 boundaryNormalDeriv x
-              ∂(surfaceMeasure (I := I_half n) (M := M) g)) -
-      2 * (∫ x : BoundaryManifold (I_half n) M,
-              secondFundamentalFormBoundary (I := I_half n) (M := M) g x νChart
+              ∂(surfaceMeasure (I := Reilly.I_half n) (M := M) g)) -
+      2 * (∫ x : BoundaryManifold (Reilly.I_half n) M,
+              secondFundamentalFormBoundary (I := Reilly.I_half n) (M := M) g x νChart
                 (bdryGrad x) (bdryGrad x)
-              ∂(surfaceMeasure (I := I_half n) (M := M) g)) +
-      4 * (∫ x : BoundaryManifold (I_half n) M,
+              ∂(surfaceMeasure (I := Reilly.I_half n) (M := M) g)) +
+      4 * (∫ x : BoundaryManifold (Reilly.I_half n) M,
               boundaryNormalDeriv x * bdryLap x
-              ∂(surfaceMeasure (I := I_half n) (M := M) g)))
+              ∂(surfaceMeasure (I := Reilly.I_half n) (M := M) g)))
     (h_int_hess :
       Integrable (fun x : M =>
-        frobeniusSqFun (I := I_half n) (M := M)
-          (hessFun (I := I_half n) g f) x)
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+        frobeniusSqFun (I := Reilly.I_half n) (M := M)
+          (hessFun (I := Reilly.I_half n) g f) x)
+        (riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g))
     (h_int_ric :
       Integrable (fun x : M =>
-        ricciFun (I := I_half n) g x
-          (gradFun (I := I_half n) g f x)
-          (gradFun (I := I_half n) g f x))
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+        ricciFun (I := Reilly.I_half n) g x
+          (gradFun (I := Reilly.I_half n) g f x)
+          (gradFun (I := Reilly.I_half n) g f x))
+        (riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g))
     (h_int_innerGradΔ :
       Integrable (fun x : M =>
         g.inner x
-          (gradFun (I := I_half n) g f x)
-          (gradFun (I := I_half n) g
+          (gradFun (I := Reilly.I_half n) g f x)
+          (gradFun (I := Reilly.I_half n) g
             (ΔGClassical (M := M) (n := n) g hf) x))
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+        (riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g))
     (h_int_lap_sq :
       Integrable (fun x : M =>
         (ΔGClassical (M := M) (n := n) g hf x)^2)
-        (riemannianVolumeMeasure (I := I_half n) (M := M) g)) :
+        (riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g)) :
     ∫ x, ((ΔGClassical (M := M) (n := n) g hf x)^2 -
-            frobeniusSqFun (I := I_half n) (M := M)
-              (hessFun (I := I_half n) g f) x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) =
-      ∫ x, ricciFun (I := I_half n) g x
-              (gradFun (I := I_half n) g f x)
-              (gradFun (I := I_half n) g f x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) +
-        (∫ x : BoundaryManifold (I_half n) M,
-            secondFundamentalFormBoundary (I := I_half n) (M := M) g x νChart
+            frobeniusSqFun (I := Reilly.I_half n) (M := M)
+              (hessFun (I := Reilly.I_half n) g f) x)
+        ∂(riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g) =
+      ∫ x, ricciFun (I := Reilly.I_half n) g x
+              (gradFun (I := Reilly.I_half n) g f x)
+              (gradFun (I := Reilly.I_half n) g f x)
+          ∂(riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g) +
+        (∫ x : BoundaryManifold (Reilly.I_half n) M,
+            secondFundamentalFormBoundary (I := Reilly.I_half n) (M := M) g x νChart
               (bdryGrad x) (bdryGrad x)
-            ∂(surfaceMeasure (I := I_half n) (M := M) g)) -
-        2 * (∫ x : BoundaryManifold (I_half n) M,
+            ∂(surfaceMeasure (I := Reilly.I_half n) (M := M) g)) -
+        2 * (∫ x : BoundaryManifold (Reilly.I_half n) M,
               boundaryNormalDeriv x * bdryLap x
-              ∂(surfaceMeasure (I := I_half n) (M := M) g)) := by
+              ∂(surfaceMeasure (I := Reilly.I_half n) (M := M) g)) := by
   classical
-  set μ : Measure M := riemannianVolumeMeasure (I := I_half n) (M := M) g with hμ_def
-  set σ : Measure (BoundaryManifold (I_half n) M) :=
-    surfaceMeasure (I := I_half n) (M := M) g with hσ_def
+  set μ : Measure M := riemannianVolumeMeasure (I := Reilly.I_half n) (M := M) g with hμ_def
+  set σ : Measure (BoundaryManifold (Reilly.I_half n) M) :=
+    surfaceMeasure (I := Reilly.I_half n) (M := M) g with hσ_def
   set HessSq : M → ℝ :=
-    fun x => frobeniusSqFun (I := I_half n) (M := M)
-      (hessFun (I := I_half n) g f) x with hHessSq_def
+    fun x => frobeniusSqFun (I := Reilly.I_half n) (M := M)
+      (hessFun (I := Reilly.I_half n) g f) x with hHessSq_def
   set Ric : M → ℝ :=
-    fun x => ricciFun (I := I_half n) g x
-      (gradFun (I := I_half n) g f x)
-      (gradFun (I := I_half n) g f x) with hRic_def
+    fun x => ricciFun (I := Reilly.I_half n) g x
+      (gradFun (I := Reilly.I_half n) g f x)
+      (gradFun (I := Reilly.I_half n) g f x) with hRic_def
   set GfGdf : M → ℝ :=
     fun x => g.inner x
-      (gradFun (I := I_half n) g f x)
-      (gradFun (I := I_half n) g
+      (gradFun (I := Reilly.I_half n) g f x)
+      (gradFun (I := Reilly.I_half n) g
         (ΔGClassical (M := M) (n := n) g hf) x) with hGfGdf_def
   set DivNGS : M → ℝ :=
     ΔGClassical (M := M) (n := n) g h_normGradSq_smooth with hDivNGS_def
   set LapSq : M → ℝ :=
     fun x => (ΔGClassical (M := M) (n := n) g hf x)^2 with hLapSq_def
-  set BdryNGS : BoundaryManifold (I_half n) M → ℝ :=
+  set BdryNGS : BoundaryManifold (Reilly.I_half n) M → ℝ :=
     fun x =>
       g.inner x.val
-        (outwardNormal (I := I_half n) (M := M) g x :
+        (outwardNormal (I := Reilly.I_half n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := I_half n) g
-          (normGradSqFun (I := I_half n) g f) x.val) with hBdryNGS_def
-  set BdryLapNorm : BoundaryManifold (I_half n) M → ℝ :=
+        (gradFun (I := Reilly.I_half n) g
+          (normGradSqFun (I := Reilly.I_half n) g f) x.val) with hBdryNGS_def
+  set BdryLapNorm : BoundaryManifold (Reilly.I_half n) M → ℝ :=
     fun x =>
       (ΔGClassical (M := M) (n := n) g hf) x.val * boundaryNormalDeriv x
       with hBdryLapNorm_def
-  set BdryLapNu : BoundaryManifold (I_half n) M → ℝ :=
+  set BdryLapNu : BoundaryManifold (Reilly.I_half n) M → ℝ :=
     fun x =>
       (ΔGClassical (M := M) (n := n) g hf) x.val *
         g.inner x.val
-          (outwardNormal (I := I_half n) (M := M) g x :
+          (outwardNormal (I := Reilly.I_half n) (M := M) g x :
             TangentSpace _ x.val)
-          (gradFun (I := I_half n) g f x.val) with hBdryLapNu_def
-  set BdryII : BoundaryManifold (I_half n) M → ℝ :=
+          (gradFun (I := Reilly.I_half n) g f x.val) with hBdryLapNu_def
+  set BdryII : BoundaryManifold (Reilly.I_half n) M → ℝ :=
     fun x =>
-      secondFundamentalFormBoundary (I := I_half n) (M := M) g x νChart
+      secondFundamentalFormBoundary (I := Reilly.I_half n) (M := M) g x νChart
         (bdryGrad x) (bdryGrad x) with hBdryII_def
-  set BdryNormLap : BoundaryManifold (I_half n) M → ℝ :=
+  set BdryNormLap : BoundaryManifold (Reilly.I_half n) M → ℝ :=
     fun x => boundaryNormalDeriv x * bdryLap x with hBdryNormLap_def
   set IH : ℝ := ∫ x, HessSq x ∂μ with hIH_def
   set IR : ℝ := ∫ x, Ric x ∂μ with hIR_def
@@ -251,22 +255,22 @@ theorem reilly_identity_of_bochner_green_boundary_decomposition
     rw [hIL_def, hIG_def, hJL_def]
     have h_swap : ∀ x : M,
         g.inner x
-          (gradFun (I := I_half n) g
+          (gradFun (I := Reilly.I_half n) g
             (ΔGClassical (M := M) (n := n) g hf) x)
-          (gradFun (I := I_half n) g f x) =
+          (gradFun (I := Reilly.I_half n) g f x) =
         g.inner x
-          (gradFun (I := I_half n) g f x)
-          (gradFun (I := I_half n) g
+          (gradFun (I := Reilly.I_half n) g f x)
+          (gradFun (I := Reilly.I_half n) g
             (ΔGClassical (M := M) (n := n) g hf) x) := by
       intro x; exact g.symm x _ _
     have h_swap_int :
         ∫ x, g.inner x
-              (gradFun (I := I_half n) g
+              (gradFun (I := Reilly.I_half n) g
                 (ΔGClassical (M := M) (n := n) g hf) x)
-              (gradFun (I := I_half n) g f x) ∂μ =
+              (gradFun (I := Reilly.I_half n) g f x) ∂μ =
           ∫ x, g.inner x
-                (gradFun (I := I_half n) g f x)
-                (gradFun (I := I_half n) g
+                (gradFun (I := Reilly.I_half n) g f x)
+                (gradFun (I := Reilly.I_half n) g
                   (ΔGClassical (M := M) (n := n) g hf) x) ∂μ :=
       integral_congr_ae (Filter.Eventually.of_forall h_swap)
     have h_green_full := h_green_lap
@@ -278,9 +282,9 @@ theorem reilly_identity_of_bochner_green_boundary_decomposition
     intro x
     change (ΔGClassical (M := M) (n := n) g hf) x.val *
         g.inner x.val
-          (outwardNormal (I := I_half n) (M := M) g x :
+          (outwardNormal (I := Reilly.I_half n) (M := M) g x :
             TangentSpace _ x.val)
-          (gradFun (I := I_half n) g f x.val) =
+          (gradFun (I := Reilly.I_half n) g f x.val) =
       (ΔGClassical (M := M) (n := n) g hf) x.val * boundaryNormalDeriv x
     rw [h_normalDeriv x]
   have h_codazzi_packed : JN = 2 * JLn - 2 * JII + 4 * JM := by
@@ -294,18 +298,18 @@ theorem reilly_identity_of_bochner_green_boundary_decomposition
       rw [← h_divthm]; exact h_combined
     linarith [h_codazzi_packed, h_JN_eq]
   have h_lhs : ∫ x, ((ΔGClassical (M := M) (n := n) g hf x)^2 -
-              frobeniusSqFun (I := I_half n) (M := M)
-                (hessFun (I := I_half n) g f) x) ∂μ = IL - IH := by
+              frobeniusSqFun (I := Reilly.I_half n) (M := M)
+                (hessFun (I := Reilly.I_half n) g f) x) ∂μ = IL - IH := by
     rw [integral_sub h_int_lap_sq h_int_hess]
   rw [h_lhs]
   have h_rhs :
-      (∫ x, ricciFun (I := I_half n) g x
-              (gradFun (I := I_half n) g f x)
-              (gradFun (I := I_half n) g f x) ∂μ +
-        (∫ x : BoundaryManifold (I_half n) M,
-            secondFundamentalFormBoundary (I := I_half n) (M := M) g x νChart
+      (∫ x, ricciFun (I := Reilly.I_half n) g x
+              (gradFun (I := Reilly.I_half n) g f x)
+              (gradFun (I := Reilly.I_half n) g f x) ∂μ +
+        (∫ x : BoundaryManifold (Reilly.I_half n) M,
+            secondFundamentalFormBoundary (I := Reilly.I_half n) (M := M) g x νChart
               (bdryGrad x) (bdryGrad x) ∂σ) -
-        2 * (∫ x : BoundaryManifold (I_half n) M,
+        2 * (∫ x : BoundaryManifold (Reilly.I_half n) M,
               boundaryNormalDeriv x * bdryLap x ∂σ)) =
       IR + JII - 2 * JM := by
     rw [hIR_def, hJII_def, hJM_def]

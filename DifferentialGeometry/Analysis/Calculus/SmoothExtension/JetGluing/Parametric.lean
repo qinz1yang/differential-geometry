@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+module
+
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+
+@[expose] public section
 
 noncomputable section
 

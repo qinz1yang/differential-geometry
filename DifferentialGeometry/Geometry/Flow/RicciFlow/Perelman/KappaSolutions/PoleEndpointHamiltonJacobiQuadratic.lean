@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientHamiltonJacobiEquality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiabilityTail
-import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
-import DifferentialGeometry.Topology.Manifold.ProductDifferentiability
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientHamiltonJacobiEquality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiabilityTail
+public import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
+public import DifferentialGeometry.Topology.Manifold.ProductDifferentiability
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,11 +32,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance PoleEndpointHamiltonJacobiQuadratic.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointHamiltonJacobiQuadratic.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointHamiltonJacobiQuadratic.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointHamiltonJacobiQuadratic.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
@@ -40,7 +45,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpacePoleEndpointHamiltonJacobiQuadratic : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma

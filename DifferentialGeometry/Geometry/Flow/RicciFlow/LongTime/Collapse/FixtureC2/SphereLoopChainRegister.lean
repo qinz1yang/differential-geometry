@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
-import DifferentialGeometry.Geometry.Fibration.StageCloudTestsReordered
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRegister
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopChartFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

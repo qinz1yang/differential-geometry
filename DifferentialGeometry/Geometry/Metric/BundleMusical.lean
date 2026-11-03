@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+
+@[expose] public section
 
 open Bundle
 open scoped Manifold ContDiff

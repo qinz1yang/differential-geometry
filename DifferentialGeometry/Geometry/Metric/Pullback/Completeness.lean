@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 

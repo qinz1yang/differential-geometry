@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
-import DifferentialGeometry.Analysis.Normed.QuadraticForm.Polarization
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
+public import DifferentialGeometry.Analysis.Normed.QuadraticForm.Polarization
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg

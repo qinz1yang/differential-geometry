@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedNeighborhood
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedNeighborhood
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,8 +11,8 @@ open Set Function TopologicalSpace Manifold IsManifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev PatchE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev PatchIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev PatchE3 := EuclideanSpace ℝ (Fin 3)
+abbrev PatchIC := (𝓡 2).prod 𝓘(ℝ)
 
 def finiteCapRestrictedBall (L r : ℝ) : Opens PatchE3 :=
   ⟨{x | ‖x‖ < L + r}, isOpen_lt continuous_norm continuous_const⟩

@@ -1,7 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapSmoothFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionWithBoundary
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapSmoothFold
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
+public import Mathlib.Algebra.Order.PUnit
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +24,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private abbrev CapE1 := EuclideanSpace ℝ (Fin 1)
-private abbrev CapE2 := EuclideanSpace ℝ (Fin 2)
+abbrev CapE2 := EuclideanSpace ℝ (Fin 2)
 private abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
 
 private def capAngularTranslation (v : CapE2) : CapE2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ CapE2 where
@@ -284,7 +291,7 @@ variable {E F G H H' H'' M P N : Type*}
 
 end Parameter
 
-private def capHalfProductDiffeomorph :
+def capHalfProductDiffeomorph :
     ModelProd CapE2 (EuclideanHalfSpace 1) ≃ₘ⟮sphereHalfCollarModel, 𝓡∂ 3⟯
       EuclideanHalfSpace 3 :=
   DifferentialGeometry.Manifold.modelLinearHomeomorphDiffeomorph

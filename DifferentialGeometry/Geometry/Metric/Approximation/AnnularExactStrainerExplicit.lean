@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
+
+@[expose] public section
 
 set_option autoImplicit false
 

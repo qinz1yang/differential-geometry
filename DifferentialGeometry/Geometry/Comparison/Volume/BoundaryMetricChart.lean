@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.ModelExtension
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
-import DifferentialGeometry.Geometry.Metric.LocalRealization
+module
+
+public import DifferentialGeometry.Geometry.Boundary.ModelExtension
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+public import DifferentialGeometry.Geometry.Metric.LocalRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

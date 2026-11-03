@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 

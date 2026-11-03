@@ -1,11 +1,16 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+@[expose] public section
 
 noncomputable section
 

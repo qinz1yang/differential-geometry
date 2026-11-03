@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.DefiningFunction
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.DefiningFunction
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
+
+@[expose] public section
 
 open Set Function Topology Bundle
 open scoped Manifold ContDiff

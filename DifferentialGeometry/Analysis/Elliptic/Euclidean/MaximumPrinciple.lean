@@ -1,7 +1,11 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 open Filter Set InnerProductSpace
 open scoped Topology

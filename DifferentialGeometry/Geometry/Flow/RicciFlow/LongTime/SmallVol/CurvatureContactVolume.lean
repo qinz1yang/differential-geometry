@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.BishopGromovVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Comparison.Volume.CanonicalWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.BishopGromovVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.CanonicalWitness
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,8 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open private ObservedHistory.volume_lower_bound_of_smaller_controlled_radii
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (volume_lower_bound_of_smaller_controlled_radii)
 
 theorem witness_ball_control_near_contact {P : OrientedThreeStage.{u}} {g : P.Metric}
     {w y : P.Carrier} {ε C1 C2 σ : ℝ} (V : SpatialCanonicalWitness g ε C1 C2 w) (hσ : 0 < σ)

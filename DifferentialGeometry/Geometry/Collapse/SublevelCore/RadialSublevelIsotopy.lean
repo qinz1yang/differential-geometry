@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialGraphIsotopy
-import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialGraphIsotopy
+public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

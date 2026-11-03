@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTrigger
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeVolumeTriggerVanishes
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTrigger
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeVolumeTriggerVanishes
+
+@[expose] public section
 
 set_option autoImplicit false
 

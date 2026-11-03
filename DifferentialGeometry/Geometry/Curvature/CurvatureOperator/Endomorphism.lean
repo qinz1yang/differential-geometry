@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+@[expose] public section
 
 set_option autoImplicit false
 

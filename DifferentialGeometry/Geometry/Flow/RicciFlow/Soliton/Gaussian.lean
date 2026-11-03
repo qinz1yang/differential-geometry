@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+
+@[expose] public section
 
 set_option autoImplicit false
 

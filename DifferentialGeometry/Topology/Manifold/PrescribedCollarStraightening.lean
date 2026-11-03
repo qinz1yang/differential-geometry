@@ -1,13 +1,51 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.PrescribedSupportCollarStraightening
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Topology.Manifold.PrescribedSupportCollarStraightening
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +57,7 @@ open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Collar
 
-private def halfLineBump : ContDiffBump (1 / 2 : ℝ) :=
+def halfLineBump : ContDiffBump (1 / 2 : ℝ) :=
   ⟨1 / 8, 1 / 4, by norm_num1, by norm_num1⟩
 
 private theorem halfLineBump_eq_zero_of_dist {x : ℝ} (hx : 1 / 4 ≤ |x - 1 / 2|) :
@@ -34,7 +72,7 @@ private theorem halfLineBump_eq_one_of_dist {x : ℝ} (hx : |x - 1 / 2| ≤ 1 / 
   rw [Metric.mem_closedBall, Real.dist_eq]
   exact hx
 
-private def prescribedField (ε : ℝ) : ℝ → ℝ := fun x => halfLineBump (x / ε)
+def prescribedField (ε : ℝ) : ℝ → ℝ := fun x => halfLineBump (x / ε)
 
 private theorem prescribedField_contDiff (ε : ℝ) : ContDiff ℝ ∞ (prescribedField ε) :=
   halfLineBump.contDiff.comp (contDiff_id.div_const ε)
@@ -83,16 +121,16 @@ private theorem prescribedField_tsupport_subset {ε : ℝ} (hε : 0 < ε) :
   · exact hx (prescribedField_eq_zero_of_le hε hxI.le)
   · exact hx (prescribedField_eq_zero_of_ge hε hxI.le)
 
-private theorem prescribedField_hasCompactSupport {ε : ℝ} (hε : 0 < ε) :
+theorem prescribedField_hasCompactSupport {ε : ℝ} (hε : 0 < ε) :
     HasCompactSupport (prescribedField ε) :=
   isCompact_Icc.of_isClosed_subset (isClosed_tsupport _) (prescribedField_tsupport_subset hε)
 
-private theorem prescribedField_contMDiff (ε : ℝ) :
+theorem prescribedField_contMDiff (ε : ℝ) :
     ContMDiff 𝓘(ℝ) (𝓘(ℝ).prod 𝓘(ℝ)) ∞
       (fun x : ℝ => (⟨x, prescribedField ε x⟩ : TangentBundle 𝓘(ℝ) ℝ)) :=
   contMDiff_vectorSpace_iff_contDiff.mpr (prescribedField_contDiff ε)
 
-private noncomputable def prescribedFlow (ε : ℝ) (hε : 0 < ε) (t : ℝ) :
+noncomputable def prescribedFlow (ε : ℝ) (hε : 0 < ε) (t : ℝ) :
     Diffeomorph 𝓘(ℝ) 𝓘(ℝ) ℝ ℝ ∞ :=
   Diffeomorph.compactSupportFlow (prescribedField ε) (prescribedField_contMDiff ε)
     (prescribedField_hasCompactSupport hε) t
@@ -194,7 +232,7 @@ private theorem exists_prescribedFlow_ne_refl (ε : ℝ) (hε : 0 < ε) :
 
 private theorem halfSpaceOneLift_coordinate (t : ℝ) : (halfSpaceOneLift t).1 0 = max t 0 := rfl
 
-private theorem transportContMDiff (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
+theorem transportContMDiff (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞
       (fun t : EuclideanHalfSpace 1 => halfSpaceOneLift (prescribedFlow ε hε s (t.1 0))) := by
   have h1 : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞
@@ -206,7 +244,7 @@ private theorem transportContMDiff (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
   exact contMDiffOn_univ.mp
     ((contMDiffOn_halfSpaceOneLift).comp_contMDiff h1 hrange).contMDiffOn
 
-private noncomputable def halfLineTransport (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
+noncomputable def halfLineTransport (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     Diffeomorph (𝓡∂ 1) (𝓡∂ 1) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1) ∞ where
   toEquiv :=
     { toFun := fun t => halfSpaceOneLift (prescribedFlow ε hε s (t.1 0))
@@ -347,9 +385,9 @@ theorem eqOn_listTransDiffeomorph_of_eqOn_id {M : Type*} [TopologicalSpace M]
           rw [h1]
       _ = x := Diffeomorph.symm_apply_apply _ x
 
-private abbrev SphereTwo : Type := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev SphereTwo : Type := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private abbrev ModelSpace : Type := SphereTwo × EuclideanHalfSpace 1
+abbrev ModelSpace : Type := SphereTwo × EuclideanHalfSpace 1
 
 private theorem instT2SpaceHalfSpaceOne : T2Space (EuclideanHalfSpace 1) :=
   T2Space.of_injective_continuous (f := Subtype.val) Subtype.val_injective continuous_subtype_val
@@ -366,7 +404,7 @@ private theorem modelSpace_isManifold : IsManifold (𝓡∂ 3) ∞ ModelSpace :=
 
 attribute [local instance] modelSpace_isManifold
 
-private noncomputable def modelIdentity :
+noncomputable def modelIdentity :
     PartialDiffeomorph ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) ModelSpace ModelSpace ∞ where
   toPartialEquiv := PartialEquiv.refl ModelSpace
   open_source := isOpen_univ

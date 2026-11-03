@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+public import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
+
+@[expose] public section
 
 noncomputable section
 

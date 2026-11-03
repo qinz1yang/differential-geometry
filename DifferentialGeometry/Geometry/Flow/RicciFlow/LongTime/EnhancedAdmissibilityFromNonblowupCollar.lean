@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarFromSlots
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromVanishingNeckRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromVanishingNeckRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarFromGaps
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +29,7 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 
 namespace ObservedHistory
 
-private abbrev metricScalarAt {M : Type u} [TopologicalSpace M]
+abbrev metricScalarAt {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (x : M) : ℝ :=
   DifferentialGeometry.Geometry.Curvature.metricScalarAt g x

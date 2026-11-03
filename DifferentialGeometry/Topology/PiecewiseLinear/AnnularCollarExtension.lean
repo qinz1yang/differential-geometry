@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
+
+@[expose] public section
 
 open Set Topology
 

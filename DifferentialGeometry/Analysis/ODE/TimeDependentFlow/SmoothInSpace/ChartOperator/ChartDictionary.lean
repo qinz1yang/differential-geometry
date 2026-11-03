@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.CovariantIdentity.Covariant
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.CovariantIdentity.Covariant
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

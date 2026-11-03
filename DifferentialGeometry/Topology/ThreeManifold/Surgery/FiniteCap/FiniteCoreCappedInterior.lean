@@ -1,7 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.SmoothLiftedCharts
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorSmooth
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothLiftedCharts
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorSmooth
+public import Mathlib.Algebra.Order.PUnit
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInteriorCoordinates
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,11 +16,11 @@ open Set Function TopologicalSpace Manifold IsManifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev CappedInteriorE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CappedInteriorE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev CappedInteriorIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev CappedInteriorIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev CappedInteriorIH := ModelProd CappedInteriorE2 (EuclideanHalfSpace 1)
+abbrev CappedInteriorE3 := EuclideanSpace ℝ (Fin 3)
+abbrev CappedInteriorE2 := EuclideanSpace ℝ (Fin 2)
+abbrev CappedInteriorIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev CappedInteriorIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CappedInteriorIH := ModelProd CappedInteriorE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

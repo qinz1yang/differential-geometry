@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StagePerturbedRows
-import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StagePerturbedRows
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraph
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

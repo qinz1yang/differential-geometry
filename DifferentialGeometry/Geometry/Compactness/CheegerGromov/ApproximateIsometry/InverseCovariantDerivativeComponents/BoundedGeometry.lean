@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseChartConvergence.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseChartConvergence.BoundedGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

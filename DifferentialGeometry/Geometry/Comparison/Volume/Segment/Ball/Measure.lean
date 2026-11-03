@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -41,8 +45,8 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance BallMeasure.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance BallMeasure.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
 omit [T2Space (TangentBundle I M)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

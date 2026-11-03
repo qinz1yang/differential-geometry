@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Topology.MetricSpace.Snowflaking
+module
+
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Topology.MetricSpace.Snowflaking
+
+@[expose] public section
 
 open Set (EqOn MapsTo Icc eq_empty_or_nonempty eqOn_empty)
 open scoped NNReal

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTracedRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTracedRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

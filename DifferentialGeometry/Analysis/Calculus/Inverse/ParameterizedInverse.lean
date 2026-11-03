@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualIncomingSlabScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarDerivativeBounds
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualIncomingSlabScalarComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

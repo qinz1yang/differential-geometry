@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.Topology.MetricSpace.Cauchy
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
-import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Diagonal
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import DifferentialGeometry.Topology.MetricSpace.Cauchy
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Diagonal
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import DifferentialGeometry.Topology.MetricSpace.Cauchy
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

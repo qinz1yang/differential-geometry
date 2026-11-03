@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinder
-import DifferentialGeometry.Geometry.Metric.AxisOperatorPerturbation
-import DifferentialGeometry.Geometry.Metric.NormalizedAxisPerturbation
-import DifferentialGeometry.Geometry.Metric.RestrictedCylinderAxis
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinder
+public import DifferentialGeometry.Geometry.Metric.AxisOperatorPerturbation
+public import DifferentialGeometry.Geometry.Metric.NormalizedAxisPerturbation
+public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderAxis
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

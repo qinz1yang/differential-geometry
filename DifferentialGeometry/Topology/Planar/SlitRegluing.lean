@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.LinearAlgebra.Complex.Determinant
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzSetTransport
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzSetTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -157,14 +161,14 @@ theorem baseBranch_eq_self_on_outer (i : Fin 3) {z : ℂ}
   fin_cases i <;> dsimp [baseClosedCell] at hz <;> rcases hz with ⟨h₁, h₂, h₃⟩
   all_goals rcases houter with h | h <;> apply Complex.ext <;> dsimp [baseBranch] <;> linarith
 
-private def coordinateLinear (a b c d : ℝ) : ℂ →ₗ[ℝ] ℂ where
+def coordinateLinear (a b c d : ℝ) : ℂ →ₗ[ℝ] ℂ where
   toFun z := ⟨a * z.re + b * z.im, c * z.re + d * z.im⟩
   map_add' z w := by
     apply Complex.ext <;> simp <;> ring
   map_smul' r z := by
     apply Complex.ext <;> simp <;> ring
 
-private def coordinateAffine (a b c d u v : ℝ) : ℂ →ᵃ[ℝ] ℂ where
+def coordinateAffine (a b c d u v : ℝ) : ℂ →ᵃ[ℝ] ℂ where
   toFun z := ⟨a * z.re + b * z.im + u, c * z.re + d * z.im + v⟩
   linear := coordinateLinear a b c d
   map_vadd' z w := by
@@ -199,7 +203,7 @@ theorem reflect_reflect (s : Bool × Bool) (z : ℂ) : reflect s (reflect s z) =
   rcases s with ⟨sx, sy⟩
   cases sx <;> cases sy <;> apply Complex.ext <;> simp [reflect]
 
-private def reflectAffine (s : Bool × Bool) : ℂ →ᵃ[ℝ] ℂ :=
+def reflectAffine (s : Bool × Bool) : ℂ →ᵃ[ℝ] ℂ :=
   coordinateAffine (if s.1 then -1 else 1) 0 0 (if s.2 then -1 else 1) 0 0
 
 private theorem reflectAffine_apply (s : Bool × Bool) (z : ℂ) :

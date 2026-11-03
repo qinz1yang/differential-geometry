@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.JetBounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.JetBounds
+
+@[expose] public section
 
 noncomputable section
 

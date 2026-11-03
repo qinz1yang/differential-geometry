@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import Mathlib.Algebra.Torsor.Basic
+module
+
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import Mathlib.Algebra.Torsor.Basic
+
+@[expose] public section
 
 namespace LinearIsometryEquiv
 

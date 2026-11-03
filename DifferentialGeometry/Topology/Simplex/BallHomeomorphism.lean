@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.BallCoordinates
+module
+
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrictInv
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPackMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrictInv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPackMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

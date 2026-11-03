@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

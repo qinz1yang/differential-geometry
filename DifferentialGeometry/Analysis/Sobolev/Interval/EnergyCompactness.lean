@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
+
+@[expose] public section
 
 section
 

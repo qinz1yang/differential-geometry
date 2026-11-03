@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicGerms
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicGerms
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

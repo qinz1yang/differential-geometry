@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceOrderOfInteriors
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnIntrinsicInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCellRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualFlagBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualInteriorSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSource
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceOrderOfInteriors
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnIntrinsicInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCellRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualFlagBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualInteriorSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSource
+
+@[expose] public section
 
 open Set
 

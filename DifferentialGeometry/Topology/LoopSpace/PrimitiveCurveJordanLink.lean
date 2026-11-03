@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
-import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
-import DifferentialGeometry.Topology.LoopSpace.CircleDegree
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
+public import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -28,7 +32,7 @@ theorem mk_changeBasepoint_loopDegreeClass {X : Type*} [TopologicalSpace X]
   unfold loopRepresentativeAlong basedCircleFundamentalGroupClass loopDegreeClass
   rw [intLoop_one]
 
-private theorem phi_zero_CPP2 :
+theorem phi_zero_CPP2 :
     AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0) (0 : loopCircle) = 1 := by
   rw [AddCircle.homeomorphCircle_apply]
   exact AddCircle.toCircle_zero

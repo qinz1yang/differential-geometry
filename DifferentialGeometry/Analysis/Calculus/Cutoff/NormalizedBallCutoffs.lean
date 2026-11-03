@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IteratedBounds
-import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedWeights
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IteratedBounds
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedWeights
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

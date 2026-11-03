@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Curvature.MetricPairing
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+module
+
+public import DifferentialGeometry.Geometry.Curvature.MetricPairing
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,16 +30,16 @@ section Slots
 
 variable {x : M}
 
-private def driftPermutationCycleZeroTwoOneThree : Equiv.Perm (Fin 4) :=
+def driftPermutationCycleZeroTwoOneThree : Equiv.Perm (Fin 4) :=
   Equiv.ofBijective ![2, 3, 1, 0] (by decide)
 
-private def driftPermutationSwapZeroTwoOneThree : Equiv.Perm (Fin 4) :=
+def driftPermutationSwapZeroTwoOneThree : Equiv.Perm (Fin 4) :=
   Equiv.ofBijective ![2, 3, 0, 1] (by decide)
 
-private def driftPermutationSwapTwoThree : Equiv.Perm (Fin 4) :=
+def driftPermutationSwapTwoThree : Equiv.Perm (Fin 4) :=
   Equiv.ofBijective ![0, 1, 3, 2] (by decide)
 
-private def reindexDriftTensor (e : Equiv.Perm (Fin 4))
+def reindexDriftTensor (e : Equiv.Perm (Fin 4))
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
   T.domDomCongr e

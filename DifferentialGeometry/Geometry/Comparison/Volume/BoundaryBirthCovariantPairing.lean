@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
+
+@[expose] public section
 
 set_option autoImplicit false
 

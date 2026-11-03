@@ -1,8 +1,38 @@
-import Mathlib.Tactic.Abel
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.GramDensity
-import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
-import DifferentialGeometry.Geometry.Metric.Pullback.AffineCoefficients
+module
+
+public import Mathlib.Tactic.Abel
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.GramDensity
+public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
+public import DifferentialGeometry.Geometry.Metric.Pullback.AffineCoefficients
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,11 +46,11 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 
-private local instance (m : ℕ) :
+local instance ClosedCellAffineDensity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
-private local instance (m : ℕ) :
+local instance instIsManifoldClosedCellAffineDensity (m : ℕ) :
     IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   closedCellIsManifold m
 
@@ -31,7 +61,7 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-private local instance : T2Space V := inferInstance
+local instance ClosedCellAffineDensity.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry : T2Space V := inferInstance
 
 private theorem closedCell_affine_argument_eq (c : V) (r : ℝ) (y : W) :
     (toEuclidean (E := V)).symm

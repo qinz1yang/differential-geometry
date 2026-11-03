@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LongDepthCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
-import DifferentialGeometry.Analysis.Estimates.SeparationThreshold
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LongDepthCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
+public import DifferentialGeometry.Analysis.Estimates.SeparationThreshold
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.GroupTheory.HNNExtension
+module
+
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.GroupTheory.HNNExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

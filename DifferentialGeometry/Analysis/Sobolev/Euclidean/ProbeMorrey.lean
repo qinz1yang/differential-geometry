@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ProbeLowerSemicontinuity
-import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ProbeLowerSemicontinuity
+
+@[expose] public section
 
 noncomputable section
 

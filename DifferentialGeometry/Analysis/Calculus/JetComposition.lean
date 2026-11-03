@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.HadamardJets
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.HadamardJets
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

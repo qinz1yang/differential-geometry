@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
+
+@[expose] public section
 
 open Set Topology
 

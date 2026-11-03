@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
-import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
+public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 

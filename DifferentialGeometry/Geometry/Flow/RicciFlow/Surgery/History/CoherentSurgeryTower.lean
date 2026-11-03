@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,20 +11,20 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private structure IntegerHistory (P : OrientedThreeStage.{u}) (g : P.Metric) (n : ℕ) where
+structure IntegerHistory (P : OrientedThreeStage.{u}) (g : P.Metric) (n : ℕ) where
   history : RetainedCoreHistory.{u}
   initial : InitialIdentification P g history.toHistory
   horizon_eq : history.horizon = (n : ℝ)
   control : HistoryEventControl history
 
-private def integer_start (P : OrientedThreeStage.{u}) (g : P.Metric) :
+def integer_start (P : OrientedThreeStage.{u}) (g : P.Metric) :
     IntegerHistory P g 0 where
   history := RetainedCoreHistory.atZero P g
   initial := InitialIdentification.atZero P g
   horizon_eq := by simp
   control := fun i => Fin.elim0 i
 
-private theorem integer_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem integer_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     {n : ℕ} (L : IntegerHistory P g n) :
     ∃ R : IntegerHistory P g (n+1), L.initial.IsPrefixOf R.initial := by
   have ht : L.history.horizon < ((n+1 : ℕ) : ℝ) := by
@@ -31,15 +34,15 @@ private theorem integer_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     general_controlled_history_extension P g L.history L.initial L.control ((n+1 : ℕ) : ℝ) ht
   exact ⟨⟨J,A,hj,hc⟩,ha⟩
 
-private def integer_next {P : OrientedThreeStage.{u}} {g : P.Metric}
+def integer_next {P : OrientedThreeStage.{u}} {g : P.Metric}
     {n : ℕ} (L : IntegerHistory P g n) : IntegerHistory P g (n+1) :=
   Classical.choose (integer_extension L)
 
-private theorem integer_next_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem integer_next_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
     {n : ℕ} (L : IntegerHistory P g n) : L.initial.IsPrefixOf (integer_next L).initial :=
   Classical.choose_spec (integer_extension L)
 
-private def integer_chain (P : OrientedThreeStage.{u}) (g : P.Metric) :
+def integer_chain (P : OrientedThreeStage.{u}) (g : P.Metric) :
     (n : ℕ) → IntegerHistory P g n
   | 0 => integer_start P g
   | n+1 => integer_next (integer_chain P g n)

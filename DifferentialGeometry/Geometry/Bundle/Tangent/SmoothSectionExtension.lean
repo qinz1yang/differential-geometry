@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Bundle.Section
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Section
+
+@[expose] public section
 
 noncomputable section
 

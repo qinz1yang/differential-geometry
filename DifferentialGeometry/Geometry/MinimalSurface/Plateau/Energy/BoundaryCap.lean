@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactPlaneEnergy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactPlaneEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+
+@[expose] public section
 
 noncomputable section
 

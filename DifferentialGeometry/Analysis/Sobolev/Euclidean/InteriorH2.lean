@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
-import DifferentialGeometry.Analysis.Sobolev.Tools.RestrictedDiffQuotLp
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
+public import DifferentialGeometry.Analysis.Sobolev.Tools.RestrictedDiffQuotLp
+
+@[expose] public section
 
 noncomputable section
 

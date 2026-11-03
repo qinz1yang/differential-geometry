@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimitBinding
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimitBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

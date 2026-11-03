@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.StageClouds
-import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
-import DifferentialGeometry.Analysis.InnerProductSpace.Projection
-import DifferentialGeometry.Topology.Manifold.SmoothExtension
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

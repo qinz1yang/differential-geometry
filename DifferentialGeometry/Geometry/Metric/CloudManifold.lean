@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
-import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
+public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+
+@[expose] public section
 
 set_option autoImplicit false
 

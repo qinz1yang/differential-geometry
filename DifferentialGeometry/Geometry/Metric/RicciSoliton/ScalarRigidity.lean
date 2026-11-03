@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.CurvatureNullity
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.CurvatureNullity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+
+@[expose] public section
 
 set_option autoImplicit false
 

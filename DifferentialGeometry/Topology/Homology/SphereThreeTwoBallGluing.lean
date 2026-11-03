@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
-import DifferentialGeometry.Topology.Homology.OpenCoverSphereLinking
+module
+
+public import DifferentialGeometry.Topology.Homology.OpenCoverSphereLinking
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +12,7 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-private def snocVec (x : Fin 3 → ℝ) (t : ℝ) : Fin 4 → ℝ :=
+def snocVec (x : Fin 3 → ℝ) (t : ℝ) : Fin 4 → ℝ :=
   fun i => if h : (i : ℕ) < 3 then x ⟨i, h⟩ else t
 
 private theorem snocVec_continuous :
@@ -38,7 +41,7 @@ private theorem snocVec_last (x : Fin 3 → ℝ) (t : ℝ) :
   · exact absurd h (by decide)
   · rfl
 
-private def ballAmbient (p : EuclideanSpace ℝ (Fin 3) × ℝ) : EuclideanSpace ℝ (Fin 4) :=
+def ballAmbient (p : EuclideanSpace ℝ (Fin 3) × ℝ) : EuclideanSpace ℝ (Fin 4) :=
   WithLp.toLp 2 (snocVec (fun i => p.1 i) p.2)
 
 private theorem ballAmbient_continuous : Continuous ballAmbient := by
@@ -56,7 +59,7 @@ private theorem ballAmbient_norm_sq (p : EuclideanSpace ℝ (Fin 3) × ℝ) :
       = ∑ i : Fin 3, ‖p.1 i‖ ^ 2 from
     Finset.sum_congr rfl fun i _ => by rw [snocVec_castSucc]]
 
-private def ballAmbientOne (v : EuclideanSpace ℝ (Fin 4)) : EuclideanSpace ℝ (Fin 3) :=
+def ballAmbientOne (v : EuclideanSpace ℝ (Fin 4)) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 (fun i : Fin 3 => v (Fin.castSucc i))
 
 private theorem ballAmbientOne_norm_sq (v : EuclideanSpace ℝ (Fin 4)) :
@@ -64,7 +67,7 @@ private theorem ballAmbientOne_norm_sq (v : EuclideanSpace ℝ (Fin 4)) :
   rw [ballAmbientOne, PiLp.norm_sq_eq_of_L2]
   simp only [Real.norm_eq_abs, sq_abs]
 
-private def sphereThreeGluingAmbient (p : SphereThree) : EuclideanSpace ℝ (Fin 4) :=
+def sphereThreeGluingAmbient (p : SphereThree) : EuclideanSpace ℝ (Fin 4) :=
   ballAmbient (ballAmbientOne p.1, p.1 (Fin.last 3))
 
 private theorem sphereThree_norm_sq_split (v : EuclideanSpace ℝ (Fin 4)) :
@@ -91,7 +94,7 @@ private theorem sphereThreeGluingAmbient_continuous : Continuous sphereThreeGlui
     (PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) (Fin.last 3)).comp continuous_subtype_val
   exact ballAmbient_continuous.comp (hproj.prodMk hlast)
 
-private def sphereThreeGluingPoint (p : SphereThree) : SphereThree :=
+def sphereThreeGluingPoint (p : SphereThree) : SphereThree :=
   ⟨sphereThreeGluingAmbient p, by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
     have hsq := sphereThreeGluingAmbient_norm_sq p
@@ -99,7 +102,7 @@ private def sphereThreeGluingPoint (p : SphereThree) : SphereThree :=
     · exact h
     · linarith [norm_nonneg (sphereThreeGluingAmbient p), h]⟩
 
-private theorem sphereThreeGluingPoint_continuous : Continuous sphereThreeGluingPoint :=
+theorem sphereThreeGluingPoint_continuous : Continuous sphereThreeGluingPoint :=
   sphereThreeGluingAmbient_continuous.subtype_mk _
 
 private theorem sphereThreeGluingAmbient_eq (p : SphereThree) :
@@ -108,7 +111,7 @@ private theorem sphereThreeGluingAmbient_eq (p : SphereThree) :
   fin_cases i <;>
     simp [sphereThreeGluingAmbient, ballAmbient, ballAmbientOne, snocVec, WithLp.ofLp_toLp]
 
-private def sphereThreeProjection (p : SphereThree) :
+def sphereThreeProjection (p : SphereThree) :
     closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
   ⟨ballAmbientOne p.1, by
     rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]

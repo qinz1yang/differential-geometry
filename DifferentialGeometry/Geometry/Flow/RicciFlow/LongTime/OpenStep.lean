@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
-import DifferentialGeometry.Geometry.Metric.LogBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FlowlineUnique
-import DifferentialGeometry.Analysis.Calculus.LocalCurve
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchSpeed
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
+public import DifferentialGeometry.Geometry.Metric.LogBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FlowlineUnique
+public import DifferentialGeometry.Analysis.Calculus.LocalCurve
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchSpeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

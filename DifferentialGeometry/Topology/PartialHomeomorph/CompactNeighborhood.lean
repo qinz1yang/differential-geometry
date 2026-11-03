@@ -1,5 +1,9 @@
-import Mathlib.Topology.PartialHomeomorph.Defs
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Topology.PartialHomeomorph.Defs
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 namespace PartialHomeomorph
 

@@ -1,7 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
-import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 section
 

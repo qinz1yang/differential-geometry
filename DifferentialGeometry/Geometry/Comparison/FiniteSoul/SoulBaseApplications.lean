@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
+
+@[expose] public section
 
 set_option autoImplicit false
 

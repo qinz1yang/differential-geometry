@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Radon
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Tactic
-import Mathlib.Topology.UrysohnsLemma
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Tactic
+public import Mathlib.Topology.UrysohnsLemma
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

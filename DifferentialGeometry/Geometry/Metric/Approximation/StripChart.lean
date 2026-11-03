@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductFactorComposition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductFactorComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

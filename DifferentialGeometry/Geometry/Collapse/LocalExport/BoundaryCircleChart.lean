@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalRecord
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalRecord
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwap
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Elliptic
@@ -253,7 +257,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
     (metricDoubleTraceFib_eventuallyEq_fixedFrame (I := I) (M := M) g r t x₀)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem metricDoubleTraceFib_contMDiff (g : SmoothRiemannianMetric I M) (r t : ℕ) :
+theorem metricDoubleTraceFib_contMDiff (g : SmoothRiemannianMetric I M) (r t : ℕ) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r (t + 2) ℝ E →L[ℝ] TensorRSModel r t ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel r (t + 2) ℝ E →L[ℝ] TensorRSModel r t ℝ E)
         (E := fun z : M => TensorRSSpace r (t + 2) I z →L[ℝ] TensorRSSpace r t I z) x

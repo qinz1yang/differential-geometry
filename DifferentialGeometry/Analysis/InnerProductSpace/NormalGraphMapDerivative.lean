@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

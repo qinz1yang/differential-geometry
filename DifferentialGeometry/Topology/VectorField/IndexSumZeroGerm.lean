@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.IndexSum
+module
+
+public import DifferentialGeometry.Topology.VectorField.IndexSum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

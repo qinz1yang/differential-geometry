@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCoincidentPush
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSurgery
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCoincidentPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSurgery
+
+@[expose] public section
 
 open Set Topology
 

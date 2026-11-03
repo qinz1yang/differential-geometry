@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelConnected
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelCoordinates
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelConnected
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelCoordinates
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

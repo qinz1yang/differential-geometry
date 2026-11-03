@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

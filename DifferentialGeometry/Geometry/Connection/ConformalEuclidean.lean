@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Metric.Conformal
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+public import DifferentialGeometry.Geometry.Metric.Conformal
+
+@[expose] public section
 
 noncomputable section
 

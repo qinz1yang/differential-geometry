@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
-import DifferentialGeometry.Geometry.Submanifold.Conormal
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
+public import DifferentialGeometry.Geometry.Submanifold.Conormal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

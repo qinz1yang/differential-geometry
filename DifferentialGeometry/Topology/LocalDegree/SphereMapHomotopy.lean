@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMap
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.SphereMap
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

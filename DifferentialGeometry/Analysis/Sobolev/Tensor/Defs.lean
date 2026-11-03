@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

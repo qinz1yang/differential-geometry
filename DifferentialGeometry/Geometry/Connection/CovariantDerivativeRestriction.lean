@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRegularity
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRegularity
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -135,7 +139,7 @@ theorem totalCovDerivTensor0S_restrictOpen_of_tangentConst [T2Space M] [T2Space 
   exact tensor0SModelAt_opens s x x hxs (A x)
 
 
-private noncomputable def extendSection (U : Opens M) (σ : Π x : U, V x) : Π x : M, V x := by
+noncomputable def extendSection (U : Opens M) (σ : Π x : U, V x) : Π x : M, V x := by
   classical
   exact fun y => if hy : y ∈ U then σ ⟨y, hy⟩ else 0
 

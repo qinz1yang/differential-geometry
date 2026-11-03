@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Metric.BundleModelNorm
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Metric.BundleModelNorm
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredExchange
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSeamChart
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeam
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredExchange
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSeamChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeam
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

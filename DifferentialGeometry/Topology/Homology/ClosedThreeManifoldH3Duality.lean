@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
-import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
+public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 noncomputable section
 

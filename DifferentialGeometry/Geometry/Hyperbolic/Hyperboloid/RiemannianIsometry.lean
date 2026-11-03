@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeDiskCoverage
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeDiskCoverage
+
+@[expose] public section
 
 set_option autoImplicit false
 

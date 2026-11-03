@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoresLevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoresLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

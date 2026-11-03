@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactImageNeighborhood
+module
+
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactImageNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

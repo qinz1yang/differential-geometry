@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
+
+@[expose] public section
 
 noncomputable section
 

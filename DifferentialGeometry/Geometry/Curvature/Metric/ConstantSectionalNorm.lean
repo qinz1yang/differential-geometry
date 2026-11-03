@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.ConstantSectional
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantCurvatureNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantCurvatureNorm
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +22,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ConstantSectionalNorm.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem normSq0S_metricRm04At_eq_of_constant_sectional_numerator
     (g : SmoothRiemannianMetric I M) (x : M) (κ : ℝ)

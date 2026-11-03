@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
-import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
+public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
+
+@[expose] public section
 
 section
 

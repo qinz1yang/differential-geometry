@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -34,7 +38,7 @@ section DiagonalExponentialLocalInverse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private def chartedDiagExp
+def chartedDiagExp
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
@@ -46,7 +50,7 @@ private def chartedDiagExp
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private def diagExpZeroPt (p : M) : E × E :=
+def diagExpZeroPt (p : M) : E × E :=
   extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)
     (⟨p, (0 : E)⟩ : TangentBundle I M)
 
@@ -453,7 +457,7 @@ theorem diagExp_hasFDerivAt_zero_linearEquiv
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private lemma chartedDiagExp_cdaOne
+lemma chartedDiagExp_cdaOne
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -465,7 +469,7 @@ private lemma chartedDiagExp_cdaOne
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private def diagExpIFT
+def diagExpIFT
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -1055,7 +1059,7 @@ private theorem diagExpHome_inv
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exists_standardDiagonalInverseBranch
+theorem exists_standardDiagonalInverseBranch
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]

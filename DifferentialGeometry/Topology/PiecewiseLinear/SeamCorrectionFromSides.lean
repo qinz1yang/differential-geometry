@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionShortening
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionVolume
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionShortening
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionVolume
+
+@[expose] public section
 
 open Set
 

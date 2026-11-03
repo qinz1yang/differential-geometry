@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
-import DifferentialGeometry.Analysis.Calculus.QuarterLag
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+public import DifferentialGeometry.Analysis.Calculus.QuarterLag
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 

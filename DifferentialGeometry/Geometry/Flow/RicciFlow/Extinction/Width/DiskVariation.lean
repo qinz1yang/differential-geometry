@@ -1,12 +1,15 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
-import DifferentialGeometry.Geometry.Curvature.DiskBoundary
-import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
-import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
+public import DifferentialGeometry.Geometry.Curvature.DiskBoundary
+public import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
+public import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
+
+@[expose] public section
 
 noncomputable section
 

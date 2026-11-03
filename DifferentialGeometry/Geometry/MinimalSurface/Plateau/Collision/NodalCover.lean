@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.PreparedSheetComplexOutput
-import DifferentialGeometry.Topology.MetricSpace.UniformSeparation
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.PreparedSheetComplexOutput
+public import DifferentialGeometry.Topology.MetricSpace.UniformSeparation
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

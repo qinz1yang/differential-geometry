@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.TimeSmoothingGlue
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingGlue
+public import DifferentialGeometry.Geometry.Metric.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

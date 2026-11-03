@@ -3,11 +3,16 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteOpenEnlargements
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPolyhedralBall
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPrismShift
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteOpenEnlargements
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPolyhedralBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPrismShift
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+
+@[expose] public section
 
 open Set Topology
 

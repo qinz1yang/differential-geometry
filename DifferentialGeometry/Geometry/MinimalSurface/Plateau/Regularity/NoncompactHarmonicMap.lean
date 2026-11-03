@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ChartRegularity
-import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartMinimality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoncompactContinuousRepresentative
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Geometry.HarmonicMap.InteriorRegularity
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoncompactContinuousRepresentative
+public import DifferentialGeometry.Geometry.HarmonicMap.InteriorRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

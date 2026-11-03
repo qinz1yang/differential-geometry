@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballCusp
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballCusp
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

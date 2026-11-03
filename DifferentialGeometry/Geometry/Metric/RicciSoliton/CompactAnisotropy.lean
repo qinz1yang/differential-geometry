@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.WeightedLaplacian
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Anisotropy
+module
+
+public import DifferentialGeometry.Analysis.Integration.WeightedLaplacian
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Anisotropy
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 set_option autoImplicit false
 

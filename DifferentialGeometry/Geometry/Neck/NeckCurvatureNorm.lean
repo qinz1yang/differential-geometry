@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.HighCurvatureModelWitnesses
-import DifferentialGeometry.Geometry.Neck.SpatialNormalization
-import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
-import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.HighCurvatureModelWitnesses
+public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
+public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+
+@[expose] public section
 
 set_option autoImplicit false
 

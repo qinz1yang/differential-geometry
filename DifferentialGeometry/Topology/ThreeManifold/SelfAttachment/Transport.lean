@@ -1,11 +1,15 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Calculus.FDeriv.Pi
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.Data.Nat.Nth
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,19 +18,19 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Transport.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
-  [TopologicalSpace N] [ChartedSpace E3 N]
+variable {M N : Type*} [TopologicalSpace M] [ChartedSpace Transport.E3 M]
+  [TopologicalSpace N] [ChartedSpace Transport.E3 N]
   (c d : BallChart 3 (𝓡 3) M) (c' d' : BallChart 3 (𝓡 3) N)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))
   (F : M ≃ₜ N)
-  (hc : ∀ x ∈ Metric.closedBall (0 : E3) 2, F (c.chart x) = c'.chart x)
-  (hd : ∀ x ∈ Metric.closedBall (0 : E3) 2, F (d.chart x) = d'.chart x)
+  (hc : ∀ x ∈ Metric.closedBall (0 : Transport.E3) 2, F (c.chart x) = c'.chart x)
+  (hd : ∀ x ∈ Metric.closedBall (0 : Transport.E3) 2, F (d.chart x) = d'.chart x)
 
 private theorem chart_image_ball_eq (e : BallChart 3 (𝓡 3) M) (e' : BallChart 3 (𝓡 3) N)
-    (he : ∀ x ∈ Metric.closedBall (0 : E3) 2, F (e.chart x) = e'.chart x) :
+    (he : ∀ x ∈ Metric.closedBall (0 : Transport.E3) 2, F (e.chart x) = e'.chart x) :
     F '' (e.chart '' Metric.ball 0 1) = e'.chart '' Metric.ball 0 1 := by
   rw [Set.image_image]
   exact Set.image_congr (fun x hx => he x (Metric.ball_subset_closedBall.trans

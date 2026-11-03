@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferC0
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Measure.VolumeComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferC0
+public import DifferentialGeometry.Geometry.Measure.VolumeComparison
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

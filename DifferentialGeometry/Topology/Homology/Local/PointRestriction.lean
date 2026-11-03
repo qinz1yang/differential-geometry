@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Local.ChartTransport
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.ChartTransport
+
+@[expose] public section
 
 open CategoryTheory Limits
 

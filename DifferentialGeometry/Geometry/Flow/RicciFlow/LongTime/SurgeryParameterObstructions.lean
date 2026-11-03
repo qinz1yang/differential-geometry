@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithSpatialWitnessCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtendability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithSpatialWitnessCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtendability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -118,7 +120,7 @@ theorem not_localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling
     ¬ localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   fun h => hbad h.1
 
-private instance instIsManifoldStageZeroCarrier_VAC
+instance instIsManifoldStageZeroCarrier_VAC
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ) :
     IsManifold ThreeModel 1 ((F.tower.history n).stage 0).Carrier :=
   by infer_instance

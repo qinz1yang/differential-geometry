@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresDiagonal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventThickPersist
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistMain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresDiagonal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventThickPersist
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

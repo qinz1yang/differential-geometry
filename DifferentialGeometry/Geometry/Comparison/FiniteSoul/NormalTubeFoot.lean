@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 

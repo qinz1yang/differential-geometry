@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Monotonicity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Monotonicity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry
@@ -9,10 +13,10 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardDistanceComparison.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.riemannianEDistOf_le_initial
-    (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain) (x y : E3) :
+    (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain) (x y : StandardDistanceComparison.E3) :
     riemannianEDistOf (S.metric t) x y ≤ riemannianEDistOf StandardCap.metric x y := by
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   have hslab : Icc 0 t ⊆ S.domain :=
@@ -29,7 +33,7 @@ theorem PartialStandardSolution.riemannianEDistOf_le_initial
   simpa only [PartialStandardSolution.toSolutionOn_metric, S.initial] using h
 
 theorem PartialStandardSolution.euclidean_ball_subset_riemannianBallOf
-    (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain) (p x : E3) {R : ℝ}
+    (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain) (p x : StandardDistanceComparison.E3) {R : ℝ}
     (hx : ‖x‖ ≤ R) :
     Metric.ball p 1 ⊆ riemannianBallOf (S.metric t) x (R + ‖p‖ + 1) := by
   intro y hy

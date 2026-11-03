@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSideRelativeCollar
-import DifferentialGeometry.Topology.Covering.ImmersionLift
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSideRelativeCollar
+public import DifferentialGeometry.Topology.Covering.ImmersionLift
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -39,7 +42,7 @@ theorem discardedCap_isEmbedding (b : E.tubes.Boundary) (hb : E.capDiscarded b) 
   rw [heq]
   exact E.presentation.isEmbedding.comp (E.capping.capEmbedding b)
 
-private theorem core_presentation_mem_range_inr (x : {x : E.tubes.core // x ∉ E.retainedCore}) :
+theorem core_presentation_mem_range_inr (x : {x : E.tubes.core // x ∉ E.retainedCore}) :
     E.presentation (E.capping.coreInclusion x.1) ∈ range (Sum.inr : D → Q ⊕ D) := by
   cases h : E.presentation (E.capping.coreInclusion x.1) with
   | inl q => exact (x.2 ⟨q, h⟩).elim

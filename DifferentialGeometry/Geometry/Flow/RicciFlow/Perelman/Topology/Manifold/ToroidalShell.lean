@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Topology.Algebra.Affine
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.Piecewise
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Topology.Algebra.Affine
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.Piecewise
+
+@[expose] public section
 
 set_option autoImplicit false
 

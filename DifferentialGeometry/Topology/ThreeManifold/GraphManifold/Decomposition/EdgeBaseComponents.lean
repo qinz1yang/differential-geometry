@@ -1,10 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAdaptedChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.Manifold.OneManifold.EmbeddedComponents
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAdaptedChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.Manifold.OneManifold.EmbeddedComponents
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+
+@[expose] public section
 
 set_option autoImplicit false
 

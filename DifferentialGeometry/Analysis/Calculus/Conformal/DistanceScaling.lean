@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 noncomputable section
 

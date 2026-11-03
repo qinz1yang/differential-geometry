@@ -1,5 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

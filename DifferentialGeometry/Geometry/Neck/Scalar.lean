@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.ScalarSectional
-import DifferentialGeometry.Geometry.Curvature.Curvature
-import DifferentialGeometry.Geometry.Metric.RadialFrame
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+public import DifferentialGeometry.Geometry.Curvature.Curvature
+public import DifferentialGeometry.Geometry.Metric.RadialFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,11 +12,11 @@ open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold InnerProductSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev Scalar.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Scalar.E4 := EuclideanSpace ℝ (Fin 4)
+private local instance : Fact (Module.finrank ℝ Scalar.E4 = 3 + 1) := ⟨by simp⟩
 
-theorem metricScalarAt_tip (p : Metric.sphere (0 : E4) 1) {x : E3}
+theorem metricScalarAt_tip (p : Metric.sphere (0 : Scalar.E4) 1) {x : Scalar.E3}
     (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < transitionStart) :
     metricScalarAt metric x = 3 := by
   have h := metricScalarAt_of_constant_sectional metric x (1 / 2)
@@ -20,12 +24,12 @@ theorem metricScalarAt_tip (p : Metric.sphere (0 : E4) 1) {x : E3}
   norm_num at h
   exact h
 
-theorem metricScalarAt_zero : metricScalarAt metric (0 : E3) = 3 := by
-  let p : Metric.sphere (0 : E4) 1 := ⟨EuclideanSpace.single 0 1, by simp⟩
+theorem metricScalarAt_zero : metricScalarAt metric (0 : Scalar.E3) = 3 := by
+  let p : Metric.sphere (0 : Scalar.E4) 1 := ⟨EuclideanSpace.single 0 1, by simp⟩
   exact metricScalarAt_tip p (by simpa using roundNormalRadius_pos p)
     (by simpa using transitionStart_pos)
 
-theorem metricScalarAt_eq_warping {x : E3} (hx : x ≠ 0) :
+theorem metricScalarAt_eq_warping {x : Scalar.E3} (hx : x ≠ 0) :
     metricScalarAt metric x =
       4 * (-deriv (deriv warpingFunction) ‖x‖ / warpingFunction ‖x‖) +
       2 * ((1 - deriv warpingFunction ‖x‖ ^ 2) / warpingFunction ‖x‖ ^ 2) := by
@@ -36,7 +40,7 @@ theorem metricScalarAt_eq_warping {x : E3} (hx : x ≠ 0) :
   let B := radialMetricBasis warpingFunction hx ha b
   have hB : ∀ i j : Fin 3, metric.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
     metric_inner_radialMetricBasis metric (metric_eventually_radial hx).eq_of_nhds hx ha b hb
-  have haux (n : ℕ) (hd : Module.finrank ℝ E3 = n)
+  have haux (n : ℕ) (hd : Module.finrank ℝ Scalar.E3 = n)
       (C : Fin n → TangentSpace (𝓡 3) x)
       (hC : ∀ i j, metric.inner x (C i) (C j) = if i = j then (1 : ℝ) else 0) :
       metricScalarAt metric x = ∑ i, ∑ j, metricRm04StandardAt metric x (C j) (C i) (C i) (C j) := by
@@ -61,7 +65,7 @@ theorem metricScalarAt_eq_warping {x : E3} (hx : x ≠ 0) :
   simp [Fin.sum_univ_succ]
   ring
 
-theorem one_le_metricScalarAt (x : E3) : 1 ≤ metricScalarAt metric x := by
+theorem one_le_metricScalarAt (x : Scalar.E3) : 1 ≤ metricScalarAt metric x := by
   by_cases hx : x = 0
   · subst x
     rw [metricScalarAt_zero]
@@ -69,7 +73,7 @@ theorem one_le_metricScalarAt (x : E3) : 1 ≤ metricScalarAt metric x := by
   · rw [metricScalarAt_eq_warping hx]
     exact one_le_warpingFunction_derivative_combination (norm_pos_iff.mpr hx)
 
-theorem metricScalarAt_cylindrical {x : E3} (hx : transitionEnd ≤ ‖x‖) :
+theorem metricScalarAt_cylindrical {x : Scalar.E3} (hx : transitionEnd ≤ ‖x‖) :
     metricScalarAt metric x = 1 := by
   rw [metricScalarAt_eq_warping (norm_pos_iff.mp (transitionEnd_pos.trans_le hx)),
     deriv_warpingFunction_eq_zero_of_transitionEnd_le hx,

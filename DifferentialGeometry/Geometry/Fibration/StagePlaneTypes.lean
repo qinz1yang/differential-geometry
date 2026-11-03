@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.FirstGraphData
-import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
-import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphData
+public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+
+@[expose] public section
 
 set_option autoImplicit false
 

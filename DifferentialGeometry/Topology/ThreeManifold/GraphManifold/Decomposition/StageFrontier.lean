@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
-import DifferentialGeometry.Topology.Maps.ClosedMap
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+public import DifferentialGeometry.Topology.Maps.ClosedMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

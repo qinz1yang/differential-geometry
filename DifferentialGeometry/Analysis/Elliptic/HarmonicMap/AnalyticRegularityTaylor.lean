@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Analysis.Analytic.ConvergenceRadius
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Analytic.ConvergenceRadius
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 set_option autoImplicit false
 

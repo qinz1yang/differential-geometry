@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Covering.Smooth.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
 variable {X : Type*} [TopologicalSpace X] {a b c : X}
 
-private def changeBasepointMap (γ : Path.Homotopic.Quotient b a) :
+def changeBasepointMap (γ : Path.Homotopic.Quotient b a) :
     @UniversalCover X _ ⟨a⟩ → @UniversalCover X _ ⟨b⟩ :=
   fun p => ⟨p.1, γ.trans p.2⟩
 
@@ -38,7 +42,7 @@ private theorem changeBasepointMap_preimage (γ : Path.Homotopic.Quotient b a)
       ← Path.Homotopic.Quotient.trans_assoc,
       Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.refl_trans]
 
-private theorem changeBasepointMap_continuous (γ : Path.Homotopic.Quotient b a) :
+theorem changeBasepointMap_continuous (γ : Path.Homotopic.Quotient b a) :
     Continuous (changeBasepointMap γ) := by
   apply continuous_generateFrom_iff.mpr
   rintro _ ⟨p, U, hU, hp, rfl⟩
@@ -99,7 +103,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
   {a b : M}
 
-private theorem changeBasepointHomeomorph_contMDiff (γ : Path.Homotopic.Quotient b a) :
+theorem changeBasepointHomeomorph_contMDiff (γ : Path.Homotopic.Quotient b a) :
     ContMDiff I I ∞ (changeBasepointHomeomorph γ) := by
   intro x
   rw [contMDiffAt_iff_target]

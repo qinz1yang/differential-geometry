@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+
+@[expose] public section
 
 set_option autoImplicit false
 

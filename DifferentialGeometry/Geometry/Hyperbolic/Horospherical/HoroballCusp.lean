@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballWarp
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballWarp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

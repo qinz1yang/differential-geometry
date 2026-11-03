@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 
@@ -23,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -38,7 +42,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 open DifferentialGeometry.Integral.Measure
 
-private noncomputable def directionalDerivativeSmoothScalar
+noncomputable def directionalDerivativeSmoothScalar
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯)
@@ -124,7 +128,7 @@ theorem directionalDerivativeSmooth_coeFn
   MemLp.coeFn_toLp
     (directionalDerivativeSmoothScalar q Y v).memLp_two
 
-private noncomputable def directionalDerivativeSmoothLin
+noncomputable def directionalDerivativeSmoothLin
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯) :
@@ -140,7 +144,7 @@ private noncomputable def directionalDerivativeSmoothLin
     rfl
 
 omit [T2Space M] in
-private lemma exists_directionalDerivativeBound
+lemma exists_directionalDerivativeBound
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯) :
@@ -153,14 +157,14 @@ private lemma exists_directionalDerivativeBound
   refine ⟨max B₀ 0, le_max_right _ _, fun x => ?_⟩
   exact (hB₀ ⟨x, mem_univ _, rfl⟩).trans (le_max_left _ _)
 
-private noncomputable def directionalDerivativeBound
+noncomputable def directionalDerivativeBound
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯) : ℝ :=
   Classical.choose (exists_directionalDerivativeBound q Y)
 
 omit [T2Space M] in
-private lemma directionalDerivativeBound_nonneg
+lemma directionalDerivativeBound_nonneg
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯) :
@@ -168,7 +172,7 @@ private lemma directionalDerivativeBound_nonneg
   (Classical.choose_spec (exists_directionalDerivativeBound q Y)).1
 
 omit [T2Space M] in
-private lemma inner_Y_self_le_directionalDerivativeBound
+lemma inner_Y_self_le_directionalDerivativeBound
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯) (x : M) :
@@ -276,7 +280,7 @@ private lemma norm_directionalDerivativeSmooth_sq_le_of_bound
   rw [integral_const_mul] at hmono
   exact hmono.trans (mul_le_mul_of_nonneg_left hgrad hB)
 
-private lemma norm_directionalDerivativeSmooth_le_of_bound
+lemma norm_directionalDerivativeSmooth_le_of_bound
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯)
@@ -288,7 +292,7 @@ private lemma norm_directionalDerivativeSmooth_le_of_bound
   rw [mul_pow, Real.sq_sqrt hB]
   exact norm_directionalDerivativeSmooth_sq_le_of_bound q Y hB hY v
 
-private noncomputable def directionalDerivativeOnSmooth
+noncomputable def directionalDerivativeOnSmooth
     (q : SmoothRiemannianMetric (I_half n) M)
     (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (I_half n) : M → Type _)⟯) :

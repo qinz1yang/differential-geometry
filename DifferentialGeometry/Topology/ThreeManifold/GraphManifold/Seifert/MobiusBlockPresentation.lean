@@ -1,6 +1,85 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.LinearAlgebra.Matrix.Notation
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -2826,8 +2905,16 @@ theorem twistExternalCollar_source : twistExternalCollar.{u}.source = halfCollar
   linarith [outer_far ((productCollar.{u} 3 (Or.inr rfl) 0).map_source' hp)]
 
 theorem twistExternalCollar_apply (p : Torus × EuclideanHalfSpace 1) :
-    twistExternalCollar.{u} p = mobiusPantsFold (pantsShear (productCollar 3 (Or.inr rfl) 0 p)) :=
-  rfl
+    twistExternalCollar.{u} p = mobiusPantsFold (pantsShear (productCollar 3 (Or.inr rfl) 0 p)) := by
+  have h1 : pantsShear.toPartialDiffeomorph (productCollar 3 (Or.inr rfl) 0 p) =
+      pantsShear (productCollar 3 (Or.inr rfl) 0 p) := rfl
+  have h2 : mobiusOuterLift (pantsShear (productCollar 3 (Or.inr rfl) 0 p)) =
+      mobiusPantsFold (pantsShear (productCollar 3 (Or.inr rfl) 0 p)) := rfl
+  calc
+    twistExternalCollar.{u} p = mobiusOuterLift (pantsShear.toPartialDiffeomorph
+      (productCollar 3 (Or.inr rfl) 0 p)) := rfl
+    _ = mobiusOuterLift (pantsShear (productCollar 3 (Or.inr rfl) 0 p)) := by rw [h1]
+    _ = mobiusPantsFold (pantsShear (productCollar 3 (Or.inr rfl) 0 p)) := h2
 
 def twistExternal : BoundaryTori mobiusBundleCarrier.{u} 1 where
   collar _ := twistExternalCollar

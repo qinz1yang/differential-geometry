@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostAnnulusDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostAnnulusDisk
+
+@[expose] public section
 
 open Set Topology
 

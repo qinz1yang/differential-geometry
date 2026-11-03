@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionCarriers
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.MeshIteration
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionCarriers
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.MeshIteration
+
+@[expose] public section
 
 /-! # The full subdivision agrees with the geometrically shrinking affine one -/
 

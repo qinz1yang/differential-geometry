@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.RootCompatibility
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.ReceivingCoordinates
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.RootCompatibility
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicDistance
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.ReceivingCoordinates
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Manifold Set

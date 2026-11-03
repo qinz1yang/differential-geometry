@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
-import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
-import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
+public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
+public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
+
+@[expose] public section
 
 noncomputable section
 

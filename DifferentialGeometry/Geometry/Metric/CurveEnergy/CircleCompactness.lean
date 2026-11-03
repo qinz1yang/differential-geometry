@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Integral.Subsequence
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Analysis.Sobolev.Interval.EnergyCompactness
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Compactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.Subsequence
+public import DifferentialGeometry.Analysis.Sobolev.Interval.EnergyCompactness
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Compactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
+
+@[expose] public section
 
 set_option autoImplicit false
 

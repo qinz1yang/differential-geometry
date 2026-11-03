@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance metricJetComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance metricJetC1 : IsManifold I 1 M :=
+local instance metricJetComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance metricJetC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance metricJetC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)

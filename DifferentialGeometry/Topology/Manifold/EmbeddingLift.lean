@@ -1,5 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.ThinBoundaryPreimage
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

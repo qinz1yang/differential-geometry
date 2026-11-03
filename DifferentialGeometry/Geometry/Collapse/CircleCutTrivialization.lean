@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CircleCutFacts
-import DifferentialGeometry.Geometry.Bundle.Trivialization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleCutFacts
+public import DifferentialGeometry.Geometry.Bundle.Trivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

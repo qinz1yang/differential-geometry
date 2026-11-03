@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialDifferenceQuotient
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialDifferenceQuotient
+
+@[expose] public section
 
 noncomputable section
 

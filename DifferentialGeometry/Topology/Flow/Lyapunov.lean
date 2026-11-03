@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Basic.Real.Basic
-import Mathlib.Dynamics.OmegaLimit
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.MonotoneConvergence
+module
+
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Dynamics.OmegaLimit
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.MonotoneConvergence
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

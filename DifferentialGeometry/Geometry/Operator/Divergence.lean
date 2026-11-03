@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
 
 noncomputable section
 

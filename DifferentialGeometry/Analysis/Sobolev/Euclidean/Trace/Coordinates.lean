@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.DiskLimit
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.DiskLimit
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Analysis
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "μV" => volume.restrict (Metric.ball (0 : V) 1)
-private abbrev planarDisk : Set (ℝ × ℝ) := {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 1}
+abbrev planarDisk : Set (ℝ × ℝ) := {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 1}
 local notation "D" => planarDisk
 local notation "μD" => volume.restrict D
 

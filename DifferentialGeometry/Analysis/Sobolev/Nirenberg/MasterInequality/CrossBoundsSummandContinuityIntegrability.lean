@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SmoothRegularity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SmoothRegularity
+
+@[expose] public section
 
 noncomputable section
 

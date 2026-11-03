@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ChristoffelLimit
-import DifferentialGeometry.Analysis.ODE.Stability.Tube
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
+public import DifferentialGeometry.Analysis.ODE.Stability.Tube
+public import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.Map
-import DifferentialGeometry.Geometry.Connection.Laplacian.Trivial
-import DifferentialGeometry.Geometry.Connection.TensorNabla.HomTrace
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Trivial
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.HomTrace
+
+@[expose] public section
 
 noncomputable section
 

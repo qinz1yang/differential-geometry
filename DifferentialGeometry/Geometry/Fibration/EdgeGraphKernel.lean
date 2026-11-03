@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

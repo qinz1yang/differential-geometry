@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.PackingTransport
-import DifferentialGeometry.Topology.MetricSpace.CompactPackingTransport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PackingTransport
+public import DifferentialGeometry.Topology.MetricSpace.CompactPackingTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

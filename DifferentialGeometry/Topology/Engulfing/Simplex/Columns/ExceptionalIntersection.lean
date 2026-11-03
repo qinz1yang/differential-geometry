@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

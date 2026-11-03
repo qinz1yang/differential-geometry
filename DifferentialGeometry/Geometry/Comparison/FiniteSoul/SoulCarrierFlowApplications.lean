@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
-import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
+public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
+
+@[expose] public section
 
 set_option autoImplicit false
 

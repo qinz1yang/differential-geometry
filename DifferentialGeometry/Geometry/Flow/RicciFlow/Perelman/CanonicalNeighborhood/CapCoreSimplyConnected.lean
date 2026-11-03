@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
-import DifferentialGeometry.Topology.Manifold.SphereBoundarySimplyConnected
-import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar
-import DifferentialGeometry.Geometry.Neck.CapRegionStructure
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
+public import DifferentialGeometry.Topology.Manifold.SphereBoundarySimplyConnected
+public import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar
+
+@[expose] public section
 
 noncomputable section
 

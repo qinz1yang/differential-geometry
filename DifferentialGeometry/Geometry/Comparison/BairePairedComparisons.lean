@@ -1,6 +1,10 @@
-import Mathlib.Topology.Baire.Lemmas
-import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
-import DifferentialGeometry.Topology.MetricSpace.BaireSelection
+module
+
+public import Mathlib.Topology.Baire.Lemmas
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
+public import DifferentialGeometry.Topology.MetricSpace.BaireSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

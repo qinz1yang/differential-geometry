@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamBicollarExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamBicollarExtension
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCurvatureDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCurvatureDerivatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,10 +22,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance backwardCenterTopology : TopologicalSpace F.M := F.topology
-private local instance backwardCenterCharted : ChartedSpace H F.M := F.charted
-private local instance backwardCenterSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance backwardCenterT2 : T2Space F.M := F.t2
+local instance backwardCenterTopology : TopologicalSpace F.M := F.topology
+local instance backwardCenterCharted : ChartedSpace H F.M := F.charted
+local instance backwardCenterSmooth : IsManifold I ∞ F.M := F.smooth
+local instance backwardCenterT2 : T2Space F.M := F.t2
 private local instance backwardCenterSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt) in

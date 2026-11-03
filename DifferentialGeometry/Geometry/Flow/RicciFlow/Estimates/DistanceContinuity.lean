@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

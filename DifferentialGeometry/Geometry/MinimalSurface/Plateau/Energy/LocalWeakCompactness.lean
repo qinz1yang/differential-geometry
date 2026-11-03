@@ -1,9 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
-import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+public import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 section
 

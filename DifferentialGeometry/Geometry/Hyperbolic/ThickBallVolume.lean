@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ThickUniformization
-import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolumeEstimate
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.ThickUniformization
+public import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolumeEstimate
+
+@[expose] public section
 
 set_option autoImplicit false
 

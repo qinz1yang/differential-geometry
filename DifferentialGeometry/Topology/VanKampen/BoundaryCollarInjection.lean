@@ -1,8 +1,27 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
-import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
+public import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,7 +51,7 @@ def domainInclusion {K : Set X} (hK : IsClosed K)
   ⟨fun x ↦ ⟨x.val, c.subset_domainNeighborhood hK hfront x.property⟩,
     continuous_subtype_val.subtype_mk _⟩
 
-private def domainRetractionValue (K : Set X) (x : c.domainNeighborhood K) : X := by
+def domainRetractionValue (K : Set X) (x : c.domainNeighborhood K) : X := by
   classical
   exact if hx : x.val ∈ c.range then
     let p := c.homeomorphRange.symm ⟨x.val, hx⟩
@@ -55,7 +74,7 @@ private theorem domainRetractionValue_eq_of_mem {K : Set X}
     exact hp
   · rfl
 
-private theorem domainRetractionValue_mem {K : Set X}
+theorem domainRetractionValue_mem {K : Set X}
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0)
     (x : c.domainNeighborhood K) : c.domainRetractionValue K x ∈ K := by
   classical
@@ -64,7 +83,7 @@ private theorem domainRetractionValue_mem {K : Set X}
   · exact (hside _).mpr (min_le_right _ _)
   · exact interior_subset (x.property.resolve_right hx)
 
-private theorem continuous_domainRetractionValue {K : Set X}
+theorem continuous_domainRetractionValue {K : Set X}
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0) :
     Continuous (c.domainRetractionValue K) := by
   let A : Set (c.domainNeighborhood K) := Subtype.val ⁻¹' interior K

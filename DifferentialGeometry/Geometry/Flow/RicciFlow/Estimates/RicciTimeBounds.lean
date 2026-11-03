@@ -1,9 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
-import DifferentialGeometry.Geometry.Neck.CurvatureExpression
-import DifferentialGeometry.Geometry.Neck.ExpressionBounds
-import DifferentialGeometry.Geometry.Neck.RicciActionExpression
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TimeExpression
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Neck.ExpressionBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TimeExpression
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

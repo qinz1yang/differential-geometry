@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.GradientFlow
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+module
+
+public import DifferentialGeometry.Analysis.ODE.GradientFlow
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+
+@[expose] public section
 
 set_option autoImplicit false
 

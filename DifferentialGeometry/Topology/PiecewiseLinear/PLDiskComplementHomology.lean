@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.CompactChainSupport
-import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
-import DifferentialGeometry.Topology.Homology.ConvexComplementFirstHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactChainSupport
+public import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
+public import DifferentialGeometry.Topology.Homology.ConvexComplementFirstHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

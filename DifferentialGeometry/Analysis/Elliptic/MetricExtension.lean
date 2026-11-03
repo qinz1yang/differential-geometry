@@ -1,10 +1,18 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -529,7 +537,7 @@ lemma exists_uniform_lower_bound_on_compact
   rw [DeGiorgi.matMulE_ofLp, dotProduct_comm]
   exact hbound y hy ξ
 
-private def kronDelta (i j : Fin (Module.finrank ℝ E)) : ℝ := if i = j then 1 else 0
+def kronDelta (i j : Fin (Module.finrank ℝ E)) : ℝ := if i = j then 1 else 0
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma kronDelta_self (i : Fin (Module.finrank ℝ E)) :

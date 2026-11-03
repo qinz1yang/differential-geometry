@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Topology.HalfSpaceInvarianceOfDomain
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
-import DifferentialGeometry.Topology.Manifold.HalfLine
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+public import DifferentialGeometry.Topology.HalfSpaceInvarianceOfDomain
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

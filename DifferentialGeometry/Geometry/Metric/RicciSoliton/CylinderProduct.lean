@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialSplitting
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialSplitting
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

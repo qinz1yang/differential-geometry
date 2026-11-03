@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Compactness.SigmaCompact
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifold
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifold
+
+@[expose] public section
 
 open Set Topology Metric
 

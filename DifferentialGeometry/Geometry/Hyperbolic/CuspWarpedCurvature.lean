@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialRealBase
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialRealBase
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

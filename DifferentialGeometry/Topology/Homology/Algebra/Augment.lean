@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Algebra.Homology.QuasiIso
-import Mathlib.Algebra.Homology.ShortComplex.Abelian
+module
+
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.QuasiIso
+public import Mathlib.Algebra.Homology.ShortComplex.Abelian
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

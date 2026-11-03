@@ -1,4 +1,29 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.InductiveSuccessor
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.InductiveSuccessor
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.MeasureTheory.OuterMeasure.Defs
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +62,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private def dirsOf (dirs_seq : ℕ → Fin (Module.finrank ℝ E)) (m : ℕ) :
+def dirsOf (dirs_seq : ℕ → Fin (Module.finrank ℝ E)) (m : ℕ) :
     Fin m → Fin (Module.finrank ℝ E) :=
   fun i => dirs_seq i.val
 
@@ -58,7 +83,7 @@ private lemma dirsOf_succ (dirs_seq : ℕ → Fin (Module.finrank ℝ E)) (m : �
     rw [Fin.snoc_last]
     rfl
 
-private structure CanonicalIteratedDataBundle
+structure CanonicalIteratedDataBundle
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g)
     (dirs_seq : ℕ → Fin (Module.finrank ℝ E)) (m : ℕ) where
@@ -289,7 +314,7 @@ def FChartEffectiveStepMemWkpHypothesis
         D_m.diffChartForcing (dirs_seq m))
       (chartTargetEuclid (I := I) (M := M) α)
 
-private structure CanonicalBundleWithMemWkp
+structure CanonicalBundleWithMemWkp
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g)
     (dirs_seq : ℕ → Fin (Module.finrank ℝ E)) (M_max K m : ℕ) extends
@@ -300,7 +325,7 @@ private structure CanonicalBundleWithMemWkp
 
 namespace CanonicalBundleWithMemWkp
 
-private def ofBase
+def ofBase
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (dirs_seq : ℕ → Fin (Module.finrank ℝ E))
@@ -339,7 +364,7 @@ private def ofBase
       rw [h_eq]
       exact h_base_f_chart_memWkp }
 
-private def step
+def step
     {g : SmoothRiemannianMetric I M} {α : M}
     {u_h : H1Compl (I := I) (M := M) g}
     {dirs_seq : ℕ → Fin (Module.finrank ℝ E)}
@@ -378,7 +403,7 @@ private def step
 
 end CanonicalBundleWithMemWkp
 
-private def canonicalBundleWithMemWkp
+def canonicalBundleWithMemWkp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (dirs_seq : ℕ → Fin (Module.finrank ℝ E))

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooCore
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

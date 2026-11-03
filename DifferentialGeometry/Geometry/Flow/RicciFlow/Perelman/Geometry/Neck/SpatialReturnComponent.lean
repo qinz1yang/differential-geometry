@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFiniteFrontier
-import DifferentialGeometry.Topology.Connected.ComponentFilling
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFiniteFrontier
+public import DifferentialGeometry.Topology.Connected.ComponentFilling
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

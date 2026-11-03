@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleRow
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
+
+@[expose] public section
 
 set_option autoImplicit false
 

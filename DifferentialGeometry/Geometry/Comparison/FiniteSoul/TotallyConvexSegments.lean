@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Geodesic.Convex
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
+public import DifferentialGeometry.Geometry.Geodesic.Convex
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Homotopy.Equiv
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap

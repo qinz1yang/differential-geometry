@@ -1,9 +1,13 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Analysis.Complex.BoundaryUniqueness
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.LipschitzExtension
-import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
-import DifferentialGeometry.Topology.Connected.CircleCaps
-import DifferentialGeometry.Topology.Homeomorph.ExtensionFibers
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Analysis.Complex.BoundaryUniqueness
+public import DifferentialGeometry.Analysis.Complex.RiemannMapping.LipschitzExtension
+public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
+public import DifferentialGeometry.Topology.Connected.CircleCaps
+public import DifferentialGeometry.Topology.Homeomorph.ExtensionFibers
+
+@[expose] public section
 
 section
 

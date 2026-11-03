@@ -1,8 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreLevelKernels
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreLevelKernels
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelCircle
+public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
+public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

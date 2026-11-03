@@ -1,5 +1,11 @@
-import Mathlib.GroupTheory.FreeGroup.Basic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+module
+
+public import Mathlib.GroupTheory.FreeGroup.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+public import Mathlib.Algebra.Group.Int.TypeTags
+public import Mathlib.Data.Int.Star
+
+@[expose] public section
 
 set_option autoImplicit false
 

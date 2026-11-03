@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMotion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMotion
+
+@[expose] public section
 
 open Set
 

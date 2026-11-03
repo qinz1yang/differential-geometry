@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackComparison
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialTensorPullback
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -99,7 +102,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance comparisonCompositionC1 : IsManifold J 1 N :=
+local instance comparisonCompositionC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance comparisonCompositionMidC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)

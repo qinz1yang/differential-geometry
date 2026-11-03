@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Group.AddCircle
-import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
+module
+
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

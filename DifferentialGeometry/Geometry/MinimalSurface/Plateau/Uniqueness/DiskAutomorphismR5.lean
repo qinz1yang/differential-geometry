@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Automorphism
+module
+
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Automorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

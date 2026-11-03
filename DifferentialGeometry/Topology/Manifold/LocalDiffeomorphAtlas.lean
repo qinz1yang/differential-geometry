@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

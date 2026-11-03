@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBallCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapQuotient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBallCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -358,7 +360,7 @@ def sphereCapSeamHomeomorph (i : Fin B.sphereCount) :
     rw [heq]
     exact hc
 
-private theorem sphereCapSignedDomain_nonempty : Nonempty sphereCapSignedDomain.{u} := by
+theorem sphereCapSignedDomain_nonempty : Nonempty sphereCapSignedDomain.{u} := by
   classical
   exact ⟨⟨(Classical.choice inferInstance, 0), by constructor <;> norm_num⟩⟩
 

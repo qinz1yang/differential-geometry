@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,9 +20,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 attribute [local instance] threeMetric threeUniform threeEMetric threePseudoMetric threeBundle
   threeRiemannian threeContinuous threeComplete threeSigmaCompact
-
-open private exists_slimSphereThree_orientation
-from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 
 namespace DifferentialGeometry.Geometry.Collapse
 

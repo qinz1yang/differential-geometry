@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Integral.Prod
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.Prod
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,7 +37,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuN := borel _
 private local instance : BorelSpace EuN := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance HeatWeakEquationChart.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem integral_mul_add_mul_chartPullback_eq_integral

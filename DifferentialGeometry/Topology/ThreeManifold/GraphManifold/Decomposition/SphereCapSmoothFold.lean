@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapHalfFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Calculus
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapHalfFold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Calculus
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

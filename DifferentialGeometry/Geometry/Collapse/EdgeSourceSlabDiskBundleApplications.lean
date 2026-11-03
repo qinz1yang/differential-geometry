@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
+public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

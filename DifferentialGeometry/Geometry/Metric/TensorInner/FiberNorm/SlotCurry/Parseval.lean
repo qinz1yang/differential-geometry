@@ -1,12 +1,12 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Bound
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CotangentNorm
-import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
-import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Bound
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CotangentNorm
+public import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

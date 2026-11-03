@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplication
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.MultiplicationInclusion
-import DifferentialGeometry.Analysis.Sobolev.AddCircle.IteratedMultiplication
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplication
+public import DifferentialGeometry.Analysis.Sobolev.AddCircle.IteratedMultiplication
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -10,7 +12,7 @@ namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleIteratedMultiplication.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 section
 open scoped BigOperators
@@ -68,7 +70,7 @@ section
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private def precompBilinear
+def precompBilinear
     {A B C X Y : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -79,7 +81,7 @@ private def precompBilinear
     X →L[ℝ] Y →L[ℝ] C :=
   ((ContinuousLinearMap.precompR Y M).flip R).comp L
 
-private def postcompBilinear
+def postcompBilinear
     {A B C X : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]

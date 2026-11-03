@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorManifoldComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeBicollar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorManifoldComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeBicollar
+
+@[expose] public section
 
 open Set Topology
 

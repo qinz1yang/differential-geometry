@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

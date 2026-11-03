@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussKernel
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

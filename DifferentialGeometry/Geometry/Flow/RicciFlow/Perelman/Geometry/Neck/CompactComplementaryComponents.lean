@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
-import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+public import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

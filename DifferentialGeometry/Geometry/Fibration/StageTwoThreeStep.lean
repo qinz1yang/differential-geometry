@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageCutoffs
-import DifferentialGeometry.Geometry.Fibration.StageOneStep
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
+public import DifferentialGeometry.Geometry.Fibration.StageOneStep
+
+@[expose] public section
 
 set_option autoImplicit false
 

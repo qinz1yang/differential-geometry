@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -6,7 +10,7 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology
 
-private theorem addCircleHomeomorph_zero :
+theorem addCircleHomeomorph_zero :
     AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero) 0 = 1 := by
   rw [AddCircle.homeomorphCircle_apply]
   exact AddCircle.toCircle_zero

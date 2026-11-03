@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+
+@[expose] public section
 
 noncomputable section
 

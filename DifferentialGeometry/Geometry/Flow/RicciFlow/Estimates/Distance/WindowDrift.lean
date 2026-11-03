@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.FixedEndpoints
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.FixedEndpoints
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Orientation
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLattice
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Uniformization
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Orientation
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLattice
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Uniformization
+
+@[expose] public section
 
 set_option autoImplicit false
 

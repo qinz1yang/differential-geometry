@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
-import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
-import DifferentialGeometry.Geometry.Fibration.PuncturedTotalSpace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
+public import DifferentialGeometry.Geometry.Fibration.PuncturedTotalSpace
+
+@[expose] public section
 
 open Set Topology
 

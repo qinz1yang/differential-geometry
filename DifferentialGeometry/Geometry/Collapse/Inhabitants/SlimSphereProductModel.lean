@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactClassification
+import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
@@ -51,9 +57,6 @@ local instance threeComplete : CompleteSpace C :=
         (euclideanMetric_complete (E := ℝ)))).complete
 local instance threeDimension : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
   ⟨by simp⟩
-
-open private slimSphereLine_isometry slimSphere_factor_bound slimSphere_dist_upper
-from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 
 local notation "M" => sphereCylinder
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)

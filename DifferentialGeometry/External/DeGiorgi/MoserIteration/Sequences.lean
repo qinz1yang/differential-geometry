@@ -1,5 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.Constants
+module
+
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.Constants
+
+@[expose] public section
 
 /-!
 # Moser Iteration Sequences

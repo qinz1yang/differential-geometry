@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

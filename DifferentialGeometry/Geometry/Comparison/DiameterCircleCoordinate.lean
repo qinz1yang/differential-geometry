@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DiameterSegment
-import DifferentialGeometry.Topology.MetricSpace.CircleDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DiameterSegment
+public import DifferentialGeometry.Topology.MetricSpace.CircleDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

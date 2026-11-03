@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.HessianComposition
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+
+@[expose] public section
 
 set_option autoImplicit false
 

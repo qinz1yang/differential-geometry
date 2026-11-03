@@ -1,9 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.MeasureTheory.Covering.DensityTheorem
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.External.DeGiorgi.Poincare
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.RieszKernel
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.MeasureTheory.Covering.DensityTheorem
+public import Mathlib.MeasureTheory.Integral.Average
+public import DifferentialGeometry.External.DeGiorgi.Poincare
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.RieszKernel
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+
+@[expose] public section
 
 noncomputable section
 

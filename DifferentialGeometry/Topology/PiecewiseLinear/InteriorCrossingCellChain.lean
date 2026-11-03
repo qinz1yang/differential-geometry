@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellChain
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingChartsCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingChartsCells
+
+@[expose] public section
 
 open Set Topology
 

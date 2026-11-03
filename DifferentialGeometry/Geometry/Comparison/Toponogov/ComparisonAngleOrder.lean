@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

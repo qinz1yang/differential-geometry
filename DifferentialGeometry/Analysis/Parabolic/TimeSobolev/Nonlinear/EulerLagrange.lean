@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Nonlinear.Action
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Nonlinear.Action
+
+@[expose] public section
 
 set_option autoImplicit false
 

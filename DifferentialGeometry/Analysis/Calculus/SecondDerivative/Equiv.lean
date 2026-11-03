@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+
+@[expose] public section
 
 noncomputable section
 

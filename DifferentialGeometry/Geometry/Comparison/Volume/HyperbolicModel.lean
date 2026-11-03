@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
 

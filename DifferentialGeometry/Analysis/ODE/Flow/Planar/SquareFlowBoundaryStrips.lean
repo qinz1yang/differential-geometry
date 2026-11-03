@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantSegmentFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowBoundary
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantSegmentFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowBoundary
+
+@[expose] public section
 
 noncomputable section
 open Set

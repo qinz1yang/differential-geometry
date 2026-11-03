@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+
+@[expose] public section
 
 noncomputable section
 

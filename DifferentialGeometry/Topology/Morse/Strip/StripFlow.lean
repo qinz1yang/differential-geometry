@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

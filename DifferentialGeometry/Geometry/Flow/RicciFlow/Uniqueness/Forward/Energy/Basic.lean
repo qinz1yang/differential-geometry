@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
-import DifferentialGeometry.Geometry.Curvature.DifferenceFields
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
+public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+
+@[expose] public section
 
 set_option autoImplicit false
 

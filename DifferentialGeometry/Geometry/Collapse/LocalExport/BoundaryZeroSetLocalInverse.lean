@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+
+@[expose] public section
 
 set_option autoImplicit false
 

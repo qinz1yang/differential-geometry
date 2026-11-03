@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Synge.Weinstein
-import DifferentialGeometry.Geometry.Curvature.OrientationCover
-import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
-import DifferentialGeometry.Topology.Manifold.OrientationCoverOriented
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Synge.Weinstein
+public import DifferentialGeometry.Geometry.Curvature.OrientationCover
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverOriented
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold

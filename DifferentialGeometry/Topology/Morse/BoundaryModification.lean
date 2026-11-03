@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Analysis.Calculus.TangentCone.Pi
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Topology.Manifold.FunctionExtension
-import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
-import DifferentialGeometry.Geometry.Manifold.Boundary.HalfSpaceCalculus
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Analysis.Calculus.TangentCone.Pi
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Topology.Manifold.FunctionExtension
+public import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
+public import DifferentialGeometry.Geometry.Manifold.Boundary.HalfSpaceCalculus
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

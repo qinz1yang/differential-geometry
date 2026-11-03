@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticResidual
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticResidual
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
+
+@[expose] public section
 
 noncomputable section
 

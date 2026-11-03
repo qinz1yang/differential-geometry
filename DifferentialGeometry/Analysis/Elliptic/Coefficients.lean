@@ -1,6 +1,10 @@
-import Mathlib.Topology.Instances.Matrix
-import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
-import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
+public import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+
+@[expose] public section
 
 noncomputable section
 

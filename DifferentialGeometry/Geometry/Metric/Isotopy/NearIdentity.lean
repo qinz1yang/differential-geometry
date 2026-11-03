@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.QuasiIsometry
-import DifferentialGeometry.Geometry.Exponential.IsotopySpeed
+module
+
+public import DifferentialGeometry.Geometry.Exponential.QuasiIsometry
+public import DifferentialGeometry.Geometry.Exponential.IsotopySpeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

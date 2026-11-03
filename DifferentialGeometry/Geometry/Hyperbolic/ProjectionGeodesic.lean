@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheetGeodesic
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothProjection
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Geodesic.Naturality.Homothety
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheetGeodesic
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothProjection
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.Homothety
+
+@[expose] public section
 
 noncomputable section
 

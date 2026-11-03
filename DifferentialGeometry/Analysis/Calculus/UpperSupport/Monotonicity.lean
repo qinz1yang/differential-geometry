@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

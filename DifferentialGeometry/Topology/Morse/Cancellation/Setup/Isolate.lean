@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
-import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
-import DifferentialGeometry.Analysis.ODE.Flow.TimeChange
-import DifferentialGeometry.Analysis.ODE.Flow.InvariantCutoff
-import DifferentialGeometry.Topology.Morse.Rearrangement.LevelSeparation
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
+public import DifferentialGeometry.Analysis.ODE.Flow.TimeChange
+public import DifferentialGeometry.Analysis.ODE.Flow.InvariantCutoff
+public import DifferentialGeometry.Topology.Morse.Rearrangement.LevelSeparation
+
+@[expose] public section
 
 open Set Filter
 

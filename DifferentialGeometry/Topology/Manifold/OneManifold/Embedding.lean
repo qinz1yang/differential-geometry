@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+module
+
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+
+@[expose] public section
 
 open Set Function
 set_option autoImplicit false

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
-import DifferentialGeometry.Topology.Maps.ConnectedFibreFrontier
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Bump
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Bump
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

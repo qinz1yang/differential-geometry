@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

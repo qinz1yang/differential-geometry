@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

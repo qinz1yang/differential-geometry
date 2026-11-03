@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
-import DifferentialGeometry.Geometry.Comparison.LocalGermAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+public import DifferentialGeometry.Geometry.Comparison.LocalGermAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

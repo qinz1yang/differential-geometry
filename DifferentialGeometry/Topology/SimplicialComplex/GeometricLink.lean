@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Incidence
-import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Incidence
+public import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

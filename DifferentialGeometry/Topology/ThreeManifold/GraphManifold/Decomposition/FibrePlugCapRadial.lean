@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapNormal
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapNormal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,7 +38,7 @@ theorem exists_boundedPlugCapRadius :
     (by norm_num) isOpen_univ (mem_univ _) contDiffOn_id isOpen_Iio (by norm_num) hf
     rfl (by norm_num) (by rw [deriv_id]; norm_num) (by rw [hd]; norm_num)
 
-private def boundedPlugRadialMap (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
+def boundedPlugRadialMap (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
     (x : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   if x = 0 then 0 else (D ‖x‖ / ‖x‖) • x
 
@@ -51,7 +55,7 @@ private theorem boundedPlugRadialMap_norm (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)
     rw [boundedPlugRadialMap, ite_eq_right hx, norm_smul, Real.norm_eq_abs,
       abs_of_pos (div_pos hd hn), div_mul_cancel₀ _ hn.ne']
 
-private theorem boundedPlugRadialMap_inv (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
+theorem boundedPlugRadialMap_inv (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
     (hm : StrictMono D) (h0 : D 0 = 0) (x : EuclideanSpace ℝ (Fin 3)) :
     boundedPlugRadialMap D.symm (boundedPlugRadialMap D x) = x := by
   by_cases hx : x = 0
@@ -66,7 +70,7 @@ private theorem boundedPlugRadialMap_inv (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)�
     have he : ‖x‖ / D ‖x‖ * (D ‖x‖ / ‖x‖) = 1 := by field_simp
     rw [he, one_smul]
 
-private theorem boundedPlugRadialMap_smooth (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
+theorem boundedPlugRadialMap_smooth (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
     (hg : (D : ℝ → ℝ) =ᶠ[𝓝 0] id) :
     ContDiff ℝ ∞ (boundedPlugRadialMap D) := by
   rw [contDiff_iff_contDiffAt]
@@ -92,7 +96,7 @@ private theorem boundedPlugRadialMap_smooth (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(�
     filter_upwards [isOpen_ne.mem_nhds hx] with y hy
     exact ite_eq_right hy
 
-private theorem boundedPlugRadialMap_symm_germ (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
+theorem boundedPlugRadialMap_symm_germ (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
     (hg : (D : ℝ → ℝ) =ᶠ[𝓝 0] id) :
     (D.symm : ℝ → ℝ) =ᶠ[𝓝 0] id := by
   have h0 : D 0 = 0 := hg.self_of_nhds
@@ -106,7 +110,7 @@ private theorem boundedPlugRadialMap_symm_germ (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘
   change D (D.symm y) = D.symm y at hy
   simpa only [D.apply_symm_apply, id_eq] using hy.symm
 
-private def boundedPlugRadialDiffeomorph (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
+def boundedPlugRadialDiffeomorph (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
     (hm : StrictMono D) (hg : (D : ℝ → ℝ) =ᶠ[𝓝 0] id) :
     EuclideanSpace ℝ (Fin 3) ≃ₘ⟮𝓡 3, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3) := by
   have h0 : D 0 = 0 := hg.self_of_nhds

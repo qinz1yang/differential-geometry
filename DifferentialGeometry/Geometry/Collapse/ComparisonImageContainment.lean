@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Approximation.BufferedImageContainment
-import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
-import DifferentialGeometry.Topology.LocalHomeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedImageContainment
+public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
+public import DifferentialGeometry.Topology.LocalHomeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

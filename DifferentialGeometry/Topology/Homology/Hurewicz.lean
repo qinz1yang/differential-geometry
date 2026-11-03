@@ -1,13 +1,13 @@
-import DifferentialGeometry.Topology.Homology.HurewiczTwo
-import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
-import DifferentialGeometry.Topology.Homology.HurewiczThree
-import DifferentialGeometry.Topology.Homology.CubeSphereGenerator
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Covering.AddCircle
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.Homology.HurewiczOne
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczTwo
+public import DifferentialGeometry.Topology.Homology.HurewiczThree
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Covering.AddCircle
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.Homology.HurewiczOne
+
+@[expose] public section
 
 noncomputable section
 

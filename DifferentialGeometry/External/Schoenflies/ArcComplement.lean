@@ -6,11 +6,15 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
-import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
-import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
-import DifferentialGeometry.External.Schoenflies.OuterChainClosed
-import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+module
+
+public import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
+public import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
+public import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
+public import DifferentialGeometry.External.Schoenflies.OuterChainClosed
+public import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+
+@[expose] public section
 
 /-!
 # A simple arc does not separate the plane

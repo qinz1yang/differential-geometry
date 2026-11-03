@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Logic.Relation
-import DifferentialGeometry.Topology.PiecewiseLinear.SpineInclusionFundamentalGroup
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-import DifferentialGeometry.Topology.FundamentalGroup.Carrying
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Logic.Relation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SpineInclusionFundamentalGroup
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.FundamentalGroup.Carrying
+
+@[expose] public section
 
 open Set Topology
 

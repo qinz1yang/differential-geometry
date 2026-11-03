@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -83,7 +87,7 @@ theorem immersionAt_mfderiv_injective [I.Boundaryless]
     mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) P (h.codChart.extend J (f x))
       (mfderiv J 𝓘(ℝ, F) (h.codChart.extend J) (f x) z)) hvw
 
-private def immersionInner (g : SmoothRiemannianMetric J N) (f : M → N) (x : M) :
+def immersionInner (g : SmoothRiemannianMetric J N) (f : M → N) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   let L := mfderiv I J f x
   (ContinuousLinearMap.precomp ℝ L).comp ((g.inner (f x)).comp L)
@@ -94,7 +98,7 @@ private theorem immersionInner_apply (g : SmoothRiemannianMetric J N)
     immersionInner g f x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := rfl
 
 omit [IsManifold I ∞ M] in
-private theorem immersionInner_pos [I.Boundaryless] (g : SmoothRiemannianMetric J N)
+theorem immersionInner_pos [I.Boundaryless] (g : SmoothRiemannianMetric J N)
     {f : M → N} (hf : IsImmersion I J ∞ f) (x : M)
     (v : TangentSpace I x) (hv : v ≠ 0) : 0 < immersionInner g f x v v := by
   rw [immersionInner_apply]

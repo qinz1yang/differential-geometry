@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.Holder
-import DifferentialGeometry.Analysis.Integration.Lp.Lifting
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+module
+
+public import Mathlib.MeasureTheory.Function.Holder
+public import DifferentialGeometry.Analysis.Integration.Lp.Lifting
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+
+@[expose] public section
 
 noncomputable section
 

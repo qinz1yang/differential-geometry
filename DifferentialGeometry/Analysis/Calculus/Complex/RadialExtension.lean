@@ -1,12 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.LinearAlgebra.Complex.Determinant
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
-import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSectors
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSphere
+
+@[expose] public section
 
 open Set Topology Metric
 

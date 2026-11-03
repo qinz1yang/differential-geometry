@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.FourSimplexCubeRelation
-import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoop
+module
+
+public import DifferentialGeometry.Topology.Simplex.FourSimplexCubeRelation
+public import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoop
+
+@[expose] public section
 
 noncomputable section
 

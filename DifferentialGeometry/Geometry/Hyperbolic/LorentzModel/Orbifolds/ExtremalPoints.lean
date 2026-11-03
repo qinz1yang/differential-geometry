@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Existence
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocus
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumRadius
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.LinearBound
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Existence
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocus
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumRadius
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.LinearBound
+
+@[expose] public section
 
 noncomputable section
 

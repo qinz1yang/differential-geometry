@@ -1,8 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleHomology
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
+module
+
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleHomology
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+
+@[expose] public section
 
 noncomputable section
 

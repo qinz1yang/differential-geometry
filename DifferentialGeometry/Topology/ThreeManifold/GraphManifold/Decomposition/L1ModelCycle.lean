@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
+
+@[expose] public section
 
 set_option autoImplicit false
 

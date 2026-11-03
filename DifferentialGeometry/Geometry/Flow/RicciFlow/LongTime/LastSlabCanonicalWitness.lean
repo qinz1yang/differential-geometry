@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

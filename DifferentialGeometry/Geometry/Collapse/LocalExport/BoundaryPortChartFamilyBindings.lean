@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
-import DifferentialGeometry.Geometry.Fibration.SupportScaleEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
+public import DifferentialGeometry.Geometry.Fibration.SupportScaleEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

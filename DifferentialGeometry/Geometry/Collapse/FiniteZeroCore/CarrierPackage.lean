@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechartApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechartApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

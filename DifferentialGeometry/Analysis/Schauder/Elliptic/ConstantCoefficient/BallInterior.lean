@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
-import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Interior
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Interior
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionEdge
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwo
-import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionEdge
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwo
+public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

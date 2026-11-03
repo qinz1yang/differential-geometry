@@ -1,8 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Normed.Lp.WithLp
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.Normed.Lp.WithLp
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
+
+@[expose] public section
 
 noncomputable section
 

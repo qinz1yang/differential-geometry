@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsequences
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+
+@[expose] public section
 
 set_option autoImplicit false
 

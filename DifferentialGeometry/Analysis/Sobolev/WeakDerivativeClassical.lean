@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+module
+
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+
+@[expose] public section
 
 noncomputable section
 

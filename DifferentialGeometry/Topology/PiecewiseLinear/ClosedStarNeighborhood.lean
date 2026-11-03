@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+
+@[expose] public section
 
 open Set Topology
 

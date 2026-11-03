@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
-import DifferentialGeometry.Analysis.Complex.PolarCoordinates
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+public import DifferentialGeometry.Analysis.Complex.PolarCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

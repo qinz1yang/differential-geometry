@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
+local instance Cm.tensorRSRiemannianNormedAddCommGroup_local
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
@@ -63,7 +67,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local2
+local instance Cm.tensorRSRiemannianNormedAddCommGroup_local2
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology

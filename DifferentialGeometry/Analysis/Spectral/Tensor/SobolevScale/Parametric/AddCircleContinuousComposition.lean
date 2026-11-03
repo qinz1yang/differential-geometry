@@ -1,7 +1,9 @@
-import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLocalComposition
-import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLocalComposition
+
+@[expose] public section
 
 noncomputable section
 

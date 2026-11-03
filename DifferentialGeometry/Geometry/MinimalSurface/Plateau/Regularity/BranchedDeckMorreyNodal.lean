@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerMeasurable
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckWeakEquation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckWeakGauge
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProjectionGraphHessian
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerMeasurable
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckWeakEquation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckWeakGauge
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProjectionGraphHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +23,7 @@ open scoped Topology ContDiff Manifold Interval InnerProductSpace ComplexConjuga
 
 namespace DifferentialGeometry.Geometry
 
-private abbrev morreyNodalFields1
+abbrev morreyNodalFields1
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -58,7 +62,7 @@ private theorem morreyNodalFields1_eq
        let H : ℂ → ℝ := fun v => chartGramBilin g p (U a) N (X (eRoot.symm v) - X a)
        k U p b X F c H) := rfl
 
-private abbrev morreyNodalFields2
+abbrev morreyNodalFields2
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -89,7 +93,7 @@ private theorem morreyNodalFields2_eq
        let W : ℂ → ℂ → ℝ := fun ζ w => H w - H (ζ * w)
        k Q proj P W) := rfl
 
-private abbrev morreyNodalScalarTail
+abbrev morreyNodalScalarTail
     (m : ℕ) (eRoot : OpenPartialHomeomorph ℂ ℂ)
     (H : ℂ → ℝ) (W : ℂ → ℂ → ℝ) : Prop :=
   ContDiffOn ℝ 1 H eRoot.target ∧

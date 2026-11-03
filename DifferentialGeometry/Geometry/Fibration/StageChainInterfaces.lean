@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEJA
-import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

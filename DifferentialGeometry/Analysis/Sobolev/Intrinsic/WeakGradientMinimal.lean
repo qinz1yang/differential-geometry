@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership
+
+@[expose] public section
 
 noncomputable section
 set_option autoImplicit false

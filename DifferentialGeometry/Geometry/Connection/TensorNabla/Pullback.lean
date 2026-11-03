@@ -1,15 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Hom
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
+
+@[expose] public section
 
 noncomputable section
 

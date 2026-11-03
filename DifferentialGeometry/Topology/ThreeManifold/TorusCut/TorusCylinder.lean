@@ -1,8 +1,11 @@
-import Mathlib.Tactic.Continuity
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.FundamentalGroup.Product.Slice
+module
+
+public import Mathlib.Tactic.Continuity
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+public import DifferentialGeometry.Topology.FundamentalGroup.Product.Slice
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Operator.Prod
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import DifferentialGeometry.Analysis.FiniteDimensional.MeasurableCoefficient
+module
+
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import DifferentialGeometry.Analysis.FiniteDimensional.MeasurableCoefficient
+
+@[expose] public section
 
 set_option autoImplicit false
 

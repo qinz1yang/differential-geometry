@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreDiffeomorphism
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreGeometry
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreMetric
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreDiffeomorphism
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreGeometry
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

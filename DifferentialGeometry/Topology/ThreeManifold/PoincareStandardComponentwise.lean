@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

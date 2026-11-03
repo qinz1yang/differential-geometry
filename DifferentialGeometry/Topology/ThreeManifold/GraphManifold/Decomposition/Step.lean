@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModelsApplications
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModelsApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

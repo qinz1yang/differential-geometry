@@ -1,7 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Support
+
+@[expose] public section
 
 set_option autoImplicit false
 

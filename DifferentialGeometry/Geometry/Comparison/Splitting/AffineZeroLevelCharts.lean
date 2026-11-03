@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -63,7 +67,7 @@ theorem affineFunctionKernelProjection_coe_eq
   erw [hz]
   rw [zero_smul, sub_zero]
 
-private theorem kernelProjection_subtype
+theorem kernelProjection_subtype
     (g : SmoothRiemannianMetric I M) {b : M → ℝ}
     (hunit : ∀ p, g.inner p (gradientFun (I := I) g b p) (gradientFun (I := I) g b p) = 1)
     (p : M) (v : affineFunctionKernel (I := I) b p) :
@@ -92,19 +96,19 @@ variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := 
   (hunit : ∀ p, g.inner p (gradientFun (I := I) g b p) (gradientFun (I := I) g b p) = 1)
   (hH : ∀ p, hessFun (I := I) g b p = 0)
 
-private def zeroLevelForward (p₀ p : {q : M // b q = 0}) (x : M) :
+def zeroLevelForward (p₀ p : {q : M // b q = 0}) (x : M) :
     affineFunctionKernel (I := I) b p₀.1 :=
   affineFunctionKernelEquiv (I := I) g hunit p.1 p₀.1
     (affineFunctionKernelProjection (I := I) g hunit p.1
       ((standardDiagonalInverseBranch (I := I) g hEnorm p.1).fixedBasePartialDiffeomorph.symm x))
 
-private def zeroLevelInverse (p₀ p : {q : M // b q = 0})
+def zeroLevelInverse (p₀ p : {q : M // b q = 0})
     (z : affineFunctionKernel (I := I) b p₀.1) : M :=
   (standardDiagonalInverseBranch (I := I) g hEnorm p.1).fixedBasePartialDiffeomorph
     ((affineFunctionKernelEquiv (I := I) g hunit p.1 p₀.1).symm z : E)
 
 include hb hH in
-private theorem zeroLevelInverse_mem (p₀ p : {q : M // b q = 0})
+theorem zeroLevelInverse_mem (p₀ p : {q : M // b q = 0})
     (z : affineFunctionKernel (I := I) b p₀.1) :
     b (zeroLevelInverse (I := I) g hEnorm hunit p₀ p z) = 0 := by
   change b (expMapIntrinsic (I := I) g hEnorm p.1 _) = 0

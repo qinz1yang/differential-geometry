@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-import DifferentialGeometry.Topology.ThreeManifold.Poincare
+module
+
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.Poincare
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

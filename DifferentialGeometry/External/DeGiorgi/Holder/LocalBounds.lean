@@ -1,10 +1,14 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Harnack
-import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
-import DifferentialGeometry.External.DeGiorgi.Support.IterationConstants
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.Algebra.Order.Group.OrderIso
-import Mathlib.Topology.Order.Lattice
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Harnack
+public import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+public import DifferentialGeometry.External.DeGiorgi.Support.IterationConstants
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Algebra.Order.Group.OrderIso
+public import Mathlib.Topology.Order.Lattice
+
+@[expose] public section
 
 /-!
 # Holder Local Bounds

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
-import Mathlib.Topology.DenseEmbedding
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+public import Mathlib.Topology.DenseEmbedding
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Derivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Derivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,8 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
 
-open private not_mem_range_of_mem_Ioo from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (not_mem_range_of_mem_Ioo)
 
 universe u
 

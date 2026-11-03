@@ -1,17 +1,20 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.ShrinkingLemma
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import DifferentialGeometry.Topology.Covering.CoveringMap
-import DifferentialGeometry.Topology.Covering.FundamentalGroup.Countability
-import DifferentialGeometry.Topology.FundamentalGroup.Countability
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.ShrinkingLemma
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import DifferentialGeometry.Topology.Covering.FundamentalGroup.Countability
+public import DifferentialGeometry.Topology.Covering.UniversalCover
+
+@[expose] public section
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold

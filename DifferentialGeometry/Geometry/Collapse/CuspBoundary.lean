@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Collapse.Parameters
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Collapse.Parameters
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

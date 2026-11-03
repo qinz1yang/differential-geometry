@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.LocalAddition.Basic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.LocalAddition.Basic
+
+@[expose] public section
 
 noncomputable section
 

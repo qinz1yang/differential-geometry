@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
-import DifferentialGeometry.Topology.Attachment.ClosedCoverGluing
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
+public import DifferentialGeometry.Topology.Attachment.ClosedCoverGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,11 +18,11 @@ variable {M Q D N Y : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] [TopologicalSpace Y]
   (E : CutCapTopology M Q D N)
 
-private abbrev DiscardedPieces :=
+abbrev DiscardedPieces :=
   {x : E.tubes.core // x ∉ E.retainedCore} ⊕
     (Σ _b : {b : E.tubes.Boundary // E.capDiscarded b}, ThreeBall)
 
-private def discardedPieceMap : C(E.DiscardedPieces, D) :=
+def discardedPieceMap : C(E.DiscardedPieces, D) :=
   ⟨Sum.elim E.discardedCoreInclusion (fun p => E.discardedCap p.1.1 p.1.2 p.2),
     E.discardedCoreInclusion.continuous.sumElim
       (continuous_sigma fun b => (E.discardedCap b.1 b.2).continuous)⟩
@@ -34,7 +38,7 @@ private theorem discardedPieceMap_surjective : Surjective E.discardedPieceMap :=
   · obtain ⟨b, x, rfl⟩ := mem_iUnion.mp hd
     exact ⟨Sum.inr ⟨b, x⟩, rfl⟩
 
-private theorem discardedPieceMap_isQuotientMap [CompactSpace {x : E.tubes.core // x ∉ E.retainedCore}] [T2Space D] :
+theorem discardedPieceMap_isQuotientMap [CompactSpace {x : E.tubes.core // x ∉ E.retainedCore}] [T2Space D] :
     _root_.Topology.IsQuotientMap E.discardedPieceMap := by
   exact E.discardedPieceMap.continuous.isClosedMap.isQuotientMap
     E.discardedPieceMap.continuous E.discardedPieceMap_surjective
@@ -56,7 +60,7 @@ variable (fCore : C({x : E.tubes.core // x ∉ E.retainedCore}, Y))
       ⟨E.tubes.coreBoundarySphere b.1 (E.capping.attaching b.1 y),
         E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
 
-private def discardedPieceFunction : C(E.DiscardedPieces, Y) :=
+def discardedPieceFunction : C(E.DiscardedPieces, Y) :=
   ⟨Sum.elim fCore (fun p => fCap p.1 p.2),
     fCore.continuous.sumElim (continuous_sigma fun b => (fCap b).continuous)⟩
 
@@ -81,7 +85,7 @@ private theorem discardedCore_cap_compatible
   rw [hx]
   exact (hboundary b z).symm
 
-private theorem discardedPieceFunction_factorsThrough :
+theorem discardedPieceFunction_factorsThrough :
     FactorsThrough (E.discardedPieceFunction fCore fCap) E.discardedPieceMap := by
   rintro (x | ⟨b, x⟩) (y | ⟨c, y⟩) hxy
   · exact congrArg fCore (E.discardedCoreInclusion_isEmbedding.injective hxy)

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.CutoffPerturbation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.CutoffPerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

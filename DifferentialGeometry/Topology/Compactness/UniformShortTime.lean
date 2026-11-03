@@ -1,8 +1,12 @@
-import Mathlib.Basic.ENNReal.Basic
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.Basic.ENNReal.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
 
 open Filter Set Topology
 open scoped ENNReal

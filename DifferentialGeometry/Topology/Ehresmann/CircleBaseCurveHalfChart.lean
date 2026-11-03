@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.CircleBaseHalfChart
-import DifferentialGeometry.Topology.Ehresmann.CircleBaseLabels
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.CircleBaseHalfChart
+public import DifferentialGeometry.Topology.Ehresmann.CircleBaseLabels
+
+@[expose] public section
 
 set_option autoImplicit false
 

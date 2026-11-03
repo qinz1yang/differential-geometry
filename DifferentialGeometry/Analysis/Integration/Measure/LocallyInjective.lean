@@ -1,7 +1,11 @@
-import Mathlib.Topology.SeparatedMap
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+module
+
+public import Mathlib.Topology.SeparatedMap
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+@[expose] public section
 
 open Set Function
 open scoped Topology

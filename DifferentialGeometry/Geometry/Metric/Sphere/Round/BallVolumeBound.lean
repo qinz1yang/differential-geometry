@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+module
+
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +30,7 @@ end MatrixDet
 
 variable {n : ℕ}
 
-private instance ballVolumeBoundFact (n : ℕ) :
+instance ballVolumeBoundFact (n : ℕ) :
     Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
   ⟨by rw [finrank_euclideanSpace_fin]⟩
 

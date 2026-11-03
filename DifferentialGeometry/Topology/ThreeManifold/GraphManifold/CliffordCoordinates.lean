@@ -1,11 +1,19 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Clifford
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Clifford
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

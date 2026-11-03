@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointBandBinding
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FlowBandTopology
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointBandBinding
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FlowBandTopology
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
+
+@[expose] public section
 
 set_option autoImplicit false
 

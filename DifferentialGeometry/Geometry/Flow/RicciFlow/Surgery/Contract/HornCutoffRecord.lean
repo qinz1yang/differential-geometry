@@ -1,15 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCorePresentationExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckIsometries
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRecentering
-import DifferentialGeometry.Topology.Manifold.WorldBridges
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCorePresentationExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckIsometries
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRecentering
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebit
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -63,11 +71,9 @@ private theorem boundary_label_from_heq
   have hh : b.val = (eB b).val := eq_of_heq (he b)
   exact ⟨congrArg Prod.fst hh.symm, congrArg Prod.snd hh.symm⟩
 
-open private tube_system_eq_of_trace_heq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebit
+open DifferentialGeometry.RicciFlow.Surgery.Topology (tube_system_eq_of_trace_heq)
 
-open private retained_image_eq_of_trace_heq retained_image_of_buffered_finite_caps
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
+open DifferentialGeometry.RicciFlow.Surgery.Topology (retained_image_eq_of_trace_heq retained_image_of_buffered_finite_caps)
 
 private structure PreparedCutoffEventGeometry
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -414,8 +420,7 @@ private theorem exists_preparedCutoffEventGeometry_of_static_family
   · intro b z
     exact (hlabel b).2 ▸ (hfields b).2.2.2.2.1 z
 
-open private terminal_data_transport
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_data_transport)
 
 private theorem exists_preparedCutoffEventGeometry_of_static_family_terminal
     (p : CutoffParameters) {r : ℝ} {k : ℕ} :
@@ -703,8 +708,7 @@ universe u
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
-open private terminal_data_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_data_transport)
 
 universe v
 
@@ -751,9 +755,8 @@ private theorem exists_scalar_upper_bound_on_cores
   intro c hc x hx
   exact (hC (mem_image_of_mem _ (mem_iUnion₂.mpr ⟨c, hc, hx⟩))).trans (le_max_left _ _)
 
-open private exists_finite_first_hit_oriented_horn_neck_data from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
-open private exists_precision_order_compatible precision_order_compatible_of_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_finite_first_hit_oriented_horn_neck_data)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_precision_order_compatible precision_order_compatible_of_le)
 
 private theorem range_oldOutput_eq_of_buffered_trace_stage
     (P : OrientedThreeStage.{u})
@@ -2440,7 +2443,7 @@ section
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance HornCutoffRecord.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen_3 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

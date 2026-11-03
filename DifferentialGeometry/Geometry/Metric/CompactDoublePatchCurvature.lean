@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CompactDoubleCurvature
-import DifferentialGeometry.Geometry.Metric.CompactDoublePatch
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CompactDoubleCurvature
+public import DifferentialGeometry.Geometry.Metric.CompactDoublePatch
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,38 +12,38 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev CompactDoublePatchCurvature.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CompactDoublePatchCurvature.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev CompactDoublePatchCurvature.S3 := Metric.sphere (0 : CompactDoublePatchCurvature.E4) 1
+private local instance : Fact (Module.finrank ℝ CompactDoublePatchCurvature.E4 = 3 + 1) := ⟨by simp⟩
 
-theorem normSq_iterCov_compactDoublePatchedMetric_capMap (north : S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (g : SmoothRiemannianMetric (𝓡 3) E3)
-    (hend : ∀ x : E3, R - 1 ≤ ‖x‖ → ∀ v w : E3, g.inner x v w = metric.inner x v w)
-    (k : ℕ) (x : E3) (hx : x ∈ Metric.ball 0 (R + 1)) :
+theorem normSq_iterCov_compactDoublePatchedMetric_capMap (north : CompactDoublePatchCurvature.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (g : SmoothRiemannianMetric (𝓡 3) CompactDoublePatchCurvature.E3)
+    (hend : ∀ x : CompactDoublePatchCurvature.E3, R - 1 ≤ ‖x‖ → ∀ v w : CompactDoublePatchCurvature.E3, g.inner x v w = metric.inner x v w)
+    (k : ℕ) (x : CompactDoublePatchCurvature.E3) (hx : x ∈ Metric.ball 0 (R + 1)) :
     normSq0S (compactDoublePatchedMetric north R hR g hend) (compactDoubleCapMap north R x)
       (4 + k) (iterCov (compactDoublePatchedMetric north R hR g hend) 4
         (metricRm04 (compactDoublePatchedMetric north R hR g hend)) k (compactDoubleCapMap north R x)) =
       normSq0S g x (4 + k) (iterCov g 4 (metricRm04 g) k x) := by
-  let U : TopologicalSpace.Opens E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
+  let U : TopologicalSpace.Opens CompactDoublePatchCurvature.E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
   exact (normSq_iterCov_metricRm04_of_metric_isometry_on_open g
     (compactDoublePatchedMetric north R hR g hend) U (compactDoubleCapMap north R)
     (contMDiff_compactDoubleCapMap north R).contMDiffOn
     (fun y hy v w => (compactDoublePatchedMetric_cap_pullback north R hR g hend y hy v w).symm)
     k ⟨x, hx⟩).symm
 
-theorem normSq_iterCov_compactDoublePatchedMetric_exterior (north : S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (g : SmoothRiemannianMetric (𝓡 3) E3)
-    (hend : ∀ x : E3, R - 1 ≤ ‖x‖ → ∀ v w : E3, g.inner x v w = metric.inner x v w)
-    (k : ℕ) (p : S3) (hp : p ∉ compactDoubleCapMap north R '' Metric.closedBall 0 (R - 1)) :
+theorem normSq_iterCov_compactDoublePatchedMetric_exterior (north : CompactDoublePatchCurvature.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (g : SmoothRiemannianMetric (𝓡 3) CompactDoublePatchCurvature.E3)
+    (hend : ∀ x : CompactDoublePatchCurvature.E3, R - 1 ≤ ‖x‖ → ∀ v w : CompactDoublePatchCurvature.E3, g.inner x v w = metric.inner x v w)
+    (k : ℕ) (p : CompactDoublePatchCurvature.S3) (hp : p ∉ compactDoubleCapMap north R '' Metric.closedBall 0 (R - 1)) :
     normSq0S (compactDoublePatchedMetric north R hR g hend) p (4 + k)
       (iterCov (compactDoublePatchedMetric north R hR g hend) 4
         (metricRm04 (compactDoublePatchedMetric north R hR g hend)) k p) =
       normSq0S (compactDoubleMetric north R hR) p (4 + k)
         (iterCov (compactDoubleMetric north R hR) 4 (metricRm04 (compactDoubleMetric north R hR)) k p) := by
-  let U : TopologicalSpace.Opens S3 :=
+  let U : TopologicalSpace.Opens CompactDoublePatchCurvature.S3 :=
     ⟨(compactDoubleCapMap north R '' Metric.closedBall 0 (R - 1))ᶜ,
-      ((isCompact_closedBall (0 : E3) (R - 1)).image
+      ((isCompact_closedBall (0 : CompactDoublePatchCurvature.E3) (R - 1)).image
         (contMDiff_compactDoubleCapMap north R).continuous).isClosed.isOpen_compl⟩
   exact normSq_iterCov_metricRm04_of_metric_isometry_on_open
     (compactDoublePatchedMetric north R hR g hend) (compactDoubleMetric north R hR)
@@ -51,12 +55,12 @@ theorem normSq_iterCov_compactDoublePatchedMetric_exterior (north : S3) (R : ℝ
 
 theorem exists_uniform_bounds_iterCov_compactDoublePatchedMetric (A : ℕ → ℝ) :
     ∃ B : ℕ → ℝ, (∀ k, 0 < B k) ∧
-      ∀ (north : S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R)
-        (g : SmoothRiemannianMetric (𝓡 3) E3)
-        (hend : ∀ x : E3, R - 1 ≤ ‖x‖ → ∀ v w : E3, g.inner x v w = metric.inner x v w),
-        (∀ k : ℕ, ∀ x : E3,
+      ∀ (north : CompactDoublePatchCurvature.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R)
+        (g : SmoothRiemannianMetric (𝓡 3) CompactDoublePatchCurvature.E3)
+        (hend : ∀ x : CompactDoublePatchCurvature.E3, R - 1 ≤ ‖x‖ → ∀ v w : CompactDoublePatchCurvature.E3, g.inner x v w = metric.inner x v w),
+        (∀ k : ℕ, ∀ x : CompactDoublePatchCurvature.E3,
           Real.sqrt (normSq0S g x (4 + k) (iterCov g 4 (metricRm04 g) k x)) ≤ A k) →
-        ∀ k : ℕ, ∀ p : S3,
+        ∀ k : ℕ, ∀ p : CompactDoublePatchCurvature.S3,
           Real.sqrt (normSq0S (compactDoublePatchedMetric north R hR g hend) p (4 + k)
             (iterCov (compactDoublePatchedMetric north R hR g hend) 4
               (metricRm04 (compactDoublePatchedMetric north R hR g hend)) k p)) ≤ B k := by

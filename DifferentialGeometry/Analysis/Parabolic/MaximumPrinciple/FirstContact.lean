@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Operator.Family.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

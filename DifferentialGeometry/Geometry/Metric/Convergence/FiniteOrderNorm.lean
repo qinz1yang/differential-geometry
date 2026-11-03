@@ -1,6 +1,10 @@
-import Mathlib.Basic.ENNReal.BigOperators
-import Mathlib.Data.Nat.Factorial.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+module
+
+public import Mathlib.Basic.ENNReal.BigOperators
+public import Mathlib.Data.Nat.Factorial.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +17,7 @@ open scoped Manifold ContDiff ENNReal BigOperators
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance instCompleteSpaceFiniteOrderNorm : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]

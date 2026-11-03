@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.SmoothCoefficientFormula
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.RiemannianNormCoordinateBound
-import DifferentialGeometry.Analysis.Elliptic.BoundedCoefficientEstimate
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.SmoothCoefficientFormula
+public import DifferentialGeometry.Analysis.Elliptic.BoundedCoefficientEstimate
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.UniformChartCoefficients
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

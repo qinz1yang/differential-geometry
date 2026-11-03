@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
-import DifferentialGeometry.Analysis.Calculus.ApproximateIsometry
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
+public import DifferentialGeometry.Analysis.Calculus.ApproximateIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

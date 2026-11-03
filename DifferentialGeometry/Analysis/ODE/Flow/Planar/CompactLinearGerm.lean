@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology

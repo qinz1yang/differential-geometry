@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.FinInterval
 

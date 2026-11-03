@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowBridge
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowBridge
+public import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

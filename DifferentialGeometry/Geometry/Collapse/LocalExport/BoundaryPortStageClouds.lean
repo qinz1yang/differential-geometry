@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloudRadius
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPlaneCoherence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloudRadius
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPlaneCoherence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
+
+@[expose] public section
 
 set_option autoImplicit false
 

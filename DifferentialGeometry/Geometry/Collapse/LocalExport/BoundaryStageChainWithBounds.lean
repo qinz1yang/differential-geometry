@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoiceValidity
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryOriginalDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageSlotOutput
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChain
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoiceValidity
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryOriginalDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageSlotOutput
+
+@[expose] public section
 
 set_option autoImplicit false
 

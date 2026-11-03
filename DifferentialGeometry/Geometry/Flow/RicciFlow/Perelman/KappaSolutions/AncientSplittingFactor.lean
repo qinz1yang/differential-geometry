@@ -1,12 +1,13 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Homotopy.Contractible
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TerminalScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitting.Basic
-import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Topology.Covering.SimplyConnectedProduct
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TerminalScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitting.Basic
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
+public import DifferentialGeometry.Topology.Covering.SimplyConnectedProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

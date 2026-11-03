@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinSequence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinSequence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,12 +25,12 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev GalerkinTimeL2.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 private lemma norm_smoothToH1ComplDirichlet_sq
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (GalerkinTimeL2.I_half n) M}
     (u : SmoothScalarDirichlet q) :
     ‖smoothToH1ComplDirichlet q u‖ ^ 2 =
       dirichletMass q u u + dirichletEnergy q u u := by
@@ -36,7 +40,7 @@ private lemma norm_smoothToH1ComplDirichlet_sq
   rfl
 
 private lemma trajectory_continuousOn
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (GalerkinTimeL2.I_half n) M}
     {T : ℝ} {s : Finset (SmoothDirichletBasisIndex q)}
     {γ : ℝ → EuclideanSpace ℝ s}
     (hγ : ContinuousOn γ (Icc (0 : ℝ) T)) :
@@ -48,25 +52,25 @@ private lemma trajectory_continuousOn
     (hJ.comp_continuousOn hγ)
 
 private lemma exists_timeL2_trajectory_of_bounds
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (GalerkinTimeL2.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := GalerkinTimeL2.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := GalerkinTimeL2.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     {s : Finset (SmoothDirichletBasisIndex q)}
     {γ : ℝ → EuclideanSpace ℝ s}
     (hγ : ContinuousOn γ (Icc (0 : ℝ) T))
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (GalerkinTimeL2.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
           (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     {Cv : ℝ≥0∞} (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-          Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q ∧
-        riemannianVolumeMeasure (I := I_half n) (M := M) q ≤
-          Cv • riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t))
+      riemannianVolumeMeasure (I := GalerkinTimeL2.I_half n) (M := M) (G.metric t) ≤
+          Cv • riemannianVolumeMeasure (I := GalerkinTimeL2.I_half n) (M := M) q ∧
+        riemannianVolumeMeasure (I := GalerkinTimeL2.I_half n) (M := M) q ≤
+          Cv • riemannianVolumeMeasure (I := GalerkinTimeL2.I_half n) (M := M) (G.metric t))
     {A B : ℝ}
     (hmass : ∀ t ∈ Icc (0 : ℝ) T,
       dirichletMass (G.metric t)
@@ -186,27 +190,27 @@ private lemma exists_timeL2_trajectory_of_bounds
   exact hbound
 
 theorem exists_uniform_dirichletGalerkin_timeL2_sequence
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (GalerkinTimeL2.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := GalerkinTimeL2.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := GalerkinTimeL2.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮GalerkinTimeL2.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (GalerkinTimeL2.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (GalerkinTimeL2.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := GalerkinTimeL2.I_half n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)),
+      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := GalerkinTimeL2.I_half n) (M := M) q)),
     ∃ γ : (m : ℕ) → ℝ →
         EuclideanSpace ℝ (smoothDirichletBasisFinset q m),
       ∃ U : ℕ → DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeL2
@@ -234,7 +238,7 @@ theorem exists_uniform_dirichletGalerkin_timeL2_sequence
     exists_metric_equivalence_bound_on_icc_of_metricFamilySmoothOn
       G.metric hG (fun _ ht => D.regular_subset (hreg ht)) q
   obtain ⟨Cv, hCv0, hCvtop, hvol⟩ := volume_uniform_equiv
-    (I := I_half n) (M := M) q G.metric isCompact_Icc
+    (I := GalerkinTimeL2.I_half n) (M := M) q G.metric isCompact_Icc
     (fun x₀ i j => hG.chartGramMatrix_continuousOn hreg x₀ i j)
   let K := max (Bx + (1 / 2) * Bv) 0
   let F := 1 + K * T * Real.exp (K * T)
@@ -312,26 +316,26 @@ theorem exists_uniform_dirichletGalerkin_timeL2_sequence
   exact ⟨(hγ m).1, (hγ m).2.1, (hγ m).2.2.1, (hU m).1, (hU m).2⟩
 
 theorem exists_dirichletGalerkin_timeL2_sequence
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (GalerkinTimeL2.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := GalerkinTimeL2.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := GalerkinTimeL2.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮GalerkinTimeL2.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (GalerkinTimeL2.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (GalerkinTimeL2.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := GalerkinTimeL2.I_half n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t)
-    (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+    (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := GalerkinTimeL2.I_half n) (M := M) q)) :
     ∃ γ : (m : ℕ) → ℝ →
         EuclideanSpace ℝ (smoothDirichletBasisFinset q m),
       ∃ U : ℕ → DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeL2

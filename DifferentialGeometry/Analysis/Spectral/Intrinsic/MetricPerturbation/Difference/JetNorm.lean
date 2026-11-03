@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.TensorFields
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
-import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
-import DifferentialGeometry.Topology.VectorBundle.Riemannian.NormContinuity
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.TensorFields
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
+public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+public import DifferentialGeometry.Topology.VectorBundle.Riemannian.NormContinuity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -78,7 +82,7 @@ attribute [local instance]
   pointwiseTensorRSTotalSpaceTopology
   pointwiseTensorRSFiberBundle
 
-private local instance metricDifferenceJetNormTensorRSNormedAddCommGroup
+local instance metricDifferenceJetNormTensorRSNormedAddCommGroup
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y)] (x : M) :
     NormedAddCommGroup (TensorRSSpace r s I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal

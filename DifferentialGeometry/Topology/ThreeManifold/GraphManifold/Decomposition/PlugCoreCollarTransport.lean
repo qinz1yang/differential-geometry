@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCollarReversalTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCollarReversalTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -45,7 +49,7 @@ local instance plugCoreCutNonempty (i : Fin 2) : Nonempty (Cᵢ i).Carrier :=
 local instance plugCoreCapNonempty (i : Fin 2) : Nonempty (Sᵢ i).Carrier :=
   ((D₁).connected i).toNonempty
 
-private def plugCoreAmbient (i : Fin 2) :
+def plugCoreAmbient (i : Fin 2) :
     PartialDiffeomorph (boundedPlugCutCarrier d hs).model (B₀).sphereCapCarrier.model
       (boundedPlugCutCarrier d hs).Carrier (B₀).sphereCapCarrier.Carrier ∞ :=
   (B₀).sphereCapCoreOpenDiffeomorph (B₀).exists_sphereCapQuotientAtlas.choose_spec.2
@@ -61,7 +65,7 @@ private theorem plugCoreAmbient_apply (i : Fin 2) (x : (boundedPlugCutCarrier d 
     E.plugCoreAmbient h d hs hI hc hn hρ hρ1 havρ i x = (B₀).sphereCapCore x :=
   (B₀).sphereCapCoreOpenDiffeomorph_apply _ _ hx
 
-private def plugCoreComponentAmbient (i : Fin 2) :
+def plugCoreComponentAmbient (i : Fin 2) :
     PartialDiffeomorph (Cᵢ i).model (B₀).sphereCapCarrier.model
       (Cᵢ i).Carrier (B₀).sphereCapCarrier.Carrier ∞ :=
   (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph

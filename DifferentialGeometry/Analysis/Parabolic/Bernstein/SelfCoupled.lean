@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryTransition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryTransition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
+public import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
+
+@[expose] public section
 
 noncomputable section
 

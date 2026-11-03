@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHamiltonIvey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHamiltonIvey
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
+
+@[expose] public section
 
 set_option autoImplicit false
 

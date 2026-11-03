@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
-import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+@[expose] public section
 
 noncomputable section
 

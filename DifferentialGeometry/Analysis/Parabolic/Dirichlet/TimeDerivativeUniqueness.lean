@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
+
+@[expose] public section
 
 noncomputable section
 

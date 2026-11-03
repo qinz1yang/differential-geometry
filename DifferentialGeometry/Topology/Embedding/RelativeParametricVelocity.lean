@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Topology.Embedding.RelativeExtension
-import DifferentialGeometry.Topology.Embedding.SmoothParametricGraph
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Topology.Embedding.RelativeExtension
+public import DifferentialGeometry.Topology.Embedding.SmoothParametricGraph
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

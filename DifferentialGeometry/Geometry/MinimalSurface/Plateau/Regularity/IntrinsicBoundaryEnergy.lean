@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicBoundaryCap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicBoundaryCap
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
+
+@[expose] public section
 
 section
 

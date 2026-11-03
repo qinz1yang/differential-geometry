@@ -1,6 +1,10 @@
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set Filter
 

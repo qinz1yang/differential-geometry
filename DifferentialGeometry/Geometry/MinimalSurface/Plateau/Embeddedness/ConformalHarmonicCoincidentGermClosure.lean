@@ -1,10 +1,14 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CollisionNodalArcs
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.Maps.CollisionPairs
-import DifferentialGeometry.Analysis.Calculus.Inverse.GermClosure
-import DifferentialGeometry.Analysis.Elliptic.Planar.ZeroGerm
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CollisionNodalArcs
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Topology.Maps.CollisionPairs
+public import DifferentialGeometry.Analysis.Calculus.Inverse.GermClosure
+public import DifferentialGeometry.Analysis.Elliptic.Planar.ZeroGerm
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

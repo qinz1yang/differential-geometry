@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CorayGradient
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CorayGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ForwardDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompactLensAngle
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ForwardDistance
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompactLensAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

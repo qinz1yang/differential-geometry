@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEJA
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -267,13 +271,14 @@ theorem coordinates (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj
   obtain ⟨H₁, hH₁, k₁⟩ := C.toChain.circle_derivative
   obtain ⟨H₂, hH₂, k₂⟩ := C.toChain.slim_derivative
   have hc := C.c_two_lt
-  obtain ⟨-, hΔ, -⟩ := C.toChain.std
   refine ⟨max H₁ H₂, max_lt (hH₁.trans hc) (hH₂.trans hc), fun i p hpi hη => ⟨
     (C.toChain.circle_coordinate hc i hpi hη).1, fun W => ?_⟩,
     fun i p hpi hη => ⟨C.toChain.slim_axis_value hc i hpi hη, fun W => ?_⟩⟩
   · refine (k₁ i p hpi (by linarith) W).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
-  · refine (k₂ i p hpi (by linarith) W).trans ?_
+  · have hηnonneg := abs_nonneg
+      ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)
+    refine (k₂ i p hpi (by linarith) W).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.sqrt_nonneg _)
 
 end StageChainWithAdjustmentBound

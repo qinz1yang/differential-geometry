@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
-import DifferentialGeometry.Topology.Diffeomorph.Flow
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+
+@[expose] public section
 
 set_option autoImplicit false
 

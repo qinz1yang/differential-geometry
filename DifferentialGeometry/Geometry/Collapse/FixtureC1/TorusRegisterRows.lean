@@ -1,10 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.ChainCentreRecords
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
-import DifferentialGeometry.Geometry.Fibration.StageChainRealization
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
-import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.ChainCentreRecords
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
+public import DifferentialGeometry.Geometry.Fibration.StageChainRealization
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
+public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+
+@[expose] public section
 
 set_option autoImplicit false
 

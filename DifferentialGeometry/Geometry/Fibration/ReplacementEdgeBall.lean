@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
+
+@[expose] public section
 
 set_option autoImplicit false
 

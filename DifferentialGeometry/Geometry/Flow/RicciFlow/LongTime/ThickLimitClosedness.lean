@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitComposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitDiagonal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitExtraction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitComposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitDiagonal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitExtraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

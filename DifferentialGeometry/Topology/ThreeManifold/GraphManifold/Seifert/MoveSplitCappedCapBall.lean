@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
-import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
-import DifferentialGeometry.Topology.ThreeManifold.RadialTube
-import DifferentialGeometry.Topology.Ball.Preservation
+module
+
+public import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
+public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
+public import DifferentialGeometry.Topology.ThreeManifold.RadialTube
+public import DifferentialGeometry.Topology.Ball.Preservation
+import all DifferentialGeometry.Topology.ThreeManifold.RadialTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.Attachment.Basic
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.Attachment.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

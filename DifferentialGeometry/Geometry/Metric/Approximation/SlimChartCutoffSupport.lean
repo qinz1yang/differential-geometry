@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

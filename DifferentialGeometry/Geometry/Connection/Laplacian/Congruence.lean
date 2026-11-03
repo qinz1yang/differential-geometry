@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+
+@[expose] public section
 
 noncomputable section
 

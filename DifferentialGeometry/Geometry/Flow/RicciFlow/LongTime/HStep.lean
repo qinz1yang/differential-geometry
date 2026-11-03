@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DefectJetTower
-import DifferentialGeometry.Geometry.Comparison.LandauStep
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DefectJetTower
+public import DifferentialGeometry.Geometry.Comparison.LandauStep
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
+public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Topology

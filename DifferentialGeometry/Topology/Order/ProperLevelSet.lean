@@ -1,6 +1,10 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

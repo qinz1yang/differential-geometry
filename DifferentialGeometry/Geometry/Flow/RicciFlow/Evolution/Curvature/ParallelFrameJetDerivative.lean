@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.MvPolynomial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
-import DifferentialGeometry.Topology.Manifold.PrescribedDifferential
+module
+
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+public import DifferentialGeometry.Topology.Manifold.PrescribedDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 

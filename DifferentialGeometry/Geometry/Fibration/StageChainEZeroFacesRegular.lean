@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ParamDiffeomorphism
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ParamDiffeomorphism
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
+
+@[expose] public section
 
 set_option autoImplicit false
 

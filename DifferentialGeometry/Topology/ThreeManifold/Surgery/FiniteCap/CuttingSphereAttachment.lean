@@ -1,18 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev CuttingSphereAttachment.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CuttingSphereAttachment.S2 := Metric.sphere (0 : CuttingSphereAttachment.E3) 1
 
 def cuttingSign (b : Bool) : ℝ := if b then 1 else -1
 
 theorem cuttingSign_sq (b : Bool) : cuttingSign b ^ 2 = 1 := by cases b <;> norm_num [cuttingSign]
 
-abbrev CuttingSpheres (ι : Type*) := Σ _b : ι × Bool, S2
+abbrev CuttingSpheres (ι : Type*) := Σ _b : ι × Bool, CuttingSphereAttachment.S2
 
 variable {ι M : Type*} {precision : ι → ℝ}
 
@@ -90,7 +94,7 @@ theorem continuous_cuttingSphereMap (hδ : ∀ i, 0 < precision i)
     Continuous (cuttingSphereMap hδ f) := by
   apply continuous_sigma
   intro b
-  change Continuous (fun y : S2 => f b.1
+  change Continuous (fun y : CuttingSphereAttachment.S2 => f b.1
     ⟨(y, cuttingSign b.2), offset_mem_bufferedCylinder (hδ b.1) (cuttingSign_sq b.2) y⟩)
   apply (hf b.1).comp
   apply Continuous.subtype_mk

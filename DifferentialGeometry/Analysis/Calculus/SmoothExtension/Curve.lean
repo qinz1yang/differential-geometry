@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+
+@[expose] public section
 
 open Filter Set
 open scoped ContDiff Manifold Topology

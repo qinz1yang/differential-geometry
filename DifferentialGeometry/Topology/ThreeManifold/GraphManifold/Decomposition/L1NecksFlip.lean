@@ -1,5 +1,48 @@
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckDeterminant
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckDeterminant
+public import Mathlib.RingTheory.Etale.Weakly
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Etale.Weakly
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -42,12 +85,17 @@ variable {W : CompactCarrier.{u}}
     (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
   (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
 
-theorem flipNeck_apply (q : EuclideanSpace ℝ (Fin 2) × ℝ) : flipNeck N F q = N (F q.1, q.2) :=
+theorem flipNeck_apply (q : EuclideanSpace ℝ (Fin 2) × ℝ) : flipNeck N F q = N (F q.1, q.2) := by
+  rw [flipNeck]
+  rw [PartialDiffeomorph.trans_toPartialEquiv]
+  rw [OpenPartialHomeomorph.trans_toPartialEquiv]
+  rw [PartialEquiv.coe_trans]
   rfl
 
 theorem flipNeck_eq_comp : (flipNeck N F : EuclideanSpace ℝ (Fin 2) × ℝ → W.Carrier) =
-    N ∘ neckFlipEquiv F :=
-  rfl
+    N ∘ neckFlipEquiv F := by
+  funext q
+  rw [flipNeck_apply, Function.comp_apply, neckFlipEquiv_apply]
 
 theorem mem_neckDomain_flip_iff {ε' : ℝ} {q : EuclideanSpace ℝ (Fin 2) × ℝ} :
     (F q.1, q.2) ∈ neckDomain ε' ↔ q ∈ neckDomain ε' := by

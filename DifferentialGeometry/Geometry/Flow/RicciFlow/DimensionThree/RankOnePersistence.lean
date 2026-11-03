@@ -1,21 +1,20 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductCompactness
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
-import DifferentialGeometry.Geometry.Curvature.SurfaceProductBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.FlatPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ProductRankPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.ProductIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestriction
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.Order.IntervalContinuation
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductCompactness
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
+public import DifferentialGeometry.Geometry.Curvature.SurfaceProductBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.FlatPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ProductRankPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
+public import DifferentialGeometry.Topology.Order.IntervalContinuation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
-import DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates.Target
-import DifferentialGeometry.Analysis.Calculus.Inverse.PartialDerivative
+module
+
+public import DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates.Target
+public import DifferentialGeometry.Analysis.Calculus.Inverse.PartialDerivative
+import all DifferentialGeometry.Geometry.Exponential.LocalAddition.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

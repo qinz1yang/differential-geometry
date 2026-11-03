@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteCoverGroups
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteCoverGroups
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -1,13 +1,17 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Basic.Real.Sign
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CompactLimit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Comparison
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureSign
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartData
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CompactLimit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Comparison
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureSign
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartData
+
+@[expose] public section
 
 set_option autoImplicit false
 

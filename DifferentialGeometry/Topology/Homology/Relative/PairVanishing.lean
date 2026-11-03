@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Naturality
-import DifferentialGeometry.Topology.Morse.Strip.Defs
+module
+
+public import DifferentialGeometry.Topology.Homology.Naturality
+public import DifferentialGeometry.Topology.Morse.Strip.Defs
+
+@[expose] public section
 
 open CategoryTheory Limits
 open scoped ContinuousMap

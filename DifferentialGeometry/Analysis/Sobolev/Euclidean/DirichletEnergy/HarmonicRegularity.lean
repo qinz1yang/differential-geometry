@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
+
+@[expose] public section
 
 noncomputable section
 

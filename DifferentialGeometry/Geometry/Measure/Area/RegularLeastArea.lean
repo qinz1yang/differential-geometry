@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComponent
-import DifferentialGeometry.Topology.LoopSpace.RegularContractible
-import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComponent
+public import DifferentialGeometry.Topology.LoopSpace.RegularContractible
+public import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
+
+@[expose] public section
 
 noncomputable section
 

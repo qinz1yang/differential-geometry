@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+
+@[expose] public section
 
 set_option autoImplicit false
 

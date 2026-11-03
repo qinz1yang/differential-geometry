@@ -1,12 +1,12 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Embedding.Graph
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold

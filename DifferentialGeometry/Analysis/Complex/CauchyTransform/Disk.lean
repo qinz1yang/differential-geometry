@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.ContinuousMap.Compact
-import DifferentialGeometry.Analysis.Integration.PolarDisk
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Analysis.Integration.PolarDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -191,7 +195,7 @@ private theorem cauchy_integrand_integrable {a : ℂ} {R : ℝ} (hR : 0 < R)
       rw [norm_smul, norm_inv]
       exact mul_le_mul_of_nonneg_left (f.norm_coe_le_norm w) (by positivity)
 
-private def cauchyIntegral {a : ℂ} {R : ℝ}
+def cauchyIntegral {a : ℂ} {R : ℝ}
     (f : C(closedBall a R, F)) (z : closedBall a R) : F :=
   (Real.pi : ℂ)⁻¹ • ∫ w : closedBall a R, ((z : ℂ) - (w : ℂ))⁻¹ • f w
     ∂(volume.comap ((↑) : closedBall a R → ℂ))
@@ -286,7 +290,7 @@ private theorem norm_cauchyIntegral_sub_le {a : ℂ} {R : ℝ} (hR : 0 < R)
             Real.sqrt ‖(z : ℂ) - (z' : ℂ)‖ := by field_simp
         _ = _ := by rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]; ring
 
-private theorem continuous_cauchyIntegral {a : ℂ} {R : ℝ} (hR : 0 < R)
+theorem continuous_cauchyIntegral {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : C(closedBall a R, F)) : Continuous (cauchyIntegral f) := by
   apply continuous_iff_continuousAt.mpr
   intro z
@@ -298,7 +302,7 @@ private theorem continuous_cauchyIntegral {a : ℂ} {R : ℝ} (hR : 0 < R)
       ((continuous_subtype_val.sub continuous_const).norm))
   simpa using hc.tendsto z
 
-private def cauchyLinearMap (a : ℂ) (R : ℝ) (hR : 0 < R) :
+def cauchyLinearMap (a : ℂ) (R : ℝ) (hR : 0 < R) :
     C(closedBall a R, F) →ₗ[ℂ] C(closedBall a R, F) where
   toFun f := ⟨cauchyIntegral f, continuous_cauchyIntegral hR f⟩
   map_add' f g := by
@@ -316,7 +320,7 @@ private def cauchyLinearMap (a : ℂ) (R : ℝ) (hR : 0 < R) :
       funext fun w => smul_comm _ _ _
     rw [he, integral_smul, smul_comm]
 
-private theorem norm_cauchyLinearMap_le (a : ℂ) (R : ℝ) (hR : 0 < R)
+theorem norm_cauchyLinearMap_le (a : ℂ) (R : ℝ) (hR : 0 < R)
     (f : C(closedBall a R, F)) :
     ‖cauchyLinearMap a R hR f‖ ≤ (4 * R) * ‖f‖ := by
   apply (ContinuousMap.norm_le _ (by positivity)).mpr

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.RadialIntegralParameter
-import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+module
+
+public import DifferentialGeometry.Analysis.Integration.RadialIntegralParameter
+public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,11 +1,15 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Analysis.Normed.Group.Continuity
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
-import DifferentialGeometry.Analysis.Calculus.IntermediateValue
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
+public import DifferentialGeometry.Analysis.Calculus.IntermediateValue
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

@@ -1,9 +1,14 @@
-import Mathlib.Analysis.Normed.Group.AddCircle
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
-import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
+module
 
-set_option autoImplicit false
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
+public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+
+@[expose] public section
 
 noncomputable section
 

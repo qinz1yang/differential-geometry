@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Thurston.ScrewLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ScrewLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+public import DifferentialGeometry.Analysis.Complex.LocalPower
+
+@[expose] public section
 
 set_option autoImplicit false
 

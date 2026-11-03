@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 

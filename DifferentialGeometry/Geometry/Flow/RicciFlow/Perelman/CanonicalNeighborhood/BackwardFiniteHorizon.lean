@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactScalarMinimum
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactScalarMinimum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

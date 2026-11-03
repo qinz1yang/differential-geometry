@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskBundleTorus
-import DifferentialGeometry.Topology.Manifold.DiskSmaleApplications
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskBundleTorus
+public import DifferentialGeometry.Topology.Manifold.DiskSmaleApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

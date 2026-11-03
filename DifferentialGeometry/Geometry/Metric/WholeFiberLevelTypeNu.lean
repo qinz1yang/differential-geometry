@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.WholeFiberLevelType
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Metric.WholeFiberLevelType
+
+@[expose] public section
 
 set_option autoImplicit false
 

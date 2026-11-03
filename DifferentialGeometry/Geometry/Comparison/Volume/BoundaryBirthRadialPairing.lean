@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePerpendicular
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Geometry.Geodesic.Jacobi.Naturality
-import DifferentialGeometry.Geometry.Geodesic.Jacobi.RadialPairing
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePerpendicular
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+
+@[expose] public section
 
 set_option autoImplicit false
 

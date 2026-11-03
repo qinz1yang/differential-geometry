@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import Mathlib.Topology.MetricSpace.Contracting
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import Mathlib.Topology.MetricSpace.Contracting
+
+@[expose] public section
 
 noncomputable section
 

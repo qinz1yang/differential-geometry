@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
+
+@[expose] public section
 
 set_option autoImplicit false
 

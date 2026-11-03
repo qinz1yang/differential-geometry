@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +26,7 @@ variable {E F H H' M N : Type*}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance LocalIsometry.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 private local instance (U : Opens N) : MeasurableSpace U := borel U
 private local instance (U : Opens N) : BorelSpace U := ⟨rfl⟩

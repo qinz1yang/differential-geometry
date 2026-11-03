@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalJordan
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PlanarJordan.ArcDiskNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalJordan
+public import DifferentialGeometry.Topology.PlanarJordan.ArcDiskNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

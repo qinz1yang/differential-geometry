@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelBall
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelSphere
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelBall
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

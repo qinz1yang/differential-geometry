@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 

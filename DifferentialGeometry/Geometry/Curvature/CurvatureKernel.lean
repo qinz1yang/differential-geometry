@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.NormComparison
-import DifferentialGeometry.Geometry.Curvature.Curve
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.NormComparison
+public import DifferentialGeometry.Geometry.Curvature.Curve
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.BoundaryGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PresentationUniverseLift
+module
+
+public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PresentationUniverseLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

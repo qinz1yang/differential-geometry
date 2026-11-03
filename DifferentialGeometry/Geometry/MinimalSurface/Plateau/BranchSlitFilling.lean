@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
-import DifferentialGeometry.Topology.Planar.SlitRegluing
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
+public import DifferentialGeometry.Topology.Planar.SlitRegluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

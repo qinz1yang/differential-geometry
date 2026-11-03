@@ -1,9 +1,13 @@
-import Mathlib.Dynamics.OmegaLimit
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteTranslation
+module
+
+public import Mathlib.Dynamics.OmegaLimit
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
+public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteTranslation
+
+@[expose] public section
 
 set_option autoImplicit false
 

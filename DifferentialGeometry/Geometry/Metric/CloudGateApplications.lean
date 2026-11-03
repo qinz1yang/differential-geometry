@@ -1,9 +1,13 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

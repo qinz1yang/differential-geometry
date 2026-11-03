@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.JetBounds
-import DifferentialGeometry.Analysis.InnerProductSpace.PairedNormBound
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.JetBounds
+public import DifferentialGeometry.Analysis.InnerProductSpace.PairedNormBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

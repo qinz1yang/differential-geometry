@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval
-import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
-import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval
+public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
+public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex
+
+@[expose] public section
 
 open Set
 

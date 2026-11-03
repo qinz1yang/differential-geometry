@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
+
+@[expose] public section
 
 open Set Topology
 

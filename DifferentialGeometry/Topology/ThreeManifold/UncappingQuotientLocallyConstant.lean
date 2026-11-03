@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
+
+@[expose] public section
 
 noncomputable section
 

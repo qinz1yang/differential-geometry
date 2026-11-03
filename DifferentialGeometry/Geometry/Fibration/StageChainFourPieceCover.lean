@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatioApplications
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatioApplications
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
+
+@[expose] public section
 
 set_option autoImplicit false
 

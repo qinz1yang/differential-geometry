@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.LongShortMidpoint
-import DifferentialGeometry.Geometry.Comparison.RefinedBudgetInteriorComparison
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LongShortMidpoint
+public import DifferentialGeometry.Geometry.Comparison.RefinedBudgetInteriorComparison
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
+
+@[expose] public section
 
 set_option autoImplicit false
 

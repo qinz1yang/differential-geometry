@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialFlow
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.Manifold.Quotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialFlow
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+public import DifferentialGeometry.Topology.Manifold.Quotient
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,10 +54,10 @@ theorem quotientAxisRadialFlow_add (s t : ℝ) (y : Q) :
   induction y using Quotient.inductionOn with
   | _ y => simp only [quotientAxisRadialFlow_mk, axisRadialFlow_add]
 
-private def axisDistanceFun (y : HUpper (m + 1)) : ℝ := dist y (axisFoot ξ η hne y)
+def axisDistanceFun (y : HUpper (m + 1)) : ℝ := dist y (axisFoot ξ η hne y)
 
 include hpair in
-private theorem axisDistanceFun_eq_of_orbitRel (x y : HUpper (m + 1))
+theorem axisDistanceFun_eq_of_orbitRel (x y : HUpper (m + 1))
     (hxy : MulAction.orbitRel Γ (HUpper (m + 1)) x y) :
     axisDistanceFun m ξ η hne x = axisDistanceFun m ξ η hne y := by
   obtain ⟨γ, hγ⟩ := hxy

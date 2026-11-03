@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
-import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

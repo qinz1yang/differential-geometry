@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.ConnectionDifference
-import DifferentialGeometry.Geometry.Curvature.Relowering
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConnectionDifference
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ReferenceDerivatives.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem exists_iter_cov_metric_trace_first_two_bound (r k : ℕ) :
     ∃ C > 0, ∀ (G : SmoothRiemannianMetric I M)

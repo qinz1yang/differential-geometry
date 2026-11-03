@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
+
+@[expose] public section
 
 set_option autoImplicit false
 

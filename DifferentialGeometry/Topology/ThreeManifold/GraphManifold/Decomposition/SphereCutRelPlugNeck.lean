@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelNeckApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugMap
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelFold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelNeckApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugMap
+
+@[expose] public section
 
 noncomputable section
 
@@ -261,7 +263,7 @@ theorem placedPlugMap_neck {z : ClosureSphere.{u}} {σ : ℝ} (hσ : |σ| < 2 * 
     Y.placedPlugMap F Ψ φ Θ h (Y.seam.collar (z, σ)) = S.collar (z, h σ) := by
   rw [Y.placedPlugMap_of_mem F Ψ φ Θ h (Y.mem_neckSet hσ),
     Y.seam_symm_apply (lt_of_lt_of_le hσ (by linarith [Y.germ_le]))]
-  rfl
+  exact S.neckCollar_apply h (z, σ)
 
 variable {Ψ φ Θ}
 

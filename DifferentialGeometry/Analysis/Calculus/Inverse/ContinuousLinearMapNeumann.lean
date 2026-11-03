@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Normed.Operator.Mul
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.Normed.Operator.Mul
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+
+@[expose] public section
 
 set_option autoImplicit false
 

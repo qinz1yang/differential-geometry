@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.BicollarNeighborhood
-import DifferentialGeometry.Topology.OpenEmbeddingFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSurfaceComplement
+module
+
+public import DifferentialGeometry.Topology.BicollarNeighborhood
+public import DifferentialGeometry.Topology.OpenEmbeddingFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSurfaceComplement
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

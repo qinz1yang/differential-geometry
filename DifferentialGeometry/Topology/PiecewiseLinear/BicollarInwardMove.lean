@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+
+@[expose] public section
 
 open Set
 

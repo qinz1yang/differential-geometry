@@ -1,5 +1,12 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Foundations
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Foundations
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+
+@[expose] public section
 
 /-!
 # Chapter 03: Coefficients

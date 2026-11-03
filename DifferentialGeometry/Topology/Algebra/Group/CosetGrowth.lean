@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.CharP.Defs
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 noncomputable section
 

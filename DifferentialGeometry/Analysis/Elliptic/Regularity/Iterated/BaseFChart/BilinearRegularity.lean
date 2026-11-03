@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothDifferentialOperator
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

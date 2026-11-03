@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

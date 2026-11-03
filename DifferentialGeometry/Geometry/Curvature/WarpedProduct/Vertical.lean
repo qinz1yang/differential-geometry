@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.WarpedProduct
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
+module
+
+public import DifferentialGeometry.Geometry.Connection.WarpedProduct
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

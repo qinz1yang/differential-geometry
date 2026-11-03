@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

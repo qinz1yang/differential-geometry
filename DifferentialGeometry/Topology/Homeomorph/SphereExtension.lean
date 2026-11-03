@@ -3,7 +3,11 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.RadialExtension
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.RadialExtension
+
+@[expose] public section
 
 open Metric Set
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem sphereRadialExtension_inverse
+theorem sphereRadialExtension_inverse
     (f : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) (x : E) :
     LocalDegree.sphereRadialExtension (toContinuousMap f.symm)
       (LocalDegree.sphereRadialExtension (toContinuousMap f) x) = x := by

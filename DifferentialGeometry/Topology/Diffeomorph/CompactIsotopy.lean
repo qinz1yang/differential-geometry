@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.ODE.ExistUnique
-import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Topology.Homotopy.LoopModel
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.ODE.ExistUnique
+public import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+
+@[expose] public section
 
 noncomputable section
 

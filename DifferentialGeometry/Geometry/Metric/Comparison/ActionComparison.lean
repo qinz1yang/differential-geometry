@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 noncomputable section
 

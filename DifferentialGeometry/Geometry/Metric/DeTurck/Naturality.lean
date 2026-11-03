@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
+public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

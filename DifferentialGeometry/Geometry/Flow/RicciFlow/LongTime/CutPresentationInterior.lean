@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationRecon
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationRecon
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -163,7 +168,7 @@ theorem tubeOpen_subset_slab (i : Fin F.count) : tubeOpen F i ⊆ slab F i :=
 def kpt {y : M.Carrier} (hy : y ∈ cutSet F) : (cutCarrier F).Carrier := ⟨y, hy⟩
 
 theorem interior_of_not_boundary_param (i : Fin F.count) {q : Torus × ℝ}
-    (hq : q ∈ signedCollarSource) (hne : q.2 ≠ 1/2 ∧ q.2 ≠ -1/2)
+    (hq : q ∈ signedCollarSource) (hne : q.2 ≠ 1 / 2 ∧ q.2 ≠ -1 / 2)
     (hK : F.collar i q ∈ cutSet F) :
     kpt F hK ∈ (cutCarrier F).interior := by
   rw [mem_cutCarrier_interior_iff]

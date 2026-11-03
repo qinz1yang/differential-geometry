@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.LinearAlgebra.AffineSpace.Centroid
+module
+
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.LinearAlgebra.AffineSpace.Centroid
+
+@[expose] public section
 
 open Set Metric
 open scoped BigOperators

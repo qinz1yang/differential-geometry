@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongTori
-import DifferentialGeometry.Topology.Manifold.SliceTorusFamilyEmbed
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongTori
+public import DifferentialGeometry.Topology.Manifold.SliceTorusFamilyEmbed
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

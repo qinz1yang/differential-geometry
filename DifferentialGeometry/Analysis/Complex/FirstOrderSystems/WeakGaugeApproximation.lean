@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeCutoff
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeMollifierBounds
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMollification
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Mollification
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeCutoff
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeMollifierBounds
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMollification
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Mollification
+
+@[expose] public section
 
 set_option autoImplicit false
 

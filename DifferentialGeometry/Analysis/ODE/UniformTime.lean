@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 

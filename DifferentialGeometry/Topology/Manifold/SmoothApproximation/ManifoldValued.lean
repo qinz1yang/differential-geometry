@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactTarget
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 

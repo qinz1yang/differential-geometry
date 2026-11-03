@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

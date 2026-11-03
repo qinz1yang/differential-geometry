@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

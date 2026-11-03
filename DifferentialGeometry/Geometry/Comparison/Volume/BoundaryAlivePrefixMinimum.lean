@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
-import DifferentialGeometry.Topology.MetricSpace.GeodesicAdditivity
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicAdditivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

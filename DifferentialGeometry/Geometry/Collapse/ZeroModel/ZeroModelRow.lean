@@ -1,20 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRowSurface
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.SmoothOrientation
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDiscApplications
-import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRowSurface
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

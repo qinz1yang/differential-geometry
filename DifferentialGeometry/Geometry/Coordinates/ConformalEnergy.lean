@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
-import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
+public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.JacobiReparam
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

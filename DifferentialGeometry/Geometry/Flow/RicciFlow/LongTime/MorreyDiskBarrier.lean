@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastArea
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastArea
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
+public import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

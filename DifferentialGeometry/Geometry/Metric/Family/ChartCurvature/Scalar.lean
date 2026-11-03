@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Operator.Family.DifferentialOperator
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
+public import DifferentialGeometry.Geometry.Operator.Family.DifferentialOperator
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,29 @@
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.MildSolution
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
+module
+
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.MildSolution
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.MeasureTheory.Function.LpSpace.Complete
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 

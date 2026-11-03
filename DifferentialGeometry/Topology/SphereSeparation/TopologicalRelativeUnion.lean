@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
-import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
-import DifferentialGeometry.Topology.Homology.Excision
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
+public import DifferentialGeometry.Topology.Homology.Excision
+import all DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
+import all DifferentialGeometry.Topology.SphereSeparation.SphereComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Coverage
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Coverage
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
+
+@[expose] public section
 
 set_option autoImplicit false
 

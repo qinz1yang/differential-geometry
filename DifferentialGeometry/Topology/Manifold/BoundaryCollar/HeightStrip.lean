@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.StripNeighborhood
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.StripNeighborhood
+
+@[expose] public section
 
 open Set Function Filter Manifold
 open scoped Topology ContDiff

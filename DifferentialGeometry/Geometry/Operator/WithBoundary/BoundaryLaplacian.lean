@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+
+@[expose] public section
 
 noncomputable section
 

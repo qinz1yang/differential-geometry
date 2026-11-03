@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Complex.Exponential
-import DifferentialGeometry.Analysis.Parabolic.Scaling.ScaledSpeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SpeedBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallScalarGradient
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import Mathlib.Analysis.Complex.Exponential
+public import DifferentialGeometry.Analysis.Parabolic.Scaling.ScaledSpeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SpeedBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallScalarGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

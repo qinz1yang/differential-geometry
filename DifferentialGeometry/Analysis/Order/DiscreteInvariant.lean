@@ -1,5 +1,9 @@
-import Mathlib.Logic.Relation
-import Mathlib.Data.Set.Defs
+module
+
+public import Mathlib.Logic.Relation
+public import Mathlib.Data.Set.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

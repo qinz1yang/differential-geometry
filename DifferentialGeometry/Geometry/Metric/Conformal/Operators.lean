@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.Basic
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+
+@[expose] public section
 
 set_option autoImplicit false
 

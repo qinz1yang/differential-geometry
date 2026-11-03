@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
-import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
+public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance MetricPerturbation.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_error
     (j : ℕ) (eps A : ℝ) (heps : eps < 1) :

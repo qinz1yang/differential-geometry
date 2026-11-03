@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Path.Composition
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 

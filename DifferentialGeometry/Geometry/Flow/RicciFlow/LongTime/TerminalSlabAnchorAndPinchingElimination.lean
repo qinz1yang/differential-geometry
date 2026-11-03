@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabSelectionReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingClosure
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabSelectionReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingClosure
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

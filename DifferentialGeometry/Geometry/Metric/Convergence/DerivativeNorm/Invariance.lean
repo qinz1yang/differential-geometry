@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -70,7 +73,7 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 def nestedOpen {U V : Opens M} : Opens U :=
   ⟨Subtype.val ⁻¹' (V : Set M), V.isOpen.preimage continuous_subtype_val⟩
 
-private def flatNestedEquiv {U V : Opens M} (hVU : V ≤ U) :
+def flatNestedEquiv {U V : Opens M} (hVU : V ≤ U) :
     V ≃ nestedOpen (M := M) (U := U) (V := V) where
   toFun x := ⟨⟨x.1, hVU x.2⟩, x.2⟩
   invFun y := ⟨y.1.1, y.2⟩

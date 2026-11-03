@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+
+@[expose] public section
 
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold Topology

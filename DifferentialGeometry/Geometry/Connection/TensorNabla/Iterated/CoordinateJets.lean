@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.JetCongruence
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.JetCongruence
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance CoordinateJets.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem tensor0SModelInChart_metricCovariantDerivative_eventuallyEq
     (g : SmoothRiemannianMetric I M) (s : ℕ)

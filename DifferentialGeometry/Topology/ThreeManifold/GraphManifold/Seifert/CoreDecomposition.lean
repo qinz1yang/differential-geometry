@@ -1,12 +1,96 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Topology.Morse.CriticalExtrema
+public import Mathlib.Algebra.CharZero.Defs
+public import Mathlib.Algebra.Group.Action.Pi
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Group.Nat.Defs
+public import Mathlib.Algebra.Group.Semigroup
+public import Mathlib.Algebra.GroupWithZero.Action.Pi
+public import Mathlib.Algebra.GroupWithZero.Defs
+public import Mathlib.Algebra.GroupWithZero.Nat
+public import Mathlib.Algebra.GroupWithZero.NeZero
+public import Mathlib.Algebra.Module.Defs
+public import Mathlib.Algebra.Module.PUnit
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.Module.Prod
+public import Mathlib.Algebra.Order.AddGroupWithTop
+public import Mathlib.Algebra.Order.Group.Defs
+public import Mathlib.Algebra.Order.Group.Unbundled.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Defs
+public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Algebra.Order.PUnit
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Algebra.Order.Ring.Nat
+public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+public import Mathlib.Algebra.Order.Star.Basic
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.Order.ZeroLEOne
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Nat
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.LocallyConvex.SeparatingDual
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.MulAction
+public import Mathlib.Analysis.Normed.Order.Lattice
+public import Mathlib.Analysis.RCLike.Lemmas
+public import Mathlib.Basic.Finite.Sigma
+public import Mathlib.Basic.Real.Star
+public import Mathlib.Data.Finset.BooleanAlgebra
+public import Mathlib.Data.FunLike.Basic
+public import Mathlib.Data.FunLike.Equiv
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.Nat.SuccPred
+public import Mathlib.Data.Set.BooleanAlgebra
+public import Mathlib.Data.Set.Image
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Order.Notation
+public import Mathlib.Tactic.CancelDenoms.Core
+public import Mathlib.Tactic.Linarith.Lemmas
+public import Mathlib.Tactic.Linarith.Preprocessing
+public import Mathlib.Tactic.NormNum.Basic
+public import Mathlib.Tactic.NormNum.Eq
+public import Mathlib.Tactic.NormNum.Ineq
+public import Mathlib.Tactic.NormNum.Inv
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Positivity.Core
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring.Basic
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Topology.Algebra.Monoid.Defs
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.Algebra.Order.Group
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Algebra.UniformMulAction
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.GDelta.MetrizableSpace
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Neighborhoods
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Separation.GDelta
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 open Set Function TopologicalSpace Topology Metric
@@ -195,7 +279,10 @@ def shiftAtlas (C : SmoothBoundaryAtlas I 2 K) : SmoothBoundaryAtlas I 2 K where
   ambientChart y := (C.ambientChart y).trans (SmoothBoundaryAtlas.affineDiffeomorph
     (ContinuousLinearEquiv.refl ℝ E2)
     ((1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1)).toPartialDiffeomorph
-  mem_source y := ⟨C.mem_source y, mem_univ _⟩
+  mem_source y := by
+    refine ⟨C.mem_source y, ?_⟩
+    rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+    exact mem_univ _
   mem_iff y z hz := by
     rw [C.mem_iff y z hz.1]
     change 0 ≤ C.ambientChart y z 0 ↔

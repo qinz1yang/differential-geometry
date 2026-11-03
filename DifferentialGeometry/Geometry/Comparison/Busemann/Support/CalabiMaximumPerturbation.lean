@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SmoothDistanceLaplacian
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SmoothDistanceLaplacian
+
+@[expose] public section
 
 set_option autoImplicit false
 

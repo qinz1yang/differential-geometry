@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompositionBounds
-import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompositionBounds
+public import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
+
+@[expose] public section
 
 noncomputable section
 

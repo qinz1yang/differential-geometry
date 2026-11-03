@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Matrix.Order
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
-import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+module
+
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.Order
+public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
+public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -86,7 +89,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ConnectionChange.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem covsumCross_fibSq
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}

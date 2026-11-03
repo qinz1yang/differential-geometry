@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Geometry.TensorField.RankZero
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Geometry.TensorField.RankZero
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M}
 variable {ι : Type*} [Fintype ι]
 
-private theorem contMDiff_scalar_compOn
+theorem contMDiff_scalar_compOn
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U)
     (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ U) :
@@ -132,7 +136,7 @@ theorem scalarCompOn_congr [CompactSpace M]
   rw [scalar0_scalarCompOn, scalar0_scalarCompOn]
   exact funext hFG
 
-private theorem contMDiff_scalar_compParamOn
+theorem contMDiff_scalar_compParamOn
     (u : ι → SmoothCcTensor g 0 0) (F : M × (ι → ℝ) → ℝ)
     {U : Set (M × (ι → ℝ))}
     (hF : ContMDiffOn (I.prod 𝓘(ℝ, ι → ℝ)) 𝓘(ℝ) ∞ F U)

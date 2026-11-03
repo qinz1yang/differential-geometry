@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

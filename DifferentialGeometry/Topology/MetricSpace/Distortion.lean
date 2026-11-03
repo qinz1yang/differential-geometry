@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 theorem dist_le_mul_dist_of_dist_le_two_pow_mul {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {f : X → X} {H : ℝ} (hH : 0 < H)

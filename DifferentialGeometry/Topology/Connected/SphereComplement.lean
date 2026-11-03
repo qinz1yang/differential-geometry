@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

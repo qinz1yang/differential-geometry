@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.Topology.Order.Monotone
-import Mathlib.Topology.Compactification.OnePoint.Basic
+module
+
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+
+@[expose] public section
 
 noncomputable section
 

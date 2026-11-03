@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchorParameters
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchorParameters
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
-import DifferentialGeometry.Topology.Manifold.ParametrizationDerivative
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+public import DifferentialGeometry.Topology.Manifold.ParametrizationDerivative
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

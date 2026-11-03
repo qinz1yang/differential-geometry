@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Integration.Integral.Comparison
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceRange
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Integration.Integral.Comparison
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceRange
+
+@[expose] public section
 
 section
 

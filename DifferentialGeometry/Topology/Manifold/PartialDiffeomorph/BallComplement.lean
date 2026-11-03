@@ -1,11 +1,38 @@
-import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.BallComplement
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+public import DifferentialGeometry.Topology.Manifold.BallComplement
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 section
 

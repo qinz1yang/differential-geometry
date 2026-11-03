@@ -1,32 +1,22 @@
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Module.ULift
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
-import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
-import DifferentialGeometry.Topology.Homology.IntegralChainMaps
-import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
-import DifferentialGeometry.Topology.Homology.SphereGenerator
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Module.ULift
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
+public import DifferentialGeometry.Topology.Homology.IntegralChainMaps
+public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+
+@[expose] public section
 
 noncomputable section
 
@@ -215,7 +205,7 @@ def OrientedChartSimplex.relativeChain {o : TangentOrientationSection M} {x : M}
     integralCoefficients ⟶ (RelativeIntegralChains M ({x}ᶜ)).X 3 :=
   singularSimplexChain S.simplex ≫ (cokernel.π (subspaceChainInclusion M ({x}ᶜ))).f 3
 
-private def orientedSimplexFace (i : Fin 4) :
+def orientedSimplexFace (i : Fin 4) :
     C(Convexity.StdSimplex ℝ (Fin 3), Convexity.StdSimplex ℝ (Fin 4)) :=
   ⟨Convexity.StdSimplex.map (SimplexCategory.δ i).toOrderHom,
     Convexity.StdSimplex.continuous_map ℝ (SimplexCategory.δ i).toOrderHom⟩
@@ -740,7 +730,7 @@ def integralSimplexChainMap {X : Type u} [TopologicalSpace X] (n : ℕ)
   (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm σ)
 
-private def euclideanPuncturedFace {X : Type u} [TopologicalSpace X] (p : X)
+def euclideanPuncturedFace {X : Type u} [TopologicalSpace X] (p : X)
     (σ : C(Convexity.StdSimplex ℝ (Fin 4), X))
     (hσ : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)), σ (orientedSimplexFace i q) ≠ p)
     (i : Fin 4) : C(Convexity.StdSimplex ℝ (Fin 3), ({p}ᶜ : Set X)) :=
@@ -772,7 +762,7 @@ private theorem euclideanSimplexChain_boundary {X : Type u} [TopologicalSpace X]
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋3⦌)).symm σ)
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem euclideanRelativeChain_boundary {X : Type u} [TopologicalSpace X] (p : X)
+theorem euclideanRelativeChain_boundary {X : Type u} [TopologicalSpace X] (p : X)
     (σ : C(Convexity.StdSimplex ℝ (Fin 4), X))
     (hσ : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)), σ (orientedSimplexFace i q) ≠ p) :
     (integralSimplexChainMap 3 σ ≫ (cokernel.π (integralSingularChainMap
@@ -803,14 +793,14 @@ def simplexLocalClass {X : Type u} [TopologicalSpace X] (p : X)
       (euclideanRelativeChain_boundary p σ hσ) ≫
     (integralRelativeChains ({(p : X)}ᶜ : Set X)).homologyπ 3) (ULift.up 1)
 
-private def liftedPositiveTetrahedron :
+def liftedPositiveTetrahedron :
     C(Convexity.StdSimplex ℝ (Fin 4), DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) where
   toFun q := (ULift.up (positiveTetrahedron q) : DifferentialGeometry.Topology.liftedSphereSpace.{u} 1)
   continuous_toFun :=
     (Homeomorph.ulift (X := ThreeSpace) : DifferentialGeometry.Topology.liftedSphereSpace.{u} 1 ≃ₜ ThreeSpace).symm.continuous.comp
       positiveTetrahedron.continuous
 
-private theorem liftedPositiveTetrahedron_face_ne_zero (i : Fin 4)
+theorem liftedPositiveTetrahedron_face_ne_zero (i : Fin 4)
     (q : Convexity.StdSimplex ℝ (Fin 3)) :
     liftedPositiveTetrahedron (orientedSimplexFace i q) ≠ (0 : DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) := by
   intro hh

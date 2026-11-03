@@ -1,9 +1,13 @@
-import Mathlib.Topology.Order.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Order.Interval.Set.OrdConnected
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Order.Interval.Set.OrdConnected
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

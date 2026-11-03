@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

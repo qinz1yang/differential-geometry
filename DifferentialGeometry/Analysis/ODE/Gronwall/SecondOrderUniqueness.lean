@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+module
+
+public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

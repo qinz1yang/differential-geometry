@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSeparation
-import DifferentialGeometry.Topology.SphereSeparation.GlobalBicollar
-import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
-import DifferentialGeometry.Topology.SphereSeparation.SphereH1
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSeparation
+public import DifferentialGeometry.Topology.SphereSeparation.GlobalBicollar
+public import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
+public import DifferentialGeometry.Topology.SphereSeparation.SphereH1
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
+
+@[expose] public section
 
 noncomputable section
 

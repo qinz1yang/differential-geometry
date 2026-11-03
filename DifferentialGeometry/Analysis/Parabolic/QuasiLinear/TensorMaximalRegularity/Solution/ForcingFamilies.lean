@@ -1,17 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Injective
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
+module
 
-open private
-  CircleHsPi
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CircleHsPi
-  circleHsPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circleHsPiInclusion
-  circleHsPiCongr
-  DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
 
 
 noncomputable section
@@ -24,18 +25,16 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
+local instance instNeZeroForcingFamilies : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private local instance vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
+local instance ForcingFamilies.vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
 
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] ForcingFamilies.vectorTensorHsNormedSpace
 
-open private exists_tendsto_timeL2_parabolic_forcing_lift from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
-open private weakParameterEquation from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+open AddCircle (exists_tendsto_timeL2_parabolic_forcing_lift)
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (weakParameterEquation)
 
 private theorem reference_initial_forcing_weak_equation_of_projection
     {n : ℕ}

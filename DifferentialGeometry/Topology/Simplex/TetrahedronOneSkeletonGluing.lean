@@ -1,7 +1,12 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.CompactOpen
-import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.CompactOpen
+public import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
+public import Mathlib.Data.Fintype.Order
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +36,7 @@ theorem exists_edgeIntoTetrahedronOneSkeleton_eq (p : tetrahedronOneSkeleton) :
   apply Subtype.ext
   exact congrArg (fun z : face j => z.val) (faceInsert_faceDelete j ⟨q.val, hj⟩)
 
-private def tetrahedronEdgeQuotientMap :
+def tetrahedronEdgeQuotientMap :
     C((Fin 4 × Fin 3) × coordinateSet ℝ (Fin 2), tetrahedronOneSkeleton) :=
   ⟨fun z => edgeIntoTetrahedronOneSkeleton z.1.1 z.1.2 z.2,
     continuous_prod_of_discrete_left.mpr fun i =>
@@ -43,7 +48,7 @@ private theorem tetrahedronEdgeQuotientMap_surjective :
   obtain ⟨i, j, q, hq⟩ := exists_edgeIntoTetrahedronOneSkeleton_eq p
   exact ⟨((i, j), q), hq⟩
 
-private theorem tetrahedronEdgeQuotientMap_isQuotientMap :
+theorem tetrahedronEdgeQuotientMap_isQuotientMap :
     Topology.IsQuotientMap tetrahedronEdgeQuotientMap :=
   Topology.IsQuotientMap.of_surjective_continuous tetrahedronEdgeQuotientMap_surjective
     tetrahedronEdgeQuotientMap.continuous
@@ -92,7 +97,7 @@ theorem tetrahedronOneSkeletonDesc_unique
   obtain ⟨i, j, q, rfl⟩ := exists_edgeIntoTetrahedronOneSkeleton_eq p
   rw [hg, tetrahedronOneSkeletonDesc_edge]
 
-private def tetrahedronEdgePathMap
+def tetrahedronEdgePathMap
     (f : Fin 4 → Fin 3 → C(unitInterval × coordinateSet ℝ (Fin 2), X)) :
     Fin 4 → Fin 3 → C(coordinateSet ℝ (Fin 2), C(unitInterval, X)) := fun i j =>
   ((f i j).comp ⟨fun z => (z.2, z.1), continuous_snd.prodMk continuous_fst⟩).curry

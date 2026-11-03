@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
+
+@[expose] public section
 
 noncomputable section
 

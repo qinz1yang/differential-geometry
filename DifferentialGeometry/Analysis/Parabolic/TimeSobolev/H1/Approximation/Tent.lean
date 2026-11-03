@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,12 +17,12 @@ namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace Real X]
   [CompleteSpace X]
 
-private def tentSlope (T c : Real) (z : X) : Real → X :=
+def tentSlope (T c : Real) (z : X) : Real → X :=
   Set.piecewise (Iic c) (fun _ ↦ c⁻¹ • z)
     (fun _ ↦ -(T - c)⁻¹ • z)
 
 omit [CompleteSpace X] in
-private theorem tentSlope_mem (T c : Real) (z : X) :
+theorem tentSlope_mem (T c : Real) (z : X) :
     MemLp (tentSlope T c z) 2 (timeMeasure T) := by
   exact MemLp.piecewise measurableSet_Iic (memLp_const _)
     (memLp_const _)

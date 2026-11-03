@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -6,12 +11,12 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev CollarE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CollarE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev CollarS2 := Metric.sphere (0 : CollarE3) 1
-private abbrev CollarIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev CollarIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev CollarIH := ModelProd CollarE2 (EuclideanHalfSpace 1)
+abbrev CollarE3 := EuclideanSpace ℝ (Fin 3)
+abbrev CollarE2 := EuclideanSpace ℝ (Fin 2)
+abbrev CollarS2 := Metric.sphere (0 : CollarE3) 1
+abbrev CollarIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev CollarIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CollarIH := ModelProd CollarE2 (EuclideanHalfSpace 1)
 private local instance : Fact (Module.finrank ℝ CollarE3 = 2 + 1) := ⟨by simp⟩
 
 theorem cuttingCollarCylinderMap_contMDiff {δ : ℝ} (hδ : 0 < δ) (b : Bool) :

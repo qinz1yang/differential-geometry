@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
-import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
+public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
+
+@[expose] public section
 
 set_option autoImplicit false
 

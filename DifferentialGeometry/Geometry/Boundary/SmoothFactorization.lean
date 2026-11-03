@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.ChartTangent
-import DifferentialGeometry.Geometry.Boundary.LevelComponents
-import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
+module
+
+public import DifferentialGeometry.Geometry.Boundary.LevelComponents
+public import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

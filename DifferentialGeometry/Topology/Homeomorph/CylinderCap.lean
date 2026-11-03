@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.CylinderCapRounding
-import DifferentialGeometry.Topology.Homeomorph.Graph
+module
+
+public import DifferentialGeometry.Topology.Embedding.CylinderCapRounding
+public import DifferentialGeometry.Topology.Homeomorph.Graph
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

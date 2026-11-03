@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Path
-import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
-import DifferentialGeometry.Topology.Connected.PathCrossing
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Path
+public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+public import DifferentialGeometry.Topology.Connected.PathCrossing
+
+@[expose] public section
 
 open Set
 

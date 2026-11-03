@@ -3,9 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentStability
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentStability
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+
+@[expose] public section
 
 open Set Topology
 

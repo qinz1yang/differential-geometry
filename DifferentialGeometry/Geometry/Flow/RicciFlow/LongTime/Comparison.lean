@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HyperbolicInverseComparison
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Embedding
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HyperbolicInverseComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Embedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

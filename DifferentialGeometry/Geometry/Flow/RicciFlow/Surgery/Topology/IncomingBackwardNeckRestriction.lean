@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorRestriction
-import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
-import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorRestriction
+public import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +21,7 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ δ' : ℝ} {k : ℕ}
     {N : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
-private theorem restricted_timeDifferenceJet_eq (B : IncomingBackwardNeck H i N r)
+theorem restricted_timeDifferenceJet_eq (B : IncomingBackwardNeck H i N r)
     (h : δ ≤ δ') (b : ℕ) (v : Icc (-1 : ℝ) 0) (x : neckBuffer δ') :
     restrictOpenTensor02FieldOfSubset (neckBuffer_le_of_le N.delta_pos h)
       (B.timeDifferenceJet b v) x =
@@ -44,7 +47,7 @@ private theorem restricted_timeDifferenceJet_eq (B : IncomingBackwardNeck H i N 
       (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) v.2]
   exact B.timeDifferenceJet_eq b v (TopologicalSpace.Opens.inclusion hle x)
 
-private theorem restricted_parabolic_closeness (B : IncomingBackwardNeck H i N r)
+theorem restricted_parabolic_closeness (B : IncomingBackwardNeck H i N r)
     (h : δ ≤ δ') :
     ∃ η : ℝ, η < δ' ∧ ∀ a b : ℕ, a + 2*b ≤ k →
       ∀ v : Icc (-1 : ℝ) 0, ∀ x ∈ neckClosedTest δ',

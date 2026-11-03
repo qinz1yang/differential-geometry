@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
+
+@[expose] public section
 
 set_option autoImplicit false
 

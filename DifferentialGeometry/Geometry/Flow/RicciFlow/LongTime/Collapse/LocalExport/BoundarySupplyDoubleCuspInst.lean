@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyConstruction
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyDoubleCuspInst
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySupplyExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySupplyExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

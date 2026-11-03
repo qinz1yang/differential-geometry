@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Connected.FrontierCover
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
+module
+
+public import DifferentialGeometry.Topology.Connected.FrontierCover
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
+
+@[expose] public section
 
 noncomputable section
 

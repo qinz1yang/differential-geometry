@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConeSphericalComparison
-import DifferentialGeometry.Geometry.Comparison.SphericalAngleShortening
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConeSphericalComparison
+public import DifferentialGeometry.Geometry.Comparison.SphericalAngleShortening
+
+@[expose] public section
 
 set_option autoImplicit false
 

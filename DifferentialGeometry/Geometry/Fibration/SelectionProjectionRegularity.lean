@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOne
-import DifferentialGeometry.Geometry.Fibration.StagePackage
-import DifferentialGeometry.Geometry.Metric.CloudManifold
+module
+
+public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOne
+public import DifferentialGeometry.Geometry.Fibration.StagePackage
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

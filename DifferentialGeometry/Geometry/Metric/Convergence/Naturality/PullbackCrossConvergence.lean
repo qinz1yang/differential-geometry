@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+
+@[expose] public section
 
 set_option autoImplicit false
 

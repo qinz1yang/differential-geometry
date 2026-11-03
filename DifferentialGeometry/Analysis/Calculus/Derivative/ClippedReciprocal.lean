@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

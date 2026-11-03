@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.Adjunction
+module
+
+public import DifferentialGeometry.Topology.Homotopy.Adjunction
+
+@[expose] public section
 
 noncomputable section
 

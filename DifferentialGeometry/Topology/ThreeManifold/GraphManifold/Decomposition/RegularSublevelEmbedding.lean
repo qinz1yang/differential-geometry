@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRegularSublevel
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRegularSublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

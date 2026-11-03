@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
-import DifferentialGeometry.Geometry.Metric.SupportScalePacking
-import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
+module
+
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
+public import DifferentialGeometry.Geometry.Metric.SupportScalePacking
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

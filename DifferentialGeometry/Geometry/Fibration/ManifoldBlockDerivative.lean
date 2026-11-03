@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

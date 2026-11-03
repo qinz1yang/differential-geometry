@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Geometry.Metric.ProductIsometry
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Geometry.Metric.ProductIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

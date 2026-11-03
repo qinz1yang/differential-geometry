@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OpenTarget
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -127,7 +131,7 @@ section Triv
 
 variable (O : TopologicalSpace.Opens B) (b : O)
 
-private def restrictTrivIn
+def restrictTrivIn
     (x : TopologicalSpace.Opens.comap (p.restrictProj O) (p.restrictNeighborhood O b)) :
     TopologicalSpace.Opens.comap p.proj (p.neighborhood b.val) :=
   ⟨TopologicalSpace.Opens.inclusion (p.restrictDomain_le O) x.val, x.2⟩
@@ -137,7 +141,7 @@ private theorem trivialization_fst_val (b : B)
     ((p.trivialization b a).1).val = p.proj a.val :=
   p.projection_trivialization b a
 
-private def restrictTrivFun
+def restrictTrivFun
     (x : TopologicalSpace.Opens.comap (p.restrictProj O) (p.restrictNeighborhood O b)) :
     p.restrictNeighborhood O b × F :=
   (⟨⟨((p.trivialization b.val (p.restrictTrivIn O b x)).1).val, by
@@ -145,7 +149,7 @@ private def restrictTrivFun
       exact x.val.2.snd⟩, ((p.trivialization b.val (p.restrictTrivIn O b x)).1).2⟩,
     (p.trivialization b.val (p.restrictTrivIn O b x)).2)
 
-private def restrictTrivInv (y : p.restrictNeighborhood O b × F) :
+def restrictTrivInv (y : p.restrictNeighborhood O b × F) :
     TopologicalSpace.Opens.comap (p.restrictProj O) (p.restrictNeighborhood O b) :=
   let a := (p.trivialization b.val).symm (⟨y.1.val.val, y.1.2⟩, y.2)
   have ha : p.proj a.val = y.1.val.val := by
@@ -183,7 +187,7 @@ private theorem contMDiff_restrictTrivIn :
     contMDiff_subtype_val.comp contMDiff_subtype_val
   exact h
 
-private theorem contMDiff_restrictTrivFun :
+theorem contMDiff_restrictTrivFun :
     ContMDiff IE (IB.prod IF) ∞ (p.restrictTrivFun O b) := by
   have hT : ContMDiff IE (IB.prod IF) ∞
       (fun x => p.trivialization b.val (p.restrictTrivIn O b x)) :=
@@ -196,7 +200,7 @@ private theorem contMDiff_restrictTrivFun :
     contMDiff_subtype_val.comp (contMDiff_fst.comp hT)
   exact h
 
-private theorem contMDiff_restrictTrivInv :
+theorem contMDiff_restrictTrivInv :
     ContMDiff (IB.prod IF) IE ∞ (p.restrictTrivInv O b) := by
   have hin : ContMDiff (IB.prod IF) (IB.prod IF) ∞
       (fun y : p.restrictNeighborhood O b × F =>

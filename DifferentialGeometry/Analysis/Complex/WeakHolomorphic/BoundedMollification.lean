@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

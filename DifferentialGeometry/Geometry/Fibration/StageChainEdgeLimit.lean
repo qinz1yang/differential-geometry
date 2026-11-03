@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
-import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
-import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
+public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
+public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -108,9 +112,9 @@ theorem exact_marker_original (C : StageChain P Kj Ξ Γ S eg c cw)
       (.inr (.inr (.inl j))) (C.E q)‖ ≤ 4 * Δ * ρ j.1) :
     q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ 1 - 10001 / 5120000 < P.edge.cutoff j.1 q ∧
       P.edge.cutoff j.1 q * |P.edge.coord j.1 q| < 4 * Δ + 10001 / 5120000 := by
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.1
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.2
   have hc2pos : 0 < c 2 := by
     obtain ⟨h0, h1, h2⟩ := C.accuracy_order
     linarith
@@ -187,9 +191,9 @@ theorem vertical_height (C : StageChain P Kj Ξ Γ S eg c cw)
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}) :
     P.edge.smoothing q / ρ q < 401 / 100 * Δ := by
-  obtain ⟨-, hΔ, -⟩ := C.std
+  obtain ⟨-, hΔ, -⟩ := C.1
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨-, -, hc0, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.numbers
+  obtain ⟨-, -, hc0, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.2
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hrq := hρ q
   rcases hV with ht | ⟨hs, hT⟩
@@ -241,7 +245,7 @@ theorem limit_point (C : StageChain P Kj Ξ Γ S eg c cw)
         C.scale p ≤ 4 * Δ}) :
     q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 q| < 401 / 100 * Δ ∧
       P.edge.smoothing q / ρ q < 401 / 100 * Δ ∧ P.edge.cutoff j.1 q = 1 := by
-  obtain ⟨-, hΔ, -⟩ := C.std
+  obtain ⟨-, hΔ, -⟩ := C.1
   have hΔ0 : 0 < Δ := by linarith
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   obtain ⟨hball, hζk, hζη⟩ := C.exact_marker_original j hv hu

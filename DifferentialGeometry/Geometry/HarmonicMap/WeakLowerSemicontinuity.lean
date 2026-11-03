@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
+public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+
+@[expose] public section
 
 noncomputable section
 

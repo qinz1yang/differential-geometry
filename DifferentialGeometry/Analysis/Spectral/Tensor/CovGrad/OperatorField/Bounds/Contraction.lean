@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.FrobeniusNorm
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.FrobeniusNorm
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply covariantTensorInnerPointwise
   exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent fiberNormSqSummand

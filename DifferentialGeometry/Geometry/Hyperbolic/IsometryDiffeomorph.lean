@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Isometry
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Isometry
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff Topology

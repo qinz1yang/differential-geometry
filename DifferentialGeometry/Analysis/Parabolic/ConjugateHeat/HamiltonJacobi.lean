@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

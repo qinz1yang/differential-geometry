@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
-import DifferentialGeometry.Geometry.Measure.Area.LocalMetricComparison
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Measure.Area.Pullback
-import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
-import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
+public import DifferentialGeometry.Geometry.Measure.Area.LocalMetricComparison
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.Measure.Area.Pullback
+public import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
+public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+
+@[expose] public section
 
 noncomputable section
 

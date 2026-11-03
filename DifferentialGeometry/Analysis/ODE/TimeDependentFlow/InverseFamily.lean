@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 
 @[instance_reducible]
-private noncomputable def tangentSpaceSeminormedAddCommGroup (x : M) :
+noncomputable def tangentSpaceSeminormedAddCommGroup (x : M) :
     SeminormedAddCommGroup (TangentSpace I x) :=
   inferInstanceAs (SeminormedAddCommGroup E)
 

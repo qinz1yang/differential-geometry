@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

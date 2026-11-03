@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTable
-import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTable
+public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
+
+@[expose] public section
 
 set_option autoImplicit false
 

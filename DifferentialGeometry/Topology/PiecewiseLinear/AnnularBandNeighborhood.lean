@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
+
+@[expose] public section
 
 open Set Topology
 

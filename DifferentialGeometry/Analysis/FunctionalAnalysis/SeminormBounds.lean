@@ -1,6 +1,10 @@
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Manifold
@@ -14,8 +18,8 @@ open scoped Topology ContDiff
 
 namespace Complex
 
-private def forward (p z : ℂ) : ℂ := p * (1 + Complex.I * z) / (1 - Complex.I * z)
-private def inverse (p w : ℂ) : ℂ := Complex.I * (p - w) / (p + w)
+def forward (p z : ℂ) : ℂ := p * (1 + Complex.I * z) / (1 - Complex.I * z)
+def inverse (p w : ℂ) : ℂ := Complex.I * (p - w) / (p + w)
 
 private theorem forward_denom_ne_zero {z : ℂ} (hz : z ≠ -Complex.I) : 1 - Complex.I * z ≠ 0 := by
   intro he
@@ -31,7 +35,7 @@ private theorem inverse_denom_ne_zero {p w : ℂ} (hw : w ≠ -p) : p + w ≠ 0 
   apply hw
   linear_combination he
 
-private theorem forward_ne_antipode {p z : ℂ} (hp : p ≠ 0) (hz : z ≠ -Complex.I) :
+theorem forward_ne_antipode {p z : ℂ} (hp : p ≠ 0) (hz : z ≠ -Complex.I) :
     forward p z ≠ -p := by
   intro he
   have hd := forward_denom_ne_zero hz
@@ -40,7 +44,7 @@ private theorem forward_ne_antipode {p z : ℂ} (hp : p ≠ 0) (hz : z ≠ -Comp
     linear_combination h
   exact (mul_ne_zero (by norm_num) hp) hzero
 
-private theorem inverse_ne_pole {p w : ℂ} (hp : p ≠ 0) (hw : w ≠ -p) :
+theorem inverse_ne_pole {p w : ℂ} (hp : p ≠ 0) (hw : w ≠ -p) :
     inverse p w ≠ -Complex.I := by
   intro he
   have hd := inverse_denom_ne_zero hw
@@ -49,7 +53,7 @@ private theorem inverse_ne_pole {p w : ℂ} (hp : p ≠ 0) (hw : w ≠ -p) :
     linear_combination h
   exact (mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero) hp) hzero
 
-private theorem inverse_forward {p z : ℂ} (hp : p ≠ 0) (hz : z ≠ -Complex.I) :
+theorem inverse_forward {p z : ℂ} (hp : p ≠ 0) (hz : z ≠ -Complex.I) :
     inverse p (forward p z) = z := by
   have hd := forward_denom_ne_zero hz
   dsimp only [inverse, forward]
@@ -58,7 +62,7 @@ private theorem inverse_forward {p z : ℂ} (hp : p ≠ 0) (hz : z ≠ -Complex.
   simp only [Complex.I_sq]
   field_simp [hp]
 
-private theorem forward_inverse {p w : ℂ} (hp : p ≠ 0) (hw : w ≠ -p) :
+theorem forward_inverse {p w : ℂ} (hp : p ≠ 0) (hw : w ≠ -p) :
     forward p (inverse p w) = w := by
   have hd := inverse_denom_ne_zero hw
   dsimp only [inverse, forward]
@@ -130,12 +134,12 @@ private theorem hasDerivAt_inverse (p : ℂ) {w : ℂ} (hw : w ≠ -p) :
   convert! hN.div hD (inverse_denom_ne_zero hw) using 1
   ring
 
-private theorem contDiffOn_forward (p : ℂ) : ContDiffOn ℂ ∞ (forward p) {z | z ≠ -Complex.I} := by
+theorem contDiffOn_forward (p : ℂ) : ContDiffOn ℂ ∞ (forward p) {z | z ≠ -Complex.I} := by
   exact (contDiffOn_const.mul (contDiffOn_const.add (contDiffOn_const.mul contDiffOn_id))).div
     (contDiffOn_const.sub (contDiffOn_const.mul contDiffOn_id))
     (fun z hz => forward_denom_ne_zero hz)
 
-private theorem contDiffOn_inverse (p : ℂ) : ContDiffOn ℂ ∞ (inverse p) {w | w ≠ -p} := by
+theorem contDiffOn_inverse (p : ℂ) : ContDiffOn ℂ ∞ (inverse p) {w | w ≠ -p} := by
   exact (contDiffOn_const.mul (contDiffOn_const.sub contDiffOn_id)).div
     (contDiffOn_const.add contDiffOn_id) (fun w hw => inverse_denom_ne_zero hw)
 

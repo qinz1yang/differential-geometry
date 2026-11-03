@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantImage
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
-import DifferentialGeometry.Geometry.Geodesic.Chart.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ChristoffelContraction
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.RetractionResidual
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantImage
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
+public import DifferentialGeometry.Geometry.Geodesic.Chart.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ChristoffelContraction
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.RetractionResidual
+
+@[expose] public section
 
 noncomputable section
 open Set

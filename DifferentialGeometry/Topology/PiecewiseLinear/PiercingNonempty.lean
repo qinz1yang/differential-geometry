@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+
+@[expose] public section
 
 open Set
 

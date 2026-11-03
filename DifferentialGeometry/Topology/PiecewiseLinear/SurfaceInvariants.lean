@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.EulerCellOperations
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerCellOperations
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

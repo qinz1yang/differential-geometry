@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RayComparisonAngle
-import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
-import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardSubsequence
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RayComparisonAngle
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardSubsequence
+
+@[expose] public section
 
 section
 set_option autoImplicit false

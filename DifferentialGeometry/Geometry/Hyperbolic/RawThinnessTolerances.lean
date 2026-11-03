@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.RawMetricThinness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.RawMetricThinness
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexInterior
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexInterior
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

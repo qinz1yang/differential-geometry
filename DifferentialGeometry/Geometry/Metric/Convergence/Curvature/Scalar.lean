@@ -1,9 +1,13 @@
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
-import DifferentialGeometry.Geometry.Curvature.MetricDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+public import DifferentialGeometry.Geometry.Curvature.MetricDifference
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
+
+@[expose] public section
 
 noncomputable section
 

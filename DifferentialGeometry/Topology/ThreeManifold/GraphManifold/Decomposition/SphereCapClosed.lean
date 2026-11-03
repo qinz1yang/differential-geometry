@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCarrier
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCarrier
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -68,7 +73,7 @@ theorem sphereCapCarrier_boundary_eq_empty (hn : B.torusCount = 0) :
   exact Fin.elim0 (Fin.cast hn i)
 
 @[reducible]
-private def capClosedAtlas (hn : B.torusCount = 0) :
+def capClosedAtlas (hn : B.torusCount = 0) :
     ChartedSpace (EuclideanSpace ℝ (Fin 3)) B.SphereCapQuotient := by
   let := B.sphereCapQuotientChartedSpace
   let := B.sphereCapQuotientIsManifold
@@ -77,7 +82,7 @@ private def capClosedAtlas (hn : B.torusCount = 0) :
       (B.sphereCapCarrier_boundary_eq_empty hn)
   exact DifferentialGeometry.Manifold.interiorChartedSpace (𝓡∂ 3) ∞
 
-private theorem capClosedSmooth (hn : B.torusCount = 0) :
+theorem capClosedSmooth (hn : B.torusCount = 0) :
     letI := capClosedAtlas B hn
     IsManifold (𝓡 3) ∞ B.SphereCapQuotient := by
   let := B.sphereCapQuotientChartedSpace
@@ -87,7 +92,7 @@ private theorem capClosedSmooth (hn : B.torusCount = 0) :
       (B.sphereCapCarrier_boundary_eq_empty hn)
   exact DifferentialGeometry.Manifold.interiorIsManifold (𝓡∂ 3) ∞
 
-private def capClosedIdentity (hn : B.torusCount = 0) :
+def capClosedIdentity (hn : B.torusCount = 0) :
     letI := B.sphereCapQuotientChartedSpace
     letI := capClosedAtlas B hn
     B.SphereCapQuotient ≃ₘ⟮𝓡∂ 3, 𝓡 3⟯ B.SphereCapQuotient := by
@@ -99,7 +104,7 @@ private def capClosedIdentity (hn : B.torusCount = 0) :
   exact DifferentialGeometry.Manifold.interiorAtlasDiffeomorph (𝓡∂ 3) ∞
     (M := B.SphereCapQuotient)
 
-private theorem capClosedOriented (hn : B.torusCount = 0) :
+theorem capClosedOriented (hn : B.torusCount = 0) :
     letI := B.sphereCapQuotientChartedSpace
     letI := B.sphereCapQuotientIsManifold
     letI := capClosedAtlas B hn

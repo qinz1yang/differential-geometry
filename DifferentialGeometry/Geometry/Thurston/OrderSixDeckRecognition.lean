@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderSixHolonomy
-import DifferentialGeometry.Geometry.Thurston.OrderThreeDeckRecognition
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderSixHolonomy
+public import DifferentialGeometry.Geometry.Thurston.OrderThreeDeckRecognition
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

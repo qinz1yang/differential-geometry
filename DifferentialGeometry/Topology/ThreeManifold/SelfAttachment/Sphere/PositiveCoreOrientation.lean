@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveLocalMaps
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveLocalMaps
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,15 +14,15 @@ namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev PositiveCoreOrientation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveCoreOrientation.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveCoreOrientation.S3 := Metric.sphere (0 : PositiveCoreOrientation.E4) 1
+private local instance : Fact (Module.finrank ℝ PositiveCoreOrientation.E4 = 3 + 1) := ⟨by simp⟩
 
-variable (P : S3)
+variable (P : PositiveCoreOrientation.S3)
   (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
-  (B : E3 ≃ₗᵢ[ℝ] E3)
+  (B : PositiveCoreOrientation.E3 ≃ₗᵢ[ℝ] PositiveCoreOrientation.E3)
   (hc : ∀ x, c.chart x = (stereographicSmallBallChart P).chart (B x))
   (hd : ∀ x, d.chart x = (oppositeStereographicSmallBallChart P).chart (B x))
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
@@ -27,13 +32,13 @@ private def positiveCoreToImage
     (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
     sphereDoublePuncturedInteriorImage P D hI :=
   ⟨x.val, by
-    change x.val ∈ (sphereDoublePuncturedInteriorImage P D hI : Set S3)
+    change x.val ∈ (sphereDoublePuncturedInteriorImage P D hI : Set PositiveCoreOrientation.S3)
     rw [sphereDoublePuncturedInteriorImage_eq P D hI h0 h1]
     exact (positiveSphereAttachmentCoreToRaw P c d B hc hd x).property⟩
 
 private theorem positiveCoreToImage_isLocalDiffeomorph :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (positiveCoreToImage P c d B hc hd D hI h0 h1) := by
-  let U : TopologicalSpace.Opens S3 := SelfAttachment.coreInterior c.toBallChart d.toBallChart
+  let U : TopologicalSpace.Opens PositiveCoreOrientation.S3 := SelfAttachment.coreInterior c.toBallChart d.toBallChart
   have hmem (x : U) : x.val ∈ sphereDoublePuncturedInteriorImage P D hI :=
     (positiveCoreToImage P c d B hc hd D hI h0 h1 x).property
   intro x
@@ -43,7 +48,7 @@ private theorem positiveCoreToImage_isLocalDiffeomorph :
 private theorem positiveCoreToImage_mfderiv
     (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
     mfderiv (𝓡 3) (𝓡 3) (positiveCoreToImage P c d B hc hd D hI h0 h1) x =
-      ContinuousLinearMap.id ℝ E3 := by
+      ContinuousLinearMap.id ℝ PositiveCoreOrientation.E3 := by
   rw [← DifferentialGeometry.mfderiv_subtypeVal_comp]
   exact DifferentialGeometry.mfderiv_subtype_val _ x
 
@@ -65,7 +70,7 @@ theorem positiveSphereAttachment_core_preserves_orientation
     let Q := sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
       sphereMappingTorusIsotopyRefl_target O
     let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-    let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
+    let _ : ChartedSpace PositiveCoreOrientation.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
         antipodalAttachment.toHomeomorph) := (Q.pullback H).charts
     let hpos := positiveSphereAttachment_core_localDiffeomorph P c d hcd B hc hd D hI h0 h1
     ∀ x, Orientation.map (Fin 3) (hpos.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
@@ -77,7 +82,7 @@ theorem positiveSphereAttachment_core_preserves_orientation
   let Q := sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
     sphereMappingTorusIsotopyRefl_target O
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-  let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
+  let _ : ChartedSpace PositiveCoreOrientation.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
         antipodalAttachment.toHomeomorph) := (Q.pullback H).charts
   let G : Diffeomorph (𝓡 3) (𝓡 3)
       (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)

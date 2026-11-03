@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
-import DifferentialGeometry.Topology.VanKampen.CylindricalChain
+module
+
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+public import DifferentialGeometry.Topology.VanKampen.CylindricalChain
+
+@[expose] public section
 
 noncomputable section
 

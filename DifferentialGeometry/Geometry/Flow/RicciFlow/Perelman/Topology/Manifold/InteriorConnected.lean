@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 set_option autoImplicit false
 

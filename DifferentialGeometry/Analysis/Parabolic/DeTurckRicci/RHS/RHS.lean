@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.LowJets
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
-import DifferentialGeometry.Geometry.Metric.DeTurck.CovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.LowJets
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
+public import DifferentialGeometry.Geometry.Metric.DeTurck.CovariantDerivative
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
@@ -36,7 +40,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance RHS.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_tens (g₂ g₁ : SmoothRiemannianMetric I M) (x : M)

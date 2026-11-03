@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.MinimizingLog
-import DifferentialGeometry.Topology.Compactness.DiagonalNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Metric.MinimizingLog
+public import DifferentialGeometry.Topology.Compactness.DiagonalNeighborhood
+
+@[expose] public section
 
 noncomputable section
 

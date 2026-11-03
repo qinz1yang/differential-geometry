@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterClosedThreshold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
-import DifferentialGeometry.Geometry.Collapse.ClosedModelUniverseLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterClosedThreshold
+public import DifferentialGeometry.Geometry.Collapse.ClosedModelUniverseLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGateUniverse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

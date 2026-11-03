@@ -1,13 +1,18 @@
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
-import DifferentialGeometry.Topology.LoopSpace.ThinAnnulus
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Integration.BallBoundary
+public import DifferentialGeometry.Analysis.Integration.PlaneScaling
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
+public import DifferentialGeometry.Topology.LoopSpace.ThinAnnulus
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 

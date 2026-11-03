@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSide
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneMarkedChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneMarkedChart
+
+@[expose] public section
 
 open Set Topology
 

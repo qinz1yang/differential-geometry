@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import DifferentialGeometry.Geometry.Curvature.UniversalCover
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+public import DifferentialGeometry.Geometry.Curvature.UniversalCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

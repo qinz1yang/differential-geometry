@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Homology.ChainSupportCompact
-import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+module
+
+public import DifferentialGeometry.Topology.Homology.ChainSupportCompact
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontierInstances
+
+@[expose] public section
 
 noncomputable section
 

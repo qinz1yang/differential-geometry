@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CloudSubmersion
-import DifferentialGeometry.Topology.Manifold.LocalZeroSetManifold
-import DifferentialGeometry.Topology.Maps.RelativeZeroSet
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudSubmersion
+public import DifferentialGeometry.Topology.Manifold.LocalZeroSetManifold
+public import DifferentialGeometry.Topology.Maps.RelativeZeroSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

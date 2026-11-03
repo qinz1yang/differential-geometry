@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.RicciCoord
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ChartTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.TraceAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.RicciCoord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ChartTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.TraceAlgebra
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Algebra.Field.Periodic
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+
+@[expose] public section
 
 noncomputable section
 

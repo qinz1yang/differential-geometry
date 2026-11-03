@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

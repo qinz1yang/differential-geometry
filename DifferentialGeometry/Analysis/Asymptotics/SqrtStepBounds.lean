@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Set
 

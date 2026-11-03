@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
-import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamilyExistence
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamilyExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

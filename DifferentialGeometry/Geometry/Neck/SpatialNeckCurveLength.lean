@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.SpatialNeckMetricControl
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CurveLength
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CurveLength
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+
+@[expose] public section
 
 noncomputable section
 

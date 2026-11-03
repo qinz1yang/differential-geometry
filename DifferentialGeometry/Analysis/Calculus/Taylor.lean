@@ -1,23 +1,27 @@
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.CompMul
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.LocallyConvex.SeparatingDual
-import DifferentialGeometry.Analysis.Calculus.Taylor.VanishingSlope
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.CompMul
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.LocallyConvex.SeparatingDual
+public import DifferentialGeometry.Analysis.Calculus.Taylor.VanishingSlope
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

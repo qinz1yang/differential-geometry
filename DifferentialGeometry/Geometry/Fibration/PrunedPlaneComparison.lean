@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.BlockLocality
+module
+
+public import DifferentialGeometry.Geometry.Fibration.BlockLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 

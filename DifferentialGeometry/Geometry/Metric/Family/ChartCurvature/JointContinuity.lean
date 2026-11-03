@@ -1,11 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Topology.Algebra.Monoid
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Topology.Algebra.Monoid
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+
+@[expose] public section
 
 noncomputable section
 

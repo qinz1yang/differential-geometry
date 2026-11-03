@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
-import DifferentialGeometry.Geometry.TensorField.Field
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
+public import DifferentialGeometry.Geometry.TensorField.Field
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Operator

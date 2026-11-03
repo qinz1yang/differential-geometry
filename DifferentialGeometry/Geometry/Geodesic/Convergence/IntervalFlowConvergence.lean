@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFlowConfinement
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFlowConfinement
+
+@[expose] public section
 
 set_option autoImplicit false
 

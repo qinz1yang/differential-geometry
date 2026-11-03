@@ -3,8 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.MetricSpace.Bounded
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open Set Topology
 
@@ -12,7 +19,7 @@ namespace Homeomorph
 
 variable {X : Type*} [TopologicalSpace X] {P : Set X}
 
-private noncomputable def extendByIdMap (e : P ≃ₜ P) : X → X := by
+noncomputable def extendByIdMap (e : P ≃ₜ P) : X → X := by
   classical
   exact fun x => if hx : x ∈ P then (e ⟨x, hx⟩ : X) else x
 
@@ -24,7 +31,7 @@ private theorem extendByIdMap_of_notMem (e : P ≃ₜ P) {x : X} (hx : x ∉ P) 
     extendByIdMap e x = x := by
   simp only [extendByIdMap, dite_eq_right hx]
 
-private theorem continuous_extendByIdMap (e : P ≃ₜ P) (hP : IsClosed P)
+theorem continuous_extendByIdMap (e : P ≃ₜ P) (hP : IsClosed P)
     (hfix : ∀ x : P, (x : X) ∈ frontier P → e x = x) : Continuous (extendByIdMap e) := by
   have hcontP : ContinuousOn (extendByIdMap e) P := by
     rw [continuousOn_iff_continuous_domRestrict]
@@ -50,7 +57,7 @@ private theorem continuous_extendByIdMap (e : P ≃ₜ P) (hP : IsClosed P)
   have h := hcontP.union_of_isClosed hcontC hP isClosed_closure
   rwa [hcover, continuousOn_univ] at h
 
-private theorem leftInverse_extendByIdMap (e : P ≃ₜ P) :
+theorem leftInverse_extendByIdMap (e : P ≃ₜ P) :
     Function.LeftInverse (extendByIdMap e.symm) (extendByIdMap e) := by
   intro x
   by_cases hx : x ∈ P

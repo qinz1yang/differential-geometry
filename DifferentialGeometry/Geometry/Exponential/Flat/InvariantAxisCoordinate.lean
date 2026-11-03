@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+module
+
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+
+@[expose] public section
 
 set_option autoImplicit false
 

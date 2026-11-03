@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+module
+
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

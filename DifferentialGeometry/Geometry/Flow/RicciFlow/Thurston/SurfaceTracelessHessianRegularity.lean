@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

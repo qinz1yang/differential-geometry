@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
+module
+
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+
+@[expose] public section
 
 namespace Metric
 

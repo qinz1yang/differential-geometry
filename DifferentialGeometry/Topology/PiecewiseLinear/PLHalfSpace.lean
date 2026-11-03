@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTube
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
+public import Mathlib.Analysis.Convolution
+
+@[expose] public section
 
 open Set Topology
 

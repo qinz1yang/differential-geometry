@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+
+@[expose] public section
 
 set_option autoImplicit false
 

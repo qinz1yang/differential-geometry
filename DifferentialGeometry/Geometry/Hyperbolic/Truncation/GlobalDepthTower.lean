@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
-import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
-import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTower
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Orientation
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLattice
-import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
+public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTower
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Orientation
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLattice
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,7 +30,7 @@ universe u
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance GlobalDepthTower.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)

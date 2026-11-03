@@ -1,15 +1,19 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.TietzeExtension
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CircleStrip
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.DiameterStrip
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldArc
-import DifferentialGeometry.Topology.Manifold.Gluing.LocalEmbedding
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.TietzeExtension
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CircleStrip
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.DiameterStrip
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldArc
+public import DifferentialGeometry.Topology.Manifold.Gluing.LocalEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

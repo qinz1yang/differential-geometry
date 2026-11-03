@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
-import DifferentialGeometry.Topology.Ehresmann.DiskFibration
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.DiskFibration
+
+@[expose] public section
 
 set_option autoImplicit false
 

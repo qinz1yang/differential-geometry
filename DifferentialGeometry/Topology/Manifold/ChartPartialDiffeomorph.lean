@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+
+@[expose] public section
 
 set_option autoImplicit false
 

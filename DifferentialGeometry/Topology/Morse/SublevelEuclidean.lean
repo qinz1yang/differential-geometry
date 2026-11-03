@@ -1,7 +1,19 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Morse.HalfSpaceModel
-import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
-import DifferentialGeometry.Topology.Morse.SublevelInclusion
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Morse.HalfSpaceModel
+public import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
+public import DifferentialGeometry.Topology.Morse.SublevelInclusion
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

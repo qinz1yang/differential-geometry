@@ -1,19 +1,13 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
-import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleBlock
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHomology
-import DifferentialGeometry.Analysis.Calculus.RegularValue
-import DifferentialGeometry.Analysis.ODE.HittingTime
-import DifferentialGeometry.Topology.Flow.Deformation
+module
+
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHomology
+public import DifferentialGeometry.Analysis.Calculus.RegularValue
+public import DifferentialGeometry.Analysis.ODE.HittingTime
+public import DifferentialGeometry.Topology.Flow.Deformation
+public import DifferentialGeometry.Topology.FiniteSet
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

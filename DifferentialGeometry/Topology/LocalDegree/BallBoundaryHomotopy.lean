@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.ClosedBall
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.ClosedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

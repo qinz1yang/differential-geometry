@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeEmbedding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeEmbedding
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

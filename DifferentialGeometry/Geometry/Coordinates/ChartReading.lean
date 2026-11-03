@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+
+@[expose] public section
 
 noncomputable section
 

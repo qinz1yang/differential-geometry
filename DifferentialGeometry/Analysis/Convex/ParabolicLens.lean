@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Set.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped Topology

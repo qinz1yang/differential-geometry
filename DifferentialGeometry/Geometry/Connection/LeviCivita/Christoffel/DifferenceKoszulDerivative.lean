@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,5 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.LeftAccumulation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LeftAccumulation
+public import Mathlib.Tactic.NormNum.RealSqrt
+
+@[expose] public section
 
 set_option autoImplicit false
 

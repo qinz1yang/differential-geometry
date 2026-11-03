@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainAffine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StrongStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainAffine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

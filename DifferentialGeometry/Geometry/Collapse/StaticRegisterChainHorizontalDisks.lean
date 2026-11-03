@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRegion
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeFrontierRelInt
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHorizontalDisks
-import DifferentialGeometry.Topology.Maps.Frontier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRegion
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeFrontierRelInt
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHorizontalDisks
+public import DifferentialGeometry.Topology.Maps.Frontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.FieldIdentification
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongSolution
-import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.FieldIdentification
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongSolution
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

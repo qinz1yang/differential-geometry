@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkGraphConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
-import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexLink
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkGraphConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexLink
+
+@[expose] public section
 
 open Set
 

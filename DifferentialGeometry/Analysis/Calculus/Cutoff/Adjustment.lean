@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
-import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
+public import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 

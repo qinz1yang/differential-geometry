@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.HigherRegularity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.MetricLimits
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Diagonal
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.HigherRegularity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.MetricLimits
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Diagonal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -1182,7 +1186,7 @@ theorem stage_jet_convergence_of_supported_center_maps_and_metrics
       W PhiInf rootRho Phi3 hroot R hR p eps heps
   exact ⟨hdata, hmetric, hjets, hbase⟩
 
-private noncomputable def baseScale
+noncomputable def baseScale
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
     (hre : hd.RealizesDistance)

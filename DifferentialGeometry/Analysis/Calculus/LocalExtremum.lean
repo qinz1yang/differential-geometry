@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

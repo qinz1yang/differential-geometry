@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCircleTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.OuterTorusTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCircleTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.OuterTorusTransport
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SmallChains
+module
+
+public import DifferentialGeometry.Topology.Homology.SmallChains
+
+@[expose] public section
 
 set_option autoImplicit false
 

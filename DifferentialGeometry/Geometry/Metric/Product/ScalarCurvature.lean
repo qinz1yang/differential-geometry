@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance productScalarC1 : IsManifold I 1 M :=
+local instance productScalarC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal

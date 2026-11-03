@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.Analysis.Calculus.AdjustmentProjections
-import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
-import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
-import DifferentialGeometry.Analysis.InnerProductSpace.PrunedGraphRank
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentProjections
+public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
+public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
+public import DifferentialGeometry.Analysis.InnerProductSpace.PrunedGraphRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

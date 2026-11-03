@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

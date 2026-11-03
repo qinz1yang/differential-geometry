@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
-import DifferentialGeometry.Topology.LocalDegree.SphereMapParameter
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+public import DifferentialGeometry.Topology.LocalDegree.SphereMapParameter
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Metric Set

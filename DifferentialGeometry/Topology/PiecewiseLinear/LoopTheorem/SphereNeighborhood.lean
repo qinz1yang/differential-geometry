@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.ClosedCover
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+module
+
+public import DifferentialGeometry.Topology.Connected.ClosedCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+
+@[expose] public section
 
 open Set Topology
 

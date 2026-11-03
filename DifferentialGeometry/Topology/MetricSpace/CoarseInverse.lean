@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace Metric
 

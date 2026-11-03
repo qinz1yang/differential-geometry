@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ThinBoundary
-import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
-import Mathlib.Geometry.Manifold.Sheaf.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ThinBoundary
+public import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

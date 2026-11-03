@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DextDriver
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPinchingCurvatureBound
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DextDriver
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPinchingCurvatureBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

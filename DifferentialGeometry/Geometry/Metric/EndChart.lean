@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Metric.Polar
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Metric.Polar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,15 +13,15 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metr
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev EndChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev EndChart.S2 := Metric.sphere (0 : EndChart.E3) 1
+local instance EndChart.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ EndChart.E3 = 2 + 1) := ⟨by simp⟩
 
-def cylindricalEndDomain : Opens (S2 × ℝ) :=
+def cylindricalEndDomain : Opens (EndChart.S2 × ℝ) :=
   ⟨{q | transitionEnd < q.2}, isOpen_lt continuous_const continuous_snd⟩
 
-def cylindricalEndImage : Opens E3 :=
-  ⟨euclideanPolarDiffeomorph (n := 2) '' (cylindricalEndDomain : Set (S2 × ℝ)),
+def cylindricalEndImage : Opens EndChart.E3 :=
+  ⟨euclideanPolarDiffeomorph (n := 2) '' (cylindricalEndDomain : Set (EndChart.S2 × ℝ)),
     image_opens_isOpen _ (fun _ hq => transitionEnd_pos.trans hq)⟩
 
 def cylindricalEnd : cylindricalEndDomain ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), 𝓡 3⟯ cylindricalEndImage :=
@@ -25,9 +29,9 @@ def cylindricalEnd : cylindricalEndDomain ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), 𝓡
     (fun _ hq => transitionEnd_pos.trans hq)
 
 @[simp] theorem cylindricalEnd_apply (q : cylindricalEndDomain) :
-    (cylindricalEnd q : E3) = euclideanPolarMap (q : S2 × ℝ) := rfl
+    (cylindricalEnd q : EndChart.E3) = euclideanPolarMap (q : EndChart.S2 × ℝ) := rfl
 
-theorem cylindricalEndImage_eq_compl_core : (cylindricalEndImage : Set E3) = coreᶜ := by
+theorem cylindricalEndImage_eq_compl_core : (cylindricalEndImage : Set EndChart.E3) = coreᶜ := by
   rw [core_eq_radial]
   ext x
   constructor
@@ -44,8 +48,8 @@ theorem cylindricalEndImage_eq_compl_core : (cylindricalEndImage : Set E3) = cor
     simpa only [euclideanPolarDiffeomorph_symm_snd hx0] using hxL
 
 theorem polar_image_closed_end :
-    euclideanPolarMap '' {q : S2 × ℝ | transitionEnd ≤ q.2} =
-      {x : E3 | transitionEnd ≤ ‖x‖} := by
+    euclideanPolarMap '' {q : EndChart.S2 × ℝ | transitionEnd ≤ q.2} =
+      {x : EndChart.E3 | transitionEnd ≤ ‖x‖} := by
   ext x
   constructor
   · rintro ⟨q, hq, rfl⟩
@@ -61,8 +65,8 @@ theorem polar_image_closed_end :
     simpa only [euclideanPolarDiffeomorph_symm_snd hx0] using hx
 
 theorem polar_bijOn_closed_end :
-    BijOn euclideanPolarMap {q : S2 × ℝ | transitionEnd ≤ q.2}
-      {x : E3 | transitionEnd ≤ ‖x‖} := by
+    BijOn euclideanPolarMap {q : EndChart.S2 × ℝ | transitionEnd ≤ q.2}
+      {x : EndChart.E3 | transitionEnd ≤ ‖x‖} := by
   refine ⟨?_, euclideanPolarMap_injOn.mono (fun q hq => transitionEnd_pos.trans_le hq), ?_⟩
   · intro q hq
     change transitionEnd ≤ q.2 at hq
@@ -73,27 +77,27 @@ theorem polar_bijOn_closed_end :
     exact hx
 
 theorem cylindricalEnd_norm (q : cylindricalEndDomain) :
-    ‖(cylindricalEnd q : E3)‖ = (q : S2 × ℝ).2 :=
+    ‖(cylindricalEnd q : EndChart.E3)‖ = (q : EndChart.S2 × ℝ).2 :=
   euclideanPolarMap_norm_of_pos (transitionEnd_pos.trans q.property)
 
 theorem cylindricalEnd_symm_snd (x : cylindricalEndImage) :
-    (cylindricalEnd.symm x : S2 × ℝ).2 = ‖(x : E3)‖ := by
+    (cylindricalEnd.symm x : EndChart.S2 × ℝ).2 = ‖(x : EndChart.E3)‖ := by
   have h := cylindricalEnd_norm (cylindricalEnd.symm x)
   simpa only [cylindricalEnd.apply_symm_apply] using h.symm
 
 theorem cylindricalEnd_mfderiv (q : cylindricalEndDomain)
     (v : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :
     mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) cylindricalEnd q v =
-      mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap (q : S2 × ℝ) v :=
+      mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap (q : EndChart.S2 × ℝ) v :=
   PartialDiffeomorph.mfderiv_toOpensDiffeo _
     (fun _ hq => transitionEnd_pos.trans hq) q v
 
 theorem cylindricalEnd_metric_inner (q : cylindricalEndDomain)
     (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :
-    metric.inner (cylindricalEnd q : E3)
+    metric.inner (cylindricalEnd q : EndChart.E3)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) cylindricalEnd q v)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) cylindricalEnd q w) =
-      (roundCylinderMetric (E := E3) (n := 2)).inner (q : S2 × ℝ) v w := by
+      (roundCylinderMetric (E := EndChart.E3) (n := 2)).inner (q : EndChart.S2 × ℝ) v w := by
   rw [cylindricalEnd_apply, cylindricalEnd_mfderiv, cylindricalEnd_mfderiv]
   exact metric_polar_pullback_cylindrical q q.property.le v w
 

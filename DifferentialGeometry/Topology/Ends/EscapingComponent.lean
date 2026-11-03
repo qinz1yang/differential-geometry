@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Data.Finset.Lattice.Basic
-import Mathlib.Data.Finset.SDiff
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Topology.MetricSpace.Cauchy
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.HilbertBasis
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Data.Finset.Lattice.Basic
+public import Mathlib.Data.Finset.SDiff
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.HilbertBasis
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+
+@[expose] public section
 
 noncomputable section
 

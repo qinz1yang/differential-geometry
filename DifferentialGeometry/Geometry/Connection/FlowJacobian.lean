@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+
+@[expose] public section
 
 open Bundle Manifold Set
 open scoped ContDiff Manifold

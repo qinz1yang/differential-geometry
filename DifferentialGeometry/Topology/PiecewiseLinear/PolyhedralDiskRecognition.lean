@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.PiecewiseLinear.CapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.CapDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
+
+@[expose] public section
 
 open Set Topology
 

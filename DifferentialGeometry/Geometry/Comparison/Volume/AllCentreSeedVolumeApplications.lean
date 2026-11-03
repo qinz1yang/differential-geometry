@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

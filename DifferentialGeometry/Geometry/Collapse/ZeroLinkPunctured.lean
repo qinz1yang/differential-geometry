@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PuncturedRP3Core
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PuncturedRP3Core
+
+@[expose] public section
 
 set_option autoImplicit false
 

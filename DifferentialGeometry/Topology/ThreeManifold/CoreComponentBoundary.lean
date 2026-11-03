@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+
+@[expose] public section
 
 noncomputable section
 

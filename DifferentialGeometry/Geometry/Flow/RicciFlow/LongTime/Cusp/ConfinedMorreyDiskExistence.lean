@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CuspMeridianCompetitors
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyDiskConfinement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CuspMeridianLoop
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CuspMeridianCompetitors
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyDiskConfinement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CuspMeridianLoop
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +13,7 @@ open scoped Manifold ContDiff InnerProductSpace
 
 namespace DifferentialGeometry
 
-private instance sphereFinrankFact (n : ℕ) :
+instance sphereFinrankFact (n : ℕ) :
     Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 

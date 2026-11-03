@@ -1,6 +1,9 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -33,11 +36,11 @@ private local instance tensor0SModelNormedSpace_local2 {s : ℕ} :
     NormedSpace ℝ (Tensor0SModel s ℝ E) :=
   Tensor0SBundle.tensor0SModelNormedSpace s
 
-private local instance tensorRSModelFiniteDimensional_local2 {r s : ℕ} :
+local instance tensorRSModelFiniteDimensional_local2 {r s : ℕ} :
     FiniteDimensional ℝ (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModel_finiteDimensional r s
 
-private local instance tensor0SModelFiniteDimensional_local2 {s : ℕ} :
+local instance tensor0SModelFiniteDimensional_local2 {s : ℕ} :
     FiniteDimensional ℝ (Tensor0SModel s ℝ E) :=
   continuousMultilinearMap_finiteDimensional s
 

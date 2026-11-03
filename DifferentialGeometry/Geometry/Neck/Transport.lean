@@ -1,5 +1,33 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +36,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [Fact (Module.finrank ℝ E = 3)]
@@ -22,7 +50,7 @@ variable {E F H H' M N : Type*}
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
 omit [Fact (Module.finrank ℝ E = 3)] [Fact (Module.finrank ℝ F = 3)] in
-private theorem transported_scalar (D : M ≃ₘ⟮I, J⟯ N) (x : M) :
+theorem transported_scalar (D : M ≃ₘ⟮I, J⟯ N) (x : M) :
     metricScalarAt (Diffeomorph.pullbackMetricCross g D.symm) (D x) = metricScalarAt g x := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
@@ -31,7 +59,7 @@ private theorem transported_scalar (D : M ≃ₘ⟮I, J⟯ N) (x : M) :
     D.symm_apply_apply]
 
 omit [Fact (Module.finrank ℝ F = 3)] [J.Boundaryless] in
-private theorem transported_tensor (d : normalizedDatum g x₀ δ k)
+theorem transported_tensor (d : normalizedDatum g x₀ δ k)
     (D : M ≃ₘ⟮I, J⟯ N) (q : bufferedCylinder δ) (v w : TangentSpace IC q) :
     (Diffeomorph.pullbackMetricCross g D.symm).inner ((D ∘ d.map) q)
       (mfderiv IC J (D ∘ d.map) q v) (mfderiv IC J (D ∘ d.map) q w) =
@@ -60,7 +88,9 @@ def transported (d : normalizedDatum g x₀ δ k) (D : M ≃ₘ⟮I, J⟯ N) :
     rw [show φ = D ∘ d.map from rfl,
       mfderiv_comp q (D.contMDiff.mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) (d.map q))
         (d.smooth.mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) q)]
-    exact (D.mfderivToContinuousLinearEquiv (by simp) (d.map q)).injective.comp (d.immersion q)
+    rw [← D.mfderivToContinuousLinearEquiv_coe (by simp)]
+    simpa only [ContinuousLinearMap.coe_comp, ContinuousLinearEquiv.coe_coe] using
+      (D.mfderivToContinuousLinearEquiv (by simp) (d.map q)).injective.comp (d.immersion q)
   have hp : 0 < metricScalarAt (Diffeomorph.pullbackMetricCross g D.symm) (D x₀) := by
     rw [transported_scalar]; exact d.scalar_pos
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = Module.finrank ℝ F := by

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainCollarBlockExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainCollarBlockExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

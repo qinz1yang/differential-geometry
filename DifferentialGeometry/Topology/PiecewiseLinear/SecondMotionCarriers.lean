@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped Topology

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicOrders
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
-import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicOrders
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

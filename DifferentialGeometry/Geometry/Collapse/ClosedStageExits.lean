@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
-import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

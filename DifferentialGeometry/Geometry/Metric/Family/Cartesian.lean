@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

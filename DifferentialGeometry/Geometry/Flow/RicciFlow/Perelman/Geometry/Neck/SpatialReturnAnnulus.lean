@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
-import DifferentialGeometry.Topology.Manifold.GraphBandComplement
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
+public import DifferentialGeometry.Topology.Manifold.GraphBandComplement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

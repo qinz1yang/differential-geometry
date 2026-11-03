@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev Associative.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem nonempty_orientedDiffeomorph_smoothConnectedSum_of_orientedDiffeomorph_right
     {M : ConnectedClosedOrientedManifold.{u} 3}

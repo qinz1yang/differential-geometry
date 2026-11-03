@@ -1,9 +1,13 @@
-import Mathlib.Topology.PartialHomeomorph.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
+module
+
+public import Mathlib.Topology.PartialHomeomorph.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
+
+@[expose] public section
 
 noncomputable section
 

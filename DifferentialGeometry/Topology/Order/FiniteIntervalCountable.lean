@@ -1,5 +1,9 @@
-import Mathlib.Data.Set.Countable
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open Set
 

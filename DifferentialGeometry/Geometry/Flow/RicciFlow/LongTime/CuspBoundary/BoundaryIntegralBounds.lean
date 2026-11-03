@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Boundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Curvature
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Boundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

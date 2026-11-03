@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Bundle.VectorField.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
-import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
+module
+
+public import DifferentialGeometry.Geometry.Bundle.VectorField.Basic
+public import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

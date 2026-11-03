@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.RegularDomain
-import DifferentialGeometry.Topology.Manifold.RegularNeighborhood
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularDomain
+public import DifferentialGeometry.Topology.Manifold.RegularNeighborhood
+
+@[expose] public section
 
 noncomputable section
 

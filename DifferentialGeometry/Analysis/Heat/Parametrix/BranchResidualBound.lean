@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
-import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
-import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientBounds
-import DifferentialGeometry.Geometry.Exponential.BranchCutoff
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
+public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
+public import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientBounds
+public import DifferentialGeometry.Geometry.Exponential.BranchCutoff
+
+@[expose] public section
 
 noncomputable section
 

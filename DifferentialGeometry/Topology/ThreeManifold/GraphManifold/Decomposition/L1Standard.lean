@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Handle.SphereCapComplementIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+module
+
+public import DifferentialGeometry.Topology.Handle.SphereCapComplementIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+
+@[expose] public section
 
 set_option autoImplicit false
 

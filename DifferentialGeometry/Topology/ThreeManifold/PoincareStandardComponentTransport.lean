@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
+module
+
+public import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Embedding.Graph
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

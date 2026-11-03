@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

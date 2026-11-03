@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesOnOpen
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesOnOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

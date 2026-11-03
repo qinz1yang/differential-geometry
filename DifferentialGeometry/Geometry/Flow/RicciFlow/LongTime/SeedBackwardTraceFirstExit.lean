@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowBallScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowBallScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

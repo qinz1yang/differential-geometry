@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.BackgroundCoefficientBounds
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.InteriorProductJetBound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.Splitting
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RiemannInsertion
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.BackgroundCoefficientBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.InteriorProductJetBound
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.Splitting
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RiemannInsertion
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -43,7 +45,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance instCompleteSpaceDecomposition : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -95,7 +97,7 @@ private theorem lieCorrectionZeroInsertionBase_metricPerturbationPath_perOrder_t
   rw [lieCorrectionZeroInsertion_base_eq_neg_covariantDerivativeInsertion, iteratedCovGrad_neg, norm_neg]
   exact hb
 
-private def reindexedCometricDoubleTracePerm : Equiv.Perm (Fin 4) :=
+def reindexedCometricDoubleTracePerm : Equiv.Perm (Fin 4) :=
   ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
 
 noncomputable def reindexedCometricDoubleTrace (g₀ g₁ : SmoothRiemannianMetric I M) :
@@ -152,7 +154,7 @@ theorem reindexedCometricDoubleTrace_eq_pureTrace
       (pureTrace (I := I) (M := M) g₀ g₁ 2).toSection x)
   rw [reindexedCometricDoubleTrace_toSection, pureTrace_toSection]
 
-private noncomputable def lieCorrectionZeroRiemannLiftFib (g₀ : SmoothRiemannianMetric I M) (x : M) :
+noncomputable def lieCorrectionZeroRiemannLiftFib (g₀ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x :=
   (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 lieCorrectionZeroRiemPerm2 x).comp
     ((lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x).comp
@@ -161,7 +163,7 @@ private noncomputable def lieCorrectionZeroRiemannLiftFib (g₀ : SmoothRiemanni
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem lieCorrectionZeroRiemannLiftFib_contMDiff (g₀ : SmoothRiemannianMetric I M) :
+theorem lieCorrectionZeroRiemannLiftFib_contMDiff (g₀ : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 4 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 4 ℝ E)
         (E := fun z : M => TensorRSSpace 2 4 I z) x
@@ -967,7 +969,7 @@ private theorem lieCorrectionZeroInsertionDiff_metricPerturbationPath_perOrder_t
     Finset.sum_nonneg (fun j _ => add_nonneg (sq_nonneg _) (sq_nonneg _))
   nlinarith only [hb, hK_nn i, hlow_nn, mul_nonneg (hK_nn i) hlow_nn]
 
-private noncomputable def lieCorrectionZeroVectorBundleLiftFib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
+noncomputable def lieCorrectionZeroVectorBundleLiftFib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x :=
   (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 lieCorrectionZeroVectorBundleTracePermutation x).comp
     ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
@@ -976,7 +978,7 @@ private noncomputable def lieCorrectionZeroVectorBundleLiftFib (g₀ g₁ : Smoo
         ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem lieCorrectionZeroVectorBundleLiftFib_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M) :
+theorem lieCorrectionZeroVectorBundleLiftFib_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 4 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 4 ℝ E)
         (E := fun z : M => TensorRSSpace 2 4 I z) x
@@ -1042,14 +1044,14 @@ theorem lieCorrectionZeroVectorBundle_eq_ccOperatorFieldComp (g₀ g₁ : Smooth
   rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply, operatorFieldComposition_toSection]
   exact lieCorrectionZeroVectorBundleFib_eq (I := I) (M := M) g₀ g₁ x
 
-private noncomputable def lieCorrectionZeroVectorBundleMetricConnectionDifferenceTermFiber (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
+noncomputable def lieCorrectionZeroVectorBundleMetricConnectionDifferenceTermFiber (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x :=
   (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 lieCorrectionZeroVectorBundleTracePermutation x).comp
     (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
       (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem lieCorrectionZeroVectorBundleMetricConnectionDifferenceTermFiber_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M) :
+theorem lieCorrectionZeroVectorBundleMetricConnectionDifferenceTermFiber_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 1 4 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 1 4 ℝ E)
         (E := fun z : M => TensorRSSpace 1 4 I z) x

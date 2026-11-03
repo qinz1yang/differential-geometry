@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineHessian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineHessian
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
+
+@[expose] public section
 
 noncomputable section
 

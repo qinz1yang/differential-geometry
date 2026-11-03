@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTraced
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixUniform
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTraced
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

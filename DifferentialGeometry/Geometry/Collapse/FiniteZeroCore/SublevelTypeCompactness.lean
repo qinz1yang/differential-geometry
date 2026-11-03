@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Compactness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Compactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSurvivor
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSurvivor
+
+@[expose] public section
 
 set_option autoImplicit false
 

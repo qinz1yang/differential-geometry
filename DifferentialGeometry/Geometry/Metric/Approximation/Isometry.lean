@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.BasepointCompactness
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistortion
-import DifferentialGeometry.Topology.MetricSpace.ProperApproximation
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.BasepointCompactness
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistortion
+public import DifferentialGeometry.Topology.MetricSpace.ProperApproximation
+
+@[expose] public section
 
 noncomputable section
 

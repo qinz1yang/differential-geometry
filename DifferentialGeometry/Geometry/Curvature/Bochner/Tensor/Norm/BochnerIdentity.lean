@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Decomposition
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerLeibniz
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Decomposition
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerLeibniz
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -25,11 +29,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-private local instance tensor0SModelNormedSpace_local {s : ℕ} :
+local instance tensor0SModelNormedSpace_local {s : ℕ} :
     NormedSpace ℝ (Tensor0SModel s ℝ E) :=
   Tensor0SBundle.tensor0SModelNormedSpace (𝕜 := Real) (E := E) s
 
-private local instance tensor0SModelNormedAddCommGroup_local {s : ℕ} :
+local instance tensor0SModelNormedAddCommGroup_local {s : ℕ} :
     NormedAddCommGroup (Tensor0SModel s ℝ E) := inferInstance
 
 noncomputable def partialEval0SField {s : ℕ}

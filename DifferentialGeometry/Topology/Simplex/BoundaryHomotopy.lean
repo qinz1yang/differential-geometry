@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.Basic
-import DifferentialGeometry.Topology.Simplex.BoundaryGluing
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import DifferentialGeometry.Topology.Simplex.BoundaryGluing
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ open ContinuousMap
 variable {n : ℕ} {X : Type*} [TopologicalSpace X]
   {f g : Fin (n + 3) → C(coordinateSet ℝ (Fin (n + 2)), X)}
 
-private def boundaryHomotopyMap
+def boundaryHomotopyMap
     (H : ∀ i, (f i).Homotopy (g i))
     (h : ∀ (i : Fin (n + 3)) (j : Fin (n + 2))
       (t : unitInterval) (p : coordinateSet ℝ (Fin (n + 1))),

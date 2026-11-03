@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
-import DifferentialGeometry.Topology.Ehresmann.SmoothEmbeddedBaseArcEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InteriorEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
+public import DifferentialGeometry.Topology.Ehresmann.SmoothEmbeddedBaseArcEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InteriorEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

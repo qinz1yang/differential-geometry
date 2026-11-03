@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
-import DifferentialGeometry.Topology.Homeomorph.FamilyIsotopyTransfer
-import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
-import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
+public import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

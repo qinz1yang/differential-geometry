@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateDepthExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +24,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-private local instance instManifoldOneOfInf_P6AN2 {M : Type u} [TopologicalSpace M]
+local instance instManifoldOneOfInf_P6AN2 {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 

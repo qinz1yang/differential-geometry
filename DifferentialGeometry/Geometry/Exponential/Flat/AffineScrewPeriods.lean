@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Torsion
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+module
+
+public import Mathlib.GroupTheory.Torsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

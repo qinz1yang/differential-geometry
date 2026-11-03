@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
+
+@[expose] public section
 
 set_option autoImplicit false
 

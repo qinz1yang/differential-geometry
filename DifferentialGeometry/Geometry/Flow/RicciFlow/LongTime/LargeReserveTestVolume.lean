@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialReserveTransport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,11 +19,10 @@ open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport)
 open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
-open private PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold
-  seed_scalar_le_three_div_sq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialStepRetention (exists_spatialWitness_at_own_threshold)
+open DifferentialGeometry.RicciFlow.Surgery (seed_scalar_le_three_div_sq)
 
 private theorem closed_ball_iff {P₀ P₁ : OrientedThreeStage.{u}} {r : ℝ} (hP : P₀ = P₁)
     {g₀ : P₀.Metric} {g₁ : P₁.Metric} (hg : HEq g₀ g₁)

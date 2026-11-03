@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlotsWithoutTransition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixContradictionFromKernel
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlotsWithoutTransition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixContradictionFromKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

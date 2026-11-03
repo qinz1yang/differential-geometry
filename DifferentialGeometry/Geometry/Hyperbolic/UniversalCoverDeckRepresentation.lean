@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryHom
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryHom
+
+@[expose] public section
 
 noncomputable section
 

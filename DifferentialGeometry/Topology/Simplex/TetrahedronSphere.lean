@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.Sphere
+module
+
+public import DifferentialGeometry.Topology.Simplex.Sphere
+
+@[expose] public section
 
 noncomputable section
 

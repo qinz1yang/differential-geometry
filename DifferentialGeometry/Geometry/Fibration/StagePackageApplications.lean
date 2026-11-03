@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StagePackage
-import DifferentialGeometry.Geometry.Fibration.StageSmoothApplications
-import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStepApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StagePackage
+public import DifferentialGeometry.Geometry.Fibration.StageSmoothApplications
+public import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStepApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

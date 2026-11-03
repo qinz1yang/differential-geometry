@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Topology.Instances.AddCircle.Real
-import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
-import DifferentialGeometry.Geometry.HarmonicMap.BoundaryRegularity
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+module
+
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
+public import DifferentialGeometry.Geometry.HarmonicMap.BoundaryRegularity
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Metric Manifold

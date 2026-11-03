@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+
+@[expose] public section
 
 noncomputable section
 

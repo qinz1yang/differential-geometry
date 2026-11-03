@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionNoShortcut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionNoShortcut
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
+
+@[expose] public section
 
 set_option autoImplicit false
 

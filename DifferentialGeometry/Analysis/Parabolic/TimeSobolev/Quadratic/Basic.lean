@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.LocallyConvex.WeakSpace
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Topology.Semicontinuity.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.Semicontinuity.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

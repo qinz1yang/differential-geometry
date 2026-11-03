@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingSmooth
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

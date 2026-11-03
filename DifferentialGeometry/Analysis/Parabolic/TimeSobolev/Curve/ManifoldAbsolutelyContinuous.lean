@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+
+@[expose] public section
 
 open Set
 open scoped Manifold

@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HModel
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HModel
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

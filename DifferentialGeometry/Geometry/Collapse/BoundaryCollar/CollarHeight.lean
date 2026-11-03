@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 

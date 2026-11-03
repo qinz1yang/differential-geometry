@@ -1,6 +1,31 @@
-import Mathlib.Topology.Order.MonotoneConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+module
+
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.MonotoneConvergence
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology ENNReal
@@ -130,11 +155,11 @@ section BackwardSlice
 variable [CompleteSpace E]
   {D : RealTimeInterval} (F : CheegerGromovCompactness.PointedFlowData (I := I) D)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
+local instance BackwardSliceMass.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceBackwardSliceMass : ChartedSpace H F.M := F.charted
+local instance instIsManifoldBackwardSliceMass : IsManifold I ∞ F.M := F.smooth
+local instance BackwardSliceMass.instT2SpaceM : T2Space F.M := F.t2
+local instance BackwardSliceMass.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem backwardSliceSequence_normalizedShrinkerMass_tendsto
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)

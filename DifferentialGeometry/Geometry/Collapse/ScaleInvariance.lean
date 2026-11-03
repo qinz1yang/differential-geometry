@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

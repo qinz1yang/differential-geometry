@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.Product
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz
+
+@[expose] public section
 
 noncomputable section
 

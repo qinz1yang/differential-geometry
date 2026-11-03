@@ -1,7 +1,11 @@
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.TangentVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalLift
-import DifferentialGeometry.Geometry.Curve.Curvature
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.TangentVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalLift
+public import DifferentialGeometry.Geometry.Curve.Curvature
+
+@[expose] public section
 
 noncomputable section
 

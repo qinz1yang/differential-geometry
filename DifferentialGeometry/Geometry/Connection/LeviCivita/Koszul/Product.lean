@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+module
+
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

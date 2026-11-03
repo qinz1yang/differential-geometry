@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+
+@[expose] public section
 
 noncomputable section
 

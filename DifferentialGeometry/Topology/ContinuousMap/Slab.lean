@@ -1,6 +1,10 @@
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.Order.OrderClosed
+module
+
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

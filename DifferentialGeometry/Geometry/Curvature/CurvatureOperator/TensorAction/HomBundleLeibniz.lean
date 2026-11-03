@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

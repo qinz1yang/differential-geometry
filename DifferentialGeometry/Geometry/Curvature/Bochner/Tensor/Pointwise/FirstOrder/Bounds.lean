@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.DerivativeNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.FixedFieldThirdOrder
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceFiberEnergy
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.DerivativeNorm
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.FixedFieldThirdOrder
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceFiberEnergy
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
+import all DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (embedRS
@@ -57,7 +62,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance Bounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in

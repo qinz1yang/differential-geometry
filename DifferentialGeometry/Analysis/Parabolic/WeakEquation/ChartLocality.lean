@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
-import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
-import DifferentialGeometry.Analysis.Calculus.DifferentialOperator.Support
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
+public import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Calculus.DifferentialOperator.Support
+
+@[expose] public section
 
 noncomputable section
 

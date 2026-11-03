@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
-import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
-import DifferentialGeometry.Geometry.Comparison.TangentDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
+public import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
+public import DifferentialGeometry.Geometry.Comparison.TangentDimension
+import all DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

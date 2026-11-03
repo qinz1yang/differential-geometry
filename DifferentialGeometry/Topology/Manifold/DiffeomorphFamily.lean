@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Data.List.Nodup
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Analysis.Calculus.FDeriv.Pi
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Data.List.Nodup
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold

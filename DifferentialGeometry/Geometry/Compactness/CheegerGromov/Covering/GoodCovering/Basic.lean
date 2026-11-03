@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.BallMultiplicityBound
-import DifferentialGeometry.Topology.MetricSpace.Packing
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.BallMultiplicityBound
+public import DifferentialGeometry.Topology.MetricSpace.Packing
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
 
 noncomputable section
 

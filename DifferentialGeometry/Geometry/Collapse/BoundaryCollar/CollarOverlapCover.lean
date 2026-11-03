@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
-import DifferentialGeometry.Topology.Connected.Separation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+public import DifferentialGeometry.Topology.Connected.Separation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.Double.Reflection
-import DifferentialGeometry.Topology.Double.SideHomotopy
-import DifferentialGeometry.Topology.Homeomorph.HeightBand
-import DifferentialGeometry.Topology.Homology.OpenCover
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Double.Reflection
+public import DifferentialGeometry.Topology.Double.SideHomotopy
+public import DifferentialGeometry.Topology.Homeomorph.HeightBand
+public import DifferentialGeometry.Topology.Homology.OpenCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

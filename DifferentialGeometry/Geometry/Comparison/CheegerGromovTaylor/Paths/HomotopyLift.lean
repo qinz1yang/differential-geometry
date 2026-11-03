@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.ExponentialLift
-import DifferentialGeometry.Geometry.Metric.Path.Homotopy
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.ExponentialLift
+public import DifferentialGeometry.Geometry.Metric.Path.Homotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

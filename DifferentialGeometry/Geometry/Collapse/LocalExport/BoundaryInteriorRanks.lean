@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
-import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
+public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

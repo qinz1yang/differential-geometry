@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Exchange
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Exchange
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

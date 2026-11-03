@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightMidpoint
-import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInterpolation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInterpolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

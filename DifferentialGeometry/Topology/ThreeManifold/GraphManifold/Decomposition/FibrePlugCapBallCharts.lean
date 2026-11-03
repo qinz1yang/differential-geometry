@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideBall
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideBall
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +26,7 @@ def capBallAmbientNegation :
     EuclideanSpace ℝ (Fin 3) ≃ₘ⟮𝓡 3, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3) :=
   (ContinuousLinearEquiv.neg ℝ).toDiffeomorph
 
-private theorem exists_capBallAmbientExtension (i : Fin B.sphereCount) :
+theorem exists_capBallAmbientExtension (i : Fin B.sphereCount) :
     ∃ R : EuclideanSpace ℝ (Fin 3) ≃ₘ⟮𝓡 3, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3),
       (R = Diffeomorph.refl (𝓡 3) (EuclideanSpace ℝ (Fin 3)) ∞ ∨
         R = capBallAmbientNegation) ∧
@@ -78,7 +83,7 @@ variable {W : CompactCarrier.{u}}
   (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
   (heq : ∀ z s, d (z, s) = E.boundedSplitTubeMap h hlin (z.down, s))
 
-private abbrev capBallB := boundedPlugCutBoundary d hs hI A hA hav
+abbrev capBallB := boundedPlugCutBoundary d hs hI A hA hav
 
 local instance capBallTargetCharts {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C) :
     ChartedSpace (EuclideanHalfSpace 3) B.SphereCapQuotient :=
@@ -123,7 +128,7 @@ private theorem boundedPlugCapBallMap_injOn (i : Fin 2) :
 
 include heq in
 set_option backward.isDefEq.respectTransparency false in
-private theorem exists_boundedPlugCapBallChart (i : Fin 2) :
+theorem exists_boundedPlugCapBallChart (i : Fin 2) :
     ∃ P : PartialDiffeomorph (𝓡 3) (capBallB d hs hI A hA hav).sphereCapCarrier.model
       (EuclideanSpace ℝ (Fin 3)) (capBallB d hs hI A hA hav).sphereCapCarrier.Carrier ∞,
       P.source = Metric.ball 0 (5 / 2) ∧
@@ -166,7 +171,7 @@ theorem boundedPlugCapBallChart_closedTwo (i : Fin 2) :
   linarith
 
 set_option backward.isDefEq.respectTransparency false in
-private def boundedPlugCapCellCorrection (i : Fin 2) :
+def boundedPlugCapCellCorrection (i : Fin 2) :
     ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 :=
   let B := capBallB d hs hI A hA hav
   let D := B.sphereCapOrientationData.reparameterization i

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Hom
-import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Hom
+public import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

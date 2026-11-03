@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

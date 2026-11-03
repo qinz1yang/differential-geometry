@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set
@@ -7,7 +11,7 @@ namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private def radialExtensionFun (f : C(sphere (0 : E) 1, sphere (0 : F) 1)) (x : E) : F := by
+def radialExtensionFun (f : C(sphere (0 : E) 1, sphere (0 : F) 1)) (x : E) : F := by
   classical
   exact if hx : x = 0 then 0 else
     ‖x‖ • (f ((homeomorphUnitSphereProd E) ⟨x, hx⟩).1 : F)
@@ -21,7 +25,7 @@ private theorem radialExtensionFun_norm (f : C(sphere (0 : E) 1, sphere (0 : F) 
   · simp [radialExtensionFun, hx]
   · simp [radialExtensionFun, hx, norm_smul, norm_eq_of_mem_sphere]
 
-private theorem continuous_radialExtensionFun (f : C(sphere (0 : E) 1, sphere (0 : F) 1)) :
+theorem continuous_radialExtensionFun (f : C(sphere (0 : E) 1, sphere (0 : F) 1)) :
     Continuous (radialExtensionFun f) := by
   have hc : ContinuousOn (radialExtensionFun f) ({0}ᶜ : Set E) := by
     rw [continuousOn_iff_continuous_domRestrict]

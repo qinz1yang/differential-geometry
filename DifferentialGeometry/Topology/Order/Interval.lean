@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

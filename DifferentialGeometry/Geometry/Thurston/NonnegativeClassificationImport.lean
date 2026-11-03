@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 

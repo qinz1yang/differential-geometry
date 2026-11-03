@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryTransition
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 

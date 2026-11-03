@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.LinearAlgebra.Bivector
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.Bivector
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 

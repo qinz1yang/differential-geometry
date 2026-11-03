@@ -1,5 +1,9 @@
-import Mathlib.Order.Zorn
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+module
+
+public import Mathlib.Order.Zorn
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev StandardMaximalExtension.E3 := EuclideanSpace ℝ (Fin 3)
 namespace PartialStandardSolution
 
 theorem exists_chain_upper_bound (C : Set PartialStandardSolution)
@@ -27,7 +31,7 @@ theorem exists_chain_upper_bound (C : Set PartialStandardSolution)
     obtain ⟨L, ⟨S, hSC, rfl⟩, htS⟩ := lt_sSup_iff.mp hmem.2
     exact ⟨S, hSC, (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mpr ⟨hmem.1, htS⟩⟩
   choose cover hcover_mem hcover_time using hcover
-  let g : ℝ → SmoothRiemannianMetric (𝓡 3) E3 := fun t =>
+  let g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardMaximalExtension.E3 := fun t =>
     if ht : t ∈ D.carrier then (cover t ht).metric t else DifferentialGeometry.RicciFlow.StandardCap.metric
   have hagree (S : PartialStandardSolution) (hSC : S ∈ C) (t : ℝ) (ht : t ∈ S.domain) :
       g t = S.metric t := by
@@ -38,24 +42,24 @@ theorem exists_chain_upper_bound (C : Set PartialStandardSolution)
     · rcases hchain (hcover_mem t htD) hSC heq with he | he
       · exact (he.2 t (hcover_time t htD)).symm
       · exact he.2 t ht
-  have hsmooth : ContDiffOn ℝ ∞ (F := E3 →L[ℝ] E3 →L[ℝ] ℝ)
-      (fun p : ℝ × E3 => by exact (g p.1).inner p.2) (D.carrier ×ˢ (univ : Set E3)) := by
+  have hsmooth : ContDiffOn ℝ ∞ (F := StandardMaximalExtension.E3 →L[ℝ] StandardMaximalExtension.E3 →L[ℝ] ℝ)
+      (fun p : ℝ × StandardMaximalExtension.E3 => by exact (g p.1).inner p.2) (D.carrier ×ˢ (univ : Set StandardMaximalExtension.E3)) := by
     apply contDiffOn_of_locally_contDiffOn
     intro p hp
     let S := cover p.1 hp.1
     have hSC : S ∈ C := hcover_mem p.1 hp.1
     have hpS : p.1 ∈ S.domain := hcover_time p.1 hp.1
-    let O : Set (ℝ × E3) := {q | ENNReal.ofReal q.1 < S.lifetime}
+    let O : Set (ℝ × StandardMaximalExtension.E3) := {q | ENNReal.ofReal q.1 < S.lifetime}
     have hO : IsOpen O := isOpen_lt (ENNReal.continuous_ofReal.comp continuous_fst) continuous_const
     refine ⟨O, hO, ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos p.1).mp hpS).2, ?_⟩
-    have hsub : (D.carrier ×ˢ (univ : Set E3)) ∩ O ⊆ S.domain ×ˢ (univ : Set E3) := by
+    have hsub : (D.carrier ×ˢ (univ : Set StandardMaximalExtension.E3)) ∩ O ⊆ S.domain ×ˢ (univ : Set StandardMaximalExtension.E3) := by
       intro q hq
       exact ⟨(mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos q.1).mpr
         ⟨((mem_lifetimeInterval_carrier T hT q.1).mp hq.1.1).1, hq.2⟩, mem_univ _⟩
     apply (S.smooth.mono hsub).congr
     intro q hq
     rw [hagree S hSC q.1 (hsub hq).1]
-  have hequation : ∀ t ∈ D.carrier, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+  have hequation : ∀ t ∈ D.carrier, ∀ (x : StandardMaximalExtension.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun r => (g r).inner x v w)
         (-2 * ricciTensor (g t) x v w) (Ici 0) t := by
     intro t ht x v w
@@ -68,11 +72,11 @@ theorem exists_chain_upper_bound (C : Set PartialStandardSolution)
     have he : (fun r => (g r).inner x v w) =ᶠ[𝓝[Ici 0] t]
         (fun r => (S.metric r).inner x v w) := by
       filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds hn] with r hr hrS
-      exact congrArg (fun m : SmoothRiemannianMetric (𝓡 3) E3 => m.inner x v w)
+      exact congrArg (fun m : SmoothRiemannianMetric (𝓡 3) StandardMaximalExtension.E3 => m.inner x v w)
         (hagree S hSC r ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos r).mpr ⟨hr, hrS⟩))
     have het := hagree S hSC t htS
     have hh := (S.equation t htS x v w).congr_of_eventuallyEq he
-      (congrArg (fun m : SmoothRiemannianMetric (𝓡 3) E3 => m.inner x v w) het)
+      (congrArg (fun m : SmoothRiemannianMetric (𝓡 3) StandardMaximalExtension.E3 => m.inner x v w) het)
     rw [← het] at hh
     exact hh
   have hzero : (0 : ℝ) ∈ D.carrier :=
@@ -85,7 +89,7 @@ theorem exists_chain_upper_bound (C : Set PartialStandardSolution)
     rw [hagree (cover t ht) (hcover_mem t ht) t (hcover_time t ht)]
     exact (cover t ht).complete t (hcover_time t ht)
   have hbound : ∀ θ : ℝ, 0 ≤ θ → ENNReal.ofReal θ < T →
-      ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc 0 θ, ∀ x : E3,
+      ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc 0 θ, ∀ x : StandardMaximalExtension.E3,
         Real.sqrt (normSq0S (g t) x 4 (metricRm04 (g t) x)) ≤ K := by
     intro θ hθ hθT
     have hθD : θ ∈ D.carrier := (mem_lifetimeInterval_carrier T hT θ).mpr ⟨hθ, hθT⟩

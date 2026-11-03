@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
-import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
+public import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
+
+@[expose] public section
 
 set_option autoImplicit false
 

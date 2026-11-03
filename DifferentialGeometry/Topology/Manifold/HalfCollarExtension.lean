@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.CompactBicollar
-import DifferentialGeometry.Topology.Manifold.CompactProductBoundaryExtension
-import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalLocalDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.CompactBicollar
+public import DifferentialGeometry.Topology.Manifold.CompactProductBoundaryExtension
+public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalLocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

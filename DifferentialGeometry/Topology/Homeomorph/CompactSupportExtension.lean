@@ -1,9 +1,18 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Topology.Order
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Topology.Order
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -11,12 +20,13 @@ open Set _root_.Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem continuous_subtypeCongr_identity_open {U K : Set X}
+theorem continuous_subtypeCongr_identity_open {U K : Set X}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
     (e : U ≃ₜ U) (hfix : ∀ x : U, (x : X) ∉ K → e x = x) :
-    Continuous (by
+    @Continuous X X _ _ (by
       classical
-      exact fun x : X => e.toEquiv.subtypeCongr (Equiv.refl {x // x ∉ U}) x) := by
+      exact fun x : X =>
+        (e.toEquiv.subtypeCongr (Equiv.refl {x // x ∉ U}) : X ≃ X) x) := by
   classical
   let F := e.toEquiv.subtypeCongr (Equiv.refl {x // x ∉ U})
   have hFU : ContinuousOn F U := by

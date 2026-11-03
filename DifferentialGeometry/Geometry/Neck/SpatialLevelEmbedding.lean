@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SliceEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SliceEmbedding
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CompactFactorRow
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CompactFactorRowApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceOrientationApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CompactFactorRow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceOrientationApplications
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
-import DifferentialGeometry.Geometry.Fibration.FirstGraphData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphData
+public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

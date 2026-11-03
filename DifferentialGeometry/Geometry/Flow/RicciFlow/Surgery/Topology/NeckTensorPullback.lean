@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.TensorReference
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.TensorReference
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+
+@[expose] public section
 
 noncomputable section
 

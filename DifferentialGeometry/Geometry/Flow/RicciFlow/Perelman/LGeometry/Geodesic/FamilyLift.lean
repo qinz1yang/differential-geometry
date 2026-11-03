@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curve.VelocityFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.PhaseFamily
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.FamilyLift
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Curve.VelocityFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.PhaseFamily
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.FamilyLift
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman

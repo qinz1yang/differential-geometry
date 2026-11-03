@@ -1,10 +1,13 @@
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.NatEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.EmbeddedBallTransport
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.NatEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.EmbeddedBallTransport
+
+@[expose] public section
 
 open Set Topology
 

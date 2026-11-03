@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.SmoothDiffeomorphism
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RegularSublevelFibreDiffeomorphism
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.SmoothDiffeomorphism
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RegularSublevelFibreDiffeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

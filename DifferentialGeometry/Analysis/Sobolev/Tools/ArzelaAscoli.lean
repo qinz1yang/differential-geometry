@@ -1,4 +1,13 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Analysis.Convolution
+public import Mathlib.Order.Filter.Tendsto
+public import Mathlib.Probability.Density
+
+@[expose] public section
 
 noncomputable section
 

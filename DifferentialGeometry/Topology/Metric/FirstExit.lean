@@ -1,6 +1,10 @@
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Analysis.Order.FirstExit
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Analysis.Order.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

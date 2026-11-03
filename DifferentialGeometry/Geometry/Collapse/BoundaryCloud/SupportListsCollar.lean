@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

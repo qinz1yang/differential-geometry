@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
-import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

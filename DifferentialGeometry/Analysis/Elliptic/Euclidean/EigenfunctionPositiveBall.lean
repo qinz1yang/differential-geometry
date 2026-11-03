@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive
-import DifferentialGeometry.Analysis.Spectral.Dirichlet.PositiveFirstEigenfunction
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive
+
+@[expose] public section
 
 set_option autoImplicit false
 

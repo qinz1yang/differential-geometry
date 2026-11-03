@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingInverse
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Convergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingInverse
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Convergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

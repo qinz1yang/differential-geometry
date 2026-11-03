@@ -1,16 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCentres
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRank
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimCentre
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCover
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

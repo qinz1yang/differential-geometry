@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.SurfaceTriangulationSmoothing
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereChartTriangulation
+module
+
+public import DifferentialGeometry.Topology.Manifold.SurfaceTriangulationSmoothing
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereChartTriangulation
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

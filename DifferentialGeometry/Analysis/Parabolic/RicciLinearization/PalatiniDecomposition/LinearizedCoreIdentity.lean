@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LieCovariantDerivative
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.UnitEvaluation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LieCovariantDerivative
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.BackgroundDifference
+import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
+import all DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -37,7 +42,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
+private local instance LinearizedCoreIdentity.tensorRSNormedAddCommGroupOfRiemannianBundle
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => Tensor0SBundle.TensorRSSpace r s I y)]
       (x : M) :
     NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I x) :=
@@ -224,7 +229,7 @@ private lemma lrConnectionDifference_inner (g₀ : SmoothRiemannianMetric I M)
     map_smul, smul_apply, smul_eq_mul,
     DifferentialGeometry.Geometry.Operator.inner_metricSharp]
 
-private def linearizedKoszulTensor (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) :
+def linearizedKoszulTensor (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) :
     SmoothCcTensor g₀ 0 3 :=
   (1 / 2 : ℝ) •
     (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 2)
@@ -1098,12 +1103,12 @@ private lemma lrQuadF_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three]
 
-private def lrSigmaW1 : Equiv.Perm (Fin 6) :=
+def lrSigmaW1 : Equiv.Perm (Fin 6) :=
   ⟨fun i => (![0, 5, 2, 1, 3, 4] : Fin 6 → Fin 6) i,
    fun i => (![0, 3, 2, 4, 5, 1] : Fin 6 → Fin 6) i,
    by decide, by decide⟩
 
-private def lrSigmaW2 : Equiv.Perm (Fin 6) :=
+def lrSigmaW2 : Equiv.Perm (Fin 6) :=
   ⟨fun i => (![4, 0, 2, 1, 3, 5] : Fin 6 → Fin 6) i,
    fun i => (![1, 3, 2, 4, 0, 5] : Fin 6 → Fin 6) i,
    by decide, by decide⟩

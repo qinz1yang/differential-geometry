@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Vanishing
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Vanishing
+
+@[expose] public section
 
 set_option autoImplicit false
 

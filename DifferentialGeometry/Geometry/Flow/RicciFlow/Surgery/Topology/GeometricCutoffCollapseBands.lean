@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +32,7 @@ theorem tipCoordinate_neg : w.tipCoordinate < 0 := by
 
 abbrev CollapseBandDomain := Sphere 2 × Icc w.tipCoordinate 0
 
-private theorem collapseBandParameter_mem (x : w.CollapseBandDomain) :
+theorem collapseBandParameter_mem (x : w.CollapseBandDomain) :
     -δ⁻¹ < (x.2 : ℝ) ∧ (x.2 : ℝ) < δ⁻¹ :=
   ⟨lt_of_lt_of_le w.tipCoordinate_lower x.2.2.1,
     lt_of_le_of_lt x.2.2.2 (inv_pos.mpr neck.delta_pos)⟩

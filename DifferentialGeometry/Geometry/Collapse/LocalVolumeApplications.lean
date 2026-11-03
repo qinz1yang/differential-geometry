@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
-import DifferentialGeometry.Geometry.Collapse.LocalVolumeDimension
-import DifferentialGeometry.Geometry.Collapse.LocalVolumeCubes
-import DifferentialGeometry.Geometry.Collapse.LocalVolumeSequence
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
+public import DifferentialGeometry.Geometry.Collapse.LocalVolumeDimension
+public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCubes
+public import DifferentialGeometry.Geometry.Collapse.LocalVolumeSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

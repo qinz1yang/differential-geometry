@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingAnnularBand
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialGenerator
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingAnnularBand
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialGenerator
+
+@[expose] public section
 
 open Set
 

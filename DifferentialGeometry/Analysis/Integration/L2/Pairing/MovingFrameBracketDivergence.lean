@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 open DifferentialGeometry.Geometry.Curvature

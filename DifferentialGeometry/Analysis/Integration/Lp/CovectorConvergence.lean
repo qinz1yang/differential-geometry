@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
+
+@[expose] public section
 
 noncomputable section
 

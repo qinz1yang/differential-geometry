@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Multilinear.SymmetricContraction
-import DifferentialGeometry.Geometry.Operator.LichnerowiczLaplacian
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
+public import DifferentialGeometry.Analysis.Multilinear.SymmetricContraction
+public import DifferentialGeometry.Geometry.Operator.LichnerowiczLaplacian
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

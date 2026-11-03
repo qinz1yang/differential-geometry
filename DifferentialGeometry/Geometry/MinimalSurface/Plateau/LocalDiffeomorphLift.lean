@@ -1,9 +1,33 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
-import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionSmoothInterior
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
+public import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionLift
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionSmoothInterior
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 

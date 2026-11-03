@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Cobordism.Filling.AcyclicFilling
-import DifferentialGeometry.Topology.Homology.Punctures.RoundedDouble
-import DifferentialGeometry.Topology.Manifold.LinearRechart
-import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedDouble
+module
+
+public import DifferentialGeometry.Topology.Cobordism.Filling.AcyclicFilling
+public import DifferentialGeometry.Topology.Homology.Punctures.RoundedDouble
+public import DifferentialGeometry.Topology.Manifold.LinearRechart
+public import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedDouble
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

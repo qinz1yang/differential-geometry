@@ -1,11 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Geometry.Metric.Pullback.Localization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalWeakCompactness
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.WeightedLowerSemicontinuity
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.WeightedLowerSemicontinuity
+
+@[expose] public section
 
 section
 

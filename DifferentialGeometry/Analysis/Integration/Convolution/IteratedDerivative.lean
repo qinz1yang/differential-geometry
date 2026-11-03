@@ -1,5 +1,9 @@
-import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

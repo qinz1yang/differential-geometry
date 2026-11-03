@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimMetricControl
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimMetricControl
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
 
-private local instance timeControlMetricC1 : IsManifold I 1 M :=
+local instance timeControlMetricC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem metric_inner_time_difference_le_of_ricci_bound
@@ -72,11 +76,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval}
 
-private local instance timeControlTopology (F : PointedFlowData.{u, uE, uH} (I := I) D) :
+local instance timeControlTopology (F : PointedFlowData.{u, uE, uH} (I := I) D) :
     TopologicalSpace F.M := F.topology
-private local instance timeControlCharted (F : PointedFlowData.{u, uE, uH} (I := I) D) :
+local instance timeControlCharted (F : PointedFlowData.{u, uE, uH} (I := I) D) :
     ChartedSpace H F.M := F.charted
-private local instance timeControlSmooth (F : PointedFlowData.{u, uE, uH} (I := I) D) :
+local instance timeControlSmooth (F : PointedFlowData.{u, uE, uH} (I := I) D) :
     IsManifold I ∞ F.M := F.smooth
 private local instance timeControlT2 (F : PointedFlowData.{u, uE, uH} (I := I) D) :
     T2Space F.M := F.t2

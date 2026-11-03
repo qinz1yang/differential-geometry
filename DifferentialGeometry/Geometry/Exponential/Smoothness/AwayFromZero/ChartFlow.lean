@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

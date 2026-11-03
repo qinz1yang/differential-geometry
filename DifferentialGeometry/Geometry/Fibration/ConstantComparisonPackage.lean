@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.RawAlignmentFullPackage
-import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
-import DifferentialGeometry.Geometry.Fibration.SlimStrictComparisonPackage
-import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+module
+
+public import DifferentialGeometry.Geometry.Fibration.RawAlignmentFullPackage
+public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.SlimStrictComparisonPackage
+public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

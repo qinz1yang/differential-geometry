@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivityStructure
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerTerms
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphPowerDifference
-import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivityStructure
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerTerms
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphPowerDifference
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

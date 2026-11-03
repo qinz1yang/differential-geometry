@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimPartialOfImm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimParam
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimPartialOfImm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimParam
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

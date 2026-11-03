@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureDerivative
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Tower
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureDerivative
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+
+@[expose] public section
 
 set_option autoImplicit false
 

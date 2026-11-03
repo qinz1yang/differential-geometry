@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponents
-import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurve
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponents
+public import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurve
+
+@[expose] public section
 
 set_option autoImplicit false
 

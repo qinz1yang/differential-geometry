@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+
+@[expose] public section
 
 noncomputable section
 

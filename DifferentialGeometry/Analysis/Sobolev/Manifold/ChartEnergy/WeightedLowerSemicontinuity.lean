@@ -1,14 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothHolderBound
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
-import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Composition
-import DifferentialGeometry.Geometry.Metric.Pullback.Localization
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothHolderBound
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+public import DifferentialGeometry.Geometry.Metric.Pullback.Localization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+
+@[expose] public section
 
 section
 

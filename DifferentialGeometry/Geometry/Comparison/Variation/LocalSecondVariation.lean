@@ -1,12 +1,14 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicEndpoints
-import DifferentialGeometry.Geometry.Comparison.Variation.LocalEnergyDerivatives
-import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
-import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicEndpoints
+public import DifferentialGeometry.Geometry.Comparison.Variation.LocalEnergyDerivatives
+public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory

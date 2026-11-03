@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import DifferentialGeometry.Analysis.Asymptotics.TruncatedBallPower
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryPower
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import DifferentialGeometry.Analysis.Asymptotics.TruncatedBallPower
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryPower
+
+@[expose] public section
 
 section
 

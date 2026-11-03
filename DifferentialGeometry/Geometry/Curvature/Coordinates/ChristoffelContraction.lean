@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

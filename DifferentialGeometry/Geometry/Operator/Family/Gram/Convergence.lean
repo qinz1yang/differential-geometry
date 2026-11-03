@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.UniformUpperBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.UniformUpperBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+public import DifferentialGeometry.Topology.UniformConvergence
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 

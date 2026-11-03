@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+
+@[expose] public section
 
 noncomputable section
 

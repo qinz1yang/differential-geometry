@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Topology
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Topology
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,12 +21,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-private local instance tangentSpaceNormedAddCommGroup
+local instance Measure.tangentSpaceNormedAddCommGroup
     (x : M) : NormedAddCommGroup (TangentSpace I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TangentSpace I y) x
 
-private local instance tangentSpaceInnerProductSpace
+local instance Measure.tangentSpaceInnerProductSpace
     (x : M) : InnerProductSpace ℝ (TangentSpace I x) :=
   Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
 

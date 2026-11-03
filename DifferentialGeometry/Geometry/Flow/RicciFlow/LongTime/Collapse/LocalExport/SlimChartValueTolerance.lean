@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
+
+@[expose] public section
 
 set_option autoImplicit false
 

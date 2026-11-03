@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
-import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalSurface
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCoverOrientation
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.UnitSphereMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Curvature.Surface.PositiveCurvatureSphere
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalSurface
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCoverOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Curvature.Surface.PositiveCurvatureSphere
+public import DifferentialGeometry.Topology.FiberBundle.Separation
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
-import DifferentialGeometry.Geometry.Connection.Flow
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Complete
+public import DifferentialGeometry.Geometry.Connection.Flow
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+
+@[expose] public section
 
 open Bundle Manifold Set
 open scoped ContDiff Manifold

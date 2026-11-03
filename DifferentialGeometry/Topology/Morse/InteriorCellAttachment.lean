@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Morse.CellAttachment
-import DifferentialGeometry.Topology.Morse.InteriorRestriction
-import DifferentialGeometry.Topology.Morse.ModelTransport
-import DifferentialGeometry.Topology.Morse.SublevelRestriction
+module
+
+public import DifferentialGeometry.Topology.Morse.CellAttachment
+public import DifferentialGeometry.Topology.Morse.InteriorRestriction
+public import DifferentialGeometry.Topology.Morse.ModelTransport
+public import DifferentialGeometry.Topology.Morse.SublevelRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

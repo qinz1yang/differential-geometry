@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.Pullback
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Pullback
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

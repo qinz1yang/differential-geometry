@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.PointedNormalCharts
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Countable
-import DifferentialGeometry.Topology.Metric.SeparableCover
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.PointedNormalCharts
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Countable
+public import DifferentialGeometry.Topology.Metric.SeparableCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

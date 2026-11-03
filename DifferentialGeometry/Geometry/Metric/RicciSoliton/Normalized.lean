@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Operations
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarLowerBound
-import DifferentialGeometry.Geometry.Operator.NormGradSqScaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Operations
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarLowerBound
+public import DifferentialGeometry.Geometry.Operator.NormGradSqScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

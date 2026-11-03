@@ -1,8 +1,12 @@
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.Topology.Manifold.SmoothBicollar
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
-import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
-import DifferentialGeometry.Topology.VanKampen.TwoBoundaryCollars
+module
+
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+public import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
+public import DifferentialGeometry.Topology.VanKampen.TwoBoundaryCollars
+
+@[expose] public section
 
 noncomputable section
 

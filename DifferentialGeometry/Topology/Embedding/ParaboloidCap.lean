@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+
+@[expose] public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

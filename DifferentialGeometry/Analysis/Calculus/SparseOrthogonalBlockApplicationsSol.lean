@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+
+@[expose] public section
 
 set_option autoImplicit false
 

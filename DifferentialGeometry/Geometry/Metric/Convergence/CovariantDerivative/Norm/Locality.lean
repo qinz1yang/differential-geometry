@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance tensorLocalityC1 : IsManifold I 1 M :=
+local instance tensorLocalityC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance tensorLocalityC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)

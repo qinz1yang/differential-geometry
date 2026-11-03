@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
-import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleChartTrivialization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleChartTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

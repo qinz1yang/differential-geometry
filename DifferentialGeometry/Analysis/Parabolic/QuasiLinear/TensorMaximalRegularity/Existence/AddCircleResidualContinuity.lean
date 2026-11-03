@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentStability
-import DifferentialGeometry.Analysis.Integration.Lp.Composition
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentStability
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentStability
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,14 +16,12 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev
 
-open private vectorTensorHsNormedSpace from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentStability
 
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem principal_memLp
+theorem principal_memLp
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a : Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T)) :
@@ -27,7 +29,7 @@ private theorem principal_memLp
       ∞ (timeMeasure T) :=
   AddCircle.memLp_parameterPrincipalOperatorHsPi g (Lp.memLp a)
 
-private theorem drift_memLp
+theorem drift_memLp
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (b : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
@@ -38,7 +40,7 @@ private theorem drift_memLp
       (ι := ι) (Ω := ℝ) (μ := timeMeasure T) (p := 2)
       (a := fun t => b t) g (Lp.memLp b)
 
-private abbrev circleHeatVectorForcingResidualCore
+abbrev circleHeatVectorForcingResidualCore
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} :=
   @heatVectorForcingResidualL ι (by infer_instance)
@@ -80,7 +82,7 @@ variable (A1 : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) +
 
 variable (hA1 : MemLp A1 2 (timeMeasure T))
 
-private abbrev circleHeatVectorForcingResidualL :=
+abbrev circleHeatVectorForcingResidualL :=
   circleHeatVectorForcingResidualCore (ι := ι) g hT A2 hA2 C2 hC2 A1 hA1
 
 end CircleResidualOperator

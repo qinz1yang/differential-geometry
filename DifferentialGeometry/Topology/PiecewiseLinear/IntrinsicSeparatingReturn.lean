@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelCurveCrossingDiskInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscutTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicMeridianSystem
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCrossing
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelCurveCrossingDiskInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscutTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicMeridianSystem
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceLocalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryOriginalDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySupportRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryOriginalDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySupportRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

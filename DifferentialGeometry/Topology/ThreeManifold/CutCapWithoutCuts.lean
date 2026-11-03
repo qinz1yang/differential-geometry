@@ -1,6 +1,22 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Connected.Sum
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Connected.Sum
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Connected.LocallyConnected
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +33,7 @@ variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q
 private local instance (M : ClosedOrientedManifold.{u} 3) : LocallyConnectedSpace M.Carrier :=
   ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 3)) M.Carrier
 
-private local instance : ChartedSpace (EuclideanHalfSpace 3) E.tubes.core := E.capping.coreCharts
+local instance instChartedSpaceCutCapWithoutCuts : ChartedSpace (EuclideanHalfSpace 3) E.tubes.core := E.capping.coreCharts
 
 noncomputable def sourceHomeomorphOfIsEmptyIndex [IsEmpty E.tubes.Index] :
     M.Carrier ≃ₜ Q.Carrier ⊕ E.discarded.Carrier :=

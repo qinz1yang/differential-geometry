@@ -1,5 +1,22 @@
-import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+module
+
+public import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 

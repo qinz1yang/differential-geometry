@@ -1,5 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Sobolev.TranslationEstimate
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TranslationEstimate
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Analysis.Convolution
+
+@[expose] public section
 
 noncomputable section
 

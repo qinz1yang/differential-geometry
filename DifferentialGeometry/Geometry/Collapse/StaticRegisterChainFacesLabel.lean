@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesCore
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesEnd
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainZeroLabel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesCore
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesEnd
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainZeroLabel
+
+@[expose] public section
 
 set_option autoImplicit false
 

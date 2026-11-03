@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTypes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTypes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+
+@[expose] public section
 
 set_option autoImplicit false
 

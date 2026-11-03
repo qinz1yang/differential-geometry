@@ -1,22 +1,25 @@
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
-import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
-import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientCoefficients
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointVolumeDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceScalarContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Analysis.Integration.LocallyIntegrable.QuadraticForm
+module
+
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
+public import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientCoefficients
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointVolumeDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceScalarContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+public import DifferentialGeometry.Analysis.Integration.LocallyIntegrable.QuadraticForm
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,12 +30,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-
-private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
@@ -50,9 +47,6 @@ private local instance covectorBilinNormedSpace :
 
 private local instance timeCovectorNormedAddCommGroup : NormedAddCommGroup ((ℝ × E) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance timeCovectorNormedSpace : NormedSpace ℝ ((ℝ × E) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 private local instance projectionNormedAddCommGroup :
     NormedAddCommGroup (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ)) :=
@@ -110,9 +104,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointLaplacianIntegrability.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointLaplacianIntegrability.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointLaplacianIntegrability.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 

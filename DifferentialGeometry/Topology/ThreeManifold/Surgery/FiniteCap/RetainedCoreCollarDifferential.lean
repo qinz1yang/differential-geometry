@@ -1,7 +1,25 @@
-import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalInclusion
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalInclusion
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,12 +27,12 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev RetCollarE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev RetCollarE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev RetCollarS2 := Metric.sphere (0 : RetCollarE3) 1
-private abbrev RetCollarIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev RetCollarIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev RetCollarIH := ModelProd RetCollarE2 (EuclideanHalfSpace 1)
+abbrev RetCollarE3 := EuclideanSpace ℝ (Fin 3)
+abbrev RetCollarE2 := EuclideanSpace ℝ (Fin 2)
+abbrev RetCollarS2 := Metric.sphere (0 : RetCollarE3) 1
+abbrev RetCollarIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev RetCollarIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev RetCollarIH := ModelProd RetCollarE2 (EuclideanHalfSpace 1)
 private local instance : Fact (Module.finrank ℝ RetCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]

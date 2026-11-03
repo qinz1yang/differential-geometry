@@ -1,10 +1,14 @@
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Topology.Compactness.Tube
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
+public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+public import DifferentialGeometry.Topology.Compactness.Tube
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

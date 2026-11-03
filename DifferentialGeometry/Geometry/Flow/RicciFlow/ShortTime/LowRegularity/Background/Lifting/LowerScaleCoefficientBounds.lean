@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedConnectionFirstOrderBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedConnectionFirstOrderBounds
+import all DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+
+@[expose] public section
 
 noncomputable section
 
@@ -729,7 +734,7 @@ theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJe
       mul_le_mul_of_nonneg_left hsum (by norm_num)
     _ = (0 + 4 * B R * A) ^ 2 := by ring
 
-private noncomputable def bgCorrectionFam
+noncomputable def bgCorrectionFam
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g₀
@@ -990,7 +995,7 @@ private theorem bgCorrectionFam_h2
         (fun j _ _ => sq_nonneg _)).trans hT
     exact htame T hδ_le hδ_nonneg hδ hδZ A A hA hA hT2 hT s hs
 
-private noncomputable def bgCorrectionInt
+noncomputable def bgCorrectionInt
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g₀

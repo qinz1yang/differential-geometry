@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

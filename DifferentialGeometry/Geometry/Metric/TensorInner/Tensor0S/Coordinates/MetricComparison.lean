@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.KroneckerQuadraticForm
-import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.KroneckerQuadraticForm
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+
+@[expose] public section
 
 set_option autoImplicit false
 

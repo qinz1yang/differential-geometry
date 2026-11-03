@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.OneSaddleComponents
-import DifferentialGeometry.Topology.Morse.SphereLevelComponents
+module
+
+public import DifferentialGeometry.Topology.Morse.OneSaddleComponents
+public import DifferentialGeometry.Topology.Morse.SphereLevelComponents
+
+@[expose] public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

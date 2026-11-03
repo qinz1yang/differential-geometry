@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Determinant
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Determinant
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
+
+@[expose] public section
 
 noncomputable section
 

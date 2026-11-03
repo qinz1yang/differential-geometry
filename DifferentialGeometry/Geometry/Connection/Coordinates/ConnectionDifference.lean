@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
-import DifferentialGeometry.Analysis.Calculus.ProductPerturbation
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
+module
+
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
+public import DifferentialGeometry.Analysis.Calculus.ProductPerturbation
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
+public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients

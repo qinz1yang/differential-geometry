@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithScalarCurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShiftReducedDriverResidual
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithScalarCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShiftReducedDriverResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

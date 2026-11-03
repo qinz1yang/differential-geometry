@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CanonicalDerivedData
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.InteriorH2
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CanonicalDerivedData
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.InteriorH2
+
+@[expose] public section
 
 noncomputable section
 

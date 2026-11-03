@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

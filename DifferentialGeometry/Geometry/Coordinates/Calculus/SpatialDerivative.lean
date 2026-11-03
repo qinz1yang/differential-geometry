@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
+@[expose] public section
 
 noncomputable section
 

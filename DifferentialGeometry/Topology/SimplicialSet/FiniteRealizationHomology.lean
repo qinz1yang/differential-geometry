@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
-import DifferentialGeometry.Topology.SimplicialSet.RealizationCellInduction
+module
+
+public import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
+public import DifferentialGeometry.Topology.SimplicialSet.RealizationCellInduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

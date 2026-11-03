@@ -1,6 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
@@ -24,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance DifferentiatedContractedBianchi.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem levi_civita_contracted_bianchi_field

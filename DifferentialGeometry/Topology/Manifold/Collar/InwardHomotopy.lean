@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,13 +25,13 @@ private theorem collarZero_mem_source (t : Torus) : (t, halfZero) ∈ halfCollar
   change (0 : ℝ) < 1
   norm_num
 
-private def collarPushHeight (τ a : ℝ) : ℝ := a + τ * max 0 (1 / 2 - a)
+def collarPushHeight (τ a : ℝ) : ℝ := a + τ * max 0 (1 / 2 - a)
 
 private theorem continuous_collarPushHeight : Continuous fun p : ℝ × ℝ => collarPushHeight p.1 p.2 := by
   unfold collarPushHeight
   fun_prop
 
-private def collarHalfPoint (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
+def collarHalfPoint (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
 
 private theorem continuous_collarHalfPoint : Continuous collarHalfPoint :=
   Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
@@ -35,7 +39,7 @@ private theorem continuous_collarHalfPoint : Continuous collarHalfPoint :=
 
 private theorem collarHalfPoint_val (s : ℝ) : (collarHalfPoint s).val 0 = max s 0 := rfl
 
-private def collarPush (τ : ℝ) (q : Torus × EuclideanHalfSpace 1) : Torus × EuclideanHalfSpace 1 :=
+def collarPush (τ : ℝ) (q : Torus × EuclideanHalfSpace 1) : Torus × EuclideanHalfSpace 1 :=
   (q.1, collarHalfPoint (collarPushHeight τ (q.2.val 0)))
 
 private theorem continuous_collarPush :
@@ -100,7 +104,7 @@ section Push
 variable {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
 
 open Classical in
-private def collarPushMap (τ : ℝ) (p : C.Carrier) : C.Carrier :=
+def collarPushMap (τ : ℝ) (p : C.Carrier) : C.Carrier :=
   if h : ∃ j, p ∈ (T.collar j).target then
     T.collar (Classical.choose h) (collarPush τ ((T.collar (Classical.choose h)).symm p))
   else p
@@ -154,7 +158,7 @@ private theorem half_lt_of_not_mem_collarShell {j : Fin n} {p : C.Carrier} (hp :
     exact halfPoint_eq_self_of_height q.2 (le_max_right _ _) (max_eq_left q.2.property)
   · exact (T.collar j).right_inv' hp
 
-private theorem continuous_collarPushMap :
+theorem continuous_collarPushMap :
     Continuous fun x : I × C.Carrier => collarPushMap T (x.1 : ℝ) x.2 := by
   rw [continuous_iff_continuousAt]
   rintro ⟨τ, p⟩

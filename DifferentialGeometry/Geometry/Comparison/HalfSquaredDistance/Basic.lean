@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.CenterOfMass.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.CenterOfMass.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

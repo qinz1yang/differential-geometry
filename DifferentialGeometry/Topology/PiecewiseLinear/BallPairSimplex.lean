@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
+
+@[expose] public section
 
 open Set
 

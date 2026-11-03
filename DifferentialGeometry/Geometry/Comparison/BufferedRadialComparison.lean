@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+module
+
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+
+@[expose] public section
 
 noncomputable section
 

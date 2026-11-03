@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev EnergyTrace.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -27,7 +31,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_continuous_dirichletHs_zero_representative
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (EnergyTrace.I_half n) M)
     {T : ℝ} (hT : 0 < T)
     (u : timeH1 (DirichletHs q (-1)) T)
     (U₁ : timeL2 (DirichletHs q 1) T)

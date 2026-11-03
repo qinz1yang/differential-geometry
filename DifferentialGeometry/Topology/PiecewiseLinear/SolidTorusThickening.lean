@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Collar.Thickening
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+module
+
+public import DifferentialGeometry.Topology.Collar.Thickening
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+
+@[expose] public section
 
 open Set Topology
 

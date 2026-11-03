@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryOrientationNaturality
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryOrientationNaturality
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,7 +42,7 @@ private theorem cappingCollarPullback_comp {C Q : CompactCarrier.{u}}
   DifferentialGeometry.Topology.Manifold.boundary_orientation_eq_of_orientation_preserving_comp
     l r hl hr f p0 (hf.mdifferentiableAt (by simp)) he hpos
 
-private def cappingMatchedCollar {C : CompactCarrier.{u}}
+def cappingMatchedCollar {C : CompactCarrier.{u}}
     (l : PartialDiffeomorph halfCollarModel C.model
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :

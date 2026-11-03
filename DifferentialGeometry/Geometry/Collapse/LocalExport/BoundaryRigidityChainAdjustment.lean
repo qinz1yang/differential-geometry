@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
-import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ContributorSlot
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityChain
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ContributorSlot
+
+@[expose] public section
 
 set_option autoImplicit false
 

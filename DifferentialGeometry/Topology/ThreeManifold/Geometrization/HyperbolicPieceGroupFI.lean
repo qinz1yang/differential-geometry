@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionZeroCut
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
-import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
+public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

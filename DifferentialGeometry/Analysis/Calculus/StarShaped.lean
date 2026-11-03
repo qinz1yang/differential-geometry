@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

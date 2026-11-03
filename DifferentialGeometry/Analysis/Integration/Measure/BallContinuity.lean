@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.OuterMeasure.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+module
+
+public import Mathlib.MeasureTheory.OuterMeasure.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+
+@[expose] public section
 
 open Filter
 open scoped ENNReal Topology

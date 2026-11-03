@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
-import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
+public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

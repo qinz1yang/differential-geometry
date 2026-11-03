@@ -1,5 +1,21 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Exponential
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Exponential
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,10 +41,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance instMeasurableSpaceSegmentBallIntegral : MeasurableSpace E := borel E
+local instance instBorelSpaceSegmentBallIntegral : BorelSpace E := ⟨rfl⟩
+local instance instMeasurableSpaceSegmentBallIntegral2 : MeasurableSpace M := borel M
+local instance instBorelSpaceSegmentBallIntegral2 : BorelSpace M := ⟨rfl⟩
 
 omit [T2Space (TangentBundle I M)] in
 private theorem segmentBall_image_sub

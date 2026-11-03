@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Convex.DerivativeLimit
+module
+
+public import DifferentialGeometry.Analysis.Convex.DerivativeLimit
+
+@[expose] public section
 
 noncomputable section
 

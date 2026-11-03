@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelectionClosedSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelectionClosedSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

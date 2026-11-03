@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorEvolution
-import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorEndomorphism
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.PulledCurvatureEvolution
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorEvolution
+public import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorEndomorphism
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.PulledCurvatureEvolution
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem riemann_pullback_isAlgCurvForm
+theorem CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : F ≃L[ℝ] TangentSpace I x) :
@@ -94,7 +97,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolut
       (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric t))
     let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
-      (riemann_pullback_isAlgCurvForm S s y (ι s y))
+      (CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm S s y (ι s y))
     HasDerivWithinAt (fun s => R s x)
       (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
         (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap) J t := by
@@ -108,7 +111,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolut
     (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric t))
   let T := fun s y => (S.base.rm04 s y).compContinuousLinearMap
     (fun _ => (ι s y).toContinuousLinearMap)
-  let hT := fun s y => riemann_pullback_isAlgCurvForm S s y (ι s y)
+  let hT := fun s y => CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm S s y (ι s y)
   let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism (T s y) (hT s y)
   change HasDerivWithinAt (fun s => R s x)
     (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
@@ -182,7 +185,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_ricci_
       (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric t))
     let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
-      (riemann_pullback_isAlgCurvForm S s y (ι s y))
+      (CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm S s y (ι s y))
     HasDerivWithinAt (fun s => R s x)
       (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
         (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap) J t :=
@@ -237,7 +240,7 @@ theorem exists_uhlenbeck_isometry_with_traceNormalizedCurvatureEndomorphism_evol
           (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric t))
         let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
           ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
-          (riemann_pullback_isAlgCurvForm S s y (ι s y))
+          (CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm S s y (ι s y))
         ∀ x, HasDerivWithinAt (fun s => R s x)
           (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
             (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap)
@@ -288,7 +291,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_evoluti
       (S.family.metric t) (ι t) hι₁ hmetric
     let T := fun s y => (S.base.rm04 s y).compContinuousLinearMap
       (fun _ => (ι s y).toContinuousLinearMap)
-    let hT := fun s y => riemann_pullback_isAlgCurvForm S s y (ι s y)
+    let hT := fun s y => CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm S s y (ι s y)
     let R : ℝ → ∀ y, P.fiber y := fun s y =>
       exteriorPower.traceNormalizedCurvatureSelfAdjoint (T s y) (hT s y)
     let Q : P.fiber x := curvatureOperatorReactionSelfAdjoint3 (R t x)
@@ -326,7 +329,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_evoluti
       (LeviCivita (S.family.metric t))
   let T := fun s y => (S.base.rm04 s y).compContinuousLinearMap
     (fun _ => (ι s y).toContinuousLinearMap)
-  let hT := fun s y => riemann_pullback_isAlgCurvForm S s y (ι s y)
+  let hT := fun s y => CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm S s y (ι s y)
   have h := traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolution
     (F := F) (V := V) S t ι hι hmetric x hdim hRm hode
   exact hc.hasDerivWithinAt_traceNormalizedCurvatureSelfAdjoint (F := F) (V := V)
@@ -359,7 +362,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_ricci_o
       (S.family.metric t) (ι t) hι₁ hmetric
     let T := fun s y => (S.base.rm04 s y).compContinuousLinearMap
       (fun _ => (ι s y).toContinuousLinearMap)
-    let hT := fun s y => riemann_pullback_isAlgCurvForm S s y (ι s y)
+    let hT := fun s y => CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm S s y (ι s y)
     let R : ℝ → ∀ y, P.fiber y := fun s y =>
       exteriorPower.traceNormalizedCurvatureSelfAdjoint (T s y) (hT s y)
     let Q : P.fiber x := curvatureOperatorReactionSelfAdjoint3 (R t x)
@@ -414,7 +417,7 @@ theorem exists_uhlenbeck_isometry_with_traceNormalizedCurvatureSelfAdjoint_evolu
             (S.family.metric t) (ι t) hι₁ (hmetric t ht)
           let T := fun s y => (S.base.rm04 s y).compContinuousLinearMap
             (fun _ => (ι s y).toContinuousLinearMap)
-          let hT := fun s y => riemann_pullback_isAlgCurvForm S s y (ι s y)
+          let hT := fun s y => CurvatureOperatorEvolution.riemann_pullback_isAlgCurvForm S s y (ι s y)
           let R : ℝ → ∀ y, P.fiber y := fun s y =>
             exteriorPower.traceNormalizedCurvatureSelfAdjoint (T s y) (hT s y)
           ∀ x, let Q : P.fiber x := curvatureOperatorReactionSelfAdjoint3 (R t x)

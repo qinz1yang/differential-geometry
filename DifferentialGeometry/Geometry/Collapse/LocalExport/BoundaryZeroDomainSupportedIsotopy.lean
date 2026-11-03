@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainAdjustedFunctional
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopySupported
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainAdjustedFunctional
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopySupported
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

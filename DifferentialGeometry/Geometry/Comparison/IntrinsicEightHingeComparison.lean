@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

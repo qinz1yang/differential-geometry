@@ -1,9 +1,13 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Handle.Embedding
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Handle.Embedding
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

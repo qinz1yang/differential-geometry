@@ -1,11 +1,15 @@
-import Mathlib.Algebra.Order.Interval.Set.Instances
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Defs.Induced
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Connected.FinitePartition
+module
+
+public import Mathlib.Algebra.Order.Interval.Set.Instances
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Defs.Induced
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Connected.FinitePartition
+
+@[expose] public section
 
 open Set Topology
 

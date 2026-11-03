@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import DifferentialGeometry.Geometry.Connection.Variation.Basic
-import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelTensor
-import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+public import DifferentialGeometry.Geometry.Connection.Variation.Basic
+public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelTensor
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

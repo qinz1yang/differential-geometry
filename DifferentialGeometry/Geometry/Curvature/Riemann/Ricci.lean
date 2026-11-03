@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelTrace
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelTrace
+
+@[expose] public section
 
 noncomputable section
 

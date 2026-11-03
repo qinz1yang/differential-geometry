@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapGluing
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapGluing
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.Normed.Module.WeakDual
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Normed.Module.WeakDual
+
+@[expose] public section
 
 set_option autoImplicit false
 

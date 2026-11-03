@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleBlock
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleSlide
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Isotopy
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.PairRemoval
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleBlock
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleSlide
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Isotopy
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.PairRemoval
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.Segments
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.Segments
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 

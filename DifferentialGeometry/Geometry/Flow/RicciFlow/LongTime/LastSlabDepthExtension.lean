@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +22,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-private local instance instManifoldOneOfInf_P6JA {M : Type u} [TopologicalSpace M]
+local instance instManifoldOneOfInf_P6JA {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 

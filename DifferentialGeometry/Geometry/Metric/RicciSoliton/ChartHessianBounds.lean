@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
+public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+
+@[expose] public section
 
 noncomputable section
 

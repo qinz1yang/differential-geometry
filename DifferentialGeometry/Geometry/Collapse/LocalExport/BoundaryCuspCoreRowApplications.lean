@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryCollars
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

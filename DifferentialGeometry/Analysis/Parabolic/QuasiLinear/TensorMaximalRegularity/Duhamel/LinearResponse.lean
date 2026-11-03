@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-private theorem solution_field_smul (hT : 0 ≤ T) (c : ℝ)
+theorem solution_field_smul (hT : 0 ≤ T) (c : ℝ)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionField a hT (c • f) =
       c • maximalRegularitySolutionField a hT f := by

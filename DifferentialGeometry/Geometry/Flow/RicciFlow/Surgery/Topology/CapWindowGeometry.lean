@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ProductCapExclusion
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ProductCapExclusion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry

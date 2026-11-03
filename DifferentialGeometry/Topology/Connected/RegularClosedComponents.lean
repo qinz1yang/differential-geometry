@@ -1,13 +1,17 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Frontier
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.Frontier
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+
+@[expose] public section
 
 open Set Manifold
 open scoped Manifold ContDiff

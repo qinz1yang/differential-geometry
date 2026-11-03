@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+module
+
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+
+@[expose] public section
 
 noncomputable section
 

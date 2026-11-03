@@ -1,26 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -42,10 +28,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance chartCurvatureComplete : CompleteSpace E :=
+local instance chartCurvatureComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
-private local instance chartCurvatureC1 : IsManifold I 1 M :=
+local instance chartCurvatureC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 private local instance chartCurvatureC2 : IsManifold I 2 M :=

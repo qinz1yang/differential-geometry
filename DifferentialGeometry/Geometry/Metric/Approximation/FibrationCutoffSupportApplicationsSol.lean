@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
-import DifferentialGeometry.Geometry.Metric.Approximation.SlimChartCutoffSupport
-import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
+public import DifferentialGeometry.Geometry.Metric.Approximation.SlimChartCutoffSupport
+public import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

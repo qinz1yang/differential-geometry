@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingProduct
-import DifferentialGeometry.Geometry.Metric.Comparison.GramPerturbation
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.LinearAlgebra.Basis.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingProduct
+public import DifferentialGeometry.Geometry.Metric.Comparison.GramPerturbation
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.LinearAlgebra.Basis.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

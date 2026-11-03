@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
-import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.TensorRSBundleLocalityIdentities
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.TensorRSBundleLocalityIdentities
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

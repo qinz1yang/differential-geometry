@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TriangleFilling
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TriangleFilling
+
+@[expose] public section
 
 /-! # Path cones in the actual original integral singular complex -/
 

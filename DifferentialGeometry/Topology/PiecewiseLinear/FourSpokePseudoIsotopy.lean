@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSectorFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.CellularDiskPseudoIsotopy
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSectorFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellularDiskPseudoIsotopy
+
+@[expose] public section
 
 open Set
 

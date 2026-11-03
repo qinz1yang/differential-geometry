@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.ThreeHolonomyComplement
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.ThreeHolonomyComplement
+
+@[expose] public section
 
 set_option autoImplicit false
 

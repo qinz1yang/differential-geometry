@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.ProperConeFace
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
+module
+
+public import DifferentialGeometry.Analysis.Convex.ProperConeFace
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ local notation "πΓ" => Quotient.mk
 local notation "QΓ" => @MulAction.orbitRel.Quotient Γ (HUpper n) _
   (EquivariantMap.subAction hn Γ)
 
-private local instance : MeasurableSpace QΓ := borel QΓ
+local instance instMeasurableSpaceMeasureDecay : MeasurableSpace QΓ := borel QΓ
 private local instance : BorelSpace QΓ := ⟨rfl⟩
 
 theorem horoballCylinderMap_image_tail {R : ℝ} (hR : 0 ≤ R) :

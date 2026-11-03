@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeModel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterGram
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRawDelta
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

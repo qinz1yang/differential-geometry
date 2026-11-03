@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonDrag
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonDragHomeomorph
-import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDrag
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDragHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+
+@[expose] public section
 
 open Set
 

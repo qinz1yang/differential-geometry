@@ -1,5 +1,20 @@
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
-import Mathlib.Topology.DenseEmbedding
+module
+
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
+public import Mathlib.Topology.DenseEmbedding
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.UniformMulAction
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace RealInnerProductSpace

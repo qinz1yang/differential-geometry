@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.ClosedBall
-import DifferentialGeometry.Topology.Homology.Local.FiniteSetDecomposition
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.ClosedBall
+public import DifferentialGeometry.Topology.Homology.Local.FiniteSetDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ variable {E : Type u} [PseudoMetricSpace E] (a : E) (r : ℝ)
   {k : Type u} [Ring k] (A : ModuleCat.{u} k) (Z : Set E) (hZ : Z ⊆ ball a r)
 
 include hZ in
-private theorem closedBallBoundary_mapsTo_compl :
+theorem closedBallBoundary_mapsTo_compl :
     MapsTo (Subtype.val : closedBall a r → E) {y : closedBall a r | y.val ∈ sphere a r} Zᶜ := by
   intro y hy hz
   exact (ne_of_lt (hZ hz)) (mem_sphere.mp hy)

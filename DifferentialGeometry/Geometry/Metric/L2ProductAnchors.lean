@@ -1,6 +1,10 @@
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Analysis.Calculus.SqrtApproximation
+module
+
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import DifferentialGeometry.Analysis.Calculus.SqrtApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopFoundations
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

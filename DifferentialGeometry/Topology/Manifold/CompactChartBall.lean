@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 open Set Metric
 open scoped Topology

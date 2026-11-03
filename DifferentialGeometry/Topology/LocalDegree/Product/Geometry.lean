@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
-import DifferentialGeometry.Topology.LocalDegree.SphereMap
-import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.Geometry
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
+public import DifferentialGeometry.Topology.LocalDegree.SphereMap
+public import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.Geometry
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

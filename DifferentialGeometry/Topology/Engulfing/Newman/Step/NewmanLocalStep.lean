@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalEngulfing
+module
+
+public import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalEngulfing
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

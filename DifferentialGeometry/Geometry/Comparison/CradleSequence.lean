@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.MonotoneConvergence
-import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
-import DifferentialGeometry.Analysis.Sequences.MonotoneRecurrence
+module
+
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
+public import DifferentialGeometry.Analysis.Sequences.MonotoneRecurrence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.Growth
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Growth
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

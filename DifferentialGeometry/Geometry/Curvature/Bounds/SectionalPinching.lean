@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
-import DifferentialGeometry.Geometry.Curvature.ConstantSectional
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
+public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
+public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 

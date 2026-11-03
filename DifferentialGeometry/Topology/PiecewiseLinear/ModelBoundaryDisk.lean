@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryDiskNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryDiskNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

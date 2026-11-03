@@ -1,13 +1,17 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonArc
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonLift
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonStrip
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianLocalHeightSides
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonStrip
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianLocalHeightSides
+
+@[expose] public section
 
 open Set Topology
 

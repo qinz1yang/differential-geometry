@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphArcSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutIntersections
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphPatches
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphArcSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphPatches
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparation
+
+@[expose] public section
 
 open Set
 

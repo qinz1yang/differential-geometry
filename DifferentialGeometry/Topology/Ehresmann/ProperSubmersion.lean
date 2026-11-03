@@ -1,9 +1,12 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
-import DifferentialGeometry.Topology.Ehresmann.SmoothLift
-import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
+public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

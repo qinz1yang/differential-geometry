@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
-import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+public import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+
+@[expose] public section
 
 noncomputable section
 

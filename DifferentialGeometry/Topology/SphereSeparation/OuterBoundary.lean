@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.SphereSeparation.CollarSide
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.SphereSeparation.CollarSide
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

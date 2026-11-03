@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.HilbertScale.Diagonal
-import Mathlib.Analysis.InnerProductSpace.LinearMap
+module
+
+public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Diagonal
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+@[expose] public section
 
 noncomputable section
 

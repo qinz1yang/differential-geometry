@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Topology.BicollaredComplement
-import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.BicollaredComplement
+public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
+
+@[expose] public section
 
 open Set Topology
 

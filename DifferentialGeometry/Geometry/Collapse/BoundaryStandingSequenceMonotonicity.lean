@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+
+@[expose] public section
 
 set_option autoImplicit false
 

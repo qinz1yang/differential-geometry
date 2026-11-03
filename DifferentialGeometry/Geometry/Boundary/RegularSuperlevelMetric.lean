@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.Manifold.RegularSuperlevel
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.RegularSuperlevel
+
+@[expose] public section
 
 noncomputable section
 

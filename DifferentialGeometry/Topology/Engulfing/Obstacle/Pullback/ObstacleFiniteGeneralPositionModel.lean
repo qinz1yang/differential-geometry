@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGeneralPosition
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstaclePullbackIntersections
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGeneralPosition
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstaclePullbackIntersections
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

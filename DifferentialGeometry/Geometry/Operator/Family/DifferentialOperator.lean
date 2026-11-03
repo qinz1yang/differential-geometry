@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Curvature.Coordinates.CurvatureRegularity
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.CurvatureRegularity
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 

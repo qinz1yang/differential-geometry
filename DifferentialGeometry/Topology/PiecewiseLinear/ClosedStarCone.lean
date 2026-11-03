@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeSlab
-import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
-import DifferentialGeometry.Topology.SlabBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarFiber
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSlab
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
+public import DifferentialGeometry.Topology.SlabBoundary
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Quaternion
-import DifferentialGeometry.Geometry.Thurston.ScrewLift
-import DifferentialGeometry.Topology.Algebra.Group.Bezout
+module
+
+public import Mathlib.Analysis.Quaternion
+public import DifferentialGeometry.Geometry.Thurston.ScrewLift
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -36,18 +39,18 @@ def s3Quat : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] Quaternion ℝ where
 
 def s3FibreUnit (t : ℝ) : Quaternion ℝ := ⟨Real.cos t, 0, 0, -Real.sin t⟩
 
-private theorem mem_unitary_of_normSq {a : Quaternion ℝ} (h : Quaternion.normSq a = 1) :
+theorem mem_unitary_of_normSq {a : Quaternion ℝ} (h : Quaternion.normSq a = 1) :
     a ∈ unitary (Quaternion ℝ) :=
   Unitary.mem_iff.mpr ⟨by rw [Quaternion.star_mul_self, h]; rfl,
     by rw [Quaternion.self_mul_star, h]; rfl⟩
 
-private theorem s3FibreUnit_mem (t : ℝ) : s3FibreUnit t ∈ unitary (Quaternion ℝ) :=
+theorem s3FibreUnit_mem (t : ℝ) : s3FibreUnit t ∈ unitary (Quaternion ℝ) :=
   mem_unitary_of_normSq (by
     rw [Quaternion.normSq_def']
     simp only [s3FibreUnit]
     linear_combination Real.cos_sq_add_sin_sq t)
 
-private def s3FibreUnitary (t : ℝ) : unitary (Quaternion ℝ) := ⟨s3FibreUnit t, s3FibreUnit_mem t⟩
+def s3FibreUnitary (t : ℝ) : unitary (Quaternion ℝ) := ⟨s3FibreUnit t, s3FibreUnit_mem t⟩
 
 theorem s3FibreUnit_add (s t : ℝ) : s3FibreUnit (s + t) = s3FibreUnit s * s3FibreUnit t := by
   ext <;> simp [s3FibreUnit, Real.cos_add, Real.sin_add]
@@ -59,7 +62,7 @@ theorem s3FibreUnit_comm (s t : ℝ) :
     s3FibreUnit s * s3FibreUnit t = s3FibreUnit t * s3FibreUnit s := by
   rw [← s3FibreUnit_add, ← s3FibreUnit_add, add_comm]
 
-private def quatLR (g r : unitary (Quaternion ℝ)) : Quaternion ℝ ≃ₗᵢ[ℝ] Quaternion ℝ where
+def quatLR (g r : unitary (Quaternion ℝ)) : Quaternion ℝ ≃ₗᵢ[ℝ] Quaternion ℝ where
   toFun q := (g : Quaternion ℝ) * q * r
   invFun q := star (g : Quaternion ℝ) * q * star (r : Quaternion ℝ)
   map_add' a b := by simp [mul_add, add_mul]
@@ -101,12 +104,12 @@ def s3Diffeo (x : S3Lift) : RoundThree ≃ₘ⟮𝓡 3, 𝓡 3⟯ RoundThree :=
 theorem s3Diffeo_coe (x : S3Lift) (u : RoundThree) :
     ((s3Diffeo x u : RoundThree) : EuclideanSpace ℝ (Fin 4)) = s3Act x u := rfl
 
-private theorem s3Act_one (u : EuclideanSpace ℝ (Fin 4)) : s3Act 1 u = u := by
+theorem s3Act_one (u : EuclideanSpace ℝ (Fin 4)) : s3Act 1 u = u := by
   apply s3Quat.injective
   rw [s3Act_apply]
   simp [s3FibreUnit_zero]
 
-private theorem s3Act_mul (x y : S3Lift) (u : EuclideanSpace ℝ (Fin 4)) :
+theorem s3Act_mul (x y : S3Lift) (u : EuclideanSpace ℝ (Fin 4)) :
     s3Act (x * y) u = s3Act x (s3Act y u) := by
   apply s3Quat.injective
   rw [s3Act_apply, s3Act_apply, s3Act_apply]
@@ -228,11 +231,11 @@ theorem fibreTranslationS3_eq_one_iff (t : ℝ) :
       ext <;> simp [s3FibreUnit, hc, hs]
     simp [fibreLiftS3, he]
 
-private def quatIm (w : Quaternion ℝ) : EuclideanSpace ℝ (Fin 3) := !₂[w.imI, w.imJ, w.imK]
+def quatIm (w : Quaternion ℝ) : EuclideanSpace ℝ (Fin 3) := !₂[w.imI, w.imJ, w.imK]
 
-private def vecQuat (n : EuclideanSpace ℝ (Fin 3)) : Quaternion ℝ := ⟨0, n 0, n 1, n 2⟩
+def vecQuat (n : EuclideanSpace ℝ (Fin 3)) : Quaternion ℝ := ⟨0, n 0, n 1, n 2⟩
 
-private def quatK : Quaternion ℝ := ⟨0, 0, 0, 1⟩
+def quatK : Quaternion ℝ := ⟨0, 0, 0, 1⟩
 
 def hopfS3 (u : EuclideanSpace ℝ (Fin 4)) : EuclideanSpace ℝ (Fin 3) :=
   quatIm (s3Quat u * quatK * star (s3Quat u))

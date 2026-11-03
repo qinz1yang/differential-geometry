@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

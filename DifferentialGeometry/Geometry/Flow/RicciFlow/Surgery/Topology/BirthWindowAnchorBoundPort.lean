@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthAnchorDistancePort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
-import DifferentialGeometry.Topology.Sequences.NestedSubsequence
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthAnchorDistancePort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,11 +21,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-open private opensSigmaCompactAnchor from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
+open DifferentialGeometry.RicciFlow.Surgery.Topology (opensSigmaCompactAnchor)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (depth_schedule_pos_monotone_cofinal)
-open private RetainedCoreHistory.exists_spatialCanonicalWitness_before_birth
-  RetainedCoreHistory.curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (exists_spatialCanonicalWitness_before_birth curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched)
 
 attribute [local instance] opensSigmaCompactAnchor
 

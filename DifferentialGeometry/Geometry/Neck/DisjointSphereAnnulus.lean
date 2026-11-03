@@ -1,22 +1,17 @@
-import Batteries.Tactic.OpenPrivate
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Powerset
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
-import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.GraphBand
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
-import Mathlib.Topology.Order.IntermediateValue
+module
 
-open private exists_compactDomain_of_cylinder_slab from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+public import Batteries.Tactic.OpenPrivate
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Powerset
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+public import Mathlib.Topology.Order.IntermediateValue
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_compactDomain_of_cylinder_slab)
 
 set_option autoImplicit false
 noncomputable section

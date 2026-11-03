@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.NormalOrientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.NormalOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

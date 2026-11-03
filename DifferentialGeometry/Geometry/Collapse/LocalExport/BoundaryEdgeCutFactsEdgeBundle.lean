@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

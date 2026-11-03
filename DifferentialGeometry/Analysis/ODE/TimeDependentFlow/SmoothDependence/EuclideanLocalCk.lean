@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.EuclideanCk
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.EuclideanCk
+
+@[expose] public section
 
 set_option autoImplicit false
 

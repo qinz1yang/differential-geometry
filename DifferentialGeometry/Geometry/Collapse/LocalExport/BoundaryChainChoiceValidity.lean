@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
-import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
-import DifferentialGeometry.Geometry.Fibration.StageChainRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
+public import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+
+@[expose] public section
 
 set_option autoImplicit false
 

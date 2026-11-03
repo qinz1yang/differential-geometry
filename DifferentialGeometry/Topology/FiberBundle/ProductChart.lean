@@ -1,6 +1,10 @@
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Defs.Induced
+module
+
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Defs.Induced
+
+@[expose] public section
 
 noncomputable section
 

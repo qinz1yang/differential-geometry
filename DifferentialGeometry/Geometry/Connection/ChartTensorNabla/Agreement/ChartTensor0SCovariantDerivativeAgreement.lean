@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

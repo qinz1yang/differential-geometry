@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.SummandLipschitz
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
+
+@[expose] public section
 
 noncomputable section
 

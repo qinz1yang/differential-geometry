@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

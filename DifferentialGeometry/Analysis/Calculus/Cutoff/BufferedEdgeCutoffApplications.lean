@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
-import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoffApplications
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoffApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

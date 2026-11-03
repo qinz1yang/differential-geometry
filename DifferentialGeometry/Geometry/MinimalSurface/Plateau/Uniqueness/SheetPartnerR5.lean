@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TwoMapGermClosure
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaEstimate
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationLocalR5
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TwoMapGermClosure
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationLocalR5
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

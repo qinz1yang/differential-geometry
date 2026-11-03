@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
-import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+
+@[expose] public section
 
 set_option autoImplicit false
 

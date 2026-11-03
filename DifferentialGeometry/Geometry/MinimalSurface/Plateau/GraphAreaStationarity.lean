@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Puncture
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Puncture
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

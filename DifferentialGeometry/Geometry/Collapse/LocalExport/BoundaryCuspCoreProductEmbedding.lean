@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbedding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbedding
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+
+@[expose] public section
 
 set_option autoImplicit false
 

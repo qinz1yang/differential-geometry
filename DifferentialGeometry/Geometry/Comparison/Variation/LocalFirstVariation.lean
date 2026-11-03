@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.LocalEnergyDerivatives
-import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.LocalEnergyDerivatives
+public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory

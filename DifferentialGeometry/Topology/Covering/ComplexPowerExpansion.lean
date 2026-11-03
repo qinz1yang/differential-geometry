@@ -1,12 +1,15 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Instances.Sign
-import Mathlib.Topology.Algebra.Module.Determinant
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.Topology.LocalDegree.ComplexPower
-import DifferentialGeometry.Topology.PuncturedConnected
-import DifferentialGeometry.Topology.LocalDegree.ComplexPowerCovering
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Instances.Sign
+public import Mathlib.Topology.Algebra.Module.Determinant
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.LocalDegree.ComplexPower
+public import DifferentialGeometry.Topology.LocalDegree.ComplexPowerCovering
+
+@[expose] public section
 
 set_option autoImplicit false
 

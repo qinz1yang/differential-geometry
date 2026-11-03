@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+
+@[expose] public section
 
 noncomputable section
 

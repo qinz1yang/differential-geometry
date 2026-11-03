@@ -1,5 +1,10 @@
-import Mathlib.Data.Nat.Choose.Sum
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurveJets
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

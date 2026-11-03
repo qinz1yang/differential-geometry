@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjection
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjection
+
+@[expose] public section
 
 set_option autoImplicit false
 

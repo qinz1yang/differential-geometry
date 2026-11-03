@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

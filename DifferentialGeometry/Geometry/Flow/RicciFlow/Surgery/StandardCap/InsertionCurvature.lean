@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.PositiveStability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
-import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.PositiveStability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,27 +14,27 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvatur
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev InsertionCurvature.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev InsertionCurvature.IC := (𝓡 2).prod 𝓘(ℝ)
+local instance InsertionCurvature.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ InsertionCurvature.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (B : ℝ) (hAB : 2 * A < B) (η : ℝ) (hη : 0 < η)
-      (h : SmoothRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B)),
+      (h : SmoothRiemannianMetric InsertionCurvature.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)),
       metricDerivENormSupOn
           {q : DifferentialGeometry.Geometry.Neck.openCylinder B | q.val.2 ∈ Icc (-2 * A) (-A)} 2
-          h ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen
+          h ((roundCylinderMetric (E := InsertionCurvature.E3) (n := 2)).restrictOpen
             (DifferentialGeometry.Geometry.Neck.openCylinder B))
-          ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen
+          ((roundCylinderMetric (E := InsertionCurvature.E3) (n := 2)).restrictOpen
             (DifferentialGeometry.Geometry.Neck.openCylinder B)) + ENNReal.ofReal |η - 1| < ENNReal.ofReal δ →
-      ∀ x : insertionBall B, ‖(x : E3)‖ ≤ conformalRadius (-A) →
+      ∀ x : insertionBall B, ‖(x : InsertionCurvature.E3)‖ ≤ conformalRadius (-A) →
         ∀ u v : TangentSpace (𝓡 3) x,
         (insertedMetric hA hAB hη h).inner x u u * (insertedMetric hA hAB hη h).inner x v v -
           (insertedMetric hA hAB hη h).inner x u v ^ 2 ≠ 0 →
         0 < sectionalCurvature (insertedMetric hA hAB hη h) x u v := by
-  have hK : IsCompact {x : E3 | ‖x‖ ≤ conformalRadius (-A)} := by
-    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : E3) (conformalRadius (-A))
-  have hpos : ∀ x ∈ {x : E3 | ‖x‖ ≤ conformalRadius (-A)},
+  have hK : IsCompact {x : InsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)} := by
+    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : InsertionCurvature.E3) (conformalRadius (-A))
+  have hpos : ∀ x ∈ {x : InsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)},
       ∀ u v : TangentSpace (𝓡 3) x,
       metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2 ≠ 0 →
       0 < sectionalCurvature metric x u v := by

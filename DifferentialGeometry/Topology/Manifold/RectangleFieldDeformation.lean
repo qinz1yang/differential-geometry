@@ -1,8 +1,12 @@
-import Mathlib.Dynamics.Flow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstantFlow
-import DifferentialGeometry.Topology.Connected.RectangleComplement
-import DifferentialGeometry.Topology.Manifold.NonvanishingHomotopy
+module
+
+public import Mathlib.Dynamics.Flow
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstantFlow
+public import DifferentialGeometry.Topology.Connected.RectangleComplement
+public import DifferentialGeometry.Topology.Manifold.NonvanishingHomotopy
+
+@[expose] public section
 
 noncomputable section
 open Set

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarmonic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarmonic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+
+@[expose] public section
 
 noncomputable section
 

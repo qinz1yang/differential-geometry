@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Topology.MetricSpace.CoarseGap
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Topology.MetricSpace.CoarseGap
+
+@[expose] public section
 
 set_option autoImplicit false
 

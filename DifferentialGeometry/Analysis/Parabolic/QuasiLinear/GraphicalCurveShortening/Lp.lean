@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter
@@ -14,7 +18,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 variable {α E F : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure α}
 
-private theorem graph_remainder_lipschitz :
+theorem graph_remainder_lipschitz :
     LipschitzWith 1 (fun p : E => graphDiffusionCoefficient p - 1) := by
   apply LipschitzWith.of_dist_le_mul
   intro p q

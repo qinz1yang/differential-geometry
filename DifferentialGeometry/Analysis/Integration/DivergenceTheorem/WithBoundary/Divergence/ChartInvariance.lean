@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Basic.ENNReal.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.ChartLocalIbp
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Basic.ENNReal.Basic
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.ChartLocalIbp
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
+
+@[expose] public section
 
 noncomputable section
 

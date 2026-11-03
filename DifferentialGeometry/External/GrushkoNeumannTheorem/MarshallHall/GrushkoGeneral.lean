@@ -1,11 +1,15 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
-import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.Grushko
-import Mathlib.GroupTheory.Coprod.Basic
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.Rank
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.Grushko
+public import Mathlib.GroupTheory.Coprod.Basic
+public import Mathlib.GroupTheory.CoprodI
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.GroupTheory.Rank
+public import Mathlib.Tactic
+
+@[expose] public section
 
 -- Preserve the original standalone port elaboration setting.
 set_option autoImplicit true

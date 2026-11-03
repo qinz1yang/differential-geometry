@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFront
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
+
+@[expose] public section
 
 set_option autoImplicit false
 

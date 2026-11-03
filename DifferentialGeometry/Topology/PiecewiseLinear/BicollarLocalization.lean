@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarInwardMove
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarInwardMove
+
+@[expose] public section
 
 open Set Topology
 

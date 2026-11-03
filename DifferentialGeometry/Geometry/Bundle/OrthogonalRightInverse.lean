@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.RightInverse
+module
+
+public import DifferentialGeometry.Geometry.Bundle.RightInverse
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

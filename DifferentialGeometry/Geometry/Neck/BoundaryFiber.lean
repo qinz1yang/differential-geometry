@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.ChartCrossSection
-import DifferentialGeometry.Geometry.Neck.Chart
+module
+
+public import DifferentialGeometry.Geometry.Boundary.ChartCrossSection
+public import DifferentialGeometry.Geometry.Neck.Chart
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

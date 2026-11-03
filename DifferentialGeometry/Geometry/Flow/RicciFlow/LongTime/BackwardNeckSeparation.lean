@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckBandMembership
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowRadialDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapSeparation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckBandMembership
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowRadialDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

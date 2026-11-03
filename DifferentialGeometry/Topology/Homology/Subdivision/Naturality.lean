@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Homotopy
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.Homotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

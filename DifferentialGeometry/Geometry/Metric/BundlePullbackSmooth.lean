@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Metric.BundlePullback
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Bundle.Hom
+public import DifferentialGeometry.Geometry.Metric.BundlePullback
+
+@[expose] public section
 
 noncomputable section
 

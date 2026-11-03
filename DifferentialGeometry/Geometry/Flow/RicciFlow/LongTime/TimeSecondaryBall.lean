@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeTraceWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryBallBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryTraceDepth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeTraceWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryBallBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryTraceDepth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

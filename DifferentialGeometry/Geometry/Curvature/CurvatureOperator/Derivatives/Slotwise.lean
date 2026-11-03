@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -303,7 +308,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
-private abbrev TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
+abbrev Slotwise.TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
     (fun b => TotalSpace.mk' (Tensor0SModel s ℝ E)
       (E := fun z : M => Tensor0SSpace s I z) b (A b))
@@ -350,7 +355,7 @@ private lemma riemannSec_tensor0SCov_zero_raw_eq_zero
     {P Q : Π b : M, TangentSpace I b}
     (hP : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% P))
     (hQ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Q))
-    (A : Π b : M, Tensor0SSpace 0 I b) (hA : TensorSmooth (I := I) 0 A) (x : M) :
+    (A : Π b : M, Tensor0SSpace 0 I b) (hA : Slotwise.TensorSmooth (I := I) 0 A) (x : M) :
     riemannSec (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)) P Q A x = 0 := by
   have hz := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g
     (ContMDiffSection.mk P hP) (ContMDiffSection.mk Q hQ) A hA x
@@ -361,7 +366,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaTensor0SCurv_zero_eq_zero
     (g : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace 0 I b) (hA : TensorSmooth (I := I) 0 A) (x : M) :
+    (A : Π b : M, Tensor0SSpace 0 I b) (hA : Slotwise.TensorSmooth (I := I) 0 A) (x : M) :
     nablaTensor0SCurv (I := I) g 0 X Y Z A x = 0 := by
   classical
   rw [nablaTensor0SCurv_def]
@@ -384,7 +389,7 @@ theorem nablaTensor0SCurv_zero_eq_zero
     covApply_contMDiff (cov := LeviCivita (I := I) g) X.contMDiff Z.contMDiff
   rw [riemannSec_tensor0SCov_zero_raw_eq_zero (I := I) (M := M) g hXY Z.contMDiff A hA x,
     riemannSec_tensor0SCov_zero_raw_eq_zero (I := I) (M := M) g Y.contMDiff hXZ A hA x]
-  have hcXA : TensorSmooth (I := I) 0 (covApply
+  have hcXA : Slotwise.TensorSmooth (I := I) 0 (covApply
       (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)) (fun b => X b) A) :=
     covApply_contMDiff (cov := tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
       X.contMDiff hA
@@ -396,7 +401,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma tensor0S_curry_nablaTensor0SCurv_succ_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : TensorSmooth (I := I) (s + 1) A) (x : M) :
+    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : Slotwise.TensorSmooth (I := I) (s + 1) A) (x : M) :
     tensor0SCurry (I := I) (M := M) s x
         (nablaTensor0SCurv (I := I) g (s + 1) X Y Z A x) =
       nablaRiemannSec (LeviCivita (I := I) g) (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
@@ -494,7 +499,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaTensor0SCurv_succ_consEval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : TensorSmooth (I := I) (s + 1) A)
+    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : Slotwise.TensorSmooth (I := I) (s + 1) A)
     (x : M) (u₀ : TangentSpace I x) (u' : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
         (nablaTensor0SCurv (I := I) g (s + 1) X Y Z A x) (Fin.cons u₀ u') =
@@ -547,7 +552,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaTensor0SCurv_apply_eval
     (g : SmoothRiemannianMetric I M) (t : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ∀ (A : Π b : M, Tensor0SSpace t I b), TensorSmooth (I := I) t A →
+    ∀ (A : Π b : M, Tensor0SSpace t I b), Slotwise.TensorSmooth (I := I) t A →
       ∀ (x : M) (u : Fin t → TangentSpace I x),
       Tensor0SSpace.eval
           (nablaTensor0SCurv (I := I) g t X Y Z A x) u =
@@ -562,7 +567,7 @@ theorem nablaTensor0SCurv_apply_eval
   | succ s ih =>
       intro A hA x u
       classical
-      have hpaired_smooth : TensorSmooth (I := I) s
+      have hpaired_smooth : Slotwise.TensorSmooth (I := I) s
           (fun b => curriedSection I M A b (smoothExtensionTangent (I := I) x (u 0) b)) :=
         ContMDiff.clm_bundle_apply (b := id)
           ((contMDiff_curriedSection_iff_section I M A).mp hA)
@@ -642,7 +647,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaTensor0SCurv_cyclic_eq_zero
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s X Y Z A x
       + nablaTensor0SCurv (I := I) g s Y Z X A x
       + nablaTensor0SCurv (I := I) g s Z X Y A x = 0 := by
@@ -699,7 +704,7 @@ theorem nablaTensorCurv_frame_trace_eq_nablaRicci
 theorem frame_sum_nablaTensor0SCurv_baseSlot_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A)
     (x : M) (u : Fin s → TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
@@ -794,7 +799,7 @@ theorem nablaCurvSec_diag_frame_trace_eq_nablaRicci_sub
 theorem frame_sum_nablaTensor0SCurv_diag_baseSlot_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : Slotwise.TensorSmooth (I := I) s A)
     (x : M) (u : Fin s → TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval

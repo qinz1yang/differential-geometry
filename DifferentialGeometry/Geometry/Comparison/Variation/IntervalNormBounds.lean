@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.TailNormBounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.TailNormBounds
+
+@[expose] public section
 
 noncomputable section
 

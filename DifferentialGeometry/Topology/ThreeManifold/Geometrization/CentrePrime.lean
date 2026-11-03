@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+
+@[expose] public section
 
 set_option autoImplicit false
 

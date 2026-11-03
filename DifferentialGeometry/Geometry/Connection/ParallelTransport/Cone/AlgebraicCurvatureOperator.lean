@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.AlgebraicSectionalNonnegative
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.AlgebraicSectionalNonnegative
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,20 +27,20 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-private local instance parallelCurvatureOperatorTensor04NormedAddCommGroup (x : M) :
+local instance parallelCurvatureOperatorTensor04NormedAddCommGroup (x : M) :
     NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
   Tensor0SBundle.tensor0SSpaceNormedAddCommGroup 4 x
 
-private local instance parallelCurvatureOperatorTensor04NormedSpace (x : M) :
+local instance parallelCurvatureOperatorTensor04NormedSpace (x : M) :
     NormedSpace Real (Tensor04At (I := I) (M := M) x) :=
   Tensor0SBundle.tensor0SSpaceNormedSpace 4 x
 
-private local instance parallelCurvatureOperatorTensor04AddCommGroup (x : M) :
+local instance parallelCurvatureOperatorTensor04AddCommGroup (x : M) :
     AddCommGroup (Tensor04At (I := I) (M := M) x) :=
   @NormedAddCommGroup.toAddCommGroup _
     (parallelCurvatureOperatorTensor04NormedAddCommGroup (I := I) x)
 
-private local instance parallelCurvatureOperatorTensor04Module (x : M) :
+local instance parallelCurvatureOperatorTensor04Module (x : M) :
     Module Real (Tensor04At (I := I) (M := M) x) :=
   @NormedSpace.toModule _ _ _ _
     (parallelCurvatureOperatorTensor04NormedSpace (I := I) x)

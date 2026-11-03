@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Basic.Countable.Defs
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Logic.Function.Basic
+
+@[expose] public section
 
 open Function
 

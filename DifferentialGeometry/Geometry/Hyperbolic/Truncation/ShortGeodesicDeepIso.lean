@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepShift
-import DifferentialGeometry.Geometry.Geodesic.ShortGeodesicScale
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepShift
+public import DifferentialGeometry.Geometry.Geodesic.ShortGeodesicScale
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

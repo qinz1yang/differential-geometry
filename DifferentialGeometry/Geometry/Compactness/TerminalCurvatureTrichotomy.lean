@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Topology.Manifold.ULift
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import DifferentialGeometry.Topology.Covering.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

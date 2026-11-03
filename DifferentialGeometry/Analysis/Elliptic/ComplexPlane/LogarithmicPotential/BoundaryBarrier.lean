@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
-import Mathlib.Analysis.Complex.Harmonic.Analytic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
+public import Mathlib.Analysis.Complex.Harmonic.Analytic
+
+@[expose] public section
 
 section
 

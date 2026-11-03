@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Analysis.Calculus.EventuallyForall
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Analysis.Calculus.EventuallyForall
+
+@[expose] public section
 
 set_option autoImplicit false
 

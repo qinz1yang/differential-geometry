@@ -1,43 +1,47 @@
-import Batteries.Data.BitVec.Lemmas
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Set.Pairwise.Chain
-import Mathlib.Dynamics.Ergodic.Action.Regular
-import Mathlib.Dynamics.Ergodic.Conservative
-import Mathlib.Geometry.Manifold.Submersion
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.GroupTheory.Schreier
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.MeasureTheory.Group.ModularCharacter
-import Mathlib.MeasureTheory.Measure.ContinuousPreimage
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.Etale.Weakly
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.RingTheory.TotallySplit
-import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
-import Mathlib.Topology.Algebra.Star.Unitary
-import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-import Mathlib.Topology.MetricSpace.Cover
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.UniformSpace.Uniformizable
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
-import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
-import DifferentialGeometry.Geometry.Metric.Approximation.Maps
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
-import DifferentialGeometry.Topology.Manifold.OpenEmbeddingPartialDiffeomorph
+module
+
+public import Batteries.Data.BitVec.Lemmas
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Data.Set.Pairwise.Chain
+public import Mathlib.Dynamics.Ergodic.Action.Regular
+public import Mathlib.Dynamics.Ergodic.Conservative
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.MeasureTheory.Group.ModularCharacter
+public import Mathlib.MeasureTheory.Measure.ContinuousPreimage
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import Mathlib.Topology.MetricSpace.Cover
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
+public import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
+public import DifferentialGeometry.Geometry.Metric.Approximation.Maps
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
+public import DifferentialGeometry.Topology.Manifold.OpenEmbeddingPartialDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

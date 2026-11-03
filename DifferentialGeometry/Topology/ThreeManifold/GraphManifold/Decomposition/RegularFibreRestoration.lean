@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcision
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-import DifferentialGeometry.Topology.Gluing.TwoSided
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcision
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
+public import DifferentialGeometry.Topology.Gluing.TwoSided
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -56,7 +60,7 @@ theorem regularFibreRestorationBoundary_exhausted
     obtain ⟨j, hj⟩ := mem_iUnion.mp hx
     exact hj
 
-private def restorationScale :
+def restorationScale :
     (PlaneLift.{u} × Circle) ≃ₘ⟮𝓘(ℝ, ℂ).prod (𝓡 1),
       𝓘(ℝ, ℂ).prod (𝓡 1)⟯ (PlaneLift.{u} × Circle) where
   toFun x := (ULift.up ((1 / 3 : ℝ) • x.1.down), x.2)

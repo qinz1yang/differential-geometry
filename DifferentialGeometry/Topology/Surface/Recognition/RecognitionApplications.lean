@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
+
+@[expose] public section
 
 set_option autoImplicit false
 

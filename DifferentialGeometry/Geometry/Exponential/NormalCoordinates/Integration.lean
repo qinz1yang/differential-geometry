@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+module
+
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+
+@[expose] public section
 
 noncomputable section
 

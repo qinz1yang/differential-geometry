@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
-import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

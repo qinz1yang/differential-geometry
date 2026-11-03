@@ -1,5 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedSmooth
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PositiveCuttingCoordinates
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PositiveCuttingCoordinates
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,11 +23,11 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev OverlapE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev OverlapIC := (𝓡 2).prod 𝓘(ℝ)
-private theorem annulus_subset_ball (L r : ℝ) : positiveCuttingAnnulus L r ≤ finiteCapRestrictedBall L r :=
+abbrev OverlapE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCapPositiveOverlap.OverlapIC := (𝓡 2).prod 𝓘(ℝ)
+theorem annulus_subset_ball (L r : ℝ) : positiveCuttingAnnulus L r ≤ finiteCapRestrictedBall L r :=
   fun _ hx => hx.2
-private def annulusInclusion (L r : ℝ) : positiveCuttingAnnulus L r → finiteCapRestrictedBall L r :=
+def annulusInclusion (L r : ℝ) : positiveCuttingAnnulus L r → finiteCapRestrictedBall L r :=
   Opens.inclusion (annulus_subset_ball L r)
 private theorem annulusInclusion_local (L r : ℝ) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (annulusInclusion L r) := by
@@ -28,7 +44,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph OverlapIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FiniteCapPositiveOverlap.OverlapIC I ∞ (f i))
 variable (b : ι × Bool) (r : ℝ) (hfit : r ≤ cuttingCollarWidth (precision b.1))
 local notation "OverlapQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "OverlapPatch" => finiteCapRestrictedNeighborhood hL hδ f hf hdisj b r
@@ -42,7 +58,7 @@ def finiteCapPositiveMap :
 
 theorem contMDiff_finiteCapPositiveMap :
     let : ChartedSpace OverlapE3 OverlapQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    ContMDiff OverlapIC (𝓡 3) ∞ (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) := by
+    ContMDiff FiniteCapPositiveOverlap.OverlapIC (𝓡 3) ∞ (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) := by
   let : ChartedSpace OverlapE3 OverlapQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   exact (finiteCapRestrictedDiffeomorph I hdim hL hδ f hf hdisj hs b r hfit).symm.contMDiff.comp
     ((contMDiff_inclusion (annulus_subset_ball L r)).comp (positiveCuttingDiffeomorph hL r).contMDiff)
@@ -58,7 +74,7 @@ theorem injective_finiteCapPositiveMap :
 
 theorem isLocalDiffeomorph_finiteCapPositiveMap :
     let : ChartedSpace OverlapE3 OverlapQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    IsLocalDiffeomorph OverlapIC (𝓡 3) ∞ (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) := by
+    IsLocalDiffeomorph FiniteCapPositiveOverlap.OverlapIC (𝓡 3) ∞ (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) := by
   let : ChartedSpace OverlapE3 OverlapQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let P := finiteCapRestrictedDiffeomorph I hdim hL hδ f hf hdisj hs b r hfit
   let D := positiveCuttingDiffeomorph hL r
@@ -70,7 +86,7 @@ theorem isLocalDiffeomorph_finiteCapPositiveMap :
 
 theorem finiteCapPositiveMap_mfderiv_surjective (q : positiveCuttingCylinder r) :
     let : ChartedSpace OverlapE3 OverlapQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    Surjective (mfderiv OverlapIC (𝓡 3) (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) q) := by
+    Surjective (mfderiv FiniteCapPositiveOverlap.OverlapIC (𝓡 3) (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) q) := by
   let : ChartedSpace OverlapE3 OverlapQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   exact ((isLocalDiffeomorph_finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit).mfderivToContinuousLinearEquiv (by simp) q).surjective
 

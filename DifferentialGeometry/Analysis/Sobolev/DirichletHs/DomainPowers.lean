@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDomainPowers
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDomainPowers
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,19 +22,19 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev DomainPowers.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Integral.Measure
 
-private theorem one_le_two_mul_succ_cast (k : ℕ) :
+theorem one_le_two_mul_succ_cast (k : ℕ) :
     (1 : ℝ) ≤ ((2 * (k + 1) : ℕ) : ℝ) := by
   exact_mod_cast (show 1 ≤ 2 * (k + 1) by omega)
 
 private theorem dirichletHsToL2_even_coeff
-    {g : SmoothRiemannianMetric (I_half n) M} (k : ℕ)
+    {g : SmoothRiemannianMetric (DomainPowers.I_half n) M} (k : ℕ)
     (u : DirichletHs g ((2 * (k + 1) : ℕ) : ℝ))
     (i : DirichletLaplacianEigenIndex g) :
     ⟪dirichletLaplacianHilbertBasis g i,
@@ -41,7 +45,7 @@ private theorem dirichletHsToL2_even_coeff
   exact DirichletHs.dirichletL2Coeff_dirichletHsToL2 _ u i
 
 private theorem dirichletHs_even_weighted_coeff_summable
-    {g : SmoothRiemannianMetric (I_half n) M} (k : ℕ)
+    {g : SmoothRiemannianMetric (DomainPowers.I_half n) M} (k : ℕ)
     (u : DirichletHs g ((2 * (k + 1) : ℕ) : ℝ)) :
     Summable (fun i : DirichletLaplacianEigenIndex g =>
       (1 + dirichletLaplacianEigenvalue i) ^ (2 * (k + 1)) *
@@ -52,7 +56,7 @@ private theorem dirichletHs_even_weighted_coeff_summable
     using u.weighted_summable
 
 private theorem H1ComplDirichletToLp_even_realization
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ)
     (u : DirichletHs g ((2 * (k + 1) : ℕ) : ℝ)) :
     H1ComplDirichletToLp g
         (dirichletHsOneEquivH1Compl g
@@ -75,7 +79,7 @@ private theorem H1ComplDirichletToLp_even_realization
     DirichletHs.dirichletL2Coeff_dirichletHsToL2]
 
 theorem dirichletHsOneEquivH1Compl_mem_dirichletLaplacianDomainPow_succ
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ)
     (u : DirichletHs g ((2 * (k + 1) : ℕ) : ℝ)) :
     dirichletHsOneEquivH1Compl g
         (dirichletHsInclusion
@@ -96,7 +100,7 @@ theorem dirichletHsOneEquivH1Compl_mem_dirichletLaplacianDomainPow_succ
   exact hu_h
 
 def dirichletHsToLaplacianDomainPowSucc
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ) :
     DirichletHs g ((2 * (k + 1) : ℕ) : ℝ) →L[ℝ]
       dirichletLaplacianDomainPow g (k + 1) :=
   ((dirichletHsOneEquivH1Compl g).toLinearIsometry.toContinuousLinearMap.comp
@@ -106,7 +110,7 @@ def dirichletHsToLaplacianDomainPowSucc
     (dirichletHsOneEquivH1Compl_mem_dirichletLaplacianDomainPow_succ g k)
 
 @[simp] theorem coe_dirichletHsToLaplacianDomainPowSucc
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ)
     (u : DirichletHs g ((2 * (k + 1) : ℕ) : ℝ)) :
     ((dirichletHsToLaplacianDomainPowSucc g k u :
         dirichletLaplacianDomainPow g (k + 1)) : H1ComplDirichlet g) =
@@ -116,7 +120,7 @@ def dirichletHsToLaplacianDomainPowSucc
   rfl
 
 theorem H1ComplDirichletToLp_coe_dirichletHsToLaplacianDomainPowSucc
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ)
     (u : DirichletHs g ((2 * (k + 1) : ℕ) : ℝ)) :
     H1ComplDirichletToLp g
         (dirichletHsToLaplacianDomainPowSucc g k u : H1ComplDirichlet g) =
@@ -126,7 +130,7 @@ theorem H1ComplDirichletToLp_coe_dirichletHsToLaplacianDomainPowSucc
     H1ComplDirichletToLp_even_realization]
 
 private theorem exists_dirichletHs_of_mem_dirichletLaplacianDomainPow_succ
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ)
     {v : H1ComplDirichlet g}
     (hv : v ∈ dirichletLaplacianDomainPow g (k + 1)) :
     ∃ u : DirichletHs g ((2 * (k + 1) : ℕ) : ℝ),
@@ -168,7 +172,7 @@ private theorem exists_dirichletHs_of_mem_dirichletLaplacianDomainPow_succ
   simp only [dirichletL2Coeff, HilbertBasis.repr_apply_apply]
 
 theorem dirichletHsToLaplacianDomainPowSucc_surjective
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ) :
     Function.Surjective (dirichletHsToLaplacianDomainPowSucc g k) := by
   intro v
   obtain ⟨u, hu⟩ :=
@@ -178,7 +182,7 @@ theorem dirichletHsToLaplacianDomainPowSucc_surjective
   simpa only [coe_dirichletHsToLaplacianDomainPowSucc] using hu
 
 theorem dirichletHsToLaplacianDomainPowSucc_injective
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ) :
     Function.Injective (dirichletHsToLaplacianDomainPowSucc g k) := by
   intro u v huv
   have hcoe := congrArg
@@ -189,7 +193,7 @@ theorem dirichletHsToLaplacianDomainPowSucc_injective
   simpa only [coe_dirichletHsToLaplacianDomainPowSucc] using hcoe
 
 theorem dirichletHsToLaplacianDomainPowSucc_bijective
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (DomainPowers.I_half n) M) (k : ℕ) :
     Function.Bijective (dirichletHsToLaplacianDomainPowSucc g k) :=
   ⟨dirichletHsToLaplacianDomainPowSucc_injective g k,
     dirichletHsToLaplacianDomainPowSucc_surjective g k⟩

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

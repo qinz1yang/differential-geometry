@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-import DifferentialGeometry.Topology.MetricSpace.ClosedBallRelativeDomain
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
+public import DifferentialGeometry.Topology.MetricSpace.ClosedBallRelativeDomain
+
+@[expose] public section
 
 section
 

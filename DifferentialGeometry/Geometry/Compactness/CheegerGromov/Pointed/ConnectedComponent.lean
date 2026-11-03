@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Restriction
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Restriction
+public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+
+@[expose] public section
 
 noncomputable section
 

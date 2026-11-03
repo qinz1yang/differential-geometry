@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

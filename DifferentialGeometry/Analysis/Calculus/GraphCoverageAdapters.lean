@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.GraphCoverage
+module
+
+public import DifferentialGeometry.Analysis.Calculus.GraphCoverage
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

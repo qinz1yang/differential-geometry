@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

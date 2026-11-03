@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+public import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

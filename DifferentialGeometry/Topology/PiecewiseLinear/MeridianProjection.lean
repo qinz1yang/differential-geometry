@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 open Set
 

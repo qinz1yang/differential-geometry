@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakChartEquation
-import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakChartEquation
+public import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
+
+@[expose] public section
 
 noncomputable section
 

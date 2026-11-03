@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+
+@[expose] public section
 
 noncomputable section
 
@@ -62,7 +66,7 @@ lemma chartLeviCivitaParallelCLM_apply
   unfold chartLeviCivitaParallelCLM
   rfl
 
-private def slotCLM (s : ℕ) {b : M}
+def slotCLM (s : ℕ) {b : M}
     (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
     (i : Fin s) : TangentSpace I b →L[ℝ] TangentSpace I b :=
   if i = k then Φ else ContinuousLinearMap.id ℝ (TangentSpace I b)

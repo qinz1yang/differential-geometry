@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TensorRS
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TensorRS
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

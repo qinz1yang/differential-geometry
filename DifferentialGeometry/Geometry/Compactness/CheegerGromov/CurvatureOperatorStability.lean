@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Curvature.ModelChange
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
-import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Curvature.ModelChange
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
+public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
+public import DifferentialGeometry.Geometry.Neck.PinchingDatum
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

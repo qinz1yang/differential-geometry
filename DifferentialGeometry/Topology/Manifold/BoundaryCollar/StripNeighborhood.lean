@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowInverse
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowInverse
+
+@[expose] public section
 
 open Set Function Topology Filter Manifold
 open scoped ContDiff

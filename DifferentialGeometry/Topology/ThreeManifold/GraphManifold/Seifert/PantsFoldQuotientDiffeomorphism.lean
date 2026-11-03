@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreDescent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

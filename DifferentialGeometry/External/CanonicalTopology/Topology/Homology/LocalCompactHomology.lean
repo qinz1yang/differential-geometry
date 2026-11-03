@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalBallHomology
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalBallHomology
+
+@[expose] public section
 
 noncomputable section
 
@@ -47,13 +51,13 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem chart_inverse_image_subset_source (e : OpenPartialHomeomorph X Y)
+theorem chart_inverse_image_subset_source (e : OpenPartialHomeomorph X Y)
     (L : Set Y) (hL : L ⊆ e.target) : e.symm '' L ⊆ e.source := by
   rintro x ⟨y, hy, rfl⟩
   exact e.map_target (hL hy)
 
 omit [TopologicalSpace X] in
-private theorem complement_union_eq_univ_of_subset {K U : Set X} (h : K ⊆ U) :
+theorem complement_union_eq_univ_of_subset {K U : Set X} (h : K ⊆ U) :
     Kᶜ ∪ U = univ := by
   ext x
   simp only [mem_union, mem_compl_iff, mem_univ, iff_true]
@@ -61,7 +65,7 @@ private theorem complement_union_eq_univ_of_subset {K U : Set X} (h : K ⊆ U) :
   · exact Or.inr (h hx)
   · exact Or.inl hx
 
-private theorem chart_pair_complement_mapsTo (e : OpenPartialHomeomorph X Y) (L : Set Y) :
+theorem chart_pair_complement_mapsTo (e : OpenPartialHomeomorph X Y) (L : Set Y) :
     MapsTo e.toHomeomorphSourceTarget
       (subspaceIntersection (e.symm '' L)ᶜ e.source)
       (subspaceIntersection Lᶜ e.target) := by
@@ -71,7 +75,7 @@ private theorem chart_pair_complement_mapsTo (e : OpenPartialHomeomorph X Y) (L 
   intro he
   exact hx ⟨e x.val, he, e.left_inv x.property⟩
 
-private theorem chart_pair_complement_symm_mapsTo (e : OpenPartialHomeomorph X Y)
+theorem chart_pair_complement_symm_mapsTo (e : OpenPartialHomeomorph X Y)
     (L : Set Y) (hL : L ⊆ e.target) :
     MapsTo e.toHomeomorphSourceTarget.symm
       (subspaceIntersection Lᶜ e.target)
@@ -150,7 +154,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem chart_inverse_image_mem (e : OpenPartialHomeomorph X Y)
+theorem chart_inverse_image_mem (e : OpenPartialHomeomorph X Y)
     (L : Set Y) (hLt : L ⊆ e.target) {x : X} (hx : x ∈ e.symm '' L) : e x ∈ L := by
   obtain ⟨y, hy, rfl⟩ := hx
   simpa only [e.right_inv (hLt hy)] using hy

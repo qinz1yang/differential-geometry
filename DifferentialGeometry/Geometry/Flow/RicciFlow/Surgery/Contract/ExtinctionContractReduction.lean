@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Complex.CoveringMap
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Combinatorics.Graph.Maps
-import Mathlib.Data.Nat.Nth
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Topology.ThreeManifold.CutCapDecomposition
+module
+
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CageScale
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Subsequence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
+module
+
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CageScale
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Subsequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

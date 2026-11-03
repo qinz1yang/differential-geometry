@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.AffineDirichlet
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-import DifferentialGeometry.Topology.Continuous.PiecewiseBoundary
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.AffineDirichlet
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
+public import DifferentialGeometry.Topology.Continuous.PiecewiseBoundary
+
+@[expose] public section
 
 section
 

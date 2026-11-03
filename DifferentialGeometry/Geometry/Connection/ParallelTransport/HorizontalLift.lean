@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.OrthonormalFrame
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Principal
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.OrthonormalFrame
+public import DifferentialGeometry.Geometry.Metric.BundleContinuity
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Principal
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Analysis.InnerProductSpace.CrossTerm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+public import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Analysis.InnerProductSpace.CrossTerm
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
 

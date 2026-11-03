@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatMixedTimeSpatialRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientTimeRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatMixedTimeSpatialRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientTimeRegularity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
-import DifferentialGeometry.Geometry.Exponential.NormalBall.DiagonalInverseBranch
-import DifferentialGeometry.Analysis.Calculus.Inverse.WeightedSum
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.DiagonalInverseBranch
+public import DifferentialGeometry.Analysis.Calculus.Inverse.WeightedSum
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators ContDiff Manifold

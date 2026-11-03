@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps
-import DifferentialGeometry.Topology.RelativeInterior
-import DifferentialGeometry.Topology.Sublevel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps
+public import DifferentialGeometry.Topology.RelativeInterior
+public import DifferentialGeometry.Topology.Sublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

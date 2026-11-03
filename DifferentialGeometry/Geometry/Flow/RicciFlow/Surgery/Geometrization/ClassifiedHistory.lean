@@ -1,14 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.RawHistory
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ObservedHistory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.RawHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

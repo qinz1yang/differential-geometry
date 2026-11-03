@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

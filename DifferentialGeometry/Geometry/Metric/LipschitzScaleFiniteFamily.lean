@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Covering.Vitali
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 

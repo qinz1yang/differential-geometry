@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
-import DifferentialGeometry.Geometry.Fibration.StageTargets
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
+public import DifferentialGeometry.Geometry.Fibration.StageTargets
+
+@[expose] public section
 
 set_option autoImplicit false
 

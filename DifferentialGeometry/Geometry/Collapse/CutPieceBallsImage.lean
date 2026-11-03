@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

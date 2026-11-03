@@ -1,6 +1,41 @@
-import DifferentialGeometry.Topology.Manifold.BallChartAffine
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartAffine
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,33 +47,33 @@ namespace DifferentialGeometry.Topology
 
 universe u v u' v'
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev OrientedFactorBallChart.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_disjointOrientedBallChart_closedBall {M : ClosedOrientedManifold.{u} 3}
     (c : OrientedBallChart M) :
     ∃ d δ : OrientedBallChart M,
-      (∀ x ∈ Metric.closedBall (0 : E3) 2,
-        d.chart x ∉ δ.chart '' Metric.closedBall (0 : E3) 1) ∧
-      (∀ x ∈ Metric.closedBall (0 : E3) 2,
-        δ.chart x ∉ d.chart '' Metric.closedBall (0 : E3) 1) := by
+      (∀ x ∈ Metric.closedBall (0 : OrientedFactorBallChart.E3) 2,
+        d.chart x ∉ δ.chart '' Metric.closedBall (0 : OrientedFactorBallChart.E3) 1) ∧
+      (∀ x ∈ Metric.closedBall (0 : OrientedFactorBallChart.E3) 2,
+        δ.chart x ∉ d.chart '' Metric.closedBall (0 : OrientedFactorBallChart.E3) 1) := by
   classical
-  set s₁ : E3 := (3 / 2 : ℝ) • EuclideanSpace.single 0 1 with hs₁
+  set s₁ : OrientedFactorBallChart.E3 := (3 / 2 : ℝ) • EuclideanSpace.single 0 1 with hs₁
   have hnorm : ‖s₁‖ = 3 / 2 := by
     rw [hs₁, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
     simp
   have hs : ‖s₁‖ + 2 * (1 / 8) ≤ 2 := by
     rw [hnorm]; norm_num
-  have h0 : ‖(0 : E3)‖ + 2 * (1 / 8) ≤ 2 := by norm_num
-  have hsc : ∀ u : E3, ‖(1 / 8 : ℝ) • u‖ = 1 / 8 * ‖u‖ := by
+  have h0 : ‖(0 : OrientedFactorBallChart.E3)‖ + 2 * (1 / 8) ≤ 2 := by norm_num
+  have hsc : ∀ u : OrientedFactorBallChart.E3, ‖(1 / 8 : ℝ) • u‖ = 1 / 8 * ‖u‖ := by
     intro u
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)]
-  have hfar : ∀ u : E3, ‖u‖ ≤ 2 → ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ 2 := by
+  have hfar : ∀ u : OrientedFactorBallChart.E3, ‖u‖ ≤ 2 → ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ 2 := by
     intro u hu
     calc ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ ‖s₁‖ + ‖(1 / 8 : ℝ) • u‖ :=
         norm_add_le _ _
       _ = 3 / 2 + 1 / 8 * ‖u‖ := by rw [hnorm, hsc]
       _ ≤ 2 := by nlinarith
-  have hnear : ∀ u : E3, ‖u‖ ≤ 2 → ‖(1 / 8 : ℝ) • u‖ ≤ 2 := by
+  have hnear : ∀ u : OrientedFactorBallChart.E3, ‖u‖ ≤ 2 → ‖(1 / 8 : ℝ) • u‖ ≤ 2 := by
     intro u hu
     rw [hsc]
     nlinarith

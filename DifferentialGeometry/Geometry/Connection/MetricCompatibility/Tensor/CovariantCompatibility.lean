@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
-import DifferentialGeometry.Analysis.InnerProductSpace.Parseval
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
+public import DifferentialGeometry.Analysis.InnerProductSpace.Parseval
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -181,7 +186,7 @@ lemma toModel_tensor0S_curry_eq_curryLeft {s : ℕ} {x : M}
   exact TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
     (T := A) (v0 := v) (vs := m)
 
-private noncomputable def mixedGramMatrix
+noncomputable def mixedGramMatrix
     (g : SmoothRiemannianMetric I M) (x : M)
     (frame : Fin (Module.finrank ℝ E) → TangentSpace I x) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=

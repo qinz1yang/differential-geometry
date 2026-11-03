@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConditionsAfterCancellation
-import DifferentialGeometry.Topology.PiecewiseLinear.SecondVertexMotion
-import DifferentialGeometry.Topology.PiecewiseLinear.SingleCrossingComponents
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConditionsAfterCancellation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SecondVertexMotion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingleCrossingComponents
+
+@[expose] public section
 
 open Set Topology
 

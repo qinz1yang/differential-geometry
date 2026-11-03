@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
-import DifferentialGeometry.Geometry.Comparison.LowDimensionalProducts
-import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Geometry.Comparison.LowDimensionalProducts
+public import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

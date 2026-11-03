@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchors
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchors
+
+@[expose] public section
 
 set_option autoImplicit false
 

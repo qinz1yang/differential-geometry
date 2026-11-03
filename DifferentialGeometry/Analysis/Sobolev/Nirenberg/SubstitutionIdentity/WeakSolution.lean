@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Localization
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Localization
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCappedZeroModelExistence
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTailExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCoreSelection
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCoreSelection
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
-import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance polynomialFieldC1 : IsManifold I 1 M :=
+local instance polynomialFieldC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance polynomialFieldC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+
+@[expose] public section
 
 set_option autoImplicit false
 

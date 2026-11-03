@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreSeparatedWidth
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreAmbient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibre
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreConnected
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillRaw
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreSeparatedWidth
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibre
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreConnected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillRaw
+
+@[expose] public section
 
 noncomputable section
 
@@ -110,8 +110,8 @@ theorem exists_connectedRawFibreExcision
     rfl
   · intro j p hp
     change η (G.fibreRetainedSeam L O_L hδ j p) = G.seam j (p.1, δ * p.2)
-    exact G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
-      hO_Ls η hO_L j p hp
+    exact (G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
+      hO_Ls η hO_L j p hp).trans (shrinkSignedCollar_apply hδ (G.seam j) p)
   · intro p hp
     change η (ΓL p) = _
     exact hΓL p hp

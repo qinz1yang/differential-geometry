@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.WithTop
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+module
+
+public import Mathlib.Topology.Order.WithTop
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+import all DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

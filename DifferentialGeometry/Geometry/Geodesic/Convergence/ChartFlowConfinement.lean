@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

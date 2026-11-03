@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionSmallness
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallComplex
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionSmallness
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallComplex
+
+@[expose] public section
 
 /-! # Small representatives and small bounding chains in the original complex -/
 

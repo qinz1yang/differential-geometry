@@ -1,13 +1,17 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGeneralPosition
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGeneralPosition
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+
+@[expose] public section
 
 noncomputable section
 
@@ -59,8 +62,8 @@ section EuclideanVolume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance Euclidean.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace E := borel E
+local instance instBorelSpaceEuclidean : BorelSpace E := ⟨rfl⟩
 
 open Tensor.Coordinates
 
@@ -130,8 +133,8 @@ section ModelSpaceVolume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance Euclidean.instMeasurableSpace_differentialGeometry_2 : MeasurableSpace E := borel E
+local instance instBorelSpaceEuclidean2 : BorelSpace E := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_euclideanMetric
     [T2Space E] [SigmaCompactSpace E] :

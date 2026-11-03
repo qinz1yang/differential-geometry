@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarLinearCompletion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+
+@[expose] public section
 
 set_option autoImplicit false
 

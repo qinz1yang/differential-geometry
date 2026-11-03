@@ -1,10 +1,17 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.L2.CrossEstimate
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.Pairing
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.FirstOrder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.PrincipalAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.SecondOrder
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.L2.CrossEstimate
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.Pairing
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.FirstOrder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.PrincipalAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.SecondOrder
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.Pairing
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.PrincipalAction
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,34 +44,34 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private abbrev metricH1 (g : SmoothRiemannianMetric I M) :=
+abbrev Actions.metricH1 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
 
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
+abbrev Actions.metricH2 (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
-private abbrev metricH4 (g : SmoothRiemannianMetric I M) :=
+abbrev Actions.metricH4 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
 
-private abbrev solutionH3 (g : SmoothRiemannianMetric I M) :=
+abbrev solutionH3 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2)
 
-private abbrev opH3 (g : SmoothRiemannianMetric I M) :=
+abbrev opH3 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
 
-private abbrev a1Op (g : SmoothRiemannianMetric I M) :=
+abbrev a1Op (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
     TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
-private abbrev a2Op (g : SmoothRiemannianMetric I M) :=
+abbrev a2Op (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
     TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
-private abbrev a1LoOp (g : SmoothRiemannianMetric I M) :=
+abbrev a1LoOp (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
     TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
 
-private abbrev a2LoOp (g : SmoothRiemannianMetric I M) :=
+abbrev Actions.a2LoOp (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
     TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
 
@@ -72,7 +79,7 @@ private abbrev pLoOp (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
     TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)
 
-private abbrev solutionToOpH3 (g : SmoothRiemannianMetric I M) :
+abbrev solutionToOpH3 (g : SmoothRiemannianMetric I M) :
     solutionH3 (I := I) (M := M) g ≃ₗᵢ[ℝ] opH3 (I := I) (M := M) g :=
   tensorHsCongr (I := I) (M := M) g 0 2
     (show (1 : ℝ) + 2 = (3 : ℝ) by norm_num)
@@ -85,7 +92,7 @@ def lowRegularityFirstOrderActionTime
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T) :
     ℝ → (TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)) :=
   fun t => lowerScaleFirstOrderActionThirdToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
@@ -107,7 +114,7 @@ theorem lowRegularityFirstOrderActionTime_memLp
       ‖show a1Op (I := I) (M := M) g from
         lowerScaleFirstOrderActionThirdToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ Φ * (1 + ‖v‖))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T) :
     AEStronglyMeasurable
         (lowRegularityFirstOrderActionTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f)
         (timeMeasure T) ∧
@@ -343,7 +350,7 @@ def lowRegularityFirstOrderActionLowerScaleTime
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T) :
     ℝ → (TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) :=
   fun t => lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
@@ -373,7 +380,7 @@ theorem lowRegularityFirstOrderActionTime_extensions_commute
             (I := I) (M := M)‖ ≤
         C * ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T - U)‖)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T) :
     ∀ t : ℝ,
       (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) ≤ 2 by norm_num)).comp
@@ -401,7 +408,7 @@ theorem lowRegularityFirstOrderActionLowerScaleTime_memLp
       ‖show a1LoOp (I := I) (M := M) g from
         lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ Φ * (1 + ‖v‖))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T) :
     AEStronglyMeasurable
         (lowRegularityFirstOrderActionLowerScaleTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f)
         (timeMeasure T) ∧
@@ -452,7 +459,7 @@ def lowRegularitySecondOrderActionTotal
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     {T R : ℝ} (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+    (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
       ‖tensorHsInclusion (I := I) (M := M)
@@ -485,12 +492,12 @@ private theorem a2Hi_total_le
     (hbd : ∀ S : SmoothCcTensor g 0 2,
       ‖(lowCoreActionCoefficients (I := I) (M := M) g hρ hδ0 hδ_le hreal S).secondOrderActionFourthToSecondOrder
         (I := I) (M := M)‖ ≤ c)
-    (v : metricH2 (I := I) (M := M) g) :
+    (v : Actions.metricH2 (I := I) (M := M) g) :
     ‖show a2Op (I := I) (M := M) g from
       lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ c := by
   have hdense : DenseRange (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) :=
     ccToHsLin_dense (I := I) (M := M) g 2 (by norm_num)
-  have hclosed : IsClosed {w : metricH2 (I := I) (M := M) g |
+  have hclosed : IsClosed {w : Actions.metricH2 (I := I) (M := M) g |
       ‖show a2Op (I := I) (M := M) g from
         lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal w‖ ≤ c} :=
     isClosed_le
@@ -520,17 +527,17 @@ private theorem a2Lo_total_le
     (hbd : ∀ S : SmoothCcTensor g 0 2,
       ‖(lowCoreActionCoefficients (I := I) (M := M) g hρ hδ0 hδ_le hreal S).secondOrderActionThirdToFirstOrder
         (I := I) (M := M)‖ ≤ c)
-    (v : metricH2 (I := I) (M := M) g) :
-    ‖show a2LoOp (I := I) (M := M) g from
+    (v : Actions.metricH2 (I := I) (M := M) g) :
+    ‖show Actions.a2LoOp (I := I) (M := M) g from
       lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ c := by
   have hdense : DenseRange (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) :=
     ccToHsLin_dense (I := I) (M := M) g 2 (by norm_num)
-  have hclosed : IsClosed {w : metricH2 (I := I) (M := M) g |
-      ‖show a2LoOp (I := I) (M := M) g from
+  have hclosed : IsClosed {w : Actions.metricH2 (I := I) (M := M) g |
+      ‖show Actions.a2LoOp (I := I) (M := M) g from
         lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal w‖ ≤ c} :=
     isClosed_le
       (Continuous.comp
-        (continuous_norm (E := a2LoOp (I := I) (M := M) g)) hcont)
+        (continuous_norm (E := Actions.a2LoOp (I := I) (M := M) g)) hcont)
       continuous_const
   refine hdense.induction_on v hclosed ?_
   intro S
@@ -554,13 +561,13 @@ theorem lowerScaleSecondOrderAction_small
               (ccTensorBilinSymm (I := I) g S) δ),
         Continuous (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal') ∧
           Continuous (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal') ∧
-          (∀ v : metricH2 (I := I) (M := M) g,
+          (∀ v : Actions.metricH2 (I := I) (M := M) g,
             ‖show a2Op (I := I) (M := M) g from
               lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v‖ ≤ C * ρ) ∧
-          (∀ v : metricH2 (I := I) (M := M) g,
-            ‖show a2LoOp (I := I) (M := M) g from
+          (∀ v : Actions.metricH2 (I := I) (M := M) g,
+            ‖show Actions.a2LoOp (I := I) (M := M) g from
               lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v‖ ≤ C * ρ) ∧
-          (∀ v : metricH2 (I := I) (M := M) g,
+          (∀ v : Actions.metricH2 (I := I) (M := M) g,
             (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
                 (show (1 : ℝ) ≤ 2 by norm_num)).comp
                   (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v) =
@@ -601,13 +608,13 @@ theorem lowerScaleSecondOrderAction_norm_lt_one
               (ccTensorBilinSymm (I := I) g S) δ),
         Continuous (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal') ∧
           Continuous (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal') ∧
-          (∀ v : metricH2 (I := I) (M := M) g,
+          (∀ v : Actions.metricH2 (I := I) (M := M) g,
             ‖show a2Op (I := I) (M := M) g from
               lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v‖ ≤ C * ρ) ∧
-          (∀ v : metricH2 (I := I) (M := M) g,
-            ‖show a2LoOp (I := I) (M := M) g from
+          (∀ v : Actions.metricH2 (I := I) (M := M) g,
+            ‖show Actions.a2LoOp (I := I) (M := M) g from
               lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v‖ ≤ C * ρ) ∧
-          (∀ v : metricH2 (I := I) (M := M) g,
+          (∀ v : Actions.metricH2 (I := I) (M := M) g,
             (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
                 (show (1 : ℝ) ≤ 2 by norm_num)).comp
                   (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v) =
@@ -661,7 +668,7 @@ theorem lowRegularitySecondOrderActionTotal_measurable_and_bounded
               (ccTensorBilinSymm (I := I) g S) δ)
         {R : ℝ} (hR : 0 ≤ R), R ≤ ρ →
         ∀ {T : ℝ} (hT : 0 < T)
-          (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+          (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T)
           (hball : ∀ᵐ t ∂timeMeasure T,
             ‖tensorHsInclusion (I := I) (M := M)
               (g := g) (r := 0) (s := 2)
@@ -722,7 +729,7 @@ theorem lowRegularitySecondOrderActionTotal_measurable_and_bounded
 def lowRegularitySecondOrderActionLowerScaleTime
     (g : SmoothRiemannianMetric I M) {T R : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+    (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
       ‖tensorHsInclusion (I := I) (M := M)
@@ -746,7 +753,7 @@ theorem lowRegularitySecondOrderActionLowerScaleTime_measurable_bounded_and_comp
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ {R : ℝ} (hR : 0 ≤ R), R ≤ ρ →
         ∀ {T : ℝ} (hT : 0 < T)
-          (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+          (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T)
     (hball : ∀ᵐ t ∂timeMeasure T,
       ‖tensorHsInclusion (I := I) (M := M)
         (g := g) (r := 0) (s := 2)
@@ -758,7 +765,7 @@ theorem lowRegularitySecondOrderActionLowerScaleTime_measurable_bounded_and_comp
               (lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball)
               (timeMeasure T) ∧
             (∀ t : ℝ,
-              ‖show a2LoOp (I := I) (M := M) g from
+              ‖show Actions.a2LoOp (I := I) (M := M) g from
                 lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t‖ ≤
                   C * R) ∧
             (∀ t : ℝ,
@@ -809,7 +816,7 @@ theorem lowRegularitySecondOrderActionLowerScaleTime_measurable_bounded_and_comp
           (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).1‖ ≤ R :=
       (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
         (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).2
-    have heq : ‖show a2LoOp (I := I) (M := M) g from
+    have heq : ‖show Actions.a2LoOp (I := I) (M := M) g from
           lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t‖ =
         ‖show pLoOp (I := I) (M := M) g from
           lowRegularityPrincipalOperatorH1 (I := I) (M := M) g
@@ -846,7 +853,7 @@ def lowRegularitySecondOrderActionTotalLowerScale
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     {T R : ℝ} (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+    (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
       ‖tensorHsInclusion (I := I) (M := M)
@@ -878,7 +885,7 @@ theorem lowRegularitySecondOrderActionTotalLowerScale_measurable_bounded_and_com
               (ccTensorBilinSymm (I := I) g S) δ)
         {R : ℝ} (hR : 0 ≤ R), R ≤ ρ →
         ∀ {T : ℝ} (hT : 0 < T)
-          (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+          (f : timeL2 (Actions.metricH1 (I := I) (M := M) g) T)
     (hball : ∀ᵐ t ∂timeMeasure T,
       ‖tensorHsInclusion (I := I) (M := M)
         (g := g) (r := 0) (s := 2)
@@ -930,9 +937,9 @@ theorem lowRegularitySecondOrderActionTotalLowerScale_measurable_bounded_and_com
     calc
       ‖lowRegularitySecondOrderActionTotalLowerScale (I := I) (M := M)
           g hρ0 hδ0 hδ_le hreal' hT f hR hball t‖ ≤
-          ‖show a2LoOp (I := I) (M := M) g from
+          ‖show Actions.a2LoOp (I := I) (M := M) g from
               lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t‖ +
-            ‖show a2LoOp (I := I) (M := M) g from
+            ‖show Actions.a2LoOp (I := I) (M := M) g from
               lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal'
                 (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball t)‖ :=
         ContinuousLinearMap.opNorm_add_le _ _

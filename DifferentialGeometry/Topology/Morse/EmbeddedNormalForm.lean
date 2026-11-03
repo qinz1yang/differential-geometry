@@ -1,6 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Projection
-import DifferentialGeometry.Topology.Morse.SmoothNormalForm
+module
+
+public import DifferentialGeometry.Topology.Manifold.Projection
+public import DifferentialGeometry.Topology.Morse.SmoothNormalForm
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open Set Manifold
 open scoped Manifold ContDiff

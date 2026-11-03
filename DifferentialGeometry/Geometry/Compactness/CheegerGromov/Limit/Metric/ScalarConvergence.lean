@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Curvature
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Curvature
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

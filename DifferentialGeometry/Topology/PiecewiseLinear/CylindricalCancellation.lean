@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMotion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMotion
+
+@[expose] public section
 
 open Set
 

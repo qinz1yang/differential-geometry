@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
-import DifferentialGeometry.Geometry.Metric.ForwardTransfer
-import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
+module
+
+public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

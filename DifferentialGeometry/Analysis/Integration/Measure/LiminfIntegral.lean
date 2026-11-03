@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

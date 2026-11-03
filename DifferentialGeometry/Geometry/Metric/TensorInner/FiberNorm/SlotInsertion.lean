@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent

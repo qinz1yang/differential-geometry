@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.AmbientNormalOrientation
-import DifferentialGeometry.Topology.Manifold.AmbientSectionExtension
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.TransverseFlow
-import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.AmbientNormalOrientation
+public import DifferentialGeometry.Topology.Manifold.AmbientSectionExtension
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.Manifold.TransverseFlow
+public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

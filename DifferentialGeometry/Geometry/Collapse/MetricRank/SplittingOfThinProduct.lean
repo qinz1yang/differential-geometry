@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottRelaxation
-import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
+module
+
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottRelaxation
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamRemodel
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamRemodel
+
+@[expose] public section
 
 set_option autoImplicit false
 

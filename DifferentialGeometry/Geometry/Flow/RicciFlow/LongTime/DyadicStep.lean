@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.CenteredUpperSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointAffineSupport
+module
+
+public import DifferentialGeometry.Analysis.Convex.CenteredUpperSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointAffineSupport
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,6 +28,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (b : ℝ) (hbmem : b ∈ D.carrier) (times : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < times i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -61,43 +68,58 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_in_chart_sub_quadrati
           (fun r => redLength ((U).term (phi (co.φ k))).S 0 p
             (Phi.map (co.φ k) ((extChartAt I a).symm (v + r • w))) t -
             (D * ‖w‖ ^ 2) / 2 * r ^ 2) := by
-  obtain ⟨D₀, hD₀, n₁, hsupport⟩ :=
-    exists_eventually_poleEndpoint_redLength_affine_upper_support_on_compact
-      F hcar hreg b hbmem times q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
-      kappa hF p a hJ hchart (T := T) hδ hbase
-  obtain ⟨L, hLip⟩ := exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart
-    F hcar hreg b hbmem times q hsigma Phi R hR co kappa hF p a hJ hchart hδ.le hbase
-  obtain ⟨n₂, hLip₂⟩ := eventually_atTop.mp hLip
-  refine ⟨D₀, hD₀, max n₁ n₂, ?_⟩
-  intro k hk t ht v w r₀ r₁ hline
-  have hk₁ : n₁ ≤ k := (le_max_left _ _).trans hk
-  have hk₂ : n₂ ≤ k := (le_max_right _ _).trans hk
-  let f : E → ℝ := fun z => redLength ((U).term (phi (co.φ k))).S 0 p
-    (Phi.map (co.φ k) ((extChartAt I a).symm z)) t
-  change ConcaveOn ℝ (Icc r₀ r₁) (fun r => f (v + r • w) - (D₀ * ‖w‖ ^ 2) / 2 * r ^ 2)
-  apply DifferentialGeometry.Analysis.concaveOn_sub_quadratic_of_centered_upper_support
-    (convex_Icc r₀ r₁)
-  · intro r hr
-    obtain ⟨y, hy, hcoord⟩ := hline hr
-    change extChartAt I a y = v + r • w at hcoord
-    obtain ⟨s, hs, hfs⟩ := hLip₂ k hk₂ t ht y hy
-    rw [hcoord] at hs
-    have hfc : ContinuousAt f (v + r • w) := hfs.continuousOn.continuousAt hs
-    have hlinear : ContinuousAt (fun s : ℝ => v + s • w) r := by fun_prop
-    exact (hfc.comp (f := fun s : ℝ => v + s • w) hlinear).continuousWithinAt
-  · intro x hx
-    obtain ⟨y, hy, hcoord⟩ := hline (interior_subset hx)
-    change extChartAt I a y = v + x • w at hcoord
-    have hinv : (extChartAt I a).symm (v + x • w) = y := by
-      rw [← hcoord]
-      exact (extChartAt I a).left_inv (by simpa only [extChartAt_source] using hchart hy)
-    obtain ⟨ψ, hψ, htouch, hupper, hsecond⟩ := hsupport k hk₁ t ht y hy w
-    refine ⟨ψ, hψ, ?_, ?_, hsecond⟩
-    · simpa only [f, hinv] using htouch
-    · filter_upwards [hupper] with r hr
-      have hshift : v + (x + r) • w = (v + x • w) + r • w := by
-        rw [add_smul, add_assoc]
-      simpa only [f, hcoord, hshift] using hr
+  suffices hsupport' :
+      ∃ D : ℝ, 0 ≤ D ∧ ∃ n : ℕ, ∀ k ≥ n, ∀ t ∈ Icc δ T,
+        ∀ y ∈ J, ∀ w : E, ∃ ψ : ℝ → ℝ, ContDiffAt ℝ 2 ψ 0 ∧
+          ψ 0 = redLength ((U).term (phi (co.φ k))).S 0 p (Phi.map (co.φ k) y) t ∧
+          (fun r => redLength ((U).term (phi (co.φ k))).S 0 p
+            (Phi.map (co.φ k) ((extChartAt I a).symm (extChartAt I a y + r • w))) t)
+            ≤ᶠ[𝓝 (0 : ℝ)] ψ ∧ deriv (deriv ψ) 0 ≤ D * ‖w‖ ^ 2 by
+    obtain ⟨D₀, hD₀, n₁, hsupport⟩ := hsupport'
+    suffices hLip' :
+        ∃ L : NNReal, ∀ᶠ k in atTop, ∀ t ∈ Icc δ T, ∀ y ∈ J, ∃ s : Set E,
+          s ∈ 𝓝 (extChartAt I a y) ∧
+          LipschitzOnWith L
+            (fun v => redLength ((U).term (phi (co.φ k))).S 0 p
+              (Phi.map (co.φ k) ((extChartAt I a).symm v)) t) s by
+      obtain ⟨L, hLip⟩ := hLip'
+      obtain ⟨n₂, hLip₂⟩ := eventually_atTop.mp hLip
+      refine ⟨D₀, hD₀, max n₁ n₂, ?_⟩
+      intro k hk t ht v w r₀ r₁ hline
+      have hk₁ : n₁ ≤ k := (le_max_left _ _).trans hk
+      have hk₂ : n₂ ≤ k := (le_max_right _ _).trans hk
+      let f : E → ℝ := fun z => redLength ((U).term (phi (co.φ k))).S 0 p
+        (Phi.map (co.φ k) ((extChartAt I a).symm z)) t
+      change ConcaveOn ℝ (Icc r₀ r₁) (fun r => f (v + r • w) - (D₀ * ‖w‖ ^ 2) / 2 * r ^ 2)
+      apply DifferentialGeometry.Analysis.concaveOn_sub_quadratic_of_centered_upper_support
+        (convex_Icc r₀ r₁)
+      · intro r hr
+        obtain ⟨y, hy, hcoord⟩ := hline hr
+        change extChartAt I a y = v + r • w at hcoord
+        obtain ⟨s, hs, hfs⟩ := hLip₂ k hk₂ t ht y hy
+        rw [hcoord] at hs
+        have hfc : ContinuousAt f (v + r • w) := hfs.continuousOn.continuousAt hs
+        have hlinear : ContinuousAt (fun s : ℝ => v + s • w) r := by fun_prop
+        exact (hfc.comp (f := fun s : ℝ => v + s • w) hlinear).continuousWithinAt
+      · intro x hx
+        obtain ⟨y, hy, hcoord⟩ := hline (interior_subset hx)
+        change extChartAt I a y = v + x • w at hcoord
+        have hinv : (extChartAt I a).symm (v + x • w) = y := by
+          rw [← hcoord]
+          exact (extChartAt I a).left_inv (by simpa only [extChartAt_source] using hchart hy)
+        obtain ⟨ψ, hψ, htouch, hupper, hsecond⟩ := hsupport k hk₁ t ht y hy w
+        refine ⟨ψ, hψ, ?_, ?_, hsecond⟩
+        · simpa only [f, hinv] using htouch
+        · filter_upwards [hupper] with r hr
+          have hshift : v + (x + r) • w = (v + x • w) + r • w := by
+            rw [add_smul, add_assoc]
+          simpa only [f, hcoord, hshift] using hr
+
+    exact exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart
+      F hcar hreg b hbmem times q hsigma Phi R hR co kappa hF p a hJ hchart hδ.le hbase
+  exact exists_eventually_poleEndpoint_redLength_affine_upper_support_on_compact
+    F hcar hreg b hbmem times q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
+    kappa hF p a hJ hchart (T := T) hδ hbase
 
 end HalfLineMetricConvergenceData
 

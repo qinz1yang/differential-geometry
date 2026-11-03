@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Algebra.Order.Field.Pi
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
-import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Interval
-import DifferentialGeometry.Geometry.Geodesic.ParallelField
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Algebra.Order.Field.Pi
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Interval
+public import DifferentialGeometry.Geometry.Geodesic.ParallelField
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

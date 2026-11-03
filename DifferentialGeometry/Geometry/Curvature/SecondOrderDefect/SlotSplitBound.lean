@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq
@@ -79,7 +83,7 @@ theorem riemannianFiberNormSq_three_le_of_slot0_bound
     _ = (n : ℝ) * B := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
-private noncomputable def secondCovGradEnergyBudget
+noncomputable def secondCovGradEnergyBudget
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) : ℝ :=
   riemannianFiberNormSq (I := I) (M := M) g 0 2 x (T₀.toSection x) +
     riemannianFiberNormSq (I := I) (M := M) g 0 3 x

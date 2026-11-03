@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.Compactness.LocallyCompact
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.Compactness.LocallyCompact
+
+@[expose] public section
 
 namespace MulAction
 

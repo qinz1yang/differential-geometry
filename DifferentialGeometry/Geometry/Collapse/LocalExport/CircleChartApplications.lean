@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

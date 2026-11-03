@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.SphereSeparation.Bicollar
-import DifferentialGeometry.Topology.SphereSeparation.Sides
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.SphereSeparation.Bicollar
+public import DifferentialGeometry.Topology.SphereSeparation.Sides
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,14 +3,18 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTracePolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingAnnularCrossings
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingAuxiliaryScales
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConditionsOfCrossings
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeVertexCrossings
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartScales
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTracePolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingAnnularCrossings
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingAuxiliaryScales
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircles
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConditionsOfCrossings
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartScales
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeVertex
+
+@[expose] public section
 
 open Set Topology
 

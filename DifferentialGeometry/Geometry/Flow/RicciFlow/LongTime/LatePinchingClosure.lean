@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyParabolicRmControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyParabolicRmControl
+
+@[expose] public section
 
 set_option autoImplicit false
 

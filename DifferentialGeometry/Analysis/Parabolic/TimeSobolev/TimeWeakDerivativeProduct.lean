@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import DifferentialGeometry.Analysis.Integration.Lp.Curry
-import DifferentialGeometry.Analysis.Integration.Lp.ProductL2
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
+module
+
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import DifferentialGeometry.Analysis.Integration.Lp.Curry
+public import DifferentialGeometry.Analysis.Integration.Lp.ProductL2
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
+
+@[expose] public section
 
 noncomputable section
 

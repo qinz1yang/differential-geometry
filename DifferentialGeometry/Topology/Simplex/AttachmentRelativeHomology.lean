@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Attachment
-import DifferentialGeometry.Topology.Simplex.RelativeHomology
+module
+
+public import DifferentialGeometry.Topology.Simplex.Attachment
+public import DifferentialGeometry.Topology.Simplex.RelativeHomology
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ namespace DifferentialGeometry.Simplex.Attachment
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-private def singularChainHomotopyEquiv {Y Z : TopCat.{u}}
+def singularChainHomotopyEquiv {Y Z : TopCat.{u}}
     (e : ContinuousMap.HomotopyEquiv Y Z) :
     HomotopyEquiv
       (((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).obj Y)

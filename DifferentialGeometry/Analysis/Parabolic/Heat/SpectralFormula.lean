@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
+
+@[expose] public section
 
 noncomputable section
 

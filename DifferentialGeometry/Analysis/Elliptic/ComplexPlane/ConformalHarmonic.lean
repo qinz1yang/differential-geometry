@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Calculus.Conformal.InnerProduct
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+module
+
+public import Mathlib.Analysis.Calculus.Conformal.InnerProduct
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 noncomputable section
 

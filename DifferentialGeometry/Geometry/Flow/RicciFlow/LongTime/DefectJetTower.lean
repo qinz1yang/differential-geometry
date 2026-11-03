@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
-import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

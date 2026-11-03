@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
-import DifferentialGeometry.Analysis.Convex.DirectionalSecondDerivativeProduct
-import DifferentialGeometry.Analysis.Integration.Integral.ProductComparison
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Convex.DirectionalSecondDerivativeProduct
+public import DifferentialGeometry.Analysis.Integration.Integral.ProductComparison
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 noncomputable section
 

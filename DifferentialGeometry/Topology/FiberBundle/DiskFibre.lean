@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Ehresmann.BandMargin
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportField
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportInvariance
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Handle.Manifold
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BandMargin
+public import DifferentialGeometry.Topology.Ehresmann.FaceTransportField
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelInvariance
+
+@[expose] public section
 
 set_option autoImplicit false
 

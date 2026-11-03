@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
-import DifferentialGeometry.Geometry.TensorField.Field
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.LocalFrame
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
+public import DifferentialGeometry.Geometry.TensorField.Field
+import all DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -231,7 +236,7 @@ theorem riemannCurvature04At_apply_smooth
   rw [riemannCurvature04At_eq_lower_riemannCurvatureAt]
   simpa [tangentFlatLinear_apply] using h13
 
-private theorem riemannCurvatureAt_contMDiff
+theorem riemannCurvatureAt_contMDiff
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞)
     [T2Space M] :
@@ -417,7 +422,7 @@ theorem rm13Section_apply_smooth
   rw [rm13Section_apply]
   exact riemannCurvatureAt_apply_smooth (I := I) cov hcov X Y Z α
 
-private theorem riemannCurvature04At_contMDiff
+theorem riemannCurvature04At_contMDiff
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞)

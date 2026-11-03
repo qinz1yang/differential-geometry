@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SphereRadialDiffeomorph
-import DifferentialGeometry.Analysis.Calculus.Derivative.DeterminantSign
+module
+
+public import DifferentialGeometry.Topology.Manifold.SphereRadialDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.Derivative.DeterminantSign
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module Function

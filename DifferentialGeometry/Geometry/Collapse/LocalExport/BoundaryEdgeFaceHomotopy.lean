@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeConormalPerturbation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTrace
-import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
-import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeConormalPerturbation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTrace
+public import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

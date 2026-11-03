@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Collapse.StaticRegister
-import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterFamilyAdapter
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterFamilyAdapter
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

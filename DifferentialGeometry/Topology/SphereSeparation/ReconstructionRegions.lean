@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.SphereSeparation.SphereSides
 

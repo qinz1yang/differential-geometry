@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.CollapseQuotientComparison
+module
+
+public import DifferentialGeometry.Topology.Homology.CollapseQuotientComparison
+
+@[expose] public section
 
 noncomputable section
 

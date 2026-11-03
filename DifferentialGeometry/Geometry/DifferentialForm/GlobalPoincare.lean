@@ -1,9 +1,12 @@
-import Mathlib.Topology.Sheaves.EtaleSpace
-import Mathlib.Topology.Sheaves.LocalPredicate
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.DifferentialForm.Poincare
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+module
+
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.Sheaves.LocalPredicate
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.DifferentialForm.Poincare
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

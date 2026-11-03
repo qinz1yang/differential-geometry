@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.Matrix.Normed
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Matrix.Normed
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -81,7 +84,7 @@ theorem offTubeRetained_subset_old :
   refine ⟨xx, E.old_contains_outside xx hxx fun α hα => hpU ?_, rfl⟩
   exact mem_iUnion.mpr ⟨α, hα.choose, by rw [hα.choose_spec.2]⟩
 
-private local instance sigmaCompactTRO3_S14 {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance sigmaCompactTRO3_S14 {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

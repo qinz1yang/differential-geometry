@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyAreaPositivity
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyAreaPositivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

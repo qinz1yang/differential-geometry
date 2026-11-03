@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Straighten
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Straighten
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+
+@[expose] public section
 
 set_option autoImplicit false
 

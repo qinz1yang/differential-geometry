@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalStability
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalCompetitorVariation
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalStability
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalCompetitorVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +23,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := b
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
-private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
+local instance Stability.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedNeckNumerics
-import DifferentialGeometry.Geometry.Neck.SpatialNeckExitLength
-import DifferentialGeometry.Geometry.Metric.Product.UnitCylinder
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedNeckNumerics
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckExitLength
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 

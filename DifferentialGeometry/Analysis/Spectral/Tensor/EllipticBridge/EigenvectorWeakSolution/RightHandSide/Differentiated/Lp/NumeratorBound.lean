@@ -1,7 +1,42 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.AtomEnvelope
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.RestrictedVolume
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.AtomEnvelope
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.RestrictedVolume
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.MinMax
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -999,6 +1034,48 @@ end SharpAtomBounds
 
 section SharpMainBound
 
+private lemma eLpNorm_add_sub_add_add_le_five
+    {α : Type*} [MeasurableSpace α] (f g h k l : α → ℝ) (μ : Measure α) :
+    eLpNorm (fun y => f y + g y - h y + k y + l y) 2 μ
+      ≤ eLpNorm f 2 μ + eLpNorm g 2 μ + eLpNorm h 2 μ +
+        eLpNorm k 2 μ + eLpNorm l 2 μ := by
+  have h_pi : (fun y => f y + g y - h y + k y + l y) = f + g - h + k + l := by
+    rfl
+  rw [h_pi]
+  refine le_trans (eLpNorm_add_le one_le_two) ?_
+  refine add_le_add ?_ (le_refl _)
+  refine le_trans (eLpNorm_add_le one_le_two) ?_
+  refine add_le_add ?_ (le_refl _)
+  refine le_trans (eLpNorm_sub_le one_le_two) ?_
+  refine add_le_add ?_ (le_refl _)
+  exact eLpNorm_add_le one_le_two
+
+private lemma add_five_le_ofReal_mul
+    {a b c d e : ℝ≥0∞} {α β γ δ ε : ℝ} {R : ℝ≥0∞}
+    (hA : a ≤ ENNReal.ofReal α * R) (hB : b ≤ ENNReal.ofReal β * R)
+    (hC : c ≤ ENNReal.ofReal γ * R) (hD : d ≤ ENNReal.ofReal δ * R)
+    (hE : e ≤ ENNReal.ofReal ε * R)
+    (hα : 0 ≤ α) (hβ : 0 ≤ β) (hγ : 0 ≤ γ) (hδ : 0 ≤ δ) (hε : 0 ≤ ε) :
+    a + b + c + d + e ≤ ENNReal.ofReal (α + β + γ + δ + ε) * R := by
+  have h5 : a + b + c + d + e ≤
+      ENNReal.ofReal α * R + ENNReal.ofReal β * R + ENNReal.ofReal γ * R +
+        ENNReal.ofReal δ * R + ENNReal.ofReal ε * R :=
+    add_le_add (add_le_add (add_le_add (add_le_add hA hB) hC) hD) hE
+  refine le_trans h5 ?_
+  exact le_of_eq (by
+    calc ENNReal.ofReal α * R + ENNReal.ofReal β * R + ENNReal.ofReal γ * R +
+          ENNReal.ofReal δ * R + ENNReal.ofReal ε * R
+        = ENNReal.ofReal (α + β) * R + ENNReal.ofReal γ * R +
+            ENNReal.ofReal δ * R + ENNReal.ofReal ε * R := by
+          rw [ENNReal.ofReal_add hα hβ, add_mul]
+      _ = ENNReal.ofReal ((α + β) + γ) * R + ENNReal.ofReal δ * R +
+            ENNReal.ofReal ε * R := by
+          rw [ENNReal.ofReal_add (add_nonneg hα hβ) hγ, add_mul]
+      _ = ENNReal.ofReal (((α + β) + γ) + δ) * R + ENNReal.ofReal ε * R := by
+          rw [ENNReal.ofReal_add (add_nonneg (add_nonneg hα hβ) hγ) hδ, add_mul]
+      _ = ENNReal.ofReal ((((α + β) + γ) + δ) + ε) * R := by
+          rw [ENNReal.ofReal_add (add_nonneg (add_nonneg (add_nonneg hα hβ) hγ) hδ) hε, add_mul])
+
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_eigenIndexUniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -1186,82 +1263,24 @@ theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_eigenIndexUniform
     exact ofReal_const_pow_eigen_inv_le (I := I) (M := M) g r s i
       hCE_prod_nn heE
   rw [h_num_eq]
-  have h_tri :
-      eLpNorm (fun y => layerA y + layerB y - layerC y + layerD y + layerE y) 2 μ
-        ≤ eLpNorm layerA 2 μ + eLpNorm layerB 2 μ + eLpNorm layerC 2 μ
-          + eLpNorm layerD 2 μ + eLpNorm layerE 2 μ := by
-    have h_pi : (fun y => layerA y + layerB y - layerC y + layerD y + layerE y)
-        = layerA + layerB - layerC + layerD + layerE := by
-      rfl
-    rw [h_pi]
-    refine le_trans (eLpNorm_add_le one_le_two) ?_
-    refine add_le_add ?_ (le_refl _)
-    refine le_trans (eLpNorm_add_le one_le_two) ?_
-    refine add_le_add ?_ (le_refl _)
-    refine le_trans (eLpNorm_sub_le one_le_two) ?_
-    refine add_le_add ?_ (le_refl _)
-    exact eLpNorm_add_le one_le_two
+  have h_tri := eLpNorm_add_sub_add_add_le_five layerA layerB layerC layerD layerE μ
   refine le_trans h_tri ?_
-  have h_five :
-      eLpNorm layerA 2 μ + eLpNorm layerB 2 μ + eLpNorm layerC 2 μ
-        + eLpNorm layerD 2 μ + eLpNorm layerE 2 μ
-      ≤ ENNReal.ofReal (CA * CatomA * (i.fst.val)⁻¹ ^ e) * Rhs +
-        ENNReal.ofReal (CB * CatomB * (i.fst.val)⁻¹ ^ e) * Rhs +
-        ENNReal.ofReal (CC * CatomC * (i.fst.val)⁻¹ ^ e) * Rhs +
-        ENNReal.ofReal (CD * CatomD * (i.fst.val)⁻¹ ^ e) * Rhs +
-        ENNReal.ofReal (CE * CatomE * (i.fst.val)⁻¹ ^ e) * Rhs :=
-    add_le_add (add_le_add (add_le_add (add_le_add hCA_e hCB_e) hCC_e) hCD_e)
-      hCE_e
-  refine le_trans h_five ?_
-  set μi : ℝ := (i.fst.val)⁻¹ ^ e with hμi_def
-  have hμi_nn : 0 ≤ μi := by
-    rw [hμi_def]
+  have hμi_nn : 0 ≤ (i.fst.val)⁻¹ ^ e := by
     have h1 : 1 ≤ (i.fst.val)⁻¹ :=
       eigen_inv_one_le (I := I) (M := M) g r s i
-    have : 0 ≤ (i.fst.val)⁻¹ := le_trans zero_le_one h1
-    exact pow_nonneg this _
-  have h_pull :
-      ENNReal.ofReal (CA * CatomA * (i.fst.val)⁻¹ ^ e) * Rhs +
-        ENNReal.ofReal (CB * CatomB * (i.fst.val)⁻¹ ^ e) * Rhs +
-        ENNReal.ofReal (CC * CatomC * (i.fst.val)⁻¹ ^ e) * Rhs +
-        ENNReal.ofReal (CD * CatomD * (i.fst.val)⁻¹ ^ e) * Rhs +
-        ENNReal.ofReal (CE * CatomE * (i.fst.val)⁻¹ ^ e) * Rhs
-        = ENNReal.ofReal ((CA * CatomA + CB * CatomB + CC * CatomC +
-            CD * CatomD + CE * CatomE) * (i.fst.val)⁻¹ ^ e) * Rhs := by
-    have hp1 : 0 ≤ CA * CatomA + CB * CatomB := add_nonneg hCA_prod_nn hCB_prod_nn
-    have hp2 : 0 ≤ CA * CatomA + CB * CatomB + CC * CatomC :=
-      add_nonneg hp1 hCC_prod_nn
-    have hp3 : 0 ≤ CA * CatomA + CB * CatomB + CC * CatomC + CD * CatomD :=
-      add_nonneg hp2 hCD_prod_nn
-    have h_sum_ofReal :
-        ENNReal.ofReal (CA * CatomA * (i.fst.val)⁻¹ ^ e) +
-          ENNReal.ofReal (CB * CatomB * (i.fst.val)⁻¹ ^ e) +
-          ENNReal.ofReal (CC * CatomC * (i.fst.val)⁻¹ ^ e) +
-          ENNReal.ofReal (CD * CatomD * (i.fst.val)⁻¹ ^ e) +
-          ENNReal.ofReal (CE * CatomE * (i.fst.val)⁻¹ ^ e)
-          = ENNReal.ofReal ((CA * CatomA + CB * CatomB + CC * CatomC +
-              CD * CatomD + CE * CatomE) * (i.fst.val)⁻¹ ^ e) := by
-      rw [add_mul, add_mul, add_mul, add_mul,
-        ENNReal.ofReal_add (by positivity) (mul_nonneg hCE_prod_nn hμi_nn),
-        ENNReal.ofReal_add (by positivity) (mul_nonneg hCD_prod_nn hμi_nn),
-        ENNReal.ofReal_add (by positivity) (mul_nonneg hCC_prod_nn hμi_nn),
-        ENNReal.ofReal_add (mul_nonneg hCA_prod_nn hμi_nn)
-          (mul_nonneg hCB_prod_nn hμi_nn)]
-    calc ENNReal.ofReal (CA * CatomA * (i.fst.val)⁻¹ ^ e) * Rhs +
-            ENNReal.ofReal (CB * CatomB * (i.fst.val)⁻¹ ^ e) * Rhs +
-            ENNReal.ofReal (CC * CatomC * (i.fst.val)⁻¹ ^ e) * Rhs +
-            ENNReal.ofReal (CD * CatomD * (i.fst.val)⁻¹ ^ e) * Rhs +
-            ENNReal.ofReal (CE * CatomE * (i.fst.val)⁻¹ ^ e) * Rhs
-        = (ENNReal.ofReal (CA * CatomA * (i.fst.val)⁻¹ ^ e) +
-            ENNReal.ofReal (CB * CatomB * (i.fst.val)⁻¹ ^ e) +
-            ENNReal.ofReal (CC * CatomC * (i.fst.val)⁻¹ ^ e) +
-            ENNReal.ofReal (CD * CatomD * (i.fst.val)⁻¹ ^ e) +
-            ENNReal.ofReal (CE * CatomE * (i.fst.val)⁻¹ ^ e)) * Rhs := by
-          rw [add_mul, add_mul, add_mul, add_mul]
-      _ = ENNReal.ofReal ((CA * CatomA + CB * CatomB + CC * CatomC +
-              CD * CatomD + CE * CatomE) * (i.fst.val)⁻¹ ^ e) * Rhs := by
-          rw [h_sum_ofReal]
-  rw [h_pull]
+    exact pow_nonneg (le_trans zero_le_one h1) _
+  have hsum :
+      CA * CatomA * (i.fst.val)⁻¹ ^ e + CB * CatomB * (i.fst.val)⁻¹ ^ e +
+        CC * CatomC * (i.fst.val)⁻¹ ^ e + CD * CatomD * (i.fst.val)⁻¹ ^ e +
+        CE * CatomE * (i.fst.val)⁻¹ ^ e
+      = (CA * CatomA + CB * CatomB + CC * CatomC + CD * CatomD +
+          CE * CatomE) * (i.fst.val)⁻¹ ^ e := by
+    ring
+  rw [← hsum]
+  exact add_five_le_ofReal_mul hCA_e hCB_e hCC_e hCD_e hCE_e
+    (mul_nonneg hCA_prod_nn hμi_nn) (mul_nonneg hCB_prod_nn hμi_nn)
+    (mul_nonneg hCC_prod_nn hμi_nn) (mul_nonneg hCD_prod_nn hμi_nn)
+    (mul_nonneg hCE_prod_nn hμi_nn)
 
 end SharpMainBound
 

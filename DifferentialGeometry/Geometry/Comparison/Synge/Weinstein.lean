@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Map
-import DifferentialGeometry.Geometry.Geodesic.ParallelOrientation
-import DifferentialGeometry.Geometry.Geodesic.SyngeReturnDeterminant
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Map
+public import DifferentialGeometry.Geometry.Geodesic.ParallelOrientation
+public import DifferentialGeometry.Geometry.Geodesic.SyngeReturnDeterminant
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold

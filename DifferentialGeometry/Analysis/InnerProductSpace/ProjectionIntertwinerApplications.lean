@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwiner
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwiner
+
+@[expose] public section
 
 set_option autoImplicit false
 

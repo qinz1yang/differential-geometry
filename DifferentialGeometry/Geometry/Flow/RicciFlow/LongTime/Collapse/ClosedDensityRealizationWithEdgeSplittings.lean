@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

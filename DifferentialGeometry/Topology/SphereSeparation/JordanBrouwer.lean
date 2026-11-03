@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.SphereSeparation.EuclideanComponents
-import DifferentialGeometry.Topology.SphereSeparation.LocalTwoSided
-import DifferentialGeometry.Topology.SphereSeparation.ReducedH0
-import DifferentialGeometry.Topology.SphereSeparation.Sides
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.SphereSeparation.EuclideanComponents
+public import DifferentialGeometry.Topology.SphereSeparation.LocalTwoSided
+public import DifferentialGeometry.Topology.SphereSeparation.ReducedH0
+public import DifferentialGeometry.Topology.SphereSeparation.Sides
+
+@[expose] public section
 
 set_option autoImplicit false
 

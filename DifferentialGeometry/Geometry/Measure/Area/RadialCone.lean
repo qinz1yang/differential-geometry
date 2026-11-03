@@ -3,13 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
-import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
-import DifferentialGeometry.Geometry.Measure.Area.Euclidean
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.LoopCone
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
+public import DifferentialGeometry.Geometry.Measure.Area.Euclidean
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.LoopCone
+
+@[expose] public section
 
 noncomputable section
 

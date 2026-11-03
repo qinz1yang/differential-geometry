@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Star
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Star
+
+@[expose] public section
 
 open Set
 

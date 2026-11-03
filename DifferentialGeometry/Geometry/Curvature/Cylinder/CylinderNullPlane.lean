@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+public import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +23,7 @@ local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance cylinderNullSphereDimension :
+local instance cylinderNullSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -29,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
-private local instance cylinderNullC1 : IsManifold I 1 M :=
+local instance cylinderNullC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem cylinderCover_exists_null_plane

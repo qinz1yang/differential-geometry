@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.IntervalNormBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.IntervalNormBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
+
+@[expose] public section
 
 noncomputable section
 

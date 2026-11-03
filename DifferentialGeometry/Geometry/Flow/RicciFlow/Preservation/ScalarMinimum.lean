@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

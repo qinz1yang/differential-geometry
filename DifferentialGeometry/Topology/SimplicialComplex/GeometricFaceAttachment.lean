@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Category.TopCat.ClosedCover
-import DifferentialGeometry.Topology.Simplex.Attachment
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricCompactness
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceHomeomorphism
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricInclusion
+module
+
+public import DifferentialGeometry.Topology.Category.TopCat.ClosedCover
+public import DifferentialGeometry.Topology.Simplex.Attachment
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricCompactness
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceHomeomorphism
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricInclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

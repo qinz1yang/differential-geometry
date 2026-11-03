@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+
+@[expose] public section
 
 set_option autoImplicit false
 

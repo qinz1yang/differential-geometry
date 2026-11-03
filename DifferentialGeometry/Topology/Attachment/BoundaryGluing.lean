@@ -1,9 +1,13 @@
-import Mathlib.Data.Setoid.Basic
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Homeomorph.Quotient
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Separation.Regular
-import DifferentialGeometry.Topology.Attachment.QuotientIteration
+module
+
+public import Mathlib.Data.Setoid.Basic
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Homeomorph.Quotient
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Topology.Attachment.QuotientIteration
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.Analysis.Complex.Isometry
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
-import DifferentialGeometry.Topology.MetricSpace.BoundaryExtension
+module
+
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.Analysis.Complex.Isometry
+public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
+public import DifferentialGeometry.Topology.MetricSpace.BoundaryExtension
+
+@[expose] public section
 
 noncomputable section
 

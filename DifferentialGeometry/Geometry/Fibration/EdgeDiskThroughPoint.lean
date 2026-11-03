@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeDiskFibreOverBase
-import DifferentialGeometry.Geometry.Fibration.EdgeBaseDiskBundle
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeDiskFibreOverBase
+public import DifferentialGeometry.Geometry.Fibration.EdgeBaseDiskBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

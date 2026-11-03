@@ -1,5 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +17,7 @@ namespace DifferentialGeometry.Topology.VanKampen
 
 variable {X : Type u} [TopologicalSpace X]
 
-private noncomputable def amalgamatedProductCollapse
+noncomputable def amalgamatedProductCollapse
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [Subsingleton (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀))] :
     Monoid.PushoutI (fundamentalGroupAmalgamation U V x₀ hx₀) →*
@@ -26,7 +30,7 @@ private noncomputable def amalgamatedProductCollapse
       FundamentalGroup U (leftBasepoint U x₀ hx₀.1))
     (by intro i; exact Subsingleton.elim _ _)
 
-private theorem amalgamatedProductCollapse_comp_of_false
+theorem amalgamatedProductCollapse_comp_of_false
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [Subsingleton (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀))] :
     (amalgamatedProductCollapse U V x₀ hx₀).comp
@@ -36,7 +40,7 @@ private theorem amalgamatedProductCollapse_comp_of_false
   ext g
   simp [amalgamatedProductCollapse]
 
-private theorem of_false_comp_amalgamatedProductCollapse
+theorem of_false_comp_amalgamatedProductCollapse
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [Subsingleton (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀))]
     [Subsingleton (FundamentalGroup V (rightBasepoint V x₀ hx₀.2))] :
@@ -57,7 +61,7 @@ private theorem of_false_comp_amalgamatedProductCollapse
     rw [MonoidHom.comp_assoc, hcollapse, MonoidHom.id_comp]
     exact Subsingleton.elim _ _
 
-private noncomputable def amalgamatedProductEquivLeft
+noncomputable def amalgamatedProductEquivLeft
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [Subsingleton (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀))]
     [Subsingleton (FundamentalGroup V (rightBasepoint V x₀ hx₀.2))] :

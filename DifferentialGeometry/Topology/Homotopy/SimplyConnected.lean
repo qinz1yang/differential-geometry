@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Convex.Contractible
+
+@[expose] public section
 
 open Set Metric
 

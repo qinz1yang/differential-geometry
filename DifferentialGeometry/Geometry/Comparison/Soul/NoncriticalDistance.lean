@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.BoundarySupport
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
-import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicInterior
-import DifferentialGeometry.Geometry.Comparison.Soul.Separators
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.BoundarySupport
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
+public import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicInterior
+public import DifferentialGeometry.Geometry.Comparison.Soul.Separators
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.Instances.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 

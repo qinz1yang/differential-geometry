@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

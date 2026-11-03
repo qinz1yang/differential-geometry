@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import Mathlib.MeasureTheory.Measure.OpenPos
+
+@[expose] public section
 
 section
 

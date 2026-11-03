@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Uniqueness
-import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.ODE.Uniqueness
+public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
+
+@[expose] public section
 
 section
 

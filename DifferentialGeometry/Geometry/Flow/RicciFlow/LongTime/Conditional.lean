@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceLateSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceLateSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

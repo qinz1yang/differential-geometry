@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+module
+
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+
+@[expose] public section
 
 noncomputable section
 

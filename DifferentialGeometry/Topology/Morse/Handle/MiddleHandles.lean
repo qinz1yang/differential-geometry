@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Handle.Middle.MiddleStep
-import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Cancellation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

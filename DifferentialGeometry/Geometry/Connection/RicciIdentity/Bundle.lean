@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Hessian
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+module
+
+public import DifferentialGeometry.Geometry.Connection.Hessian
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+
+@[expose] public section
 
 noncomputable section
 

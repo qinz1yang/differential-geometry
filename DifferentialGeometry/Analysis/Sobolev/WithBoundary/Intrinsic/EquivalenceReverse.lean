@@ -1,11 +1,13 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,11 +30,11 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN'" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuN :=
+local instance instMeasurableSpaceEquivalenceReverse : MeasurableSpace EuN :=
   WithLp.measurableSpace 2 (Fin n → ℝ)
 private local instance : MeasurableSpace EuN' :=
   WithLp.measurableSpace 2 (Fin (Module.finrank ℝ EuN) → ℝ)
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceEquivalenceReverse2 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in

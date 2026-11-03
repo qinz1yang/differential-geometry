@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Cellular.Cellular
-import DifferentialGeometry.Topology.ClosedBall.RadialCompression
-import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
+module
+
+public import DifferentialGeometry.Topology.Cellular.Cellular
+public import DifferentialGeometry.Topology.ClosedBall.RadialCompression
+public import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

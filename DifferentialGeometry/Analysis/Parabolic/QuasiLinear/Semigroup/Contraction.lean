@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+
+@[expose] public section
 
 noncomputable section
 

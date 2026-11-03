@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernelBoundary
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernelBoundary
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+
+@[expose] public section
 
 noncomputable section
 

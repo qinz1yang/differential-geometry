@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.BernsteinMaximumSelfCoupled
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.BernsteinMaximumSelfCoupled
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

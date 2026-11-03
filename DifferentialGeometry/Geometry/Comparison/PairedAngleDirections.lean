@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
-import DifferentialGeometry.Geometry.Comparison.HingeDirections
-import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
-import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
+public import DifferentialGeometry.Geometry.Comparison.HingeDirections
+public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

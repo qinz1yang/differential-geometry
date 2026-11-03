@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcLayer
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcLayer
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

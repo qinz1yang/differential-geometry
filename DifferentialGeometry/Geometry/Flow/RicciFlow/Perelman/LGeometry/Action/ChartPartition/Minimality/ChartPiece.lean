@@ -1,22 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Modulus
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Nonlinear.Action
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.EulerLagrange
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.L1Regularity
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.LocalMinimality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.RegularizedC1Attainment
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Topology.Equicontinuity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
+public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+
+@[expose] public section
 
 set_option autoImplicit false
 

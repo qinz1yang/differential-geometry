@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Metric.EndTranslations
-import DifferentialGeometry.Geometry.Metric.CompactInjectivity
-import DifferentialGeometry.Geometry.Metric.LocalExponential
-import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Metric.EndTranslations
+public import DifferentialGeometry.Geometry.Metric.LocalExponential
+public import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -125,28 +128,28 @@ end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev InjectivityRadius.E3 := EuclideanSpace ℝ (Fin 3)
 
-private local instance capBundle : RiemannianBundle (fun x : E3 => TangentSpace (𝓡 3) x) :=
+private local instance capBundle : RiemannianBundle (fun x : InjectivityRadius.E3 => TangentSpace (𝓡 3) x) :=
   ⟨metric.toRiemannianMetric⟩
 
 private local instance capContinuous :
-    IsContinuousRiemannianBundle E3 (fun x : E3 => TangentSpace (𝓡 3) x) :=
+    IsContinuousRiemannianBundle InjectivityRadius.E3 (fun x : InjectivityRadius.E3 => TangentSpace (𝓡 3) x) :=
   ⟨metric.inner, metric.contMDiff.continuous, fun _ _ _ => rfl⟩
 
-private abbrev capSpace : EMetricSpace E3 := EMetricSpace.ofRiemannianMetric (𝓡 3) E3
+private abbrev capSpace : EMetricSpace InjectivityRadius.E3 := EMetricSpace.ofRiemannianMetric (𝓡 3) InjectivityRadius.E3
 
-private local instance capPseudo : PseudoEMetricSpace E3 := capSpace.toPseudoEMetricSpace
+private local instance capPseudo : PseudoEMetricSpace InjectivityRadius.E3 := capSpace.toPseudoEMetricSpace
 
-private local instance capComplete : @CompleteSpace E3 capSpace.toUniformSpace :=
+private local instance capComplete : @CompleteSpace InjectivityRadius.E3 capSpace.toUniformSpace :=
   metric_complete.complete
 
-private theorem cap_enorm (p : E3) (v : TangentSpace (𝓡 3) p) :
+private theorem cap_enorm (p : InjectivityRadius.E3) (v : TangentSpace (𝓡 3) p) :
     ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (metric.inner p v v)) := by
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   rfl
 
-private theorem intrinsicGeodesic_radial_bound (p z : E3) {t : ℝ}
+private theorem intrinsicGeodesic_radial_bound (p z : InjectivityRadius.E3) {t : ℝ}
     (ht : t ∈ Icc (-1 : ℝ) 1) :
     |‖intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t‖ - ‖p‖| ≤ ‖z‖ := by
   have hdist : riemannianEDistOf metric p
@@ -169,18 +172,18 @@ private theorem intrinsicGeodesic_radial_bound (p z : E3) {t : ℝ}
     ((radial_difference_le_edist p _).trans hdist)
 
 private theorem injectivityRadius_le_of_partialIso
-    (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 E3 ∞)
-    (U : Opens E3) (hU : (U : Set E3) ⊆ Φ.source)
+    (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) InjectivityRadius.E3 InjectivityRadius.E3 ∞)
+    (U : Opens InjectivityRadius.E3) (hU : (U : Set InjectivityRadius.E3) ⊆ Φ.source)
     (hpres : ∀ x ∈ U, ∀ v w : TangentSpace (𝓡 3) x,
       metric.inner x v w = metric.inner (Φ x)
         (mfderiv (𝓡 3) (𝓡 3) Φ x v) (mfderiv (𝓡 3) (𝓡 3) Φ x w))
-    (p : E3) (hp : p ∈ U) (ρ : ℝ)
+    (p : InjectivityRadius.E3) (hp : p ∈ U) (ρ : ℝ)
     (hρ : ENNReal.ofReal ρ < intrinsicInjRadius metric cap_enorm (Φ p))
-    (hstay : ∀ z : E3, ‖z‖ < ρ →
+    (hstay : ∀ z : InjectivityRadius.E3, ‖z‖ < ρ →
       MapsTo (intrinsicGeodesic metric cap_enorm p (normalFrame metric p z))
         (Icc (-1 : ℝ) 1) U) :
     ENNReal.ofReal ρ ≤ intrinsicInjRadius metric cap_enorm p := by
-  have hbridge (q : E3) :
+  have hbridge (q : InjectivityRadius.E3) :
       intrinsicInjectivityRadiusOf metric metric_complete q =
         intrinsicInjRadius metric cap_enorm q := by
     rw [intrinsicInjectivityRadiusOf_model_eq]
@@ -188,7 +191,7 @@ private theorem injectivityRadius_le_of_partialIso
   have hρ' : ENNReal.ofReal ρ <
       intrinsicInjectivityRadiusOf metric metric_complete (Φ p) := by
     simpa only [hbridge (Φ p)] using hρ
-  have hstay' : ∀ z : E3, ‖z‖ < ρ →
+  have hstay' : ∀ z : InjectivityRadius.E3, ‖z‖ < ρ →
       MapsTo (fun t : ℝ => expMap metric p (t • normalFrame metric p z))
         (Icc (-1 : ℝ) 1) U := by
     intro z hz t ht
@@ -204,15 +207,15 @@ private theorem injectivityRadius_le_of_partialIso
   simpa only [hbridge p] using h
 
 theorem exists_pos_le_intrinsicInjectivityRadius :
-    ∃ ι : ℝ, 0 < ι ∧ ∀ p : E3,
+    ∃ ι : ℝ, 0 < ι ∧ ∀ p : InjectivityRadius.E3,
       ENNReal.ofReal ι ≤ intrinsicInjectivityRadius metric metric_complete p := by
   obtain ⟨σ, hσ, hcompact⟩ := exists_pos_le_intrinsicInjectivityRadius_on_compact
-    metric metric_complete (isCompact_closedBall (0 : E3) (transitionEnd + 2))
+    metric metric_complete (isCompact_closedBall (0 : InjectivityRadius.E3) (transitionEnd + 2))
   let ι : ℝ := min (σ / 2) (1 / 2)
   have hι : 0 < ι := lt_min (half_pos hσ) (by norm_num)
   have hισ : ι < σ := (min_le_left _ _).trans_lt (half_lt_self hσ)
   have hιhalf : ι ≤ 1 / 2 := min_le_right _ _
-  have hbound (q : E3) (hq : ‖q‖ ≤ transitionEnd + 2) :
+  have hbound (q : InjectivityRadius.E3) (hq : ‖q‖ ≤ transitionEnd + 2) :
       ENNReal.ofReal σ ≤ intrinsicInjectivityRadius metric metric_complete q :=
     hcompact q (by simpa only [Metric.mem_closedBall, dist_zero_right] using hq)
   refine ⟨ι, hι, fun p => ?_⟩

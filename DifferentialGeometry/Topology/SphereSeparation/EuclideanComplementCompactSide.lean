@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Topology.Ends.ComplementComponents
-import DifferentialGeometry.Topology.MetricSpace.Proper
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Ends.ComplementComponents
+public import DifferentialGeometry.Topology.MetricSpace.Proper
+
+@[expose] public section
 
 noncomputable section
 

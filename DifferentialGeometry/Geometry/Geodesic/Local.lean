@@ -1,5 +1,10 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+
+@[expose] public section
 
 noncomputable section
 

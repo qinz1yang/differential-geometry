@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
-import DifferentialGeometry.Topology.Homology.SphereFaceChains
-import DifferentialGeometry.Topology.Homology.TriangleConeHomotopy
-import DifferentialGeometry.Topology.Simplex.FaceCompatibility
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
+public import DifferentialGeometry.Topology.Homology.SphereFaceChains
+public import DifferentialGeometry.Topology.Homology.TriangleConeHomotopy
+public import DifferentialGeometry.Topology.Simplex.FaceCompatibility
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology
@@ -81,7 +85,7 @@ private theorem sphereFace_boundarySphereDesc
   rw [hb]
   exact congrArg f (e.apply_symm_apply p)
 
-private theorem terminalSphereFace_compatible
+theorem terminalSphereFace_compatible
     (g : Fin 4 → C(coordinateSet ℝ (Fin 3), X)) (x : X)
     (hg : ∀ i, ∀ p ∈ Simplex.boundary (Fin 3), g i p = x)
     (i : Fin 4) (j : Fin 3) (p : coordinateSet ℝ (Fin 2)) :

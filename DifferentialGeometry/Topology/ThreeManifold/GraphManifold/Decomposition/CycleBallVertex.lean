@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

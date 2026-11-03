@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
+
+@[expose] public section
 
 open MeasureTheory Set Filter Topology Bundle Manifold
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)

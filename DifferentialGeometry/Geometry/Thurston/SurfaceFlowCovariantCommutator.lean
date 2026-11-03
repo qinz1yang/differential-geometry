@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
-import DifferentialGeometry.Geometry.Operator.HessianDivergence
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
+public import DifferentialGeometry.Geometry.Operator.HessianDivergence
+public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

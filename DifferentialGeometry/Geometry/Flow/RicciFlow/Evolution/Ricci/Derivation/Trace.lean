@@ -1,8 +1,11 @@
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+public import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

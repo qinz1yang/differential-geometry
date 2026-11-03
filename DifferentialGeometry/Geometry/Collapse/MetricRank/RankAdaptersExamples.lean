@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

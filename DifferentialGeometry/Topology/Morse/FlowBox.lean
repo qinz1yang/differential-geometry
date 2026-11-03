@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+module
+
+public import DifferentialGeometry.Topology.Morse.Level.EmbeddedSlices
+
+@[expose] public section
 
 set_option autoImplicit false
 

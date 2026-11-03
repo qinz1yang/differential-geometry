@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
-import DifferentialGeometry.Topology.SphereSeparation.ContractibleAmbient
-import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
+public import DifferentialGeometry.Topology.SphereSeparation.ContractibleAmbient
+public import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
+public import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
+
+@[expose] public section
 
 set_option autoImplicit false
 

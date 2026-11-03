@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import DifferentialGeometry.Geometry.Metric.BallVolumeTransfer
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Geometry.Metric.BallVolumeTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

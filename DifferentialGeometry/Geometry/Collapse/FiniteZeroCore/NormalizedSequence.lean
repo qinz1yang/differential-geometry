@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
+
+@[expose] public section
 
 set_option autoImplicit false
 

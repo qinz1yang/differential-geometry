@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Holder
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Holder
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+
+@[expose] public section
 
 noncomputable section
 

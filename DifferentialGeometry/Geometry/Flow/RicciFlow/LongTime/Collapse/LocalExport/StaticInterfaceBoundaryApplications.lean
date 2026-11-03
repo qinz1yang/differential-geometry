@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundaryApplications
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

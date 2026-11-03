@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedMinimizingLimit
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MovingPairingLimit
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedMinimizingLimit
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MovingPairingLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

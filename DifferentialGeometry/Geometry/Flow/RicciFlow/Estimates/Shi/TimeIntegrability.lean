@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.SqrtIntegrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Norm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+module
+
+public import DifferentialGeometry.Analysis.Integration.SqrtIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ScalarHarnack
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ScalarHarnack
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicNoncollapse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -11,10 +15,10 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev SpatialNoncollapse.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem PartialStandardSolution.sqrt_rm_le_scalar
-    (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain) (x : E3) :
+    (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain) (x : SpatialNoncollapse.E3) :
     Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤
       100 * metricScalarAt (S.metric t) x := by
   have hR := S.one_le_scalar t ht x
@@ -24,7 +28,7 @@ private theorem PartialStandardSolution.sqrt_rm_le_scalar
 
 private theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le_pos
     (S : PartialStandardSolution) {s t : ℝ}
-    (htpos : 0 < t) (ht : t ∈ S.domain) (hst : s ≤ t) (hs : t / 2 ≤ s) (x : E3) :
+    (htpos : 0 < t) (ht : t ∈ S.domain) (hst : s ≤ t) (hs : t / 2 ≤ s) (x : SpatialNoncollapse.E3) :
     Real.sqrt (normSq0S (S.metric s) x 4 (metricRm04 (S.metric s) x)) ≤
       1800 * Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) := by
   have hspos : 0 < s := (half_pos htpos).trans_le hs
@@ -39,7 +43,7 @@ private theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le_pos
     nlinarith
   have hnorm := scalar_abs_le_rm (S.metric t) x
   have hd : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := by
-    change Module.finrank ℝ E3 = 3
+    change Module.finrank ℝ SpatialNoncollapse.E3 = 3
     exact finrank_euclideanSpace_fin
   norm_num only [hd] at hnorm
   change |metricScalarAt (S.metric t) x| ≤ 9 * Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) at hnorm
@@ -48,7 +52,7 @@ private theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le_pos
 
 theorem PartialStandardSolution.sqrt_rm_le_sqrt_rm_of_half_time_le
     (S : PartialStandardSolution) {s t : ℝ}
-    (ht : t ∈ S.domain) (hst : s ≤ t) (hs : t / 2 ≤ s) (x : E3) :
+    (ht : t ∈ S.domain) (hst : s ≤ t) (hs : t / 2 ≤ s) (x : SpatialNoncollapse.E3) :
     Real.sqrt (normSq0S (S.metric s) x 4 (metricRm04 (S.metric s) x)) ≤
       1800 * Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) := by
   have ht0 := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht).1
@@ -67,11 +71,11 @@ private theorem shrink_volume_noncollapsed
     B.IsKappaNoncollapsed (κ * q ^ 3) := by
   refine ⟨mul_pos hB.1 (pow_pos hq _), ?_⟩
   have hvol := FlowMetricBall.volume_mono (FlowMetricBall.shrink_nested B hq hq1)
-  have hn : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
-  change ENNReal.ofReal (κ * q ^ 3) * ENNReal.ofReal B.radius ^ Module.finrank ℝ E3 ≤ _
+  have hn : Module.finrank ℝ SpatialNoncollapse.E3 = 3 := finrank_euclideanSpace_fin
+  change ENNReal.ofReal (κ * q ^ 3) * ENNReal.ofReal B.radius ^ Module.finrank ℝ SpatialNoncollapse.E3 ≤ _
   rw [hn]
   have hsmall := hB.2
-  change ENNReal.ofReal κ * ENNReal.ofReal (q * B.radius) ^ Module.finrank ℝ E3 ≤ _ at hsmall
+  change ENNReal.ofReal κ * ENNReal.ofReal (q * B.radius) ^ Module.finrank ℝ SpatialNoncollapse.E3 ≤ _ at hsmall
   rw [hn, ENNReal.ofReal_mul hq.le, mul_pow] at hsmall
   rw [ENNReal.ofReal_mul hB.1.le, ENNReal.ofReal_pow hq.le, mul_assoc]
   exact hsmall.trans hvol

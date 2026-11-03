@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -23,8 +26,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance Local.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance Local.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

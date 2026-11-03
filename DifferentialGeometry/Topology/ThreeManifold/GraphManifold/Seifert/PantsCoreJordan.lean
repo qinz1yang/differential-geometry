@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
-import DifferentialGeometry.Topology.PlanarJordan.Regions
+module
+
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+public import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
+public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

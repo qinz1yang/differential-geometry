@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinAlternativesFinite
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinAlternativesFinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

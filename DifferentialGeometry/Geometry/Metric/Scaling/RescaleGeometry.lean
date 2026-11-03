@@ -1,6 +1,10 @@
-import Mathlib.Topology.UniformSpace.Equiv
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import Mathlib.Topology.UniformSpace.Equiv
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

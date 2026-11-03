@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Subordinate
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Subordinate
+
+@[expose] public section
 
 open Set Topology
 

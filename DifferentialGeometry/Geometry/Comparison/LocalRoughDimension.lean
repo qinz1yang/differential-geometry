@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.LocalPolynomialPacking
-import DifferentialGeometry.Topology.MetricSpace.LocalCurveDimension
-import DifferentialGeometry.Topology.MetricSpace.RoughDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LocalPolynomialPacking
+public import DifferentialGeometry.Topology.MetricSpace.LocalCurveDimension
+public import DifferentialGeometry.Topology.MetricSpace.RoughDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

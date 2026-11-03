@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

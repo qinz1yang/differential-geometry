@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroSaturation
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
-import DifferentialGeometry.Topology.Maps.SaturatedImage
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroSaturation
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
+public import DifferentialGeometry.Topology.Maps.SaturatedImage
+
+@[expose] public section
 
 set_option autoImplicit false
 

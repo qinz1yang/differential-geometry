@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneArc
-import DifferentialGeometry.Analysis.Complex.BoundaryLens.Parametrization
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryLensEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryCap
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneArc
+public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Parametrization
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryLensEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryCap
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+@[expose] public section
 
 noncomputable section
 

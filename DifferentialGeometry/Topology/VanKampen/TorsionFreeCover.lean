@@ -1,7 +1,11 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.CategoryTheory.SingleObj
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import DifferentialGeometry.Topology.VanKampen.FullGroupoid
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.CategoryTheory.SingleObj
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
+
+@[expose] public section
 
 noncomputable section
 
@@ -51,7 +55,7 @@ private theorem exists_coherent_connectors
   dsimp only
   rw [Category.assoc, ← Functor.map_comp, ha, Functor.map_comp, ← Category.assoc, hb]
 
-private def conjugationFunctor
+def conjugationFunctor
     {C : Type*} [Groupoid C] (b : C) (q : ∀ x : C, b ⟶ x) :
     C ⥤ SingleObj (End b) where
   obj _ := SingleObj.star _
@@ -64,7 +68,7 @@ private def conjugationFunctor
       (q x ≫ f ≫ Groupoid.inv (q y)) ≫ (q y ≫ g ≫ Groupoid.inv (q z))
     simp [Category.assoc]
 
-private def coboundaryFunctor
+def coboundaryFunctor
     {C G : Type*} [Category C] [Group G] (d : C → G) : C ⥤ SingleObj G where
   obj _ := SingleObj.star _
   map {x y} _ := (d y)⁻¹ * d x

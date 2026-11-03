@@ -1,10 +1,14 @@
-import Mathlib.Topology.Instances.AddCircle.Defs
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+module
+
+public import Mathlib.Topology.Instances.AddCircle.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ namespace DifferentialGeometry.Topology
 
 variable {F : Type*}
 
-private def joinedArcProfile (a b : ℝ → F) (t : ℝ) : F :=
+def joinedArcProfile (a b : ℝ → F) (t : ℝ) : F :=
   if t ≤ 1 / 2 then a (2 * t) else b (2 * t - 1)
 
 def joinedLoop (a b : ℝ → F) (t : ℝ) : F :=

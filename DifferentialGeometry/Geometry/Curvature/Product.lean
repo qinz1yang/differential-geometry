@@ -1,8 +1,16 @@
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Curvature.ScalarTrace
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+module
+
+public import DifferentialGeometry.Geometry.Connection.Product
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Curvature.ScalarTrace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 noncomputable section
 open Bundle

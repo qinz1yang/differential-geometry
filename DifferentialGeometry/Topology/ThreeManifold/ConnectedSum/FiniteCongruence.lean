@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
+
+@[expose] public section
 
 set_option autoImplicit false
 

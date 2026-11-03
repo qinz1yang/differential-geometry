@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceTerminalRt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateParabolicRmControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceTerminalRt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateParabolicRmControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
+
+@[expose] public section
 
 set_option autoImplicit false
 

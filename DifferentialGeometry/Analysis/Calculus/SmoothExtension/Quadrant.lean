@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

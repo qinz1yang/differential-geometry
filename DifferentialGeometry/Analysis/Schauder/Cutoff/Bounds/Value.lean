@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+
+@[expose] public section
 
 noncomputable section
 

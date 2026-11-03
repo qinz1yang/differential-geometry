@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
-import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Topology.Ehresmann.CompletionAtlas
-import DifferentialGeometry.Topology.Ehresmann.CompletionProper
-import DifferentialGeometry.Topology.Ehresmann.SmoothIntervalFlow
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+public import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+public import DifferentialGeometry.Topology.Ehresmann.CompletionAtlas
+public import DifferentialGeometry.Topology.Ehresmann.CompletionProper
+public import DifferentialGeometry.Topology.Ehresmann.SmoothIntervalFlow
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology Manifold

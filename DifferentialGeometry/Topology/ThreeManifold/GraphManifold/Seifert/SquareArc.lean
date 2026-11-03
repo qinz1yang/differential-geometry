@@ -1,11 +1,92 @@
-import Mathlib.Analysis.Complex.ReImTopology
-import DifferentialGeometry.Topology.Manifold.CompactPlanarIsotopy
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
-import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
-import DifferentialGeometry.Topology.PlanarJordan.CutBoundaryExtension
-import DifferentialGeometry.Topology.PlanarJordan.PlanarTubeSmoothing
-import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane
+module
+
+public import Mathlib.Analysis.Complex.ReImTopology
+public import DifferentialGeometry.Topology.Manifold.CompactPlanarIsotopy
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
+public import DifferentialGeometry.Topology.PlanarJordan.CutBoundaryExtension
+public import DifferentialGeometry.Topology.PlanarJordan.PlanarTubeSmoothing
+public import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Nat.Even
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Push
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -243,7 +324,7 @@ private theorem planeExt {x y : Plane} (h0 : x 0 = y 0) (h1 : x 1 = y 1) : x = y
   · exact h0
   · exact h1
 
-private def halfDisc (R b : ℝ) : Set Plane := {x | ‖x‖ ≤ R ∧ 0 ≤ b * x 1}
+def halfDisc (R b : ℝ) : Set Plane := {x | ‖x‖ ≤ R ∧ 0 ≤ b * x 1}
 
 private def semicircle (R b : ℝ) : Set Plane := {x | ‖x‖ = R ∧ 0 ≤ b * x 1}
 
@@ -511,7 +592,7 @@ private theorem isCutPair_semicircles {R : ℝ} (hR : 0 < R) :
       · refine ⟨⟨?_, by simp⟩, ⟨?_, by simp⟩⟩ <;>
         · rw [← sq_eq_sq₀ (norm_nonneg _) hR.le, planeNormSq]; simp
 
-private def diffeoOfContDiff {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+def diffeoOfContDiff {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (g : F → E) (hf : ContDiff ℝ ∞ f)
     (hg : ContDiff ℝ ∞ g) (hgf : ∀ x, g (f x) = x) (hfg : ∀ y, f (g y) = y) : E ≃ₘ[ℝ] F where
   toFun := f
@@ -521,7 +602,7 @@ private def diffeoOfContDiff {E F : Type*} [NormedAddCommGroup E] [NormedSpace �
   contMDiff_toFun := hf.contMDiff
   contMDiff_invFun := hg.contMDiff
 
-private def bandSq (z : ℝ) : ℝ := z ^ 2 - (z ^ 2 - 1) * Real.smoothTransition (z ^ 2 - 1)
+def bandSq (z : ℝ) : ℝ := z ^ 2 - (z ^ 2 - 1) * Real.smoothTransition (z ^ 2 - 1)
 
 private theorem bandSq_eq {z : ℝ} (hz : z ^ 2 ≤ 1) : bandSq z = z ^ 2 := by
   rw [bandSq, Real.smoothTransition.zero_of_nonpos (by linarith), mul_zero, sub_zero]
@@ -544,7 +625,7 @@ private theorem contDiff_bandSq : ContDiff ℝ ∞ bandSq := by
   exact h.sub ((h.sub contDiff_const).mul (Real.smoothTransition.contDiff.comp
     (h.sub contDiff_const)))
 
-private def bandWidth (R z : ℝ) : ℝ := Real.sqrt (R ^ 2 - bandSq z)
+def bandWidth (R z : ℝ) : ℝ := Real.sqrt (R ^ 2 - bandSq z)
 
 private theorem bandWidth_pos {R : ℝ} (hR : 2 ≤ R) (z : ℝ) : 0 < bandWidth R z :=
   Real.sqrt_pos.mpr (by nlinarith [bandSq_le z])
@@ -556,7 +637,7 @@ private theorem bandWidth_sq {R z : ℝ} (hR : 2 ≤ R) (hz : z ^ 2 ≤ 1) :
     bandWidth R z ^ 2 = R ^ 2 - z ^ 2 := by
   rw [bandWidth, bandSq_eq hz, Real.sq_sqrt (by nlinarith)]
 
-private def bandChart (R : ℝ) (hR : 2 ≤ R) : (ℝ × ℝ) ≃ₘ[ℝ] Plane :=
+def bandChart (R : ℝ) (hR : 2 ≤ R) : (ℝ × ℝ) ≃ₘ[ℝ] Plane :=
   diffeoOfContDiff (fun z => Schoenflies.Plane.mk (z.1 * bandWidth R z.2) z.2)
     (fun y => (y 0 / bandWidth R (y 1), y 1))
     (by

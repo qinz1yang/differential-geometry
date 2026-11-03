@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
+public import DifferentialGeometry.Geometry.Fibration.EdgeCloudApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

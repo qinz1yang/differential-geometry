@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
-import DifferentialGeometry.Topology.Order.LiminfSum
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
+public import DifferentialGeometry.Topology.Order.LiminfSum
+
+@[expose] public section
 
 noncomputable section
 

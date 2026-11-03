@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
-import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Topology.Manifold.ClosedDiskExtension
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Topology.Manifold.ClosedDiskExtension
+public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+
+@[expose] public section
 
 noncomputable section
 

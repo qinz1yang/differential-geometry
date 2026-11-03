@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardTypeZeroLevel
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
-import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
-import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
+public import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
+public import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
+
+@[expose] public section
 
 noncomputable section
 
@@ -116,7 +117,6 @@ theorem slim_gauge (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) :
           (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
             (P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord y) v‖ ≤
           H * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v) := by
-  obtain ⟨-, hΔ1, -⟩ := C.std
   obtain ⟨H, hH, hder⟩ := C.slim_derivative
   refine ⟨max H 0, le_max_right _ _, max_lt (hH.trans hc) (by norm_num), fun i y hy => ⟨?_, ?_⟩⟩
   · have hj := (Set.Finite.mem_toFinset _).mp i.2
@@ -133,7 +133,9 @@ theorem slim_gauge (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) :
     exact ⟨R, hR, hbound⟩
   · intro v
     rw [Real.norm_eq_abs]
-    refine (hder i y hy.1 (by nlinarith [hy.2]) v).trans ?_
+    refine (hder i y hy.1 (by
+      nlinarith [hy.2,
+        abs_nonneg ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord y)]) v).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
 
 end StageChain

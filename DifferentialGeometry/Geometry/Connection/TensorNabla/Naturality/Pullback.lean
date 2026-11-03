@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.SourceTangent
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
+
+@[expose] public section
 
 noncomputable section
 

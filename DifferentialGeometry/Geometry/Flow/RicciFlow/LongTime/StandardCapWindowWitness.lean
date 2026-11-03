@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedCanonicalWindows
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedCanonicalWindows
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import DifferentialGeometry.Analysis.Integration.Measure.PartitionDensity
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Transition
+module
+
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.Analysis.Integration.Measure.PartitionDensity
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Transition
+
+@[expose] public section
 
 section
 

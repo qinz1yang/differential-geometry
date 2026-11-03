@@ -1,6 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierSum
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryReversalFoldTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryReversalFoldTransport
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

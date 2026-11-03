@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.HorizontalLift
+module
+
+public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.HorizontalLift
+
+@[expose] public section
 
 noncomputable section
 

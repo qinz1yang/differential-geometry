@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Geometry.Neck.RecenteringMetric
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+module
+
+public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
+public import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+public import DifferentialGeometry.Geometry.Neck.RecenteringMetric
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+local instance RecenterAux.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) = 2 + 1) :=
   ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩

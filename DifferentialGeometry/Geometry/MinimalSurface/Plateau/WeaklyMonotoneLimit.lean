@@ -1,8 +1,12 @@
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+module
+
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

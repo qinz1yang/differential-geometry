@@ -1,22 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckRepresentation
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
-import DifferentialGeometry.Geometry.Measure.UniversalCover
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckRepresentation
+public import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+
+@[expose] public section
 
 noncomputable section
 
@@ -38,7 +28,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace (Hyperboloid E₃) := borel (Hyperboloid E₃)
+local instance instMeasurableSpaceNormalizedFundamentalDomain : MeasurableSpace (Hyperboloid E₃) := borel (Hyperboloid E₃)
 private local instance : BorelSpace (Hyperboloid E₃) := ⟨rfl⟩
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in

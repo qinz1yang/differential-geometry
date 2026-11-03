@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousRepresentative
+module
+
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousRepresentative
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,15 +24,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-private abbrev HsPi (q : ℝ) := PiLp 2 (fun _ : ι => TensorHs g r s q)
+abbrev RepresentativeDependence.HsPi (q : ℝ) := PiLp 2 (fun _ : ι => TensorHs g r s q)
 
 private local instance vectorTensorHsNormedSpace (q : ℝ) :
     NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g r s q)) := inferInstance
 
 theorem norm_sub_le_of_continuousOn_duhamel_representatives
     (hT : 0 < T)
-    (F G : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
-    (W V : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
+    (F G : timeL2 (RepresentativeDependence.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (W V : ℝ → RepresentativeDependence.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
     (hW : ContinuousOn W (Icc (0 : ℝ) T))
     (hV : ContinuousOn V (Icc (0 : ℝ) T))
     (hWF : W =ᵐ[timeMeasure T] fun t =>
@@ -61,10 +65,10 @@ theorem norm_sub_le_of_continuousOn_duhamel_representatives
 
 theorem tendstoUniformlyOn_continuousOn_duhamel_representatives
     {P : Type*} {l : Filter P} (hT : 0 < T)
-    (F₀ : timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
-    (F : P → timeL2 (HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
-    (W₀ : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
-    (W : P → ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
+    (F₀ : timeL2 (RepresentativeDependence.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (F : P → timeL2 (RepresentativeDependence.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+    (W₀ : ℝ → RepresentativeDependence.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
+    (W : P → ℝ → RepresentativeDependence.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1))
     (hW₀ : ContinuousOn W₀ (Icc (0 : ℝ) T))
     (hW : ∀ p, ContinuousOn (W p) (Icc (0 : ℝ) T))
     (hpin₀ : W₀ =ᵐ[timeMeasure T] fun t =>

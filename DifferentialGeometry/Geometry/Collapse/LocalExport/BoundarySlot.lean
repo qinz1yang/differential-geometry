@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

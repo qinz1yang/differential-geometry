@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundarySphereTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundarySphereTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -56,30 +60,30 @@ variable (C W D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
     (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
   (hI : d.target ⊆ W.interior)
 
-private def nestedBoundarySpherePoint : ClosureSphere.{u} × ℝ :=
+def nestedBoundarySpherePoint : ClosureSphere.{u} × ℝ :=
   (Classical.arbitrary ClosureSphere, 0)
 
 include hs in
 omit [ConnectedSpace W.Carrier] in
-private theorem nestedBoundarySpherePoint_mem : nestedBoundarySpherePoint.{u} ∈ d.source := by
+theorem nestedBoundarySpherePoint_mem : nestedBoundarySpherePoint.{u} ∈ d.source := by
   apply hs.symm.subset
   change (Classical.arbitrary ClosureSphere.{u}) ∈ (univ : Set ClosureSphere.{u}) ∧
     (-1 : ℝ) < 0 ∧ (0 : ℝ) < 1
   exact ⟨mem_univ _, by norm_num⟩
 
-private def nestedBoundarySphereFirst :
+def nestedBoundarySphereFirst :
     PartialDiffeomorph sphereSignedCollarModel N.model (ClosureSphere.{u} × ℝ) N.Carrier ∞ :=
   boundaryTransportedPatch C W hC hW T1 hcut1 hcomp1 i1 hi1 sphereSignedCollarModel d
     nestedBoundarySpherePoint (nestedBoundarySpherePoint_mem W d hs) hI
 
 omit [ConnectedSpace N.Carrier] in
-private theorem nestedBoundarySphereFirst_source :
+theorem nestedBoundarySphereFirst_source :
     (nestedBoundarySphereFirst C W hC hW T1 hcut1 hcomp1 i1 hi1 d hs hI).source = d.source :=
   boundaryTransportedPatch_source C W hC hW T1 hcut1 hcomp1 i1 hi1 sphereSignedCollarModel d
     nestedBoundarySpherePoint (nestedBoundarySpherePoint_mem W d hs) hI
 
 omit [ConnectedSpace N.Carrier] in
-private theorem nestedBoundarySphereFirst_interior :
+theorem nestedBoundarySphereFirst_interior :
     (nestedBoundarySphereFirst C W hC hW T1 hcut1 hcomp1 i1 hi1 d hs hI).target ⊆ N.interior :=
   boundaryTransportedPatch_interior C W hC hW T1 hcut1 hcomp1 i1 hi1 sphereSignedCollarModel d
     nestedBoundarySpherePoint (nestedBoundarySpherePoint_mem W d hs) hI

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
-import DifferentialGeometry.Topology.Double.SeamPatch
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
+public import DifferentialGeometry.Topology.Double.SeamPatch
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

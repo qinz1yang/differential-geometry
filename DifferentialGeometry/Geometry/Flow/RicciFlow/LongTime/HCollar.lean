@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.OpenTarget
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCollar
-import DifferentialGeometry.Geometry.Geodesic.CompleteGeodesic
-import DifferentialGeometry.Geometry.Connection.GermInvariance
-import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
-import DifferentialGeometry.Geometry.Geodesic.BallCollar
+module
+
+public import DifferentialGeometry.Geometry.Connection.OpenTarget
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCollar
+public import DifferentialGeometry.Geometry.Geodesic.BallCollar
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

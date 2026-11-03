@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.LeftEdgeCoordinates
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LeftEdgeCoordinates
+
+@[expose] public section
 
 open Set
 open scoped ContDiff

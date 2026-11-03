@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

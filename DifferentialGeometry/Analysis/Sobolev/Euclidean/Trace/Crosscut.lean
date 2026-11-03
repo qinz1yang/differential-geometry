@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.PolarArc
-import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import DifferentialGeometry.Analysis.Complex.CircleArc
+public import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.PolarArc
+public import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
+public import DifferentialGeometry.Geometry.Metric.Product
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -42,7 +45,7 @@ private theorem mdifferentiableAt_metric_inner
   rw [mdifferentiableAt_totalSpace] at htotal
   exact htotal.2
 
-private theorem contMDiff_scaleMetric_inner_section
+theorem contMDiff_scaleMetric_inner_section
     (c : Real) (g : SmoothRiemannianMetric I M) :
     ContMDiff I
       (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞

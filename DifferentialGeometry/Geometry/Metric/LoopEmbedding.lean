@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Antilipschitz
-import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+module
+
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+
+@[expose] public section
 
 noncomputable section
 

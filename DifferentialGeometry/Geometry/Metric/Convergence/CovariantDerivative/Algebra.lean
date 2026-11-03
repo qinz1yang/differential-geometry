@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Telescoping
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+module
+
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

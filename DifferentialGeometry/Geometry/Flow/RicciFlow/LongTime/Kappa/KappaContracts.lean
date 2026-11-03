@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappa
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Integration.Measure.MonotoneVolumeBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappa
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
+public import DifferentialGeometry.Analysis.Integration.Measure.MonotoneVolumeBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

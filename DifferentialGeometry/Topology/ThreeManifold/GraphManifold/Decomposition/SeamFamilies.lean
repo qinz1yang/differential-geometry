@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
-import DifferentialGeometry.Topology.Compactness.FiniteSeparation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
+public import DifferentialGeometry.Topology.Compactness.FiniteSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

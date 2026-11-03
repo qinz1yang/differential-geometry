@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
-import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
+public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

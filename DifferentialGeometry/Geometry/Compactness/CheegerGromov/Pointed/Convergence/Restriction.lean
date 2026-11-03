@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponentVolume
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponentVolume
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-private def liftPartialDiffeomorphTarget {U : TopologicalSpace.Opens N} [Nonempty U]
+def liftPartialDiffeomorphTarget {U : TopologicalSpace.Opens N} [Nonempty U]
     (Φ : PartialDiffeomorph I J M U (∞ : WithTop ℕ∞)) :
     PartialDiffeomorph I J M N (∞ : WithTop ℕ∞) := by
   let inclusion := DifferentialGeometry.PartialDiffeomorph.liftTargetOpen
@@ -179,7 +183,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance Restriction.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem canonicalSourceData_derivNormSupOn_liftTargetOpen
     {X : PointedRiemannianSeq.{u, uE, uH} I} {L : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}

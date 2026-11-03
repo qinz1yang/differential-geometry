@@ -1,10 +1,40 @@
-import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Tactic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.GroupTheory.Coxeter.Basic
-import DifferentialGeometry.Topology.Algebra.Group.FiniteNormalForm
+module
+
+public import Mathlib.GroupTheory.PresentedGroup
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Tactic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import DifferentialGeometry.Topology.Algebra.Group.FiniteNormalForm
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Rat
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Rat
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Push
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -1766,20 +1796,20 @@ def sphericalTriangleHom {G : Type*} [Group G] (p q r : ℕ) (x y : G)
     sphericalTriangleHom p q r x y hx hy hxy (sphericalTriangleY p q r) = y := by
   exact PresentedGroup.toGroup.of _
 
-private def triangleSwapFirst (p q r : ℕ) :
+def triangleSwapFirst (p q r : ℕ) :
     SphericalTriangleGroup p q r →* SphericalTriangleGroup q p r :=
   sphericalTriangleHom p q r (sphericalTriangleY q p r)⁻¹ (sphericalTriangleX q p r)⁻¹
     (by rw [inv_pow, sphericalTriangleY_pow, inv_one])
     (by rw [inv_pow, sphericalTriangleX_pow, inv_one])
     (by rw [← mul_inv_rev, inv_pow, sphericalTriangleY_mul_sphericalTriangleX_pow, inv_one])
 
-private theorem triangleSwapFirst_left (p q r : ℕ) :
+theorem triangleSwapFirst_left (p q r : ℕ) :
     (triangleSwapFirst q p r).comp (triangleSwapFirst p q r) = MonoidHom.id _ := by
   apply PresentedGroup.ext
   intro i
   fin_cases i <;> simp [triangleSwapFirst, MonoidHom.comp_apply]
 
-private def triangleSwapLast (p q r : ℕ) :
+def triangleSwapLast (p q r : ℕ) :
     SphericalTriangleGroup p q r →* SphericalTriangleGroup p r q :=
   sphericalTriangleHom p q r (sphericalTriangleX p r q)⁻¹
     (sphericalTriangleY p r q * sphericalTriangleX p r q)
@@ -1787,7 +1817,7 @@ private def triangleSwapLast (p q r : ℕ) :
     (sphericalTriangleY_mul_sphericalTriangleX_pow p r q)
     (by simpa only [mul_assoc, mul_inv_cancel, mul_one] using sphericalTriangleY_pow p r q)
 
-private theorem triangleSwapLast_left (p q r : ℕ) :
+theorem triangleSwapLast_left (p q r : ℕ) :
     (triangleSwapLast p r q).comp (triangleSwapLast p q r) = MonoidHom.id _ := by
   apply PresentedGroup.ext
   intro i

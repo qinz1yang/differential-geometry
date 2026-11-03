@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateMain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateMain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -131,7 +134,7 @@ theorem phiDeficit_le_iff (V c d t φ : ℝ) (hp : 0 < t + c) :
     have : phiDeficit V c d t * (t + c) ^ (3 / 2 : ℝ) ≤ φ * (t + c) ^ (3 / 2 : ℝ) := by linarith
     exact le_of_mul_le_mul_right this hq
 
-private local instance sigmaCompactTRO_O7 {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance sigmaCompactTRO_O7 {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

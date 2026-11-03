@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+
+@[expose] public section
 
 noncomputable section
 

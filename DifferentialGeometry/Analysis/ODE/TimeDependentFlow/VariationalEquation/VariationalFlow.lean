@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan.Cancellation
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan.Cancellation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

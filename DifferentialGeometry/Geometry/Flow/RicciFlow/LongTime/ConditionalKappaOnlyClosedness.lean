@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLastSlabClosedness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLastSlabClosedness
+
+@[expose] public section
 
 set_option autoImplicit false
 

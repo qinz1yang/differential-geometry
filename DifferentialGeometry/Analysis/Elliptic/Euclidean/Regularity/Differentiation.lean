@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.CoefficientDerivative
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.CoefficientDerivative
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+
+@[expose] public section
 
 noncomputable section
 

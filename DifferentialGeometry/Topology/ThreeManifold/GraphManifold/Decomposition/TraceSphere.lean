@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeSphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeSphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Localized
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Localized
+
+@[expose] public section
 
 noncomputable section
 

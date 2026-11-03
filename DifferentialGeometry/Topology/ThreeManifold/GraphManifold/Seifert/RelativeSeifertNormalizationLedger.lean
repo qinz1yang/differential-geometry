@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective
+
+@[expose] public section
 
 set_option autoImplicit false
 

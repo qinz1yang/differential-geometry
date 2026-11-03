@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarEscape
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarEscape
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff

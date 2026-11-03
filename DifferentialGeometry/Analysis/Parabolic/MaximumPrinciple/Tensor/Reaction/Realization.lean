@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

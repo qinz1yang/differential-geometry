@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Defs
+
+@[expose] public section
 
 noncomputable section
 

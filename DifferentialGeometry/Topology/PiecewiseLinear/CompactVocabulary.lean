@@ -3,13 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-import DifferentialGeometry.Topology.Embedding
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPush
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+public import DifferentialGeometry.Topology.Embedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPush
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Bundle.Equiv
-import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
-import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Equiv
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
+
+@[expose] public section
 
 noncomputable section
 

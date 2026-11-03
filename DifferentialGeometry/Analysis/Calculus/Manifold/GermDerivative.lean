@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

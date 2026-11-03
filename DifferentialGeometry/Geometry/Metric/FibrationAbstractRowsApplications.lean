@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Normed.Operator.Prod
-import Mathlib.Geometry.Euclidean.Projection
-import Mathlib.MeasureTheory.Covering.Vitali
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.FibrationCalculusRows
-import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphRows
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import Mathlib.Geometry.Euclidean.Projection
+public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.FibrationCalculusRows
+public import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

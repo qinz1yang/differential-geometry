@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusNecklace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusNecklace
+
+@[expose] public section
 
 open Set
 

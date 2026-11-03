@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTopology
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTopology
+
+@[expose] public section
 
 noncomputable section
 

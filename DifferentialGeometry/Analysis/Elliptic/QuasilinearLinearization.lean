@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFundamentalTheoremOfCalculus
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+public import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFundamentalTheoremOfCalculus
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,18 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
+import all DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

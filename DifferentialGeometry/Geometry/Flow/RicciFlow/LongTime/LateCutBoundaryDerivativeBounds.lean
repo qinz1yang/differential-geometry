@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Geometry.Collapse.CuspBoundaryDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Geometry.Collapse.CuspBoundaryDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

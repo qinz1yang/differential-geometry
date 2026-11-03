@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrection
-import DifferentialGeometry.Topology.PiecewiseLinear.PairedFillingSeamNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrection
+public import DifferentialGeometry.Topology.PiecewiseLinear.PairedFillingSeamNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

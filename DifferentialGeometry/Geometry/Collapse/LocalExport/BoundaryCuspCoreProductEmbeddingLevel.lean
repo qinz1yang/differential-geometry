@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbedding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbedding
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

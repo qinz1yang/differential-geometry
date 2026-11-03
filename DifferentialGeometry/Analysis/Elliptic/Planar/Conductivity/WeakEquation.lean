@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
+public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+
+@[expose] public section
 
 set_option autoImplicit false
 

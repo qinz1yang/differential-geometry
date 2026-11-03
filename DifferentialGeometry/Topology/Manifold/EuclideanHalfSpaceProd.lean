@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Pi
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Pi
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,11 +14,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold
 
-private abbrev ProdSpace := EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)
+abbrev ProdSpace := EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)
 
-private abbrev ProdModel := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
+abbrev ProdModel := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
 
-private def prodCoordinatesLinearEquiv : ProdSpace ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+def prodCoordinatesLinearEquiv : ProdSpace ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
   (LinearEquiv.prodCongr (EuclideanSpace.equiv (Fin 2) ℝ).toLinearEquiv
       (EuclideanSpace.equiv (Fin 1) ℝ).toLinearEquiv).trans <|
     (LinearEquiv.prodComm ℝ _ _).trans <|

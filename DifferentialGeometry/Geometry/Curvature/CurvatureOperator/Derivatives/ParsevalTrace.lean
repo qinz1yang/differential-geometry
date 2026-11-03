@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -26,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private abbrev TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
+abbrev ParsevalTrace.TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
     (fun b => TotalSpace.mk' (Tensor0SModel s ℝ E)
       (E := fun z : M => Tensor0SSpace s I z) b (A b))
@@ -761,7 +767,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_eq_of_pointwise_eq_leftMid
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X X' Y Y' Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A)
     (x : M) (hX_eq : X x = X' x) (hY_eq : Y x = Y' x) :
     nablaTensor0SCurv (I := I) g s X Y Z A x = nablaTensor0SCurv (I := I) g s X' Y' Z A x := by
   classical
@@ -779,7 +785,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_add_left
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X X' Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         (X + X') Y Z A x =
       nablaTensor0SCurv (I := I) g s X Y Z A x + nablaTensor0SCurv (I := I) g s X' Y Z A x := by
@@ -808,7 +814,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_smul_left
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         (c • X) Y Z A x =
       c • nablaTensor0SCurv (I := I) g s X Y Z A x := by
@@ -833,7 +839,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_add_mid
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Y' Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         X (Y + Y') Z A x =
       nablaTensor0SCurv (I := I) g s X Y Z A x + nablaTensor0SCurv (I := I) g s X Y' Z A x := by
@@ -862,7 +868,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_smul_mid
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         X (c • Y) Z A x =
       c • nablaTensor0SCurv (I := I) g s X Y Z A x := by
@@ -885,7 +891,7 @@ theorem nablaTensor0SCurv_smul_mid
 def nablaTensor0SCurvBilin
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] Tensor0SSpace s I x :=
   LinearMap.mk₂ ℝ
     (fun v w => nablaTensor0SCurv (I := I) g s
@@ -974,7 +980,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem nablaTensor0SCurvBilin_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A) (x : M)
     (v w : TangentSpace I x) :
     nablaTensor0SCurvBilin (I := I) g s Z A hA x v w =
       nablaTensor0SCurv (I := I) g s
@@ -987,7 +993,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem nablaTensor0SCurvBilin_apply_smooth
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurvBilin (I := I) g s Z A hA x (X x) (Y x) =
       nablaTensor0SCurv (I := I) g s X Y Z A x := by
   rw [nablaTensor0SCurvBilin_apply]
@@ -1004,7 +1010,7 @@ omit [SigmaCompactSpace M] in
 theorem parsevalFrame_eq_orthoFrame_diag_nablaTensor0SCurv
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : ParsevalTrace.TensorSmooth (I := I) s A)
     {N : ℕ} (V : Fin N → Π b : M, TangentSpace I b)
     (hV : ∀ a, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => (⟨b, V a b⟩ : TotalSpace E (TangentSpace I))))

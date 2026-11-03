@@ -1,16 +1,12 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Topology.MetricSpace.PointSelection
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Topology.MetricSpace.PointSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

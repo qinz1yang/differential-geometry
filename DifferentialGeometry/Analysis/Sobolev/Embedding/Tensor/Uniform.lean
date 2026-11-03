@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply

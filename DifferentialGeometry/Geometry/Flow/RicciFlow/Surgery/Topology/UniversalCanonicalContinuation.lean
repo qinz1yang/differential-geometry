@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingContinuationLeaf
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowContinuation
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingContinuationLeaf
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowContinuation
+public import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingContinuationLeaf
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,10 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private RetainedCoreHistory.metricScalarAt_extendAt_eq
-  RetainedCoreHistory.le_static_scale_of_neckRadius_le
-  RetainedCoreHistory.exists_sliver_bad_point from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingContinuationLeaf
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (metricScalarAt_extendAt_eq le_static_scale_of_neckRadius_le exists_sliver_bad_point)
 
 private theorem universalDeepContinuation :
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 →

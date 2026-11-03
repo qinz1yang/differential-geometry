@@ -1,10 +1,14 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
-import DifferentialGeometry.Topology.Homology.CompactHomologyFamilyNaturality
-import DifferentialGeometry.Topology.Homology.CompactHomologyLocalGenerators
-import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
-import DifferentialGeometry.Topology.Homology.DirectedUnion
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
+public import DifferentialGeometry.Topology.Homology.CompactHomologyFamilyNaturality
+public import DifferentialGeometry.Topology.Homology.CompactHomologyLocalGenerators
+public import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
+public import DifferentialGeometry.Topology.Homology.DirectedUnion
+
+@[expose] public section
 
 noncomputable section
 

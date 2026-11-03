@@ -1,8 +1,30 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
-import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
-import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+public import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 

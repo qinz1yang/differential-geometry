@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Coefficients
+module
+
+public import DifferentialGeometry.Topology.Homology.Coefficients
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 open scoped Simplicial
@@ -11,11 +15,11 @@ namespace DifferentialGeometry.Homology
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k) (X : TopCat.{u}) (x y : X)
 
-private def pointDifferenceChain : R ⟶ (augmentedSingularChainComplex R X).X 1 :=
+def pointDifferenceChain : R ⟶ (augmentedSingularChainComplex R X).X 1 :=
   (TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm x) -
     (TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm y)
 
-private theorem pointDifferenceChain_augmentation :
+theorem pointDifferenceChain_augmentation :
     pointDifferenceChain R X x y ≫ (augmentedSingularChainComplex R X).d 1 0 = 0 := by
   change ((TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm x) -
     (TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm y)) ≫

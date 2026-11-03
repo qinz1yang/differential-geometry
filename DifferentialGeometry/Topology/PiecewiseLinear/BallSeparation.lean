@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.BicollarLocalSide
-import DifferentialGeometry.Topology.ClosedBallImage
-import DifferentialGeometry.Topology.Connected.CompactRegion
-import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+module
+
+public import DifferentialGeometry.Topology.BicollarLocalSide
+public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.Connected.CompactRegion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+
+@[expose] public section
 
 open Set Topology
 

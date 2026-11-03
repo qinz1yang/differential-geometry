@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem closedPrefix_flow_metric {P : OrientedThreeStage.{u}} {a s b : ℝ}
+theorem closedPrefix_flow_metric {P : OrientedThreeStage.{u}} {a s b : ℝ}
     (G : P.IncomingSlab a s) (hab : a < b) (hbs : b < s) (τ : ℝ) :
     (G.closedPrefix b hab hbs).flow.base.metric τ = G.flow.base.metric τ := rfl
 
@@ -61,7 +64,7 @@ end RetainedCoreTimedEventChain
 
 namespace RetainedCoreHistory
 
-private def attach (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
+def attach (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (h : H.time (Fin.last H.eventCount) < T) →
       (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (hS : ∀ h, (S h).flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -81,7 +84,7 @@ private def attach (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T
   finalSlab := S
   horizon_slab_initial_metric := hS
 
-private theorem attach_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
+theorem attach_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (h : H.time (Fin.last H.eventCount) < T) →
       (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (hS : ∀ h, (S h).flow.base.metric (H.time (Fin.last H.eventCount)) =
@@ -172,7 +175,7 @@ end RetainedCoreHistory
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-private structure Layer (C : RetainedCoreTimedEventChain P g) (m : ℕ)
+structure Layer (C : RetainedCoreTimedEventChain P g) (m : ℕ)
     (Hprev : RetainedCoreHistory.{u}) where
   history : RetainedCoreHistory.{u}
   eventCount_eq : history.eventCount = m + 1
@@ -191,7 +194,7 @@ private structure Layer (C : RetainedCoreTimedEventChain P g) (m : ℕ)
   initial : InitialIdentification P g history.toHistory
   initial_heq : HEq initial.map (InitialIdentification.atZero P g).map
 
-private def layerCore (C : RetainedCoreTimedEventChain P g) (m : ℕ) {H : RetainedCoreHistory.{u}}
+def layerCore (C : RetainedCoreTimedEventChain P g) (m : ℕ) {H : RetainedCoreHistory.{u}}
     (A : InitialIdentification P g H.toHistory)
     (heventCount : H.eventCount = m) (hhorizon : H.horizon = (m : ℝ))
     (hstage : H.stage (Fin.last H.eventCount) = C.stage m)
@@ -301,13 +304,13 @@ private def layerCore (C : RetainedCoreTimedEventChain P g) (m : ℕ) {H : Retai
     rw [hpt] at hpres
     exact hpres
 
-private def layerZero (C : RetainedCoreTimedEventChain P g) :
+def layerZero (C : RetainedCoreTimedEventChain P g) :
     Layer C 0 (RetainedCoreHistory.atZero P g) :=
   layerCore C 0 (InitialIdentification.atZero P g) rfl (by norm_num) C.stage_zero.symm
     C.time_zero.symm C.metric_zero.symm HEq.rfl
     (RetainedCoreHistory.appendEventCompatible_of_time_eq_horizon _ _ rfl)
 
-private def layerStep (C : RetainedCoreTimedEventChain P g) (m : ℕ)
+def layerStep (C : RetainedCoreTimedEventChain P g) (m : ℕ)
     {Hprev : RetainedCoreHistory.{u}} (L : Layer C m Hprev) : Layer C (m + 1) L.history :=
   layerCore C (m + 1) L.initial L.eventCount_eq
     (by rw [L.horizon_eq]; push_cast; ring) L.stage_last_eq L.time_last_eq
@@ -317,7 +320,7 @@ private def layerStep (C : RetainedCoreTimedEventChain P g) (m : ℕ)
       exact eq_of_heq ((RetainedCoreEvent.transport_incoming_metric_heq L.stage_last_eq.symm rfl
         L.time_last_eq.symm rfl (C.event (m + 1)) τ).trans (L.cap_metric_heq h τ).symm))
 
-private def layerSigma (C : RetainedCoreTimedEventChain P g) :
+def layerSigma (C : RetainedCoreTimedEventChain P g) :
     (m : ℕ) → Sigma fun H : RetainedCoreHistory.{u} => Layer C m H
   | 0 => ⟨RetainedCoreHistory.atZero P g, layerZero C⟩
   | m + 1 => ⟨(layerSigma C m).2.history, layerStep C m (layerSigma C m).2⟩

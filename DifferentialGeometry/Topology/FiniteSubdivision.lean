@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Data.Finset.Sort
-import Mathlib.Order.Fin.Basic
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Order.Fin.Basic
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 set_option autoImplicit false
 

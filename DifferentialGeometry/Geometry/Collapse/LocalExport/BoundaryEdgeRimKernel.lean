@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
-import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

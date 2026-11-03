@@ -1,36 +1,40 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.Basic.Sign.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Finset.Dedup
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
-import Mathlib.LinearAlgebra.Span.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalSphere
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.Basic.Sign.Basic
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Finset.Dedup
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
+public import Mathlib.LinearAlgebra.Span.Basic
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalSphere
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
+
+@[expose] public section
 
 noncomputable section
 

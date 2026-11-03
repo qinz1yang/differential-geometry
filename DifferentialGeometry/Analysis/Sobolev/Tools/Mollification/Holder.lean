@@ -1,6 +1,11 @@
-import Mathlib.Topology.MetricSpace.Holder
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
-import DifferentialGeometry.Analysis.Sobolev.Mollification.Holder
+module
+
+public import Mathlib.Topology.MetricSpace.Holder
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Mollification.Holder
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 

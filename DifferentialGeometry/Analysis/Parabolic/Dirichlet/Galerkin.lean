@@ -1,10 +1,14 @@
-import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothBasis
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
-import DifferentialGeometry.Analysis.ODE.Existence.StateCoerciveMass
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothBasis
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
+public import DifferentialGeometry.Analysis.ODE.Existence.StateCoerciveMass
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev Galerkin.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -36,41 +40,41 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem dirichletMass_time_cont
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (Galerkin.I_half n) M)
     {K : Set ℝ} (hK : IsCompact K)
     (hcont : ∀ (x₀ : M)
       (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))), ContinuousOn
-      (fun p : ℝ × M => chartGramMatrix (I := I_half n) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => chartGramMatrix (I := Galerkin.I_half n) (g p.1) x₀ p.2 i j)
       (K ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin n))
-        (TangentSpace (I_half n)) x₀).baseSet))
+        (TangentSpace (Galerkin.I_half n)) x₀).baseSet))
     (u v : SmoothScalarDirichlet q) :
     ContinuousOn (fun t => dirichletMass (g t) u v) K := by
   unfold dirichletMass
-  apply integral_family_cont (I := I_half n) (M := M) hK hcont
+  apply integral_family_cont (I := Galerkin.I_half n) (M := M) hK hcont
   exact (u.smooth.continuous.mul v.smooth.continuous).continuousOn.comp
     continuousOn_snd (fun _ _ => Set.mem_univ _)
 
 omit [T2Space M] [CompactSpace M] in
 private lemma tangentSectionAction_family_continuousOn
     {K : Set ℝ}
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (hX : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (Galerkin.I_half n) M))
       (K ×ˢ (Set.univ : Set M)))
-    {f : M → ℝ} (hf : ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞ f) :
+    {f : M → ℝ} (hf : ContMDiff (Galerkin.I_half n) 𝓘(ℝ, ℝ) ∞ f) :
     ContinuousOn
-      (fun p : ℝ × M => tangentSectionAction (I := I_half n) (X p.1) f p.2)
+      (fun p : ℝ × M => tangentSectionAction (I := Galerkin.I_half n) (X p.1) f p.2)
       (K ×ˢ (Set.univ : Set M)) := by
   have htan : Continuous
-      (tangentMap (I_half n) 𝓘(ℝ, ℝ) f) :=
+      (tangentMap (Galerkin.I_half n) 𝓘(ℝ, ℝ) f) :=
     hf.continuous_tangentMap (by simp)
   have hcomp : ContinuousOn
       (fun p : ℝ × M =>
-        tangentMap (I_half n) 𝓘(ℝ, ℝ) f
+        tangentMap (Galerkin.I_half n) 𝓘(ℝ, ℝ) f
           (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2)))
       (K ×ˢ (Set.univ : Set M)) :=
     htan.continuousOn.comp hX (fun _ _ => Set.mem_univ _)
@@ -81,40 +85,40 @@ private lemma tangentSectionAction_family_continuousOn
     (fun _ _ => rfl)
 
 theorem dirichletEnergy_time_cont
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
-      (I := I_half n) (M := M) D}
+      (I := Galerkin.I_half n) (M := M) D}
     (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
-      (I := I_half n) (M := M) D G.metric)
+      (I := Galerkin.I_half n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
     (u v : SmoothScalarDirichlet q) :
     ContinuousOn (fun t => dirichletEnergy (G.metric t) u v) K := by
   unfold dirichletEnergy
-  apply integral_family_cont (I := I_half n) (M := M) hK
+  apply integral_family_cont (I := Galerkin.I_half n) (M := M) hK
   · exact fun x₀ i j => hG.chartGramMatrix_continuousOn hKreg x₀ i j
   · exact WithBoundary.gradient_inner_continuousOn_of_tsupport_subset_interior
       hG hKreg u.smooth v.smooth u.interior_support
 
 theorem dirichletDrift_time_cont
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
-      (I := I_half n) (M := M) D}
+      (I := Galerkin.I_half n) (M := M) D}
     (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
-      (I := I_half n) (M := M) D G.metric)
+      (I := Galerkin.I_half n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (hX : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (Galerkin.I_half n) M))
       (K ×ˢ (Set.univ : Set M)))
     (u v : SmoothScalarDirichlet q) :
     ContinuousOn (fun t => dirichletDrift (G.metric t) (X t) u v) K := by
   unfold dirichletDrift
-  apply integral_family_cont (I := I_half n) (M := M) hK
+  apply integral_family_cont (I := Galerkin.I_half n) (M := M) hK
   · exact fun x₀ i j => hG.chartGramMatrix_continuousOn hKreg x₀ i j
   · have haction := tangentSectionAction_family_continuousOn X hX u.smooth
     have hv : ContinuousOn (fun p : ℝ × M => v.toFun p.2)
@@ -124,25 +128,25 @@ theorem dirichletDrift_time_cont
     refine (haction.mul hv).congr ?_
     intro p _
     change (G.metric p.1).inner p.2 (X p.1 p.2)
-        (gradFun (I := I_half n) (G.metric p.1) u.toFun p.2) * v.toFun p.2 =
-      tangentSectionAction (I := I_half n) (X p.1) u.toFun p.2 * v.toFun p.2
+        (gradFun (I := Galerkin.I_half n) (G.metric p.1) u.toFun p.2) * v.toFun p.2 =
+      tangentSectionAction (I := Galerkin.I_half n) (X p.1) u.toFun p.2 * v.toFun p.2
     rw [WithBoundary.tangentSectionAction_grad_g_with_boundary_eq_inner
-      (I := I_half n) (G.metric p.1) (X p.1) p.2]
+      (I := Galerkin.I_half n) (G.metric p.1) (X p.1) p.2]
 
 theorem dirichletWeakForm_time_cont
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
-      (I := I_half n) (M := M) D}
+      (I := Galerkin.I_half n) (M := M) D}
     (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
-      (I := I_half n) (M := M) D G.metric)
+      (I := Galerkin.I_half n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (hX : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (Galerkin.I_half n) M))
       (K ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (ha : ContinuousOn a K)
     (u v : SmoothScalarDirichlet q) :
@@ -159,8 +163,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V]
 
 def dirichletFinMass
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) :
     V →L[ℝ] V →L[ℝ] ℝ :=
   (LinearMap.mk₂ ℝ
@@ -172,14 +176,14 @@ def dirichletFinMass
       simp only [map_smul, dirichletMass_smul_right, smul_eq_mul])).toContinuousBilinearMap
 
 @[simp] theorem dirichletFinMass_apply
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) (u v : V) :
     dirichletFinMass h J u v = dirichletMass h (J u) (J v) := rfl
 
 def dirichletFinEnergy
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) :
     V →L[ℝ] V →L[ℝ] ℝ :=
   (LinearMap.mk₂ ℝ
@@ -191,24 +195,24 @@ def dirichletFinEnergy
       simp only [map_smul, dirichletEnergy_smul_right, smul_eq_mul])).toContinuousBilinearMap
 
 @[simp] theorem dirichletFinEnergy_apply
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) (u v : V) :
     dirichletFinEnergy h J u v = dirichletEnergy h (J u) (J v) := rfl
 
 theorem dirichletFinEnergy_self_nonneg
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) (u : V) :
     0 ≤ dirichletFinEnergy h J u u := by
   rw [dirichletFinEnergy_apply]
   exact dirichletEnergy_self_nonneg h (J u)
 
 def dirichletFinDrift
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
+    (X : Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) :
     V →L[ℝ] V →L[ℝ] ℝ :=
   (LinearMap.mk₂ ℝ
@@ -220,18 +224,18 @@ def dirichletFinDrift
       simp only [map_smul, dirichletDrift_smul_right, smul_eq_mul])).toContinuousBilinearMap
 
 @[simp] theorem dirichletFinDrift_apply
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
+    (X : Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) (u v : V) :
     dirichletFinDrift h X J u v = dirichletDrift h X (J u) (J v) := rfl
 
 def dirichletFinWeakForm
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
+    (X : Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (a : ℝ) (J : V →ₗ[ℝ] SmoothScalarDirichlet q) :
     V →L[ℝ] V →L[ℝ] ℝ :=
   (LinearMap.mk₂ ℝ
@@ -243,28 +247,28 @@ def dirichletFinWeakForm
       simp only [map_smul, dirichletWeakForm_smul_right, smul_eq_mul])).toContinuousBilinearMap
 
 @[simp] theorem dirichletFinWeakForm_apply
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
+    (X : Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (a : ℝ) (J : V →ₗ[ℝ] SmoothScalarDirichlet q) (u v : V) :
     dirichletFinWeakForm h X a J u v =
       dirichletWeakForm h X a (J u) (J v) := rfl
 
 theorem dirichletFinWeakForm_cont
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
-      (I := I_half n) (M := M) D}
+      (I := Galerkin.I_half n) (M := M) D}
     (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
-      (I := I_half n) (M := M) D G.metric)
+      (I := Galerkin.I_half n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (hX : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (Galerkin.I_half n) M))
       (K ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (ha : ContinuousOn a K)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) :
@@ -278,14 +282,14 @@ theorem dirichletFinWeakForm_cont
     dirichletWeakForm_time_cont hG hK hKreg X hX a ha (J u) (J v)
 
 theorem dirichletFinMass_cont
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (Galerkin.I_half n) M)
     {K : Set ℝ} (hK : IsCompact K)
     (hcont : ∀ (x₀ : M)
       (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))), ContinuousOn
-      (fun p : ℝ × M => chartGramMatrix (I := I_half n) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => chartGramMatrix (I := Galerkin.I_half n) (g p.1) x₀ p.2 i j)
       (K ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin n))
-        (TangentSpace (I_half n)) x₀).baseSet))
+        (TangentSpace (Galerkin.I_half n)) x₀).baseSet))
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q) :
     ContinuousOn (fun t => dirichletFinMass (g t) J) K := by
   rw [continuousOn_clm_apply]
@@ -296,11 +300,11 @@ theorem dirichletFinMass_cont
     dirichletMass_time_cont g hK hcont (J u) (J v)
 
 theorem dirichletFinMass_lower
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) q ≤
-      C • riemannianVolumeMeasure (I := I_half n) (M := M) h)
+    (hvol : riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) q ≤
+      C • riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) h)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
     (horth : ∀ u : V, dirichletMass q (J u) (J u) = ‖u‖ ^ 2)
     (u : V) :
@@ -320,7 +324,7 @@ section FiniteFamily
 variable {ι : Type*} [Fintype ι]
 
 def dirichletFinIncl
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
     (φ : ι → SmoothScalarDirichlet q) :
     EuclideanSpace ℝ ι →ₗ[ℝ] SmoothScalarDirichlet q := by
   classical
@@ -335,12 +339,12 @@ def dirichletFinIncl
 
 omit [T2Space M] [CompactSpace M] in
 @[simp] theorem dirichletFinIncl_apply
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
     (φ : ι → SmoothScalarDirichlet q) (u : EuclideanSpace ℝ ι) :
     dirichletFinIncl φ u = ∑ i, u i • φ i := rfl
 
 theorem dirichletFinIncl_orth
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
     (φ : ι → SmoothScalarDirichlet q)
     (hφ : Orthonormal ℝ (fun i => smoothToLpDirichlet q (φ i)))
     (u : EuclideanSpace ℝ ι) :
@@ -363,7 +367,7 @@ end FiniteFamily
 
 section SmoothBasisFiniteFamily
 
-variable {q : SmoothRiemannianMetric (I_half n) M}
+variable {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
 
 noncomputable def smoothDirichletBasisFinIncl
     (s : Finset (SmoothDirichletBasisIndex q)) :
@@ -372,7 +376,7 @@ noncomputable def smoothDirichletBasisFinIncl
 
 noncomputable def smoothDirichletBasisCoordinates
     (s : Finset (SmoothDirichletBasisIndex q))
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) q)) :
     EuclideanSpace ℝ s :=
   WithLp.toLp 2 (fun i : s => (smoothDirichletHilbertBasis q).repr f i)
 
@@ -394,7 +398,7 @@ theorem dirichletMass_smoothDirichletBasisFinIncl
 
 theorem smoothDirichletBasisFinIncl_coordinates
     (m : ℕ)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) q)) :
     smoothDirichletBasisFinIncl (smoothDirichletBasisFinset q m)
         (smoothDirichletBasisCoordinates (smoothDirichletBasisFinset q m) f) =
       smoothDirichletBasisApproximation q m f := by
@@ -414,11 +418,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 omit [CompleteSpace V] in
 theorem dirichletFinMass_coercive
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (h : SmoothRiemannianMetric (Galerkin.I_half n) M)
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) q ≤
-      C • riemannianVolumeMeasure (I := I_half n) (M := M) h)
+    (hvol : riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) q ≤
+      C • riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) h)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
     (horth : ∀ u : V, dirichletMass q (J u) (J u) = ‖u‖ ^ 2) :
     IsCoercive (dirichletFinMass h J) := by
@@ -426,18 +430,18 @@ theorem dirichletFinMass_coercive
   exact dirichletFinMass_lower h C hC0 hCtop hvol J horth
 
 theorem dirichletFin_exists
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (Galerkin.I_half n) M)
     {T : ℝ} (hT : 0 < T)
     (hcont : ∀ (x₀ : M)
       (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))), ContinuousOn
-      (fun p : ℝ × M => chartGramMatrix (I := I_half n) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => chartGramMatrix (I := Galerkin.I_half n) (g p.1) x₀ p.2 i j)
       (Icc (0 : ℝ) T ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin n))
-        (TangentSpace (I_half n)) x₀).baseSet))
+        (TangentSpace (Galerkin.I_half n)) x₀).baseSet))
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) q ≤
-        C • riemannianVolumeMeasure (I := I_half n) (M := M) (g t))
+      riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) q ≤
+        C • riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) (g t))
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
     (horth : ∀ u : V, dirichletMass q (J u) (J u) = ‖u‖ ^ 2)
     (resid : ℝ → V → (V →L[ℝ] ℝ)) {A : ℝ} {L : ℝ≥0}
@@ -468,22 +472,22 @@ theorem dirichletFin_exists
       hA hmass hcoer hlip hres_cont haff v₀)
 
 theorem dirichletFinWeakForm_exists
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (Galerkin.I_half n) M)
     {T : ℝ} (hT : 0 < T)
     (hcont : ∀ (x₀ : M)
       (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))), ContinuousOn
-      (fun p : ℝ × M => chartGramMatrix (I := I_half n) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => chartGramMatrix (I := Galerkin.I_half n) (g p.1) x₀ p.2 i j)
       (Icc (0 : ℝ) T ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin n))
-        (TangentSpace (I_half n)) x₀).baseSet))
+        (TangentSpace (Galerkin.I_half n)) x₀).baseSet))
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) q ≤
-        C • riemannianVolumeMeasure (I := I_half n) (M := M) (g t))
+      riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) q ≤
+        C • riemannianVolumeMeasure (I := Galerkin.I_half n) (M := M) (g t))
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
     (horth : ∀ u : V, dirichletMass q (J u) (J u) = ‖u‖ ^ 2)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (a : ℝ → ℝ)
     (hweak : ContinuousOn
       (fun t => dirichletFinWeakForm (g t) (X t) (a t) J)
@@ -528,21 +532,21 @@ theorem dirichletFinWeakForm_exists
       (A := 0) (L := L) le_rfl hlip htime haff' v₀)
 
 theorem dirichletGalerkin_solution_exists
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (Galerkin.I_half n) M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
-      (I := I_half n) (M := M) D}
+      (I := Galerkin.I_half n) (M := M) D}
     (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
-      (I := I_half n) (M := M) D G.metric)
+      (I := Galerkin.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (J : V →ₗ[ℝ] SmoothScalarDirichlet q)
     (horth : ∀ u : V, dirichletMass q (J u) (J u) = ‖u‖ ^ 2)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮Galerkin.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (Galerkin.I_half n) : M → Type _)⟯)
     (hX : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (Galerkin.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (ha : ContinuousOn a (Icc (0 : ℝ) T))
     (v₀ : V) :
@@ -553,7 +557,7 @@ theorem dirichletGalerkin_solution_exists
             dirichletFinWeakForm (G.metric t) (X t) (a t) J (γ t) := by
   let hgram := fun x₀ i j => hG.chartGramMatrix_continuousOn hreg x₀ i j
   obtain ⟨C, hC0, hCtop, hvol⟩ :=
-    volume_uniform_equiv (I := I_half n) (M := M) q G.metric
+    volume_uniform_equiv (I := Galerkin.I_half n) (M := M) q G.metric
       isCompact_Icc hgram
   have hweak := dirichletFinWeakForm_cont hG isCompact_Icc hreg X hX a ha J
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=

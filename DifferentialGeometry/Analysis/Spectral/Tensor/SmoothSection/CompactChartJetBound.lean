@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
-import DifferentialGeometry.Geometry.Connection.ChartJetBound
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+public import DifferentialGeometry.Geometry.Connection.ChartJetBound
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise

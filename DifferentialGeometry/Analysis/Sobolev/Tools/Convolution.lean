@@ -1,5 +1,14 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
+module
+
+public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+
+@[expose] public section
 
 noncomputable section
 

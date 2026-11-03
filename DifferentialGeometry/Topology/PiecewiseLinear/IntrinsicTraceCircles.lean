@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelLineCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSphereImage
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularFrontierLineChart
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicFaceTorusModel
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelLineCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSphereImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.RegularFrontierLineChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicFaceTorusModel
+
+@[expose] public section
 
 open Set Topology
 

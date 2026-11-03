@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.Positivity
-import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Positivity
+public import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
+
+@[expose] public section
 
 open Set intervalIntegral MeasureTheory
 open scoped RealInnerProductSpace ContDiff

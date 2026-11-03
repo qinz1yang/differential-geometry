@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

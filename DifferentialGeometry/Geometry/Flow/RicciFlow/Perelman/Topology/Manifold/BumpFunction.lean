@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.BumpFunction
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+
+@[expose] public section
 
 noncomputable section
 

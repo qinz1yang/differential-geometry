@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AlmostAntipodal
-import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AlmostAntipodal
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

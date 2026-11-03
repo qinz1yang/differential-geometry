@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeakDivergence
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeakDivergence
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

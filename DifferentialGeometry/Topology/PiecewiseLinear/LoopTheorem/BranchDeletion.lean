@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
-import DifferentialGeometry.Topology.Connected.FinitePartitions
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
+public import DifferentialGeometry.Topology.Connected.FinitePartitions
+
+@[expose] public section
 
 open Set Topology
 

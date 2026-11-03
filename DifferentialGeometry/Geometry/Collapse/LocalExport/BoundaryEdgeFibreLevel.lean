@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeWholeDisk
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeWholeDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactCapGrowth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.QuarterBandPacking
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFrontierRecentering
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.StaticQuarterBand
-import DifferentialGeometry.Geometry.Neck.CapRegionStructure
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactCapGrowth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.QuarterBandPacking
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFrontierRecentering
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.StaticQuarterBand
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

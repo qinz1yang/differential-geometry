@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCovariantBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCovariantBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import DifferentialGeometry.Topology.Cellular.Cellular
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import DifferentialGeometry.Topology.Cellular.Cellular
+public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

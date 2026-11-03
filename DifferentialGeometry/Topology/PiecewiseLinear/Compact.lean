@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonSlide
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionLeaf
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactCutAndGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualBalls
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceFaceOrder
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceNormalization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBigonSlide
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionLeaf
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCutAndGraph
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceDisks
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualBalls
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceFaceOrder
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceNormalization
+
+@[expose] public section
 
 open Set Topology
 

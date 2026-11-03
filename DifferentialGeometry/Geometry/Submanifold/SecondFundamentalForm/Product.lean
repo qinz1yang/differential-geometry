@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
+module
+
+public import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderFacePartition
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimFacePartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsOfRemainder
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsOfRemainder
+
+@[expose] public section
 
 set_option autoImplicit false
 

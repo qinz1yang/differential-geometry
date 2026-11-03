@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.LeftEdgeCoordinates
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseHittingTime
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceExit
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LeftEdgeCoordinates
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceExit
+
+@[expose] public section
 
 open Set
 open scoped ContDiff

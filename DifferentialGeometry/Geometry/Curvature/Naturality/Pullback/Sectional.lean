@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+
+@[expose] public section
 
 set_option autoImplicit false
 

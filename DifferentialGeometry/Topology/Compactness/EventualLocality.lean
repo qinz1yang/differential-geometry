@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Order.Filter.Finite
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Order.Filter.Finite
+
+@[expose] public section
 
 section
 

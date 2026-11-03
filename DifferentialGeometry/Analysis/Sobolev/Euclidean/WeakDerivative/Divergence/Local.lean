@@ -1,4 +1,9 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

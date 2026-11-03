@@ -1,9 +1,37 @@
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusCollar
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusIntrinsicBoundary
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
-import DifferentialGeometry.Topology.Manifold.ModelTransportDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusCollar
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusIntrinsicBoundary
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
+public import DifferentialGeometry.Topology.Manifold.ModelTransportDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,8 +42,8 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-private abbrev Solid := ClosedCell 2 × Circle
-private abbrev ProdI := (𝓡∂ 2).prod (𝓡 1)
+abbrev Solid := ClosedCell 2 × Circle
+abbrev ProdI := (𝓡∂ 2).prod (𝓡 1)
 
 @[instance_reducible]
 def closedSolidTorusHalfSpaceChartedSpace :
@@ -27,7 +55,7 @@ theorem closedSolidTorusHalfSpace_isManifold :
     IsManifold (𝓡∂ 3) ∞ (ClosedCell 2 × Circle) :=
   DifferentialGeometry.Manifold.euclideanHalfSpaceProdLeft_isManifold 1 1 Solid
 
-private def modelDiffeomorph :
+def modelDiffeomorph :
     letI := closedSolidTorusHalfSpaceChartedSpace
     Solid ≃ₘ⟮ProdI, 𝓡∂ 3⟯ Solid :=
   DifferentialGeometry.Manifold.diffeomorphTransHomeomorph ProdI (𝓡∂ 3)
@@ -35,14 +63,14 @@ private def modelDiffeomorph :
     (DifferentialGeometry.Manifold.euclideanHalfSpaceProdLeftCoordinates 1 1)
     (DifferentialGeometry.Manifold.euclideanHalfSpaceProdLeftHomeomorph_model 1 1) ∞
 
-private def productSmoothOrientation : SmoothOrientation ProdI Solid :=
+def productSmoothOrientation : SmoothOrientation ProdI Solid :=
   smoothOrientationOfManifoldOrientation ProdI
     (ConnectedSum.SeamOrientation.reindexManifoldOrientation ProdI
       (finCongr (by simp : 3 = Module.finrank ℝ
         (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))))
       closedSolidTorusProductOrientation)
 
-private def halfSpaceSmoothOrientation :
+def halfSpaceSmoothOrientation :
     letI := closedSolidTorusHalfSpaceChartedSpace
     letI := closedSolidTorusHalfSpace_isManifold
     SmoothOrientation (𝓡∂ 3) Solid := by
@@ -50,10 +78,20 @@ private def halfSpaceSmoothOrientation :
   letI := closedSolidTorusHalfSpace_isManifold
   exact pullbackSmoothOrientation (𝓡∂ 3) ProdI modelDiffeomorph.symm
     modelDiffeomorph.symm.contMDiff
-    (fun x => (modelDiffeomorph.symm.mfderivToContinuousLinearEquiv (by simp) x).bijective)
+    (fun x => by
+      have hcoe :
+          (modelDiffeomorph.symm.mfderivToContinuousLinearEquiv (by simp) x :
+            TangentSpace (𝓡∂ 3) x → TangentSpace ProdI (modelDiffeomorph.symm x)) =
+          mfderiv (𝓡∂ 3) ProdI (modelDiffeomorph.symm : Solid → Solid) x := by
+        exact congrArg
+          (fun L : TangentSpace (𝓡∂ 3) x →L[ℝ] TangentSpace ProdI (modelDiffeomorph.symm x) =>
+            (L : TangentSpace (𝓡∂ 3) x → TangentSpace ProdI (modelDiffeomorph.symm x)))
+          (Diffeomorph.mfderivToContinuousLinearEquiv_coe modelDiffeomorph.symm (by simp))
+      rw [← hcoe]
+      exact (modelDiffeomorph.symm.mfderivToContinuousLinearEquiv (by simp) x).bijective)
     productSmoothOrientation
 
-private def halfSpaceOrientation :
+def halfSpaceOrientation :
     letI := closedSolidTorusHalfSpaceChartedSpace
     letI := closedSolidTorusHalfSpace_isManifold
     ManifoldOrientation (𝓡∂ 3) Solid 3 := by
@@ -145,7 +183,13 @@ def closedSolidTorusCarrierCollar :
   closedSolidTorusRadialCollar.trans closedSolidTorusCarrierDiffeomorph.toPartialDiffeomorph
 
 theorem closedSolidTorusCarrierCollar_apply (p : Torus × EuclideanHalfSpace 1) :
-    closedSolidTorusCarrierCollar p = closedSolidTorusRadialCollar p := rfl
+    closedSolidTorusCarrierCollar p = closedSolidTorusRadialCollar p := by
+  rw [closedSolidTorusCarrierCollar]
+  rw [PartialDiffeomorph.trans_toPartialEquiv,
+    OpenPartialHomeomorph.trans_toPartialEquiv, PartialEquiv.trans_apply]
+  change closedSolidTorusCarrierDiffeomorph (closedSolidTorusRadialCollar p) =
+    closedSolidTorusRadialCollar p
+  exact closedSolidTorusCarrierDiffeomorph_apply _
 
 theorem closedSolidTorusCarrierCollar_source :
     closedSolidTorusCarrierCollar.source = halfCollarSource := by

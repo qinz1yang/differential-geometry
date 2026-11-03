@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Topology.Order.LocalBounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+public import DifferentialGeometry.Topology.Order.LocalBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

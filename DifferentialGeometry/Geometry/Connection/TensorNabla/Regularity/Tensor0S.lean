@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Derivation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.LocalFrame
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Derivation
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.LocalFrame
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

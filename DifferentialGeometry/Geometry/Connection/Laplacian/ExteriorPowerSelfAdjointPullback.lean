@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointConjugate
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
-import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerEndomorphismPullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointConjugate
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerEndomorphismPullback
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,43 +25,43 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
 
 variable [∀ x, FiniteDimensional ℝ (V x)]
 
-private local instance exteriorTotalSpaceTopology (k : ℕ) :
+local instance exteriorTotalSpaceTopology (k : ℕ) :
     TopologicalSpace (TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x))) :=
   Bundle.ExteriorPower.totalSpaceTopology F V k
 
-private local instance exteriorFiberBundle (k : ℕ) : FiberBundle (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) :=
+local instance exteriorFiberBundle (k : ℕ) : FiberBundle (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) :=
   Bundle.ExteriorPower.fiberBundle F V k
 
-private local instance exteriorVectorBundle (k : ℕ) : VectorBundle ℝ (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) :=
+local instance exteriorVectorBundle (k : ℕ) : VectorBundle ℝ (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) :=
   Bundle.ExteriorPower.vector_bundle F V k
 
-private local instance exteriorContMDiffVectorBundle (k : ℕ) :
+local instance exteriorContMDiffVectorBundle (k : ℕ) :
     ContMDiffVectorBundle ∞ (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) I :=
   Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
 
-private local instance exteriorRiemannianBundle (k : ℕ) :
+local instance exteriorRiemannianBundle (k : ℕ) :
     IsContMDiffRiemannianBundle I ∞ (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) :=
   Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V k
 
-private def exteriorSelfAdjoint (k : ℕ) :=
+def exteriorSelfAdjoint (k : ℕ) :=
   selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^k F) (V := fun x => ⋀[ℝ]^k (V x)) (n := ∞)
 
-private local instance selfAdjointTotalSpaceTopology (k : ℕ) : TopologicalSpace
+local instance selfAdjointTotalSpaceTopology (k : ℕ) : TopologicalSpace
     (TotalSpace (Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).rank → ℝ)
       (fun x => (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).fiber x)) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).totalSpaceTopology
 
-private local instance selfAdjointFiberBundle (k : ℕ) : FiberBundle
+local instance selfAdjointFiberBundle (k : ℕ) : FiberBundle
     (Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).rank → ℝ)
     (fun x => (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).fiber x) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).fiberBundle
 
-private local instance selfAdjointVectorBundle (k : ℕ) : VectorBundle ℝ
+local instance selfAdjointVectorBundle (k : ℕ) : VectorBundle ℝ
     (Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).rank → ℝ)
     (fun x => (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).fiber x) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).vector_bundle
 
-private def exteriorSelfAdjointConnection (k : ℕ)
+def exteriorSelfAdjointConnection (k : ℕ)
     (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible) :
     CovariantDerivative I
       (Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).rank → ℝ)
@@ -88,7 +92,7 @@ theorem CovariantDerivative.exteriorPowerSelfAdjointLaplacian_eq (k : ℕ)
     delta CovariantDerivative.exteriorPowerSelfAdjointLaplacian exteriorSelfAdjointConnection
     rfl
 
-private def exteriorSelfAdjointHessian (k : ℕ)
+def exteriorSelfAdjointHessian (k : ℕ)
     (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible)
     (base : CovariantDerivative I E (TangentSpace I : M → Type _))
     (A : Cₛ^∞⟮I; Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).rank → ℝ,
@@ -97,7 +101,7 @@ private def exteriorSelfAdjointHessian (k : ℕ)
   ((exteriorSelfAdjointConnection k cov hcov).hessian base A x X Y :
     (⋀[ℝ]^k (V x)) →L[ℝ] ⋀[ℝ]^k (V x))
 
-private def exteriorSelfAdjointLaplacian (k : ℕ)
+def exteriorSelfAdjointLaplacian (k : ℕ)
     (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible)
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (A : Cₛ^∞⟮I; Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).rank → ℝ,
@@ -149,7 +153,7 @@ private theorem contMDiff_pullback_isometry
   exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map hφinv.clm_bundle_map cov
 
-private def pullbackIsometryConnection
+def pullbackIsometryConnection
     (φ : ∀ x, V₁ x ≃ₗᵢ[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) ∞
       (fun x => TotalSpace.mk' (F₁ →L[ℝ] F₂) x
@@ -159,7 +163,7 @@ private def pullbackIsometryConnection
     (hφ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map cov
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem pullbackIsometryConnection_metric
+theorem pullbackIsometryConnection_metric
     (φ : ∀ x, V₁ x ≃ₗᵢ[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) ∞
       (fun x => TotalSpace.mk' (F₁ →L[ℝ] F₂) x
@@ -174,7 +178,7 @@ section
 
 variable [∀ y, FiniteDimensional ℝ (V₁ y)] [∀ y, FiniteDimensional ℝ (V₂ y)]
 
-private def exteriorSelfAdjointConjugate
+def exteriorSelfAdjointConjugate
     (φ : ∀ x, V₁ x ≃ₗᵢ[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) ∞
       (fun x => TotalSpace.mk' (F₁ →L[ℝ] F₂) x

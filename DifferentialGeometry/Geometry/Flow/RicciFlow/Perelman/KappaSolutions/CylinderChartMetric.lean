@@ -1,28 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Product
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.Field
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Product
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -42,43 +26,43 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Tensor0SRiemannian
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
-private abbrev SphereModel := EuclideanSpace ℝ (Fin 2)
-private abbrev CylinderModel := SphereModel × ℝ
+abbrev CylinderChartMetric.SphereModel := EuclideanSpace ℝ (Fin 2)
+abbrev CylinderChartMetric.CylinderModel := CylinderChartMetric.SphereModel × ℝ
 
-private local instance cylinderSphereOneNormedGroup : NormedAddCommGroup (SphereModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderSphereOneNormedSpace : NormedSpace ℝ (SphereModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderSphereTwoNormedGroup : NormedAddCommGroup (SphereModel →L[ℝ] SphereModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderSphereTwoNormedSpace : NormedSpace ℝ (SphereModel →L[ℝ] SphereModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderOneNormedGroup : NormedAddCommGroup (CylinderModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderOneNormedSpace : NormedSpace ℝ (CylinderModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderTwoNormedGroup : NormedAddCommGroup (CylinderModel →L[ℝ] CylinderModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderTwoNormedSpace : NormedSpace ℝ (CylinderModel →L[ℝ] CylinderModel →L[ℝ] ℝ) := inferInstance
+private local instance cylinderSphereOneNormedGroup : NormedAddCommGroup (CylinderChartMetric.SphereModel →L[ℝ] ℝ) := inferInstance
+private local instance cylinderSphereOneNormedSpace : NormedSpace ℝ (CylinderChartMetric.SphereModel →L[ℝ] ℝ) := inferInstance
+private local instance cylinderSphereTwoNormedGroup : NormedAddCommGroup (CylinderChartMetric.SphereModel →L[ℝ] CylinderChartMetric.SphereModel →L[ℝ] ℝ) := inferInstance
+private local instance cylinderSphereTwoNormedSpace : NormedSpace ℝ (CylinderChartMetric.SphereModel →L[ℝ] CylinderChartMetric.SphereModel →L[ℝ] ℝ) := inferInstance
+private local instance cylinderOneNormedGroup : NormedAddCommGroup (CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
+private local instance cylinderOneNormedSpace : NormedSpace ℝ (CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
+private local instance cylinderTwoNormedGroup : NormedAddCommGroup (CylinderChartMetric.CylinderModel →L[ℝ] CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
+private local instance cylinderTwoNormedSpace : NormedSpace ℝ (CylinderChartMetric.CylinderModel →L[ℝ] CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
 
-private local instance cylinderChartSphereDimension :
+local instance cylinderChartSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem cylinder_chart_source (p x : SpatialNeckCylinder)
-    (hx : x.1 ∈ (chartAt SphereModel p.1).source) :
-    x ∈ (chartAt (ModelProd SphereModel ℝ) p).source := by
+    (hx : x.1 ∈ (chartAt CylinderChartMetric.SphereModel p.1).source) :
+    x ∈ (chartAt (ModelProd CylinderChartMetric.SphereModel ℝ) p).source := by
   exact ⟨hx, mem_univ x.2⟩
 
 private theorem cylinder_mfderiv_prodMap_space (x : SpatialNeckCylinder)
-    (f : SpatialNeckSphere → SphereModel)
-    (hf : MDifferentiableAt (𝓡 2) 𝓘(ℝ, SphereModel) f x.1) :
-    mfderiv SpatialNeckCylinderModel 𝓘(ℝ, CylinderModel) (Prod.map f id) x =
-      (mfderiv (𝓡 2) 𝓘(ℝ, SphereModel) f x.1).prodMap
+    (f : SpatialNeckSphere → CylinderChartMetric.SphereModel)
+    (hf : MDifferentiableAt (𝓡 2) 𝓘(ℝ, CylinderChartMetric.SphereModel) f x.1) :
+    mfderiv SpatialNeckCylinderModel 𝓘(ℝ, CylinderChartMetric.CylinderModel) (Prod.map f id) x =
+      (mfderiv (𝓡 2) 𝓘(ℝ, CylinderChartMetric.SphereModel) f x.1).prodMap
         (ContinuousLinearMap.id ℝ ℝ) := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   rw [mfderiv_prodMap hf mdifferentiableAt_id, mfderiv_id]
   rfl
 
 theorem cylinder_trivToE (p x : SpatialNeckCylinder)
-    (hx : x.1 ∈ (chartAt SphereModel p.1).source)
+    (hx : x.1 ∈ (chartAt CylinderChartMetric.SphereModel p.1).source)
     (v : TangentSpace SpatialNeckCylinderModel x) :
     trivToE (I := SpatialNeckCylinderModel) p x v =
       (trivToE (I := 𝓡 2) p.1 x.1 v.1, v.2) := by
   have hprod := cylinder_chart_source p x hx
-  have hfun : (extChartAt SpatialNeckCylinderModel p : SpatialNeckCylinder → CylinderModel) =
+  have hfun : (extChartAt SpatialNeckCylinderModel p : SpatialNeckCylinder → CylinderChartMetric.CylinderModel) =
       Prod.map (extChartAt (𝓡 2) p.1) id := by
     rw [extChartAt_prod]
     rfl
@@ -88,29 +72,29 @@ theorem cylinder_trivToE (p x : SpatialNeckCylinder)
   rfl
 
 theorem cylinder_trivFromE (p x : SpatialNeckCylinder)
-    (hx : x.1 ∈ (chartAt SphereModel p.1).source) (v : CylinderModel) :
+    (hx : x.1 ∈ (chartAt CylinderChartMetric.SphereModel p.1).source) (v : CylinderChartMetric.CylinderModel) :
     trivFromE (I := SpatialNeckCylinderModel) p x v =
       (trivFromE (I := 𝓡 2) p.1 x.1 v.1, v.2) := by
-  have hprod : x ∈ (trivializationAt CylinderModel
+  have hprod : x ∈ (trivializationAt CylinderChartMetric.CylinderModel
       (TangentSpace SpatialNeckCylinderModel) p).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact cylinder_chart_source p x hx
-  have hsphere : x.1 ∈ (trivializationAt SphereModel (TangentSpace (𝓡 2)) p.1).baseSet := by
+  have hsphere : x.1 ∈ (trivializationAt CylinderChartMetric.SphereModel (TangentSpace (𝓡 2)) p.1).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact hx
   let w := trivFromE (I := SpatialNeckCylinderModel) p x v
   have hpair : (trivToE (I := 𝓡 2) p.1 x.1 w.1, w.2) = v :=
     (cylinder_trivToE p x hx w).symm.trans
       (trivToE_trivFromE (I := SpatialNeckCylinderModel) p hprod v)
-  have hsecond := congrArg (fun z : CylinderModel => z.2) hpair
-  change (w : CylinderModel) = (trivFromE (I := 𝓡 2) p.1 x.1 v.1, v.2)
+  have hsecond := congrArg (fun z : CylinderChartMetric.CylinderModel => z.2) hpair
+  change (w : CylinderChartMetric.CylinderModel) = (trivFromE (I := 𝓡 2) p.1 x.1 v.1, v.2)
   apply Prod.ext
   · have hh := congrArg (trivFromE (I := 𝓡 2) p.1 x.1) (congrArg Prod.fst hpair)
     exact (trivFromE_trivToE (I := 𝓡 2) p.1 hsphere w.1).symm.trans hh
   · exact hsecond
 
 theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
-    (p x : SpatialNeckCylinder) (hx : x.1 ∈ (chartAt SphereModel p.1).source) :
+    (p x : SpatialNeckCylinder) (hx : x.1 ∈ (chartAt CylinderChartMetric.SphereModel p.1).source) :
     chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p x =
       lineProductMetricForm
         (chartGramBilin (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 x.1)
@@ -136,7 +120,7 @@ theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
         modelInnerAt_apply, chartJinv_apply, ContinuousLinearEquiv.symm_apply_apply]
 
 theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
-    (p : SpatialNeckCylinder) (y : CylinderModel)
+    (p : SpatialNeckCylinder) (y : CylinderChartMetric.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
     chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p
         ((extChartAt SpatialNeckCylinderModel p).symm y) =
@@ -146,7 +130,7 @@ theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
   have hsource := (extChartAt SpatialNeckCylinderModel p).map_target hy
   rw [extChartAt_source] at hsource
   have hx : ((extChartAt SpatialNeckCylinderModel p).symm y).1 ∈
-      (chartAt SphereModel p.1).source := hsource.1
+      (chartAt CylinderChartMetric.SphereModel p.1).source := hsource.1
   have hform := shrinkingCylinder_chartGramBilin s hs p _ hx
   have hfst : ((extChartAt SpatialNeckCylinderModel p).symm y).1 =
       (extChartAt (𝓡 2) p.1).symm y.1 := by
@@ -156,7 +140,7 @@ theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
   exact hform
 
 theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
-    (p : SpatialNeckCylinder) (y : CylinderModel)
+    (p : SpatialNeckCylinder) (y : CylinderChartMetric.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
     HasFDerivAt (fun u => chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p
         ((extChartAt SpatialNeckCylinderModel p).symm u))
@@ -177,7 +161,7 @@ theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
   exact shrinkingCylinder_chartGramBilin_in_coordinates s hs p u hu
 
 theorem shrinkingCylinder_chartGramBilin_fderiv (s : ℝ) (hs : s < 1)
-    (p : SpatialNeckCylinder) (y : CylinderModel)
+    (p : SpatialNeckCylinder) (y : CylinderChartMetric.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
     fderiv ℝ (fun u => chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p
         ((extChartAt SpatialNeckCylinderModel p).symm u)) y =

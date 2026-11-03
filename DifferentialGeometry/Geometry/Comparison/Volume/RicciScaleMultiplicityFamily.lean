@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
-import DifferentialGeometry.Geometry.Metric.LipschitzScaleMultiplicity
-import DifferentialGeometry.Geometry.Metric.LipschitzScaleSelectionFinite
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
+public import DifferentialGeometry.Geometry.Metric.LipschitzScaleMultiplicity
+public import DifferentialGeometry.Geometry.Metric.LipschitzScaleSelectionFinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

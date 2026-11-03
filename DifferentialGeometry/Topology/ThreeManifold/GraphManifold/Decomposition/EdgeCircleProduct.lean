@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskFibrationCircleProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskFibrationCircleProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+
+@[expose] public section
 
 set_option autoImplicit false
 

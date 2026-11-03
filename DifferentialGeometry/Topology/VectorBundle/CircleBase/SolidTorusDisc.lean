@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+module
+
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+
+@[expose] public section
 
 set_option autoImplicit false
 

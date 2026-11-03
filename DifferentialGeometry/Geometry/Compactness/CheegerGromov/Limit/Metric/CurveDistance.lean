@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
-import DifferentialGeometry.Geometry.Compactness.SegmentTail
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
+public import DifferentialGeometry.Geometry.Compactness.SegmentTail
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

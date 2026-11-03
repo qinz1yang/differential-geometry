@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

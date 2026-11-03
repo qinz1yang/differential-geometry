@@ -1,10 +1,14 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCapRange
-import DifferentialGeometry.Geometry.Metric.CompactSourceNeighborhood
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
-import DifferentialGeometry.Geometry.Metric.LoopNeighborhood
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Topology.MetricSpace.BallPasting
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCapRange
+public import DifferentialGeometry.Geometry.Metric.CompactSourceNeighborhood
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.LoopNeighborhood
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+public import DifferentialGeometry.Topology.MetricSpace.BallPasting
+
+@[expose] public section
 
 section
 

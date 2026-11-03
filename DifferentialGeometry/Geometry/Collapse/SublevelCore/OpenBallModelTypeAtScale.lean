@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublevelType
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowOpenCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublevelType
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowOpenCore
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

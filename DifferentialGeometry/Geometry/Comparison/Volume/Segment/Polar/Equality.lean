@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

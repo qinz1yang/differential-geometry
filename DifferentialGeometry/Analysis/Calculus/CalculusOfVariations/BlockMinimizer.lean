@@ -1,7 +1,11 @@
-import Mathlib.Order.Filter.Extr
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.Group.Defs
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Order.Filter.Extr
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.Group.Defs
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 open scoped BigOperators
 

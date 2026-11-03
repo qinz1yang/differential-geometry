@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
-import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Complete
+public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+
+@[expose] public section
 
 noncomputable section
 

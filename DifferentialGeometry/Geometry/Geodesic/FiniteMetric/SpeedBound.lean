@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Geometry.Metric.Path.ConstantSpeed
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+public import DifferentialGeometry.Geometry.Metric.Path.ConstantSpeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

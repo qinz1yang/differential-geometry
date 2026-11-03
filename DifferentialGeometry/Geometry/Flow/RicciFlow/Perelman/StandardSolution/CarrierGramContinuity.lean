@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
+module
+
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

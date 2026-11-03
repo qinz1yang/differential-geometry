@@ -3,16 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
-import DifferentialGeometry.Analysis.Elliptic.Planar.GradientGauge
-import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
-import DifferentialGeometry.Analysis.Elliptic.Planar.WeakCoordinateChange
-import DifferentialGeometry.Analysis.Elliptic.Planar.WeakFirstOrderCoefficient
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientGauge
+public import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
+public import DifferentialGeometry.Analysis.Elliptic.Planar.WeakCoordinateChange
+public import DifferentialGeometry.Analysis.Elliptic.Planar.WeakFirstOrderCoefficient
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

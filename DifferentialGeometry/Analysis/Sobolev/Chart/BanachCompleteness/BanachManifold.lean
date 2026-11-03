@@ -1,10 +1,13 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
+public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+
+@[expose] public section
 
 noncomputable section
 

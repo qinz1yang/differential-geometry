@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialClosedNeckTube
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialClosedNeckTube
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

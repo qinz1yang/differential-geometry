@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Regularity
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Uniqueness
-import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
-import DifferentialGeometry.Analysis.Sobolev.Time.FundamentalTheorem
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Regularity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Uniqueness
+public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
+public import DifferentialGeometry.Analysis.Sobolev.Time.FundamentalTheorem
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Filter

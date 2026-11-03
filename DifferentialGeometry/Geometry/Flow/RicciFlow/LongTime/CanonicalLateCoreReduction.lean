@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreOfLateHamiltonIvey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreOfLateHamiltonIvey
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
+
+@[expose] public section
 
 set_option autoImplicit false
 

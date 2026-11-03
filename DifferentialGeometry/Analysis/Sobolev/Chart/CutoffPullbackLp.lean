@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Basic
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance CutoffPullbackLp.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
 
 omit [FiniteDimensional ℝ E] in

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
-import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
+
+@[expose] public section
 
 set_option autoImplicit false
 

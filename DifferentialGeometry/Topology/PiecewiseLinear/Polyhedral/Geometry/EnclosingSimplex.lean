@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Affine.Convex
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+module
+
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

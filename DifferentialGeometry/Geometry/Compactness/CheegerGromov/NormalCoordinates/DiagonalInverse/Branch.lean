@@ -1,6 +1,11 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.Phase
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.Phase
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

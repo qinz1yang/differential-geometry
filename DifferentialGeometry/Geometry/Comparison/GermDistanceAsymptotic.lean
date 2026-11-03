@@ -1,5 +1,9 @@
-import Mathlib.Topology.Bases
-import DifferentialGeometry.Geometry.Comparison.ModelSide
+module
+
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.Covering.AddCircle
-import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
+module
+
+public import Mathlib.Topology.Covering.AddCircle
+public import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
+
+@[expose] public section
 
 section
 

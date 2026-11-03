@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
+module
+
+public import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
+
+@[expose] public section
 
 open Set Metric
 

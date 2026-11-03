@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
-import DifferentialGeometry.Topology.StandardModel
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
+public import DifferentialGeometry.Topology.StandardModel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -107,7 +111,7 @@ theorem roundSphereQuotientOfUniversalCover_metric_eq
       (d.contMDiff.mdifferentiableAt (by simp)), hp]
   exact hd x v w
 
-private instance roundQuotientMetric_sphere4 :
+instance roundQuotientMetric_sphere4 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 

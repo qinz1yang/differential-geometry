@@ -1,6 +1,30 @@
-import DifferentialGeometry.Topology.Morse.ExtremumComponents
-import DifferentialGeometry.Topology.Morse.SublevelComponents
-import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.Morse.ExtremumComponents
+public import DifferentialGeometry.Topology.Morse.SublevelComponents
+public import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 open Set Metric
 open scoped Manifold ContDiff

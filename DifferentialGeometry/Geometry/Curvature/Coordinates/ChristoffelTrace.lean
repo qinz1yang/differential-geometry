@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 

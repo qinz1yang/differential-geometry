@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.EMetricSpace.Paracompact
-import Mathlib.Topology.ShrinkingLemma
-import DifferentialGeometry.Topology.Compactness.FiniteSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighborhood
+module
+
+public import Mathlib.Topology.EMetricSpace.Paracompact
+public import Mathlib.Topology.ShrinkingLemma
+public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighborhood
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology.Compactness

@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Topology.DiscreteSubset
-import DifferentialGeometry.Topology.Morse.Defs
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Topology.DiscreteSubset
+public import DifferentialGeometry.Topology.Morse.Defs
+
+@[expose] public section
 
 open scoped Topology Manifold ContDiff
 

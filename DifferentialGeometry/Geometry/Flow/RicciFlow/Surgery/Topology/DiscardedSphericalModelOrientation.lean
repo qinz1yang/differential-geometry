@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapModelTransport
-import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapModelTransport
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

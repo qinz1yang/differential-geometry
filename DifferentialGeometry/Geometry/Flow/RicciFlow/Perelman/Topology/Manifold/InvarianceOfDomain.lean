@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+module
+
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+
+@[expose] public section
 
 noncomputable section
 

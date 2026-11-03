@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

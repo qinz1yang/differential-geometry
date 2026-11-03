@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainAdjustment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainAdjustment
+
+@[expose] public section
 
 set_option autoImplicit false
 

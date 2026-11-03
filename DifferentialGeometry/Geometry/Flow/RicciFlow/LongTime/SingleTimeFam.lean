@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeHLow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Measure.VolumeComparison
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeHLow
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

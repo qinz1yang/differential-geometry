@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentSelection
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapConnectedFibers
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapConnectedFibers
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

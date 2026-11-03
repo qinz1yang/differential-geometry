@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 namespace DifferentialGeometry.MetricGeometry
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelRegularity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

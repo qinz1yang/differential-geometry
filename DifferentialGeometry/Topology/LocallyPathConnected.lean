@@ -3,7 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Topology.Connected.LocallyPathConnected
+module
+
+public import Mathlib.Topology.Connected.LocallyPathConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

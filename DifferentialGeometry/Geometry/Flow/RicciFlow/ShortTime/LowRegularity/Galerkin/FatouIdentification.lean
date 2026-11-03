@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Adapted
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Duhamel.Energy
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Adapted
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Duhamel.Energy
+
+@[expose] public section
 
 noncomputable section
 

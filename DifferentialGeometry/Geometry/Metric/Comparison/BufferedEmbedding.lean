@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

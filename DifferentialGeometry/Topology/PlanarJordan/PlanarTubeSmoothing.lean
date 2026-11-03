@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
-import DifferentialGeometry.Topology.LocalDegree.InjectiveDeterminantSign
-import DifferentialGeometry.Topology.PlanarJordan.PlanarLocalAffine
-import DifferentialGeometry.Topology.PlanarJordan.PlanarSmoothCore
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
+public import DifferentialGeometry.Topology.LocalDegree.InjectiveDeterminantSign
+public import DifferentialGeometry.Topology.PlanarJordan.PlanarLocalAffine
+public import DifferentialGeometry.Topology.PlanarJordan.PlanarSmoothCore
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped Topology ContDiff

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyExistence
-import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyExistence
+public import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
+
+@[expose] public section
 
 set_option autoImplicit false
 

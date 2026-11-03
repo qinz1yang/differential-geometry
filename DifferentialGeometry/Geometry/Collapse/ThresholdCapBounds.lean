@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbCw
-import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Collapse.UnitStaticRegister
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
+public import DifferentialGeometry.Geometry.Collapse.UnitStaticRegister
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+
+@[expose] public section
 
 set_option autoImplicit false
 

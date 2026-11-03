@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

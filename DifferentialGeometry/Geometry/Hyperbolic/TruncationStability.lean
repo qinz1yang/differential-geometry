@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
-import DifferentialGeometry.Geometry.Hyperbolic.Stability
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
-import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Stability
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

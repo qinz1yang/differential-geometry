@@ -1,14 +1,17 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.State.TensorSobolevLower
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
-import DifferentialGeometry.Geometry.Connection.Laplacian.Musical
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.CometricSlotPairing
-import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtensionBounds
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.DirichletFormComparison
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.H1Coercivity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.State.TensorSobolevLower
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Musical
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.CometricSlotPairing
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtensionBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.DirichletFormComparison
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.H1Coercivity
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right
@@ -870,7 +873,7 @@ noncomputable def harmonicMapFlowFormH1
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
   [BoundarylessManifold I M] in
-private theorem harmonicMapFlowMassH1_add_left
+theorem harmonicMapFlowMassH1_add_left
     (q h : SmoothRiemannianMetric I M)
     (S₁ S₂ T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowMassH1 (I := I) (M := M) q h (S₁ + S₂) T =
@@ -881,7 +884,7 @@ private theorem harmonicMapFlowMassH1_add_left
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
   [BoundarylessManifold I M] in
-private theorem harmonicMapFlowMassH1_smul_left
+theorem harmonicMapFlowMassH1_smul_left
     (q h : SmoothRiemannianMetric I M) (c : ℝ)
     (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowMassH1 (I := I) (M := M) q h (c • S) T =
@@ -891,7 +894,7 @@ private theorem harmonicMapFlowMassH1_smul_left
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
   [BoundarylessManifold I M] in
-private theorem harmonicMapFlowMassH1_symm
+theorem harmonicMapFlowMassH1_symm
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowMassH1 (I := I) (M := M) q h S T =
       harmonicMapFlowMassH1 (I := I) (M := M) q h T S :=
@@ -899,7 +902,7 @@ private theorem harmonicMapFlowMassH1_symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
   [BoundarylessManifold I M] in
-private theorem harmonicMapFlowMassH1_add_right
+theorem harmonicMapFlowMassH1_add_right
     (q h : SmoothRiemannianMetric I M)
     (S T₁ T₂ : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowMassH1 (I := I) (M := M) q h S (T₁ + T₂) =
@@ -910,7 +913,7 @@ private theorem harmonicMapFlowMassH1_add_right
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
   [BoundarylessManifold I M] in
-private theorem harmonicMapFlowMassH1_smul_right
+theorem harmonicMapFlowMassH1_smul_right
     (q h : SmoothRiemannianMetric I M) (c : ℝ)
     (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowMassH1 (I := I) (M := M) q h S (c • T) =
@@ -919,7 +922,7 @@ private theorem harmonicMapFlowMassH1_smul_right
   exact harmonicMapFlowMass_smul_right (I := I) (M := M) q h c _ _
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem harmonicMapFlowFormH1_add_left
+theorem harmonicMapFlowFormH1_add_left
     (q h : SmoothRiemannianMetric I M)
     (S₁ S₂ T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowFormH1 (I := I) (M := M) q h (S₁ + S₂) T =
@@ -929,7 +932,7 @@ private theorem harmonicMapFlowFormH1_add_left
   exact harmonicMapFlowWeak_add_left (I := I) (M := M) q h _ _ _
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem harmonicMapFlowFormH1_smul_left
+theorem harmonicMapFlowFormH1_smul_left
     (q h : SmoothRiemannianMetric I M) (c : ℝ)
     (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowFormH1 (I := I) (M := M) q h (c • S) T =
@@ -938,14 +941,14 @@ private theorem harmonicMapFlowFormH1_smul_left
   exact harmonicMapFlowWeak_smul_left (I := I) (M := M) q h c _ _
 
 omit [BoundarylessManifold I M] in
-private theorem harmonicMapFlowFormH1_symm
+theorem harmonicMapFlowFormH1_symm
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowFormH1 (I := I) (M := M) q h S T =
       harmonicMapFlowFormH1 (I := I) (M := M) q h T S :=
   harmonicMapFlowWeak_symm (I := I) (M := M) q h _ _
 
 omit [BoundarylessManifold I M] in
-private theorem harmonicMapFlowFormH1_add_right
+theorem harmonicMapFlowFormH1_add_right
     (q h : SmoothRiemannianMetric I M)
     (S T₁ T₂ : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowFormH1 (I := I) (M := M) q h S (T₁ + T₂) =
@@ -955,7 +958,7 @@ private theorem harmonicMapFlowFormH1_add_right
   exact harmonicMapFlowWeak_add_right (I := I) (M := M) q h _ _ _
 
 omit [BoundarylessManifold I M] in
-private theorem harmonicMapFlowFormH1_smul_right
+theorem harmonicMapFlowFormH1_smul_right
     (q h : SmoothRiemannianMetric I M) (c : ℝ)
     (S T : SmoothCcTensorH1 q 0 1) :
     harmonicMapFlowFormH1 (I := I) (M := M) q h S (c • T) =
@@ -1104,7 +1107,7 @@ private theorem bilin_sq_le
   dsimp only [discrim] at hd
   nlinarith only [hd]
 
-private theorem bilin_abs_le
+theorem bilin_abs_le
     {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V → V → ℝ)
     (hadd : ∀ u v w, B (u + v) w = B u w + B v w)
@@ -1243,12 +1246,12 @@ private local instance smoothCcTensorH1Sequential
     SequentialSpace (SmoothCcTensorH1 q 0 1) :=
   FrechetUrysohnSpace.to_sequentialSpace
 
-private local instance smoothCcTensorH1DualComplete
+local instance smoothCcTensorH1DualComplete
     (q : SmoothRiemannianMetric I M) :
     CompleteSpace (SmoothCcTensorH1 q 0 1 →L[ℝ] ℝ) :=
   ContinuousLinearMap.instCompleteSpace
 
-private noncomputable def harmonicMapFlowExtend
+noncomputable def harmonicMapFlowExtend
     (q : SmoothRiemannianMetric I M)
     (F : SmoothCcTensorH1 q 0 1 →L[ℝ]
       SmoothCcTensorH1 q 0 1 →L[ℝ] ℝ) :

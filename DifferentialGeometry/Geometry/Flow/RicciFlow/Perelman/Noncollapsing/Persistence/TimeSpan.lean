@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-
-set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -32,7 +33,7 @@ variable [IsManifold I 1 M]
 variable [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance TimeSpan.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -94,8 +95,8 @@ theorem noncollapse_span
         fun x => metricScalarAt (I := I) (M := M) (S.base.metric (t : Real)) x := by
       funext x
       rfl
-    rw [flowW, SolutionOn.family_metric, SolutionOn.scalar, hscalar]
-    exact hwupper
+    unfold flowW
+    simpa only [SolutionOn.family_metric, SolutionOn.scalar, hscalar] using hwupper
   have hlog :
       L - collapseWConst (Module.finrank Real E) - 1 ≤
         Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) := by

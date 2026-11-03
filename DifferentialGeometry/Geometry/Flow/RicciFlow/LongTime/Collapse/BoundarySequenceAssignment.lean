@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
-import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
+
+@[expose] public section
 
 set_option autoImplicit false
 

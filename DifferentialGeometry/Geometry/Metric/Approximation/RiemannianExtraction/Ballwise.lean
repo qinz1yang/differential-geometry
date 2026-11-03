@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.RiemannianCovering.ArbitraryCurvature
-import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RiemannianCovering.ArbitraryCurvature
+public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric Filter DifferentialGeometry

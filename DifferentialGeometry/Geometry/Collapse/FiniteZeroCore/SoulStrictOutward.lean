@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

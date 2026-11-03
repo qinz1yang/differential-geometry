@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShiftedJacobiIndex
-import DifferentialGeometry.Analysis.ODE.IndexForm.ConjugatePoint
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+public import DifferentialGeometry.Analysis.ODE.IndexForm.ConjugatePoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

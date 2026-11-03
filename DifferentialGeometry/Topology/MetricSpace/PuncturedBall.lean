@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PuncturedConnected
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+module
+
+public import DifferentialGeometry.Topology.PuncturedConnected
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+
+@[expose] public section
 
 open Set Metric
 

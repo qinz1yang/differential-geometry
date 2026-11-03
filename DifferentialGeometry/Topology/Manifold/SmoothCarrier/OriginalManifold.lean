@@ -1,6 +1,10 @@
-import Mathlib.Topology.Metrizable.Urysohn
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.IntrinsicSectional
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Lindelof
+module
+
+public import Mathlib.Topology.Metrizable.Urysohn
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.IntrinsicSectional
+public import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Lindelof
+
+@[expose] public section
 
 set_option autoImplicit false
 

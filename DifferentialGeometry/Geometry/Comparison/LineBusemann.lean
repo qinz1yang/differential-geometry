@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Geometry.Metric.ProductBusemann
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LineSplitting
+public import DifferentialGeometry.Geometry.Metric.ProductBusemann
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

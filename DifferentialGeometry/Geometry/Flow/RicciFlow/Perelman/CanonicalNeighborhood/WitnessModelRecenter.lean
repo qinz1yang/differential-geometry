@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessSpatialBuffer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.Distance.BallBuffer
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
+public import DifferentialGeometry.Geometry.Metric.Distance.BallBuffer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -36,7 +39,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] {D : RealTimeInterval}
   {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private local instance witnessRecenterC1 : IsManifold ThreeSpaceModel 1 M :=
+local instance witnessRecenterC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (I := ThreeSpaceModel) (M := M) (n := ∞) (by decide)
 
 theorem WindowedModelWitness.eventually_recentered_model

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
+public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+
+@[expose] public section
 
 noncomputable section
 

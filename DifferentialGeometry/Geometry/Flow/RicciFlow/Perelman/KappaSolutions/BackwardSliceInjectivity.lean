@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRescaledVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
-import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRescaledVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -26,9 +28,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance injTopology : TopologicalSpace F.M := F.topology
-private local instance injCharted : ChartedSpace H F.M := F.charted
-private local instance injSmooth : IsManifold I ∞ F.M := F.smooth
+local instance BackwardSliceInjectivity.injTopology : TopologicalSpace F.M := F.topology
+local instance BackwardSliceInjectivity.injCharted : ChartedSpace H F.M := F.charted
+local instance BackwardSliceInjectivity.injSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance injT2 : T2Space F.M := F.t2
 private local instance injSigma : SigmaCompactSpace F.M := F.sigmaCompact
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoverCovariantDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoverCovariantDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+
+@[expose] public section
 
 noncomputable section
 

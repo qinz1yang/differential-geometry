@@ -1,23 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InnerParabolicRmBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduce
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HScaleExact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerParabolicSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionPinchedSeed
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InnerParabolicRmBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduce
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerParabolicSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionPinchedSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+
+@[expose] public section
 
 set_option autoImplicit false
 

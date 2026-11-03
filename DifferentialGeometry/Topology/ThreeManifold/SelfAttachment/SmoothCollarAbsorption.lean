@@ -1,7 +1,45 @@
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CollarAbsorption
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumLocalMaps
+module
+
+public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CollarAbsorption
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumLocalMaps
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,9 +48,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev SmoothCollarAbsorption.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+private local instance : Fact (Module.finrank ℝ SmoothCollarAbsorption.E3 = 2 + 1) := ⟨by simp⟩
 
 def stretchedCollarInterior : TopologicalSpace.Opens (Sphere (n := 3) × ℝ) :=
   ⟨univ ×ˢ Ioo (1 : ℝ) 2, isOpen_univ.prod isOpen_Ioo⟩
@@ -84,12 +122,12 @@ private theorem local_profileCylinder (p : stretchedCollarInterior) :
     (profileCylinder.isLocalDiffeomorph p.val)
 
 private theorem local_radialChart
-    {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace SmoothCollarAbsorption.E3 M]
     (c : BallChart 3 (𝓡 3) M) (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
       (fun q : stretchedCollarInterior => c.chart (collarStretch q.val.2 • q.val.1.val)) p := by
   have hp : 0 < collarStretch p.val.2 := lt_trans (by norm_num) (profile_mem p).1
-  have hpolar := (Geometry.Riemannian.euclideanPolarDiffeomorph (E := E3) (n := 2)).isLocalDiffeomorphAt
+  have hpolar := (Geometry.Riemannian.euclideanPolarDiffeomorph (E := SmoothCollarAbsorption.E3) (n := 2)).isLocalDiffeomorphAt
     IC (𝓡 3) ∞ (x := (p.val.1, collarStretch p.val.2)) hp
   have hcsrc : collarStretch p.val.2 • p.val.1.val ∈ c.chart.source := by
     apply c.closedBall_subset_source
@@ -397,17 +435,17 @@ end DifferentialGeometry.Topology.SelfAttachment
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ SmoothCollarAbsorption.E3 = 2 + 1) := ⟨by simp⟩
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace SmoothCollarAbsorption.E3 M] [T2Space M]
   (c d : BallChart 3 (𝓡 3) M)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
 
 include hcd in
-private theorem radial_chart_mem_coreInterior (p : stretchedCollarInterior) :
+theorem radial_chart_mem_coreInterior (p : stretchedCollarInterior) :
     c.chart (p.val.2 • p.val.1.val) ∈ coreInterior c d := by
   have hr : 0 ≤ p.val.2 := le_trans zero_le_one p.property.2.1.le
-  have hball : p.val.2 • p.val.1.val ∈ Metric.closedBall (0 : E3) 2 := by
+  have hball : p.val.2 • p.val.1.val ∈ Metric.closedBall (0 : SmoothCollarAbsorption.E3) 2 := by
     rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 hr]
     exact p.property.2.2.le
   intro h
@@ -438,7 +476,7 @@ omit [T2Space M] in
 private theorem radial_chart_isLocalDiffeomorph (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
       (fun q : stretchedCollarInterior => c.chart (q.val.2 • q.val.1.val)) p := by
-  have hpolar := (Geometry.Riemannian.euclideanPolarDiffeomorph (E := E3) (n := 2)).isLocalDiffeomorphAt
+  have hpolar := (Geometry.Riemannian.euclideanPolarDiffeomorph (E := SmoothCollarAbsorption.E3) (n := 2)).isLocalDiffeomorphAt
     IC (𝓡 3) ∞ (x := p.val) (lt_trans zero_lt_one p.property.2.1)
   have hsrc : p.val.2 • p.val.1.val ∈ c.chart.source := by
     apply c.closedBall_subset_source
@@ -473,7 +511,7 @@ private theorem exists_radial_preimage {x : M}
     by_contra h
     exact hx1 ⟨v, mem_closedBall_zero_iff.mpr (not_lt.mp h), rfl⟩
   have hv0 : v ≠ 0 := norm_pos_iff.mp (lt_trans zero_lt_one hv1)
-  let e := Geometry.Riemannian.euclideanPolarDiffeomorph (E := E3) (n := 2)
+  let e := Geometry.Riemannian.euclideanPolarDiffeomorph (E := SmoothCollarAbsorption.E3) (n := 2)
   have he : (e.symm v).2 = ‖v‖ :=
     Geometry.Riemannian.euclideanPolarDiffeomorph_symm_snd hv0
   have hp : e.symm v ∈ stretchedCollarInterior := by
@@ -501,7 +539,7 @@ end DifferentialGeometry.Topology.SelfAttachment
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X] [T2Space X]
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace SmoothCollarAbsorption.E3 X] [T2Space X]
   {c d : BallChart 3 (𝓡 3) X}
   {hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2)}
   {a : Sphere (n := 3) ≃ₜ Sphere (n := 3)}
@@ -515,7 +553,7 @@ theorem coreToBand_eventually_eq_coreInteriorInclusion
         coreInteriorInclusion c d hcd a := by
   have hclosed (e : BallChart 3 (𝓡 3) X) :
       IsClosed (e.chart '' Metric.closedBall 0 (7 / 4)) :=
-    ((isCompact_closedBall (0 : E3) (7 / 4)).image_of_continuousOn
+    ((isCompact_closedBall (0 : SmoothCollarAbsorption.E3) (7 / 4)).image_of_continuousOn
       (e.chart.contMDiffOn_toFun.continuousOn.mono (fun y hy =>
         e.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hy)))).isClosed
   have he : ∀ᶠ y : coreInterior c d in 𝓝 x,
@@ -535,7 +573,7 @@ end DifferentialGeometry.Topology.SelfAttachment
 namespace DifferentialGeometry.Topology.SmoothSelfAttachment
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev SmoothCollarAbsorption.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {c d : OrientedBallChart M.toClosedOrientedManifold}
@@ -548,7 +586,7 @@ private theorem exists_coreInterior_exterior :
       x.val ∉ c.chart '' Metric.closedBall 0 (7 / 4) ∧
       x.val ∉ d.chart '' Metric.closedBall 0 (7 / 4) := by
   let z : SelfAttachment.Sphere (n := 3) := Classical.choice (ConnectedSumQuotient.nonempty_sphere_of_neZero (n := 3))
-  have hz : (2 : ℝ) • z.val ∈ Metric.closedBall (0 : E3) 2 := by
+  have hz : (2 : ℝ) • z.val ∈ Metric.closedBall (0 : SmoothCollarAbsorption.E3) 2 := by
     rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial z (by norm_num)]
   have hc : c.chart ((2 : ℝ) • z.val) ∉ c.chart '' Metric.closedBall 0 (7 / 4) := by
     rintro ⟨w, hw, heq⟩
@@ -636,7 +674,7 @@ private theorem coreToBand_preserves_orientation_of_isLocalDiffeomorph :
       ((s.core_localDiffeomorph x₀).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv := by
     apply LinearEquiv.ext
     intro v
-    exact congrArg (fun L : E3 →L[ℝ] E3 => L v) heq.mfderiv_eq
+    exact congrArg (fun L : SmoothCollarAbsorption.E3 →L[ℝ] SmoothCollarAbsorption.E3 => L v) heq.mfderiv_eq
   have hbase : Orientation.map (Fin 3) ((hf x₀).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       (M.orientation.orientation x₀.val) = s.orientation.orientation
         (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph

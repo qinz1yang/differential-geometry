@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
+
+@[expose] public section
 
 open Set Topology
 

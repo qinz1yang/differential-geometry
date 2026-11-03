@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.RingTheory.Noetherian.Orzech
-import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
-import DifferentialGeometry.Topology.Homology.Hurewicz
+module
+
+public import Mathlib.RingTheory.Noetherian.Orzech
+public import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+public import DifferentialGeometry.Topology.Homology.Hurewicz
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap
@@ -26,7 +29,7 @@ private noncomputable def circleSphereHomeomorph : Circle ≃ₜ S1 :=
     rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
       Complex.orthonormalBasisOneI.repr.norm_map]
 
-private noncomputable def solidTorusCircleHomotopyEquiv
+noncomputable def solidTorusCircleHomotopyEquiv
     {Y : Type u} [TopologicalSpace Y] {T : Set Y} (hT : IsTopologicalSolidTorus T) :
     T ≃ₕ S1 :=
   (Classical.choice hT).toHomotopyEquiv.trans

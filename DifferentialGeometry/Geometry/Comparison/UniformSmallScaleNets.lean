@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.EightFiniteDimensionalCovering
-import DifferentialGeometry.Topology.MetricSpace.RescaleNetBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightFiniteDimensionalCovering
+public import DifferentialGeometry.Topology.MetricSpace.RescaleNetBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

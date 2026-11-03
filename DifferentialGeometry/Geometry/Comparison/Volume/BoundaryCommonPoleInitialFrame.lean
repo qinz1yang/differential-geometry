@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPoleContinuity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPoleContinuity
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

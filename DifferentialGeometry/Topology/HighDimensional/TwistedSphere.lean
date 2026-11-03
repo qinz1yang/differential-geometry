@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.ClosedBall.AlexanderTrick
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.ClosedBall.AlexanderTrick
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.LinearAlgebra.FreeModule.Basic
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+
+@[expose] public section
 
 /-! # The actual singular simplices form a basis of the actual chain groups -/
 

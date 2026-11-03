@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

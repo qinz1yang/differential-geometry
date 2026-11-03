@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.Pullback
-import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricIntegral
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Pullback
+public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricIntegral
+
+@[expose] public section
 
 noncomputable section
 

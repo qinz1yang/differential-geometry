@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,11 +19,11 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
-private abbrev SphereModel := EuclideanSpace ℝ (Fin 2)
-private abbrev CylinderModel := SphereModel × ℝ
+abbrev CylinderCurvature.SphereModel := EuclideanSpace ℝ (Fin 2)
+abbrev CylinderCurvature.CylinderModel := CylinderCurvature.SphereModel × ℝ
 local notation "sphereMetric" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance cylinderCurvatureSphereDimension :
+local instance cylinderCurvatureSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem cylinder_centeredChartTangentEquiv
@@ -27,19 +31,19 @@ private theorem cylinder_centeredChartTangentEquiv
     centeredChartTangentEquiv (I := SpatialNeckCylinderModel) p v =
       (centeredChartTangentEquiv (I := 𝓡 2) p.1 v.1, v.2) := by
   exact (trivToE_self_apply (I := SpatialNeckCylinderModel) p v).symm.trans
-    ((cylinder_trivToE p p (mem_chart_source SphereModel p.1) v).trans
-      (congrArg (fun w : SphereModel => (w, v.2))
+    ((cylinder_trivToE p p (mem_chart_source CylinderCurvature.SphereModel p.1) v).trans
+      (congrArg (fun w : CylinderCurvature.SphereModel => (w, v.2))
         (trivToE_self_apply (I := 𝓡 2) p.1 v.1)))
 
 private theorem sphere_contraction_differentiableAt
-    (p : SpatialNeckSphere) (y : SphereModel)
-    (hy : y ∈ (extChartAt (𝓡 2) p).target) (v w : SphereModel) :
+    (p : SpatialNeckSphere) (y : CylinderCurvature.SphereModel)
+    (hy : y ∈ (extChartAt (𝓡 2) p).target) (v w : CylinderCurvature.SphereModel) :
     DifferentiableAt ℝ (chartChristoffelContraction sphereMetric p v w) y := by
   classical
   have hyint : y ∈ interior (extChartAt (𝓡 2) p).target := by
     rw [(isOpen_extChartAt_target (I := 𝓡 2) p).interior_eq]
     exact hy
-  have hd (i j k : Fin (Module.finrank ℝ SphereModel)) :
+  have hd (i j k : Fin (Module.finrank ℝ CylinderCurvature.SphereModel)) :
       DifferentiableAt ℝ (chartChristoffel sphereMetric p i j k) y :=
     ((chartChristoffel_contDiffOn_interior sphereMetric p i j k).contDiffAt
       (isOpen_interior.mem_nhds hyint)).differentiableAt (by simp)
@@ -51,14 +55,14 @@ private theorem sphere_contraction_differentiableAt
     ((hd i j k).mul_const (chartCoord i v)).mul_const (chartCoord j w)
 
 theorem shrinkingCylinder_contraction_fderiv
-    (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder) (y : CylinderModel)
-    (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) (v w u : CylinderModel) :
+    (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder) (y : CylinderCurvature.CylinderModel)
+    (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) (v w u : CylinderCurvature.CylinderModel) :
     fderiv ℝ (chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p v w) y u =
       (fderiv ℝ (chartChristoffelContraction sphereMetric p.1 v.1 w.1) y.1 u.1, 0) := by
   have hyprod := hy
   rw [extChartAt_prod] at hyprod
   have hlocal : chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p v w =ᶠ[𝓝 y]
-      (fun z : CylinderModel => (chartChristoffelContraction sphereMetric p.1 v.1 w.1 z.1, (0 : ℝ))) := by
+      (fun z : CylinderCurvature.CylinderModel => (chartChristoffelContraction sphereMetric p.1 v.1 w.1 z.1, (0 : ℝ))) := by
     filter_upwards [(isOpen_extChartAt_target (I := SpatialNeckCylinderModel) p).mem_nhds hy]
       with z hz
     exact shrinkingCylinder_chartChristoffelContraction s hs p z hz v w
@@ -90,8 +94,8 @@ private theorem native_curvature_expression
       (centeredChartTangentEquiv (I := I) p Z)
 
 private theorem cylinder_curvature_expression
-    (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder) (y : CylinderModel)
-    (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) (v w u : CylinderModel) :
+    (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder) (y : CylinderCurvature.CylinderModel)
+    (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) (v w u : CylinderCurvature.CylinderModel) :
     curvatureExpression (chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p)
         y v w u =
       (curvatureExpression (chartChristoffelContraction sphereMetric p.1) y.1 v.1 w.1 u.1, 0) := by
@@ -114,12 +118,12 @@ theorem shrinkingCylinder_chartRiemannCLM
   have hc := native_curvature_expression (scalarOneShrinkingCylinderMetric s hs) p X Y Z
   have hS := native_curvature_expression sphereMetric p.1 X.1 Y.1 Z.1
   have hYZ : ((centeredChartTangentEquiv (I := SpatialNeckCylinderModel) p Y,
-      centeredChartTangentEquiv (I := SpatialNeckCylinderModel) p Z) : CylinderModel × CylinderModel) =
+      centeredChartTangentEquiv (I := SpatialNeckCylinderModel) p Z) : CylinderCurvature.CylinderModel × CylinderCurvature.CylinderModel) =
       ((centeredChartTangentEquiv (I := 𝓡 2) p.1 Y.1, Y.2),
         (centeredChartTangentEquiv (I := 𝓡 2) p.1 Z.1, Z.2)) :=
     Prod.ext (cylinder_centeredChartTangentEquiv p Y) (cylinder_centeredChartTangentEquiv p Z)
   have hcoords := congrArg₂
-    (fun v : CylinderModel => fun wu : CylinderModel × CylinderModel =>
+    (fun v : CylinderCurvature.CylinderModel => fun wu : CylinderCurvature.CylinderModel × CylinderCurvature.CylinderModel =>
       curvatureExpression (chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p)
         y v wu.1 wu.2)
     (cylinder_centeredChartTangentEquiv p X)
@@ -129,14 +133,14 @@ theorem shrinkingCylinder_chartRiemannCLM
     (centeredChartTangentEquiv (I := 𝓡 2) p.1 Y.1, Y.2)
     (centeredChartTangentEquiv (I := 𝓡 2) p.1 Z.1, Z.2)
   have htime := congrArg
-    (fun z : SphereModel =>
+    (fun z : CylinderCurvature.SphereModel =>
       (curvatureExpression (chartChristoffelContraction sphereMetric p.1) z
         (centeredChartTangentEquiv (I := 𝓡 2) p.1 X.1)
         (centeredChartTangentEquiv (I := 𝓡 2) p.1 Y.1)
         (centeredChartTangentEquiv (I := 𝓡 2) p.1 Z.1), (0 : ℝ))) hyfst
   exact (centeredChartTangentEquiv (I := SpatialNeckCylinderModel) p).injective
     (hc.trans (hcoords.trans (hmodel.trans (htime.trans
-      ((congrArg (fun v : SphereModel => (v, (0 : ℝ))) hS.symm).trans
+      ((congrArg (fun v : CylinderCurvature.SphereModel => (v, (0 : ℝ))) hS.symm).trans
         (cylinder_centeredChartTangentEquiv p
           (chartRiemannCLM sphereMetric p.1 X.1 Y.1 Z.1, 0)).symm)))))
 

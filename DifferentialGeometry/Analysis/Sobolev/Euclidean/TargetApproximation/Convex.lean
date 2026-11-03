@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Integration.Convolution.ConvexRange
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
-import DifferentialGeometry.Analysis.Integration.Lp.Compact
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Integration.Convolution.ConvexRange
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+public import DifferentialGeometry.Analysis.Integration.Lp.Compact
+public import DifferentialGeometry.Analysis.Integration.PlaneScaling
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+
+@[expose] public section
 
 section
 

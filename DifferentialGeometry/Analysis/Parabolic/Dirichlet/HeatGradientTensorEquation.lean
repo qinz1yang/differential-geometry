@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffMetricEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientEquation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffMetricEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientEquation
+
+@[expose] public section
 
 noncomputable section
 

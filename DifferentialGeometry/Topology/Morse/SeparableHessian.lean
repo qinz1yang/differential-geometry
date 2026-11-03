@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+module
+
+public import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+
+@[expose] public section
 
 set_option autoImplicit false
 

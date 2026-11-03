@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,8 +20,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private eq_of_mem_Ioo_of_mem_Icc exists_mem_Ioo_not_mem_range exists_stage_nhds exists_transfer_family IsHistoryLGeodesicPrefix HasPrefixFamily isHistoryLGeodesicPrefix_congr hasPrefixFamily_step lo_le_of_lt_b from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private exists_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (eq_of_mem_Ioo_of_mem_Icc exists_mem_Ioo_not_mem_range exists_stage_nhds exists_transfer_family IsHistoryLGeodesicPrefix HasPrefixFamily isHistoryLGeodesicPrefix_congr hasPrefixFamily_step lo_le_of_lt_b)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_mem_stageDomain)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
 
 universe u

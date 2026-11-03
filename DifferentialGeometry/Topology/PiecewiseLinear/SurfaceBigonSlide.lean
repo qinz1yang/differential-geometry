@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
+public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+
+@[expose] public section
 
 open Set
 

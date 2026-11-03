@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
-import DifferentialGeometry.Topology.Homology.LiftedSphereFunctional
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+public import DifferentialGeometry.Topology.Homology.LiftedSphereFunctional
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontierInstances
+
+@[expose] public section
 
 noncomputable section
 

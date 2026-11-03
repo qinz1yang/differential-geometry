@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+
+@[expose] public section
 
 noncomputable section
 

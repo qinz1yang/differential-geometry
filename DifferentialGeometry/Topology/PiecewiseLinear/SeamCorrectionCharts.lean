@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingRibbonAnnuli
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingRibbonAnnuli
+
+@[expose] public section
 
 open Set
 

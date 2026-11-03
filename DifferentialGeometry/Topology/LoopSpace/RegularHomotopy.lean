@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
-import DifferentialGeometry.Topology.LoopSpace.Regular
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+public import DifferentialGeometry.Topology.LoopSpace.Regular
+
+@[expose] public section
 
 noncomputable section
 

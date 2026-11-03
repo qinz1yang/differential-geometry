@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
-import DifferentialGeometry.Topology.Compactness.Separation
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
-import DifferentialGeometry.Analysis.ODE.Uniqueness
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+public import DifferentialGeometry.Topology.Compactness.Separation
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
+public import DifferentialGeometry.Analysis.ODE.Uniqueness
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

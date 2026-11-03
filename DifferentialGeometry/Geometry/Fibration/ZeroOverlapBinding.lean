@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.OverlapBinding
-import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
-import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
+module
+
+public import DifferentialGeometry.Geometry.Fibration.OverlapBinding
+public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
+public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

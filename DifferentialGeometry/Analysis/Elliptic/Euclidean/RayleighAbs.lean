@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.PositivePart
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.PositivePart
+
+@[expose] public section
 
 set_option autoImplicit false
 

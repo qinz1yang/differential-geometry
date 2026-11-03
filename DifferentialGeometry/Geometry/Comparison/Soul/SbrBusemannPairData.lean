@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

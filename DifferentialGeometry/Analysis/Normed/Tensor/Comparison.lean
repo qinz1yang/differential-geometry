@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

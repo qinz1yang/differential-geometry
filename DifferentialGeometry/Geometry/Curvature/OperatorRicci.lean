@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalOperator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConformalOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +16,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless] [BoundarylessManifold I M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance OperatorRicci.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem ricci_eq_sum_rm (g : SmoothRiemannianMetric I M) (x : M)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt g x B)

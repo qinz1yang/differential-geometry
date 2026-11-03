@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+
+@[expose] public section
 
 noncomputable section
 

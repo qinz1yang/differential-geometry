@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Int.GCD
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

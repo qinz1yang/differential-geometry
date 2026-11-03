@@ -1,4 +1,16 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InteriorPatchTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InteriorPatchTransport
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +30,7 @@ variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i).model⟯
     (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i).Carrier)
 
-private def componentPatchInclusion (d : D.Carrier) :
+def componentPatchInclusion (d : D.Carrier) :
     PartialDiffeomorph D.model T.cutCarrier.model D.Carrier T.cutCarrier.Carrier ∞ :=
   e.toPartialDiffeomorph.trans (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
     T.cutCarrier.model (T.components.piece i) ⟨e d⟩)
@@ -39,11 +51,11 @@ variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (p : PartialDiffeomorph I D.model X D.Carrier ∞)
   (x : X) (hx : x ∈ p.source) (hI : p.target ⊆ D.interior)
 
-private def componentInteriorPatch :
+def componentInteriorPatch :
     PartialDiffeomorph I T.cutCarrier.model X T.cutCarrier.Carrier ∞ :=
   p.trans (T.componentPatchInclusion i D e (p x))
 
-private theorem componentInteriorPatch_source :
+theorem componentInteriorPatch_source :
     (T.componentInteriorPatch i D e I p x).source = p.source := by
   ext y
   change (y ∈ p.source ∧ p y ∈ (T.componentPatchInclusion i D e (p x)).source) ↔ _
@@ -51,7 +63,7 @@ private theorem componentInteriorPatch_source :
   simp
 
 include hI in
-private theorem componentInteriorPatch_interior :
+theorem componentInteriorPatch_interior :
     (T.componentInteriorPatch i D e I p x).target ⊆ T.cutCarrier.interior := by
   intro y hy
   let r := T.componentPatchInclusion i D e (p x)

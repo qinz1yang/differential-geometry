@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.CubeBoundaryFaceChain
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeBoundaryFaceChain
+public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+
+@[expose] public section
 
 noncomputable section
 

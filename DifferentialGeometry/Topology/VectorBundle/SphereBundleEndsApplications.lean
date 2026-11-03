@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

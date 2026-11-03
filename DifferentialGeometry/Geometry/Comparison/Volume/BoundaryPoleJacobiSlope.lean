@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

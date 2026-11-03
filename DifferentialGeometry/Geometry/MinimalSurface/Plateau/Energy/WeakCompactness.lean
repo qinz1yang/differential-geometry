@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.EmbeddedLimit
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
+public import DifferentialGeometry.Analysis.Integration.Measure.EmbeddedLimit
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Analysis.Asymptotics.ExponentialDistortion
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialDistortion
+
+@[expose] public section
 
 open Filter MeasureTheory
 open scoped Topology

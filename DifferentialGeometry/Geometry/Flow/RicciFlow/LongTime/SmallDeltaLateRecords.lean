@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTube
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

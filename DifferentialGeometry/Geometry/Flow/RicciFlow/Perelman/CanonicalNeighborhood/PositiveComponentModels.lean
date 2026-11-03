@@ -1,8 +1,36 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -91,7 +119,7 @@ open DifferentialGeometry (RealProjectiveThreeSpace)
 
 universe u
 
-private instance roundSphereFourFact :
+instance PositiveComponentModels.roundSphereFourFact :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -138,7 +166,8 @@ theorem hasPositiveSecLowerBound_roundMetricSphereThree :
 noncomputable def positiveComponentOfDiffeomorphSphereThree
     (e : Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞) :
     PositiveComponent (M := M) Set.univ :=
-  PositiveComponent.sphere e.toPartialDiffeomorph rfl rfl
+  PositiveComponent.sphere e.toPartialDiffeomorph
+    (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
 noncomputable def realProjectiveThreePresentation :
     ProjectivePresentation RealProjectiveThreeSpace :=
@@ -147,21 +176,25 @@ noncomputable def realProjectiveThreePresentation :
     smooth := D.contMDiff
     onto := realProjectiveSpaceQuotientMap_surjective
     fibers := fun a b => realProjectiveSpaceQuotientMap_eq_iff (x := a) (y := b)
-    local_diffeo := fun a => (D.mfderivToContinuousLinearEquiv (by simp) a).bijective }
+    local_diffeo := fun a => by
+      rw [← D.mfderivToContinuousLinearEquiv_coe (by simp) a]
+      exact (D.mfderivToContinuousLinearEquiv (by simp) a).bijective }
 
 noncomputable def positiveComponentOfDiffeomorphProjective
     (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z]
     [T2Space Z] [CompactSpace Z] (P : ProjectivePresentation Z)
     (e : Diffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞) :
     PositiveComponent (M := M) Set.univ :=
-  PositiveComponent.projective Z P e.toPartialDiffeomorph rfl rfl
+  PositiveComponent.projective Z P e.toPartialDiffeomorph
+    (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
 noncomputable def positiveComponentOfRoundSphereQuotient
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
     (e : Diffeomorph (𝓡 3) ThreeSpaceModel D.Q M ∞) :
     PositiveComponent (M := M) Set.univ :=
   PositiveComponent.sphere
-    ((D.sphereDiffeomorphOfSubsingletonDeckGroup).trans e).toPartialDiffeomorph rfl rfl
+    ((D.sphereDiffeomorphOfSubsingletonDeckGroup).trans e).toPartialDiffeomorph
+      (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
 theorem nonempty_positiveComponent_sphereThree :
     Nonempty (PositiveComponent (M := Sphere 3) Set.univ) :=

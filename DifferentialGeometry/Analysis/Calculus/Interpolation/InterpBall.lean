@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpIter
-import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpIter
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

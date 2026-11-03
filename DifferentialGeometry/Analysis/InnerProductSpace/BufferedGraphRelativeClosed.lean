@@ -1,5 +1,9 @@
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

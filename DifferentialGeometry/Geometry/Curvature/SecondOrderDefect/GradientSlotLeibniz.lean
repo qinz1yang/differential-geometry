@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameCurvatureCore
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameCurvatureCore
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

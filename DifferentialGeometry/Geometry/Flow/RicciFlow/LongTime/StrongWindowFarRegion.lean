@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,15 +18,15 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0S
 open DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StrongWindowFarRegion.E3 := EuclideanSpace ℝ (Fin 3)
 
-private local instance s16j_sphereDim : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance s16j_sphereDim : Fact (Module.finrank ℝ StrongWindowFarRegion.E3 = 2 + 1) := ⟨by simp⟩
 
 private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b < 1) :
-    metricTensorField (shrinkingCylinderMetric (E := E3) a) -
-        metricTensorField (shrinkingCylinderMetric (E := E3) b) =
-      (2 * (b - a)) • (metricTensorField (shrinkingCylinderMetric (E := E3) 0) -
-        metricTensorField (shrinkingCylinderMetric (E := E3) (1 / 2))) := by
+    metricTensorField (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) a) -
+        metricTensorField (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) b) =
+      (2 * (b - a)) • (metricTensorField (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) 0) -
+        metricTensorField (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) (1 / 2))) := by
   ext x v
   simp only [ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply, Pi.smul_apply]
   rw [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, Tensor0SSpace.sub_apply,
@@ -90,7 +93,7 @@ theorem StandardSolution.exists_far_radial_cylinder_close
     exists_standard_cylinder_metric_subsequence_at_tendsto_time hτ hτ1 (S ∘ φ) (x ∘ φ)
       (t ∘ φ) htime hlim hescape
   have hs1 : s < 1 := lt_of_le_of_lt hsI.2 hΘ
-  let cs := shrinkingCylinderMetric (E := E3) s
+  let cs := shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) s
   have hconv' := hconv.change_reference cs
   let K : Set SpatialNeckCylinder := (univ : Set SpatialNeckSphere) ×ˢ Icc (-L) L
   let K' : Set SpatialNeckCylinder := (univ : Set SpatialNeckSphere) ×ˢ Icc (-(L + 1)) (L + 1)
@@ -103,8 +106,8 @@ theorem StandardSolution.exists_far_radial_cylinder_close
   obtain ⟨δ, hδ, hδ1, hδdim, hδbud⟩ :=
     exists_metric_reference_change_delta (E := EuclideanSpace ℝ (Fin 2) × ℝ) p (half_pos hη)
   obtain ⟨n0, hn0⟩ := hconv' K' hK' p δ hδ
-  obtain ⟨B, hB, hBb⟩ := metricDerivNorm_bddOn hK' p (shrinkingCylinderMetric (E := E3) 0)
-    (shrinkingCylinderMetric (E := E3) (1 / 2)) cs
+  obtain ⟨B, hB, hBb⟩ := metricDerivNorm_bddOn hK' p (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) 0)
+    (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) (1 / 2)) cs
   have htend : Tendsto (fun n => t (φ (ψ n))) atTop (𝓝 s) := hlim.comp hψ.tendsto_atTop
   obtain ⟨n1, hn1⟩ := eventually_atTop.mp
     ((Metric.tendsto_nhds.mp htend) (δ / (2 * (B + 1))) (by positivity))
@@ -120,25 +123,25 @@ theorem StandardSolution.exists_far_radial_cylinder_close
     have := hn1 n ((le_max_left _ _).trans (le_max_right _ _))
     rwa [Real.dist_eq] at this
   have hInf : ∀ y ∈ u, ∀ j, j ≤ p →
-      metricDerivNorm j (shrinkingCylinderMetric (E := E3) (t m)) cs cs y ≤ δ := by
+      metricDerivNorm j (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) (t m)) cs cs y ≤ δ := by
     intro y hy j hj
     rw [metricDerivNorm_shrinkingCylinder_slices j htm hs1]
     have h2 : |2 * (s - t m)| = 2 * |t m - s| := by
       rw [abs_mul, abs_of_pos two_pos, abs_sub_comm]
     have hb := hBb j hj y (huK' hy)
-    have hn : 0 ≤ metricDerivNorm j (shrinkingCylinderMetric (E := E3) 0)
-        (shrinkingCylinderMetric (E := E3) (1 / 2)) cs y := Real.sqrt_nonneg _
+    have hn : 0 ≤ metricDerivNorm j (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) 0)
+        (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) (1 / 2)) cs y := Real.sqrt_nonneg _
     have hfrac : δ / (2 * (B + 1)) * (2 * B) ≤ δ := by
       rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
       nlinarith
     rw [h2]
-    calc 2 * |t m - s| * metricDerivNorm j (shrinkingCylinderMetric (E := E3) 0)
-          (shrinkingCylinderMetric (E := E3) (1 / 2)) cs y
+    calc 2 * |t m - s| * metricDerivNorm j (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) 0)
+          (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) (1 / 2)) cs y
         ≤ 2 * (δ / (2 * (B + 1))) * B :=
           mul_le_mul (by linarith) hb hn (by positivity)
       _ ≤ δ := by linarith
   have hfin := metric_deriv_norm_reference_change_le hu (G n)
-    (shrinkingCylinderMetric (E := E3) (t m)) cs p hδ.le hδ1.le hδdim hδbud hA hInf z
+    (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) (t m)) cs p hδ.le hδ1.le hδdim hδbud hA hInf z
     (hKu hz) q hq
   linarith
 

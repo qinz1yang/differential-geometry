@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev BoundaryAttachmentCollarExtension.E3 := EuclideanSpace ℝ (Fin 3)
 
 def boundaryAttachmentDiscrepancy (a a' : BoundaryAttachment) :
     Diffeomorph (𝓡 2) (𝓡 2) BoundaryAttachmentSphere BoundaryAttachmentSphere ∞ :=
@@ -111,20 +115,20 @@ def SphereCollarExtension (N : ConnectedClosedOrientedManifold.{u} 3)
     SphereDiffeomorphIsotopicToIdentity f →
     ∃ Ψ : N.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ N.Carrier,
       Ψ.preservesOrientation N.orientation N.orientation ∧
-      Ψ '' (d.toBallChart.chart '' Metric.ball (0 : E3) 1) =
-        d.toBallChart.chart '' Metric.ball (0 : E3) 1 ∧
+      Ψ '' (d.toBallChart.chart '' Metric.ball (0 : BoundaryAttachmentCollarExtension.E3) 1) =
+        d.toBallChart.chart '' Metric.ball (0 : BoundaryAttachmentCollarExtension.E3) 1 ∧
       ∀ z : BoundaryAttachmentSphere,
-        Ψ (d.toBallChart.chart (z : E3)) =
-          d.toBallChart.chart ((f z : BoundaryAttachmentSphere) : E3)
+        Ψ (d.toBallChart.chart (z : BoundaryAttachmentCollarExtension.E3)) =
+          d.toBallChart.chart ((f z : BoundaryAttachmentSphere) : BoundaryAttachmentCollarExtension.E3)
 
 def BoundaryAttachmentCollarExtension (N : ConnectedClosedOrientedManifold.{u} 3)
     (d : OrientedBallChart N.toClosedOrientedManifold) (a a' : BoundaryAttachment) : Prop :=
   ∃ Ψ : N.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ N.Carrier,
     Ψ.preservesOrientation N.orientation N.orientation ∧
-    Ψ '' (d.toBallChart.chart '' Metric.ball (0 : E3) 1) =
-      d.toBallChart.chart '' Metric.ball (0 : E3) 1 ∧
+    Ψ '' (d.toBallChart.chart '' Metric.ball (0 : BoundaryAttachmentCollarExtension.E3) 1) =
+      d.toBallChart.chart '' Metric.ball (0 : BoundaryAttachmentCollarExtension.E3) 1 ∧
     ∀ z : BoundaryAttachmentSphere,
-      Ψ (d.toBallChart.chart (a.1 z : E3)) = d.toBallChart.chart (a'.1 z : E3)
+      Ψ (d.toBallChart.chart (a.1 z : BoundaryAttachmentCollarExtension.E3)) = d.toBallChart.chart (a'.1 z : BoundaryAttachmentCollarExtension.E3)
 
 theorem boundaryAttachmentCollarExtension_of_sphereCollarExtension
     {N : ConnectedClosedOrientedManifold.{u} 3}

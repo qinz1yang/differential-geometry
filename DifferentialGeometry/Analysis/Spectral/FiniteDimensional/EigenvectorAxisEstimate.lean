@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
+
+@[expose] public section
 
 noncomputable section
 open Set Metric

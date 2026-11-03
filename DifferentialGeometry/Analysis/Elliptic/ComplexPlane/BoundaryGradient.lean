@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryGrowth
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
+module
+
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryGrowth
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
+
+@[expose] public section
 
 open Set
 open scoped NNReal

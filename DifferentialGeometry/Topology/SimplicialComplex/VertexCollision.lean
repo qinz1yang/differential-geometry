@@ -1,7 +1,10 @@
-import Mathlib.Data.Finset.Powerset
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+module
+
+public import Mathlib.Data.Finset.Powerset
+public import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+
+@[expose] public section
 
 open Set Finset
 

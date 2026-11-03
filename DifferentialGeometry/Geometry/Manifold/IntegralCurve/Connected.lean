@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+
+@[expose] public section
 
 noncomputable section
 

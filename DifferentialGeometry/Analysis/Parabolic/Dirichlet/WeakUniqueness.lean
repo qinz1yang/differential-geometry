@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeightedEnergy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeightedEnergy
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev WeakUniqueness.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -30,26 +34,26 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem IsWeakEvolutionSolution.eq_zero
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakUniqueness.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := WeakUniqueness.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := WeakUniqueness.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮WeakUniqueness.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakUniqueness.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakUniqueness.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := WeakUniqueness.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := WeakUniqueness.I_half n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u) (hf₀ : f₀ = 0) : u = 0 := by
@@ -78,26 +82,26 @@ theorem IsWeakEvolutionSolution.eq_zero
   rw [map_zero, ← hUt, hUzero t ht]
 
 theorem IsWeakEvolutionSolution.unique
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakUniqueness.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := WeakUniqueness.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := WeakUniqueness.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮WeakUniqueness.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakUniqueness.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakUniqueness.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := WeakUniqueness.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := WeakUniqueness.I_half n) (M := M) q)}
     {u v : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)

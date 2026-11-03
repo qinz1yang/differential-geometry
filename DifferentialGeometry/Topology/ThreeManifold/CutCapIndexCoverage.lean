@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
+
+@[expose] public section
 
 noncomputable section
 

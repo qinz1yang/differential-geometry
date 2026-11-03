@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,13 +1,17 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Order
-import Mathlib.Tactic.IntervalCases
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalTraceEnds
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Order
+public import Mathlib.Tactic.IntervalCases
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalTraceEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

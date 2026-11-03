@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

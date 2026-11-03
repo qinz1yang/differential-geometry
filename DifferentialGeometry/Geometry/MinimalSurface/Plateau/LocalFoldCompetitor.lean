@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldShortening
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldShortening
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

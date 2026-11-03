@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Fiber
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Fiber
+
+@[expose] public section
 
 set_option autoImplicit false
 

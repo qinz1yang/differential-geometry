@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.Calculus.SmoothMax
+
+@[expose] public section
 
 open Set
 open scoped ContDiff

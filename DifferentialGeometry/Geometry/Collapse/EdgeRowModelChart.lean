@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
+public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

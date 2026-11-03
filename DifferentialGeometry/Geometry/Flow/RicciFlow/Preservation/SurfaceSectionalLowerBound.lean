@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarMinimum
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarMinimum
+
+@[expose] public section
 
 set_option autoImplicit false
 

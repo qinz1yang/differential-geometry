@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineSubdivision
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineSubdivision
+
+@[expose] public section
 
 /-! # The actual barycenter diameter estimate used by subdivision -/
 

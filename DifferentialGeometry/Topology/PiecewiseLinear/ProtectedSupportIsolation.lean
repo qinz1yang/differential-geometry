@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+
+@[expose] public section
 
 open Set Topology
 

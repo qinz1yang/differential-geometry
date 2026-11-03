@@ -1,6 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

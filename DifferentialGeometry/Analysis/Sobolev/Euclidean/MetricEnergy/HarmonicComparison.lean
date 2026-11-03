@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.CoordinateBox
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
+module
+
+public import DifferentialGeometry.Analysis.Convex.CoordinateBox
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
+
+@[expose] public section
 
 section
 

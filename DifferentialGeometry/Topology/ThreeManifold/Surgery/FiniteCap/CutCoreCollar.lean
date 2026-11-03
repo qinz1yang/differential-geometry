@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -6,8 +10,8 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev CutCoreCollar.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CutCoreCollar.S2 := Metric.sphere (0 : CutCoreCollar.E3) 1
 variable {ι M : Type*} {precision : ι → ℝ}
 
 theorem cutCore_chart_iff (f : ∀ i : ι, bufferedCylinder (precision i) → M)
@@ -32,10 +36,10 @@ def cuttingCollarWidth (δ : ℝ) : ℝ := δ⁻¹ / 2
 theorem cuttingCollarWidth_pos {δ : ℝ} (hδ : 0 < δ) : 0 < cuttingCollarWidth δ :=
   half_pos (inv_pos.mpr hδ)
 
-private def collarRaw {δ : ℝ} (b : Bool) (q : S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)) : S2 × ℝ :=
+def collarRaw {δ : ℝ} (b : Bool) (q : CutCoreCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)) : CutCoreCollar.S2 × ℝ :=
   (q.1, cuttingSign b + cuttingSign b * q.2.val)
-private theorem collarRaw_mem {δ : ℝ} (hδ : 0 < δ) (b : Bool)
-    (q : S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)) : collarRaw b q ∈ bufferedCylinder δ := by
+theorem collarRaw_mem {δ : ℝ} (hδ : 0 < δ) (b : Bool)
+    (q : CutCoreCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)) : collarRaw b q ∈ bufferedCylinder δ := by
   have hd := inv_pos.mpr hδ
   have ht := q.2.property
   change 0 ≤ q.2.val ∧ q.2.val < δ⁻¹ / 2 at ht
@@ -44,17 +48,17 @@ private theorem collarRaw_mem {δ : ℝ} (hδ : 0 < δ) (b : Bool)
   cases b <;> norm_num [cuttingSign] <;> constructor <;> linarith [ht.1, ht.2]
 
 def cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
-    S2 × Ico (0 : ℝ) (cuttingCollarWidth δ) → bufferedCylinder δ :=
+    CutCoreCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ) → bufferedCylinder δ :=
   fun q => ⟨collarRaw b q, collarRaw_mem hδ b q⟩
 
 theorem cuttingCollarCylinderMap_val {δ : ℝ} (hδ : 0 < δ) (b : Bool)
-    (q : S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)) :
+    (q : CutCoreCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)) :
     (cuttingCollarCylinderMap hδ b q).val = (q.1, cuttingSign b + cuttingSign b * q.2.val) := rfl
 
 theorem cuttingCollar_mem_cutCore (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M) (hf : ∀ i, Injective (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    (b : ι × Bool) (q : S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :
+    (b : ι × Bool) (q : CutCoreCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :
     f b.1 (cuttingCollarCylinderMap (hδ b.1) b.2 q) ∈ cutCore f := by
   rw [cutCore_chart_iff f hf hdisj]
   change cuttingSign b.2 + cuttingSign b.2 * q.2.val ≤ -1 ∨
@@ -72,13 +76,13 @@ theorem cuttingCollar_mem_cutCore (hδ : ∀ i, 0 < precision i)
 def cuttingCollarMap (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M) (hf : ∀ i, Injective (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))) (b : ι × Bool) :
-    S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)) → cutCore f :=
+    CutCoreCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)) → cutCore f :=
   fun q => ⟨f b.1 (cuttingCollarCylinderMap (hδ b.1) b.2 q), cuttingCollar_mem_cutCore hδ f hf hdisj b q⟩
 
 theorem cuttingCollarMap_zero (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M) (hf : ∀ i, Injective (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-    (b : ι × Bool) (y : S2) :
+    (b : ι × Bool) (y : CutCoreCollar.S2) :
     cuttingCollarMap hδ f hf hdisj b (y, ⟨0, ⟨le_rfl, cuttingCollarWidth_pos (hδ b.1)⟩⟩) =
       cuttingSphereAttachment hδ f hf hdisj ⟨b, y⟩ := by
   apply Subtype.ext
@@ -86,15 +90,15 @@ theorem cuttingCollarMap_zero (hδ : ∀ i, 0 < precision i)
   apply Subtype.ext
   exact Prod.ext rfl (by simp [collarRaw, cuttingCollarCylinderMap])
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ CutCoreCollar.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem isEmbedding_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
     _root_.Topology.IsEmbedding (cuttingCollarCylinderMap hδ b) := by
   have hv : _root_.Topology.IsEmbedding
-      (fun q : S2 × Ico (0 : ℝ) (cuttingCollarWidth δ) => (q.1, q.2.val)) :=
+      (fun q : CutCoreCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ) => (q.1, q.2.val)) :=
     _root_.Topology.IsEmbedding.id.prodMap _root_.Topology.IsEmbedding.subtypeVal
   have hr : _root_.Topology.IsEmbedding (collarRaw (δ := δ) b) :=
-    (cylinderAxialDiffeomorph (I := 𝓡 2) (M := S2) (cuttingSign b) (cuttingSign b)
+    (cylinderAxialDiffeomorph (I := 𝓡 2) (M := CutCoreCollar.S2) (cuttingSign b) (cuttingSign b)
       (cuttingSign_sq b)).toHomeomorph.isEmbedding.comp hv
   exact hr.codRestrict (bufferedCylinder δ) (collarRaw_mem hδ b)
 
@@ -143,7 +147,7 @@ theorem range_cuttingCollarMap (hδ : ∀ i, 0 < precision i)
     have ht : 0 ≤ cuttingSign b.2 * q.val.2 - 1 := by
       cases hb : b.2 <;> norm_num [cuttingSign, hb] at hband ⊢
       all_goals rcases hcore with hcore | hcore <;> linarith
-    let r : S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)) :=
+    let r : CutCoreCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)) :=
       (q.val.1, ⟨cuttingSign b.2 * q.val.2 - 1, ⟨ht, by linarith [hband.2]⟩⟩)
     refine ⟨r, ?_⟩
     apply Subtype.ext

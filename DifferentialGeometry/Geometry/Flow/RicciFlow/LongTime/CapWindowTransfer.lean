@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierFromWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBallInWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierFromWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBallInWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

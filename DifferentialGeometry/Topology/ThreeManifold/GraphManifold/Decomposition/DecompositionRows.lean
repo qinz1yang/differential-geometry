@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+
+@[expose] public section
 
 set_option autoImplicit false
 

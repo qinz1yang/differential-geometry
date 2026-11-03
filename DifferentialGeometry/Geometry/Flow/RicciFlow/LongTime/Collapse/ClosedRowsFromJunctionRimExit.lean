@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
-import DifferentialGeometry.Geometry.Collapse.ClosedStageExits
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
-import DifferentialGeometry.Geometry.Collapse.ClosedCutTransport
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsAtGoodCut
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromExits
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsFromRemainingExits
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromExits
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsFromRemainingExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

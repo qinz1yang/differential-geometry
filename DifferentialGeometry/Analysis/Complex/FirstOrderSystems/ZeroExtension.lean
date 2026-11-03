@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Group.Indicator
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Group.Indicator
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

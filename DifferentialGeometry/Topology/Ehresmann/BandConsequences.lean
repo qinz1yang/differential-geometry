@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.Basic
-import DifferentialGeometry.Topology.Ehresmann.RegularBand
-import DifferentialGeometry.Topology.Ehresmann.RegularFiber
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.Ehresmann.RegularBand
+public import DifferentialGeometry.Topology.Ehresmann.RegularFiber
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

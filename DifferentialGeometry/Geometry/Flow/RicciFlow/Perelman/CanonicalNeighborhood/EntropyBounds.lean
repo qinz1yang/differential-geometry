@@ -1,10 +1,13 @@
-import Mathlib.Data.EReal.Basic
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
+module
+
+public import Mathlib.Data.EReal.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
+public import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarNoncollapse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -199,7 +202,7 @@ theorem mu_sobolev_relaxation [I.Boundaryless]
 
 section MuMonotoneBridge
 
-private local instance instMeasurableSpaceBridge : MeasurableSpace M := borel M
+local instance EntropyBounds.instMeasurableSpaceBridge : MeasurableSpace M := borel M
 private local instance instBorelSpaceBridge : BorelSpace M := ⟨rfl⟩
 
 theorem entropyValue_eq_wFunctional [I.Boundaryless]

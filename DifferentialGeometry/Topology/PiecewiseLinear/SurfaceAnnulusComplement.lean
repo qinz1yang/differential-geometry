@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.BicollarComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusEuler
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
+module
+
+public import DifferentialGeometry.Topology.Connected.BicollarComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusEuler
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
+
+@[expose] public section
 
 open Set Topology
 

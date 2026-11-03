@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.VectorBundle
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.GraphManifold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
+module
+
+public import DifferentialGeometry.Geometry.Collapse.GraphManifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

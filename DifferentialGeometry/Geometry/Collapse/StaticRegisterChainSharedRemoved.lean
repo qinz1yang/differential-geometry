@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageSharedRemoved
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageSharedRemoved
+
+@[expose] public section
 
 set_option autoImplicit false
 

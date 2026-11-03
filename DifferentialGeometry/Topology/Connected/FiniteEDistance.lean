@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.EMetricSpace.CompactImage
+module
+
+public import DifferentialGeometry.Topology.EMetricSpace.CompactImage
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

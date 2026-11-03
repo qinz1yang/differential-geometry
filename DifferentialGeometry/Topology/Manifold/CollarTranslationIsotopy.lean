@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Topology.Diffeomorph.Translation
-import DifferentialGeometry.Topology.FirstExit
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Topology.Diffeomorph.Translation
+public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

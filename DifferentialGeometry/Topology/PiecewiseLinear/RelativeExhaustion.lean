@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativePieceNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativePieceNeighborhood
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold

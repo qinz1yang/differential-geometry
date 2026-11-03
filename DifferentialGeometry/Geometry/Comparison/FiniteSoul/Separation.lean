@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

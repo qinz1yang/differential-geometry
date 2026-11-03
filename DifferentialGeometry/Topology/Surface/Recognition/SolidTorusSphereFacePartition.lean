@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionSphereAndTorus
-import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionSphereAndTorus
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
+
+@[expose] public section
 
 set_option autoImplicit false
 

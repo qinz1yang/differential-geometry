@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
-import DifferentialGeometry.Topology.Manifold.FamilyIsotopyBasic
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyBasic
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

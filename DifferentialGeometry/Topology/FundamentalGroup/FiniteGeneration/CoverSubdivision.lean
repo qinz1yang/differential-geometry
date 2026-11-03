@@ -1,12 +1,16 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import Mathlib.Topology.Homotopy.LocallyContractible
-import DifferentialGeometry.Topology.VanKampen.CoveredPath
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.Topology.Homotopy.LocallyContractible
+public import DifferentialGeometry.Topology.VanKampen.CoveredPath
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

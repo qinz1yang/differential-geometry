@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
-import DifferentialGeometry.Topology.LocalHomeomorph.Fiber
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
+public import DifferentialGeometry.Topology.LocalHomeomorph.Fiber
+
+@[expose] public section
 
 section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Bounds
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Bounds
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
@@ -95,7 +98,6 @@ lemma chartSmoothExt_pou_value_bounded
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y = 0 by simpa [f] using hf]
       simp
 
-set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 lemma tensorChartComponentRaw_eq_zero_of_notMem_chart_source
@@ -433,11 +435,11 @@ private lemma lintegral_inter_eq_of_eq_zero_outside
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M]
     [SigmaCompactSpace M] in
-private irreducible_def pouCoordValue (γ : M) (z : EuclN) : ℝ :=
+irreducible_def pouCoordValue (γ : M) (z : EuclN) : ℝ :=
   ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
     ((extChartAt I γ).symm ((toEuclidean (E := E)).symm z))
 
-private irreducible_def rawChartFderivNorm
+irreducible_def rawChartFderivNorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s)
     (γ : M) (Q : TensorCompIdx (E := E) r s) (j : ℕ) (z : EuclN) : ℝ :=
   ‖iteratedFDeriv ℝ j (chartPushedRaw (I := I) (M := M) γ
@@ -445,7 +447,7 @@ private irreducible_def rawChartFderivNorm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private irreducible_def pouWeightedIntegrand
+irreducible_def pouWeightedIntegrand
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s)
     (γ : M) (Q : TensorCompIdx (E := E) r s) (j : ℕ) (z : EuclN) : ℝ≥0∞ :=
   ENNReal.ofReal (pouCoordValue (I := I) (M := M) γ z *

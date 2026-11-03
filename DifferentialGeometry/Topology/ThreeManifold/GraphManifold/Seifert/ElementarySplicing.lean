@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -54,7 +58,9 @@ theorem elementarizeOnSubCollar_rawGraph_of_pieceRefinement (G : RawGraphPresent
       (zero_mem_halfCollarSource t)).trans
       ((congrFun (BoundaryTori.shrink_torusMap
         (G.toTorusPresentation.reparam fun _ => Diffeomorph.refl torusModel Torus ∞).external
-          hδ hδ1 i) t).trans rfl)
+          hδ hδ1 i) t).trans
+        (TorusPresentation.reparam_external_collar_apply G.toTorusPresentation
+          (fun _ => Diffeomorph.refl torusModel Torus ∞) i (t, halfZero)))
   obtain ⟨δ', hδ', Φ, hΦ, hagree⟩ :=
     R.toProductRefinement.toElementaryPresentation.exists_transport_subCollar G.external hc _ h₀
   exact ⟨R.toProductRefinement.toElementaryPresentation.transport Φ hΦ, hc,

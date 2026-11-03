@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
-import DifferentialGeometry.Geometry.Metric.Family.Cartesian
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+public import DifferentialGeometry.Geometry.Metric.Family.Cartesian
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,49 +18,49 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardClosedRestart.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.exists_strict_extension_of_closed_restart
     (S : PartialStandardSolution)
     (T τ : ℝ) (hT : 0 < T) (hτ : 0 < τ)
     (hlifetime : S.lifetime = ENNReal.ofReal T)
-    (G H : ℝ → SmoothRiemannianMetric (𝓡 3) E3)
+    (G H : ℝ → SmoothRiemannianMetric (𝓡 3) StandardClosedRestart.E3)
     (hagree : ∀ t ∈ Ico 0 T, G t = S.metric t)
     (hGinitial : G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric)
     (hGcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t))
     (hGjets :
-      ∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+      ∀ (r : ℕ) (x₀ : StandardClosedRestart.E3) (i j : Fin (Module.finrank ℝ StandardClosedRestart.E3)),
         ContinuousOn
-          (fun p : ℝ × E3 =>
+          (fun p : ℝ × StandardClosedRestart.E3 =>
             iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
           (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target))
     (hGright :
-      ∀ t ∈ Ico 0 T, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+      ∀ t ∈ Ico 0 T, ∀ (x : StandardClosedRestart.E3) (v w : TangentSpace (𝓡 3) x),
         HasDerivWithinAt (fun s => (G s).inner x v w)
           (-2 * ricciTensor (G t) x v w) (Ici 0) t)
     (hGend :
-      ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+      ∀ (x : StandardClosedRestart.E3) (v w : TangentSpace (𝓡 3) x),
         HasDerivWithinAt (fun s => (G s).inner x v w)
           (-2 * ricciTensor (G T) x v w) (Icc 0 T) T)
     (hHzero : H 0 = G T)
     (hHcomplete : ∀ t ∈ Icc 0 τ, RiemannianMetricComplete (H t))
     (hHjets :
-      ∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+      ∀ (r : ℕ) (x₀ : StandardClosedRestart.E3) (i j : Fin (Module.finrank ℝ StandardClosedRestart.E3)),
         ContinuousOn
-          (fun p : ℝ × E3 =>
+          (fun p : ℝ × StandardClosedRestart.E3 =>
             iteratedFDeriv ℝ r (chartGramOnE (H p.1) x₀ i j) p.2)
           (Icc 0 τ ×ˢ interior (extChartAt (𝓡 3) x₀).target))
     (hHinterior :
-      ∀ t ∈ Ioo 0 τ, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+      ∀ t ∈ Ioo 0 τ, ∀ (x : StandardClosedRestart.E3) (v w : TangentSpace (𝓡 3) x),
         HasDerivAt (fun s => (H s).inner x v w)
           (-2 * ricciTensor (H t) x v w) t)
     (KG KH : ℝ)
     (hKG :
-      ∀ t ∈ Ico 0 T, ∀ x : E3,
+      ∀ t ∈ Ico 0 T, ∀ x : StandardClosedRestart.E3,
         Real.sqrt (normSq0S (S.metric t) x 4
           (metricRm04 (S.metric t) x)) ≤ KG)
     (hKH :
-      ∀ t ∈ Icc 0 τ, ∀ x : E3,
+      ∀ t ∈ Icc 0 τ, ∀ x : StandardClosedRestart.E3,
         Real.sqrt (normSq0S (H t) x 4
           (metricRm04 (H t) x)) ≤ KH) :
     ∃ Q : PartialStandardSolution,
@@ -66,7 +70,7 @@ theorem PartialStandardSolution.exists_strict_extension_of_closed_restart
       S.lifetime < Q.lifetime ∧
       (∀ t ∈ Icc 0 (T + τ),
         RiemannianMetricComplete (Q.metric t)) ∧
-      ∀ t ∈ Icc 0 (T + τ), ∀ x : E3,
+      ∀ t ∈ Icc 0 (T + τ), ∀ x : StandardClosedRestart.E3,
         Real.sqrt (normSq0S (Q.metric t) x 4
           (metricRm04 (Q.metric t) x)) ≤ max 0 (max KG KH) := by
   let F := gluedFamily G H T
@@ -98,7 +102,7 @@ theorem PartialStandardSolution.exists_strict_extension_of_closed_restart
   have hKHK : KH ≤ K :=
     (le_max_right KG KH).trans (le_max_right 0 (max KG KH))
   have hFcurvature :
-      ∀ t ∈ Icc 0 (T + τ), ∀ x : E3,
+      ∀ t ∈ Icc 0 (T + τ), ∀ x : StandardClosedRestart.E3,
         Real.sqrt (normSq0S (F t) x 4
           (metricRm04 (F t) x)) ≤ K := by
     intro t ht x

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Oriented
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Oriented
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,19 +11,19 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev S3 := Metric.sphere (0 : E4) 1
+abbrev Antipodal.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Antipodal.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Antipodal.S2 := Metric.sphere (0 : Antipodal.E3) 1
+abbrev Antipodal.S3 := Metric.sphere (0 : Antipodal.E4) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+local instance Antipodal.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ Antipodal.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ Antipodal.E4 = 3 + 1) := ⟨by simp⟩
 
-abbrev antipodalAttachment : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2 :=
-  sphereAntipodalDiffeomorph (E := E3) (n := 2)
+abbrev antipodalAttachment : Antipodal.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Antipodal.S2 :=
+  sphereAntipodalDiffeomorph (E := Antipodal.E3) (n := 2)
 
 theorem sphereSelfAttachmentMonodromy_antipodal :
-    sphereSelfAttachmentMonodromy antipodalAttachment = Diffeomorph.refl (𝓡 2) S2 ∞ := by
+    sphereSelfAttachmentMonodromy antipodalAttachment = Diffeomorph.refl (𝓡 2) Antipodal.S2 ∞ := by
   apply Diffeomorph.ext
   intro z
   exact neg_neg z
@@ -28,7 +32,7 @@ theorem sphereMappingTorusIsotopyRefl_target :
     sphereMappingTorusIsotopyRefl.target = sphereSelfAttachmentMonodromy antipodalAttachment :=
   sphereSelfAttachmentMonodromy_antipodal.symm
 
-variable (P : S3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
+variable (P : Antipodal.S3) (a : Antipodal.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Antipodal.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
@@ -67,11 +71,11 @@ theorem exists_antipodalSelfAttachment_oriented_model :
           (sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
             sphereMappingTorusIsotopyRefl_target O).toClosedOrientedManifold sphereTwoTimesCircleLift.toClosedOrientedManifold,
           ∀ c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold,
-            (∀ x ∈ Metric.closedBall (0 : E3) 2,
+            (∀ x ∈ Metric.closedBall (0 : Antipodal.E3) 2,
               c.chart x ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
                 (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1) →
             ∃ c' : OrientedBallChart sphereTwoTimesCircleLift.toClosedOrientedManifold,
-              ∀ x ∈ Metric.closedBall (0 : E3) 2,
+              ∀ x ∈ Metric.closedBall (0 : Antipodal.E3) 2,
                 ∃ hx : c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI,
                   c'.chart x = F.val (sphereSelfAttachmentCoreMap P antipodalAttachment D hI ⟨c.chart x, hx⟩) := by
   obtain ⟨D, _, hI, hlow, hupp⟩ := exists_stereographic_cylinder_reparametrization

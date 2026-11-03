@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

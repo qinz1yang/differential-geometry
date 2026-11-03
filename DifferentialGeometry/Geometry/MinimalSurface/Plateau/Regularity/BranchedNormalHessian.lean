@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedCoordinate
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NormalizedHessianFromRootCoordinate
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedCoordinate
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NormalizedHessianFromRootCoordinate
+
+@[expose] public section
 
 set_option autoImplicit false
 

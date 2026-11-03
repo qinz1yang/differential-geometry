@@ -1,5 +1,9 @@
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

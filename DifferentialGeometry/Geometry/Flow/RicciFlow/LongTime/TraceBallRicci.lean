@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarDoubling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarDoubling
+
+@[expose] public section
 
 set_option autoImplicit false
 

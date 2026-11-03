@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedPath
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedPath
+
+@[expose] public section
 
 set_option autoImplicit false
 

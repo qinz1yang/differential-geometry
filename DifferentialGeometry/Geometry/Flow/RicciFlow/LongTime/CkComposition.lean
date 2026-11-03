@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

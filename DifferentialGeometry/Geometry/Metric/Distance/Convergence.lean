@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.DistanceUpper
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.DistanceUpper
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory

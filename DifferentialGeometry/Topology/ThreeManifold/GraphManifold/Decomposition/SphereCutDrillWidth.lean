@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreTube
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

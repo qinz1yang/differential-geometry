@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.VelocityComposition
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.VelocityComposition
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

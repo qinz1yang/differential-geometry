@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.LocalRegularity
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.LocalRegularity
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -41,7 +45,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-private noncomputable def chartPushedPouFun
+noncomputable def chartPushedPouFun
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) : EuclN → ℝ :=
   DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed

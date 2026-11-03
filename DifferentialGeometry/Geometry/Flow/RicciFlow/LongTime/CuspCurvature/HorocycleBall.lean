@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Curvature
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Horocycle
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Curvature
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Horocycle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

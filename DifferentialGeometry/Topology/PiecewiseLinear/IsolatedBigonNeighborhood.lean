@@ -1,5 +1,9 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonNeighborhoodTrace
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonNeighborhoodTrace
+
+@[expose] public section
 
 open Set Topology
 

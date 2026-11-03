@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

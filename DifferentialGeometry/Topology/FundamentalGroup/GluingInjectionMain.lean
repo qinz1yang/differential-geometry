@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionStep
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionStep
+
+@[expose] public section
 
 set_option autoImplicit false
 

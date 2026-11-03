@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereQuotient
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.ProjectiveSpace.SphereQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

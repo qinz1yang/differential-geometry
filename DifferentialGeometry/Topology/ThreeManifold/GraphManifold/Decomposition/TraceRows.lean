@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
+
+@[expose] public section
 
 set_option autoImplicit false
 

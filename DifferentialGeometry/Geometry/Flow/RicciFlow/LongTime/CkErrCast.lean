@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.H0Defect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.H0Defect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

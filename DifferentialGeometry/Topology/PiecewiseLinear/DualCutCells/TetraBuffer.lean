@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraces
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactPatchRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteBallUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraces
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactPatchRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteBallUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
+
+@[expose] public section
 
 open Set Topology
 

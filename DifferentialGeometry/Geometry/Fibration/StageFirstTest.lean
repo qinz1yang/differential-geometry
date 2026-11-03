@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.FirstCloud
-import DifferentialGeometry.Geometry.Fibration.StageTargets
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstCloud
+public import DifferentialGeometry.Geometry.Fibration.StageTargets
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
